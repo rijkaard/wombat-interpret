@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wombat — Round 1 Preview (10 functions)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; font-size: 14px; background: #f0f2f5; color: #222; }
+
+/* ── Header ── */
+header { background: #1a1a2e; color: #eee; padding: 0.9rem 2rem; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; }
+header h1 { font-size: 1.05rem; white-space: nowrap; }
+.hdr-sub { font-size: 0.8rem; color: #999; white-space: nowrap; }
+.hdr-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+button { cursor: pointer; padding: 0.4rem 0.9rem; border: none; border-radius: 4px; font-size: 0.82rem; }
+.btn-primary { background: #4a9eff; color: #fff; }
+.btn-secondary { background: #555; color: #eee; }
+
+/* ── Entry card ── */
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
+/* overflow:clip clips visually (keeps border-radius) without blocking scroll in children */
+.entry { background: #fff; border-radius: 8px; margin-bottom: 1.8rem; box-shadow: 0 1px 4px rgba(0,0,0,.1); overflow: clip; }
+.entry-header { padding: 0.8rem 1.2rem; background: #f8f9ff; border-bottom: 1px solid #e8e8ef; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.entry-num { font-size: 0.72rem; background: #e0e7ff; color: #3730a3; padding: 0.15rem 0.45rem; border-radius: 3px; font-weight: bold; }
+.entry-script { font-family: monospace; font-size: 0.82rem; color: #666; }
+.entry-qname code { font-family: monospace; font-size: 0.92rem; color: #c00; font-weight: bold; }
+.entry-arrow { color: #bbb; }
+.entry-proposed strong { font-family: monospace; font-size: 0.92rem; color: #16a34a; }
+
+/* ── Source block ── */
+.src-block { }
+.src-block > summary,
+.callsite-block > summary { padding: 0.45rem 1.2rem; cursor: pointer; font-size: 0.78rem; color: #4a9eff; background: #fafbff; border-bottom: 1px solid #eee; user-select: none; display: flex; align-items: center; gap: 0.5rem; }
+.src-block > summary:hover,
+.callsite-block > summary:hover { background: #f0f5ff; }
+/* Scroll wrapper: lets pre expand naturally while the div scrolls */
+.code-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 1px solid #2a2a3e; }
+.src-pre { padding: 0.9rem 1.2rem; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.55; background: #1e1e2e; color: #cdd6f4; white-space: pre; tab-size: 4; min-width: max-content; }
+.cs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 1px solid #2a2a3a; }
+.cs-pre { padding: 0.7rem 1.2rem 0.7rem 2rem; font-family: 'Courier New', monospace; font-size: 11.5px; line-height: 1.5; background: #1a1a26; color: #cdd6f4; white-space: pre; tab-size: 4; display: flex; flex-direction: column; min-width: max-content; }
+
+/* ── Call sites ── */
+.callsites-section { border-bottom: 1px solid #eee; }
+.callsites-header { padding: 0.5rem 1.2rem; font-size: 0.8rem; color: #555; background: #fffdf0; border-bottom: 1px solid #f0ebe0; }
+.callsites-header .cs-count { font-weight: bold; color: #b45309; }
+.callsite-block > summary { background: #fffdf5; border-bottom: 1px solid #f0ece0; padding-left: 2rem; }
+.callsite-block > summary:hover { background: #fff8e8; }
+.callsite-block:last-child > summary { border-bottom: none; }
+.callsite-block[open] > summary { border-bottom: 1px solid #f0ece0; }
+.cs-script { font-family: monospace; font-size: 0.82rem; color: #92400e; }
+.cs-line { font-size: 0.75rem; color: #aaa; }
+.cs-pre span { display: block; }
+.cs-pre .hit-line { background: #3a3000; color: #fde68a; border-left: 3px solid #f59e0b; padding-left: 4px; margin-left: -7px; }
+.ln { color: #555; display: inline-block; width: 3ch; margin-right: 0.5rem; text-align: right; user-select: none; font-size: 10px; }
+.hit-line .ln { color: #d97706; }
+
+/* ── Renames table ── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.renames-table { width: 100%; border-collapse: collapse; min-width: 460px; }
+.renames-table th { font-size: 0.72rem; color: #888; font-weight: 600; padding: 0.4rem 1rem; text-align: left; border-bottom: 1px solid #f0f0f0; background: #fafafa; }
+.renames-table td { padding: 0.42rem 1rem; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
+.renames-table tr:last-child td { border-bottom: none; }
+.row-fn { background: #fefff5; }
+.col-q code { font-family: monospace; font-size: 0.83rem; color: #c00; }
+.col-arrow { color: #bbb; width: 16px; }
+.col-proposed code.proposed { font-family: monospace; font-size: 0.85rem; color: #166534; }
+.col-custom { min-width: 160px; }
+.custom-input { padding: 0.25rem 0.45rem; border: 1px solid #ddd; border-radius: 4px; font-family: monospace; font-size: 0.82rem; width: 100%; color: #1d4ed8; }
+.custom-input.has-value { border-color: #3b82f6; background: #eff6ff; }
+.tag { font-size: 0.68rem; padding: 0.1rem 0.38rem; border-radius: 3px; font-weight: bold; text-transform: uppercase; }
+.tag-fn { background: #dbeafe; color: #1e40af; }
+.tag-var { background: #f3f4f6; color: #6b7280; }
+
+/* ── Responsive header ── */
+@media (max-width: 640px) {
+  header { padding: 0.5rem 0.9rem; gap: 0.5rem; flex-wrap: wrap; }
+  header h1 { font-size: 0.88rem; }
+  .hdr-sub { font-size: 0.72rem; }
+  .hdr-actions { margin-left: 0; width: 100%; justify-content: flex-end; gap: 0.4rem; }
+  button { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+  main { padding: 0.8rem 0.5rem; }
+  .entry-header { padding: 0.6rem 0.9rem; }
+  .src-block > summary, .callsite-block > summary { padding: 0.4rem 0.9rem; }
+  .src-pre { padding: 0.7rem 0.9rem; }
+  .renames-table th, .renames-table td { padding: 0.38rem 0.6rem; }
+}
+
+/* ── JSON modal ── */
+#json-out { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50; align-items: center; justify-content: center; }
+#json-out.visible { display: flex; }
+.json-modal { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 1.5rem; max-width: 620px; width: 92%; max-height: 82vh; display: flex; flex-direction: column; gap: 1rem; }
+.json-modal h2 { font-size: 0.95rem; color: #eee; }
+.json-modal pre { font-size: 12px; overflow-y: auto; flex: 1; white-space: pre; }
+.json-modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+#toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #222; color: #fff; padding: 0.65rem 1.1rem; border-radius: 6px; display: none; font-size: 0.82rem; z-index: 100; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wombat Interpret — Round 1 Preview</h1>
+  <div class="hdr-sub">10 leaf functions · agent-proposed names</div>
+  <div class="hdr-actions">
+    <button class="btn-secondary" onclick="showJson()">View JSON</button>
+    <button class="btn-primary" onclick="downloadJson()">Download renames-1.json</button>
+  </div>
+</header>
+<main>
+
+<section class="entry" id="entry-0">
+  <div class="entry-header">
+    <span class="entry-num">#1</span>
+    <span class="entry-script">add_door_to_key.m</span>
+    <span class="entry-qname"><code>Q45B</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>add_door_to_key</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function int Q45B(obj Q4MZ, obj key) {
+	list Q5Z5;
+	int Q51N = getObjType(key);
+	switch(Q51N) {
+	case 0x100E
+	case 0x100F
+	case 0x1010
+	case 0x1012
+	case 0x1013
+		break;
+	default
+		bark(key, &quot;Honestly, I'm not a key.&quot;);
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(key, &quot;whatIUnlock&quot;)) {
+		getObjListVar(Q5Z5, key, &quot;whatIUnlock&quot;);
+	}
+	appendToList(Q5Z5, Q4MZ);
+	setObjVar(key, &quot;whatIUnlock&quot;, Q5Z5);
+	return(0x01);
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">5</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 3</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits lock_it;</span>
+<span><span class="ln">   2</span>  </span>
+<span class="hit-line"><span class="ln">   3</span>  function int Q45B(obj Q4MZ, obj key) {</span>
+<span><span class="ln">   4</span>  	list Q5Z5;</span>
+<span><span class="ln">   5</span>  	int Q51N = getObjType(key);</span>
+<span><span class="ln">   6</span>  	switch(Q51N) {</span>
+<span><span class="ln">   7</span>  	case 0x100E</span>
+<span><span class="ln">   8</span>  	case 0x100F</span>
+<span><span class="ln">   9</span>  	case 0x1010</span>
+<span><span class="ln">  10</span>  	case 0x1012</span>
+<span><span class="ln">  11</span>  	case 0x1013</span>
+<span><span class="ln">  12</span>  		break;</span>
+<span><span class="ln">  13</span>  	default</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">autokey.m</span> <span class="cs-line">line 32</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  22</span>  		detachScript(this, &quot;autokey&quot;);</span>
+<span><span class="ln">  23</span>  	}</span>
+<span><span class="ln">  24</span>  	return(0x00);</span>
+<span><span class="ln">  25</span>  }</span>
+<span><span class="ln">  26</span>  </span>
+<span><span class="ln">  27</span>  trigger targetobj {</span>
+<span><span class="ln">  28</span>  	if (usedon == NULL()) {</span>
+<span><span class="ln">  29</span>  		return(0x00);</span>
+<span><span class="ln">  30</span>  	}</span>
+<span><span class="ln">  31</span>  	if (isEditing(user)) {</span>
+<span class="hit-line"><span class="ln">  32</span>  		Q45B(usedon, this);</span>
+<span><span class="ln">  33</span>  		bark(this, &quot;Added door to my keylist.&quot;);</span>
+<span><span class="ln">  34</span>  	}</span>
+<span><span class="ln">  35</span>  	return(0x00);</span>
+<span><span class="ln">  36</span>  }</span>
+<span><span class="ln">  37</span>  </span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">housedeed.m</span> <span class="cs-line">line 74</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  64</span>  		return(0x00);</span>
+<span><span class="ln">  65</span>  	}</span>
+<span><span class="ln">  66</span>  	attachScript(key, &quot;key&quot;);</span>
+<span><span class="ln">  67</span>  	list Q5Z5;</span>
+<span><span class="ln">  68</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
+<span><span class="ln">  69</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
+<span><span class="ln">  70</span>  	}</span>
+<span><span class="ln">  71</span>  	int Q55T = numInList(Q5Z5);</span>
+<span><span class="ln">  72</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
+<span><span class="ln">  73</span>  		Q5AB = Q5Z5[Q4EJ];</span>
+<span class="hit-line"><span class="ln">  74</span>  		Q45B(Q5AB, key);</span>
+<span><span class="ln">  75</span>  	}</span>
+<span><span class="ln">  76</span>  	if (Q5AP != NULL()) {</span>
+<span><span class="ln">  77</span>  		Q45B(Q5AP, key);</span>
+<span><span class="ln">  78</span>  	}</span>
+<span><span class="ln">  79</span>  	attachScript(key, &quot;housekey&quot;);</span>
+<span><span class="ln">  80</span>  	return(0x01);</span>
+<span><span class="ln">  81</span>  }</span>
+<span><span class="ln">  82</span>  </span>
+<span><span class="ln">  83</span>  function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {</span>
+<span><span class="ln">  84</span>  	transferAllResources(Q5AO, Q4H5);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">housedeed.m</span> <span class="cs-line">line 77</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  67</span>  	list Q5Z5;</span>
+<span><span class="ln">  68</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
+<span><span class="ln">  69</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
+<span><span class="ln">  70</span>  	}</span>
+<span><span class="ln">  71</span>  	int Q55T = numInList(Q5Z5);</span>
+<span><span class="ln">  72</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
+<span><span class="ln">  73</span>  		Q5AB = Q5Z5[Q4EJ];</span>
+<span><span class="ln">  74</span>  		Q45B(Q5AB, key);</span>
+<span><span class="ln">  75</span>  	}</span>
+<span><span class="ln">  76</span>  	if (Q5AP != NULL()) {</span>
+<span class="hit-line"><span class="ln">  77</span>  		Q45B(Q5AP, key);</span>
+<span><span class="ln">  78</span>  	}</span>
+<span><span class="ln">  79</span>  	attachScript(key, &quot;housekey&quot;);</span>
+<span><span class="ln">  80</span>  	return(0x01);</span>
+<span><span class="ln">  81</span>  }</span>
+<span><span class="ln">  82</span>  </span>
+<span><span class="ln">  83</span>  function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {</span>
+<span><span class="ln">  84</span>  	transferAllResources(Q5AO, Q4H5);</span>
+<span><span class="ln">  85</span>  	Q59B(Q5AO);</span>
+<span><span class="ln">  86</span>  	obj Q5AB = NULL();</span>
+<span><span class="ln">  87</span>  	if (hasObjVar(Q5AO, &quot;myhousedoor&quot;)) {</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">shipdeed.m</span> <span class="cs-line">line 45</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  35</span>  	attachScript(key, &quot;key&quot;);</span>
+<span><span class="ln">  36</span>  	attachScript(key, &quot;shipkey&quot;);</span>
+<span><span class="ln">  37</span>  	list Q5Z5;</span>
+<span><span class="ln">  38</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
+<span><span class="ln">  39</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
+<span><span class="ln">  40</span>  	}</span>
+<span><span class="ln">  41</span>  	obj Q5AB;</span>
+<span><span class="ln">  42</span>  	int Q55T = numInList(Q5Z5);</span>
+<span><span class="ln">  43</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
+<span><span class="ln">  44</span>  		Q5AB = Q5Z5[Q4EJ];</span>
+<span class="hit-line"><span class="ln">  45</span>  		Q45B(Q5AB, key);</span>
+<span><span class="ln">  46</span>  	}</span>
+<span><span class="ln">  47</span>  	return(0x01);</span>
+<span><span class="ln">  48</span>  }</span>
+<span><span class="ln">  49</span>  </span>
+<span><span class="ln">  50</span>  trigger targetloc {</span>
+<span><span class="ln">  51</span>  	if (!isInMap(place)) {</span>
+<span><span class="ln">  52</span>  		return(0x00);</span>
+<span><span class="ln">  53</span>  	}</span>
+<span><span class="ln">  54</span>  	if (!Q58Z(user, this)) {</span>
+<span><span class="ln">  55</span>  		return(0x00);</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q45B</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">add_door_to_key</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_0_Q45B"
+          data-q="Q45B"
+          data-proposed="add_door_to_key"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4MZ</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">door</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_0_Q4MZ"
+          data-q="Q4MZ"
+          data-proposed="door"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q5Z5</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">unlock_list</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_0_Q5Z5"
+          data-q="Q5Z5"
+          data-proposed="unlock_list"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q51N</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">key_item_type</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_0_Q51N"
+          data-q="Q51N"
+          data-proposed="key_item_type"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-1">
+  <div class="entry-header">
+    <span class="entry-num">#2</span>
+    <span class="entry-script">add_door_to_key.m</span>
+    <span class="entry-qname"><code>Q51O</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>isInKeyList</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function int Q51O(obj key, obj Q4MZ) {
+	if (!hasObjVar(key, &quot;whatIUnlock&quot;)) {
+		return(0x00);
+	}
+	list Q665;
+	getObjListVar(Q665, key, &quot;whatIUnlock&quot;);
+	if (isInList(Q665, Q4MZ)) {
+		return(0x01);
+	}
+	return(0x00);
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 26</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  16</span>  		break;</span>
+<span><span class="ln">  17</span>  	}</span>
+<span><span class="ln">  18</span>  	if (hasObjVar(key, &quot;whatIUnlock&quot;)) {</span>
+<span><span class="ln">  19</span>  		getObjListVar(Q5Z5, key, &quot;whatIUnlock&quot;);</span>
+<span><span class="ln">  20</span>  	}</span>
+<span><span class="ln">  21</span>  	appendToList(Q5Z5, Q4MZ);</span>
+<span><span class="ln">  22</span>  	setObjVar(key, &quot;whatIUnlock&quot;, Q5Z5);</span>
+<span><span class="ln">  23</span>  	return(0x01);</span>
+<span><span class="ln">  24</span>  }</span>
+<span><span class="ln">  25</span>  </span>
+<span class="hit-line"><span class="ln">  26</span>  function int Q51O(obj key, obj Q4MZ) {</span>
+<span><span class="ln">  27</span>  	if (!hasObjVar(key, &quot;whatIUnlock&quot;)) {</span>
+<span><span class="ln">  28</span>  		return(0x00);</span>
+<span><span class="ln">  29</span>  	}</span>
+<span><span class="ln">  30</span>  	list Q665;</span>
+<span><span class="ln">  31</span>  	getObjListVar(Q665, key, &quot;whatIUnlock&quot;);</span>
+<span><span class="ln">  32</span>  	if (isInList(Q665, Q4MZ)) {</span>
+<span><span class="ln">  33</span>  		return(0x01);</span>
+<span><span class="ln">  34</span>  	}</span>
+<span><span class="ln">  35</span>  	return(0x00);</span>
+<span><span class="ln">  36</span>  }</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">keyring.m</span> <span class="cs-line">line 72</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  62</span>  	systemMessage(user, &quot;You open the keyring.&quot;);</span>
+<span><span class="ln">  63</span>  	return(0x01);</span>
+<span><span class="ln">  64</span>  }</span>
+<span><span class="ln">  65</span>  </span>
+<span><span class="ln">  66</span>  function int Q51U(obj Q5NV, obj user, obj usedon) {</span>
+<span><span class="ln">  67</span>  	list Q51V;</span>
+<span><span class="ln">  68</span>  	getContents(Q51V, Q5NV);</span>
+<span><span class="ln">  69</span>  	int num = numInList(Q51V);</span>
+<span><span class="ln">  70</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; num; Q4EJ++) {</span>
+<span><span class="ln">  71</span>  		obj Q51R = Q51V[Q4EJ];</span>
+<span class="hit-line"><span class="ln">  72</span>  		if (Q51O(Q51R, usedon)) {</span>
+<span><span class="ln">  73</span>  			if (Q51Q(Q51R, usedon)) {</span>
+<span><span class="ln">  74</span>  				barkTo(usedon, user, &quot;You lock &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  75</span>  			} else {</span>
+<span><span class="ln">  76</span>  				barkTo(usedon, user, &quot;You unlock &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  77</span>  			}</span>
+<span><span class="ln">  78</span>  			return(0x01);</span>
+<span><span class="ln">  79</span>  		}</span>
+<span><span class="ln">  80</span>  	}</span>
+<span><span class="ln">  81</span>  	barkTo(usedon, user, &quot;You do not have a key for &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  82</span>  	return(0x01);</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q51O</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">isInKeyList</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_1_Q51O"
+          data-q="Q51O"
+          data-proposed="isInKeyList"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4MZ</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">door</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_1_Q4MZ"
+          data-q="Q4MZ"
+          data-proposed="door"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q665</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">unlockedDoors</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_1_Q665"
+          data-q="Q665"
+          data-proposed="unlockedDoors"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-2">
+  <div class="entry-header">
+    <span class="entry-num">#3</span>
+    <span class="entry-script">add_door_to_key.m</span>
+    <span class="entry-qname"><code>Q51Q</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>toggleLock</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function int Q51Q(obj key, obj Q4MZ) {
+	if (!hasObjVar(Q4MZ, &quot;isLocked&quot;)) {
+		int one = getObjVar(Q4MZ, &quot;lockLevel&quot;);
+		setObjVar(Q4MZ, &quot;isLocked&quot;, one);
+		return(0x01);
+	}
+	removeObjVar(Q4MZ, &quot;isLocked&quot;);
+	return(0x00);
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 38</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  28</span>  		return(0x00);</span>
+<span><span class="ln">  29</span>  	}</span>
+<span><span class="ln">  30</span>  	list Q665;</span>
+<span><span class="ln">  31</span>  	getObjListVar(Q665, key, &quot;whatIUnlock&quot;);</span>
+<span><span class="ln">  32</span>  	if (isInList(Q665, Q4MZ)) {</span>
+<span><span class="ln">  33</span>  		return(0x01);</span>
+<span><span class="ln">  34</span>  	}</span>
+<span><span class="ln">  35</span>  	return(0x00);</span>
+<span><span class="ln">  36</span>  }</span>
+<span><span class="ln">  37</span>  </span>
+<span class="hit-line"><span class="ln">  38</span>  function int Q51Q(obj key, obj Q4MZ) {</span>
+<span><span class="ln">  39</span>  	if (!hasObjVar(Q4MZ, &quot;isLocked&quot;)) {</span>
+<span><span class="ln">  40</span>  		int one = getObjVar(Q4MZ, &quot;lockLevel&quot;);</span>
+<span><span class="ln">  41</span>  		setObjVar(Q4MZ, &quot;isLocked&quot;, one);</span>
+<span><span class="ln">  42</span>  		return(0x01);</span>
+<span><span class="ln">  43</span>  	}</span>
+<span><span class="ln">  44</span>  	removeObjVar(Q4MZ, &quot;isLocked&quot;);</span>
+<span><span class="ln">  45</span>  	return(0x00);</span>
+<span><span class="ln">  46</span>  }</span>
+<span><span class="ln">  47</span>  </span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">keyring.m</span> <span class="cs-line">line 73</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  63</span>  	return(0x01);</span>
+<span><span class="ln">  64</span>  }</span>
+<span><span class="ln">  65</span>  </span>
+<span><span class="ln">  66</span>  function int Q51U(obj Q5NV, obj user, obj usedon) {</span>
+<span><span class="ln">  67</span>  	list Q51V;</span>
+<span><span class="ln">  68</span>  	getContents(Q51V, Q5NV);</span>
+<span><span class="ln">  69</span>  	int num = numInList(Q51V);</span>
+<span><span class="ln">  70</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; num; Q4EJ++) {</span>
+<span><span class="ln">  71</span>  		obj Q51R = Q51V[Q4EJ];</span>
+<span><span class="ln">  72</span>  		if (Q51O(Q51R, usedon)) {</span>
+<span class="hit-line"><span class="ln">  73</span>  			if (Q51Q(Q51R, usedon)) {</span>
+<span><span class="ln">  74</span>  				barkTo(usedon, user, &quot;You lock &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  75</span>  			} else {</span>
+<span><span class="ln">  76</span>  				barkTo(usedon, user, &quot;You unlock &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  77</span>  			}</span>
+<span><span class="ln">  78</span>  			return(0x01);</span>
+<span><span class="ln">  79</span>  		}</span>
+<span><span class="ln">  80</span>  	}</span>
+<span><span class="ln">  81</span>  	barkTo(usedon, user, &quot;You do not have a key for &quot; + getName(usedon) + &quot;.&quot;);</span>
+<span><span class="ln">  82</span>  	return(0x01);</span>
+<span><span class="ln">  83</span>  }</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q51Q</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">toggleLock</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_2_Q51Q"
+          data-q="Q51Q"
+          data-proposed="toggleLock"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4MZ</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">door</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_2_Q4MZ"
+          data-q="Q4MZ"
+          data-proposed="door"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-3">
+  <div class="entry-header">
+    <span class="entry-num">#4</span>
+    <span class="entry-script">alchemy.m</span>
+    <span class="entry-qname"><code>Q50N</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>isVowel</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function int Q50N(string Q4B8) {
+	if ((Q4B8 == &quot;a&quot;) || (Q4B8 == &quot;A&quot;) || (Q4B8 == &quot;e&quot;) || (Q4B8 == &quot;E&quot;) || (Q4B8 == &quot;i&quot;) || (Q4B8 == &quot;I&quot;) || (Q4B8 == &quot;o&quot;) || (Q4B8 == &quot;O&quot;) || (Q4B8 == &quot;u&quot;) || (Q4B8 == &quot;U&quot;)) {
+		return(0x01);
+	}
+	return(0x00);
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 13</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   3</span>  member list Q5K3;</span>
+<span><span class="ln">   4</span>  </span>
+<span><span class="ln">   5</span>  member list Q5JY;</span>
+<span><span class="ln">   6</span>  </span>
+<span><span class="ln">   7</span>  member int Q5LP;</span>
+<span><span class="ln">   8</span>  </span>
+<span><span class="ln">   9</span>  member int Q4R3;</span>
+<span><span class="ln">  10</span>  </span>
+<span><span class="ln">  11</span>  member obj Q4FQ;</span>
+<span><span class="ln">  12</span>  </span>
+<span class="hit-line"><span class="ln">  13</span>  function int Q50N(string Q4B8) {</span>
+<span><span class="ln">  14</span>  	if ((Q4B8 == &quot;a&quot;) || (Q4B8 == &quot;A&quot;) || (Q4B8 == &quot;e&quot;) || (Q4B8 == &quot;E&quot;) || (Q4B8 == &quot;i&quot;) || (Q4B8 == &quot;I&quot;) || (Q4B8 == &quot;o&quot;) || (Q4B8 == &quot;O&quot;) || (Q4B8 == &quot;u&quot;) || (Q4B8 == &quot;U&quot;)) {</span>
+<span><span class="ln">  15</span>  		return(0x01);</span>
+<span><span class="ln">  16</span>  	}</span>
+<span><span class="ln">  17</span>  	return(0x00);</span>
+<span><span class="ln">  18</span>  }</span>
+<span><span class="ln">  19</span>  </span>
+<span><span class="ln">  20</span>  function void Q4P5(obj Q4NO, obj user) {</span>
+<span><span class="ln">  21</span>  	int Q4Q1;</span>
+<span><span class="ln">  22</span>  	Q4R3 = 0x00;</span>
+<span><span class="ln">  23</span>  	obj Q47F = getBackpack(user);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 27</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  17</span>  	return(0x00);</span>
+<span><span class="ln">  18</span>  }</span>
+<span><span class="ln">  19</span>  </span>
+<span><span class="ln">  20</span>  function void Q4P5(obj Q4NO, obj user) {</span>
+<span><span class="ln">  21</span>  	int Q4Q1;</span>
+<span><span class="ln">  22</span>  	Q4R3 = 0x00;</span>
+<span><span class="ln">  23</span>  	obj Q47F = getBackpack(user);</span>
+<span><span class="ln">  24</span>  	int Q5K1 = Q5K3[0x00];</span>
+<span><span class="ln">  25</span>  	string Q5ZC = Q5K3[0x01];</span>
+<span><span class="ln">  26</span>  	string Q5JZ;</span>
+<span class="hit-line"><span class="ln">  27</span>  	if (Q50N(Q5ZC[0x00])) {</span>
+<span><span class="ln">  28</span>  		Q5JZ = &quot;an &quot;;</span>
+<span><span class="ln">  29</span>  	} else {</span>
+<span><span class="ln">  30</span>  		Q5JZ = &quot;a &quot;;</span>
+<span><span class="ln">  31</span>  	}</span>
+<span><span class="ln">  32</span>  	concat(Q5JZ, Q5ZC);</span>
+<span><span class="ln">  33</span>  	concat(Q5JZ, &quot; potion&quot;);</span>
+<span><span class="ln">  34</span>  	obj Q5C7 = createGlobalObjectOn(Q4NO, Q5K1);</span>
+<span><span class="ln">  35</span>  	if ((getQuantity(Q4NO) &gt; 0x01) &amp;&amp; (!isInContainer(Q4NO))) {</span>
+<span><span class="ln">  36</span>  		if (canHold(Q47F, Q4NO)) {</span>
+<span><span class="ln">  37</span>  			Q4Q1 = putObjContainer(Q4NO, Q47F);</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q50N</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">isVowel</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_3_Q50N"
+          data-q="Q50N"
+          data-proposed="isVowel"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4B8</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">character</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_3_Q4B8"
+          data-q="Q4B8"
+          data-proposed="character"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-4">
+  <div class="entry-header">
+    <span class="entry-num">#5</span>
+    <span class="entry-script">alchemy.m</span>
+    <span class="entry-qname"><code>Q5VP</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>consumeReagentAndStartGrinding</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q5VP() {
+	int Q5L0 = Q5JY[0x00];
+	if (Q5L0 &gt; getGeneric(Q4FQ, Q5LP)) {
+		systemMessage(Q4FQ, &quot;You ran out of &quot; + getNameByType(Q5LP) + &quot;.&quot;);
+		Q4FQ = NULL();
+		return();
+	}
+	destroyGeneric(Q4FQ, Q5LP, Q5L0);
+	actionBark(Q4FQ, 0x22, &quot;*You start grinding some &quot; + getNameByType(Q5LP) + &quot; in the mortar.*&quot;, &quot;*&quot; + getName(Q4FQ) + &quot; starts grinding some &quot; + getNameByType(Q5LP) + &quot; in a mortar.*&quot;);
+	sfx(getLocation(Q4FQ), 0x0242, 0x00);
+	shortCallback(this, 0x0B, 0x5A);
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">4</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 56</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  46</span>  	Q5RE(Q5C7, Q5JZ);</span>
+<span><span class="ln">  47</span>  	string Q5OM = Q5JY[0x03];</span>
+<span><span class="ln">  48</span>  	if (Q5OM == &quot;&quot;) {</span>
+<span><span class="ln">  49</span>  		Q5OM = Q5K1;</span>
+<span><span class="ln">  50</span>  	}</span>
+<span><span class="ln">  51</span>  	attachScript(Q5C7, Q5OM);</span>
+<span><span class="ln">  52</span>  	destroyOne(Q4NO);</span>
+<span><span class="ln">  53</span>  	return();</span>
+<span><span class="ln">  54</span>  }</span>
+<span><span class="ln">  55</span>  </span>
+<span class="hit-line"><span class="ln">  56</span>  function void Q5VP() {</span>
+<span><span class="ln">  57</span>  	int Q5L0 = Q5JY[0x00];</span>
+<span><span class="ln">  58</span>  	if (Q5L0 &gt; getGeneric(Q4FQ, Q5LP)) {</span>
+<span><span class="ln">  59</span>  		systemMessage(Q4FQ, &quot;You ran out of &quot; + getNameByType(Q5LP) + &quot;.&quot;);</span>
+<span><span class="ln">  60</span>  		Q4FQ = NULL();</span>
+<span><span class="ln">  61</span>  		return();</span>
+<span><span class="ln">  62</span>  	}</span>
+<span><span class="ln">  63</span>  	destroyGeneric(Q4FQ, Q5LP, Q5L0);</span>
+<span><span class="ln">  64</span>  	actionBark(Q4FQ, 0x22, &quot;*You start grinding some &quot; + getNameByType(Q5LP) + &quot; in the mortar.*&quot;, &quot;*&quot; + getName(Q4FQ) + &quot; starts grinding some &quot; + getNameByType(Q5LP) + &quot; in a mortar.*&quot;);</span>
+<span><span class="ln">  65</span>  	sfx(getLocation(Q4FQ), 0x0242, 0x00);</span>
+<span><span class="ln">  66</span>  	shortCallback(this, 0x0B, 0x5A);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 141</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 131</span>  	string name = Q5K3[(listindex * 0x02 + 0x01)];</span>
+<span><span class="ln"> 132</span>  	clearList(Q5K3);</span>
+<span><span class="ln"> 133</span>  	Q5K3 = Q65M, name;</span>
+<span><span class="ln"> 134</span>  	int Q5LR = Q5JY[(listindex * 0x04)];</span>
+<span><span class="ln"> 135</span>  	int Q4IB = Q5JY[(listindex * 0x04 + 0x01)];</span>
+<span><span class="ln"> 136</span>  	int power = Q5JY[(listindex * 0x04 + 0x02)];</span>
+<span><span class="ln"> 137</span>  	string Q5OM = Q5JY[(listindex * 0x04 + 0x03)];</span>
+<span><span class="ln"> 138</span>  	clearList(Q5JY);</span>
+<span><span class="ln"> 139</span>  	Q5JY = Q5LR, Q4IB, power, Q5OM;</span>
+<span><span class="ln"> 140</span>  	Q4FQ = user;</span>
+<span class="hit-line"><span class="ln"> 141</span>  	Q5VP();</span>
+<span><span class="ln"> 142</span>  	return(0x00);</span>
+<span><span class="ln"> 143</span>  }</span>
+<span><span class="ln"> 144</span>  </span>
+<span><span class="ln"> 145</span>  trigger targetobj {</span>
+<span><span class="ln"> 146</span>  	if (usedon == NULL()) {</span>
+<span><span class="ln"> 147</span>  		return(0x00);</span>
+<span><span class="ln"> 148</span>  	}</span>
+<span><span class="ln"> 149</span>  	if (getDistanceInTiles(getLocation(user), getLocation(usedon)) &gt; 0x02) {</span>
+<span><span class="ln"> 150</span>  		systemMessage(user, &quot;You are too far away to do that.&quot;);</span>
+<span><span class="ln"> 151</span>  		return(0x00);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 160</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 150</span>  		systemMessage(user, &quot;You are too far away to do that.&quot;);</span>
+<span><span class="ln"> 151</span>  		return(0x00);</span>
+<span><span class="ln"> 152</span>  	}</span>
+<span><span class="ln"> 153</span>  	if (Q4R3 &lt; 0x03) {</span>
+<span><span class="ln"> 154</span>  		if (isMobile(usedon)) {</span>
+<span><span class="ln"> 155</span>  			systemMessage(user, &quot;That's not something you can grind with a mortar and pestle!&quot;);</span>
+<span><span class="ln"> 156</span>  			return(0x00);</span>
+<span><span class="ln"> 157</span>  		}</span>
+<span><span class="ln"> 158</span>  		if ((usedon == this) &amp;&amp; (numInList(Q5K3) &gt; 0x00)) {</span>
+<span><span class="ln"> 159</span>  			Q4FQ = user;</span>
+<span class="hit-line"><span class="ln"> 160</span>  			Q5VP();</span>
+<span><span class="ln"> 161</span>  			return(0x00);</span>
+<span><span class="ln"> 162</span>  		}</span>
+<span><span class="ln"> 163</span>  		Q5LP = getObjType(usedon);</span>
+<span><span class="ln"> 164</span>  		int Q65M = 0x00;</span>
+<span><span class="ln"> 165</span>  		clearList(Q5K3);</span>
+<span><span class="ln"> 166</span>  		switch(Q5LP) {</span>
+<span><span class="ln"> 167</span>  		case 0x0F7A</span>
+<span><span class="ln"> 168</span>  			Q5K3 = 0x0F0B, &quot;Refresh&quot;, 0x0F0B, &quot;Total Refreshment&quot;;</span>
+<span><span class="ln"> 169</span>  			Q5JY = 0x01, 0x00, 0xFA, &quot;&quot;, 0x05, 0x01F4, 0x03E8, &quot;&quot;;</span>
+<span><span class="ln"> 170</span>  			break;</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 240</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 230</span>  		if (Q5E8 == 0x00) {</span>
+<span><span class="ln"> 231</span>  			if (Q5DF) {</span>
+<span><span class="ln"> 232</span>  				systemMessage(user, &quot;The weakest &quot; + getNameByType(Q5LP) + &quot; potion requires more than you have.&quot;);</span>
+<span><span class="ln"> 233</span>  			} else {</span>
+<span><span class="ln"> 234</span>  				systemMessage(user, &quot;You are not good enough to make anything out of that.&quot;);</span>
+<span><span class="ln"> 235</span>  			}</span>
+<span><span class="ln"> 236</span>  			return(0x00);</span>
+<span><span class="ln"> 237</span>  		}</span>
+<span><span class="ln"> 238</span>  		if (Q5E8 == 0x01) {</span>
+<span><span class="ln"> 239</span>  			Q4FQ = user;</span>
+<span class="hit-line"><span class="ln"> 240</span>  			Q5VP();</span>
+<span><span class="ln"> 241</span>  			return(0x00);</span>
+<span><span class="ln"> 242</span>  		}</span>
+<span><span class="ln"> 243</span>  		selectType(user, this, 0x2B, &quot;Choose a formula.&quot;, Q5K3);</span>
+<span><span class="ln"> 244</span>  		return(0x00);</span>
+<span><span class="ln"> 245</span>  	} else {</span>
+<span><span class="ln"> 246</span>  		if (getObjType(usedon) == 0x0F0E) {</span>
+<span><span class="ln"> 247</span>  			actionBark(user, 0x22, &quot;*You pour the completed potion into the bottle.*&quot;, &quot;*&quot; + getName(user) + &quot; pours the completed potion into a bottle.*&quot;);</span>
+<span><span class="ln"> 248</span>  			Q4P5(usedon, user);</span>
+<span><span class="ln"> 249</span>  		} else {</span>
+<span><span class="ln"> 250</span>  			systemMessage(user, &quot;That is not an empty bottle.&quot;);</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q5VP</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">consumeReagentAndStartGrinding</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_4_Q5VP"
+          data-q="Q5VP"
+          data-proposed="consumeReagentAndStartGrinding"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q5L0</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">requiredAmount</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_4_Q5L0"
+          data-q="Q5L0"
+          data-proposed="requiredAmount"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-5">
+  <div class="entry-header">
+    <span class="entry-num">#6</span>
+    <span class="entry-script">animlore.m</span>
+    <span class="entry-qname"><code>Q557</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>appendListAsNaturalSentence</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q557(string Q4Y5, list Q4YF) {
+	int count;
+	int Q5EJ = numInList(Q4YF);
+	for (count = 0x00; count &lt; Q5EJ; count++) {
+		string Q5ZE = Q4YF[count];
+		if (count == (Q5EJ - 0x01)) {
+			Q4Y5 = Q4Y5 + Q5ZE;
+		}
+		if (count == (Q5EJ - 0x02)) {
+			Q4Y5 = Q4Y5 + Q5ZE + &quot; and &quot;;
+		}
+		if (count &lt; (Q5EJ - 0x02)) {
+			Q4Y5 = Q4Y5 + Q5ZE + &quot;, &quot;;
+		}
+	}
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">6</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 3</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits sk_table;</span>
+<span><span class="ln">   2</span>  </span>
+<span class="hit-line"><span class="ln">   3</span>  function void Q557(string Q4Y5, list Q4YF) {</span>
+<span><span class="ln">   4</span>  	int count;</span>
+<span><span class="ln">   5</span>  	int Q5EJ = numInList(Q4YF);</span>
+<span><span class="ln">   6</span>  	for (count = 0x00; count &lt; Q5EJ; count++) {</span>
+<span><span class="ln">   7</span>  		string Q5ZE = Q4YF[count];</span>
+<span><span class="ln">   8</span>  		if (count == (Q5EJ - 0x01)) {</span>
+<span><span class="ln">   9</span>  			Q4Y5 = Q4Y5 + Q5ZE;</span>
+<span><span class="ln">  10</span>  		}</span>
+<span><span class="ln">  11</span>  		if (count == (Q5EJ - 0x02)) {</span>
+<span><span class="ln">  12</span>  			Q4Y5 = Q4Y5 + Q5ZE + &quot; and &quot;;</span>
+<span><span class="ln">  13</span>  		}</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 84</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  74</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x01, Q5RT);</span>
+<span><span class="ln">  75</span>  	removeSpecificItem(Q5RT, &quot;spookiness&quot;);</span>
+<span><span class="ln">  76</span>  	int Q5EP = numInList(Q5RT);</span>
+<span><span class="ln">  77</span>  	for (count = 0x00; count &lt; Q5EP; count++) {</span>
+<span><span class="ln">  78</span>  		Q4YK = Q5RT[count];</span>
+<span><span class="ln">  79</span>  		Q5UH = getResourceName(Q4YK, 0x01);</span>
+<span><span class="ln">  80</span>  		setItem(Q5RT, Q5UH, count);</span>
+<span><span class="ln">  81</span>  	}</span>
+<span><span class="ln">  82</span>  	toUpper(name, 0x00, 0x01);</span>
+<span><span class="ln">  83</span>  	Q4Y5 = name + &quot; lives in &quot;;</span>
+<span class="hit-line"><span class="ln">  84</span>  	Q557(Q4Y5, Q5RT);</span>
+<span><span class="ln">  85</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x00, Q4Q7);</span>
+<span><span class="ln">  86</span>  	removeSpecificItem(Q4Q7, &quot;spookiness&quot;);</span>
+<span><span class="ln">  87</span>  	removeSpecificItem(Q4Q7, &quot;jungle&quot;);</span>
+<span><span class="ln">  88</span>  	int Q5EK = numInList(Q4Q7);</span>
+<span><span class="ln">  89</span>  	for (count = 0x00; count &lt; Q5EK; count++) {</span>
+<span><span class="ln">  90</span>  		Q4YK = Q4Q7[count];</span>
+<span><span class="ln">  91</span>  		Q5UH = getResourceName(Q4YK, 0x00);</span>
+<span><span class="ln">  92</span>  		setItem(Q4Q7, Q5UH, count);</span>
+<span><span class="ln">  93</span>  	}</span>
+<span><span class="ln">  94</span>  	Q4Y5 = Q4Y5 + &quot; and eats &quot;;</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 95</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  85</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x00, Q4Q7);</span>
+<span><span class="ln">  86</span>  	removeSpecificItem(Q4Q7, &quot;spookiness&quot;);</span>
+<span><span class="ln">  87</span>  	removeSpecificItem(Q4Q7, &quot;jungle&quot;);</span>
+<span><span class="ln">  88</span>  	int Q5EK = numInList(Q4Q7);</span>
+<span><span class="ln">  89</span>  	for (count = 0x00; count &lt; Q5EK; count++) {</span>
+<span><span class="ln">  90</span>  		Q4YK = Q4Q7[count];</span>
+<span><span class="ln">  91</span>  		Q5UH = getResourceName(Q4YK, 0x00);</span>
+<span><span class="ln">  92</span>  		setItem(Q4Q7, Q5UH, count);</span>
+<span><span class="ln">  93</span>  	}</span>
+<span><span class="ln">  94</span>  	Q4Y5 = Q4Y5 + &quot; and eats &quot;;</span>
+<span class="hit-line"><span class="ln">  95</span>  	Q557(Q4Y5, Q4Q7);</span>
+<span><span class="ln">  96</span>  	Q4Y5 = Q4Y5 + &quot;.  &quot;;</span>
+<span><span class="ln">  97</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x03, Q5KP);</span>
+<span><span class="ln">  98</span>  	removeSpecificItem(Q5KP, &quot;carnivoremeat&quot;);</span>
+<span><span class="ln">  99</span>  	removeSpecificItem(Q5KP, &quot;meat&quot;);</span>
+<span><span class="ln"> 100</span>  	removeSpecificItem(Q5KP, &quot;spookiness&quot;);</span>
+<span><span class="ln"> 101</span>  	removeSpecificItem(Q5KP, &quot;good&quot;);</span>
+<span><span class="ln"> 102</span>  	removeSpecificItem(Q5KP, &quot;neutral&quot;);</span>
+<span><span class="ln"> 103</span>  	removeSpecificItem(Q5KP, &quot;evil&quot;);</span>
+<span><span class="ln"> 104</span>  	removeSpecificItem(Q5KP, &quot;orccamp&quot;);</span>
+<span><span class="ln"> 105</span>  	removeSpecificItem(Q5KP, &quot;magic&quot;);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 123</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 113</span>  		if (Q5UH == &quot;ridable&quot;) {</span>
+<span><span class="ln"> 114</span>  			Q5UH = &quot;ability to carry&quot;;</span>
+<span><span class="ln"> 115</span>  		}</span>
+<span><span class="ln"> 116</span>  		if (Q5UH == &quot;leather&quot;) {</span>
+<span><span class="ln"> 117</span>  			Q5UH = &quot;hide&quot;);</span>
+<span><span class="ln"> 118</span>  		}</span>
+<span><span class="ln"> 119</span>  		setItem(Q5KP, Q5UH, count);</span>
+<span><span class="ln"> 120</span>  	}</span>
+<span><span class="ln"> 121</span>  	if (Q5EM &gt; 0x00) {</span>
+<span><span class="ln"> 122</span>  		Q4Y5 = Q4Y5 + &quot;They are sometimes used for their &quot;;</span>
+<span class="hit-line"><span class="ln"> 123</span>  		Q557(Q4Y5, Q5KP);</span>
+<span><span class="ln"> 124</span>  		Q4Y5 = Q4Y5 + &quot;.  &quot;;</span>
+<span><span class="ln"> 125</span>  	}</span>
+<span><span class="ln"> 126</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x02, Q4HM);</span>
+<span><span class="ln"> 127</span>  	int Q5EI = numInList(Q4HM);</span>
+<span><span class="ln"> 128</span>  	for (count = 0x00; count &lt; Q5EI; count++) {</span>
+<span><span class="ln"> 129</span>  		Q4YK = Q4HM[count];</span>
+<span><span class="ln"> 130</span>  		Q5UH = getResourceName(Q4YK, 0x02);</span>
+<span><span class="ln"> 131</span>  		setItem(Q5KP, Q5UH, count);</span>
+<span><span class="ln"> 132</span>  	}</span>
+<span><span class="ln"> 133</span>  	for (count = 0x00; count &lt; Q5EI; count++) {</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 159</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 149</span>  			if (Q5N3 == &quot;self&quot;) {</span>
+<span><span class="ln"> 150</span>  				appendToList(Q5LT, &quot;others of their kind&quot;);</span>
+<span><span class="ln"> 151</span>  			} else {</span>
+<span><span class="ln"> 152</span>  				appendToList(Q5LT, Q5N3);</span>
+<span><span class="ln"> 153</span>  			}</span>
+<span><span class="ln"> 154</span>  		}</span>
+<span><span class="ln"> 155</span>  	}</span>
+<span><span class="ln"> 156</span>  	int Q5EO = numInList(Q5LT);</span>
+<span><span class="ln"> 157</span>  	if (Q5EO &gt; 0x00) {</span>
+<span><span class="ln"> 158</span>  		Q4Y5 = Q4Y5 + &quot;They are usually found near &quot;;</span>
+<span class="hit-line"><span class="ln"> 159</span>  		Q557(Q4Y5, Q5LT);</span>
+<span><span class="ln"> 160</span>  	}</span>
+<span><span class="ln"> 161</span>  	int Q5EH = numInList(Q47D);</span>
+<span><span class="ln"> 162</span>  	if (Q5EH &gt; 0x00) {</span>
+<span><span class="ln"> 163</span>  		if (Q5EO &gt; 0x00) {</span>
+<span><span class="ln"> 164</span>  			Q4Y5 = Q4Y5 + &quot; but they will tend to avoid &quot;;</span>
+<span><span class="ln"> 165</span>  		} else {</span>
+<span><span class="ln"> 166</span>  			Q4Y5 = Q4Y5 + &quot;They will avoid &quot;;</span>
+<span><span class="ln"> 167</span>  		}</span>
+<span><span class="ln"> 168</span>  		Q557(Q4Y5, Q47D);</span>
+<span><span class="ln"> 169</span>  	}</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 168</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 158</span>  		Q4Y5 = Q4Y5 + &quot;They are usually found near &quot;;</span>
+<span><span class="ln"> 159</span>  		Q557(Q4Y5, Q5LT);</span>
+<span><span class="ln"> 160</span>  	}</span>
+<span><span class="ln"> 161</span>  	int Q5EH = numInList(Q47D);</span>
+<span><span class="ln"> 162</span>  	if (Q5EH &gt; 0x00) {</span>
+<span><span class="ln"> 163</span>  		if (Q5EO &gt; 0x00) {</span>
+<span><span class="ln"> 164</span>  			Q4Y5 = Q4Y5 + &quot; but they will tend to avoid &quot;;</span>
+<span><span class="ln"> 165</span>  		} else {</span>
+<span><span class="ln"> 166</span>  			Q4Y5 = Q4Y5 + &quot;They will avoid &quot;;</span>
+<span><span class="ln"> 167</span>  		}</span>
+<span class="hit-line"><span class="ln"> 168</span>  		Q557(Q4Y5, Q47D);</span>
+<span><span class="ln"> 169</span>  	}</span>
+<span><span class="ln"> 170</span>  	string Q4XH;</span>
+<span><span class="ln"> 171</span>  	int Q614 = getHungerLevel(usedon);</span>
+<span><span class="ln"> 172</span>  	if (!hasHome(usedon)) {</span>
+<span><span class="ln"> 173</span>  		Q4Y5 = Q4Y5 + &quot;This one has the worn-down look of a creature that lacks a lair or home to call its own. &quot;;</span>
+<span><span class="ln"> 174</span>  	} else {</span>
+<span><span class="ln"> 175</span>  		int Q4IJ = getDistanceInTiles(getHome(usedon), getLocation(usedon));</span>
+<span><span class="ln"> 176</span>  		if (Q4IJ &lt; 0x10) {</span>
+<span><span class="ln"> 177</span>  			Q4Y5 = Q4Y5 + &quot;This appears to be its home. &quot;;</span>
+<span><span class="ln"> 178</span>  		} else {</span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q557</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">appendListAsNaturalSentence</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_5_Q557"
+          data-q="Q557"
+          data-proposed="appendListAsNaturalSentence"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4Y5</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">output</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_5_Q4Y5"
+          data-q="Q4Y5"
+          data-proposed="output"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4YF</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">items</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_5_Q4YF"
+          data-q="Q4YF"
+          data-proposed="items"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q5EJ</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">itemCount</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_5_Q5EJ"
+          data-q="Q5EJ"
+          data-proposed="itemCount"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q5ZE</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">currentItem</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_5_Q5ZE"
+          data-q="Q5ZE"
+          data-proposed="currentItem"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-6">
+  <div class="entry-header">
+    <span class="entry-num">#7</span>
+    <span class="entry-script">badmessage.m</span>
+    <span class="entry-qname"><code>Q42L</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>clearBadPersonFlag</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q42L(obj it) {
+	if (hasObjVar(it, &quot;badPerson&quot;)) {
+		removeObjVar(it, &quot;badPerson&quot;);
+	}
+	detachScript(it, &quot;badmessage&quot;);
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">5</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 3</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits globals;</span>
+<span><span class="ln">   2</span>  </span>
+<span class="hit-line"><span class="ln">   3</span>  function void Q42L(obj it) {</span>
+<span><span class="ln">   4</span>  	if (hasObjVar(it, &quot;badPerson&quot;)) {</span>
+<span><span class="ln">   5</span>  		removeObjVar(it, &quot;badPerson&quot;);</span>
+<span><span class="ln">   6</span>  	}</span>
+<span><span class="ln">   7</span>  	detachScript(it, &quot;badmessage&quot;);</span>
+<span><span class="ln">   8</span>  	return();</span>
+<span><span class="ln">   9</span>  }</span>
+<span><span class="ln">  10</span>  </span>
+<span><span class="ln">  11</span>  trigger callback(0x87) {</span>
+<span><span class="ln">  12</span>  	obj Q68S = NULL();</span>
+<span><span class="ln">  13</span>  	if (hasObjVar(this, &quot;badPerson&quot;)) {</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 18</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   8</span>  	return();</span>
+<span><span class="ln">   9</span>  }</span>
+<span><span class="ln">  10</span>  </span>
+<span><span class="ln">  11</span>  trigger callback(0x87) {</span>
+<span><span class="ln">  12</span>  	obj Q68S = NULL();</span>
+<span><span class="ln">  13</span>  	if (hasObjVar(this, &quot;badPerson&quot;)) {</span>
+<span><span class="ln">  14</span>  		systemMessage(this, &quot;What message do you wish to send to the player?&quot;);</span>
+<span><span class="ln">  15</span>  		textEntry(this, this, 0x19, 0x00, &quot;&quot;);</span>
+<span><span class="ln">  16</span>  		callback(this, 0x5A, 0x7B);</span>
+<span><span class="ln">  17</span>  	} else {</span>
+<span class="hit-line"><span class="ln">  18</span>  		Q42L(this);</span>
+<span><span class="ln">  19</span>  	}</span>
+<span><span class="ln">  20</span>  	return(0x01);</span>
+<span><span class="ln">  21</span>  }</span>
+<span><span class="ln">  22</span>  </span>
+<span><span class="ln">  23</span>  trigger creation {</span>
+<span><span class="ln">  24</span>  	shortcallback(this, 0x00, 0x87);</span>
+<span><span class="ln">  25</span>  	return(0x01);</span>
+<span><span class="ln">  26</span>  }</span>
+<span><span class="ln">  27</span>  </span>
+<span><span class="ln">  28</span>  trigger textentry(0x19) {</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 31</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  21</span>  }</span>
+<span><span class="ln">  22</span>  </span>
+<span><span class="ln">  23</span>  trigger creation {</span>
+<span><span class="ln">  24</span>  	shortcallback(this, 0x00, 0x87);</span>
+<span><span class="ln">  25</span>  	return(0x01);</span>
+<span><span class="ln">  26</span>  }</span>
+<span><span class="ln">  27</span>  </span>
+<span><span class="ln">  28</span>  trigger textentry(0x19) {</span>
+<span><span class="ln">  29</span>  	removeCallback(this, 0x7B);</span>
+<span><span class="ln">  30</span>  	if ((button == 0x00) || (text == &quot;&quot;) || (sender != this)) {</span>
+<span class="hit-line"><span class="ln">  31</span>  		Q42L(this);</span>
+<span><span class="ln">  32</span>  		return(0x00);</span>
+<span><span class="ln">  33</span>  	}</span>
+<span><span class="ln">  34</span>  	obj Q5HY = getObjVar(this, &quot;badPerson&quot;);</span>
+<span><span class="ln">  35</span>  	string Q4DW = &quot;dc tell &quot;;</span>
+<span><span class="ln">  36</span>  	concat(Q4DW, objToStr(Q5HY));</span>
+<span><span class="ln">  37</span>  	concat(Q4DW, &quot; GM &quot;);</span>
+<span><span class="ln">  38</span>  	concat(Q4DW, text);</span>
+<span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
+<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
+<span><span class="ln">  41</span>  	concat(Q4TU, text);</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 43</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  33</span>  	}</span>
+<span><span class="ln">  34</span>  	obj Q5HY = getObjVar(this, &quot;badPerson&quot;);</span>
+<span><span class="ln">  35</span>  	string Q4DW = &quot;dc tell &quot;;</span>
+<span><span class="ln">  36</span>  	concat(Q4DW, objToStr(Q5HY));</span>
+<span><span class="ln">  37</span>  	concat(Q4DW, &quot; GM &quot;);</span>
+<span><span class="ln">  38</span>  	concat(Q4DW, text);</span>
+<span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
+<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
+<span><span class="ln">  41</span>  	concat(Q4TU, text);</span>
+<span><span class="ln">  42</span>  	systemMessage(this, Q4TU);</span>
+<span class="hit-line"><span class="ln">  43</span>  	Q42L(this);</span>
+<span><span class="ln">  44</span>  	return(0x01);</span>
+<span><span class="ln">  45</span>  }</span>
+<span><span class="ln">  46</span>  </span>
+<span><span class="ln">  47</span>  trigger callback(0x7B) {</span>
+<span><span class="ln">  48</span>  	systemMessage(this, &quot;Text entry timed out&quot;);</span>
+<span><span class="ln">  49</span>  	Q42L(this);</span>
+<span><span class="ln">  50</span>  	return(0x01);</span>
+<span><span class="ln">  51</span>  }</span>
+<span><span class="ln">  52</span>  </span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 49</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
+<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
+<span><span class="ln">  41</span>  	concat(Q4TU, text);</span>
+<span><span class="ln">  42</span>  	systemMessage(this, Q4TU);</span>
+<span><span class="ln">  43</span>  	Q42L(this);</span>
+<span><span class="ln">  44</span>  	return(0x01);</span>
+<span><span class="ln">  45</span>  }</span>
+<span><span class="ln">  46</span>  </span>
+<span><span class="ln">  47</span>  trigger callback(0x7B) {</span>
+<span><span class="ln">  48</span>  	systemMessage(this, &quot;Text entry timed out&quot;);</span>
+<span class="hit-line"><span class="ln">  49</span>  	Q42L(this);</span>
+<span><span class="ln">  50</span>  	return(0x01);</span>
+<span><span class="ln">  51</span>  }</span>
+<span><span class="ln">  52</span>  </span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q42L</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">clearBadPersonFlag</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_6_Q42L"
+          data-q="Q42L"
+          data-proposed="clearBadPersonFlag"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-7">
+  <div class="entry-header">
+    <span class="entry-num">#8</span>
+    <span class="entry-script">beggingpathfind.m</span>
+    <span class="entry-qname"><code>Q4IX</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>giveBeggingGold</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q4IX(obj beggar, obj victim) {
+	removeObjVar(this, &quot;beggingVictim&quot;);
+	removeObjVar(this, &quot;beggingBeggar&quot;);
+	int Q45Y = getMoney(victim) / 0x0A;
+	if (Q45Y &gt; 0x0A) {
+		Q45Y = 0x0A;
+	}
+	if (!getCompileFlag(0x01)) {
+		Q45Y = Q45Y + (getNotoriety(beggar) / 0x0A);
+	} else {
+		int mod = Q45Y + getAdjKarma(beggar) / 0x07D0;
+		Q45Y = Q45Y + mod;
+	}
+	if (Q45Y &lt; 0x01) {
+		bark(victim, &quot;Thou dost not look trustworthy... no gold for thee today!&quot;);
+		return();
+	}
+	if (Q45Y &gt; getMoney(victim)) {
+		bark(victim, &quot;I have not enough money to give thee any!&quot;);
+		return();
+	}
+	obj Q606 = transferGenericToContainer(this, victim, 0x0EED, Q45Y);
+	if (Q606 == NULL()) {
+		bark(victim, &quot;I have not enough money to give thee any!&quot;);
+		return();
+	}
+	obj Q4Q1 = giveItem(beggar, Q606);
+	if (Q4Q1 == NULL()) {
+		bark(victim, &quot;I have not enough money to give thee any!&quot;);
+		return();
+	}
+	string Q496 = &quot;Here, have &quot;);
+	string Q463 = Q45Y;
+	concat(Q496, Q463);
+	concat(Q496, &quot; gold coin&quot;);
+	if (Q45Y &gt; 0x01) {
+		concat(Q496, &quot;s.&quot;);
+	} else {
+		concat(Q496, &quot;.&quot;);
+	}
+	toUpper(Q496, 0x00, 0x01);
+	bark(beggar, Q496);
+	if (Q4Q1 == NULL()) {
+		int bar = teleport(Q606, getLocation(beggar));
+	}
+	detachScript(this, &quot;beggingpathfind&quot;);
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">3</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 13</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   3</span>  trigger creation {</span>
+<span><span class="ln">   4</span>  </span>
+<span><span class="ln">   5</span>  member obj victim = getObjVar(this, &quot;beggingVictim&quot;);</span>
+<span><span class="ln">   6</span>  	removeObjVar(this, &quot;beggingVictim&quot;);</span>
+<span><span class="ln">   7</span>  </span>
+<span><span class="ln">   8</span>  member obj beggar = getObjVar(this, &quot;beggingBeggar&quot;);</span>
+<span><span class="ln">   9</span>  	removeObjVar(this, &quot;beggingBeggar&quot;);</span>
+<span><span class="ln">  10</span>  	return(0x00);</span>
+<span><span class="ln">  11</span>  }</span>
+<span><span class="ln">  12</span>  </span>
+<span class="hit-line"><span class="ln">  13</span>  function void Q4IX(obj beggar, obj victim) {</span>
+<span><span class="ln">  14</span>  	removeObjVar(this, &quot;beggingVictim&quot;);</span>
+<span><span class="ln">  15</span>  	removeObjVar(this, &quot;beggingBeggar&quot;);</span>
+<span><span class="ln">  16</span>  	int Q45Y = getMoney(victim) / 0x0A;</span>
+<span><span class="ln">  17</span>  	if (Q45Y &gt; 0x0A) {</span>
+<span><span class="ln">  18</span>  		Q45Y = 0x0A;</span>
+<span><span class="ln">  19</span>  	}</span>
+<span><span class="ln">  20</span>  	if (!getCompileFlag(0x01)) {</span>
+<span><span class="ln">  21</span>  		Q45Y = Q45Y + (getNotoriety(beggar) / 0x0A);</span>
+<span><span class="ln">  22</span>  	} else {</span>
+<span><span class="ln">  23</span>  		int mod = Q45Y + getAdjKarma(beggar) / 0x07D0;</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 64</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  54</span>  	bark(beggar, Q496);</span>
+<span><span class="ln">  55</span>  	if (Q4Q1 == NULL()) {</span>
+<span><span class="ln">  56</span>  		int bar = teleport(Q606, getLocation(beggar));</span>
+<span><span class="ln">  57</span>  	}</span>
+<span><span class="ln">  58</span>  	detachScript(this, &quot;beggingpathfind&quot;);</span>
+<span><span class="ln">  59</span>  	return();</span>
+<span><span class="ln">  60</span>  }</span>
+<span><span class="ln">  61</span>  </span>
+<span><span class="ln">  62</span>  trigger pathfound(0x12) {</span>
+<span><span class="ln">  63</span>  	bark(this, &quot;Let me see...&quot;);</span>
+<span class="hit-line"><span class="ln">  64</span>  	Q4IX(this, victim);</span>
+<span><span class="ln">  65</span>  	return(0x00);</span>
+<span><span class="ln">  66</span>  }</span>
+<span><span class="ln">  67</span>  </span>
+<span><span class="ln">  68</span>  trigger pathnotfound(0x12) {</span>
+<span><span class="ln">  69</span>  	bark(this, &quot;I dare not approach thee too closely, lest others think me an easy mark...&quot;);</span>
+<span><span class="ln">  70</span>  	Q4IX(this, victim);</span>
+<span><span class="ln">  71</span>  	return(0x00);</span>
+<span><span class="ln">  72</span>  }</span>
+<span><span class="ln">  73</span>  </span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 70</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  60</span>  }</span>
+<span><span class="ln">  61</span>  </span>
+<span><span class="ln">  62</span>  trigger pathfound(0x12) {</span>
+<span><span class="ln">  63</span>  	bark(this, &quot;Let me see...&quot;);</span>
+<span><span class="ln">  64</span>  	Q4IX(this, victim);</span>
+<span><span class="ln">  65</span>  	return(0x00);</span>
+<span><span class="ln">  66</span>  }</span>
+<span><span class="ln">  67</span>  </span>
+<span><span class="ln">  68</span>  trigger pathnotfound(0x12) {</span>
+<span><span class="ln">  69</span>  	bark(this, &quot;I dare not approach thee too closely, lest others think me an easy mark...&quot;);</span>
+<span class="hit-line"><span class="ln">  70</span>  	Q4IX(this, victim);</span>
+<span><span class="ln">  71</span>  	return(0x00);</span>
+<span><span class="ln">  72</span>  }</span>
+<span><span class="ln">  73</span>  </span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q4IX</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">giveBeggingGold</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q4IX"
+          data-q="Q4IX"
+          data-proposed="giveBeggingGold"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q45Y</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">goldAmount</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q45Y"
+          data-q="Q45Y"
+          data-proposed="goldAmount"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q606</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">transferredGoldItem</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q606"
+          data-q="Q606"
+          data-proposed="transferredGoldItem"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4Q1</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">givenItem</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q4Q1"
+          data-q="Q4Q1"
+          data-proposed="givenItem"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q496</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">barkMessage</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q496"
+          data-q="Q496"
+          data-proposed="barkMessage"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q463</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">goldAmountStr</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_7_Q463"
+          data-q="Q463"
+          data-proposed="goldAmountStr"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-8">
+  <div class="entry-header">
+    <span class="entry-num">#9</span>
+    <span class="entry-script">birdi.m</span>
+    <span class="entry-qname"><code>Q4IY</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>useOnTarget</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q4IY(obj user, obj usedon) {
+	int Q4NC;
+	loc Q4VS = getLocation(user);
+	loc there = getLocation(usedon);
+	faceHere(user, getDirectionInternal(Q4VS, there));
+	if (hasObjVar(this, &quot;magicItemModifier&quot;)) {
+		int Q52W = getObjVar(this, &quot;magicItemModifier&quot;);
+		Q4NC = 0x06 * Q52W;
+	} else {
+		Q4NC = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));
+	}
+	sfx(there, 0x01E9, 0x00);
+	openGump(usedon, 0x1392);
+	attachScript(usedon, &quot;rembirdi&quot;);
+	callback(usedon, Q4NC, 0x2B);
+	int Q47S = getObjType(this);
+	callback(this, 0x00, 0x48);
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">3</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">birdi.m</span> <span class="cs-line">line 3</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits spelskil;</span>
+<span><span class="ln">   2</span>  </span>
+<span class="hit-line"><span class="ln">   3</span>  function void Q4IY(obj user, obj usedon) {</span>
+<span><span class="ln">   4</span>  	int Q4NC;</span>
+<span><span class="ln">   5</span>  	loc Q4VS = getLocation(user);</span>
+<span><span class="ln">   6</span>  	loc there = getLocation(usedon);</span>
+<span><span class="ln">   7</span>  	faceHere(user, getDirectionInternal(Q4VS, there));</span>
+<span><span class="ln">   8</span>  	if (hasObjVar(this, &quot;magicItemModifier&quot;)) {</span>
+<span><span class="ln">   9</span>  		int Q52W = getObjVar(this, &quot;magicItemModifier&quot;);</span>
+<span><span class="ln">  10</span>  		Q4NC = 0x06 * Q52W;</span>
+<span><span class="ln">  11</span>  	} else {</span>
+<span><span class="ln">  12</span>  		Q4NC = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));</span>
+<span><span class="ln">  13</span>  	}</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">birdi.m</span> <span class="cs-line">line 37</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  27</span>  </span>
+<span><span class="ln">  28</span>  trigger targetobj {</span>
+<span><span class="ln">  29</span>  	if (usedon == NULL()) {</span>
+<span><span class="ln">  30</span>  		return(0x00);</span>
+<span><span class="ln">  31</span>  	}</span>
+<span><span class="ln">  32</span>  	if (Q5UM(user, usedon, 0x0C)) {</span>
+<span><span class="ln">  33</span>  		if (!Q5YC(user, this)) {</span>
+<span><span class="ln">  34</span>  			return(0x00);</span>
+<span><span class="ln">  35</span>  		}</span>
+<span><span class="ln">  36</span>  		if (Q4LT(user, getLocation(usedon), this)) {</span>
+<span class="hit-line"><span class="ln">  37</span>  			Q4IY(user, usedon);</span>
+<span><span class="ln">  38</span>  		} else {</span>
+<span><span class="ln">  39</span>  			Q4RD(user);</span>
+<span><span class="ln">  40</span>  		}</span>
+<span><span class="ln">  41</span>  	}</span>
+<span><span class="ln">  42</span>  	return(0x00);</span>
+<span><span class="ln">  43</span>  }</span>
+<span><span class="ln">  44</span>  </span>
+<span><span class="ln">  45</span>  trigger creation {</span>
+<span><span class="ln">  46</span>  	return(0x00);</span>
+<span><span class="ln">  47</span>  }</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">usebirdi.m</span> <span class="cs-line">line 27</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  17</span>  trigger use {</span>
+<span><span class="ln">  18</span>  	int charges = getObjVar(this, &quot;charges&quot;);</span>
+<span><span class="ln">  19</span>  	if (charges &lt;= 0x00) {</span>
+<span><span class="ln">  20</span>  		systemMessage(user, &quot;This magic item is out of charges.&quot;);</span>
+<span><span class="ln">  21</span>  		return(0x00);</span>
+<span><span class="ln">  22</span>  	}</span>
+<span><span class="ln">  23</span>  	if (hasScript(user, &quot;reflctor&quot;)) {</span>
+<span><span class="ln">  24</span>  		doMobAnimation(user, 0x37B9, 0x0A, 0x05, 0x00, 0x00);</span>
+<span><span class="ln">  25</span>  		detachScript(user, &quot;reflctor&quot;);</span>
+<span><span class="ln">  26</span>  	} else {</span>
+<span class="hit-line"><span class="ln">  27</span>  		Q4IY(user, user);</span>
+<span><span class="ln">  28</span>  	}</span>
+<span><span class="ln">  29</span>  	charges = charges - 0x01;</span>
+<span><span class="ln">  30</span>  	setObjVar(this, &quot;charges&quot;, charges);</span>
+<span><span class="ln">  31</span>  	returnResourcesToBank(this, 0x03, &quot;magic&quot;);</span>
+<span><span class="ln">  32</span>  	if (charges &lt;= 0x00) {</span>
+<span><span class="ln">  33</span>  		systemMessage(user, &quot;This magic item is out of charges.&quot;);</span>
+<span><span class="ln">  34</span>  	}</span>
+<span><span class="ln">  35</span>  	return(0x00);</span>
+<span><span class="ln">  36</span>  }</span>
+<span><span class="ln">  37</span>  </span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q4IY</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">useOnTarget</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_8_Q4IY"
+          data-q="Q4IY"
+          data-proposed="useOnTarget"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4NC</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">delayTicks</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_8_Q4NC"
+          data-q="Q4NC"
+          data-proposed="delayTicks"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q4VS</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">userLoc</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_8_Q4VS"
+          data-q="Q4VS"
+          data-proposed="userLoc"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q52W</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">magicModifier</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_8_Q52W"
+          data-q="Q52W"
+          data-proposed="magicModifier"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+<tr class="row-var">
+      <td class="col-q"><code>Q47S</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">itemType</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_8_Q47S"
+          data-q="Q47S"
+          data-proposed="itemType"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-var">variable</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="entry" id="entry-9">
+  <div class="entry-header">
+    <span class="entry-num">#10</span>
+    <span class="entry-script">blackgate.m</span>
+    <span class="entry-qname"><code>Q4DI</code></span>
+    <span class="entry-arrow">→</span>
+    <span class="entry-proposed"><strong>closeGate</strong></span>
+  </div>
+
+  <details class="src-block">
+    <summary>Source</summary>
+    <div class="code-scroll"><pre class="src-pre">function void Q4DI(obj gate) {
+	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x01, 0x00);
+	setType(gate, 0x01);
+	Q66A = 0x00;
+	return();
+}</pre></div>
+  </details>
+
+  
+<div class="callsites-section">
+  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
+  
+<details class="callsite-block">
+  <summary><span class="cs-script">blackgate.m</span> <span class="cs-line">line 19</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   9</span>  member int Q533;</span>
+<span><span class="ln">  10</span>  </span>
+<span><span class="ln">  11</span>  function void Q5GF(obj gate, int it) {</span>
+<span><span class="ln">  12</span>  	setType(gate, 0x01);</span>
+<span><span class="ln">  13</span>  	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x00, 0x00);</span>
+<span><span class="ln">  14</span>  	callback(gate, 0x01, 0x63);</span>
+<span><span class="ln">  15</span>  	callback(gate, 0x04, it);</span>
+<span><span class="ln">  16</span>  	return();</span>
+<span><span class="ln">  17</span>  }</span>
+<span><span class="ln">  18</span>  </span>
+<span class="hit-line"><span class="ln">  19</span>  function void Q4DI(obj gate) {</span>
+<span><span class="ln">  20</span>  	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x01, 0x00);</span>
+<span><span class="ln">  21</span>  	setType(gate, 0x01);</span>
+<span><span class="ln">  22</span>  	Q66A = 0x00;</span>
+<span><span class="ln">  23</span>  	return();</span>
+<span><span class="ln">  24</span>  }</span>
+<span><span class="ln">  25</span>  </span>
+<span><span class="ln">  26</span>  trigger creation {</span>
+<span><span class="ln">  27</span>  	Q66A = 0x00;</span>
+<span><span class="ln">  28</span>  	Q5U4 = 0x00;</span>
+<span><span class="ln">  29</span>  	Q63R = 0x00;</span></pre></div>
+</details>
+
+<details class="callsite-block">
+  <summary><span class="cs-script">blackgate.m</span> <span class="cs-line">line 71</span></summary>
+  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  61</span>  	int find = findGoodSpotNear(there, 0x04, 0x10, 0x01);</span>
+<span><span class="ln">  62</span>  	obj daemon = NULL();</span>
+<span><span class="ln">  63</span>  	if (find) {</span>
+<span><span class="ln">  64</span>  		daemon = createGlobalNPCAt(0x07C5, there, 0x00);</span>
+<span><span class="ln">  65</span>  	}</span>
+<span><span class="ln">  66</span>  	if (daemon != NULL()) {</span>
+<span><span class="ln">  67</span>  		Q63R++;</span>
+<span><span class="ln">  68</span>  		Q5U4++;</span>
+<span><span class="ln">  69</span>  	}</span>
+<span><span class="ln">  70</span>  	if (Q5U4 &gt;= Q533) {</span>
+<span class="hit-line"><span class="ln">  71</span>  		Q4DI(this);</span>
+<span><span class="ln">  72</span>  		int time = random(0x0A, 0x3C);</span>
+<span><span class="ln">  73</span>  		callback(this, time, 0x60);</span>
+<span><span class="ln">  74</span>  		Q5U4 = 0x00;</span>
+<span><span class="ln">  75</span>  	} else {</span>
+<span><span class="ln">  76</span>  		int Q5DO = random(0x01, 0x03);</span>
+<span><span class="ln">  77</span>  		callback(this, Q5DO, 0x61);</span>
+<span><span class="ln">  78</span>  	}</span>
+<span><span class="ln">  79</span>  	return(0x01);</span>
+<span><span class="ln">  80</span>  }</span>
+<span><span class="ln">  81</span>  </span></pre></div>
+</details>
+</div>
+
+  <div class="table-scroll">
+  <table class="renames-table">
+    <thead>
+      <tr>
+        <th>Q-name</th><th></th>
+        <th>Proposed</th>
+        <th>Override</th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-fn">
+      <td class="col-q"><code>Q4DI</code></td>
+      <td class="col-arrow">→</td>
+      <td class="col-proposed"><code class="proposed">closeGate</code></td>
+      <td class="col-custom">
+        <input type="text" class="custom-input" id="rename_9_Q4DI"
+          data-q="Q4DI"
+          data-proposed="closeGate"
+          placeholder="override…"
+          oninput="onCustomInput(this)"
+        />
+      </td>
+      <td class="col-kind"><span class="tag tag-fn">function</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+
+<div id="json-out">
+  <div class="json-modal">
+    <h2>renames-1.json <span style="font-weight:normal;font-size:0.8rem;color:#777">(overrides applied)</span></h2>
+    <pre id="json-pre"></pre>
+    <div class="json-modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('json-out').classList.remove('visible')">Close</button>
+      <button class="btn-primary" onclick="downloadJson()">Download</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const defaultRenames = {
+  "Q45B": "add_door_to_key",
+  "Q4MZ": "door",
+  "Q5Z5": "unlock_list",
+  "Q51N": "key_item_type",
+  "Q51O": "isInKeyList",
+  "Q665": "unlockedDoors",
+  "Q51Q": "toggleLock",
+  "Q50N": "isVowel",
+  "Q4B8": "character",
+  "Q5VP": "consumeReagentAndStartGrinding",
+  "Q5L0": "requiredAmount",
+  "Q557": "appendListAsNaturalSentence",
+  "Q4Y5": "output",
+  "Q4YF": "items",
+  "Q5EJ": "itemCount",
+  "Q5ZE": "currentItem",
+  "Q42L": "clearBadPersonFlag",
+  "Q4IX": "giveBeggingGold",
+  "Q45Y": "goldAmount",
+  "Q606": "transferredGoldItem",
+  "Q4Q1": "givenItem",
+  "Q496": "barkMessage",
+  "Q463": "goldAmountStr",
+  "Q4IY": "useOnTarget",
+  "Q4NC": "delayTicks",
+  "Q4VS": "userLoc",
+  "Q52W": "magicModifier",
+  "Q47S": "itemType",
+  "Q4DI": "closeGate"
+};
+
+// Restore saved overrides from sessionStorage
+document.querySelectorAll('.custom-input').forEach(inp => {
+  const key = 'override:' + inp.dataset.q;
+  const saved = sessionStorage.getItem(key);
+  if (saved) { inp.value = saved; inp.classList.add('has-value'); }
+});
+
+function onCustomInput(inp) {
+  const key = 'override:' + inp.dataset.q;
+  if (inp.value.trim()) {
+    sessionStorage.setItem(key, inp.value.trim());
+    inp.classList.add('has-value');
+  } else {
+    sessionStorage.removeItem(key);
+    inp.classList.remove('has-value');
+  }
+}
+
+function buildRenames() {
+  // Start from proposed, then apply any overrides
+  const out = Object.assign({}, defaultRenames);
+  document.querySelectorAll('.custom-input').forEach(inp => {
+    const val = inp.value.trim();
+    if (val) out[inp.dataset.q] = val;
+  });
+  return out;
+}
+
+function showJson() {
+  document.getElementById('json-pre').textContent = JSON.stringify(buildRenames(), null, 2);
+  document.getElementById('json-out').classList.add('visible');
+}
+
+function downloadJson() {
+  const renames = buildRenames();
+  const overrideCount = document.querySelectorAll('.custom-input.has-value').length;
+  const blob = new Blob([JSON.stringify(renames, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'renames-1.json';
+  a.click();
+  const note = overrideCount > 0 ? ` (${overrideCount} overridden)` : '';
+  showToast('Downloaded renames-1.json — ' + Object.keys(renames).length + ' renames' + note);
+  document.getElementById('json-out').classList.remove('visible');
+}
+
+document.getElementById('json-out').addEventListener('click', e => {
+  if (e.target === document.getElementById('json-out'))
+    document.getElementById('json-out').classList.remove('visible');
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3200);
+}
+</script>
+</body>
+</html>
