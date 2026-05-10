@@ -288,7 +288,14 @@ function renderEntry(entry, idx) {
   const renameRows = Object.entries(entry.renames).map(([qn, proposed]) => {
     const isFn = qn === q;
     const uid = `rename_${idx}_${qn}`;
-    return `<tr class="${isFn ? 'row-fn' : 'row-var'}">
+    return `<tr class="${isFn ? 'row-fn' : 'row-var'}" id="row-${uid}">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-${uid}"
+          data-q="${escHtml(qn)}"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>${escHtml(qn)}</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">${escHtml(proposed)}</code></td>
@@ -325,6 +332,7 @@ function renderEntry(entry, idx) {
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -418,6 +426,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
 .tag { font-size: 0.68rem; padding: 0.1rem 0.38rem; border-radius: 3px; font-weight: bold; text-transform: uppercase; }
 .tag-fn { background: #dbeafe; color: #1e40af; }
 .tag-var { background: #f3f4f6; color: #6b7280; }
+.col-exclude { width: 28px; text-align: center; color: #bbb; font-size: 0.7rem; }
+.exclude-cb { cursor: pointer; width: 14px; height: 14px; accent-color: #e05; }
+tr.excluded { opacity: 0.35; }
+tr.excluded td { text-decoration: line-through; }
+tr.excluded .exclude-cb { opacity: 1; }
+tr.excluded .custom-input { text-decoration: none; }
 
 /* ── Responsive header ── */
 @media (max-width: 640px) {
@@ -472,11 +486,14 @@ ${sections}
 <script>
 const defaultRenames = ${defaultRenamesJson};
 
-// Restore saved overrides from sessionStorage
+// Restore saved state from sessionStorage
 document.querySelectorAll('.custom-input').forEach(inp => {
-  const key = 'override:' + inp.dataset.q;
-  const saved = sessionStorage.getItem(key);
+  const saved = sessionStorage.getItem('override:' + inp.dataset.q);
   if (saved) { inp.value = saved; inp.classList.add('has-value'); }
+});
+document.querySelectorAll('.exclude-cb').forEach(cb => {
+  const excluded = sessionStorage.getItem('exclude:' + cb.dataset.q) === '1';
+  if (excluded) { cb.checked = true; cb.closest('tr').classList.add('excluded'); }
 });
 
 function onCustomInput(inp) {
@@ -490,12 +507,29 @@ function onCustomInput(inp) {
   }
 }
 
+function onExcludeChange(cb) {
+  const row = cb.closest('tr');
+  if (cb.checked) {
+    row.classList.add('excluded');
+    sessionStorage.setItem('exclude:' + cb.dataset.q, '1');
+  } else {
+    row.classList.remove('excluded');
+    sessionStorage.removeItem('exclude:' + cb.dataset.q);
+  }
+}
+
 function buildRenames() {
-  // Start from proposed, then apply any overrides
-  const out = Object.assign({}, defaultRenames);
+  const excluded = new Set(
+    [...document.querySelectorAll('.exclude-cb:checked')].map(cb => cb.dataset.q)
+  );
+  const out = {};
+  for (const [q, name] of Object.entries(defaultRenames)) {
+    if (!excluded.has(q)) out[q] = name;
+  }
+  // Apply overrides (only for non-excluded)
   document.querySelectorAll('.custom-input').forEach(inp => {
     const val = inp.value.trim();
-    if (val) out[inp.dataset.q] = val;
+    if (val && !excluded.has(inp.dataset.q)) out[inp.dataset.q] = val;
   });
   return out;
 }
@@ -508,13 +542,16 @@ function showJson() {
 function downloadJson() {
   const renames = buildRenames();
   const overrideCount = document.querySelectorAll('.custom-input.has-value').length;
+  const excludeCount  = document.querySelectorAll('.exclude-cb:checked').length;
   const blob = new Blob([JSON.stringify(renames, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'renames-1.json';
   a.click();
-  const note = overrideCount > 0 ? \` (\${overrideCount} overridden)\` : '';
-  showToast('Downloaded renames-1.json — ' + Object.keys(renames).length + ' renames' + note);
+  const parts = [];
+  if (overrideCount) parts.push(overrideCount + ' overridden');
+  if (excludeCount)  parts.push(excludeCount + ' excluded');
+  showToast('Downloaded renames-1.json — ' + Object.keys(renames).length + ' renames' + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
   document.getElementById('json-out').classList.remove('visible');
 }
 

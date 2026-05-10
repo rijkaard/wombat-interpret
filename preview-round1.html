@@ -71,6 +71,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
 .tag { font-size: 0.68rem; padding: 0.1rem 0.38rem; border-radius: 3px; font-weight: bold; text-transform: uppercase; }
 .tag-fn { background: #dbeafe; color: #1e40af; }
 .tag-var { background: #f3f4f6; color: #6b7280; }
+.col-exclude { width: 28px; text-align: center; color: #bbb; font-size: 0.7rem; }
+.exclude-cb { cursor: pointer; width: 14px; height: 14px; accent-color: #e05; }
+tr.excluded { opacity: 0.35; }
+tr.excluded td { text-decoration: line-through; }
+tr.excluded .exclude-cb { opacity: 1; }
+tr.excluded .custom-input { text-decoration: none; }
 
 /* ── Responsive header ── */
 @media (max-width: 640px) {
@@ -143,126 +149,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">5</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 3</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits lock_it;</span>
-<span><span class="ln">   2</span>  </span>
-<span class="hit-line"><span class="ln">   3</span>  function int Q45B(obj Q4MZ, obj key) {</span>
-<span><span class="ln">   4</span>  	list Q5Z5;</span>
-<span><span class="ln">   5</span>  	int Q51N = getObjType(key);</span>
-<span><span class="ln">   6</span>  	switch(Q51N) {</span>
-<span><span class="ln">   7</span>  	case 0x100E</span>
-<span><span class="ln">   8</span>  	case 0x100F</span>
-<span><span class="ln">   9</span>  	case 0x1010</span>
-<span><span class="ln">  10</span>  	case 0x1012</span>
-<span><span class="ln">  11</span>  	case 0x1013</span>
-<span><span class="ln">  12</span>  		break;</span>
-<span><span class="ln">  13</span>  	default</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">autokey.m</span> <span class="cs-line">line 32</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  22</span>  		detachScript(this, &quot;autokey&quot;);</span>
-<span><span class="ln">  23</span>  	}</span>
-<span><span class="ln">  24</span>  	return(0x00);</span>
-<span><span class="ln">  25</span>  }</span>
-<span><span class="ln">  26</span>  </span>
-<span><span class="ln">  27</span>  trigger targetobj {</span>
-<span><span class="ln">  28</span>  	if (usedon == NULL()) {</span>
-<span><span class="ln">  29</span>  		return(0x00);</span>
-<span><span class="ln">  30</span>  	}</span>
-<span><span class="ln">  31</span>  	if (isEditing(user)) {</span>
-<span class="hit-line"><span class="ln">  32</span>  		Q45B(usedon, this);</span>
-<span><span class="ln">  33</span>  		bark(this, &quot;Added door to my keylist.&quot;);</span>
-<span><span class="ln">  34</span>  	}</span>
-<span><span class="ln">  35</span>  	return(0x00);</span>
-<span><span class="ln">  36</span>  }</span>
-<span><span class="ln">  37</span>  </span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">housedeed.m</span> <span class="cs-line">line 74</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  64</span>  		return(0x00);</span>
-<span><span class="ln">  65</span>  	}</span>
-<span><span class="ln">  66</span>  	attachScript(key, &quot;key&quot;);</span>
-<span><span class="ln">  67</span>  	list Q5Z5;</span>
-<span><span class="ln">  68</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
-<span><span class="ln">  69</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
-<span><span class="ln">  70</span>  	}</span>
-<span><span class="ln">  71</span>  	int Q55T = numInList(Q5Z5);</span>
-<span><span class="ln">  72</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
-<span><span class="ln">  73</span>  		Q5AB = Q5Z5[Q4EJ];</span>
-<span class="hit-line"><span class="ln">  74</span>  		Q45B(Q5AB, key);</span>
-<span><span class="ln">  75</span>  	}</span>
-<span><span class="ln">  76</span>  	if (Q5AP != NULL()) {</span>
-<span><span class="ln">  77</span>  		Q45B(Q5AP, key);</span>
-<span><span class="ln">  78</span>  	}</span>
-<span><span class="ln">  79</span>  	attachScript(key, &quot;housekey&quot;);</span>
-<span><span class="ln">  80</span>  	return(0x01);</span>
-<span><span class="ln">  81</span>  }</span>
-<span><span class="ln">  82</span>  </span>
-<span><span class="ln">  83</span>  function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {</span>
-<span><span class="ln">  84</span>  	transferAllResources(Q5AO, Q4H5);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">housedeed.m</span> <span class="cs-line">line 77</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  67</span>  	list Q5Z5;</span>
-<span><span class="ln">  68</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
-<span><span class="ln">  69</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
-<span><span class="ln">  70</span>  	}</span>
-<span><span class="ln">  71</span>  	int Q55T = numInList(Q5Z5);</span>
-<span><span class="ln">  72</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
-<span><span class="ln">  73</span>  		Q5AB = Q5Z5[Q4EJ];</span>
-<span><span class="ln">  74</span>  		Q45B(Q5AB, key);</span>
-<span><span class="ln">  75</span>  	}</span>
-<span><span class="ln">  76</span>  	if (Q5AP != NULL()) {</span>
-<span class="hit-line"><span class="ln">  77</span>  		Q45B(Q5AP, key);</span>
-<span><span class="ln">  78</span>  	}</span>
-<span><span class="ln">  79</span>  	attachScript(key, &quot;housekey&quot;);</span>
-<span><span class="ln">  80</span>  	return(0x01);</span>
-<span><span class="ln">  81</span>  }</span>
-<span><span class="ln">  82</span>  </span>
-<span><span class="ln">  83</span>  function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {</span>
-<span><span class="ln">  84</span>  	transferAllResources(Q5AO, Q4H5);</span>
-<span><span class="ln">  85</span>  	Q59B(Q5AO);</span>
-<span><span class="ln">  86</span>  	obj Q5AB = NULL();</span>
-<span><span class="ln">  87</span>  	if (hasObjVar(Q5AO, &quot;myhousedoor&quot;)) {</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">shipdeed.m</span> <span class="cs-line">line 45</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  35</span>  	attachScript(key, &quot;key&quot;);</span>
-<span><span class="ln">  36</span>  	attachScript(key, &quot;shipkey&quot;);</span>
-<span><span class="ln">  37</span>  	list Q5Z5;</span>
-<span><span class="ln">  38</span>  	if (hasObjVar(Q5AO, &quot;myhousedoors&quot;)) {</span>
-<span><span class="ln">  39</span>  		getObjListVar(Q5Z5, Q5AO, &quot;myhousedoors&quot;);</span>
-<span><span class="ln">  40</span>  	}</span>
-<span><span class="ln">  41</span>  	obj Q5AB;</span>
-<span><span class="ln">  42</span>  	int Q55T = numInList(Q5Z5);</span>
-<span><span class="ln">  43</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; Q55T; Q4EJ++) {</span>
-<span><span class="ln">  44</span>  		Q5AB = Q5Z5[Q4EJ];</span>
-<span class="hit-line"><span class="ln">  45</span>  		Q45B(Q5AB, key);</span>
-<span><span class="ln">  46</span>  	}</span>
-<span><span class="ln">  47</span>  	return(0x01);</span>
-<span><span class="ln">  48</span>  }</span>
-<span><span class="ln">  49</span>  </span>
-<span><span class="ln">  50</span>  trigger targetloc {</span>
-<span><span class="ln">  51</span>  	if (!isInMap(place)) {</span>
-<span><span class="ln">  52</span>  		return(0x00);</span>
-<span><span class="ln">  53</span>  	}</span>
-<span><span class="ln">  54</span>  	if (!Q58Z(user, this)) {</span>
-<span><span class="ln">  55</span>  		return(0x00);</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -270,7 +162,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_0_Q45B">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_0_Q45B"
+          data-q="Q45B"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q45B</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">add_door_to_key</code></td>
@@ -284,7 +183,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_0_Q4MZ">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_0_Q4MZ"
+          data-q="Q4MZ"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4MZ</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">door</code></td>
@@ -298,7 +204,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_0_Q5Z5">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_0_Q5Z5"
+          data-q="Q5Z5"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q5Z5</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">unlock_list</code></td>
@@ -312,7 +225,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_0_Q51N">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_0_Q51N"
+          data-q="Q51N"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q51N</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">key_item_type</code></td>
@@ -356,64 +276,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 26</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  16</span>  		break;</span>
-<span><span class="ln">  17</span>  	}</span>
-<span><span class="ln">  18</span>  	if (hasObjVar(key, &quot;whatIUnlock&quot;)) {</span>
-<span><span class="ln">  19</span>  		getObjListVar(Q5Z5, key, &quot;whatIUnlock&quot;);</span>
-<span><span class="ln">  20</span>  	}</span>
-<span><span class="ln">  21</span>  	appendToList(Q5Z5, Q4MZ);</span>
-<span><span class="ln">  22</span>  	setObjVar(key, &quot;whatIUnlock&quot;, Q5Z5);</span>
-<span><span class="ln">  23</span>  	return(0x01);</span>
-<span><span class="ln">  24</span>  }</span>
-<span><span class="ln">  25</span>  </span>
-<span class="hit-line"><span class="ln">  26</span>  function int Q51O(obj key, obj Q4MZ) {</span>
-<span><span class="ln">  27</span>  	if (!hasObjVar(key, &quot;whatIUnlock&quot;)) {</span>
-<span><span class="ln">  28</span>  		return(0x00);</span>
-<span><span class="ln">  29</span>  	}</span>
-<span><span class="ln">  30</span>  	list Q665;</span>
-<span><span class="ln">  31</span>  	getObjListVar(Q665, key, &quot;whatIUnlock&quot;);</span>
-<span><span class="ln">  32</span>  	if (isInList(Q665, Q4MZ)) {</span>
-<span><span class="ln">  33</span>  		return(0x01);</span>
-<span><span class="ln">  34</span>  	}</span>
-<span><span class="ln">  35</span>  	return(0x00);</span>
-<span><span class="ln">  36</span>  }</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">keyring.m</span> <span class="cs-line">line 72</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  62</span>  	systemMessage(user, &quot;You open the keyring.&quot;);</span>
-<span><span class="ln">  63</span>  	return(0x01);</span>
-<span><span class="ln">  64</span>  }</span>
-<span><span class="ln">  65</span>  </span>
-<span><span class="ln">  66</span>  function int Q51U(obj Q5NV, obj user, obj usedon) {</span>
-<span><span class="ln">  67</span>  	list Q51V;</span>
-<span><span class="ln">  68</span>  	getContents(Q51V, Q5NV);</span>
-<span><span class="ln">  69</span>  	int num = numInList(Q51V);</span>
-<span><span class="ln">  70</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; num; Q4EJ++) {</span>
-<span><span class="ln">  71</span>  		obj Q51R = Q51V[Q4EJ];</span>
-<span class="hit-line"><span class="ln">  72</span>  		if (Q51O(Q51R, usedon)) {</span>
-<span><span class="ln">  73</span>  			if (Q51Q(Q51R, usedon)) {</span>
-<span><span class="ln">  74</span>  				barkTo(usedon, user, &quot;You lock &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  75</span>  			} else {</span>
-<span><span class="ln">  76</span>  				barkTo(usedon, user, &quot;You unlock &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  77</span>  			}</span>
-<span><span class="ln">  78</span>  			return(0x01);</span>
-<span><span class="ln">  79</span>  		}</span>
-<span><span class="ln">  80</span>  	}</span>
-<span><span class="ln">  81</span>  	barkTo(usedon, user, &quot;You do not have a key for &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  82</span>  	return(0x01);</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -421,7 +289,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_1_Q51O">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_1_Q51O"
+          data-q="Q51O"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q51O</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">isInKeyList</code></td>
@@ -435,7 +310,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_1_Q4MZ">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_1_Q4MZ"
+          data-q="Q4MZ"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4MZ</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">door</code></td>
@@ -449,7 +331,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_1_Q665">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_1_Q665"
+          data-q="Q665"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q665</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">unlockedDoors</code></td>
@@ -491,63 +380,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">add_door_to_key.m</span> <span class="cs-line">line 38</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  28</span>  		return(0x00);</span>
-<span><span class="ln">  29</span>  	}</span>
-<span><span class="ln">  30</span>  	list Q665;</span>
-<span><span class="ln">  31</span>  	getObjListVar(Q665, key, &quot;whatIUnlock&quot;);</span>
-<span><span class="ln">  32</span>  	if (isInList(Q665, Q4MZ)) {</span>
-<span><span class="ln">  33</span>  		return(0x01);</span>
-<span><span class="ln">  34</span>  	}</span>
-<span><span class="ln">  35</span>  	return(0x00);</span>
-<span><span class="ln">  36</span>  }</span>
-<span><span class="ln">  37</span>  </span>
-<span class="hit-line"><span class="ln">  38</span>  function int Q51Q(obj key, obj Q4MZ) {</span>
-<span><span class="ln">  39</span>  	if (!hasObjVar(Q4MZ, &quot;isLocked&quot;)) {</span>
-<span><span class="ln">  40</span>  		int one = getObjVar(Q4MZ, &quot;lockLevel&quot;);</span>
-<span><span class="ln">  41</span>  		setObjVar(Q4MZ, &quot;isLocked&quot;, one);</span>
-<span><span class="ln">  42</span>  		return(0x01);</span>
-<span><span class="ln">  43</span>  	}</span>
-<span><span class="ln">  44</span>  	removeObjVar(Q4MZ, &quot;isLocked&quot;);</span>
-<span><span class="ln">  45</span>  	return(0x00);</span>
-<span><span class="ln">  46</span>  }</span>
-<span><span class="ln">  47</span>  </span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">keyring.m</span> <span class="cs-line">line 73</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  63</span>  	return(0x01);</span>
-<span><span class="ln">  64</span>  }</span>
-<span><span class="ln">  65</span>  </span>
-<span><span class="ln">  66</span>  function int Q51U(obj Q5NV, obj user, obj usedon) {</span>
-<span><span class="ln">  67</span>  	list Q51V;</span>
-<span><span class="ln">  68</span>  	getContents(Q51V, Q5NV);</span>
-<span><span class="ln">  69</span>  	int num = numInList(Q51V);</span>
-<span><span class="ln">  70</span>  	for (int Q4EJ = 0x00; Q4EJ &lt; num; Q4EJ++) {</span>
-<span><span class="ln">  71</span>  		obj Q51R = Q51V[Q4EJ];</span>
-<span><span class="ln">  72</span>  		if (Q51O(Q51R, usedon)) {</span>
-<span class="hit-line"><span class="ln">  73</span>  			if (Q51Q(Q51R, usedon)) {</span>
-<span><span class="ln">  74</span>  				barkTo(usedon, user, &quot;You lock &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  75</span>  			} else {</span>
-<span><span class="ln">  76</span>  				barkTo(usedon, user, &quot;You unlock &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  77</span>  			}</span>
-<span><span class="ln">  78</span>  			return(0x01);</span>
-<span><span class="ln">  79</span>  		}</span>
-<span><span class="ln">  80</span>  	}</span>
-<span><span class="ln">  81</span>  	barkTo(usedon, user, &quot;You do not have a key for &quot; + getName(usedon) + &quot;.&quot;);</span>
-<span><span class="ln">  82</span>  	return(0x01);</span>
-<span><span class="ln">  83</span>  }</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -555,7 +393,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_2_Q51Q">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_2_Q51Q"
+          data-q="Q51Q"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q51Q</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">toggleLock</code></td>
@@ -569,7 +414,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_2_Q4MZ">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_2_Q4MZ"
+          data-q="Q4MZ"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4MZ</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">door</code></td>
@@ -608,64 +460,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 13</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   3</span>  member list Q5K3;</span>
-<span><span class="ln">   4</span>  </span>
-<span><span class="ln">   5</span>  member list Q5JY;</span>
-<span><span class="ln">   6</span>  </span>
-<span><span class="ln">   7</span>  member int Q5LP;</span>
-<span><span class="ln">   8</span>  </span>
-<span><span class="ln">   9</span>  member int Q4R3;</span>
-<span><span class="ln">  10</span>  </span>
-<span><span class="ln">  11</span>  member obj Q4FQ;</span>
-<span><span class="ln">  12</span>  </span>
-<span class="hit-line"><span class="ln">  13</span>  function int Q50N(string Q4B8) {</span>
-<span><span class="ln">  14</span>  	if ((Q4B8 == &quot;a&quot;) || (Q4B8 == &quot;A&quot;) || (Q4B8 == &quot;e&quot;) || (Q4B8 == &quot;E&quot;) || (Q4B8 == &quot;i&quot;) || (Q4B8 == &quot;I&quot;) || (Q4B8 == &quot;o&quot;) || (Q4B8 == &quot;O&quot;) || (Q4B8 == &quot;u&quot;) || (Q4B8 == &quot;U&quot;)) {</span>
-<span><span class="ln">  15</span>  		return(0x01);</span>
-<span><span class="ln">  16</span>  	}</span>
-<span><span class="ln">  17</span>  	return(0x00);</span>
-<span><span class="ln">  18</span>  }</span>
-<span><span class="ln">  19</span>  </span>
-<span><span class="ln">  20</span>  function void Q4P5(obj Q4NO, obj user) {</span>
-<span><span class="ln">  21</span>  	int Q4Q1;</span>
-<span><span class="ln">  22</span>  	Q4R3 = 0x00;</span>
-<span><span class="ln">  23</span>  	obj Q47F = getBackpack(user);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 27</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  17</span>  	return(0x00);</span>
-<span><span class="ln">  18</span>  }</span>
-<span><span class="ln">  19</span>  </span>
-<span><span class="ln">  20</span>  function void Q4P5(obj Q4NO, obj user) {</span>
-<span><span class="ln">  21</span>  	int Q4Q1;</span>
-<span><span class="ln">  22</span>  	Q4R3 = 0x00;</span>
-<span><span class="ln">  23</span>  	obj Q47F = getBackpack(user);</span>
-<span><span class="ln">  24</span>  	int Q5K1 = Q5K3[0x00];</span>
-<span><span class="ln">  25</span>  	string Q5ZC = Q5K3[0x01];</span>
-<span><span class="ln">  26</span>  	string Q5JZ;</span>
-<span class="hit-line"><span class="ln">  27</span>  	if (Q50N(Q5ZC[0x00])) {</span>
-<span><span class="ln">  28</span>  		Q5JZ = &quot;an &quot;;</span>
-<span><span class="ln">  29</span>  	} else {</span>
-<span><span class="ln">  30</span>  		Q5JZ = &quot;a &quot;;</span>
-<span><span class="ln">  31</span>  	}</span>
-<span><span class="ln">  32</span>  	concat(Q5JZ, Q5ZC);</span>
-<span><span class="ln">  33</span>  	concat(Q5JZ, &quot; potion&quot;);</span>
-<span><span class="ln">  34</span>  	obj Q5C7 = createGlobalObjectOn(Q4NO, Q5K1);</span>
-<span><span class="ln">  35</span>  	if ((getQuantity(Q4NO) &gt; 0x01) &amp;&amp; (!isInContainer(Q4NO))) {</span>
-<span><span class="ln">  36</span>  		if (canHold(Q47F, Q4NO)) {</span>
-<span><span class="ln">  37</span>  			Q4Q1 = putObjContainer(Q4NO, Q47F);</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -673,7 +473,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_3_Q50N">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_3_Q50N"
+          data-q="Q50N"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q50N</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">isVowel</code></td>
@@ -687,7 +494,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_3_Q4B8">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_3_Q4B8"
+          data-q="Q4B8"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4B8</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">character</code></td>
@@ -733,114 +547,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">4</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 56</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  46</span>  	Q5RE(Q5C7, Q5JZ);</span>
-<span><span class="ln">  47</span>  	string Q5OM = Q5JY[0x03];</span>
-<span><span class="ln">  48</span>  	if (Q5OM == &quot;&quot;) {</span>
-<span><span class="ln">  49</span>  		Q5OM = Q5K1;</span>
-<span><span class="ln">  50</span>  	}</span>
-<span><span class="ln">  51</span>  	attachScript(Q5C7, Q5OM);</span>
-<span><span class="ln">  52</span>  	destroyOne(Q4NO);</span>
-<span><span class="ln">  53</span>  	return();</span>
-<span><span class="ln">  54</span>  }</span>
-<span><span class="ln">  55</span>  </span>
-<span class="hit-line"><span class="ln">  56</span>  function void Q5VP() {</span>
-<span><span class="ln">  57</span>  	int Q5L0 = Q5JY[0x00];</span>
-<span><span class="ln">  58</span>  	if (Q5L0 &gt; getGeneric(Q4FQ, Q5LP)) {</span>
-<span><span class="ln">  59</span>  		systemMessage(Q4FQ, &quot;You ran out of &quot; + getNameByType(Q5LP) + &quot;.&quot;);</span>
-<span><span class="ln">  60</span>  		Q4FQ = NULL();</span>
-<span><span class="ln">  61</span>  		return();</span>
-<span><span class="ln">  62</span>  	}</span>
-<span><span class="ln">  63</span>  	destroyGeneric(Q4FQ, Q5LP, Q5L0);</span>
-<span><span class="ln">  64</span>  	actionBark(Q4FQ, 0x22, &quot;*You start grinding some &quot; + getNameByType(Q5LP) + &quot; in the mortar.*&quot;, &quot;*&quot; + getName(Q4FQ) + &quot; starts grinding some &quot; + getNameByType(Q5LP) + &quot; in a mortar.*&quot;);</span>
-<span><span class="ln">  65</span>  	sfx(getLocation(Q4FQ), 0x0242, 0x00);</span>
-<span><span class="ln">  66</span>  	shortCallback(this, 0x0B, 0x5A);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 141</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 131</span>  	string name = Q5K3[(listindex * 0x02 + 0x01)];</span>
-<span><span class="ln"> 132</span>  	clearList(Q5K3);</span>
-<span><span class="ln"> 133</span>  	Q5K3 = Q65M, name;</span>
-<span><span class="ln"> 134</span>  	int Q5LR = Q5JY[(listindex * 0x04)];</span>
-<span><span class="ln"> 135</span>  	int Q4IB = Q5JY[(listindex * 0x04 + 0x01)];</span>
-<span><span class="ln"> 136</span>  	int power = Q5JY[(listindex * 0x04 + 0x02)];</span>
-<span><span class="ln"> 137</span>  	string Q5OM = Q5JY[(listindex * 0x04 + 0x03)];</span>
-<span><span class="ln"> 138</span>  	clearList(Q5JY);</span>
-<span><span class="ln"> 139</span>  	Q5JY = Q5LR, Q4IB, power, Q5OM;</span>
-<span><span class="ln"> 140</span>  	Q4FQ = user;</span>
-<span class="hit-line"><span class="ln"> 141</span>  	Q5VP();</span>
-<span><span class="ln"> 142</span>  	return(0x00);</span>
-<span><span class="ln"> 143</span>  }</span>
-<span><span class="ln"> 144</span>  </span>
-<span><span class="ln"> 145</span>  trigger targetobj {</span>
-<span><span class="ln"> 146</span>  	if (usedon == NULL()) {</span>
-<span><span class="ln"> 147</span>  		return(0x00);</span>
-<span><span class="ln"> 148</span>  	}</span>
-<span><span class="ln"> 149</span>  	if (getDistanceInTiles(getLocation(user), getLocation(usedon)) &gt; 0x02) {</span>
-<span><span class="ln"> 150</span>  		systemMessage(user, &quot;You are too far away to do that.&quot;);</span>
-<span><span class="ln"> 151</span>  		return(0x00);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 160</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 150</span>  		systemMessage(user, &quot;You are too far away to do that.&quot;);</span>
-<span><span class="ln"> 151</span>  		return(0x00);</span>
-<span><span class="ln"> 152</span>  	}</span>
-<span><span class="ln"> 153</span>  	if (Q4R3 &lt; 0x03) {</span>
-<span><span class="ln"> 154</span>  		if (isMobile(usedon)) {</span>
-<span><span class="ln"> 155</span>  			systemMessage(user, &quot;That's not something you can grind with a mortar and pestle!&quot;);</span>
-<span><span class="ln"> 156</span>  			return(0x00);</span>
-<span><span class="ln"> 157</span>  		}</span>
-<span><span class="ln"> 158</span>  		if ((usedon == this) &amp;&amp; (numInList(Q5K3) &gt; 0x00)) {</span>
-<span><span class="ln"> 159</span>  			Q4FQ = user;</span>
-<span class="hit-line"><span class="ln"> 160</span>  			Q5VP();</span>
-<span><span class="ln"> 161</span>  			return(0x00);</span>
-<span><span class="ln"> 162</span>  		}</span>
-<span><span class="ln"> 163</span>  		Q5LP = getObjType(usedon);</span>
-<span><span class="ln"> 164</span>  		int Q65M = 0x00;</span>
-<span><span class="ln"> 165</span>  		clearList(Q5K3);</span>
-<span><span class="ln"> 166</span>  		switch(Q5LP) {</span>
-<span><span class="ln"> 167</span>  		case 0x0F7A</span>
-<span><span class="ln"> 168</span>  			Q5K3 = 0x0F0B, &quot;Refresh&quot;, 0x0F0B, &quot;Total Refreshment&quot;;</span>
-<span><span class="ln"> 169</span>  			Q5JY = 0x01, 0x00, 0xFA, &quot;&quot;, 0x05, 0x01F4, 0x03E8, &quot;&quot;;</span>
-<span><span class="ln"> 170</span>  			break;</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">alchemy.m</span> <span class="cs-line">line 240</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 230</span>  		if (Q5E8 == 0x00) {</span>
-<span><span class="ln"> 231</span>  			if (Q5DF) {</span>
-<span><span class="ln"> 232</span>  				systemMessage(user, &quot;The weakest &quot; + getNameByType(Q5LP) + &quot; potion requires more than you have.&quot;);</span>
-<span><span class="ln"> 233</span>  			} else {</span>
-<span><span class="ln"> 234</span>  				systemMessage(user, &quot;You are not good enough to make anything out of that.&quot;);</span>
-<span><span class="ln"> 235</span>  			}</span>
-<span><span class="ln"> 236</span>  			return(0x00);</span>
-<span><span class="ln"> 237</span>  		}</span>
-<span><span class="ln"> 238</span>  		if (Q5E8 == 0x01) {</span>
-<span><span class="ln"> 239</span>  			Q4FQ = user;</span>
-<span class="hit-line"><span class="ln"> 240</span>  			Q5VP();</span>
-<span><span class="ln"> 241</span>  			return(0x00);</span>
-<span><span class="ln"> 242</span>  		}</span>
-<span><span class="ln"> 243</span>  		selectType(user, this, 0x2B, &quot;Choose a formula.&quot;, Q5K3);</span>
-<span><span class="ln"> 244</span>  		return(0x00);</span>
-<span><span class="ln"> 245</span>  	} else {</span>
-<span><span class="ln"> 246</span>  		if (getObjType(usedon) == 0x0F0E) {</span>
-<span><span class="ln"> 247</span>  			actionBark(user, 0x22, &quot;*You pour the completed potion into the bottle.*&quot;, &quot;*&quot; + getName(user) + &quot; pours the completed potion into a bottle.*&quot;);</span>
-<span><span class="ln"> 248</span>  			Q4P5(usedon, user);</span>
-<span><span class="ln"> 249</span>  		} else {</span>
-<span><span class="ln"> 250</span>  			systemMessage(user, &quot;That is not an empty bottle.&quot;);</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -848,7 +560,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_4_Q5VP">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_4_Q5VP"
+          data-q="Q5VP"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q5VP</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">consumeReagentAndStartGrinding</code></td>
@@ -862,7 +581,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_4_Q5L0">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_4_Q5L0"
+          data-q="Q5L0"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q5L0</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">requiredAmount</code></td>
@@ -912,156 +638,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">6</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 3</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits sk_table;</span>
-<span><span class="ln">   2</span>  </span>
-<span class="hit-line"><span class="ln">   3</span>  function void Q557(string Q4Y5, list Q4YF) {</span>
-<span><span class="ln">   4</span>  	int count;</span>
-<span><span class="ln">   5</span>  	int Q5EJ = numInList(Q4YF);</span>
-<span><span class="ln">   6</span>  	for (count = 0x00; count &lt; Q5EJ; count++) {</span>
-<span><span class="ln">   7</span>  		string Q5ZE = Q4YF[count];</span>
-<span><span class="ln">   8</span>  		if (count == (Q5EJ - 0x01)) {</span>
-<span><span class="ln">   9</span>  			Q4Y5 = Q4Y5 + Q5ZE;</span>
-<span><span class="ln">  10</span>  		}</span>
-<span><span class="ln">  11</span>  		if (count == (Q5EJ - 0x02)) {</span>
-<span><span class="ln">  12</span>  			Q4Y5 = Q4Y5 + Q5ZE + &quot; and &quot;;</span>
-<span><span class="ln">  13</span>  		}</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 84</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  74</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x01, Q5RT);</span>
-<span><span class="ln">  75</span>  	removeSpecificItem(Q5RT, &quot;spookiness&quot;);</span>
-<span><span class="ln">  76</span>  	int Q5EP = numInList(Q5RT);</span>
-<span><span class="ln">  77</span>  	for (count = 0x00; count &lt; Q5EP; count++) {</span>
-<span><span class="ln">  78</span>  		Q4YK = Q5RT[count];</span>
-<span><span class="ln">  79</span>  		Q5UH = getResourceName(Q4YK, 0x01);</span>
-<span><span class="ln">  80</span>  		setItem(Q5RT, Q5UH, count);</span>
-<span><span class="ln">  81</span>  	}</span>
-<span><span class="ln">  82</span>  	toUpper(name, 0x00, 0x01);</span>
-<span><span class="ln">  83</span>  	Q4Y5 = name + &quot; lives in &quot;;</span>
-<span class="hit-line"><span class="ln">  84</span>  	Q557(Q4Y5, Q5RT);</span>
-<span><span class="ln">  85</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x00, Q4Q7);</span>
-<span><span class="ln">  86</span>  	removeSpecificItem(Q4Q7, &quot;spookiness&quot;);</span>
-<span><span class="ln">  87</span>  	removeSpecificItem(Q4Q7, &quot;jungle&quot;);</span>
-<span><span class="ln">  88</span>  	int Q5EK = numInList(Q4Q7);</span>
-<span><span class="ln">  89</span>  	for (count = 0x00; count &lt; Q5EK; count++) {</span>
-<span><span class="ln">  90</span>  		Q4YK = Q4Q7[count];</span>
-<span><span class="ln">  91</span>  		Q5UH = getResourceName(Q4YK, 0x00);</span>
-<span><span class="ln">  92</span>  		setItem(Q4Q7, Q5UH, count);</span>
-<span><span class="ln">  93</span>  	}</span>
-<span><span class="ln">  94</span>  	Q4Y5 = Q4Y5 + &quot; and eats &quot;;</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 95</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  85</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x00, Q4Q7);</span>
-<span><span class="ln">  86</span>  	removeSpecificItem(Q4Q7, &quot;spookiness&quot;);</span>
-<span><span class="ln">  87</span>  	removeSpecificItem(Q4Q7, &quot;jungle&quot;);</span>
-<span><span class="ln">  88</span>  	int Q5EK = numInList(Q4Q7);</span>
-<span><span class="ln">  89</span>  	for (count = 0x00; count &lt; Q5EK; count++) {</span>
-<span><span class="ln">  90</span>  		Q4YK = Q4Q7[count];</span>
-<span><span class="ln">  91</span>  		Q5UH = getResourceName(Q4YK, 0x00);</span>
-<span><span class="ln">  92</span>  		setItem(Q4Q7, Q5UH, count);</span>
-<span><span class="ln">  93</span>  	}</span>
-<span><span class="ln">  94</span>  	Q4Y5 = Q4Y5 + &quot; and eats &quot;;</span>
-<span class="hit-line"><span class="ln">  95</span>  	Q557(Q4Y5, Q4Q7);</span>
-<span><span class="ln">  96</span>  	Q4Y5 = Q4Y5 + &quot;.  &quot;;</span>
-<span><span class="ln">  97</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x03, Q5KP);</span>
-<span><span class="ln">  98</span>  	removeSpecificItem(Q5KP, &quot;carnivoremeat&quot;);</span>
-<span><span class="ln">  99</span>  	removeSpecificItem(Q5KP, &quot;meat&quot;);</span>
-<span><span class="ln"> 100</span>  	removeSpecificItem(Q5KP, &quot;spookiness&quot;);</span>
-<span><span class="ln"> 101</span>  	removeSpecificItem(Q5KP, &quot;good&quot;);</span>
-<span><span class="ln"> 102</span>  	removeSpecificItem(Q5KP, &quot;neutral&quot;);</span>
-<span><span class="ln"> 103</span>  	removeSpecificItem(Q5KP, &quot;evil&quot;);</span>
-<span><span class="ln"> 104</span>  	removeSpecificItem(Q5KP, &quot;orccamp&quot;);</span>
-<span><span class="ln"> 105</span>  	removeSpecificItem(Q5KP, &quot;magic&quot;);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 123</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 113</span>  		if (Q5UH == &quot;ridable&quot;) {</span>
-<span><span class="ln"> 114</span>  			Q5UH = &quot;ability to carry&quot;;</span>
-<span><span class="ln"> 115</span>  		}</span>
-<span><span class="ln"> 116</span>  		if (Q5UH == &quot;leather&quot;) {</span>
-<span><span class="ln"> 117</span>  			Q5UH = &quot;hide&quot;);</span>
-<span><span class="ln"> 118</span>  		}</span>
-<span><span class="ln"> 119</span>  		setItem(Q5KP, Q5UH, count);</span>
-<span><span class="ln"> 120</span>  	}</span>
-<span><span class="ln"> 121</span>  	if (Q5EM &gt; 0x00) {</span>
-<span><span class="ln"> 122</span>  		Q4Y5 = Q4Y5 + &quot;They are sometimes used for their &quot;;</span>
-<span class="hit-line"><span class="ln"> 123</span>  		Q557(Q4Y5, Q5KP);</span>
-<span><span class="ln"> 124</span>  		Q4Y5 = Q4Y5 + &quot;.  &quot;;</span>
-<span><span class="ln"> 125</span>  	}</span>
-<span><span class="ln"> 126</span>  	Q4Q1 = getResourcesOnObj(usedon, 0x02, Q4HM);</span>
-<span><span class="ln"> 127</span>  	int Q5EI = numInList(Q4HM);</span>
-<span><span class="ln"> 128</span>  	for (count = 0x00; count &lt; Q5EI; count++) {</span>
-<span><span class="ln"> 129</span>  		Q4YK = Q4HM[count];</span>
-<span><span class="ln"> 130</span>  		Q5UH = getResourceName(Q4YK, 0x02);</span>
-<span><span class="ln"> 131</span>  		setItem(Q5KP, Q5UH, count);</span>
-<span><span class="ln"> 132</span>  	}</span>
-<span><span class="ln"> 133</span>  	for (count = 0x00; count &lt; Q5EI; count++) {</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 159</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 149</span>  			if (Q5N3 == &quot;self&quot;) {</span>
-<span><span class="ln"> 150</span>  				appendToList(Q5LT, &quot;others of their kind&quot;);</span>
-<span><span class="ln"> 151</span>  			} else {</span>
-<span><span class="ln"> 152</span>  				appendToList(Q5LT, Q5N3);</span>
-<span><span class="ln"> 153</span>  			}</span>
-<span><span class="ln"> 154</span>  		}</span>
-<span><span class="ln"> 155</span>  	}</span>
-<span><span class="ln"> 156</span>  	int Q5EO = numInList(Q5LT);</span>
-<span><span class="ln"> 157</span>  	if (Q5EO &gt; 0x00) {</span>
-<span><span class="ln"> 158</span>  		Q4Y5 = Q4Y5 + &quot;They are usually found near &quot;;</span>
-<span class="hit-line"><span class="ln"> 159</span>  		Q557(Q4Y5, Q5LT);</span>
-<span><span class="ln"> 160</span>  	}</span>
-<span><span class="ln"> 161</span>  	int Q5EH = numInList(Q47D);</span>
-<span><span class="ln"> 162</span>  	if (Q5EH &gt; 0x00) {</span>
-<span><span class="ln"> 163</span>  		if (Q5EO &gt; 0x00) {</span>
-<span><span class="ln"> 164</span>  			Q4Y5 = Q4Y5 + &quot; but they will tend to avoid &quot;;</span>
-<span><span class="ln"> 165</span>  		} else {</span>
-<span><span class="ln"> 166</span>  			Q4Y5 = Q4Y5 + &quot;They will avoid &quot;;</span>
-<span><span class="ln"> 167</span>  		}</span>
-<span><span class="ln"> 168</span>  		Q557(Q4Y5, Q47D);</span>
-<span><span class="ln"> 169</span>  	}</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">animlore.m</span> <span class="cs-line">line 168</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln"> 158</span>  		Q4Y5 = Q4Y5 + &quot;They are usually found near &quot;;</span>
-<span><span class="ln"> 159</span>  		Q557(Q4Y5, Q5LT);</span>
-<span><span class="ln"> 160</span>  	}</span>
-<span><span class="ln"> 161</span>  	int Q5EH = numInList(Q47D);</span>
-<span><span class="ln"> 162</span>  	if (Q5EH &gt; 0x00) {</span>
-<span><span class="ln"> 163</span>  		if (Q5EO &gt; 0x00) {</span>
-<span><span class="ln"> 164</span>  			Q4Y5 = Q4Y5 + &quot; but they will tend to avoid &quot;;</span>
-<span><span class="ln"> 165</span>  		} else {</span>
-<span><span class="ln"> 166</span>  			Q4Y5 = Q4Y5 + &quot;They will avoid &quot;;</span>
-<span><span class="ln"> 167</span>  		}</span>
-<span class="hit-line"><span class="ln"> 168</span>  		Q557(Q4Y5, Q47D);</span>
-<span><span class="ln"> 169</span>  	}</span>
-<span><span class="ln"> 170</span>  	string Q4XH;</span>
-<span><span class="ln"> 171</span>  	int Q614 = getHungerLevel(usedon);</span>
-<span><span class="ln"> 172</span>  	if (!hasHome(usedon)) {</span>
-<span><span class="ln"> 173</span>  		Q4Y5 = Q4Y5 + &quot;This one has the worn-down look of a creature that lacks a lair or home to call its own. &quot;;</span>
-<span><span class="ln"> 174</span>  	} else {</span>
-<span><span class="ln"> 175</span>  		int Q4IJ = getDistanceInTiles(getHome(usedon), getLocation(usedon));</span>
-<span><span class="ln"> 176</span>  		if (Q4IJ &lt; 0x10) {</span>
-<span><span class="ln"> 177</span>  			Q4Y5 = Q4Y5 + &quot;This appears to be its home. &quot;;</span>
-<span><span class="ln"> 178</span>  		} else {</span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -1069,7 +651,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_5_Q557">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_5_Q557"
+          data-q="Q557"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q557</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">appendListAsNaturalSentence</code></td>
@@ -1083,7 +672,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_5_Q4Y5">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_5_Q4Y5"
+          data-q="Q4Y5"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4Y5</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">output</code></td>
@@ -1097,7 +693,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_5_Q4YF">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_5_Q4YF"
+          data-q="Q4YF"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4YF</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">items</code></td>
@@ -1111,7 +714,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_5_Q5EJ">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_5_Q5EJ"
+          data-q="Q5EJ"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q5EJ</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">itemCount</code></td>
@@ -1125,7 +735,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_5_Q5ZE">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_5_Q5ZE"
+          data-q="Q5ZE"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q5ZE</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">currentItem</code></td>
@@ -1165,123 +782,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">5</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 3</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits globals;</span>
-<span><span class="ln">   2</span>  </span>
-<span class="hit-line"><span class="ln">   3</span>  function void Q42L(obj it) {</span>
-<span><span class="ln">   4</span>  	if (hasObjVar(it, &quot;badPerson&quot;)) {</span>
-<span><span class="ln">   5</span>  		removeObjVar(it, &quot;badPerson&quot;);</span>
-<span><span class="ln">   6</span>  	}</span>
-<span><span class="ln">   7</span>  	detachScript(it, &quot;badmessage&quot;);</span>
-<span><span class="ln">   8</span>  	return();</span>
-<span><span class="ln">   9</span>  }</span>
-<span><span class="ln">  10</span>  </span>
-<span><span class="ln">  11</span>  trigger callback(0x87) {</span>
-<span><span class="ln">  12</span>  	obj Q68S = NULL();</span>
-<span><span class="ln">  13</span>  	if (hasObjVar(this, &quot;badPerson&quot;)) {</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 18</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   8</span>  	return();</span>
-<span><span class="ln">   9</span>  }</span>
-<span><span class="ln">  10</span>  </span>
-<span><span class="ln">  11</span>  trigger callback(0x87) {</span>
-<span><span class="ln">  12</span>  	obj Q68S = NULL();</span>
-<span><span class="ln">  13</span>  	if (hasObjVar(this, &quot;badPerson&quot;)) {</span>
-<span><span class="ln">  14</span>  		systemMessage(this, &quot;What message do you wish to send to the player?&quot;);</span>
-<span><span class="ln">  15</span>  		textEntry(this, this, 0x19, 0x00, &quot;&quot;);</span>
-<span><span class="ln">  16</span>  		callback(this, 0x5A, 0x7B);</span>
-<span><span class="ln">  17</span>  	} else {</span>
-<span class="hit-line"><span class="ln">  18</span>  		Q42L(this);</span>
-<span><span class="ln">  19</span>  	}</span>
-<span><span class="ln">  20</span>  	return(0x01);</span>
-<span><span class="ln">  21</span>  }</span>
-<span><span class="ln">  22</span>  </span>
-<span><span class="ln">  23</span>  trigger creation {</span>
-<span><span class="ln">  24</span>  	shortcallback(this, 0x00, 0x87);</span>
-<span><span class="ln">  25</span>  	return(0x01);</span>
-<span><span class="ln">  26</span>  }</span>
-<span><span class="ln">  27</span>  </span>
-<span><span class="ln">  28</span>  trigger textentry(0x19) {</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 31</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  21</span>  }</span>
-<span><span class="ln">  22</span>  </span>
-<span><span class="ln">  23</span>  trigger creation {</span>
-<span><span class="ln">  24</span>  	shortcallback(this, 0x00, 0x87);</span>
-<span><span class="ln">  25</span>  	return(0x01);</span>
-<span><span class="ln">  26</span>  }</span>
-<span><span class="ln">  27</span>  </span>
-<span><span class="ln">  28</span>  trigger textentry(0x19) {</span>
-<span><span class="ln">  29</span>  	removeCallback(this, 0x7B);</span>
-<span><span class="ln">  30</span>  	if ((button == 0x00) || (text == &quot;&quot;) || (sender != this)) {</span>
-<span class="hit-line"><span class="ln">  31</span>  		Q42L(this);</span>
-<span><span class="ln">  32</span>  		return(0x00);</span>
-<span><span class="ln">  33</span>  	}</span>
-<span><span class="ln">  34</span>  	obj Q5HY = getObjVar(this, &quot;badPerson&quot;);</span>
-<span><span class="ln">  35</span>  	string Q4DW = &quot;dc tell &quot;;</span>
-<span><span class="ln">  36</span>  	concat(Q4DW, objToStr(Q5HY));</span>
-<span><span class="ln">  37</span>  	concat(Q4DW, &quot; GM &quot;);</span>
-<span><span class="ln">  38</span>  	concat(Q4DW, text);</span>
-<span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
-<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
-<span><span class="ln">  41</span>  	concat(Q4TU, text);</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 43</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  33</span>  	}</span>
-<span><span class="ln">  34</span>  	obj Q5HY = getObjVar(this, &quot;badPerson&quot;);</span>
-<span><span class="ln">  35</span>  	string Q4DW = &quot;dc tell &quot;;</span>
-<span><span class="ln">  36</span>  	concat(Q4DW, objToStr(Q5HY));</span>
-<span><span class="ln">  37</span>  	concat(Q4DW, &quot; GM &quot;);</span>
-<span><span class="ln">  38</span>  	concat(Q4DW, text);</span>
-<span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
-<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
-<span><span class="ln">  41</span>  	concat(Q4TU, text);</span>
-<span><span class="ln">  42</span>  	systemMessage(this, Q4TU);</span>
-<span class="hit-line"><span class="ln">  43</span>  	Q42L(this);</span>
-<span><span class="ln">  44</span>  	return(0x01);</span>
-<span><span class="ln">  45</span>  }</span>
-<span><span class="ln">  46</span>  </span>
-<span><span class="ln">  47</span>  trigger callback(0x7B) {</span>
-<span><span class="ln">  48</span>  	systemMessage(this, &quot;Text entry timed out&quot;);</span>
-<span><span class="ln">  49</span>  	Q42L(this);</span>
-<span><span class="ln">  50</span>  	return(0x01);</span>
-<span><span class="ln">  51</span>  }</span>
-<span><span class="ln">  52</span>  </span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">badmessage.m</span> <span class="cs-line">line 49</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  39</span>  	doSCommand(this, Q4DW);</span>
-<span><span class="ln">  40</span>  	string Q4TU = &quot;Sent: &quot;;</span>
-<span><span class="ln">  41</span>  	concat(Q4TU, text);</span>
-<span><span class="ln">  42</span>  	systemMessage(this, Q4TU);</span>
-<span><span class="ln">  43</span>  	Q42L(this);</span>
-<span><span class="ln">  44</span>  	return(0x01);</span>
-<span><span class="ln">  45</span>  }</span>
-<span><span class="ln">  46</span>  </span>
-<span><span class="ln">  47</span>  trigger callback(0x7B) {</span>
-<span><span class="ln">  48</span>  	systemMessage(this, &quot;Text entry timed out&quot;);</span>
-<span class="hit-line"><span class="ln">  49</span>  	Q42L(this);</span>
-<span><span class="ln">  50</span>  	return(0x01);</span>
-<span><span class="ln">  51</span>  }</span>
-<span><span class="ln">  52</span>  </span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -1289,7 +795,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_6_Q42L">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_6_Q42L"
+          data-q="Q42L"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q42L</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">clearBadPersonFlag</code></td>
@@ -1370,81 +883,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">3</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 13</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   3</span>  trigger creation {</span>
-<span><span class="ln">   4</span>  </span>
-<span><span class="ln">   5</span>  member obj victim = getObjVar(this, &quot;beggingVictim&quot;);</span>
-<span><span class="ln">   6</span>  	removeObjVar(this, &quot;beggingVictim&quot;);</span>
-<span><span class="ln">   7</span>  </span>
-<span><span class="ln">   8</span>  member obj beggar = getObjVar(this, &quot;beggingBeggar&quot;);</span>
-<span><span class="ln">   9</span>  	removeObjVar(this, &quot;beggingBeggar&quot;);</span>
-<span><span class="ln">  10</span>  	return(0x00);</span>
-<span><span class="ln">  11</span>  }</span>
-<span><span class="ln">  12</span>  </span>
-<span class="hit-line"><span class="ln">  13</span>  function void Q4IX(obj beggar, obj victim) {</span>
-<span><span class="ln">  14</span>  	removeObjVar(this, &quot;beggingVictim&quot;);</span>
-<span><span class="ln">  15</span>  	removeObjVar(this, &quot;beggingBeggar&quot;);</span>
-<span><span class="ln">  16</span>  	int Q45Y = getMoney(victim) / 0x0A;</span>
-<span><span class="ln">  17</span>  	if (Q45Y &gt; 0x0A) {</span>
-<span><span class="ln">  18</span>  		Q45Y = 0x0A;</span>
-<span><span class="ln">  19</span>  	}</span>
-<span><span class="ln">  20</span>  	if (!getCompileFlag(0x01)) {</span>
-<span><span class="ln">  21</span>  		Q45Y = Q45Y + (getNotoriety(beggar) / 0x0A);</span>
-<span><span class="ln">  22</span>  	} else {</span>
-<span><span class="ln">  23</span>  		int mod = Q45Y + getAdjKarma(beggar) / 0x07D0;</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 64</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  54</span>  	bark(beggar, Q496);</span>
-<span><span class="ln">  55</span>  	if (Q4Q1 == NULL()) {</span>
-<span><span class="ln">  56</span>  		int bar = teleport(Q606, getLocation(beggar));</span>
-<span><span class="ln">  57</span>  	}</span>
-<span><span class="ln">  58</span>  	detachScript(this, &quot;beggingpathfind&quot;);</span>
-<span><span class="ln">  59</span>  	return();</span>
-<span><span class="ln">  60</span>  }</span>
-<span><span class="ln">  61</span>  </span>
-<span><span class="ln">  62</span>  trigger pathfound(0x12) {</span>
-<span><span class="ln">  63</span>  	bark(this, &quot;Let me see...&quot;);</span>
-<span class="hit-line"><span class="ln">  64</span>  	Q4IX(this, victim);</span>
-<span><span class="ln">  65</span>  	return(0x00);</span>
-<span><span class="ln">  66</span>  }</span>
-<span><span class="ln">  67</span>  </span>
-<span><span class="ln">  68</span>  trigger pathnotfound(0x12) {</span>
-<span><span class="ln">  69</span>  	bark(this, &quot;I dare not approach thee too closely, lest others think me an easy mark...&quot;);</span>
-<span><span class="ln">  70</span>  	Q4IX(this, victim);</span>
-<span><span class="ln">  71</span>  	return(0x00);</span>
-<span><span class="ln">  72</span>  }</span>
-<span><span class="ln">  73</span>  </span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">beggingpathfind.m</span> <span class="cs-line">line 70</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  60</span>  }</span>
-<span><span class="ln">  61</span>  </span>
-<span><span class="ln">  62</span>  trigger pathfound(0x12) {</span>
-<span><span class="ln">  63</span>  	bark(this, &quot;Let me see...&quot;);</span>
-<span><span class="ln">  64</span>  	Q4IX(this, victim);</span>
-<span><span class="ln">  65</span>  	return(0x00);</span>
-<span><span class="ln">  66</span>  }</span>
-<span><span class="ln">  67</span>  </span>
-<span><span class="ln">  68</span>  trigger pathnotfound(0x12) {</span>
-<span><span class="ln">  69</span>  	bark(this, &quot;I dare not approach thee too closely, lest others think me an easy mark...&quot;);</span>
-<span class="hit-line"><span class="ln">  70</span>  	Q4IX(this, victim);</span>
-<span><span class="ln">  71</span>  	return(0x00);</span>
-<span><span class="ln">  72</span>  }</span>
-<span><span class="ln">  73</span>  </span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -1452,7 +896,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_7_Q4IX">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q4IX"
+          data-q="Q4IX"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4IX</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">giveBeggingGold</code></td>
@@ -1466,7 +917,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_7_Q45Y">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q45Y"
+          data-q="Q45Y"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q45Y</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">goldAmount</code></td>
@@ -1480,7 +938,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_7_Q606">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q606"
+          data-q="Q606"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q606</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">transferredGoldItem</code></td>
@@ -1494,7 +959,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_7_Q4Q1">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q4Q1"
+          data-q="Q4Q1"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4Q1</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">givenItem</code></td>
@@ -1508,7 +980,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_7_Q496">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q496"
+          data-q="Q496"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q496</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">barkMessage</code></td>
@@ -1522,7 +1001,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_7_Q463">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_7_Q463"
+          data-q="Q463"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q463</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">goldAmountStr</code></td>
@@ -1574,81 +1060,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">3</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">birdi.m</span> <span class="cs-line">line 3</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   1</span>  inherits spelskil;</span>
-<span><span class="ln">   2</span>  </span>
-<span class="hit-line"><span class="ln">   3</span>  function void Q4IY(obj user, obj usedon) {</span>
-<span><span class="ln">   4</span>  	int Q4NC;</span>
-<span><span class="ln">   5</span>  	loc Q4VS = getLocation(user);</span>
-<span><span class="ln">   6</span>  	loc there = getLocation(usedon);</span>
-<span><span class="ln">   7</span>  	faceHere(user, getDirectionInternal(Q4VS, there));</span>
-<span><span class="ln">   8</span>  	if (hasObjVar(this, &quot;magicItemModifier&quot;)) {</span>
-<span><span class="ln">   9</span>  		int Q52W = getObjVar(this, &quot;magicItemModifier&quot;);</span>
-<span><span class="ln">  10</span>  		Q4NC = 0x06 * Q52W;</span>
-<span><span class="ln">  11</span>  	} else {</span>
-<span><span class="ln">  12</span>  		Q4NC = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));</span>
-<span><span class="ln">  13</span>  	}</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">birdi.m</span> <span class="cs-line">line 37</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  27</span>  </span>
-<span><span class="ln">  28</span>  trigger targetobj {</span>
-<span><span class="ln">  29</span>  	if (usedon == NULL()) {</span>
-<span><span class="ln">  30</span>  		return(0x00);</span>
-<span><span class="ln">  31</span>  	}</span>
-<span><span class="ln">  32</span>  	if (Q5UM(user, usedon, 0x0C)) {</span>
-<span><span class="ln">  33</span>  		if (!Q5YC(user, this)) {</span>
-<span><span class="ln">  34</span>  			return(0x00);</span>
-<span><span class="ln">  35</span>  		}</span>
-<span><span class="ln">  36</span>  		if (Q4LT(user, getLocation(usedon), this)) {</span>
-<span class="hit-line"><span class="ln">  37</span>  			Q4IY(user, usedon);</span>
-<span><span class="ln">  38</span>  		} else {</span>
-<span><span class="ln">  39</span>  			Q4RD(user);</span>
-<span><span class="ln">  40</span>  		}</span>
-<span><span class="ln">  41</span>  	}</span>
-<span><span class="ln">  42</span>  	return(0x00);</span>
-<span><span class="ln">  43</span>  }</span>
-<span><span class="ln">  44</span>  </span>
-<span><span class="ln">  45</span>  trigger creation {</span>
-<span><span class="ln">  46</span>  	return(0x00);</span>
-<span><span class="ln">  47</span>  }</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">usebirdi.m</span> <span class="cs-line">line 27</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  17</span>  trigger use {</span>
-<span><span class="ln">  18</span>  	int charges = getObjVar(this, &quot;charges&quot;);</span>
-<span><span class="ln">  19</span>  	if (charges &lt;= 0x00) {</span>
-<span><span class="ln">  20</span>  		systemMessage(user, &quot;This magic item is out of charges.&quot;);</span>
-<span><span class="ln">  21</span>  		return(0x00);</span>
-<span><span class="ln">  22</span>  	}</span>
-<span><span class="ln">  23</span>  	if (hasScript(user, &quot;reflctor&quot;)) {</span>
-<span><span class="ln">  24</span>  		doMobAnimation(user, 0x37B9, 0x0A, 0x05, 0x00, 0x00);</span>
-<span><span class="ln">  25</span>  		detachScript(user, &quot;reflctor&quot;);</span>
-<span><span class="ln">  26</span>  	} else {</span>
-<span class="hit-line"><span class="ln">  27</span>  		Q4IY(user, user);</span>
-<span><span class="ln">  28</span>  	}</span>
-<span><span class="ln">  29</span>  	charges = charges - 0x01;</span>
-<span><span class="ln">  30</span>  	setObjVar(this, &quot;charges&quot;, charges);</span>
-<span><span class="ln">  31</span>  	returnResourcesToBank(this, 0x03, &quot;magic&quot;);</span>
-<span><span class="ln">  32</span>  	if (charges &lt;= 0x00) {</span>
-<span><span class="ln">  33</span>  		systemMessage(user, &quot;This magic item is out of charges.&quot;);</span>
-<span><span class="ln">  34</span>  	}</span>
-<span><span class="ln">  35</span>  	return(0x00);</span>
-<span><span class="ln">  36</span>  }</span>
-<span><span class="ln">  37</span>  </span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -1656,7 +1073,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_8_Q4IY">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_8_Q4IY"
+          data-q="Q4IY"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4IY</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">useOnTarget</code></td>
@@ -1670,7 +1094,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-fn">function</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_8_Q4NC">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_8_Q4NC"
+          data-q="Q4NC"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4NC</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">delayTicks</code></td>
@@ -1684,7 +1115,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_8_Q4VS">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_8_Q4VS"
+          data-q="Q4VS"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4VS</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">userLoc</code></td>
@@ -1698,7 +1136,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_8_Q52W">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_8_Q52W"
+          data-q="Q52W"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q52W</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">magicModifier</code></td>
@@ -1712,7 +1157,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </td>
       <td class="col-kind"><span class="tag tag-var">variable</span></td>
     </tr>
-<tr class="row-var">
+<tr class="row-var" id="row-rename_8_Q47S">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_8_Q47S"
+          data-q="Q47S"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q47S</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">itemType</code></td>
@@ -1751,64 +1203,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
   </details>
 
   
-<div class="callsites-section">
-  <div class="callsites-header">Called from <span class="cs-count">2</span> locations</div>
-  
-<details class="callsite-block">
-  <summary><span class="cs-script">blackgate.m</span> <span class="cs-line">line 19</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">   9</span>  member int Q533;</span>
-<span><span class="ln">  10</span>  </span>
-<span><span class="ln">  11</span>  function void Q5GF(obj gate, int it) {</span>
-<span><span class="ln">  12</span>  	setType(gate, 0x01);</span>
-<span><span class="ln">  13</span>  	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x00, 0x00);</span>
-<span><span class="ln">  14</span>  	callback(gate, 0x01, 0x63);</span>
-<span><span class="ln">  15</span>  	callback(gate, 0x04, it);</span>
-<span><span class="ln">  16</span>  	return();</span>
-<span><span class="ln">  17</span>  }</span>
-<span><span class="ln">  18</span>  </span>
-<span class="hit-line"><span class="ln">  19</span>  function void Q4DI(obj gate) {</span>
-<span><span class="ln">  20</span>  	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x01, 0x00);</span>
-<span><span class="ln">  21</span>  	setType(gate, 0x01);</span>
-<span><span class="ln">  22</span>  	Q66A = 0x00;</span>
-<span><span class="ln">  23</span>  	return();</span>
-<span><span class="ln">  24</span>  }</span>
-<span><span class="ln">  25</span>  </span>
-<span><span class="ln">  26</span>  trigger creation {</span>
-<span><span class="ln">  27</span>  	Q66A = 0x00;</span>
-<span><span class="ln">  28</span>  	Q5U4 = 0x00;</span>
-<span><span class="ln">  29</span>  	Q63R = 0x00;</span></pre></div>
-</details>
-
-<details class="callsite-block">
-  <summary><span class="cs-script">blackgate.m</span> <span class="cs-line">line 71</span></summary>
-  <div class="cs-scroll"><pre class="cs-pre"><span><span class="ln">  61</span>  	int find = findGoodSpotNear(there, 0x04, 0x10, 0x01);</span>
-<span><span class="ln">  62</span>  	obj daemon = NULL();</span>
-<span><span class="ln">  63</span>  	if (find) {</span>
-<span><span class="ln">  64</span>  		daemon = createGlobalNPCAt(0x07C5, there, 0x00);</span>
-<span><span class="ln">  65</span>  	}</span>
-<span><span class="ln">  66</span>  	if (daemon != NULL()) {</span>
-<span><span class="ln">  67</span>  		Q63R++;</span>
-<span><span class="ln">  68</span>  		Q5U4++;</span>
-<span><span class="ln">  69</span>  	}</span>
-<span><span class="ln">  70</span>  	if (Q5U4 &gt;= Q533) {</span>
-<span class="hit-line"><span class="ln">  71</span>  		Q4DI(this);</span>
-<span><span class="ln">  72</span>  		int time = random(0x0A, 0x3C);</span>
-<span><span class="ln">  73</span>  		callback(this, time, 0x60);</span>
-<span><span class="ln">  74</span>  		Q5U4 = 0x00;</span>
-<span><span class="ln">  75</span>  	} else {</span>
-<span><span class="ln">  76</span>  		int Q5DO = random(0x01, 0x03);</span>
-<span><span class="ln">  77</span>  		callback(this, Q5DO, 0x61);</span>
-<span><span class="ln">  78</span>  	}</span>
-<span><span class="ln">  79</span>  	return(0x01);</span>
-<span><span class="ln">  80</span>  }</span>
-<span><span class="ln">  81</span>  </span></pre></div>
-</details>
-</div>
 
   <div class="table-scroll">
   <table class="renames-table">
     <thead>
       <tr>
+        <th class="col-exclude" title="Exclude from export">✕</th>
         <th>Q-name</th><th></th>
         <th>Proposed</th>
         <th>Override</th>
@@ -1816,7 +1216,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
       </tr>
     </thead>
     <tbody>
-      <tr class="row-fn">
+      <tr class="row-fn" id="row-rename_9_Q4DI">
+      <td class="col-exclude">
+        <input type="checkbox" class="exclude-cb" id="excl-rename_9_Q4DI"
+          data-q="Q4DI"
+          title="Exclude from export"
+          onchange="onExcludeChange(this)"
+        />
+      </td>
       <td class="col-q"><code>Q4DI</code></td>
       <td class="col-arrow">→</td>
       <td class="col-proposed"><code class="proposed">closeGate</code></td>
@@ -1882,11 +1289,14 @@ const defaultRenames = {
   "Q4DI": "closeGate"
 };
 
-// Restore saved overrides from sessionStorage
+// Restore saved state from sessionStorage
 document.querySelectorAll('.custom-input').forEach(inp => {
-  const key = 'override:' + inp.dataset.q;
-  const saved = sessionStorage.getItem(key);
+  const saved = sessionStorage.getItem('override:' + inp.dataset.q);
   if (saved) { inp.value = saved; inp.classList.add('has-value'); }
+});
+document.querySelectorAll('.exclude-cb').forEach(cb => {
+  const excluded = sessionStorage.getItem('exclude:' + cb.dataset.q) === '1';
+  if (excluded) { cb.checked = true; cb.closest('tr').classList.add('excluded'); }
 });
 
 function onCustomInput(inp) {
@@ -1900,12 +1310,29 @@ function onCustomInput(inp) {
   }
 }
 
+function onExcludeChange(cb) {
+  const row = cb.closest('tr');
+  if (cb.checked) {
+    row.classList.add('excluded');
+    sessionStorage.setItem('exclude:' + cb.dataset.q, '1');
+  } else {
+    row.classList.remove('excluded');
+    sessionStorage.removeItem('exclude:' + cb.dataset.q);
+  }
+}
+
 function buildRenames() {
-  // Start from proposed, then apply any overrides
-  const out = Object.assign({}, defaultRenames);
+  const excluded = new Set(
+    [...document.querySelectorAll('.exclude-cb:checked')].map(cb => cb.dataset.q)
+  );
+  const out = {};
+  for (const [q, name] of Object.entries(defaultRenames)) {
+    if (!excluded.has(q)) out[q] = name;
+  }
+  // Apply overrides (only for non-excluded)
   document.querySelectorAll('.custom-input').forEach(inp => {
     const val = inp.value.trim();
-    if (val) out[inp.dataset.q] = val;
+    if (val && !excluded.has(inp.dataset.q)) out[inp.dataset.q] = val;
   });
   return out;
 }
@@ -1918,13 +1345,16 @@ function showJson() {
 function downloadJson() {
   const renames = buildRenames();
   const overrideCount = document.querySelectorAll('.custom-input.has-value').length;
+  const excludeCount  = document.querySelectorAll('.exclude-cb:checked').length;
   const blob = new Blob([JSON.stringify(renames, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'renames-1.json';
   a.click();
-  const note = overrideCount > 0 ? ` (${overrideCount} overridden)` : '';
-  showToast('Downloaded renames-1.json — ' + Object.keys(renames).length + ' renames' + note);
+  const parts = [];
+  if (overrideCount) parts.push(overrideCount + ' overridden');
+  if (excludeCount)  parts.push(excludeCount + ' excluded');
+  showToast('Downloaded renames-1.json — ' + Object.keys(renames).length + ' renames' + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
   document.getElementById('json-out').classList.remove('visible');
 }
 
