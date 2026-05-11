@@ -2,15 +2,13 @@
 'use strict';
 // apply-renames.js
 // Applies a rename mapping (renames-N.json) to all Wombat scripts.
-// Also prefixes still-unresolved leaves with UNINT_ if --mark-unint is set.
+//
+// Key formats in the JSON:
+//   "script.Q"          — function or member: replace in defining script + all inheritors
+//   "script.fnQ:localQ" — local/param: replace only within fnQ's body in script.m
+//   "Q"                 — bare (legacy): replace in all scripts (use sparingly)
 //
 // Usage: node apply-renames.js renames-N.json [--scripts-dir ./scripts] [--mark-unint]
-//
-// The rename JSON maps qualified names ("witness.Q49H") or bare names ("Q49H")
-// to their new names. When a qualified name is present it takes precedence;
-// bare names apply to all scripts where that Q-name appears.
-//
-// Writes a cumulative renames.json for use by extract-symbols.js on future rounds.
 
 const fs = require('fs');
 const path = require('path');
@@ -29,16 +27,12 @@ if (!renameFile || !fs.existsSync(renameFile)) {
 
 const newRenames = JSON.parse(fs.readFileSync(renameFile, 'utf8'));
 
-// Load existing cumulative renames
 let renames = {};
 if (fs.existsSync('./renames.json')) {
   renames = JSON.parse(fs.readFileSync('./renames.json', 'utf8'));
 }
-
-// Merge new renames (new file takes precedence)
 Object.assign(renames, newRenames);
 
-// Load symbols to know which scripts each Q-name appears in
 let symbols = {};
 let inheritMap = {};
 if (fs.existsSync(symbolsFile)) {
@@ -47,7 +41,6 @@ if (fs.existsSync(symbolsFile)) {
   inheritMap = data.inherits;
 }
 
-// Optionally mark leaves that still have no rename as UNINT_Q*
 if (markUnint) {
   for (const [qual, sym] of Object.entries(symbols)) {
     if (sym.is_leaf && sym.is_q && !renames[qual] && !renames[sym.name]) {
@@ -56,11 +49,7 @@ if (markUnint) {
   }
 }
 
-// Build a per-script rename map: scriptName -> { oldName -> newName }
-// For a qualified rename "witness.Q49H" -> "foo", apply only in witness.m (and scripts that inherit it)
-// For a bare rename "Q49H" -> "foo", apply wherever Q49H appears
-
-// Build inheritance chains: script -> all ancestors
+// Build inheritance chains: script -> set of all ancestors
 function ancestors(script) {
   const chain = new Set();
   let cur = inheritMap[script];
@@ -71,61 +60,149 @@ function ancestors(script) {
   return chain;
 }
 
-// All scripts that contain or inherit from each defining script
 const allScripts = fs.readdirSync(scriptsDir).filter(f => f.endsWith('.m')).map(f => path.basename(f, '.m'));
 
-// Build per-script substitution maps
-// perScript[scriptName] = [ { from: regex, to: string } ]
-const perScript = {};
-for (const script of allScripts) perScript[script] = {};
+// Classify each rename key into one of three categories:
+//   scoped[defScript][fnQ][localQ] = newName  — body-scoped (script.fnQ:localQ)
+//   global[script][Q] = newName               — script-wide (script.Q or bare Q)
+
+const scopedMap = {}; // defScript -> fnQ -> localQ -> newName
+const globalMap = {}; // script -> Q -> newName
+for (const s of allScripts) globalMap[s] = {};
 
 for (const [key, newName] of Object.entries(renames)) {
-  const dotIdx = key.indexOf('.');
-  if (dotIdx > 0 && key[0] !== '@') {
-    // Qualified: "scriptname.Q49H"
-    const defScript = key.slice(0, dotIdx);
-    const qName = key.slice(dotIdx + 1);
-    // Apply in: defScript + all scripts that inherit from defScript (transitively)
-    for (const script of allScripts) {
-      if (script === defScript || ancestors(script).has(defScript)) {
-        perScript[script][qName] = newName;
-      }
+  const colonIdx = key.indexOf(':');
+  if (colonIdx > 0) {
+    // Scoped local/param: "script.fnQ:localQ"
+    const dotIdx = key.indexOf('.');
+    if (dotIdx < 0 || dotIdx > colonIdx) {
+      console.warn(`Ignoring malformed scoped key: ${key}`);
+      continue;
     }
+    const defScript = key.slice(0, dotIdx);
+    const fnQ = key.slice(dotIdx + 1, colonIdx);
+    const localQ = key.slice(colonIdx + 1);
+    if (!scopedMap[defScript]) scopedMap[defScript] = {};
+    if (!scopedMap[defScript][fnQ]) scopedMap[defScript][fnQ] = {};
+    scopedMap[defScript][fnQ][localQ] = newName;
   } else {
-    // Bare: apply in all scripts
-    const qName = key;
-    for (const script of allScripts) {
-      perScript[script][qName] = newName;
+    const dotIdx = key.indexOf('.');
+    if (dotIdx > 0 && key[0] !== '@') {
+      // Qualified: "script.Q" — apply in defining script + inheritors
+      const defScript = key.slice(0, dotIdx);
+      const qName = key.slice(dotIdx + 1);
+      for (const script of allScripts) {
+        if (script === defScript || ancestors(script).has(defScript)) {
+          globalMap[script][qName] = newName;
+        }
+      }
+    } else {
+      // Bare: apply in all scripts (legacy)
+      for (const script of allScripts) {
+        globalMap[script][key] = newName;
+      }
     }
   }
 }
 
-// Apply substitutions to each script file
+// Replace Q-codes within a single function body.
+// Finds the function identified by fnName (Q-code or renamed name), then replaces
+// only within its braced body. Returns [newSrc, count].
+const Q_RE_BODY = /\bQ[0-9A-Z]{3}\b/g;
+
+function applyInFunctionBody(src, fnName, localMap) {
+  const esc = fnName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const headerRe = new RegExp(`\\bfunction\\s+\\w+\\s+${esc}\\s*\\(`);
+  const matchResult = headerRe.exec(src);
+  if (!matchResult) return [src, 0];
+
+  // matchResult ends including the '(' — skip over param list to find body '{'
+  let i = matchResult.index + matchResult[0].length; // right after '('
+  let parenDepth = 1;
+  while (i < src.length && parenDepth > 0) {
+    if (src[i] === '(') parenDepth++;
+    else if (src[i] === ')') parenDepth--;
+    i++;
+  }
+  // i is now past closing ')'; skip whitespace to '{'
+  while (i < src.length && src[i] !== '{') i++;
+  if (i >= src.length) return [src, 0];
+
+  const bodyStart = i + 1; // first char inside body
+  let depth = 1;
+  let j = bodyStart;
+  while (j < src.length && depth > 0) {
+    if (src[j] === '{') depth++;
+    else if (src[j] === '}') depth--;
+    j++;
+  }
+  const bodyEnd = j - 1; // position of closing '}'
+
+  const before = src.slice(0, bodyStart);
+  let body = src.slice(bodyStart, bodyEnd);
+  const after = src.slice(bodyEnd);
+
+  let count = 0;
+  Q_RE_BODY.lastIndex = 0;
+  const newBody = body.replace(Q_RE_BODY, m => {
+    if (localMap[m]) { count++; return localMap[m]; }
+    return m;
+  });
+
+  return [before + newBody + after, count];
+}
+
+// Apply substitutions to each script file.
+// Order: scoped (body-local) first, then global (script-wide), so function names
+// can still be found by their Q-code when we locate their body.
 let totalReplacements = 0;
 const Q_RE = /\bQ[0-9A-Z]{3}\b/g;
 
 for (const script of allScripts) {
-  const subMap = perScript[script];
-  if (Object.keys(subMap).length === 0) continue;
+  const hasScopedWork = scopedMap[script] && Object.keys(scopedMap[script]).length > 0;
+  const hasGlobalWork = Object.keys(globalMap[script]).length > 0;
+  if (!hasScopedWork && !hasGlobalWork) continue;
 
   const filePath = path.join(scriptsDir, script + '.m');
   if (!fs.existsSync(filePath)) continue;
 
   let src = fs.readFileSync(filePath, 'utf8');
   let count = 0;
-  const newSrc = src.replace(Q_RE, match => {
-    if (subMap[match]) { count++; return subMap[match]; }
-    return match;
-  });
+
+  // Step 1: scoped replacements within function bodies
+  if (hasScopedWork) {
+    for (const [fnQ, localMap] of Object.entries(scopedMap[script])) {
+      // Try by original Q-name first; if not found, try the renamed name (previous round)
+      let [newSrc, n] = applyInFunctionBody(src, fnQ, localMap);
+      if (n === 0) {
+        const fnRenamed = globalMap[script][fnQ] || renames[`${script}.${fnQ}`] || renames[fnQ];
+        if (fnRenamed && fnRenamed !== fnQ) {
+          [newSrc, n] = applyInFunctionBody(src, fnRenamed, localMap);
+        }
+      }
+      src = newSrc;
+      count += n;
+    }
+  }
+
+  // Step 2: global replacements across the whole script
+  if (hasGlobalWork) {
+    const subMap = globalMap[script];
+    Q_RE.lastIndex = 0;
+    const newSrc = src.replace(Q_RE, m => {
+      if (subMap[m]) { count++; return subMap[m]; }
+      return m;
+    });
+    src = newSrc;
+  }
 
   if (count > 0) {
-    fs.writeFileSync(filePath, newSrc);
+    fs.writeFileSync(filePath, src);
     totalReplacements += count;
     console.log(`  ${script}.m: ${count} replacements`);
   }
 }
 
-// Save cumulative renames.json
 fs.writeFileSync('./renames.json', JSON.stringify(renames, null, 2));
 console.log(`\nApplied ${totalReplacements} replacements across ${allScripts.length} scripts.`);
 console.log(`Cumulative renames saved to renames.json (${Object.keys(renames).length} entries).`);
