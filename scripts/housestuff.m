@@ -2,14 +2,14 @@ inherits multistuff;
 
 member int Q5NG;
 
-function int Q4WW(int Q65M, int state) {
-	return(0x64 + (Q65M * 0x02) + state);
+function int calculate_door_gump_id(int Q65M, int state) {
+	return(0x64 + (item_type_id * 0x02) + state);
 }
 
 function int Q4X3(obj Q5AK, int state) {
 	string Q5N7;
 	int myhousetype = getObjVar(Q5AK, "myhousetype");
-	int Q5CT = Q4WW(myhousetype, state);
+	int Q5CT = calculate_door_gump_id(myhousetype, state);
 	int Q5NC = recycleMulti(Q5AK, Q5CT);
 	if (Q5NC > 0x00) {
 		setObjVar(Q5AK, "myhousestate", state);
@@ -19,7 +19,7 @@ function int Q4X3(obj Q5AK, int state) {
 
 function obj Q4X5(int Q65M, loc place) {
 	Q5NG = (0x00 - 0x06);
-	int Q59C = Q4WW(Q65M, 0x00);
+	int Q59C = calculate_door_gump_id(Q65M, 0x00);
 	if (areMobilesInMultiArea(Q59C, place)) {
 		Q5NG = (0x00 - 0x09);
 		return(NULL());
@@ -44,21 +44,21 @@ function int Q4X4(obj Q5AK, int Q5CX) {
 }
 
 function int Q4WX(int Q65M) {
-	int Q59C = Q4WW(Q65M, 0x00);
+	int Q59C = calculate_door_gump_id(Q65M, 0x00);
 	return(getNumInMultiType(Q59C) * 0xC8);
 }
 
 function loc Q4X1(int Q65M, loc place) {
 	loc Q63N;
 	loc Q48Y;
-	int Q4XN = Q4WW(Q65M, 0x00);
+	int Q4XN = calculate_door_gump_id(Q65M, 0x00);
 	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
 		setY(place, getY(place) - getY(Q48Y));
 	}
 	return(place);
 }
 
-function void Q4X0(obj it) {
+function void mark_for_multi_delete(obj it) {
 	setObjVar(it, "multiDelete", 0x01);
 	return();
 }

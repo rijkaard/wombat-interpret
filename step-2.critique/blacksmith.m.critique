@@ -1,0 +1,30 @@
+{
+  "script": "blacksmith.m",
+  "commentary": "",
+  "renames": {
+    "blacksmith.Q4S8": { "verdict": "accept" },
+    "blacksmith.Q4A1": { "verdict": "accept" },
+    "blacksmith.Q5QT": { "verdict": "accept" },
+    "blacksmith.Q4Y7": { "verdict": "accept" },
+    "blacksmith.Q4ZM": { "verdict": "accept" },
+    "blacksmith.Q4S8:Q57Q": { "verdict": "accept" },
+    "blacksmith.Q4S8:Q572": { "verdict": "accept" },
+    "blacksmith.Q4A1:Q5NY": { "verdict": "accept" },
+    "blacksmith.Q4A1:Q55Z": { "verdict": "accept" },
+    "blacksmith.Q5QT:Q636": { "verdict": "accept" },
+    "blacksmith.Q5QT:Q5QU": { "verdict": "accept" },
+    "blacksmith.Q5QT:Q5NY": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q5NY": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q4HG": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q65O": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q4GW": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q61Z": { "verdict": "accept" },
+    "blacksmith.Q4Y7:Q571": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q46D": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q4QG": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q5FD": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q5E6": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q620": { "verdict": "accept" },
+    "blacksmith.Q4ZM:Q47R": { "verdict": "accept" }
+  }
+}

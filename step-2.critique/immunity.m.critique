@@ -1,0 +1,9 @@
+{
+  "script": "immunity.m",
+  "commentary": "The two parameter names are borrowed from unrelated inherited-module slots and describe the wrong things entirely.",
+  "renames": {
+    "immunity.Q434": { "verdict": "accept" },
+    "immunity.Q434:Q61K": { "verdict": "suggest", "suggestion": "target", "reason": "item_from_corpse is an inherited-module label for a different concept; the parameter is any object receiving an immunity buff, so 'target' is accurate and unambiguous." },
+    "immunity.Q434:Q65M": { "verdict": "suggest", "suggestion": "immunity_type", "reason": "item_type_id implies an object-type integer, but this int selects 0/1/2 for poison/cold/fire immunity; immunity_type names its actual role." }
+  }
+}

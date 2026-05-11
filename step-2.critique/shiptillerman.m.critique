@@ -1,0 +1,31 @@
+{
+  "script": "shiptillerman.m",
+  "commentary": "Q5S1 checks ship ownership in a ship context so 'house' in the name is misleading; Q62S returns the nav point index, not a generic tillerman variable.",
+  "renames": {
+    "shiptillerman.Q5S1": { "verdict": "suggest", "suggestion": "can_player_unlock_ship", "reason": "The function checks ship key ownership specifically, not a house, so 'house' in the name is misleading in this context." },
+    "shiptillerman.Q62U": { "verdict": "accept" },
+    "shiptillerman.Q62W": { "verdict": "accept" },
+    "shiptillerman.Q62P": { "verdict": "accept" },
+    "shiptillerman.Q62T": { "verdict": "accept" },
+    "shiptillerman.Q630": { "verdict": "accept" },
+    "shiptillerman.Q62V": { "verdict": "accept" },
+    "shiptillerman.Q62X": { "verdict": "accept" },
+    "shiptillerman.Q62S": { "verdict": "suggest", "suggestion": "get_nav_point_index", "reason": "Q5BA is the current nav point index; 'tillerman_variable' is too vague to convey its purpose." },
+    "shiptillerman.Q5S1:Q5HY": { "verdict": "accept" },
+    "shiptillerman.Q5S1:Q5AB": { "verdict": "accept" },
+    "shiptillerman.Q5S1:Q5NC": { "verdict": "accept" },
+    "shiptillerman.Q62U:Q5NC": { "verdict": "accept" },
+    "shiptillerman.Q62W:Q62O": { "verdict": "accept" },
+    "shiptillerman.Q62P:Q5B7": { "verdict": "accept" },
+    "shiptillerman.Q62P:Q5SG": { "verdict": "accept" },
+    "shiptillerman.Q62P:Q5NC": { "verdict": "accept" },
+    "shiptillerman.Q62T:Q58G": { "verdict": "accept" },
+    "shiptillerman.Q62T:Q4OI": { "verdict": "accept" },
+    "shiptillerman.Q62T:Q4OJ": { "verdict": "accept" },
+    "shiptillerman.Q62T:Q5NC": { "verdict": "accept" },
+    "shiptillerman.Q630:Q62O": { "verdict": "accept" },
+    "shiptillerman.Q630:Q5FV": { "verdict": "accept" },
+    "shiptillerman.Q62V:Q62O": { "verdict": "accept" },
+    "shiptillerman.Q62X:Q5J7": { "verdict": "accept" }
+  }
+}

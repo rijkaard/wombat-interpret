@@ -1,0 +1,7 @@
+{
+  "script": "userisfishing.m",
+  "commentary": "",
+  "renames": {
+    "userisfishing.Q5NI": { "verdict": "accept" }
+  }
+}

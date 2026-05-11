@@ -35,7 +35,7 @@ function int Q447(obj target, int Q5XG) {
 		} else {
 			Q5N1 = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
 		}
-		Q426(this, target, 0x01, Q5N1)return(0x01);
+		setup_resurrection(this, target, 0x01, Q5N1)return(0x01);
 	}
 	return(0x00);
 }
@@ -47,7 +47,7 @@ trigger enterrange(0x01) {
 
 trigger use {
 	if (hasScript(user, "poisoned")) {
-		Q660(user);
+		cure_poison_effect(user);
 		barkTo(this, user, "Thy poison has been cured.");
 	}
 	return(0x00);

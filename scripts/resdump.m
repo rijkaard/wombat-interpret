@@ -5,71 +5,71 @@ trigger use {
 	return(0x00);
 }
 
-function void Q47U(obj Q4XN, int Q65M) {
-	list Q5N0;
-	int Q63R;
+function void dump_resource_info(obj Q4XN, int Q65M) {
+	list resource_names;
+	int cumulative_raw_skills;
 	int count;
-	string Q5WG;
-	string Q5WH;
-	string Q5WI;
-	string Q5WJ;
-	string Q5WK;
-	int Q5MV;
-	string Q56O = "Type ";
-	string Q65S = Q65M;
-	Q56O = Q56O + Q65S;
-	Q56O = Q56O + ":";
-	bark(Q4XN, Q56O);
-	int Q5NL = getResourcesOnObj(Q4XN, Q65M, Q5N0);
-	if (Q5NL == 0x00) {
-		bark(Q4XN, "error");
+	string resource_name;
+	string min_amount;
+	string max_amount;
+	string region_amount;
+	string custom_amount;
+	int target_level;
+	string item_message_text = "Type ";
+	string type_id_str = item_type_id;
+	item_message_text = item_message_text + type_id_str;
+	item_message_text = item_message_text + ":";
+	bark(crystal_obj, item_message_text);
+	int result_code = getResourcesOnObj(crystal_obj, item_type_id, resource_names);
+	if (result_code == 0x00) {
+		bark(crystal_obj, "error");
 		return();
 	}
-	Q63R = numInList(Q5N0);
-	for (count = 0x00; count < Q63R; count++) {
-		Q5WG = Q5N0[count];
-		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x00);
-		if (Q5NL == 0x00) {
-			Q5WH = "error";
+	cumulative_raw_skills = numInList(resource_names);
+	for (count = 0x00; count < cumulative_raw_skills; count++) {
+		resource_name = resource_names[count];
+		result_code = getResource(target_level, crystal_obj, resource_name, item_type_id, 0x00);
+		if (result_code == 0x00) {
+			min_amount = "error";
 		} else {
-			Q5WH = Q5MV;
+			min_amount = target_level;
 		}
-		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x01);
-		if (Q5NL == 0x00) {
-			Q5WI = "error";
+		result_code = getResource(target_level, crystal_obj, resource_name, item_type_id, 0x01);
+		if (result_code == 0x00) {
+			max_amount = "error";
 		} else {
-			Q5WI = Q5MV;
+			max_amount = target_level;
 		}
-		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x02);
-		if (Q5NL == 0x00) {
-			Q5WJ = "error";
+		result_code = getResource(target_level, crystal_obj, resource_name, item_type_id, 0x02);
+		if (result_code == 0x00) {
+			region_amount = "error";
 		} else {
-			Q5WJ = Q5MV;
+			region_amount = target_level;
 		}
-		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x03);
-		if (Q5NL == 0x00) {
-			Q5WK = "error";
+		result_code = getResource(target_level, crystal_obj, resource_name, item_type_id, 0x03);
+		if (result_code == 0x00) {
+			custom_amount = "error";
 		} else {
-			Q5WK = Q5MV;
+			custom_amount = target_level;
 		}
-		Q56O = Q5WG;
-		Q56O = Q56O + " ";
-		Q56O = Q56O + Q5WH;
-		Q56O = Q56O + " ";
-		Q56O = Q56O + Q5WI;
-		Q56O = Q56O + " ";
-		Q56O = Q56O + Q5WJ;
-		Q56O = Q56O + " ";
-		Q56O = Q56O + Q5WK;
-		bark(Q4XN, Q56O);
+		item_message_text = resource_name;
+		item_message_text = item_message_text + " ";
+		item_message_text = item_message_text + min_amount;
+		item_message_text = item_message_text + " ";
+		item_message_text = item_message_text + max_amount;
+		item_message_text = item_message_text + " ";
+		item_message_text = item_message_text + region_amount;
+		item_message_text = item_message_text + " ";
+		item_message_text = item_message_text + custom_amount;
+		bark(crystal_obj, item_message_text);
 	}
 	return();
 }
 
 trigger targetobj {
-	Q47U(usedon, 0x00);
-	Q47U(usedon, 0x01);
-	Q47U(usedon, 0x02);
-	Q47U(usedon, 0x03);
+	dump_resource_info(usedon, 0x00);
+	dump_resource_info(usedon, 0x01);
+	dump_resource_info(usedon, 0x02);
+	dump_resource_info(usedon, 0x03);
 	return(0x00);
 }

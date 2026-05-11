@@ -3,7 +3,7 @@ inherits spelskil;
 member int Q4W8;
 
 trigger message("hitsomething") {
-	obj caster = Q4RM(this);
+	obj caster = get_spell_caster(this);
 	obj Q4U2 = args[0x00];
 	if (caster == Q4U2) {
 		Q4W8 = 0x01;
@@ -12,9 +12,9 @@ trigger message("hitsomething") {
 }
 
 function void Q41K(obj Q4P2, obj target, int Q4GH) {
-	if (Q41L(Q4P2, target)) {
+	if (is_target_within_vertical_range(Q4P2, target)) {
 		sfx(getLocation(target), 0x0211, 0x00);
-		obj caster = Q4RM(Q4P2);
+		obj caster = get_spell_caster(Q4P2);
 		if ((Q4W8) || (target == caster)) {
 			caster = NULL();
 		} else {
@@ -35,9 +35,9 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	list Q5HR;
-	getMobsInRange(Q5HR, user_loc, 0x01);
+	getMobsInRange(Q5HR, Q4VS, 0x01);
 	for (int i = 0x00; i < numInList(Q5HR); i++) {
 		obj target = Q5HR[i];
 		Q41K(this, target, 0x03);

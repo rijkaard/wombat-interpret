@@ -1,0 +1,29 @@
+{
+  "script": "duperfind.m",
+  "commentary": "The proposed name is_specific_item_type for Q4Z6 collides with the identically-named function already defined in the inherited globals chain (which checks type 0x0EFA); Q4Z6 checks 0x0EED (gold coins) and should carry a name that distinguishes its purpose.",
+  "renames": {
+    "duperfind.Q4Z6": { "verdict": "suggest", "suggestion": "is_gold_coin_type", "reason": "Avoids collision with globals.is_specific_item_type (which checks 0x0EFA) and accurately describes the 0x0EED gold-coin check." },
+    "duperfind.Q4ZY": { "verdict": "accept" },
+    "duperfind.Q4ZE": { "verdict": "accept" },
+    "duperfind.Q4CS": { "verdict": "accept" },
+    "duperfind.Q4Z6:Q68D": { "verdict": "accept" },
+    "duperfind.Q4Z6:Q65M": { "verdict": "accept" },
+    "duperfind.Q4ZY:Q68D": { "verdict": "accept" },
+    "duperfind.Q4ZY:Q65M": { "verdict": "accept" },
+    "duperfind.Q4ZE:Q68D": { "verdict": "accept" },
+    "duperfind.Q4ZE:Q65M": { "verdict": "accept" },
+    "duperfind.Q4CS:Q68S": { "verdict": "accept" },
+    "duperfind.Q4CS:Q5W7": { "verdict": "accept" },
+    "duperfind.Q4CS:Q5TT": { "verdict": "accept" },
+    "duperfind.Q4CS:Q4IR": { "verdict": "accept" },
+    "duperfind.Q4CS:Q4XV": { "verdict": "accept" },
+    "duperfind.Q4CS:Q5W6": { "verdict": "accept" },
+    "duperfind.Q4CS:Q63R": { "verdict": "accept" },
+    "duperfind.Q4CS:Q63W": { "verdict": "accept" },
+    "duperfind.Q4CS:Q525": { "verdict": "accept" },
+    "duperfind.Q4CS:Q4FC": { "verdict": "accept" },
+    "duperfind.Q4CS:Q44X": { "verdict": "accept" },
+    "duperfind.Q4CS:Q4G1": { "verdict": "accept" },
+    "duperfind.Q4CS:Q44Y": { "verdict": "accept" }
+  }
+}

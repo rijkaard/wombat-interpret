@@ -18,18 +18,18 @@ trigger callback(0x54) {
 
 trigger callback(0x94) {
 	if (getLocation(this) != where) {
-		Q662(this, 0x00);
+		remove_invisibility_and_hide_script(this, 0x00);
 	} else {
 		callback(this, 0x01, 0x94);
 	}
 	return(0x01);
 }
 
-function int Q4V8(list them, obj it) {
+function int can_observe_any_target(list them, obj it) {
 	int num = numInList(them);
 	for (int i = 0x00; i < num; i++) {
-		obj Q4CZ = them[i];
-		if (canSeeObj(it, Q4CZ)) {
+		obj target_in_list = them[i];
+		if (canSeeObj(it, target_in_list)) {
 			return(0x01);
 		}
 	}
@@ -42,10 +42,10 @@ function int Q49Y(obj it) {
 	list Q473;
 	getTargets(Q475, it);
 	getAttackers(Q473, it);
-	if (Q4V8(Q475, it)) {
+	if (can_observe_any_target(Q475, it)) {
 		return(0x00);
 	}
-	if (Q4V8(Q473, it)) {
+	if (can_observe_any_target(Q473, it)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -57,10 +57,10 @@ trigger message("useSkill") {
 		barkToHued(this, this, 0x22, "You can't seem to hide right now.");
 		return(0x00);
 	}
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	int Q5KA = getSkillLevel(this, 0x15);
 	list Q5FP;
-	getObjectsInRangeWithFlags(Q5FP, user_loc, 0x02, 0x40);
+	getObjectsInRangeWithFlags(Q5FP, Q4VS, 0x02, 0x40);
 	int Q5FO = numInList(Q5FP);
 	int Q4VY = Q5KA + Q5FO;
 	int Q4B2 = random(0x01, 0x64);
@@ -78,6 +78,6 @@ trigger message("useSkill") {
 }
 
 trigger message("uninvis") {
-	Q662(this, 0x00);
+	remove_invisibility_and_hide_script(this, 0x00);
 	return(0x01);
 }

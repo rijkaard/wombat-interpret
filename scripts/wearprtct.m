@@ -13,7 +13,7 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function int Q53Z() {
+function int consume_charge() {
 	int charges = getObjVar(this, "charges");
 	returnResourcesToBank(this, 0x03, "magic");
 	if (charges <= 0x00) {
@@ -25,7 +25,7 @@ function int Q53Z() {
 }
 
 trigger equip {
-	if (Q53Z()) {
+	if (consume_charge()) {
 		addSkillLevel(equippedon, 0x05, 0x64);
 	} else {
 		detachScript(this, "wearprtct");
@@ -40,7 +40,7 @@ trigger unequip {
 
 trigger time("min:*0") {
 	if (isEquipped(this)) {
-		if (!Q53Z()) {
+		if (!consume_charge()) {
 			loseSkillLevel(containedBy(this), 0x05, 0x64);
 			detachScript(this, "wearprtct");
 		}

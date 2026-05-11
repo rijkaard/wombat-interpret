@@ -2,48 +2,48 @@ function int isOnAnyMulti(obj Q68S) {
 	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
 }
 
-function int Q4ZQ(loc where) {
+function int is_location_in_multi(loc where) {
 	return(isAnyMultiBelow(where) != NULL());
 }
 
-function int Q4ZR(obj Q44K, obj Q44L) {
-	return(isAnyMultiBelow(getLocation(Q44K)) == isAnyMultiBelow(getLocation(Q44L)));
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
 }
 
-function int Q4ZZ(obj Q44K, loc Q4G3) {
-	return(isAnyMultiBelow(getLocation(Q44K)) == isAnyMultiBelow(Q4G3));
+function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
 }
 
-function int Q4ZS(obj Q68S, obj multi) {
-	return(isAnyMultiBelow(getLocation(Q68S)) == multi);
+function int check_multi_at_location(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(target_player)) == multi);
 }
 
-function obj Q4SA(loc Q4G3) {
-	return(isAnyMultiBelow(Q4G3));
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(location_coordinate));
 }
 
-function obj Q4S9(obj it) {
+function obj get_multi_at_item_location(obj it) {
 	return(isAnyMultiBelow(getLocation(it)));
 }
 
-function int Q4BL(obj user, string Q5H3, int Q480) {
-	if (Q480) {
-		string Q5CR;
-		Q5CR = Q5H3;
-		concat(Q5CR, " has been temporarily disabled.");
-		systemMessage(user, Q5CR);
+function int check_disabled_feature(obj user, string Q5H3, int Q480) {
+	if (is_disabled_flag) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4BD(obj pet, obj boss) {
-	list Q48U;
+function int is_pet_has_boss(obj pet, obj boss) {
+	list boss_list;
 	if (!hasObjListVar(pet, "myBoss")) {
 		return(0x00);
 	}
-	getObjListVar(Q48U, pet, "myBoss");
-	return(isInList(Q48U, boss));
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
 }
 
 function int Q41R(obj user, obj usedon) {
@@ -71,7 +71,7 @@ function int Q41R(obj user, obj usedon) {
 				return(0x00);
 			}
 			loc Q671 = getLocation(user);
-			if ((getDistanceInTiles(Q671, target) > 0x01) || (!Q4ZR(user, usedon))) {
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
 				systemMessage(user, "Target is not close enough.");
 				return(0x00);
 			}
@@ -87,61 +87,61 @@ function int Q41R(obj user, obj usedon) {
 	return(0x00);
 }
 
-function void Q426(obj user, obj usedon, int Q65M, string desc) {
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
 	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
 	setObjVar(usedon, "resurrectCaster", user);
-	setObjVar(usedon, "resurrectType", Q65M);
+	setObjVar(usedon, "resurrectType", item_type_id);
 	setObjVar(usedon, "resurrectDesc", desc);
 	attachScript(usedon, "resmenu");
 	return();
 }
 
-function int Q4SM(obj Q68S) {
-	int Q5NC;
-	if (hasObjVar(Q68S, "origNotoriety")) {
-		Q5NC = getObjVar(Q68S, "origNotoriety");
+function int get_original_notoriety(obj Q68S) {
+	int has_crystal_var;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		has_crystal_var = getObjVar(target_player, "origNotoriety");
 	} else {
-		Q5NC = getNotoriety(Q68S);
+		has_crystal_var = getNotoriety(target_player);
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
 function int Q4SN(obj Q68S) {
-	return(getNotorietyLevelByNot(Q4SM(Q68S)));
+	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
 }
 
-function int Q5MA(list Q5AG) {
-	int Q4NB = 0x00;
-	list Q4EB;
-	copyList(Q4EB, Q5AG);
-	clearList(Q5AG);
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
 	obj it;
-	int num = numInList(Q4EB);
+	int num = numInList(source_list);
 	for (int i = 0x00; i < num; i++) {
-		it = Q4EB[i];
-		if (isInList(Q5AG, it)) {
-			Q4NB++;
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
 		} else {
-			appendToList(Q5AG, it);
+			appendToList(item_list, it);
 		}
 	}
-	return(Q4NB);
+	return(duplicate_count);
 }
 
-function void Q662(obj Q61K, int Q5MG) {
-	if (isInvisible(Q61K)) {
-		setInvisible(Q61K, 0x00);
+function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
+	if (isInvisible(item_from_corpse)) {
+		setInvisible(item_from_corpse, 0x00);
 	}
-	if (Q5MG) {
-		if (hasScript(Q61K, "hidesk")) {
-			detachScript(Q61K, "hidesk");
+	if (remove_hide_skill_script) {
+		if (hasScript(item_from_corpse, "hidesk")) {
+			detachScript(item_from_corpse, "hidesk");
 		}
 	}
 	return();
 }
 
 function void Q661(obj Q61K) {
-	Q662(Q61K, 0x01);
+	remove_invisibility_and_hide_script(Q61K, 0x01);
 	return();
 }
 
@@ -152,59 +152,59 @@ function void hide(obj Q61K) {
 	return();
 }
 
-function void Q5RC(obj Q4P2, obj caster) {
-	setObjVar(Q4P2, "caster", caster);
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
 	return();
 }
 
-function obj Q4RM(obj Q4P2) {
-	obj Q68S = NULL();
-	if (hasObjVar(Q4P2, "caster")) {
-		Q68S = getObjVar(Q4P2, "caster");
+function obj get_spell_caster(obj Q4P2) {
+	obj target_player = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		target_player = getObjVar(spell_effect_object, "caster");
 	}
-	return(Q68S);
+	return(target_player);
 }
 
-function int Q5ZJ(obj Q68S, int skill, int Q4IA, int Q46N) {
-	return(getSkillSuccessChance(Q68S, skill, Q4IA, Q46N) - random(0x00, 0x03E7));
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
 }
 
-function void Q4MN(obj Q68D, loc where) {
-	attachScript(Q68D, "teleobj");
-	list Q5Z0;
-	appendToList(Q5Z0, where);
-	message(Q68D, "teleobj", Q5Z0);
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
 	return();
 }
 
-function void Q581(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
-	int Q5AX;
-	int Q5AY;
-	int Q5AZ;
-	int Q5B0;
-	getWeaponClass(it, Q5AX, Q5AY, Q5AZ, Q5B0);
-	Q5AX = Q5AX + Q5DU;
-	Q5AY = Q5AY + Q5DV;
-	Q5AZ = Q5AZ + Q5DW;
-	Q5B0 = Q5B0 + Q5DX;
-	setWeaponClass(it, Q5AX, Q5AY, Q5AZ, Q5B0);
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
 	return();
 }
 
-function void Q56V(obj recipient, string Q56R, list args) {
+function void send_delayed_message(obj recipient, string Q56R, list args) {
 	if (isValid(recipient)) {
-		message(recipient, Q56R, args);
+		message(recipient, message_text, args);
 		return();
 	}
-	obj Q4DT = createNoResObjectAt(0x01, getLocation(this));
-	setObjVar(Q4DT, "recipient", recipient);
-	attachScript(Q4DT, "comprobe");
-	prependToList(args, Q56R);
-	message(Q4DT, "addMessage", args);
-	int given_item = teleport(Q4DT, getRelayLoc(recipient));
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int given_item = teleport(relay_object, getRelayLoc(recipient));
 	clearList(args);
-	if (isValid(Q4DT)) {
-		message(Q4DT, "teleported", args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
 	}
 	return();
 }
@@ -213,22 +213,22 @@ function int isHumanBodyType(int Q65M) {
 	return((Q65M == 0x0190) || (Q65M == 0x0191));
 }
 
-function int Q4ZB(obj it) {
+function int is_human_corpse(obj it) {
 	if (isCorpse(it)) {
-		int Q65M = getCorpseBodyType(it);
-		if (isHumanBodyType(Q65M)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q50D(obj victim) {
+function int is_poison_creature(obj victim) {
 	if (!isMobile(victim)) {
 		return(0x00);
 	}
-	int Q5YT = getObjType(victim);
-	switch(Q5YT) {
+	int object_type = getObjType(victim);
+	switch(object_type) {
 	case 0x18
 	case 0x1A
 	case 0x32
@@ -243,52 +243,52 @@ function int Q50D(obj victim) {
 	return(0x00);
 }
 
-function void Q4HU(obj corpse) {
-	list Q4E4;
-	getContents(Q4E4, corpse);
-	int num = numInList(Q4E4);
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
 	for (int i = 0x00; i < num; i++) {
-		obj Q61K = Q4E4[i];
-		if (isHair(Q61K)) {
-			deleteObject(Q61K);
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
 		} else {
-			int Q5NC = teleport(Q61K, getLocation(corpse));
+			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
 		}
 	}
 	deleteObject(corpse);
 	return();
 }
 
-function loc Q42E(loc where) {
-	loc Q5HP;
-	list Q5HN = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
 	loc blah = where;
-	if (objectsNearby(Q5HN, blah, 0x06, 0x0FEA)) {
-		Q5HP = blah;
-		return(Q5HP);
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
 	}
-	list Q5HO = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
-	if (objectsNearby(Q5HO, blah, 0x06, 0x1216)) {
-		Q5HP = blah;
-		return(Q5HP);
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
 	}
-	return(Q5HP);
+	return(target_location);
 }
 
-function int Q41Y(obj user, int Q4KF, loc Q5HP) {
-	list Q4AB = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
-	list Q514;
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
 	int count = 0x00;
-	getObjectsInRange(Q514, Q5HP, 0x02);
-	int Q50Z = numInList(Q514);
-	int Q4AA = numInList(Q4AB);
-	for (int i = 0x00; i < Q50Z; i++) {
-		int Q513 = getObjType(Q514[i]);
-		for (int Q518 = 0x00; Q518 < Q4AA; Q518++) {
-			if (Q513 == (Q4AB[Q518])) {
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
+			if (object_type_id == (valid_item_types[board_index])) {
 				count++;
-				if (Q4KF) {
-					useItem(user, Q514[i]);
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
 				}
 			}
 		}
@@ -297,18 +297,18 @@ function int Q41Y(obj user, int Q4KF, loc Q5HP) {
 }
 
 function void Q48E(obj Q61K) {
-	Q662(Q61K, 0x00);
+	remove_invisibility_and_hide_script(Q61K, 0x00);
 	list Q5DT;
 	message(Q61K, "uninvis", Q5DT);
 	return();
 }
 
-function void Q5RE(obj it, string desc) {
+function void set_look_at_text(obj it, string desc) {
 	setObjVar(it, "lookAtText", desc);
 	return();
 }
 
-function void Q5QJ(obj it) {
+function void cleanup_spellbook_item(obj it) {
 	obj container = containedBy(it);
 	if (container == NULL()) {
 		destroyOne(it);
@@ -320,23 +320,23 @@ function void Q5QJ(obj it) {
 	return();
 }
 
-function int Q50B(loc where) {
+function int is_britannia_area(loc where) {
 	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
 }
 
 function int Q4YW(loc Q5U8, loc dest) {
-	return(Q50B(Q5U8) && (!Q50B(dest)));
+	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
 }
 
 function int Q4YX(loc Q5U8, loc dest) {
-	return((!Q50B(Q5U8)) && Q50B(dest));
+	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
 }
 
 function int Q4YV(loc Q5U8, loc dest) {
 	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
 }
 
-function int Q50C(obj it) {
+function int is_undead_npc(obj it) {
 	if (isNPC(it)) {
 		switch(getObjType(it)) {
 		case 0x46
@@ -380,7 +380,7 @@ function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
 		return(0x01);
 	}
 	if (isNPC(Q68D)) {
-		if (Q50C(Q68D)) {
+		if (is_undead_npc(Q68D)) {
 			if (Q4YW(Q5U8, dest)) {
 				return(0x00);
 			} else {

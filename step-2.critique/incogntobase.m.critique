@@ -1,0 +1,8 @@
+{
+  "script": "incogntobase.m",
+  "commentary": "The function checks any mobile for human body type, not specifically players; the name 'is_player_human_type' implies player-only.",
+  "renames": {
+    "incogntobase.Q4V7": { "verdict": "suggest", "suggestion": "is_human_mobile", "reason": "The function checks isMobile() then human body types 0x0190/0x0191 on any mobile, not only players; 'player' is misleading." },
+    "incogntobase.Q4V7:Q65M": { "verdict": "accept" }
+  }
+}

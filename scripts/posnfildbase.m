@@ -2,12 +2,12 @@ inherits spelskil;
 
 function int Q4LS(obj user, loc place) {
 	int Q5NC = 0x00;
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	int success = 0x00;
-	int walldur = Q4RN(user, Q42S(this));
-	faceHere(user, getDirectionInternal(user_loc, place));
-	int Q4HC = getX(place) - getX(user_loc);
-	int Q4HD = getY(place) - getY(user_loc);
+	int walldur = calculate_spell_delay(user, Q42S(this));
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	int Q4HC = getX(place) - getX(Q4VS);
+	int Q4HD = getY(place) - getY(Q4VS);
 	loc Q5ID = place;
 	loc Q5IE = place;
 	loc Q5IF = place;
@@ -45,8 +45,8 @@ function int Q4LS(obj user, loc place) {
 		Q5NC = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
-		Q554(user, walldur);
+		mark_as_criminal(user, walldur);
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

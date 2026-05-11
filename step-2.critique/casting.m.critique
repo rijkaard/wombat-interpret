@@ -1,0 +1,7 @@
+{
+  "script": "casting.m",
+  "commentary": "",
+  "renames": {
+    "casting.Q4AR": { "verdict": "accept" }
+  }
+}

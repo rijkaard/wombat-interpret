@@ -1,0 +1,23 @@
+{
+  "script": "swapitem",
+  "commentary": "Function name is accurate but too verbose and does not follow the preferred verb_noun format; the script-swap is an implementation detail of the type change.",
+  "renames": {
+    "swapitem.Q5XR": {
+      "verdict": "suggest",
+      "suggestion": "swap_object_type",
+      "reason": "Shorter verb_noun form that matches the file name; detaching the old script and attaching the new one is inherent to swapping the type, not a separate concern worth naming."
+    },
+    "swapitem.Q5XR:Q5G0": {
+      "verdict": "accept"
+    },
+    "swapitem.Q5XR:Q5G2": {
+      "verdict": "accept"
+    },
+    "swapitem.Q5XR:Q5WW": {
+      "verdict": "accept"
+    },
+    "swapitem.Q5XR:Q5WV": {
+      "verdict": "accept"
+    }
+  }
+}

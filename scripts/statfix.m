@@ -1,35 +1,35 @@
 inherits globals;
 
-function void Q5LY(obj Q68S) {
+function void increment_fix_stats_counter(obj Q68S) {
 	int num = 0x00;
-	if (hasObjVar(Q68S, "fixStats")) {
-		num = getObjVar(Q68S, "fixStats");
+	if (hasObjVar(target_player, "fixStats")) {
+		num = getObjVar(target_player, "fixStats");
 	}
 	num++;
-	setObjVar(Q68S, "fixStats", num);
+	setObjVar(target_player, "fixStats", num);
 	return();
 }
 
-function int Q5ML(obj Q68S) {
-	int Q5W5;
-	int Q5LU;
-	int Q5W0;
-	int Q5NC;
-	int Q5NG = 0x00;
+function int check_and_fix_stat_modifiers(obj Q68S) {
+	int current_stat_mod;
+	int real_stat_value;
+	int stat_max_value;
+	int has_crystal_var;
+	int was_modified_flag = 0x00;
 	for (int i = 0x00; i < 0x03; i++) {
-		Q5W5 = getStatMod(Q68S, i);
-		if (Q5W5 != 0x00) {
-			Q5NC = setStatMod(Q68S, i, 0x00);
-			Q5NG = 0x01;
+		current_stat_mod = getStatMod(target_player, i);
+		if (current_stat_mod != 0x00) {
+			has_crystal_var = setStatMod(target_player, i, 0x00);
+			was_modified_flag = 0x01;
 		}
-		Q5LU = getRealStat(Q68S, i);
-		Q5W0 = getStatAttributeMax(Q68S, i);
-		if (Q5LU != Q5W0) {
-			Q5NC = setStatAttributeMax(Q68S, i, Q5LU);
-			Q5NG = 0x01;
+		real_stat_value = getRealStat(target_player, i);
+		stat_max_value = getStatAttributeMax(target_player, i);
+		if (real_stat_value != stat_max_value) {
+			has_crystal_var = setStatAttributeMax(target_player, i, real_stat_value);
+			was_modified_flag = 0x01;
 		}
 	}
-	return(Q5NG);
+	return(was_modified_flag);
 }
 
 function int fixStats(obj Q68S) {
@@ -46,7 +46,7 @@ function int fixStats(obj Q68S) {
 			Q5NC = teleport(item, Q5AH);
 		}
 	}
-	Q5NG = Q5ML(Q68S);
+	Q5NG = check_and_fix_stat_modifiers(Q68S);
 	int Q52R = numInList(Q4O3) + 0x01;
 	for (Q5TS = 0x01; Q5TS < Q52R; Q5TS++) {
 		item = Q4O3[Q5TS - 0x01];
@@ -61,35 +61,35 @@ function int fixStats(obj Q68S) {
 function void Q4PM(obj it) {
 	if (fixStats(it)) {
 		bark(it, "Stat(s) fixed");
-		Q5LY(it);
+		increment_fix_stats_counter(it);
 	}
 	detachScript(it, "statfix");
 	return();
 }
 
-function int Q5ON(string Q5OQ) {
-	if (Q5OQ == "bounty") {
+function int is_recognized_npc_event(string Q5OQ) {
+	if (event_name == "bounty") {
 		return(0x01);
 	}
-	if (Q5OQ == "giftbag") {
+	if (event_name == "giftbag") {
 		return(0x01);
 	}
-	if (Q5OQ == "statfix") {
+	if (event_name == "statfix") {
 		return(0x01);
 	}
-	if (Q5OQ == "amnesty3") {
+	if (event_name == "amnesty3") {
 		return(0x01);
 	}
-	if (Q5OQ == "amnesty4") {
+	if (event_name == "amnesty4") {
 		return(0x01);
 	}
-	if (Q5OQ == "guarded") {
+	if (event_name == "guarded") {
 		return(0x01);
 	}
-	if (Q5OQ == "counokay") {
+	if (event_name == "counokay") {
 		return(0x01);
 	}
-	if (Q5OQ == "info") {
+	if (event_name == "info") {
 		return(0x01);
 	}
 	return(0x00);
@@ -102,7 +102,7 @@ function int Q5OP(obj it) {
 	string Q5OQ;
 	for (int i = 0x00; i < num; i++) {
 		Q5OQ = Q5OO[i];
-		if (!Q5ON(Q5OQ)) {
+		if (!is_recognized_npc_event(Q5OQ)) {
 			return(0x00);
 		}
 	}

@@ -2,7 +2,7 @@ inherits spelskil;
 
 member int Q4HY;
 
-function void Q5RL() {
+function void initialize_plate_mail_cost() {
 	if (!hasObjVar(this, "plateMailCost")) {
 		Q4HY = (0x00 - 0x05);
 	} else {
@@ -16,22 +16,22 @@ function void Q5RL() {
 }
 
 trigger creation {
-	Q5RL();
+	initialize_plate_mail_cost();
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q5RL();
+	initialize_plate_mail_cost();
 	return(0x01);
 }
 
 trigger equip {
-	Q43H(equippedon, 0x01, Q4HY);
+	modify_character_stat(equippedon, 0x01, Q4HY);
 	return(0x01);
 }
 
 trigger unequip {
-	int gold_amount_str = 0x00 - Q4HY;
-	Q43H(unequippedfrom, 0x01, gold_amount_str);
+	int Q463 = 0x00 - Q4HY;
+	modify_character_stat(unequippedfrom, 0x01, Q463);
 	return(0x01);
 }

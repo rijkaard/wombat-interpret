@@ -1,0 +1,13 @@
+{
+  "script": "human.m",
+  "commentary": "The param Q4QI in Q506 is actively used as the return value of objIsInRange and then immediately tested; calling it `unused_variable` is incorrect.",
+  "renames": {
+    "human.Q4UX": { "verdict": "accept" },
+    "human.Q506": { "verdict": "accept" },
+    "human.Q4LD": { "verdict": "accept" },
+    "human.Q5LC": { "verdict": "accept" },
+    "human.Q4UX:Q52T": { "verdict": "accept" },
+    "human.Q506:Q4QI": { "verdict": "suggest", "suggestion": "nearby_check", "reason": "The variable holds the result of objIsInRange and is immediately used in an if-test, so calling it unused_variable is misleading." },
+    "human.Q5LC:Q4OL": { "verdict": "accept" }
+  }
+}

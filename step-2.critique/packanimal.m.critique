@@ -1,0 +1,12 @@
+{
+  "script": "packanimal.m",
+  "commentary": "",
+  "renames": {
+    "packanimal.Q4SE": { "verdict": "accept" },
+    "packanimal.Q4ZV": { "verdict": "accept" },
+    "packanimal.Q4SE:Q68D": { "verdict": "accept" },
+    "packanimal.Q4SE:Q491": { "verdict": "accept" },
+    "packanimal.Q4ZV:Q5HY": { "verdict": "accept" },
+    "packanimal.Q4ZV:Q48U": { "verdict": "accept" }
+  }
+}

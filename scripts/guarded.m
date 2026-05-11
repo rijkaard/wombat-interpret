@@ -8,12 +8,12 @@ trigger objectloaded {
 	}
 	list myGuards;
 	getObjListVar(myGuards, this, "myGuards");
-	int num = Q5MA(myGuards);
+	int num = deduplicate_list(myGuards);
 	setObjVar(this, "myGuards", myGuards);
 	return(0x01);
 }
 
-function void Q41I(obj item_type, obj corpse) {
+function void validate_corpse(obj item_type, obj corpse) {
 	if (corpse == NULL()) {
 		bark(item_type, "CORPSE BAD (flobbitz)");
 	} else {
@@ -22,32 +22,32 @@ function void Q41I(obj item_type, obj corpse) {
 	return();
 }
 
-function void Q49I(int Q65M, obj user, obj Q5QN) {
+function void notify_guards_of_offense(int Q65M, obj user, obj Q5QN) {
 	int i;
-	obj Q44M;
+	obj current_guard;
 	list myGuards;
-	list Q5BU;
+	list valid_guards_list;
 	if (!hasObjVar(this, "myGuards")) {
 		return();
 	}
 	getObjListVar(myGuards, this, "myGuards");
 	for (i = 0x00; i < numInList(myGuards); i++) {
-		Q44M = myGuards[i];
-		if (isValid(Q44M)) {
-			appendToList(Q5BU, Q44M);
+		current_guard = myGuards[i];
+		if (isValid(current_guard)) {
+			appendToList(valid_guards_list, current_guard);
 		}
 	}
-	setObjVar(this, "myGuards", Q5BU);
+	setObjVar(this, "myGuards", valid_guards_list);
 	if (inJusticeRegion(getLocation(this))) {
 		return();
 	}
-	for (i = 0x00; i < numInList(Q5BU); i++) {
-		Q44M = Q5BU[i];
-		setObjVar(Q44M, "guardedObjectOffender", user);
-		setObjVar(Q44M, "guardedObjectComplaint", Q65M);
-		setObjVar(Q44M, "guardedObjectSecond", Q5QN);
-		setObjVar(Q44M, "guardedObjectSender", this);
-		shortCallback(Q44M, 0x01, 0x52);
+	for (i = 0x00; i < numInList(valid_guards_list); i++) {
+		current_guard = valid_guards_list[i];
+		setObjVar(current_guard, "guardedObjectOffender", user);
+		setObjVar(current_guard, "guardedObjectComplaint", item_type_id);
+		setObjVar(current_guard, "guardedObjectSecond", secondary_victim);
+		setObjVar(current_guard, "guardedObjectSender", this);
+		shortCallback(current_guard, 0x01, 0x52);
 	}
 	return();
 }
@@ -57,21 +57,21 @@ trigger ooruse {
 	if (isMobile(this)) {
 		return(0x01);
 	}
-	Q49I(0x00, user, NULL());
+	notify_guards_of_offense(0x00, user, NULL());
 	return(0x01);
 }
 
-function int Q59K() {
-	list Q57V;
+function int has_guards_in_range() {
+	list nearby_mobs;
 	obj x;
 	obj y;
 	if (!hasObjVar(this, "myGuards")) {
 		return(0x00);
 	}
-	getMobsInRange(Q57V, getLocation(this), 0x0A);
-	for (int i = 0x00; i < numInList(Q57V); i++) {
-		obj Q4FI = Q57V[i];
-		if (isInObjVarListSet(this, "myGuards", Q4FI)) {
+	getMobsInRange(nearby_mobs, getLocation(this), 0x0A);
+	for (int i = 0x00; i < numInList(nearby_mobs); i++) {
+		obj nearby_mob = nearby_mobs[i];
+		if (isInObjVarListSet(this, "myGuards", nearby_mob)) {
 			return(0x01);
 		}
 	}
@@ -82,14 +82,14 @@ trigger enterrange(0x05) {
 	Q672();
 	if (!inJusticeRegion(getLocation(this))) {
 		if (isMobile(this)) {
-			if (Q59K()) {
+			if (has_guards_in_range()) {
 				if (!isHidden(this)) {
 					ebarkTo(this, target, "[guarded]");
 				}
 			}
 		} else {
 			if (getObjType(this) != 0x01) {
-				if (Q59K()) {
+				if (has_guards_in_range()) {
 					if (!isHidden(this)) {
 						ebarkTo(this, target, getName(this) + " looks like it is being guarded.");
 					}
@@ -97,31 +97,31 @@ trigger enterrange(0x05) {
 			}
 		}
 	}
-	Q49I(0x01, target, NULL());
+	notify_guards_of_offense(0x01, target, NULL());
 	return(0x01);
 }
 
 trigger gotattacked {
 	Q672();
-	Q49I(0x02, attacker, NULL());
+	notify_guards_of_offense(0x02, attacker, NULL());
 	return(0x01);
 }
 
 trigger washit {
 	Q672();
-	Q49I(0x02, attacker, NULL());
+	notify_guards_of_offense(0x02, attacker, NULL());
 	return(0x01);
 }
 
 trigger wasgotten {
 	Q672();
-	Q49I(0x02, getter, NULL());
+	notify_guards_of_offense(0x02, getter, NULL());
 	return(0x01);
 }
 
 trigger death {
 	Q672();
-	Q49I(0x03, attacker, corpse);
+	notify_guards_of_offense(0x03, attacker, corpse);
 	return(0x01);
 }
 
@@ -137,7 +137,7 @@ trigger lookedat {
 
 function void Q672() {
 	setDefaultReturn(0x01);
-	if (Q59K()) {
+	if (has_guards_in_range()) {
 		return();
 	}
 	removeObjVar(this, "myGuards");

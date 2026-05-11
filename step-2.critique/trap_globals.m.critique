@@ -1,0 +1,12 @@
+{
+  "script": "trap_globals.m",
+  "commentary": "get_is_locked is an awkward name for a predicate function; is_locked better matches the boolean-check convention used elsewhere in this codebase.",
+  "renames": {
+    "trap_globals.Q4DB": { "verdict": "accept" },
+    "trap_globals.Q4YA": {
+      "verdict": "suggest",
+      "suggestion": "is_locked",
+      "reason": "The function is a simple boolean predicate checking the isLocked objvar; get_is_locked redundantly prefixes get onto a predicate that reads naturally as is_locked."
+    }
+  }
+}

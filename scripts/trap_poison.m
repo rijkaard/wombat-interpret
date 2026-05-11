@@ -7,14 +7,14 @@ trigger creation {
 }
 
 trigger message("removeTrap") {
-	Q4DB();
+	clear_trap_vars();
 	detachScript(this, "trap_poison");
 	return(0x00);
 }
 
 trigger message("triggerTrap") {
 	obj user = args[0x00];
-	if (Q4YA(user, this) > 0x00) {
+	if (get_is_locked(user, this) > 0x00) {
 		return(0x01);
 	}
 	barkTo(this, user, "A cloud of green gas engulfs your body!");
@@ -25,7 +25,7 @@ trigger message("triggerTrap") {
 	setObjVar(user, "poison_strength", Q52T);
 	attachScript(user, "poisoned");
 	receiveUnhealthyActionFrom(user, this);
-	Q4DB();
+	clear_trap_vars();
 	detachScript(this, "trap_poison");
 	return(0x01);
 }

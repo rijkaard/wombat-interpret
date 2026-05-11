@@ -1,6 +1,6 @@
 inherits globals;
 
-function void Q459(obj player) {
+function void register_player_at_campfire(obj player) {
 	if (!hasObjVar(player, "campFireId")) {
 		setObjVar(player, "campFireId", this);
 		setObjVar(player, "timeInCamp", 0x00);
@@ -10,7 +10,7 @@ function void Q459(obj player) {
 	return();
 }
 
-function void Q5M9(obj player) {
+function void unregister_player_at_campfire(obj player) {
 	if (!hasObjVar(player, "campFireId")) {
 		return();
 	}
@@ -27,7 +27,7 @@ trigger creation {
 	list Q49O;
 	getPlayersInRange(Q49O, getLocation(this), 0x07);
 	for (int i = 0x00; i < numInList(Q49O); i++) {
-		Q459(Q49O[i]);
+		register_player_at_campfire(Q49O[i]);
 	}
 	callBack(this, 0x02, 0x8E);
 	return(0x01);
@@ -37,7 +37,7 @@ trigger objectloaded {
 	list Q49O;
 	getPlayersInRange(Q49O, getLocation(this), 0x07);
 	for (int i = 0x00; i < numInList(Q49O); i++) {
-		Q459(Q49O[i]);
+		register_player_at_campfire(Q49O[i]);
 	}
 	callBack(this, 0x02, 0x8E);
 	return(0x01);
@@ -45,14 +45,14 @@ trigger objectloaded {
 
 trigger enterrange(0x07) {
 	if (isPlayer(target)) {
-		Q459(target);
+		register_player_at_campfire(target);
 	}
 	return(0x01);
 }
 
 trigger leaverange(0x07) {
 	if (isPlayer(target)) {
-		Q5M9(target);
+		unregister_player_at_campfire(target);
 	}
 	return(0x01);
 }
@@ -81,7 +81,7 @@ trigger callback(0x8E) {
 		setType(this, Q49B);
 		getPlayersInRange(Q49O, camp, 0x07);
 		for (i = 0x00; i < numInList(Q49O); i++) {
-			Q5M9(Q49O[i]);
+			unregister_player_at_campfire(Q49O[i]);
 		}
 		return(0x00);
 	}

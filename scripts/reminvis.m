@@ -8,15 +8,15 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q5MC(obj Q4XN) {
-	setInvisible(Q4XN, 0x00);
-	detachScript(Q4XN, "reminvis");
+function void make_visible(obj Q4XN) {
+	setInvisible(crystal_obj, 0x00);
+	detachScript(crystal_obj, "reminvis");
 	return();
 }
 
 trigger callback(0x94) {
 	if (getLocation(this) != where) {
-		Q5MC(this);
+		make_visible(this);
 	} else {
 		callback(this, 0x01, 0x94);
 	}
@@ -24,11 +24,11 @@ trigger callback(0x94) {
 }
 
 trigger callback(0x1F) {
-	Q5MC(this);
+	make_visible(this);
 	return(0x00);
 }
 
 trigger message("uninvis") {
-	Q5MC(this);
+	make_visible(this);
 	return(0x01);
 }

@@ -1,0 +1,9 @@
+{
+  "script": "cook.m",
+  "commentary": "",
+  "renames": {
+    "cook.Q4Z2": { "verdict": "accept" },
+    "cook.Q4Z2:Q66P": { "verdict": "accept" },
+    "cook.Q4Z2:Q4PD": { "verdict": "accept" }
+  }
+}

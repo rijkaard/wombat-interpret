@@ -1,0 +1,10 @@
+{
+  "script": "defbonus.m",
+  "commentary": "Two of the four renames use generic placeholder names (crystal_obj, has_crystal_var) that do not reflect their roles in this armor-bonus context.",
+  "renames": {
+    "defbonus.Q424": { "verdict": "accept" },
+    "defbonus.Q424:Q4XN": { "verdict": "suggest", "suggestion": "armor", "reason": "crystal_obj is a generic placeholder; this parameter is the armor item whose max AC is read in a defense-bonus script." },
+    "defbonus.Q424:Q5D0": { "verdict": "accept" },
+    "defbonus.Q424:Q5NC": { "verdict": "suggest", "suggestion": "result", "reason": "has_crystal_var is a generic placeholder; this holds the int return value of setMaxArmorClass." }
+  }
+}

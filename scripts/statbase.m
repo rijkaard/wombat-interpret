@@ -2,37 +2,37 @@ inherits spelskil;
 
 function int Q4MA(obj user, obj usedon, int Q5VX, int Q4ID, int Q5NM) {
 	int Q5NC = 0x00;
-	int gold_amount_str;
-	int delay_ticks;
-	if (Q50G(usedon)) {
-		loc user_loc = getLocation(user);
+	int Q463;
+	int Q4NC;
+	if (is_valid_spell_target(usedon)) {
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(user_loc, there));
+		faceHere(user, getDirectionInternal(Q4VS, there));
 		if (hasObjVar(this, "magicItemModifier")) {
 			int magic_modifier = getObjVar(this, "magicItemModifier");
-			delay_ticks = 0x06 * magic_modifier;
-			gold_amount_str = magic_modifier;
+			Q4NC = 0x06 * magic_modifier;
+			Q463 = magic_modifier;
 		} else {
-			delay_ticks = 0x06 * getSkillLevel(user, 0x19) / 0x05 + 0x01;
-			gold_amount_str = getSkillLevel(user, 0x19) / 0x0A + 0x01;
+			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05 + 0x01;
+			Q463 = getSkillLevel(user, 0x19) / 0x0A + 0x01;
 		}
 		if (!Q4ID) {
-			gold_amount_str = 0x00 - gold_amount_str;
+			Q463 = 0x00 - Q463;
 		}
-		if (!Q41Q(usedon, Q5VX, gold_amount_str, delay_ticks)) {
+		if (!Q41Q(usedon, Q5VX, Q463, Q4NC)) {
 			Q5NC = 0x01;
-			Q4RD(user);
+			display_spell_fizzle_effect(user);
 		} else {
-			doMobAnimation(usedon, Q4T7(Q5VX, Q4ID), 0x0A, 0x0F, 0x00, 0x00);
+			doMobAnimation(usedon, get_skill_icon_id(Q5VX, Q4ID), 0x0A, 0x0F, 0x00, 0x00);
 			sfx(there, Q4TA(Q5VX, Q4ID), 0x00);
 		}
 		if (!Q4ID) {
 			Q422(user, usedon, 0x00, Q5NM);
-			Q5UK(user, usedon, 0x02, Q5NM);
-			Q41C(user, usedon, Q5NM);
+			handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
+			trigger_spell_effect(user, usedon, Q5NM);
 			receiveUnhealthyActionFrom(usedon, user);
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

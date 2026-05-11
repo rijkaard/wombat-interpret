@@ -29,67 +29,67 @@ member int Q5U6;
 	return(0x01);
 }
 
-function void Q4KE(obj this, int Q52S) {
-	string Q60V;
-	int Q56B = random(0x02, Q52S);
-	int Q566;
-	string Q610;
-	string Q618;
-	int Q5KV;
-	int Q4AE;
-	for (int i = 0x00; i < Q56B; i++) {
-		Q618 = " ";
-		Q4AE = 0x00;
+function void generate_nonhuman_speech(obj this, int Q52S) {
+	string full_utterance;
+	int word_count = random(0x02, max_word_count);
+	int syllables_per_word;
+	string current_syllable;
+	string word_separator;
+	int punctuation_chance;
+	int capitalize_next_word;
+	for (int i = 0x00; i < word_count; i++) {
+		word_separator = " ";
+		capitalize_next_word = 0x00;
 		if (i != 0x00) {
-			Q5KV = random(0x01, 0x0F);
-			if (Q5KV < 0x0B) {
-				Q618 = " ";
+			punctuation_chance = random(0x01, 0x0F);
+			if (punctuation_chance < 0x0B) {
+				word_separator = " ";
 			} else {
-				Q4AE = 0x01;
-				if (Q5KV > 0x0D) {
-					Q618 = "! ";
+				capitalize_next_word = 0x01;
+				if (punctuation_chance > 0x0D) {
+					word_separator = "! ";
 				} else {
-					Q618 = ". ";
+					word_separator = ". ";
 				}
 			}
 		}
 		if (random(0x00, 0x0A) < 0x03) {
-			Q566 = random(0x01, 0x05);
+			syllables_per_word = random(0x01, 0x05);
 		} else {
-			Q566 = random(0x01, 0x03);
+			syllables_per_word = random(0x01, 0x03);
 		}
-		int Q68P = 0x00;
+		int nonhuman_type = 0x00;
 		if (hasObjVar(this, "nonHuman")) {
-			Q68P = getObjVar(this, "nonHuman");
+			nonhuman_type = getObjVar(this, "nonHuman");
 		}
-		for (int Q518 = 0x00; Q518 < Q566; Q518++) {
-			if (Q68P == 0x00) {
-				Q610 = getOrcishSyllable(random(0x00, 0x7FFF));
+		for (int board_index = 0x00; board_index < syllables_per_word; board_index++) {
+			if (nonhuman_type == 0x00) {
+				current_syllable = getOrcishSyllable(random(0x00, 0x7FFF));
 			} else {
-				if (Q68P == 0x01) {
-					Q610 = getWispishSyllable(random(0x00, 0x7FFF));
+				if (nonhuman_type == 0x01) {
+					current_syllable = getWispishSyllable(random(0x00, 0x7FFF));
 				} else {
-					if (Q68P == 0x02) {
-						Q610 = getLizardishSyllable(random(0x00, 0x7FFF));
+					if (nonhuman_type == 0x02) {
+						current_syllable = getLizardishSyllable(random(0x00, 0x7FFF));
 					} else {
-						Q610 = getRattishSyllable(random(0x00, 0x7FFF));
+						current_syllable = getRattishSyllable(random(0x00, 0x7FFF));
 					}
 				}
 			}
-			if ((Q518 == 0x00) && (Q4AE == 0x01)) {
-				toUpper(Q610, 0x00, 0x01);
+			if ((board_index == 0x00) && (capitalize_next_word == 0x01)) {
+				toUpper(current_syllable, 0x00, 0x01);
 			}
-			concat(Q618, Q610);
+			concat(word_separator, current_syllable);
 		}
-		concat(Q60V, Q618);
+		concat(full_utterance, word_separator);
 	}
 	if (random(0x01, 0x05) == 0x01) {
-		concat(Q60V, "!");
+		concat(full_utterance, "!");
 	} else {
-		concat(Q60V, ".");
+		concat(full_utterance, ".");
 	}
-	toUpper(Q60V, 0x00, 0x02);
-	bark(this, Q60V);
+	toUpper(full_utterance, 0x00, 0x02);
+	bark(this, full_utterance);
 	sfx(getLocation(this), Q5U6, 0x00);
 	return();
 }
@@ -130,7 +130,7 @@ trigger speech("*") {
 		}
 	}
 	if (Q4QI) {
-		Q4KE(this, ((Q52S / 0x02) + 0x01));
+		generate_nonhuman_speech(this, ((Q52S / 0x02) + 0x01));
 		string Q4XX;
 		if (random(0x00, 0x01) == 0x01) {
 			Q618 = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
@@ -170,10 +170,10 @@ trigger speech("*") {
 			break;
 		}
 		bark(this, Q4XX);
-		Q4KE(this, ((Q52S / 0x02) + 0x01));
+		generate_nonhuman_speech(this, ((Q52S / 0x02) + 0x01));
 		return(0x00);
 	}
-	Q4KE(this, Q52S);
+	generate_nonhuman_speech(this, Q52S);
 	return(0x00);
 }
 
@@ -181,13 +181,13 @@ trigger 0x64 enterrange(0x05) {
 	if (!isPlayer(target)) {
 		return(0x01);
 	}
-	Q4KE(this, 0x07);
+	generate_nonhuman_speech(this, 0x07);
 	return(0x01);
 }
 
 function void Q5LC(list Q4OL) {
 	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
-	Q4KE(this, 0x03);
+	generate_nonhuman_speech(this, 0x03);
 	bark(this, x);
 	return();
 }

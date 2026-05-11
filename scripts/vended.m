@@ -1,14 +1,14 @@
 inherits globals;
 
-function obj Q4TJ() {
-	obj Q63O = getTopmostContainer(this);
-	if (Q63O == NULL()) {
+function obj get_vendor_container() {
+	obj topmost_container = getTopmostContainer(this);
+	if (topmost_container == NULL()) {
 		return(NULL());
 	}
-	if (!hasScript(Q63O, "vendor")) {
+	if (!hasScript(topmost_container, "vendor")) {
 		return(NULL());
 	}
-	return(Q63O);
+	return(topmost_container);
 }
 
 function void cleanup() {
@@ -32,17 +32,17 @@ function obj Q4SD() {
 	if (hasObjVar(this, "vendedOwner")) {
 		return(getObjVar(this, "vendedOwner"));
 	}
-	return(getObjVar(Q4TJ(), "owner"));
+	return(getObjVar(get_vendor_container(), "owner"));
 }
 
-function int Q4SH() {
+function int get_vended_item_price() {
 	if (!hasObjVar(this, "vendedPrice")) {
 		return(0x00 - 0x01);
 	}
 	return(getObjVar(this, "vendedPrice"));
 }
 
-function int Q4YS(obj b) {
+function int is_currency_object(obj b) {
 	switch(getObjType(b)) {
 	case 0x0FEF
 	case 0x0FF0
@@ -86,7 +86,7 @@ function int Q4Z0(obj t) {
 		}
 		return(0x01);
 	}
-	if (Q4YS(t)) {
+	if (is_currency_object(t)) {
 		return(0x01);
 	}
 	obj Q47J = containedBy(t);
@@ -114,7 +114,7 @@ function void checkStatus() {
 			removeItem(Q4E4, 0x00);
 		}
 	}
-	if (Q4SH() < 0x00) {
+	if (get_vended_item_price() < 0x00) {
 		if (!Q4Z0(this)) {
 			setObjVar(this, "vendedPrice", getValue(this));
 		}
@@ -178,7 +178,7 @@ trigger wasgotten {
 	if (isEditing(getter)) {
 		return(0x01);
 	}
-	if (Q4SH() == 0x00) {
+	if (get_vended_item_price() == 0x00) {
 		return(0x01);
 	}
 	if (getter != Q4SD()) {
@@ -189,7 +189,7 @@ trigger wasgotten {
 }
 
 trigger wasdropped {
-	if (Q4TJ() == NULL()) {
+	if (get_vendor_container() == NULL()) {
 		setDefaultReturn(0x01);
 		cleanup();
 	}
@@ -213,15 +213,15 @@ trigger message("checkStatus") {
 }
 
 trigger lookedat {
-	string Q5KK = Q4SH();
-	if (Q4SH() == 0x00) {
+	string Q5KK = get_vended_item_price();
+	if (get_vended_item_price() == 0x00) {
 		Q5KK = "FREE!";
 	}
-	if (Q4SH() < 0x00) {
+	if (get_vended_item_price() < 0x00) {
 		Q5KK = "Not for sale.";
 		if (!Q4Z0(this)) {
 			setObjVar(this, "vendedPrice", getValue(this));
-			Q5KK = Q4SH();
+			Q5KK = get_vended_item_price();
 		}
 	}
 	string desc = "";
@@ -235,7 +235,7 @@ trigger lookedat {
 
 trigger give {
 	if (giver != Q4SD()) {
-		barkTo(Q4TJ(), giver, "I can only accept items from the shop owner.");
+		barkTo(get_vendor_container(), giver, "I can only accept items from the shop owner.");
 		return(0x00);
 	}
 	setObjVar(givenobj, "vendedOwner", giver);
@@ -257,8 +257,8 @@ trigger message("purchase") {
 		cleanup();
 		return(0x00);
 	}
-	obj vendor = Q4TJ();
-	int price = Q4SH();
+	obj vendor = get_vendor_container();
+	int price = get_vended_item_price();
 	if (price < 0x00) {
 		systemMessage(user, "This item is not for sale.");
 		return(0x00);
@@ -323,7 +323,7 @@ trigger objectloaded {
 		setObjVar(this, "vendedPrice", price);
 		removeObjVar(this, "price");
 	}
-	if (Q4TJ() == NULL()) {
+	if (get_vendor_container() == NULL()) {
 		cleanup();
 		return(0x01);
 	}

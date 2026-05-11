@@ -72,13 +72,13 @@ trigger targetobj {
 			given_item = getResource(Q685, usedon, "water", 0x03, 0x02);
 			if (Q685 < 0x01) {
 				if (Q66P == 0x0FFA) {
-					Q5XR(usedon, 0x14E0);
+					change_object_type_and_script(usedon, 0x14E0);
 				}
 				if (Q66P == 0x154D) {
-					Q5XR(usedon, 0x0E77);
+					change_object_type_and_script(usedon, 0x0E77);
 				}
 				if (Q66P == 0x0E7B) {
-					Q5XR(usedon, 0x0E83);
+					change_object_type_and_script(usedon, 0x0E83);
 				}
 			}
 			returnResourcesToBank(this, 0x01, "flour");

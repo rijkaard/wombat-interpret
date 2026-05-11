@@ -1,0 +1,8 @@
+{
+  "script": "reminvis.m",
+  "commentary": "The param name crystal_obj is misleading here — reminvis attaches to any invisible object (not crystals specifically); the function is a general visibility restorer.",
+  "renames": {
+    "reminvis.Q5MC": { "verdict": "accept" },
+    "reminvis.Q5MC:Q4XN": { "verdict": "suggest", "suggestion": "target", "reason": "The function makes any invisible object visible, not crystal-specific objects, so crystal_obj is misleading for this parameter." }
+  }
+}

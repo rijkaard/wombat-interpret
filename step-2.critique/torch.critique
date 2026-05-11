@@ -1,0 +1,18 @@
+{
+  "script": "torch",
+  "commentary": "current_container_type is a misnomer throughout — getObjType returns the tile/item type ID of the light source object itself, not a container type; all four Q62A locals should be renamed.",
+  "renames": {
+    "torch.Q532": { "verdict": "accept" },
+    "torch.Q659": { "verdict": "accept" },
+    "torch.Q658": { "verdict": "accept" },
+    "torch.Q49C": { "verdict": "accept" },
+    "torch.Q532:Q62A": { "verdict": "suggest", "suggestion": "item_type", "reason": "getObjType returns the object's tile type ID, not anything related to containers." },
+    "torch.Q659:Q62A": { "verdict": "suggest", "suggestion": "item_type", "reason": "Same as above — getObjType(this) is the light source's tile type, not a container type." },
+    "torch.Q659:Q527": { "verdict": "accept" },
+    "torch.Q659:Q47F": { "verdict": "accept" },
+    "torch.Q659:Q5BO": { "verdict": "accept" },
+    "torch.Q659:Q5CB": { "verdict": "accept" },
+    "torch.Q658:Q62A": { "verdict": "suggest", "suggestion": "item_type", "reason": "Same misnomer — getObjType(this) in blow_out_light_source is the object's tile type." },
+    "torch.Q49C:Q62A": { "verdict": "suggest", "suggestion": "item_type", "reason": "Same misnomer — getObjType(this) in extinguish_light_source is the object's tile type." }
+  }
+}

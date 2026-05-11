@@ -1,0 +1,9 @@
+{
+  "script": "sha_switch_hint.m",
+  "commentary": "",
+  "renames": {
+    "sha_switch_hint.Q4TE": { "verdict": "accept" },
+    "sha_switch_hint.Q4TE:Q5F8": { "verdict": "accept" },
+    "sha_switch_hint.Q4TE:Q63F": { "verdict": "accept" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "script": "virtueshield.m",
+  "commentary": "The proposed name 'trigger_callback' is too generic — the function's sole purpose is to schedule the shield's self-destruction via a short callback.",
+  "renames": {
+    "virtueshield.Q4HV": { "verdict": "suggest", "suggestion": "schedule_destroy", "reason": "'trigger_callback' names the mechanism, not the intent; the function exists only to schedule the shield destruction callback." }
+  }
+}

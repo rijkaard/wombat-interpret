@@ -1,0 +1,8 @@
+{
+  "script": "dye.m",
+  "commentary": "",
+  "renames": {
+    "dye.Q49X": { "verdict": "accept" },
+    "dye.Q49X:Q66P": { "verdict": "accept" }
+  }
+}

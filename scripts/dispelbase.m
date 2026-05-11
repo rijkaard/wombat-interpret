@@ -2,12 +2,12 @@ inherits spelskil;
 
 function int Q4JI(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if ((Q50G(usedon)) && (hasScript(usedon, "destcrea"))) {
-		loc user_loc = getLocation(user);
+	if ((is_valid_spell_target(usedon)) && (hasScript(usedon, "destcrea"))) {
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
 		int Q47W;
 		int Q44S = getSkillLevelReal(user, 0x19);
-		faceHere(user, getDirectionInternal(user_loc, there));
+		faceHere(user, getDirectionInternal(Q4VS, there));
 		Q47W = 0x00;
 		Q47W = getObjVar(usedon, "summonDifficulty");
 		int Q4IA = Q47W;
@@ -22,6 +22,6 @@ function int Q4JI(obj user, obj usedon) {
 			systemMessage(user, "The " + getName(usedon) + " resisted the attempt to dispel it!");
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

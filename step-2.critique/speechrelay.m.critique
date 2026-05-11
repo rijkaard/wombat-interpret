@@ -1,0 +1,11 @@
+{
+  "script": "speechrelay.m",
+  "commentary": "empty_message_args is overly verbose for a trivial empty list used in a single message call.",
+  "renames": {
+    "speechrelay.Q45F": { "verdict": "accept" },
+    "speechrelay.Q5MB": { "verdict": "accept" },
+    "speechrelay.Q45F:Q4E2": { "verdict": "accept" },
+    "speechrelay.Q5MB:Q4E2": { "verdict": "accept" },
+    "speechrelay.Q5MB:Q5DP": { "verdict": "suggest", "suggestion": "args", "reason": "The list is immediately passed as message args and the 'empty' qualifier adds noise; args is sufficient at this scope." }
+  }
+}

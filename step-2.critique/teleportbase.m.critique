@@ -1,0 +1,8 @@
+{
+  "script": "teleportbase.m",
+  "commentary": "",
+  "renames": {
+    "teleportbase.Q46G": { "verdict": "accept" },
+    "teleportbase.Q46G:Q5FJ": { "verdict": "accept" }
+  }
+}

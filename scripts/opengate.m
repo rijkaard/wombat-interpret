@@ -11,13 +11,13 @@ trigger creation {
 	return(0x00);
 }
 
-function void Q4K1(obj me, obj player) {
-	list Q59P;
-	appendToList(Q59P, 0x00);
-	appendToList(Q59P, "Yes");
-	appendToList(Q59P, 0x01);
-	appendToList(Q59P, "No");
-	selectType(player, me, 0x2C, "Dost thou wish to step into the moongate?", Q59P);
+function void prompt_moongate_confirmation(obj me, obj player) {
+	list report_menu_options;
+	appendToList(report_menu_options, 0x00);
+	appendToList(report_menu_options, "Yes");
+	appendToList(report_menu_options, 0x01);
+	appendToList(report_menu_options, "No");
+	selectType(player, me, 0x2C, "Dost thou wish to step into the moongate?", report_menu_options);
 	return();
 }
 
@@ -30,38 +30,38 @@ function int Q4K2(obj me, obj player) {
 	return(0x00);
 }
 
-function int Q4C6(obj me, obj player) {
+function int is_moongate_blocked_by_justice_region(obj me, obj player) {
 	if ((inJusticeRegion(getLocation(me))) && (!inJusticeRegion(Q4OG))) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4ZP(obj gate, obj it) {
+function int can_player_use_gate(obj gate, obj it) {
 	if (!Q5FU) {
 		return(0x00);
 	}
 	if (getDistanceInTiles(getLocation(gate), getLocation(it)) > 0x01) {
 		return(0x00);
 	}
-	int Q5YU = getZ(getLocation(it));
-	int Q5AW = getZ(getLocation(gate));
-	int Q5AD = getHeight(gate);
-	int Q5AT = Q5AW + Q5AD;
-	if ((Q5YU < Q5AW) || (Q5YU > Q5AT)) {
+	int player_z_coordinate = getZ(getLocation(it));
+	int gate_z_coordinate = getZ(getLocation(gate));
+	int gate_height = getHeight(gate);
+	int gate_max_z = gate_z_coordinate + gate_height;
+	if ((player_z_coordinate < gate_z_coordinate) || (player_z_coordinate > gate_max_z)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 function int Q4K3(obj gate, obj Q68S) {
-	if (!Q4ZP(gate, Q68S)) {
+	if (!can_player_use_gate(gate, Q68S)) {
 		return(0x01);
 	}
 	Q48E(Q68S);
 	int Q527;
-	if (Q4C6(gate, Q68S)) {
-		Q4K1(gate, Q68S);
+	if (is_moongate_blocked_by_justice_region(gate, Q68S)) {
+		prompt_moongate_confirmation(gate, Q68S);
 		Q527 = teleport(Q68S, getLocation(gate));
 		return(0x00);
 	} else {
@@ -88,7 +88,7 @@ trigger typeselected(0x2C) {
 	if (objtype != 0x00) {
 		return(0x00);
 	}
-	if (!Q4ZP(this, user)) {
+	if (!can_player_use_gate(this, user)) {
 		return(0x00);
 	}
 	int Q527 = Q4K2(this, user);

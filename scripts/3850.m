@@ -1,10 +1,10 @@
 inherits potion;
 
 trigger use {
-	if (!Q4H6(user)) {
+	if (!consume_potion(user)) {
 		return(0x00);
 	}
-	if (Q4NQ(user) == 0x00) {
+	if (has_free_hand_to_drink_potion(user) == 0x00) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);

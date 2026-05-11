@@ -1,0 +1,33 @@
+{
+  "script": "itemmanip.m",
+  "commentary": "",
+  "renames": {
+    "itemmanip.Q5XR": { "verdict": "accept" },
+    "itemmanip.Q4XA": { "verdict": "accept" },
+    "itemmanip.Q4DV": { "verdict": "accept" },
+    "itemmanip.Q50A": { "verdict": "accept" },
+    "itemmanip.Q4ZI": { "verdict": "accept" },
+    "itemmanip.Q4ZJ": { "verdict": "accept" },
+    "itemmanip.Q46J": { "verdict": "accept" },
+    "itemmanip.Q5XR:Q5G0": { "verdict": "accept" },
+    "itemmanip.Q5XR:Q5G2": { "verdict": "accept" },
+    "itemmanip.Q5XR:Q5WW": { "verdict": "accept" },
+    "itemmanip.Q5XR:Q5WV": { "verdict": "accept" },
+    "itemmanip.Q4XA:Q5N4": { "verdict": "accept" },
+    "itemmanip.Q4XA:Q5N2": { "verdict": "accept" },
+    "itemmanip.Q4XA:Q5WY": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q5NJ": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q5UB": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q4HS": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q5N4": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q4YD": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q4YB": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q55Y": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q4P9": { "verdict": "accept" },
+    "itemmanip.Q4DV:Q4P8": { "verdict": "accept" },
+    "itemmanip.Q50A:Q5HC": { "verdict": "accept" },
+    "itemmanip.Q4ZI:Q5HC": { "verdict": "accept" },
+    "itemmanip.Q4ZJ:Q5HC": { "verdict": "accept" },
+    "itemmanip.Q46J:Q66L": { "verdict": "accept" }
+  }
+}

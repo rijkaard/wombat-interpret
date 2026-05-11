@@ -2,13 +2,13 @@ inherits spelskil;
 
 function int Q4KV(obj user, loc place) {
 	int Q5NC = 0x00;
-	if (Q50F(place)) {
-		loc user_loc = getLocation(user);
+	if (is_location_in_map(place)) {
+		loc Q4VS = getLocation(user);
 		loc Q516;
 		obj Q50X;
 		int Q44S = getSkillLevelReal(user, 0x19);
 		int Q47W = 0x00;
-		faceHere(user, getDirectionInternal(user_loc, place));
+		faceHere(user, getDirectionInternal(Q4VS, place));
 		list Q483;
 		getMobsInRange(Q483, place, 0x08);
 		int Q53Y;
@@ -33,6 +33,6 @@ function int Q4KV(obj user, loc place) {
 			}
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

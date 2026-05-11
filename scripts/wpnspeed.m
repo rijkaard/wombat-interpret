@@ -11,11 +11,11 @@ trigger creation {
 }
 
 trigger equip {
-	Q43H(equippedon, Q5VX, gold_amount_str);
+	modify_character_stat(equippedon, Q5VX, gold_amount_str);
 	return(0x01);
 }
 
 trigger unequip {
-	Q43H(unequippedfrom, Q5VX, 0x00 - gold_amount_str);
+	modify_character_stat(unequippedfrom, Q5VX, 0x00 - gold_amount_str);
 	return(0x01);
 }

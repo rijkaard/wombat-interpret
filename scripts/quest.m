@@ -1,8 +1,8 @@
 inherits quest_general_funcs;
 
-forward int Q5I7();
+forward int get_random_binary_value();
 
-forward obj Q4SI();
+forward obj select_random_quest_protagonist();
 
 forward void Q45C(obj );
 
@@ -16,7 +16,7 @@ forward void Q4ET(obj , int );
 
 forward int Q4SJ(obj );
 
-forward void Q66F();
+forward void gather_eligible_quest_actors();
 
 trigger objectloaded {
 	deleteObject(this);
@@ -35,7 +35,7 @@ trigger creation {
 member list Q5DN;
 
 member int Q5EN = 0x00;
-	Q66F();
+	gather_eligible_quest_actors();
 	if (0x00) {
 		debugMessage("Initializing quest egg.");
 		bark(this, "Initializing quest egg.");
@@ -55,18 +55,18 @@ trigger callback(0x4F) {
 	return(0x00);
 }
 
-function void Q66F() {
-	list Q4A9;
-	obj Q60R;
+function void gather_eligible_quest_actors() {
+	list npcs_in_range;
+	obj selected_message_index;
 	clearList(Q5DN);
-	getNPCsInRange(Q4A9, getLocation(this), 0x32);
-	for (int i = 0x00; i < numInList(Q4A9); i++) {
-		Q60R = Q4A9[i];
-		if (!hasObjVar(Q60R, "isActor")) {
-			if (isHuman(Q60R)) {
-				if (!isGuard(Q60R)) {
-					if (!hasScript(Q60R, "pet")) {
-						appendToList(Q5DN, Q60R);
+	getNPCsInRange(npcs_in_range, getLocation(this), 0x32);
+	for (int i = 0x00; i < numInList(npcs_in_range); i++) {
+		selected_message_index = npcs_in_range[i];
+		if (!hasObjVar(selected_message_index, "isActor")) {
+			if (isHuman(selected_message_index)) {
+				if (!isGuard(selected_message_index)) {
+					if (!hasScript(selected_message_index, "pet")) {
+						appendToList(Q5DN, selected_message_index);
 					}
 				}
 			}
@@ -77,10 +77,10 @@ function void Q66F() {
 
 trigger speech("*") {
 	if (0x00) {
-		Q66F();
+		gather_eligible_quest_actors();
 		debugMessage("Adding a new quest: order.");
 		bark(this, "Adding a new quest: order.");
-		obj Q5KS = Q4SI();
+		obj Q5KS = select_random_quest_protagonist();
 		if (Q5KS == NULL()) {
 			debugMessage("Failed to find a protagonist.");
 			bark(this, "Failed to find a protagonist.");
@@ -100,8 +100,8 @@ trigger callback(0x46) {
 	if (0x00) {
 		debugMessage("Adding a new quest: interval.");
 	}
-	Q66F();
-	obj Q5KS = Q4SI();
+	gather_eligible_quest_actors();
+	obj Q5KS = select_random_quest_protagonist();
 	Q45C(Q5KS);
 	callBack(this, 0x2710, 0x46);
 	return(0x01);
@@ -112,7 +112,7 @@ function void Q45C(obj Q5KS) {
 	if (0x00) {
 		debugMessage("Selecting a quest type.");
 	}
-	switch(Q5I7()) {
+	switch(get_random_binary_value()) {
 	case 0x00
 		if (0x00) {
 			debugMessage("Selected fetch quest.");
@@ -146,33 +146,33 @@ function void Q45C(obj Q5KS) {
 	return();
 }
 
-function int Q5I7() {
+function int get_random_binary_value() {
 	return(random(0x00, 0x01));
 }
 
-function obj Q4SI() {
-	obj Q60T;
+function obj select_random_quest_protagonist() {
+	obj selected_protagonist;
 	if (numInList(Q5DN) > 0x00) {
-		Q60T = Q5DN[random(0x00, numInList(Q5DN) - 0x01)];
+		selected_protagonist = Q5DN[random(0x00, numInList(Q5DN) - 0x01)];
 	}
-	if (hasObjVar(Q60T, "isActor")) {
+	if (hasObjVar(selected_protagonist, "isActor")) {
 		if (0x00) {
 			debugMessage("Selected a protagonist who is already an actor.");
-			bark(Q60T, "I am already an actor!");
+			bark(selected_protagonist, "I am already an actor!");
 		}
-		Q60T = NULL();
+		selected_protagonist = NULL();
 	}
-	if (getBackpack(Q60T) == NULL()) {
+	if (getBackpack(selected_protagonist) == NULL()) {
 		if (0x00) {
 			debugMessage("Selected actor without a backpack.");
 		}
-		Q60T = NULL();
+		selected_protagonist = NULL();
 	}
 	if (0x00) {
 		debugMessage("Quest protagonist selected.");
-		bark(Q60T, "I am now a quest actor!");
+		bark(selected_protagonist, "I am now a quest actor!");
 	}
-	return(Q60T);
+	return(selected_protagonist);
 }
 
 function void Q5VO(obj Q5KS) {
@@ -191,7 +191,7 @@ function void Q5VO(obj Q5KS) {
 		if (0x00) {
 			debugMessage("Specific item fetch attempted.");
 		}
-		Q4WD = Q4SI();
+		Q4WD = select_random_quest_protagonist();
 		if (Q4WD == NULL()) {
 			if (0x00) {
 				debugMessage("Specific item fetch aborted.");
@@ -236,7 +236,7 @@ function void Q5VO(obj Q5KS) {
 }
 
 function void Q5VQ(obj Q5KS) {
-	obj victim = Q4SI();
+	obj victim = select_random_quest_protagonist();
 	if (victim == NULL()) {
 		if (0x00) {
 			debugMessage("Murder quest aborted for ack of a victim.");
@@ -246,7 +246,7 @@ function void Q5VQ(obj Q5KS) {
 	}
 	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
 	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
-	Q59W = Q59W + getName(victim) + Q59D();
+	Q59W = Q59W + getName(victim) + build_murder_justification_text();
 	int Q5D9 = random(0x02, 0x03);
 	Q4ET(Q5KS, Q5D9);
 	setObjVar(Q5KS, "questMurderReason", Q59W);
@@ -275,7 +275,7 @@ function void Q5VM(obj Q5KS) {
 	if (0x00) {
 		debugMessage("Specific item fetch attempted.");
 	}
-	destination = Q4SI();
+	destination = select_random_quest_protagonist();
 	if (destination == NULL()) {
 		if (0x00) {
 			debugMessage("Item delivery aborted.");

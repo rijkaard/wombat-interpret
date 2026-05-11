@@ -1,0 +1,14 @@
+{
+  "script": "opengate",
+  "commentary": "Three issues: 'report_menu_options' carries a misleading 'report' prefix for what is a plain Yes/No dialog list; 'is_moongate_blocked_by_justice_region' implies prevention but the gate is not blocked — it merely prompts for confirmation when crossing out of a justice region; the '_coordinate' suffix on the two z-value locals is needlessly verbose for scoped variables.",
+  "renames": {
+    "opengate.Q4K1": { "verdict": "accept" },
+    "opengate.Q4C6": { "verdict": "suggest", "suggestion": "exits_justice_region", "reason": "The function detects that the gate leads out of a justice region (triggering a confirmation prompt), not that anything is blocked." },
+    "opengate.Q4ZP": { "verdict": "accept" },
+    "opengate.Q4K1:Q59P": { "verdict": "suggest", "suggestion": "menu_options", "reason": "'report_menu_options' imports a 'report' prefix with no meaning in a confirmation dialog context." },
+    "opengate.Q4ZP:Q5YU": { "verdict": "suggest", "suggestion": "player_z", "reason": "'_coordinate' is redundant noise for a scoped local whose type and usage already make its meaning clear." },
+    "opengate.Q4ZP:Q5AW": { "verdict": "suggest", "suggestion": "gate_z", "reason": "Same verbosity issue as player_z_coordinate; 'gate_z' is the established short form for the paired variable." },
+    "opengate.Q4ZP:Q5AD": { "verdict": "accept" },
+    "opengate.Q4ZP:Q5AT": { "verdict": "accept" }
+  }
+}

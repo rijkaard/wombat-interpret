@@ -1,0 +1,15 @@
+{
+  "script": "player.m",
+  "commentary": "notify_guild_removal misrepresents the function's purpose (it validates/syncs guild membership on load, not specifically notifying of removal), and the sentinel broadcast location variable name is confusing.",
+  "renames": {
+    "player.Q4UL": { "verdict": "accept" },
+    "player.Q4TI": { "verdict": "suggest", "suggestion": "verify_guild_membership", "reason": "The function checks that the guild still exists and syncs info on objectloaded; it does not specifically notify of removal." },
+    "player.Q4DD": { "verdict": "accept" },
+    "player.Q4V1": { "verdict": "accept" },
+    "player.Q4DC": { "verdict": "accept" },
+    "player.Q4TI:Q55H": { "verdict": "suggest", "suggestion": "broadcast_origin", "reason": "This is a sentinel loc (0,0,-80) used as the source for multiMessageToLoc broadcast, not a meaningful message origin location." },
+    "player.Q4TI:Q4UE": { "verdict": "accept" },
+    "player.Q4V1:Q5MN": { "verdict": "accept" },
+    "player.Q4V1:Q55V": { "verdict": "accept" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "script": "eat.m",
+  "commentary": "",
+  "renames": {
+    "eat.Q4NG": { "verdict": "accept" },
+    "eat.Q4NG:Q4QY": { "verdict": "accept" },
+    "eat.Q4NG:Q61U": { "verdict": "accept" },
+    "eat.Q4NG:Q5OD": { "verdict": "accept" },
+    "eat.Q4NG:Q5LD": { "verdict": "accept" },
+    "eat.Q4NG:Q5CN": { "verdict": "accept" }
+  }
+}

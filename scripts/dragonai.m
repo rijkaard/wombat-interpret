@@ -22,9 +22,9 @@ member int Q57H;
 
 member obj Q57M;
 
-forward void Q45M(obj me, int Q4OS);
+forward void adjust_projectile_position(obj me, int Q4OS);
 
-function void Q41B(obj me) {
+function void schedule_dragon_action(obj me) {
 	int time = random(Q421, Q420);
 	callback(me, time, 0x65);
 	return();
@@ -36,11 +36,11 @@ trigger creation {
 	Q49P = 0x01;
 	Q421 = 0x07;
 	Q420 = 0x0E;
-	Q41B(this);
+	schedule_dragon_action(this);
 	return(0x01);
 }
 
-function int Q41E(obj me, obj target) {
+function int dragon_special_attack(obj me, obj target) {
 	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
 	sfx(user_loc, 0x016A, 0x00);
 	Q494 = 0x01;
@@ -56,7 +56,7 @@ function int Q41F(obj me, obj target) {
 		if ((!isDead(victim)) && (canSeeLoc(me, there) == 0x01)) {
 			disableBehaviors(me);
 			faceHere(me, getDirectionInternal(user_loc, there));
-			Q41E(me, target);
+			dragon_special_attack(me, target);
 			Q49P = 0x00;
 			int time = random(Q421, Q420);
 			callback(me, time, 0x64);
@@ -69,7 +69,7 @@ function int Q41F(obj me, obj target) {
 trigger callback(0x2F) {
 	int damage = (getCurHP(this) / 0x0A);
 	int Q4OS = getFacing(this);
-	Q45M(this, Q4OS);
+	adjust_projectile_position(this, Q4OS);
 	if (Q4DJ == 0x00) {
 		int Q4AY = random(0x01, 0x64);
 		if (Q4AY > 0x21) {
@@ -101,9 +101,9 @@ trigger callback(0x19) {
 	return(0x00);
 }
 
-function void Q45M(obj me, int Q4OS) {
+function void adjust_projectile_position(obj me, int Q4OS) {
 	user_loc = getLocation(me);
-	switch(Q4OS) {
+	switch(direction_offset) {
 	case 0x00
 		setY(user_loc, getY(user_loc) - 0x03)setZ(user_loc, getZ(user_loc) + 0x0C)break;
 	case 0x01
@@ -153,7 +153,7 @@ trigger callback(0x64) {
 }
 
 trigger callback(0x65) {
-	Q41B(this);
+	schedule_dragon_action(this);
 	if (containedBy(this) == NULL()) {
 		if (getNumTargets(this) > 0x00) {
 			obj target = getFirstVisableTargetInRange(this, 0x09);

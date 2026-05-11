@@ -25,9 +25,9 @@ trigger targetobj {
 	int Q45S = 0x00;
 	int Q5YW = 0x00;
 	int potion = 0x00;
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x01) {
+	if (getDistanceInTiles(Q4VS, there) > 0x01) {
 		systemMessage(user, "You are too far away to do that.");
 		return(0x00);
 	}

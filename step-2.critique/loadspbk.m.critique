@@ -1,0 +1,9 @@
+{
+  "script": "loadspbk.m",
+  "commentary": "",
+  "renames": {
+    "loadspbk.Q4KI": { "verdict": "accept" },
+    "loadspbk.Q4KI:Q4HC": { "verdict": "accept" },
+    "loadspbk.Q4KI:Q4HD": { "verdict": "accept" }
+  }
+}

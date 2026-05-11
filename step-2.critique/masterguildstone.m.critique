@@ -1,0 +1,8 @@
+{
+  "script": "masterguildstone.m",
+  "commentary": "Both Q663 locals are declared but never assigned or read within their respective functions; names are acceptable as documentation.",
+  "renames": {
+    "masterguildstone.Q66E:Q663": { "verdict": "accept" },
+    "masterguildstone.Q4II:Q663": { "verdict": "accept" }
+  }
+}

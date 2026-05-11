@@ -32,10 +32,10 @@ member obj Q59N;
 }
 
 trigger 0x64 enterrange(0x05) {
-	if (!Q4BN(this, target)) {
+	if (!is_valid_quest_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = Q4RO(target);
+	string Q58D = build_quest_greeting(target);
 	string Q612;
 	if (Q59U != NULL()) {
 		Q612 = getName(Q59U);
@@ -46,10 +46,10 @@ trigger 0x64 enterrange(0x05) {
 	if (Q59N != NULL()) {
 		Q58D = Q58D + " " + getName(Q59N) + " hath one, I hear. ";
 	}
-	Q58D = Q58D + Q4RP(this);
+	Q58D = Q58D + build_quest_reward_message(this);
 	setObjVar(this, "questIntroMessage", Q58D);
 	setObjVar(this, "questTarget", target);
-	Q4LW(this, target);
+	face_and_engage_target(this, target);
 	return(0x01);
 }
 

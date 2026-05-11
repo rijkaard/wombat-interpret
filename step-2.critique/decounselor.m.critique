@@ -1,0 +1,7 @@
+{
+  "script": "decounselor.m",
+  "commentary": "",
+  "renames": {
+    "decounselor.Q4JA": { "verdict": "accept" }
+  }
+}

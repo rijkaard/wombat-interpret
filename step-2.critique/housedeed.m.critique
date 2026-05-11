@@ -1,0 +1,19 @@
+{
+  "script": "housedeed.m",
+  "commentary": "Two parameter names in create_house_deed_key are misleading: Q5AO is the placed house multi object not the deed, and Q5AP is the house sign not a door; the door-list count variable name is also off.",
+  "renames": {
+    "housedeed.Q4WV": { "verdict": "accept" },
+    "housedeed.Q4WT": { "verdict": "accept" },
+    "housedeed.Q4WV:Q5AO": { "verdict": "accept" },
+    "housedeed.Q4WV:Q5CV": { "verdict": "accept" },
+    "housedeed.Q4WT:Q5AO": { "verdict": "suggest", "suggestion": "house_object", "reason": "Q5AO is the placed house multi structure, not the deed item; calling it deed_object conflicts with Q4H5 which is the actual deed." },
+    "housedeed.Q4WT:Q5AB": { "verdict": "accept" },
+    "housedeed.Q4WT:Q5AP": { "verdict": "suggest", "suggestion": "house_sign_object", "reason": "The caller passes myhousesign into Q5AP, so optional_extra_door is inaccurate; it is the house sign which is attached to the key as an extra lockable." },
+    "housedeed.Q4WT:Q575": { "verdict": "accept" },
+    "housedeed.Q4WT:Q51X": { "verdict": "accept" },
+    "housedeed.Q4WT:Q51W": { "verdict": "accept" },
+    "housedeed.Q4WT:Q47G": { "verdict": "accept" },
+    "housedeed.Q4WT:Q55T": { "verdict": "suggest", "suggestion": "door_count", "reason": "This is the count of doors in the unlock list, not generic contents; door_count is shorter and accurate." },
+    "housedeed.Q4WT:Q4EJ": { "verdict": "accept" }
+  }
+}

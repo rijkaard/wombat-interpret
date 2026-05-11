@@ -1,7 +1,7 @@
 inherits spelskil;
 
 trigger ishitting {
-	if (Q50D(victim)) {
+	if (is_poison_creature(victim)) {
 		intRet(damamt * 0x02);
 		doMobAnimation(victim, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
 	}

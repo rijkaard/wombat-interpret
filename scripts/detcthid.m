@@ -1,32 +1,32 @@
 inherits spelskil;
 
-function void Q4JF(obj user, loc place) {
-	loc user_loc = getLocation(user);
-	faceHere(user, getDirectionInternal(user_loc, place));
-	int Q4VV = 0x00;
+function void detect_hidden_objects(obj user, loc place) {
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	int found_hidden = 0x00;
 	if (testSkill(user, 0x0E)) {
-		list Q4VX;
-		list Q4VW;
-		getMobsInRange(Q4VX, place, 0x02);
-		getObjectsInRange(Q4VW, place, 0x02);
-		concatList(Q4VX, Q4VW);
-		for (int x = 0x00; x < numInList(Q4VX); x++) {
-			if (!isMobile(Q4VX[x])) {
-				if (hasObjVar(Q4VX[x], "trapLevel")) {
-					barkTo(Q4VX[x], user, "You notice something funny about this object.");
-					Q4VV = 0x01;
+		list nearby_entities;
+		list nearby_objects_list;
+		getMobsInRange(nearby_entities, place, 0x02);
+		getObjectsInRange(nearby_objects_list, place, 0x02);
+		concatList(nearby_entities, nearby_objects_list);
+		for (int x = 0x00; x < numInList(nearby_entities); x++) {
+			if (!isMobile(nearby_entities[x])) {
+				if (hasObjVar(nearby_entities[x], "trapLevel")) {
+					barkTo(nearby_entities[x], user, "You notice something funny about this object.");
+					found_hidden = 0x01;
 				}
 			}
-			if (isInvisible(Q4VX[x]) && !isEditing(Q4VX[x])) {
-				Q4VV = 0x01;
-				setInvisible(Q4VX[x], 0x00);
-				if (isPlayer(Q4VX[x])) {
-					barkTo(Q4VX[x], Q4VX[x], "You have been revealed!");
+			if (isInvisible(nearby_entities[x]) && !isEditing(nearby_entities[x])) {
+				found_hidden = 0x01;
+				setInvisible(nearby_entities[x], 0x00);
+				if (isPlayer(nearby_entities[x])) {
+					barkTo(nearby_entities[x], nearby_entities[x], "You have been revealed!");
 				}
 			}
 		}
 	}
-	if (!Q4VV) {
+	if (!found_hidden) {
 		systemMessage(user, "You can see nothing hidden there.");
 	}
 	return();
@@ -52,5 +52,5 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	Q4JF(user, place)return(0x00);
+	detect_hidden_objects(user, place)return(0x00);
 }

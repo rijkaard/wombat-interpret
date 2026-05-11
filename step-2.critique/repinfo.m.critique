@@ -1,0 +1,18 @@
+{
+  "script": "repinfo.m",
+  "commentary": "Several locals are misnamed: the string-building buffer is called 'current_item_in_contents' but it's a message string, not a container item; the loop variable Q4G3 is typed obj but named 'location_coordinate'; Q539 should match the Q676 pattern used in the sibling functions.",
+  "renames": {
+    "repinfo.Q5KN": { "verdict": "accept" },
+    "repinfo.Q5KL": { "verdict": "accept" },
+    "repinfo.Q5KM": { "verdict": "accept" },
+    "repinfo.Q5KN:Q539": { "verdict": "suggest", "suggestion": "var_name", "reason": "The param is a string key name, not a list; matches the 'var_name' used for the same role in Q5KL and Q5KM." },
+    "repinfo.Q5KN:Q58D": { "verdict": "suggest", "suggestion": "msg", "reason": "This is a string display buffer built up for systemMessage, not an item from any container." },
+    "repinfo.Q5KN:Q5FC": { "verdict": "accept" },
+    "repinfo.Q5KN:Q4G3": { "verdict": "suggest", "suggestion": "list_item", "reason": "Declared as obj and holds each element of object_list; 'location_coordinate' implies a loc type which is incorrect." },
+    "repinfo.Q5KL:Q676": { "verdict": "accept" },
+    "repinfo.Q5KL:Q58D": { "verdict": "suggest", "suggestion": "msg", "reason": "Same pattern as Q5KN:Q58D — a string buffer passed to systemMessage, not a container item." },
+    "repinfo.Q5KM:Q676": { "verdict": "accept" },
+    "repinfo.Q5KM:Q58D": { "verdict": "suggest", "suggestion": "msg", "reason": "Same pattern as Q5KN:Q58D — a string buffer passed to systemMessage, not a container item." },
+    "repinfo.Q5KM:Q4G3": { "verdict": "suggest", "suggestion": "list_item", "reason": "Holds the obj retrieved from the obj-list var; 'location_coordinate' implies a loc type which is incorrect." }
+  }
+}

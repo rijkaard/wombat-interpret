@@ -1,0 +1,7 @@
+{
+  "script": "comreceiver.m",
+  "commentary": "",
+  "renames": {
+    "comreceiver.Q4DQ": { "verdict": "accept" }
+  }
+}

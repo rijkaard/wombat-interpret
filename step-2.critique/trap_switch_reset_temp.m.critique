@@ -1,0 +1,9 @@
+{
+  "script": "trap_switch_reset_temp.m",
+  "commentary": "",
+  "renames": {
+    "trap_switch_reset_temp.Q4TE": { "verdict": "accept" },
+    "trap_switch_reset_temp.Q4TE:Q5F8": { "verdict": "accept" },
+    "trap_switch_reset_temp.Q4TE:Q63F": { "verdict": "accept" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "script": "incite.m",
+  "commentary": "Both parameter names for is_creature_loyal are wrong: the obj is a creature, not a location, and the int is a loyalty value, not a skill index.",
+  "renames": {
+    "incite.Q4CJ": { "verdict": "accept" },
+    "incite.Q4CJ:Q5H7": { "verdict": "suggest", "suggestion": "creature", "reason": "The parameter is an NPC obj checked for loyalty ObjVars; 'location_to_check' is wrong in type and meaning." },
+    "incite.Q4CJ:Q525": { "verdict": "suggest", "suggestion": "loyalty", "reason": "The int comes from getObjVar(..., 'myLoyalty') and is compared as a loyalty level; 'skill_index' is wrong and unrelated." }
+  }
+}

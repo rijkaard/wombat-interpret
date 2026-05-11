@@ -92,44 +92,44 @@ trigger callback(0x2F) {
 }
 
 function int Q4KD() {
-	list Q514;
+	list nearby_objects;
 	int success = 0x00;
 	int Q61T;
 	Q5HH = 0x0470, 0x08B6, 0x14;
 	Q5HI = 0x046D, 0x08B9, 0x14;
 	Q5HJ = 0x046A, 0x08B6, 0x14;
 	Q5HK = 0x046D, 0x08B3, 0x14;
-	getObjectsAt(Q514, Q5HH);
-	for (int i = 0x00; i < numInList(Q514); i++) {
-		Q61T = getObjType(Q514[i]);
+	getObjectsAt(nearby_objects, Q5HH);
+	for (int i = 0x00; i < numInList(nearby_objects); i++) {
+		Q61T = getObjType(nearby_objects[i]);
 		if (Q61T == 0x0F0E) {
-			obj Q45Q = Q514[i];
+			obj Q45Q = nearby_objects[i];
 			success++;
 		}
 	}
-	clearList(Q514);
-	getObjectsAt(Q514, Q5HI);
-	for (i = 0x00; i < numInList(Q514); i++) {
-		Q61T = getObjType(Q514[i]);
+	clearList(nearby_objects);
+	getObjectsAt(nearby_objects, Q5HI);
+	for (i = 0x00; i < numInList(nearby_objects); i++) {
+		Q61T = getObjType(nearby_objects[i]);
 		if (Q61T == 0x1F2B) {
-			obj fire = Q514[i];
+			obj fire = nearby_objects[i];
 			success++;
 		}
 	}
-	getObjectsAt(Q514, Q5HJ);
-	for (i = 0x00; i < numInList(Q514); i++) {
-		Q61T = getObjType(Q514[i]);
+	getObjectsAt(nearby_objects, Q5HJ);
+	for (i = 0x00; i < numInList(nearby_objects); i++) {
+		Q61T = getObjType(nearby_objects[i]);
 		if (Q61T == 0x19B8) {
-			obj Q4NE = Q514[i];
+			obj Q4NE = nearby_objects[i];
 			success++;
 		}
 	}
-	clearList(Q514);
-	getObjectsAt(Q514, Q5HK);
-	for (i = 0x00; i < numInList(Q514); i++) {
-		Q61T = getObjType(Q514[i]);
+	clearList(nearby_objects);
+	getObjectsAt(nearby_objects, Q5HK);
+	for (i = 0x00; i < numInList(nearby_objects); i++) {
+		Q61T = getObjType(nearby_objects[i]);
 		if (Q61T == 0x0FFA) {
-			obj water = Q514[i];
+			obj water = nearby_objects[i];
 			success++;
 		}
 	}
@@ -181,15 +181,15 @@ trigger callback(0x1B) {
 }
 
 function void Q4EP() {
-	int delay_ticks;
+	int Q4NC;
 	loc Q5XN = 0x2E, 0x4D, 0x00;
 	doLocAnimation(Q5XN, 0x3728, 0x08, 0x14, 0x00, 0x00);
 	obj daemon = createGlobalNPCAt(0x022F, Q5XN, 0x00);
 	sfx(Q5XN, 0x0216, 0x00);
 	setType(daemon, 0x0A);
 	attachScript(daemon, "destcrea");
-	delay_ticks = 0x0384;
-	callback(daemon, delay_ticks, 0x08);
+	Q4NC = 0x0384;
+	callback(daemon, Q4NC, 0x08);
 	doDamage(subject, daemon, 0x00);
 	return();
 }

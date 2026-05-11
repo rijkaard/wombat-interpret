@@ -1,20 +1,20 @@
 inherits sndfx;
 
-function int Q4SW(int Q52T) {
-	return((Q52T - 0x01) * 0x03E8 / 0x07);
+function int calculate_spell_cast_time_ms(int Q52T) {
+	return((quest_difficulty_level - 0x01) * 0x03E8 / 0x07);
 }
 
-function void Q4J5(obj user, int Q68O) {
-	int Q65M = getObjType(user);
-	if (Q65M < 0xC8) {
-		if (Q65M == 0x16) {
-			animateMobile(user, 0x04 + Q68O - 0x01, 0x04, 0x01, 0x00, 0x00);
+function void animate_spell_casting(obj user, int Q68O) {
+	int item_type_id = getObjType(user);
+	if (item_type_id < 0xC8) {
+		if (item_type_id == 0x16) {
+			animateMobile(user, 0x04 + cast_type - 0x01, 0x04, 0x01, 0x00, 0x00);
 			return();
 		}
-		if ((Q65M != 0x18) && (Q65M != 0x09) && (Q65M != 0x0A) && (Q65M != 0x04)) {
+		if ((item_type_id != 0x18) && (item_type_id != 0x09) && (item_type_id != 0x0A) && (item_type_id != 0x04)) {
 			return();
 		}
-		switch(Q68O) {
+		switch(cast_type) {
 		case 0x01
 			animateMobile(user, 0x0C, 0x07, 0x01, 0x00, 0x00);
 			break;
@@ -24,11 +24,11 @@ function void Q4J5(obj user, int Q68O) {
 			break;
 		}
 	} else {
-		if (Q65M >= 0x0190) {
+		if (item_type_id >= 0x0190) {
 			if (getItemAtSlot(user, 0x19) != NULL()) {
 				return();
 			}
-			switch(Q68O) {
+			switch(cast_type) {
 			case 0x01
 				animateMobile(user, 0x10, 0x07, 0x01, 0x00, 0x00);
 				break;
@@ -42,15 +42,15 @@ function void Q4J5(obj user, int Q68O) {
 	return();
 }
 
-function int Q501(obj it) {
-	int Q5F8 = getObjType(it);
-	if ((Q5F8 < 0x1F2D) || (Q5F8 > 0x1F6C)) {
+function int is_weapon_type(obj it) {
+	int switch_state_id = getObjType(it);
+	if ((switch_state_id < 0x1F2D) || (switch_state_id > 0x1F6C)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q505(obj it) {
+function int is_specific_object(obj it) {
 	if (!isValid(it)) {
 		return(0x00)}
 	if (getObjType(it) == 0x0EFA) {
@@ -60,12 +60,12 @@ function int Q505(obj it) {
 }
 
 function int Q4ZN(obj it) {
-	if (Q501(it)) {
+	if (is_weapon_type(it)) {
 		obj container = containedBy(it);
 		if (container == NULL()) {
 			return(0x01);
 		}
-		if (!Q505(container)) {
+		if (!is_specific_object(container)) {
 			return(0x01);
 		}
 	}
@@ -76,71 +76,71 @@ function int isScroll() {
 	return(Q4ZN(this));
 }
 
-function int Q41P(obj user, int Q4EF) {
-	if (Q4EF > (getCurMana(user))) {
+function int check_sufficient_mana(obj user, int Q4EF) {
+	if (required_mana > (getCurMana(user))) {
 		barkToHued(user, user, 0x22, "Insufficient mana for this spell.");
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q4T2(obj it) {
+function int get_spell_index_from_item(obj it) {
 	int num = getMiscData(it) - 0x01;
 	return(num);
 }
 
-function int Q4SZ(int Q5UX) {
-	return(Q5UX + 0x01);
+function int increment_value(int Q5UX) {
+	return(spell_circle_id + 0x01);
 }
 
 function int Q42S(obj Q4XN) {
 	int Q5US = 0x02;
-	if (Q501(Q4XN)) {
-		Q5US = (Q4T2(Q4XN) / 0x08) + 0x01;
+	if (is_weapon_type(Q4XN)) {
+		Q5US = (get_spell_index_from_item(Q4XN) / 0x08) + 0x01;
 	}
 	return(Q5US);
 }
 
-function int Q4SY(int num) {
+function int calculate_spell_difficulty(int num) {
 	return((num / 0x08) + 0x01);
 }
 
-function int Q4SX(int Q52T) {
-	int Q4EF = 0x00;
-	switch(Q52T) {
+function int get_spell_mana_cost(int Q52T) {
+	int required_mana = 0x00;
+	switch(quest_difficulty_level) {
 	case 0x01
-		Q4EF = 0x04;
+		required_mana = 0x04;
 		break;
 	case 0x02
-		Q4EF = 0x06;
+		required_mana = 0x06;
 		break;
 	case 0x03
-		Q4EF = 0x09;
+		required_mana = 0x09;
 		break;
 	case 0x04
-		Q4EF = 0x0B;
+		required_mana = 0x0B;
 		break;
 	case 0x05
-		Q4EF = 0x0E;
+		required_mana = 0x0E;
 		break;
 	case 0x06
-		Q4EF = 0x14;
+		required_mana = 0x14;
 		break;
 	case 0x07
-		Q4EF = 0x28;
+		required_mana = 0x28;
 		break;
 	case 0x08
-		Q4EF = 0x32;
+		required_mana = 0x32;
 		break;
 	}
-	return(Q4EF);
+	return(required_mana);
 }
 
 function int Q4ZA(obj it) {
 	if (it == NULL()) {
 		return(0x01);
 	}
-	if (Q505(it)) {
+	if (is_specific_object(it)) {
 		return(0x01);
 	}
 	return(0x00);
@@ -164,7 +164,7 @@ function int Q49Q(obj user, int Q55B) {
 			return(0x00);
 		}
 	}
-	if (!Q41P(user, Q55B)) {
+	if (!check_sufficient_mana(user, Q55B)) {
 		barkToHued(user, user, 0x22, "Not enough mana to cast this spell.");
 		return(0x00);
 	}
@@ -189,9 +189,9 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 			removeObjVar(user, "spellCastersLevel");
 		}
 	}
-	Q662(user, 0x00);
-	int Q5US = Q4SY(Q5UX);
-	int Q55B = Q4SX(Q5US);
+	remove_invisibility_and_hide_script(user, 0x00);
+	int Q5US = calculate_spell_difficulty(Q5UX);
+	int Q55B = get_spell_mana_cost(Q5US);
 	if (!Q49R(user, usedon, Q55B)) {
 		return(0x00);
 	}
@@ -199,7 +199,7 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 	if (Q50V) {
 		Q5TG = 0x02;
 	}
-	int Q4IB = Q4SW(Q5US - Q5TG);
+	int Q4IB = calculate_spell_cast_time_ms(Q5US - Q5TG);
 	if (testAndLearnSkill(user, 0x19, Q4IB, 0x28) <= 0x00) {
 		return(0x00);
 	}
@@ -209,29 +209,29 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 
 function int Q4LT(obj user, loc usedon, obj Q5UY) {
 	int Q50V = Q4ZN(Q5UY);
-	int Q5UX = Q4T2(Q5UY);
+	int Q5UX = get_spell_index_from_item(Q5UY);
 	return(Q4LU(user, usedon, Q5UX, Q50V));
 }
 
-function int Q5YB(obj user, list Q5BD) {
-	int Q5LS = 0x00;
-	int Q526 = 0x00;
-	for (int Q4CK = 0x00; (Q4CK < numInList(Q5BD)) && (Q526 == 0x00); Q4CK++) {
-		Q5LS = Q5BD[Q4CK];
-		if (getGeneric(user, Q5LS) <= 0x00) {
-			Q526 = 0x01;
+function int consume_spell_reagents(obj user, list Q5BD) {
+	int current_reagent_type = 0x00;
+	int insufficient_reagents_flag = 0x00;
+	for (int reagent_index = 0x00; (reagent_index < numInList(Q5BD)) && (insufficient_reagents_flag == 0x00); reagent_index++) {
+		current_reagent_type = Q5BD[reagent_index];
+		if (getGeneric(user, current_reagent_type) <= 0x00) {
+			insufficient_reagents_flag = 0x01;
 			break;
 		}
 	}
-	if (Q526 == 0x01) {
+	if (insufficient_reagents_flag == 0x01) {
 		if (isPlayer(user)) {
 			barkToHued(user, user, 0x22, "More reagents are needed for this spell.");
 		}
 		return(0x00);
 	} else {
-		for (int Q4SK = 0x00; Q4SK < numInList(Q5BD); Q4SK++) {
-			Q5LS = Q5BD[Q4SK];
-			destroyGeneric(user, Q5LS, 0x01);
+		for (int consumption_index = 0x00; consumption_index < numInList(Q5BD); consumption_index++) {
+			current_reagent_type = Q5BD[consumption_index];
+			destroyGeneric(user, current_reagent_type, 0x01);
 		}
 		return(0x01);
 	}
@@ -241,7 +241,7 @@ function int Q5YB(obj user, list Q5BD) {
 	return(0x00);
 }
 
-function void Q4RD(obj user) {
+function void display_spell_fizzle_effect(obj user) {
 	if (isPlayer(user)) {
 		barkTo(user, user, "The spell fizzles.");
 	}
@@ -250,26 +250,26 @@ function void Q4RD(obj user) {
 	return();
 }
 
-function obj Q4ES(int Q5F8, loc place) {
-	int Q4XW = getTileHeight(Q5F8);
-	int Q5JN = getZ(place) + 0x10;
-	int Q5BH = getZ(place) - 0x10;
-	setZ(place, findGoodZ(place, Q5BH, Q5JN, Q4XW, 0x01));
+function obj create_object_at_good_z(int Q5F8, loc place) {
+	int object_height = getTileHeight(switch_state_id);
+	int upper_z_bound = getZ(place) + 0x10;
+	int lower_z_bound = getZ(place) - 0x10;
+	setZ(place, findGoodZ(place, lower_z_bound, upper_z_bound, object_height, 0x01));
 	if (getZ(place) != (0x00 - 0x80)) {
-		return(createGlobalObjectAt(Q5F8, place));
+		return(createGlobalObjectAt(switch_state_id, place));
 	}
 	return(NULL());
 }
 
-function int Q46K(loc where, int Q4VQ) {
-	list Q5FJ;
-	int Q57E = getZ(where);
-	int Q56I = Q57E + Q4VQ;
-	getObjectsAtInZRange(Q5FJ, where, Q57E, Q56I);
-	int num = numInList(Q5FJ);
+function int check_wall_in_z_range(loc where, int Q4VQ) {
+	list objects_in_range;
+	int base_z = getZ(where);
+	int max_z = base_z + z_range;
+	getObjectsAtInZRange(objects_in_range, where, base_z, max_z);
+	int num = numInList(objects_in_range);
 	obj it;
 	for (int i = 0x00; i < num; i++) {
-		it = Q5FJ[i];
+		it = objects_in_range[i];
 		if (hasScript(it, "crtwall")) {
 			return(0x01);
 		}
@@ -283,214 +283,214 @@ function obj Q4EQ(int Q5F8, loc place) {
 	int Q5BH = getZ(place) - 0x10;
 	setZ(place, findGoodZ(place, Q5BH, Q5JN, Q4XW, 0x01));
 	if (getZ(place) != (0x00 - 0x80)) {
-		if (!Q46K(place, Q4XW)) {
+		if (!check_wall_in_z_range(place, Q4XW)) {
 			return(createGlobalObjectAt(Q5F8, place));
 		}
 	}
 	return(NULL());
 }
 
-function void Q4SL(list Q5LQ, int Q5UT) {
-	switch(Q5UT) {
+function void populate_spell_reagents(list Q5LQ, int Q5UT) {
+	switch(spell_id) {
 	case 0x00
-		Q5LQ = 0x0F7B, 0x0F88;
+		reagent_list = 0x0F7B, 0x0F88;
 		break;
 	case 0x01
-		Q5LQ = 0x0F84, 0x0F85, 0x0F86;
+		reagent_list = 0x0F84, 0x0F85, 0x0F86;
 		break;
 	case 0x02
-		Q5LQ = 0x0F85, 0x0F88;
+		reagent_list = 0x0F85, 0x0F88;
 		break;
 	case 0x03
-		Q5LQ = 0x0F84, 0x0F85, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F85, 0x0F8D;
 		break;
 	case 0x04
-		Q5LQ = 0x0F7A, 0x0F88;
+		reagent_list = 0x0F7A, 0x0F88;
 		break;
 	case 0x05
-		Q5LQ = 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F8D, 0x0F8C;
 		break;
 	case 0x06
-		Q5LQ = 0x0F84, 0x0F8C, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F8C, 0x0F8D;
 		break;
 	case 0x07
-		Q5LQ = 0x0F84, 0x0F88;
+		reagent_list = 0x0F84, 0x0F88;
 		break;
 	case 0x08
-		Q5LQ = 0x0F7B, 0x0F86;
+		reagent_list = 0x0F7B, 0x0F86;
 		break;
 	case 0x09
-		Q5LQ = 0x0F86, 0x0F88;
+		reagent_list = 0x0F86, 0x0F88;
 		break;
 	case 0x0A
-		Q5LQ = 0x0F84, 0x0F85;
+		reagent_list = 0x0F84, 0x0F85;
 		break;
 	case 0x0B
-		Q5LQ = 0x0F88, 0x0F8D;
+		reagent_list = 0x0F88, 0x0F8D;
 		break;
 	case 0x0C
-		Q5LQ = 0x0F84, 0x0F8C, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F8C, 0x0F8D;
 		break;
 	case 0x0D
-		Q5LQ = 0x0F7B, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F8C;
 		break;
 	case 0x0E
-		Q5LQ = 0x0F84, 0x0F85, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F85, 0x0F8C;
 		break;
 	case 0x0F
-		Q5LQ = 0x0F86, 0x0F88;
+		reagent_list = 0x0F86, 0x0F88;
 		break;
 	case 0x10
-		Q5LQ = 0x0F84, 0x0F86;
+		reagent_list = 0x0F84, 0x0F86;
 		break;
 	case 0x11
-		Q5LQ = 0x0F7A, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F8C;
 		break;
 	case 0x12
-		Q5LQ = 0x0F8C, 0x0F7B, 0x0F84;
+		reagent_list = 0x0F8C, 0x0F7B, 0x0F84;
 		break;
 	case 0x13
-		Q5LQ = 0x0F88;
+		reagent_list = 0x0F88;
 		break;
 	case 0x14
-		Q5LQ = 0x0F7B, 0x0F86;
+		reagent_list = 0x0F7B, 0x0F86;
 		break;
 	case 0x15
-		Q5LQ = 0x0F7B, 0x0F86;
+		reagent_list = 0x0F7B, 0x0F86;
 		break;
 	case 0x16
-		Q5LQ = 0x0F7B, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F8C;
 		break;
 	case 0x17
-		Q5LQ = 0x0F7B, 0x0F84;
+		reagent_list = 0x0F7B, 0x0F84;
 		break;
 	case 0x18
-		Q5LQ = 0x0F84, 0x0F85, 0x0F86;
+		reagent_list = 0x0F84, 0x0F85, 0x0F86;
 		break;
 	case 0x19
-		Q5LQ = 0x0F84, 0x0F85, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F85, 0x0F86, 0x0F8C;
 		break;
 	case 0x1A
-		Q5LQ = 0x0F84, 0x0F88, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F88, 0x0F8C;
 		break;
 	case 0x1B
-		Q5LQ = 0x0F7A, 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F8D, 0x0F8C;
 		break;
 	case 0x1C
-		Q5LQ = 0x0F84, 0x0F85, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F85, 0x0F86, 0x0F8D;
 		break;
 	case 0x1D
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
 		break;
 	case 0x1E
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8D;
 		break;
 	case 0x1F
-		Q5LQ = 0x0F7A, 0x0F7B, 0x0F86;
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86;
 		break;
 	case 0x20
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F88;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F88;
 		break;
 	case 0x21
-		Q5LQ = 0x0F84, 0x0F7A, 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F7A, 0x0F8D, 0x0F8C;
 		break;
 	case 0x22
-		Q5LQ = 0x0F7B, 0x0F84, 0x0F88;
+		reagent_list = 0x0F7B, 0x0F84, 0x0F88;
 		break;
 	case 0x23
-		Q5LQ = 0x0F84, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F86, 0x0F8D;
 		break;
 	case 0x24
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F88, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F88, 0x0F8C;
 		break;
 	case 0x25
-		Q5LQ = 0x0F84, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F84, 0x0F86, 0x0F8D;
 		break;
 	case 0x26
-		Q5LQ = 0x0F7A, 0x0F88, 0x0F8D;
+		reagent_list = 0x0F7A, 0x0F88, 0x0F8D;
 		break;
 	case 0x27
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
 		break;
 	case 0x28
-		Q5LQ = 0x0F84, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F86, 0x0F8C;
 		break;
 	case 0x29
-		Q5LQ = 0x0F7A, 0x0F88;
+		reagent_list = 0x0F7A, 0x0F88;
 		break;
 	case 0x2A
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
 		break;
 	case 0x2B
-		Q5LQ = 0x0F7B, 0x0F88;
+		reagent_list = 0x0F7B, 0x0F88;
 		break;
 	case 0x2C
-		Q5LQ = 0x0F7A, 0x0F7B, 0x0F86;
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86;
 		break;
 	case 0x2D
-		Q5LQ = 0x0F84, 0x0F86, 0x0F88, 0x0F8C;
+		reagent_list = 0x0F84, 0x0F86, 0x0F88, 0x0F8C;
 		break;
 	case 0x2E
-		Q5LQ = 0x0F7A, 0x0F85, 0x0F8D;
+		reagent_list = 0x0F7A, 0x0F85, 0x0F8D;
 		break;
 	case 0x2F
-		Q5LQ = 0x0F7B, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F8C;
 		break;
 	case 0x30
-		Q5LQ = 0x0F7A, 0x0F7B, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86, 0x0F8C;
 		break;
 	case 0x31
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8D, 0x0F8C;
 		break;
 	case 0x32
-		Q5LQ = 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F8D, 0x0F8C;
 		break;
 	case 0x33
-		Q5LQ = 0x0F7A, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
 		break;
 	case 0x34
-		Q5LQ = 0x0F86, 0x0F7A, 0x0F7B, 0x0F8D;
+		reagent_list = 0x0F86, 0x0F7A, 0x0F7B, 0x0F8D;
 		break;
 	case 0x35
-		Q5LQ = 0x0F7A, 0x0F84, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7A, 0x0F84, 0x0F86, 0x0F8C;
 		break;
 	case 0x36
-		Q5LQ = 0x0F7B, 0x0F8D, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F8D, 0x0F86, 0x0F8C;
 		break;
 	case 0x37
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
 		break;
 	case 0x38
-		Q5LQ = 0x0F7B, 0x0F85, 0x0F86, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F85, 0x0F86, 0x0F8C;
 		break;
 	case 0x39
-		Q5LQ = 0x0F7A, 0x0F7B, 0x0F86, 0x0F88;
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86, 0x0F88;
 		break;
 	case 0x3A
-		Q5LQ = 0x0F7B, 0x0F84, 0x0F85;
+		reagent_list = 0x0F7B, 0x0F84, 0x0F85;
 		break;
 	case 0x3B
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
 		break;
 	case 0x3C
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
 		break;
 	case 0x3D
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
 		break;
 	case 0x3E
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
 		break;
 	case 0x3F
-		Q5LQ = 0x0F7B, 0x0F86, 0x0F8D;
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
 		break;
 	}
 	return();
 }
 
-function string Q4T5(int Q5UT) {
+function string get_spell_rune_words(int Q5UT) {
 	string name;
-	switch(Q5UT) {
+	switch(spell_id) {
 	case 0x00
 		name = "Uus Jux";
 		break;
@@ -687,9 +687,9 @@ function string Q4T5(int Q5UT) {
 	return(name);
 }
 
-function string Q4T0(int Q5UT) {
+function string get_spell_name_by_index(int Q5UT) {
 	string name;
-	switch(Q5UT) {
+	switch(spell_id) {
 	case 0x00
 		name = "Clumsy";
 		break;
@@ -886,9 +886,9 @@ function string Q4T0(int Q5UT) {
 	return(name);
 }
 
-function string Q4SQ(int Q5UT) {
+function string get_spell_name(int Q5UT) {
 	string name;
-	switch(Q5UT) {
+	switch(spell_id) {
 	case 0x00
 		name = "clumsy";
 		break;
@@ -1085,33 +1085,33 @@ function string Q4SQ(int Q5UT) {
 	return(name);
 }
 
-function int Q4T1(int num) {
+function int calculate_spell_difficulty_variant(int num) {
 	return((num / 0x08) + 0x01);
 }
 
-function int Q4T3(int num) {
+function int get_spell_graphic_id(int num) {
 	if ((num < 0x00) || (num > 0x3F)) {
 		return(0x00 - 0x01);
 	}
-	int Q5NC;
+	int has_crystal_var;
 	if (num == 0x06) {
-		Q5NC = 0x1F2D;
+		has_crystal_var = 0x1F2D;
 	} else {
 		if ((num >= 0x00) && (num <= 0x05)) {
-			Q5NC = 0x1F2E + num;
+			has_crystal_var = 0x1F2E + num;
 		} else {
-			Q5NC = 0x1F34 + num - 0x07;
+			has_crystal_var = 0x1F34 + num - 0x07;
 		}
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
 function int Q4T4(int num) {
-	return(Q4T3(num - 0x01));
+	return(get_spell_graphic_id(num - 0x01));
 }
 
 function string Q4SR(int Q5UT) {
-	return(Q4SQ(Q5UT - 0x01));
+	return(get_spell_name(Q5UT - 0x01));
 }
 
 function int Q5YC(obj user, obj Q5UY) {
@@ -1119,11 +1119,11 @@ function int Q5YC(obj user, obj Q5UY) {
 		return(0x01);
 	}
 	list Q5LQ;
-	Q4SL(Q5LQ, Q4T2(Q5UY));
-	return(Q5YB(user, Q5LQ));
+	populate_spell_reagents(Q5LQ, get_spell_index_from_item(Q5UY));
+	return(consume_spell_reagents(user, Q5LQ));
 }
 
-function int Q4NQ(obj user) {
+function int has_free_hand_to_drink_potion(obj user) {
 	obj rightHand = getItemAtSlot(user, 0x01);
 	obj leftHand = getItemAtSlot(user, 0x02);
 	if (leftHand != NULL()) {
@@ -1139,40 +1139,40 @@ function int Q4NQ(obj user) {
 	return(0x01);
 }
 
-function int Q558(obj Q487, obj boss, int Q54B, int Q5DC) {
+function int initialize_pet_with_boss(obj Q487, obj boss, int Q54B, int Q5DC) {
 	list myBoss = boss;
-	setObjVar(Q487, "myBoss", myBoss);
-	setObjVar(Q487, "myLoyalty", Q54B);
-	if (Q5DC) {
-		setObjVar(Q487, "isPet", 0x01);
+	setObjVar(pet_object, "myBoss", myBoss);
+	setObjVar(pet_object, "myLoyalty", loyalty_level);
+	if (mark_as_pet_flag) {
+		setObjVar(pet_object, "isPet", 0x01);
 	}
-	makeBeelineFailPathfind(Q487, 0x01);
-	disableBehaviors(Q487);
-	attachScript(Q487, "pet");
+	makeBeelineFailPathfind(pet_object, 0x01);
+	disableBehaviors(pet_object);
+	attachScript(pet_object, "pet");
 	return(0x01);
 }
 
-function int Q42P(int damage) {
-	int Q527 = damage * 0x19;
-	if (Q527 > 0x03E8) {
-		Q527 = 0x03E8;
+function int calculate_damage_with_scaling_25(int damage) {
+	int container_result = damage * 0x19;
+	if (container_result > 0x03E8) {
+		container_result = 0x03E8;
 	}
-	return(Q527);
+	return(container_result);
 }
 
-function int Q42Q(int Q52T) {
-	int Q527 = Q52T * 0x32;
-	if (Q527 > 0x03E8) {
-		Q527 = 0x03E8;
+function int calculate_damage_with_scaling_50(int Q52T) {
+	int container_result = quest_difficulty_level * 0x32;
+	if (container_result > 0x03E8) {
+		container_result = 0x03E8;
 	}
-	return(Q527);
+	return(container_result);
 }
 
 function int Q4BH(obj user, obj usedon, int damage) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (testAndLearnSkill(usedon, 0x1A, Q42P(damage), 0x32) > 0x00) {
+	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_25(damage), 0x32) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return((damage + 0x01) / 0x02);
 	}
@@ -1183,7 +1183,7 @@ function int Q4BI(obj user, obj usedon, int damage) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (Q5ZJ(usedon, 0x1A, Q42P(damage), 0x28) > 0x00) {
+	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_25(damage), 0x28) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return((damage + 0x01) / 0x02);
 	}
@@ -1194,7 +1194,7 @@ function int Q4CM(obj user, obj usedon, int Q52T) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (testAndLearnSkill(usedon, 0x1A, Q42Q(Q52T), 0x32) > 0x00) {
+	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_50(Q52T), 0x32) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return(0x01);
 	}
@@ -1205,34 +1205,34 @@ function int Q4CN(obj user, obj usedon, int Q52T) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (Q5ZJ(usedon, 0x1A, Q42Q(Q52T), 0x28) > 0x00) {
+	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_50(Q52T), 0x28) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function void Q5UK(obj user, obj usedon, int num, int Q5NO) {
+function void handle_pvp_crime_report(obj user, obj usedon, int num, int Q5NO) {
 	if (user == usedon) {
 		return();
 	}
-	obj Q49N = user;
+	obj aggressor_object = user;
 	obj victim = usedon;
-	if (Q5NO) {
-		Q49N = usedon;
+	if (swap_aggressor_victim_flag) {
+		aggressor_object = usedon;
 		victim = user;
 	}
 	if (getCompileFlag(0x01)) {
-		if (!canBeFreelyAggressedBy(victim, Q49N)) {
-			committedCrimeAt(Q49N, getLocation(victim), 0x01E0);
+		if (!canBeFreelyAggressedBy(victim, aggressor_object)) {
+			committedCrimeAt(aggressor_object, getLocation(victim), 0x01E0);
 		}
 	} else {
-		callGuards(Q49N, getLocation(victim), num);
+		callGuards(aggressor_object, getLocation(victim), num);
 	}
 	return();
 }
 
-function void Q5UL(obj user, loc where, int num, int Q5NO) {
+function void report_crime_at_location(obj user, loc where, int num, int Q5NO) {
 	if (getCompileFlag(0x01)) {
 		committedCrimeAt(user, where, 0x01E0);
 	} else {
@@ -1241,15 +1241,15 @@ function void Q5UL(obj user, loc where, int num, int Q5NO) {
 	return();
 }
 
-function int Q41X(obj user, obj target) {
-	int Q5NC = 0x00;
+function int has_magic_reflection(obj user, obj target) {
+	int has_crystal_var = 0x00;
 	if (hasScript(target, "reflctor")) {
-		Q5NC = 0x01;
+		has_crystal_var = 0x01;
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
-function int Q4Z7(obj it) {
+function int is_human(obj it) {
 	return(isHuman(it));
 }
 
@@ -1261,7 +1261,7 @@ function int Q43E(obj Q5U8, obj target, int damage) {
 		loc Q5TR = getLocation(Q5U8);
 		Q5T9 = inJusticeRegion(Q5TR);
 		if (isNPC(Q5U8)) {
-			if (!Q4Z7(Q5U8)) {
+			if (!is_human(Q5U8)) {
 				Q5DD = 0x00;
 			}
 		}
@@ -1271,7 +1271,7 @@ function int Q43E(obj Q5U8, obj target, int damage) {
 		loc Q639 = getLocation(target);
 		Q637 = inJusticeRegion(Q639);
 		if (isNPC(target)) {
-			if (!Q4Z7(target)) {
+			if (!is_human(target)) {
 				Q5DD = 0x00;
 			}
 		}
@@ -1300,66 +1300,66 @@ function void Q423(obj Q5U8, obj target, int damage, int Q65M, int Q5NM) {
 	return();
 }
 
-function int Q41L(obj Q4P2, obj target) {
+function int is_target_within_vertical_range(obj Q4P2, obj target) {
 	if (isCounselor(target)) {
 		return(0x00);
 	}
-	int Q5NC = 0x00;
-	loc Q4P3 = getLocation(Q4P2);
-	int Q6A1 = getZ(Q4P3);
-	loc Q5YV = getLocation(target);
-	int Q6A3 = getZ(Q5YV);
-	int Q4HE = 0x08;
-	if (Q6A3 >= Q6A1) {
-		int Q63Q = Q6A1 + Q4HE;
-		if (Q6A3 <= Q63Q) {
-			Q5NC = 0x01;
+	int has_crystal_var = 0x00;
+	loc caster_location = getLocation(spell_effect_object);
+	int caster_z_coordinate = getZ(caster_location);
+	loc target_location = getLocation(target);
+	int target_z_coordinate = getZ(target_location);
+	int vertical_range_tolerance = 0x08;
+	if (target_z_coordinate >= caster_z_coordinate) {
+		int maximum_acceptable_z = caster_z_coordinate + vertical_range_tolerance;
+		if (target_z_coordinate <= maximum_acceptable_z) {
+			has_crystal_var = 0x01;
 		}
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
-function void Q41T(obj scroll, string Q5OL) {
-	if (Q5OL == "") {
+function void configure_scroll_scripts(obj scroll, string Q5OL) {
+	if (script_to_attach == "") {
 		return();
 	}
-	string Q5FL;
+	string scroll_type_string;
 	int objtype = getObjType(scroll);
-	Q5FL = objtype;
-	if (!hasScript(scroll, Q5FL)) {
-		attachScript(scroll, Q5FL);
+	scroll_type_string = objtype;
+	if (!hasScript(scroll, scroll_type_string)) {
+		attachScript(scroll, scroll_type_string);
 	}
-	if (!hasScript(scroll, Q5OL)) {
-		attachScript(scroll, Q5OL);
+	if (!hasScript(scroll, script_to_attach)) {
+		attachScript(scroll, script_to_attach);
 	}
 	if (hasScript(scroll, "magscroll")) {
 		detachScript(scroll, "magscroll");
 	}
-	list Q5OO;
-	getScripts(Q5OO, scroll);
-	int Q5F0 = 0x00;
-	int Q5EV = 0x00;
+	list attached_scripts_list;
+	getScripts(attached_scripts_list, scroll);
+	int target_script_count = 0x00;
+	int scroll_type_script_count = 0x00;
 	int Q5ET = 0x00;
-	int Q5EX = 0x00;
-	int Q4QI = 0x00;
-	int Q5EY = numInList(Q5OO);
+	int vended_script_count = 0x00;
+	int unused_variable = 0x00;
+	int Q5EY = numInList(attached_scripts_list);
 	for (int i = 0x00; i < Q5EY; i++) {
-		Q4QI = 0x00;
-		string Q4GF = Q5OO[i];
-		if (Q4GF == Q5OL) {
-			Q5F0++;
-			Q4QI = 0x01;
+		unused_variable = 0x00;
+		string current_script_name = attached_scripts_list[i];
+		if (current_script_name == script_to_attach) {
+			target_script_count++;
+			unused_variable = 0x01;
 		}
-		if (Q4GF == Q5FL) {
-			Q5EV++;
-			Q4QI = 0x01;
+		if (current_script_name == scroll_type_string) {
+			scroll_type_script_count++;
+			unused_variable = 0x01;
 		}
-		if (Q4GF == "vended") {
-			Q5EX++;
-			Q4QI = 0x01;
+		if (current_script_name == "vended") {
+			vended_script_count++;
+			unused_variable = 0x01;
 		}
-		if (!Q4QI) {
-			detachScript(scroll, Q4GF);
+		if (!unused_variable) {
+			detachScript(scroll, current_script_name);
 		}
 	}
 	return();
@@ -1372,29 +1372,29 @@ function void Q41U(obj scroll) {
 		deleteObject(scroll);
 		return();
 	}
-	Q41T(scroll, Q4SR(Q57F));
+	configure_scroll_scripts(scroll, Q4SR(Q57F));
 	return();
 }
 
-function int Q4SS(int Q5VX, int gold_amount_str) {
+function int get_spell_animation_frame(int Q5VX, int Q463) {
 	int num = 0x00;
-	switch(Q5VX) {
+	switch(stat_type) {
 	case 0x00
-		if (gold_amount_str > 0x00) {
+		if (Q463 > 0x00) {
 			num = 0x01;
 		} else {
 			num = 0x02;
 		}
 		break;
 	case 0x01
-		if (gold_amount_str > 0x00) {
+		if (Q463 > 0x00) {
 			num = 0x03;
 		} else {
 			num = 0x04;
 		}
 		break;
 	case 0x02
-		if (gold_amount_str > 0x00) {
+		if (Q463 > 0x00) {
 			num = 0x05;
 		} else {
 			num = 0x06;
@@ -1404,9 +1404,9 @@ function int Q4SS(int Q5VX, int gold_amount_str) {
 	return(num);
 }
 
-function string Q4T9(int Q5VX, int gold_amount_str) {
+function string Q4T9(int Q5VX, int Q463) {
 	string Q5OK;
-	int num = Q4SS(Q5VX, gold_amount_str);
+	int num = get_spell_animation_frame(Q5VX, Q463);
 	switch(num) {
 	case 0x01
 		Q5OK = "strup";
@@ -1430,8 +1430,8 @@ function string Q4T9(int Q5VX, int gold_amount_str) {
 	return(Q5OK);
 }
 
-function int Q4T8(int Q5VX, int gold_amount_str) {
-	int num = Q4SS(Q5VX, gold_amount_str);
+function int Q4T8(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(Q5VX, Q463);
 	int Q5NC = 0x00;
 	switch(num) {
 	case 0x01
@@ -1456,56 +1456,56 @@ function int Q4T8(int Q5VX, int gold_amount_str) {
 	return(Q5NC);
 }
 
-function int Q432(obj user, int Q5VX, int gold_amount_str) {
-	if (gold_amount_str == 0x00) {
+function int Q432(obj user, int Q5VX, int Q463) {
+	if (Q463 == 0x00) {
 		return(0x00);
 	}
-	return(hasScript(user, Q4T9(Q5VX, gold_amount_str)));
+	return(hasScript(user, Q4T9(Q5VX, Q463)));
 }
 
-function void Q43I(obj user, int Q5VX, int gold_amount_str, int delay_ticks) {
-	if (gold_amount_str == 0x00) {
+function void Q43I(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (Q463 == 0x00) {
 		return();
 	}
 	if (!isMobile(user)) {
 		return();
 	}
-	string Q5OK = Q4T9(Q5VX, gold_amount_str);
-	int Q4AT = Q4T8(Q5VX, gold_amount_str);
-	setObjVar(user, Q5OK, gold_amount_str);
-	int Q4I5 = modifyStat(user, Q5VX, gold_amount_str);
+	string Q5OK = Q4T9(Q5VX, Q463);
+	int Q4AT = Q4T8(Q5VX, Q463);
+	setObjVar(user, Q5OK, Q463);
+	int Q4I5 = modifyStat(user, Q5VX, Q463);
 	attachScript(user, Q5OK);
-	callback(user, delay_ticks, Q4AT);
+	callback(user, Q4NC, Q4AT);
 	return();
 }
 
-function void Q43H(obj user, int Q5VX, int gold_amount_str) {
+function void modify_character_stat(obj user, int Q5VX, int Q463) {
 	if (!isMobile(user)) {
 		return();
 	}
-	if (gold_amount_str == 0x00) {
+	if (Q463 == 0x00) {
 		return();
 	}
-	int Q5NC = modifyStat(user, Q5VX, gold_amount_str);
+	int has_crystal_var = modifyStat(user, stat_type, Q463);
 	return();
 }
 
-function int Q41Q(obj user, int Q5VX, int gold_amount_str, int delay_ticks) {
-	if (gold_amount_str == 0x00) {
+function int Q41Q(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (Q463 == 0x00) {
 		return(0x01);
 	}
 	if (!isMobile(user)) {
 		return(0x00);
 	}
-	if (!Q432(user, Q5VX, gold_amount_str)) {
-		Q43I(user, Q5VX, gold_amount_str, delay_ticks);
+	if (!Q432(user, Q5VX, Q463)) {
+		Q43I(user, Q5VX, Q463, Q4NC);
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4TA(int Q5VX, int gold_amount_str) {
-	int num = Q4SS(Q5VX, gold_amount_str);
+function int Q4TA(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(Q5VX, Q463);
 	switch(num) {
 	case 0x01
 		return(0x01EE);
@@ -1523,8 +1523,8 @@ function int Q4TA(int Q5VX, int gold_amount_str) {
 	return(0x00);
 }
 
-function int Q4T7(int Q5VX, int Q4ID) {
-	if (Q4ID) {
+function int get_skill_icon_id(int Q5VX, int Q4ID) {
+	if (compass_direction) {
 		return(0x375A);
 	} else {
 		return(0x3779);
@@ -1532,22 +1532,22 @@ function int Q4T7(int Q5VX, int Q4ID) {
 	return(0x00);
 }
 
-function int Q433(obj it) {
+function int is_reflective_object(obj it) {
 	return(hasScript(it, "reflctor"));
 }
 
 function void Q42D(obj it, int Q5VX, int Q4ID) {
-	int gold_amount_str = 0x01;
+	int Q463 = 0x01;
 	if (!Q4ID) {
-		gold_amount_str = 0x00 - 0x01;
+		Q463 = 0x00 - 0x01;
 	}
 	if (!isMobile(it)) {
 		return();
 	}
-	string name = Q4T9(Q5VX, gold_amount_str);
+	string name = Q4T9(Q5VX, Q463);
 	if (hasObjVar(it, name)) {
-		gold_amount_str = getObjVar(it, name);
-		Q43H(it, Q5VX, 0x00 - gold_amount_str);
+		Q463 = getObjVar(it, name);
+		modify_character_stat(it, Q5VX, 0x00 - Q463);
 		removeObjVar(it, name);
 	}
 	if (hasScript(it, name)) {
@@ -1556,7 +1556,7 @@ function void Q42D(obj it, int Q5VX, int Q4ID) {
 	return();
 }
 
-function void Q660(obj it) {
+function void cure_poison_effect(obj it) {
 	setPoisoned(it, 0x00);
 	if (hasObjVar(it, "poison_strength")) {
 		removeObjVar(it, "poison_strength");
@@ -1566,27 +1566,27 @@ function void Q660(obj it) {
 	return();
 }
 
-function void Q41C(obj Q5U8, obj target, int Q5NM) {
-	if (Q5NM) {
-		scriptTrig(Q5U8, 0x01, target);
+function void trigger_spell_effect(obj Q5U8, obj target, int Q5NM) {
+	if (is_reverse_trigger) {
+		scriptTrig(origin_location, 0x01, target);
 	} else {
-		scriptTrig(target, 0x01, Q5U8);
+		scriptTrig(target, 0x01, origin_location);
 	}
 	return();
 }
 
-function int Q49V(obj Q5KD, obj Q5KC, int Q5NM) {
-	obj user = Q5KD;
-	obj usedon = Q5KC;
-	if (Q5NM) {
-		user = Q5KC;
-		usedon = Q5KD;
+function int validate_target_in_range(obj Q5KD, obj Q5KC, int Q5NM) {
+	obj user = first_object;
+	obj usedon = second_object;
+	if (is_reverse_trigger) {
+		user = second_object;
+		usedon = first_object;
 	}
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (Q5KC != NULL()) {
-		if (getTopmostContainer(Q5KC) != Q5KD) {
+	if (second_object != NULL()) {
+		if (getTopmostContainer(second_object) != first_object) {
 			if (!canSeeObj(user, usedon)) {
 				systemMessage(user, "Target can not be seen.");
 				return(0x00);
@@ -1600,9 +1600,9 @@ function int Q49V(obj Q5KD, obj Q5KC, int Q5NM) {
 	return(0x01);
 }
 
-function int Q50O(obj Q4XN) {
-	int Q65M = getObjType(Q4XN);
-	switch(Q65M) {
+function int is_spell_component(obj Q4XN) {
+	int item_type_id = getObjType(crystal_obj);
+	switch(item_type_id) {
 	case 0x0DF2
 	case 0x0DF3
 	case 0x0DF4
@@ -1619,16 +1619,16 @@ function int Q49W(obj Q4XN, obj Q5KD, obj Q5KC, int Q5NM) {
 	if (Q5KC == NULL()) {
 		return(0x00);
 	}
-	if (Q50O(Q4XN)) {
+	if (is_spell_component(Q4XN)) {
 		if ((!isEquipped(Q4XN)) || (containedBy(Q4XN) != Q5KD)) {
 			systemMessage(Q5KD, "You must equip this item to use it.");
 			return(0x00);
 		}
 	}
-	return(Q49V(Q5KD, Q5KC, Q5NM));
+	return(validate_target_in_range(Q5KD, Q5KC, Q5NM));
 }
 
-function void Q5MF(obj it) {
+function void remove_reflection_effect(obj it) {
 	if (hasScript(it, "reflctor")) {
 		doMobAnimation(it, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
 		detachScript(it, "reflctor");
@@ -1636,62 +1636,62 @@ function void Q5MF(obj it) {
 	return();
 }
 
-function int Q42R(int Q52T) {
+function int calculate_spell_damage_by_level(int Q52T) {
 	int num;
 	int die;
-	int Q5J6;
-	switch(Q52T) {
+	int damage_bonus;
+	switch(quest_difficulty_level) {
 	case 0x01
 		num = 0x01;
 		die = 0x03;
-		Q5J6 = 0x03;
+		damage_bonus = 0x03;
 		break;
 	case 0x02
 		num = 0x01;
 		die = 0x08;
-		Q5J6 = 0x04;
+		damage_bonus = 0x04;
 		break;
 	case 0x03
 		num = 0x04;
 		die = 0x04;
-		Q5J6 = 0x04;
+		damage_bonus = 0x04;
 		break;
 	case 0x04
 		num = 0x03;
 		die = 0x08;
-		Q5J6 = 0x05;
+		damage_bonus = 0x05;
 		break;
 	case 0x05
 		num = 0x05;
 		die = 0x08;
-		Q5J6 = 0x06;
+		damage_bonus = 0x06;
 		break;
 	case 0x06
 		num = 0x06;
 		die = 0x08;
-		Q5J6 = 0x08;
+		damage_bonus = 0x08;
 		break;
 	case 0x07
 		num = 0x07;
 		die = 0x08;
-		Q5J6 = 0x0A;
+		damage_bonus = 0x0A;
 		break;
 	case 0x08
 		num = 0x07;
 		die = 0x08;
-		Q5J6 = 0x0A;
+		damage_bonus = 0x0A;
 		break;
 	default
 		return(0x00);
 		break;
 	}
-	int damage = (num * random(0x01, die)) + Q5J6;
+	int damage = (num * random(0x01, die)) + damage_bonus;
 	return(damage);
 }
 
-function int Q43F(int Q5TQ, int damage) {
-	int Q5CL = (damage * (0x32 + Q5TQ)) / 0x64;
-	return(Q5CL);
+function int apply_skill_bonus_to_damage(int Q5TQ, int damage) {
+	int skill_adjusted_damage = (damage * (0x32 + skill_level_bonus)) / 0x64;
+	return(skill_adjusted_damage);
 }
 
 function int Q43G(obj Q5UY, obj Q4XN, int damage) {
@@ -1714,7 +1714,7 @@ function int Q43G(obj Q5UY, obj Q4XN, int damage) {
 			}
 		}
 	}
-	return(Q43F(Q5TQ, damage));
+	return(apply_skill_bonus_to_damage(Q5TQ, damage));
 }
 
 function int Q428(obj Q5UY, int gold_amount, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
@@ -1739,7 +1739,7 @@ function int Q428(obj Q5UY, int gold_amount, obj Q5U8, obj dest, int Q65M, int Q
 }
 
 function int Q427(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int damage = Q42R(Q5UW);
+	int damage = calculate_spell_damage_by_level(Q5UW);
 	return(Q428(Q5UY, damage, Q5U8, dest, Q65M, Q5NQ));
 }
 
@@ -1777,7 +1777,7 @@ function int Q42B(int range, obj Q5UY, int gold_amount, obj Q5U8, list Q5YQ, int
 }
 
 function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
-	int damage = Q42R(Q5UW);
+	int damage = calculate_spell_damage_by_level(Q5UW);
 	return(Q42B(range, Q5UY, damage, Q5U8, Q5YQ, Q65M));
 }
 
@@ -1786,40 +1786,40 @@ function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
 	return(Q42A(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
 }
 
-function void Q5LZ(obj Q4XN, int Q4AT, int Q540, int Q4VZ) {
-	if (!hasCallback(Q4XN, Q4AT)) {
-		shortcallback(Q4XN, random(Q540, Q4VZ), Q4AT);
+function void schedule_random_callback(obj Q4XN, int Q4AT, int Q540, int Q4VZ) {
+	if (!hasCallback(crystal_obj, callback_type)) {
+		shortcallback(crystal_obj, random(min_delay_ticks, max_delay_ticks), callback_type);
 	}
 	return();
 }
 
-function int Q41G(obj it, int gold_amount_str, int Q5JO, int Q5BI) {
+function int adjust_notoriety_with_bounds(obj it, int Q463, int Q5JO, int Q5BI) {
 	if (!isValid(it)) {
 		return(0x00);
 	}
-	int Q4FJ;
-	Q4FJ = getNotoriety(it);
-	int Q5C3 = Q4FJ + gold_amount_str;
-	if (gold_amount_str > 0x00) {
-		if (Q4FJ > Q5JO) {
-			Q5C3 = Q4FJ;
+	int current_notoriety;
+	current_notoriety = getNotoriety(it);
+	int new_notoriety = current_notoriety + Q463;
+	if (Q463 > 0x00) {
+		if (current_notoriety > maximum_notoriety) {
+			new_notoriety = current_notoriety;
 		} else {
-			if (Q5C3 > Q5JO) {
-				Q5C3 = Q5JO;
+			if (new_notoriety > maximum_notoriety) {
+				new_notoriety = maximum_notoriety;
 			}
 		}
 	}
-	if (gold_amount_str < 0x00) {
-		if (Q4FJ < Q5BI) {
-			Q5C3 = Q4FJ;
+	if (Q463 < 0x00) {
+		if (current_notoriety < minimum_notoriety) {
+			new_notoriety = current_notoriety;
 		} else {
-			if (Q5C3 < Q5BI) {
-				Q5C3 = Q5BI;
+			if (new_notoriety < minimum_notoriety) {
+				new_notoriety = minimum_notoriety;
 			}
 		}
 	}
-	if (Q5C3 != Q4FJ) {
-		setNotoriety(it, Q5C3);
+	if (new_notoriety != current_notoriety) {
+		setNotoriety(it, new_notoriety);
 		return(0x01);
 	}
 	return(0x00);
@@ -1844,13 +1844,13 @@ function int Q41W(obj Q5U8, obj dest, int Q5NM, int Q524, int Q54K) {
 	}
 	if (!getCompileFlag(0x01)) {
 		int Q4IA = NotorietyCompare(Q5AQ, Q5A9);
-		if ((Q524 == 0x01) && (Q4IA == 0x01) && (!Q4BD(Q5A9, Q5AQ))) {
-			int gold_amount_str = 0x00 - ((Q54K + 0x01) / 0x02);
+		if ((Q524 == 0x01) && (Q4IA == 0x01) && (!is_pet_has_boss(Q5A9, Q5AQ))) {
+			int Q463 = 0x00 - ((Q54K + 0x01) / 0x02);
 			int Q5BI = (0x00 - (((Q54K + 0x01) / 0x02) * 0x18));
-			if (Q41G(Q5AQ, gold_amount_str, 0x00, Q5BI)) {
+			if (adjust_notoriety_with_bounds(Q5AQ, Q463, 0x00, Q5BI)) {
 				systemMessage(Q5AQ, "That action is frowned upon.");
 			}
-			return(gold_amount_str);
+			return(Q463);
 		}
 	}
 	return(0x00);
@@ -1860,28 +1860,28 @@ function int Q41J(obj Q5U8, obj dest, int Q5NM, obj Q5UY) {
 	return(Q41W(Q5U8, dest, Q5NM, 0x01, Q42S(Q5UY)));
 }
 
-function void Q4WO(obj Q68S, obj Q68D) {
-	superTargetObj(Q68S, Q68D, 0x01);
+function void super_target_object(obj Q68S, obj Q68D) {
+	superTargetObj(target_player, item_obj, 0x01);
 	return();
 }
 
-function void Q4WN(obj Q68S, obj Q68D, int range) {
-	superTargetLoc(Q68S, Q68D, 0x01, range);
+function void super_target_location(obj Q68S, obj Q68D, int range) {
+	superTargetLoc(target_player, item_obj, 0x01, range);
 	return();
 }
 
-function void Q48A(obj Q68S, obj Q68D) {
-	superTargetObj(Q68S, Q68D, 0x02);
+function void target_object_direct(obj Q68S, obj Q68D) {
+	superTargetObj(target_player, item_obj, 0x02);
 	return();
 }
 
-function void Q489(obj Q68S, obj Q68D, int range) {
-	superTargetLoc(Q68S, Q68D, 0x02, range);
+function void target_location_by_range(obj Q68S, obj Q68D, int range) {
+	superTargetLoc(target_player, item_obj, 0x02, range);
 	return();
 }
 
-function void Q554(obj Q68S, int delay_ticks) {
-	setCriminal(Q68S, delay_ticks);
+function void mark_as_criminal(obj Q68S, int Q4NC) {
+	setCriminal(target_player, Q4NC);
 	return();
 }
 
@@ -1889,56 +1889,56 @@ function loc Q5I9(obj Q68S) {
 	loc Q4G3 = getLocation(Q68S);
 	loc Q4BA = Q4G3;
 	int find = findGoodSpotNearMin(Q4BA, 0x01, 0x01, 0x10, 0x01);
-	if ((!find) || (!Q4ZZ(Q68S, Q4BA)) || (!canSeeLoc(Q68S, Q4BA))) {
+	if ((!find) || (!check_multi_at_locations_equal(Q68S, Q4BA)) || (!canSeeLoc(Q68S, Q4BA))) {
 		Q4BA = (0x00 - 0x01), (0x00 - 0x01), (0x00 - 0x01);
 	}
 	return(Q4BA);
 }
 
-function int Q4RN(obj caster, int Q52T) {
-	return(0x0F + ((getSkillLevel(caster, 0x19) * 0x02) / Q52T));
+function int calculate_spell_delay(obj caster, int Q52T) {
+	return(0x0F + ((getSkillLevel(caster, 0x19) * 0x02) / quest_difficulty_level));
 }
 
-function int Q4YT(obj Q68S) {
-	if (hasCallback(Q68S, 0x80)) {
+function int has_callback_flag(obj Q68S) {
+	if (hasCallback(target_player, 0x80)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4SV(int Q5US, int Q5UX) {
-	switch(Q5UX) {
+function int calculate_spell_mana_cost(int Q5US, int Q5UX) {
+	switch(spell_circle_id) {
 	case 0x20
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x27
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x3B
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x3C
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x3D
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x3E
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	case 0x3F
-		return((Q5US + 0x01) * 0x05);
+		return((mana_cost_base + 0x01) * 0x05);
 		break;
 	}
-	return(Q5US + 0x01);
+	return(mana_cost_base + 0x01);
 }
 
-function int Q507(obj Q68S) {
-	return(hasScript(Q68S, "targeting"));
+function int has_targeting_script(obj Q68S) {
+	return(hasScript(target_player, "targeting"));
 }
 
 function void Q4M9(obj spell, obj caster) {
-	if (Q4YT(caster) || Q507(caster)) {
+	if (has_callback_flag(caster) || has_targeting_script(caster)) {
 		systemMessage(caster, "You are already casting a spell.");
 		return();
 	}
@@ -1946,31 +1946,31 @@ function void Q4M9(obj spell, obj caster) {
 		systemMessage(caster, "You can not cast a spell while frozen.");
 		return();
 	}
-	int Q5UX = Q4T2(spell);
-	int Q5US = Q4SY(Q5UX);
-	int Q55B = Q4SX(Q5US);
+	int Q5UX = get_spell_index_from_item(spell);
+	int Q5US = calculate_spell_difficulty(Q5UX);
+	int Q55B = get_spell_mana_cost(Q5US);
 	if (!Q49Q(caster, Q55B)) {
 		return();
 	}
 	setObjVar(caster, "spellObj", spell);
 	attachScript(caster, "casting");
-	int Q4H9 = Q4SV(Q5US, Q5UX);
+	int Q4H9 = calculate_spell_mana_cost(Q5US, Q5UX);
 	shortcallback(caster, Q4H9, 0x80);
 	shortcallback(caster, 0x00, 0x82);
-	bark(caster, Q4T5(Q4T2(spell)));
+	bark(caster, get_spell_rune_words(get_spell_index_from_item(spell)));
 	return();
 }
 
-function obj Q4BB(obj this, list args) {
+function obj extract_user_from_container(obj this, list args) {
 	obj user = args[0x00];
-	obj Q4WD = getTopmostContainer(this);
-	if ((Q4WD != NULL()) && (Q4WD != user)) {
+	obj hint_subject_object = getTopmostContainer(this);
+	if ((hint_subject_object != NULL()) && (hint_subject_object != user)) {
 		user = NULL();
 	}
 	return(user);
 }
 
-function int Q508(obj it) {
+function int is_teleporter(obj it) {
 	if (hasScript(it, "teleporter")) {
 		return(0x01);
 	}
@@ -2046,7 +2046,7 @@ function int Q509(loc where, int range) {
 	int num = numInList(Q5FJ);
 	for (int i = 0x00; i < num; i++) {
 		obj it = Q5FJ[i];
-		if (Q508(it)) {
+		if (is_teleporter(it)) {
 			return(0x01);
 		}
 	}
@@ -2062,7 +2062,7 @@ function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int wall
 	}
 	obj Q4EZ = Q4EQ(objtype, place);
 	if (Q4EZ != NULL()) {
-		Q5RC(Q4EZ, user);
+		set_spell_caster(Q4EZ, user);
 		copyControllerInfo(Q4EZ, user);
 		setObjVar(Q4EZ, "newType", Q67X);
 		setObjVar(Q4EZ, "walltype", Q5EC);
@@ -2071,7 +2071,7 @@ function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int wall
 		shortcallback(Q4EZ, Q4H9, 0x2E);
 		if (!getCompileFlag(0x01)) {
 			if (Q4UK) {
-				Q5UL(user, place, 0x01, 0x00);
+				report_crime_at_location(user, place, 0x01, 0x00);
 			}
 		}
 		return(0x01);
@@ -2080,7 +2080,7 @@ function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int wall
 }
 
 function void Q5RD(obj Q68S, obj Q5UY) {
-	if (!Q507(Q68S)) {
+	if (!has_targeting_script(Q68S)) {
 		attachScript(Q68S, "targeting");
 	}
 	setObjVar(Q68S, "targetingForObj", Q5UY);
@@ -2088,7 +2088,7 @@ function void Q5RD(obj Q68S, obj Q5UY) {
 }
 
 function int Q4C8(obj Q68S, obj Q5UY) {
-	if (!Q507(Q68S)) {
+	if (!has_targeting_script(Q68S)) {
 		return(0x00);
 	}
 	obj Q4D2;
@@ -2102,20 +2102,20 @@ function int Q4C8(obj Q68S, obj Q5UY) {
 }
 
 function int Q504(obj caster, int Q5US) {
-	if (getSkillSuccessChance(caster, 0x19, Q4SW(Q5US), 0x28) >= 0x01F4) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(Q5US), 0x28) >= 0x01F4) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
 function int Q4A8(obj caster, int Q5US) {
-	if (getSkillSuccessChance(caster, 0x19, Q4SW(Q5US), 0x28) > 0x00) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(Q5US), 0x28) > 0x00) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q50H(obj caster, obj victim) {
+function int is_valid_harm_target(obj caster, obj victim) {
 	if (caster == victim) {
 		return(0x00);
 	}
@@ -2130,7 +2130,7 @@ function int Q50H(obj caster, obj victim) {
 
 function void Q556(obj it) {
 	if (isNPC(it)) {
-		if (Q50H(NULL(), it)) {
+		if (is_valid_harm_target(NULL(), it)) {
 			loc where = getLocation(it);
 			setX(where, getX(where) + random(0x00, 0x0A) - 0x05);
 			setY(where, getY(where) + random(0x00, 0x0A) - 0x05);
@@ -2140,21 +2140,21 @@ function void Q556(obj it) {
 	return();
 }
 
-function int Q50L(loc where) {
+function int is_teleport_destination_allowed(loc where) {
 	if (isInRegionWithPrefix("teleportation_in_no", where)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q50M(loc where) {
+function int is_teleport_source_allowed(loc where) {
 	if (isInRegionWithPrefix("teleportation_out_no", where)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q5UM(obj user, obj usedon, int range) {
+function int validate_target_visibility_and_range(obj user, obj usedon, int range) {
 	if (!canSeeObj(user, usedon)) {
 		systemMessage(user, "Target cannot be seen.");
 		return(0x00);
@@ -2166,9 +2166,9 @@ function int Q5UM(obj user, obj usedon, int range) {
 	return(0x01);
 }
 
-function int Q4ZK(obj it) {
-	int Q65M = getObjType(it);
-	switch(Q65M) {
+function int is_specific_type(obj it) {
+	int item_type_id = getObjType(it);
+	switch(item_type_id) {
 	case 0x0F6C
 		return(0x01);
 		break;
@@ -2186,7 +2186,7 @@ function int Q46M(loc where, obj Q68S) {
 	for (int i = 0x00; i < num; i++) {
 		obj it = Q5FJ[i];
 		if (it != Q68S) {
-			if (Q4ZK(it)) {
+			if (is_specific_type(it)) {
 				return(0x01);
 			}
 		}
@@ -2198,7 +2198,7 @@ function int Q46L(loc where) {
 	return(Q46M(where, NULL()));
 }
 
-function int Q50G(obj usedon) {
+function int is_valid_spell_target(obj usedon) {
 	if (isMobile(usedon)) {
 		if (!isDead(usedon)) {
 			if (!isCounselor(usedon)) {
@@ -2211,21 +2211,21 @@ function int Q50G(obj usedon) {
 	return(0x00);
 }
 
-function int Q50J(obj usedon) {
+function int is_valid_object(obj usedon) {
 	return(isValid(usedon));
 }
 
-function int Q50F(loc place) {
+function int is_location_in_map(loc place) {
 	return(isInMap(place));
 }
 
-function void Q5UQ(obj it) {
+function void trigger_mana_drain(obj it) {
 	shortcallback(it, 0x01, 0x48);
 	return();
 }
 
-function void Q5UR(obj it, int Q5NC) {
-	if (!Q5NC) {
+function void trigger_mana_drain_if_enabled(obj it, int Q5NC) {
+	if (!has_crystal_var) {
 		shortcallback(it, 0x01, 0x48);
 	}
 	return();

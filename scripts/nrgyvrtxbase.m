@@ -5,13 +5,13 @@ member loc Q4E1;
 function int Q4JQ(obj user, loc place) {
 	int Q5NC = 0x00;
 	int damage;
-	loc user_loc = getLocation(user);
-	faceHere(user, getDirectionInternal(user_loc, place));
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
 	list Q5FG;
 	getObjectsAt(Q5FG, place);
 	if (numInList(Q5FG) == 0x00) {
 		if (!getCompileFlag(0x01)) {
-			Q5UL(user, Q4E1, 0x02, 0x00);
+			report_crime_at_location(user, Q4E1, 0x02, 0x00);
 		}
 		Q4E1 = place;
 		obj Q67S = createGlobalNPCAt(0x023D, Q4E1, 0x00);
@@ -28,6 +28,6 @@ function int Q4JQ(obj user, loc place) {
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

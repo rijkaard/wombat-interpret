@@ -1,0 +1,16 @@
+{
+  "script": "identify.m",
+  "commentary": "Three locals carry over the generic has_crystal_var placeholder or are over-specified; trimming them improves readability without losing clarity.",
+  "renames": {
+    "identify.Q4XP": { "verdict": "accept" },
+    "identify.Q4RB": { "verdict": "accept" },
+    "identify.Q4RZ": { "verdict": "accept" },
+    "identify.Q4XP:Q5F3": { "verdict": "accept" },
+    "identify.Q4XP:Q43P": { "verdict": "suggest", "suggestion": "name", "reason": "The variable holds a single string result returned immediately; 'name' is unambiguous in context and the _value suffix adds no information." },
+    "identify.Q4RB:Q5K9": { "verdict": "accept" },
+    "identify.Q4RB:Q4R4": { "verdict": "suggest", "suggestion": "description", "reason": "The word 'full' and 'item' are redundant given the function is already get_item_description; 'description' is concise and unambiguous." },
+    "identify.Q4RB:Q5NC": { "verdict": "suggest", "suggestion": "has_magic", "reason": "has_crystal_var is a generic inherited-module placeholder; in this function the int holds whether the item has a magic resource, so has_magic is precise." },
+    "identify.Q4RZ:Q4BA": { "verdict": "accept" },
+    "identify.Q4RZ:Q5KE": { "verdict": "accept" }
+  }
+}

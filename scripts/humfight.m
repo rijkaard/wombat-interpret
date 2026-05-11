@@ -1,5 +1,5 @@
-function void Q5LC(list Q4OL) {
-	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+function void speak_random_message(list Q4OL) {
+	string x = message_list[random(0x00, numInList(message_list) - 0x01)];
 	bark(this, x);
 	return();
 }
@@ -9,13 +9,13 @@ trigger 0x64 death {
 	if (isShopkeeper(this)) {
 		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
 	}
-	Q5LC(Q4GU);
+	speak_random_message(Q4GU);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
 	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
-	Q5LC(Q58D);
+	speak_random_message(Q58D);
 	return(0x01);
 }
 
@@ -23,7 +23,7 @@ trigger 0x64 washit {
 	list Q58D;
 	if (damamt < 0x01) {
 		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
-		Q5LC(Q58D);
+		speak_random_message(Q58D);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
@@ -31,6 +31,6 @@ trigger 0x64 washit {
 	} else {
 		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
 	}
-	Q5LC(Q58D);
+	speak_random_message(Q58D);
 	return(0x01);
 }

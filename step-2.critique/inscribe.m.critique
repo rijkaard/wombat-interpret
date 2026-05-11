@@ -1,0 +1,17 @@
+{
+  "script": "inscribe.m",
+  "commentary": "",
+  "renames": {
+    "inscribe.Q65A": { "verdict": "accept" },
+    "inscribe.Q5M3": { "verdict": "accept" },
+    "inscribe.Q4D7": { "verdict": "accept" },
+    "inscribe.Q4DB": { "verdict": "accept" },
+    "inscribe.Q65A:Q66P": { "verdict": "accept" },
+    "inscribe.Q65A:Q5KZ": { "verdict": "accept" },
+    "inscribe.Q65A:Q4IA": { "verdict": "accept" },
+    "inscribe.Q65A:Q4OU": { "verdict": "accept" },
+    "inscribe.Q65A:Q5NB": { "verdict": "accept" },
+    "inscribe.Q5M3:Q4MY": { "verdict": "accept" },
+    "inscribe.Q5M3:Q4H9": { "verdict": "accept" }
+  }
+}

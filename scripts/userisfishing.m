@@ -2,14 +2,14 @@ inherits sndfx;
 
 forward void cleanup();
 
-forward void Q5NI();
+forward void restore_pole_to_original_location();
 
 trigger message("fish") {
 	obj pole = args[0x00];
 	loc there = args[0x01];
 	setObjVar(this, "there", there);
-	loc user_loc = getLocation(this);
-	int Q4ID = getDirectionInternal(user_loc, there);
+	loc Q4VS = getLocation(this);
+	int Q4ID = getDirectionInternal(Q4VS, there);
 	faceHere(this, Q4ID);
 	if ((isEquipped(pole))) {
 		setObjVar(this, "equipped", 0x01);
@@ -86,7 +86,7 @@ trigger callback(0x4B) {
 			cleanup();
 			return(0x00);
 		}
-		Q5NI();
+		restore_pole_to_original_location();
 		if (!(rightHand == NULL())) {
 			if (!(equipObj(rightHand, this, 0x01))) {
 				cleanup();
@@ -194,7 +194,7 @@ function void cleanup() {
 	if (hasObjVar(this, "equipped")) {
 		removeObjVar(this, "equipped");
 	} else {
-		Q5NI();
+		restore_pole_to_original_location();
 	}
 	if (hasObjVar(this, "poleID")) {
 		removeObjVar(this, "poleID");
@@ -203,7 +203,7 @@ function void cleanup() {
 	return();
 }
 
-function void Q5NI() {
+function void restore_pole_to_original_location() {
 	obj pole = getObjVar(this, "poleID");
 	obj container;
 	loc location;

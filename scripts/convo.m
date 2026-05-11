@@ -5,7 +5,7 @@ trigger convofunc("TalkerName") {
 	return(0x00);
 }
 
-function void Q4E7(obj attacker, obj victim) {
+function void initiate_attack(obj attacker, obj victim) {
 	attack(attacker, victim);
 	return();
 }

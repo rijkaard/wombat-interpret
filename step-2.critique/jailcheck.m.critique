@@ -1,0 +1,14 @@
+{
+  "script": "jailcheck.m",
+  "commentary": "One local variable is misnamed: the return value of teleport() is an int result, not a container.",
+  "renames": {
+    "jailcheck.Q4ZC": { "verdict": "accept" },
+    "jailcheck.Q65W": { "verdict": "suggest", "suggestion": "teleport_to_unjail_location", "reason": "The 'jailed_player' part is redundant context already implied by the script; shorter name is clearer." },
+    "jailcheck.Q4ZC:Q4XN": { "verdict": "accept" },
+    "jailcheck.Q4ZC:Q51A": { "verdict": "accept" },
+    "jailcheck.Q4ZC:Q5AH": { "verdict": "accept" },
+    "jailcheck.Q65W:Q4XN": { "verdict": "accept" },
+    "jailcheck.Q65W:Q4U3": { "verdict": "accept" },
+    "jailcheck.Q65W:Q527": { "verdict": "suggest", "suggestion": "teleport_result", "reason": "The variable holds the int return value of teleport(), not a container; 'container_result' is misleading." }
+  }
+}

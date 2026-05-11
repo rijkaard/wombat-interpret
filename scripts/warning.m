@@ -1,20 +1,20 @@
 inherits globals;
 
-function void Q4TK(obj it) {
+function void initialize_warning_message(obj it) {
 	if (!hasObjVar(it, "warn0")) {
-		string Q56O = "unknown warning";
-		setObjVar(it, "warn0", Q56O);
+		string item_message_text = "unknown warning";
+		setObjVar(it, "warn0", item_message_text);
 	}
 	return();
 }
 
 trigger creation {
-	Q4TK(this);
+	initialize_warning_message(this);
 	return(0x01);
 }
 
 trigger message("warning") {
-	Q4TK(this);
+	initialize_warning_message(this);
 	return(0x01);
 }
 

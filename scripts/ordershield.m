@@ -13,6 +13,6 @@ trigger equip {
 			return(0x01);
 		}
 	}
-	Q4HV();
+	trigger_callback();
 	return(0x00);
 }

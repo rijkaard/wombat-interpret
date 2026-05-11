@@ -2,9 +2,9 @@ inherits furniture;
 
 trigger use {
 	int Q5A2 = getObjType(this);
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(this);
-	int Q4IL = getDistanceInTiles(user_loc, there);
+	int Q4IL = getDistanceInTiles(Q4VS, there);
 	if (Q4IL > 0x02) {
 		bark(user, "I am too far away to do that.");
 		return(0x00);

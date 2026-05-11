@@ -1,0 +1,12 @@
+{
+  "script": "tracking.m",
+  "commentary": "",
+  "renames": {
+    "tracking.Q4RJ": { "verdict": "accept" },
+    "tracking.Q4RJ:Q4IE": {
+      "verdict": "suggest",
+      "suggestion": "dir",
+      "reason": "It is a simple integer direction returned by getDirectionInternal; primary_direction is verbose for a short-lived loop-body local used only in a switch."
+    }
+  }
+}

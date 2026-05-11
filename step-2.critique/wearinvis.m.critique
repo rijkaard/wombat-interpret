@@ -1,0 +1,11 @@
+{
+  "script": "wearinvis.m",
+  "commentary": "The proposed name is inconsistent with the parallel charge-consuming function in sibling scripts wearprtct and wearrflct, which both use the simpler consume_charge; the return value is used only for truthiness at all call sites, so the _and_return_remaining suffix adds length without adding clarity.",
+  "renames": {
+    "wearinvis.Q53Z": {
+      "verdict": "suggest",
+      "suggestion": "consume_charge",
+      "reason": "Sibling scripts wearprtct and wearrflct name this identical pattern consume_charge; the return value is consumed only as a boolean, so the verbose suffix is not needed."
+    }
+  }
+}

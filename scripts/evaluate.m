@@ -27,9 +27,9 @@ trigger targetobj {
 		barkTo(user, user, "Hmm, that person looks really silly.");
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x08) {
+	if (getDistanceInTiles(Q4VS, there) > 0x08) {
 		return(0x00);
 	}
 	int skill = getSkillLevel(user, 0x10);

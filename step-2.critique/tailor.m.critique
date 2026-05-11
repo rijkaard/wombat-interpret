@@ -1,0 +1,17 @@
+{
+  "script": "tailor.m",
+  "commentary": "cloth_loss_amount is reused for leather material loss in the leather branch, making the name misleading in that context.",
+  "renames": {
+    "tailor.Q4OV": { "verdict": "accept" },
+    "tailor.Q4OV:Q64V": { "verdict": "accept" },
+    "tailor.Q4OV:Q66X": { "verdict": "accept" },
+    "tailor.Q4OV:Q5TD": { "verdict": "accept" },
+    "tailor.Q4OV:Q5HM": { "verdict": "suggest", "suggestion": "material_loss_amount", "reason": "The variable is also used to destroy leather in the leather branch, so cloth_loss_amount is misleading." },
+    "tailor.Q4OV:Q52N": { "verdict": "accept" },
+    "tailor.Q4OV:Q5NK": { "verdict": "accept" },
+    "tailor.Q4OV:Q47F": { "verdict": "accept" },
+    "tailor.Q4OV:Q615": { "verdict": "accept" },
+    "tailor.Q4OV:Q4Q3": { "verdict": "accept" },
+    "tailor.Q4OV:Q5MS": { "verdict": "accept" }
+  }
+}

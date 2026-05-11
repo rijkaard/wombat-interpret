@@ -1,0 +1,10 @@
+{
+  "script": "scissors.m",
+  "commentary": "Function name and resource_amount are solid; the two intermediate string locals are over-named for their narrow scope.",
+  "renames": {
+    "scissors.Q66C": { "verdict": "accept" },
+    "scissors.Q66C:Q69U": { "verdict": "suggest", "suggestion": "amount_str", "reason": "The type is already string, so '_string' suffix is redundant; a short name suffices for this single-use conversion local." },
+    "scissors.Q66C:Q5C2": { "verdict": "suggest", "suggestion": "display_text", "reason": "Dropping 'resource_' prefix makes it shorter without losing clarity, since the whole function is resource-display-related." },
+    "scissors.Q66C:Q664": { "verdict": "accept" }
+  }
+}

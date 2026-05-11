@@ -1,0 +1,5429 @@
+You are critiquing proposed Wombat script rename changes for a 1998 UO server.
+The Q-codes (Q4SW, Q5NC, etc.) are OSI-internal identifiers being replaced with readable snake_case names.
+Convention: all names must be snake_case.
+
+Your job: review each proposed rename. For each entry either ACCEPT it or SUGGEST a better name.
+Only suggest when the proposed name is wrong, misleading, too verbose, or inconsistent.
+
+OUTPUT: one JSON object per script, written to stdout as a JSON array. Format:
+[
+  {
+    "script": "scriptname",
+    "commentary": "one sentence overall note, or empty string if no issues",
+    "renames": {
+      "key": { "verdict": "accept" }
+      // OR:
+      "key": { "verdict": "suggest", "suggestion": "better_name", "reason": "brief reason" }
+    }
+  }
+]
+
+Rules:
+- verdict is ALWAYS either "accept" or "suggest" — never omit an entry
+- suggestion must be snake_case, concise, accurate to what the code does
+- reason must be one sentence max
+- Do not suggest names that clash with existing renamed symbols or engine functions
+- Locals/params: prefer short names scoped to the function's purpose (e.g. "i", "count", "result" are fine if unambiguous in context)
+- Functions: prefer verb_noun format where the verb describes the action
+
+ENGINE API (built-in functions available to all scripts):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: oracle.m ===
+Inherits: globals
+
+PROPOSED RENAMES:
+{
+  "oracle.Q5T0": "display_oracle_messages"   // function or member
+  "oracle.Q4PC": "find_oracle_message_index"   // function or member
+  "oracle.Q4QL": "find_first_matching_message_index"   // function or member
+  "oracle.Q5GJ": "get_oracle_message_text"   // function or member
+  "oracle.Q5T0:Q45T": "oracle_messages"   // local/param in Q5T0
+  "oracle.Q5T0:Q51K": "target_message_keyword"   // local/param in Q5T0
+  "oracle.Q5T0:Q663": "current_message_record"   // local/param in Q5T0
+  "oracle.Q4PC:Q51K": "target_message_keyword"   // local/param in Q4PC
+  "oracle.Q4PC:Q4Y2": "message_index"   // local/param in Q4PC
+  "oracle.Q4PC:Q663": "current_message_record"   // local/param in Q4PC
+  "oracle.Q4PC:Q55K": "found_index"   // local/param in Q4PC
+  "oracle.Q4QL:Q51K": "target_message_keyword"   // local/param in Q4QL
+  "oracle.Q4QL:Q55K": "found_index"   // local/param in Q4QL
+  "oracle.Q4QL:Q663": "current_message_record"   // local/param in Q4QL
+  "oracle.Q4QL:Q518": "board_index"   // local/param in Q4QL
+  "oracle.Q5GJ:Q4XT": "message_record_index"   // local/param in Q5GJ
+  "oracle.Q5GJ:Q663": "current_message_record"   // local/param in Q5GJ
+  "oracle.Q5GJ:Q65L": "message_text"   // local/param in Q5GJ
+}
+
+--- SOURCE: oracle.m ---
+inherits globals;
+
+forward void addMessage(list );
+
+forward void display_oracle_messages();
+
+forward int find_oracle_message_index(string );
+
+member string Q4FN;
+
+trigger creation {
+	list Q58D;
+	setObjVar(this, "oracleMessages", Q58D);
+	return(0x00);
+}
+
+function void addMessage(list Q58D) {
+	list Q45T;
+	getObjListVar(Q45T, this, "oracleMessages");
+	appendToList(Q45T, Q58D);
+	setObjVar(this, "oracleMessages", Q45T);
+	bark(this, "Message added.");
+	return();
+}
+
+function void display_oracle_messages() {
+	list oracle_messages;
+	getObjListVar(oracle_messages, this, "oracleMessages");
+	if (numInList(oracle_messages) < 0x01) {
+		bark(this, "No messages are set.");
+		return();
+	}
+	string target_message_keyword;
+	string t;
+	list current_message_record;
+	for (int i = 0x00; i < numInList(oracle_messages); i++) {
+		copyList(current_message_record, oracle_messages[i]);
+		target_message_keyword = current_message_record[0x00];
+		t = current_message_record[0x01];
+		bark(this, "'" + t + "', Keyword: '" + target_message_keyword + "'.'");
+	}
+	return();
+}
+
+function int find_oracle_message_index(string Q51K) {
+	int message_index;
+	list a;
+	getObjListVar(a, this, "oracleMessages");
+	list current_message_record;
+	string found_index;
+	for (int i = 0x00; i < numInList(a); i++) {
+		copyList(current_message_record, a[i]);
+		found_index = current_message_record[0x00];
+		if (target_message_keyword == found_index) {
+			return(message_index);
+		}
+	}
+	return(0x00 - 0x01);
+}
+
+trigger textentry(0x22) {
+	Q4FN = text;
+	bark(this, "Adding text '" + Q4FN + "'.");
+	systemMessage(sender, "Enter the keyword that will trigger this response.");
+	textEntry(this, sender, 0x24, 0x00, "");
+	return(0x00);
+}
+
+trigger textentry(0x24) {
+	list u = text, Q4FN;
+	addMessage(u);
+	return(0x00);
+}
+
+trigger textentry(0x23) {
+	int Q4Y2 = find_oracle_message_index(text);
+	if (Q4Y2 == (0x00 - 0x01)) {
+		systemMessage(sender, "That keyword was not found.");
+		return(0x00);
+	}
+	list a;
+	getObjListVar(a, this, "oracleMessages");
+	removeItem(a, Q4Y2);
+	systemMessage(sender, "Oracle string removed.");
+	setObjVar(this, "oracleMessages", a);
+	return(0x00);
+}
+
+trigger use {
+	int Q45V = 0x00;
+	if (hasObjVar(user, "allowedToEditOracle")) {
+		Q45V = 0x01;
+	}
+	if (isEditing(user)) {
+		Q45V = 0x01;
+	}
+	if (!Q45V) {
+		return(0x01);
+	}
+	list Q56N;
+	appendToList(Q56N, 0x00);
+	appendToList(Q56N, "View conversation strings.");
+	appendToList(Q56N, 0x01);
+	appendToList(Q56N, "Add a conversation string.");
+	appendToList(Q56N, 0x02);
+	appendToList(Q56N, "Remove a conversation string.");
+	appendToList(Q56N, 0x03);
+	appendToList(Q56N, "Clear all conversation strings.");
+	selectType(user, this, 0x3A, "ORACLE CONTROL MENU", Q56N);
+	return(0x00);
+}
+
+trigger typeselected(0x3A) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	switch(objtype) {
+	case 0x00
+		display_oracle_messages();
+		break;
+	case 0x01
+		systemMessage(user, "Enter the text of the oracle message:");
+		textEntry(this, user, 0x22, 0x00, "");
+		break;
+	case 0x02
+		systemMessage(user, "Enter the keyword of the message to remove:");
+		textEntry(this, user, 0x23, 0x00, "");
+		break;
+	case 0x03
+		list Q48F;
+		setObjVar(this, "oracleMessages", Q48F);
+		systemMessage(user, "All oracle messages cleared.");
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int find_first_matching_message_index(list w) {
+	list a;
+	getObjListVar(a, this, "oracleMessages");
+	string target_message_keyword;
+	string found_index;
+	list current_message_record;
+	for (int i = 0x00; i < numInList(w); i++) {
+		found_index = w[i];
+		for (int board_index = 0x00; board_index < numInList(a); board_index++) {
+			copyList(current_message_record, a[board_index]);
+			target_message_keyword = current_message_record[0x00];
+			if (target_message_keyword == found_index) {
+				return(board_index);
+			}
+		}
+	}
+	return(0xFF);
+}
+
+function string get_oracle_message_text(int Q4XT) {
+	list current_message_record;
+	list a;
+	getObjListVar(a, this, "oracleMessages");
+	copyList(current_message_record, a[message_record_index]);
+	string message_text = current_message_record[0x01];
+	return(message_text);
+}
+
+trigger speech("*") {
+	if (getDistanceInTiles(getLocation(this), getLocation(speaker)) > 0x04) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	int Q4QI = find_first_matching_message_index(Q69B);
+	if (Q4QI != 0xFF) {
+		bark(this, get_oracle_message_text(Q4QI));
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
+}
+
+function int check_multi_at_location(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(target_player)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(location_coordinate));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int check_disabled_feature(obj user, string Q5H3, int Q480) {
+	if (is_disabled_flag) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int Q41R(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int Q4XW = getHeight(usedon);
+			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc Q671 = getLocation(user);
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", item_type_id);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int has_crystal_var;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		has_crystal_var = getObjVar(target_player, "origNotoriety");
+	} else {
+		has_crystal_var = getNotoriety(target_player);
+	}
+	return(has_crystal_var);
+}
+
+function int Q4SN(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
+	if (isInvisible(item_from_corpse)) {
+		setInvisible(item_from_corpse, 0x00);
+	}
+	if (remove_hide_skill_script) {
+		if (hasScript(item_from_corpse, "hidesk")) {
+			detachScript(item_from_corpse, "hidesk");
+		}
+	}
+	return();
+}
+
+function void Q661(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj target_player = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		target_player = getObjVar(spell_effect_object, "caster");
+	}
+	return(target_player);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int given_item = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
+			if (object_type_id == (valid_item_types[board_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void Q48E(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x00);
+	list Q5DT;
+	message(Q61K, "uninvis", Q5DT);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int Q4YW(loc Q5U8, loc dest) {
+	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
+}
+
+function int Q4YX(loc Q5U8, loc dest) {
+	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (Q4YX(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (Q4YW(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (Q4YW(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: orderchaos.m ===
+Inherits: globals
+
+PROPOSED RENAMES:
+{
+  "orderchaos.Q4V6": "has_order_sigil"   // function or member
+  "orderchaos.Q4VC": "has_chaos_sigil"   // function or member
+  "orderchaos.Q4ZT": "get_appropriate_guard_check_order_mode"   // function or member
+  "orderchaos.Q500": "get_appropriate_guard_check_chaos_mode"   // function or member
+  "orderchaos.Q4UZ": "check_speaker_is_dialogue_partner"   // function or member
+  "orderchaos.Q4V6:Q68S": "target_player"   // local/param in Q4V6
+  "orderchaos.Q4VC:Q68S": "target_player"   // local/param in Q4VC
+}
+
+--- SOURCE: orderchaos.m ---
+inherits globals;
+
+member obj Q5YH;
+
+member int Q4YU;
+
+function int has_order_sigil(obj Q68S) {
+	if (hasObjType(target_player, 0x1BC3) || hasObjTypeInBank(target_player, 0x1BC3)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int has_chaos_sigil(obj Q68S) {
+	if (hasObjType(target_player, 0x1BC4) || hasObjTypeInBank(target_player, 0x1BC4) || hasObjType(target_player, 0x1BC5) || hasObjTypeInBank(target_player, 0x1BC5)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4VD(obj Q68S) {
+	if (Q4YU) {
+		return(has_order_sigil(Q68S));
+	}
+	return(has_chaos_sigil(Q68S));
+}
+
+function int Q4VB(obj Q68S) {
+	if (Q4YU) {
+		return(has_chaos_sigil(Q68S));
+	}
+	return(has_order_sigil(Q68S));
+}
+
+function int Q5YE(obj speaker, obj this) {
+	list Q5H7;
+	string Q58D;
+	if (Q4VD(speaker)) {
+		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?", "Why dost thou ask about virtue guards when thou art one?";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		bark(this, Q58D);
+		return(0x00);
+	}
+	if (Q4VB(speaker)) {
+		Q5H7 = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		bark(this, Q58D);
+		return(0x00);
+	}
+	if (getNotoriety(speaker) < 0x7F) {
+		Q5H7 = "Thou art not worthy of being a member of our fraternity.", "The guards will not accept thee until thy reputation improves.", "Thou hast not the unblemished record we expect from our members.", "Thy record is not good enough to join the guards.", "Only those of utmost probity are accepted into the guards.", "Only the very best of citizens may join the guards.", "Thou dost not qualify for the virtue guards; thy record is not good enough.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		if (getNotorietyLevel(speaker) > 0x04) {
+			Q58D = Q58D + " Thou'rt extremely close, however.";
+		} else {
+			if (getNotorietyLevel(speaker) < 0x00) {
+				Q58D = Q58D + " Do not dishonor us by asking again, scum.";
+			}
+		}
+		bark(this, Q58D);
+		return(0x00);
+	}
+	if (Q4YU) {
+		Q5H7 = "Thou hast the look of a likely candidate for joining Lord Blackthorn's guards.", "Wouldst thou be interested in joining Blackthorn's guard?", "Blackthorn's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord Blackthorn's guard?", "If thou art interested in joining Lord Blackthorn's guard, a place can be found for thee.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		Q58D = Q58D + " Say 'yea' if thou art interested.";
+		bark(this, Q58D);
+	} else {
+		Q5H7 = "Thou hast the look of a likely candidate for joining Lord British's guards.", "Wouldst thou be interested in joining British's guard?", "British's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord British's guard?", "If thou art interested in joining Lord British's guard, a place can be found for thee.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		Q58D = Q58D + " Say 'yea' if thou art interested.";
+		bark(this, Q58D);
+	}
+	Q5YH = speaker;
+	return(0x00);
+}
+
+trigger speech("virtue*guard") {
+	if (getCompileFlag(0x01)) {
+		return(0x01);
+	}
+	int given_item = Q5YE(speaker, this);
+	return(0x00);
+}
+
+function int isChaosGuard(obj speaker) {
+	return(hasScript(speaker, "chaosguild"));
+}
+
+function int isOrderGuard(obj speaker) {
+	return(hasScript(speaker, "orderguild"));
+}
+
+function int get_appropriate_guard_check_order_mode(obj speaker) {
+	if (Q4YU) {
+		return(isOrderGuard(speaker));
+	}
+	return(isChaosGuard(speaker));
+}
+
+function int get_appropriate_guard_check_chaos_mode(obj speaker) {
+	if (Q4YU) {
+		return(isChaosGuard(speaker));
+	}
+	return(isOrderGuard(speaker));
+}
+
+function void Q4CQ(obj speaker) {
+	list Q5H7;
+	string Q58D;
+	if (get_appropriate_guard_check_chaos_mode(speaker)) {
+		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		if (!Q4VD(speaker)) {
+			Q58D = Q58D + "  I see you are in need of our shield.  Here you go.";
+			obj Q5RU;
+			if (Q4YU) {
+				Q5RU = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
+			} else {
+				Q5RU = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
+			}
+		}
+		bark(this, Q58D);
+		return();
+	}
+	if (get_appropriate_guard_check_order_mode(speaker)) {
+		Q5H7 = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		bark(this, Q58D);
+		return();
+	}
+	if (isMurderer(speaker) || (getFameLevel(speaker) < 0x03)) {
+		Q5H7 = "Thou art not worthy of being a member of our fraternity.", "The guards will not accept thee until thy reputation improves.", "Thou hast not the unblemished record we expect from our members.", "Thy record is not good enough to join the guards.", "Only those of utmost probity are accepted into the guards.", "Only the very best of citizens may join the guards.", "Thou dost not qualify for the virtue guards; thy record is not good enough.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		bark(this, Q58D);
+		return();
+	}
+	if (Q4YU) {
+		Q5H7 = "Thou hast the look of a likely candidate for joining Lord Blackthorn's guards.", "Wouldst thou be interested in joining Blackthorn's guard?", "Blackthorn's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord Blackthorn's guard?", "If thou art interested in joining Lord Blackthorn's guard, a place can be found for thee.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		Q58D = Q58D + " Sign up with a guild of chaos if thou art interested.";
+		bark(this, Q58D);
+	} else {
+		Q5H7 = "Thou hast the look of a likely candidate for joining Lord British's guards.", "Wouldst thou be interested in joining British's guard?", "British's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord British's guard?", "If thou art interested in joining Lord British's guard, a place can be found for thee.";
+		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+		Q58D = Q58D + " Sign up with a guild of order if thou art interested.";
+		bark(this, Q58D);
+	}
+	return();
+}
+
+trigger speech("*order*shield*") {
+	if (!getCompileFlag(0x01)) {
+		return(0x01);
+	}
+	Q4CQ(speaker);
+	return(0x00);
+}
+
+trigger speech("*chaos*shield*") {
+	if (!getCompileFlag(0x01)) {
+		return(0x01);
+	}
+	Q4CQ(speaker);
+	return(0x00);
+}
+
+function int Q4V2(obj speaker) {
+	if (speaker != Q5YH) {
+		return(0x01);
+	}
+	if ((getNotoriety(speaker) < 0x7F) || has_chaos_sigil(speaker) || has_order_sigil(speaker)) {
+		Q5YH = NULL();
+		return(0x00);
+	}
+	obj Q5RU;
+	if (Q4YU) {
+		Q5RU = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
+	} else {
+		Q5RU = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
+	}
+	if (Q5RU == NULL()) {
+		bark(this, "I'm sorry, the ranks of the knights are currently full.");
+		return(0x00);
+	}
+	setObjVar(Q5RU, "owner", speaker);
+	list Q5H7 = "Excellent! Welcome to our ranks!", "Welcome to our ranks!", "Excellent!", "'Tis a good choice.", "Congratulations!", "I congratulate thee!";
+	string Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
+	Q58D = Q58D + " Thy shield is in thy backpack. Be sure that thou dost not lose thy reputation, or else thou shalt lose thy life with it.";
+	bark(this, Q58D);
+	Q5YH = NULL();
+	return(0x00);
+}
+
+function int check_speaker_is_dialogue_partner(obj speaker) {
+	if (speaker != Q5YH) {
+		return(0x01);
+	}
+	bark(this, "A pity.");
+	Q5YH = NULL();
+	return(0x00);
+}
+
+trigger speech("yes") {
+	return(Q4V2(speaker));
+}
+
+trigger speech("yea") {
+	return(Q4V2(speaker));
+}
+
+trigger speech("no") {
+	return(check_speaker_is_dialogue_partner(speaker));
+}
+
+trigger speech("nay") {
+	return(check_speaker_is_dialogue_partner(speaker));
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
+}
+
+function int check_multi_at_location(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(target_player)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(location_coordinate));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int check_disabled_feature(obj user, string Q5H3, int Q480) {
+	if (is_disabled_flag) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int Q41R(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int Q4XW = getHeight(usedon);
+			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc Q671 = getLocation(user);
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", item_type_id);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int has_crystal_var;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		has_crystal_var = getObjVar(target_player, "origNotoriety");
+	} else {
+		has_crystal_var = getNotoriety(target_player);
+	}
+	return(has_crystal_var);
+}
+
+function int Q4SN(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
+	if (isInvisible(item_from_corpse)) {
+		setInvisible(item_from_corpse, 0x00);
+	}
+	if (remove_hide_skill_script) {
+		if (hasScript(item_from_corpse, "hidesk")) {
+			detachScript(item_from_corpse, "hidesk");
+		}
+	}
+	return();
+}
+
+function void Q661(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj target_player = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		target_player = getObjVar(spell_effect_object, "caster");
+	}
+	return(target_player);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int given_item = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
+			if (object_type_id == (valid_item_types[board_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void Q48E(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x00);
+	list Q5DT;
+	message(Q61K, "uninvis", Q5DT);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int Q4YW(loc Q5U8, loc dest) {
+	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
+}
+
+function int Q4YX(loc Q5U8, loc dest) {
+	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (Q4YX(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (Q4YW(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (Q4YW(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: packanimal.m ===
+Inherits: sk_table → globals
+
+PROPOSED RENAMES:
+{
+  "packanimal.Q4SE": "get_or_create_backpack"   // function or member
+  "packanimal.Q4ZV": "is_pet_loyal_to_owner"   // function or member
+  "packanimal.Q4SE:Q68D": "item_obj"   // local/param in Q4SE
+  "packanimal.Q4SE:Q491": "character_backpack"   // local/param in Q4SE
+  "packanimal.Q4ZV:Q5HY": "target_player"   // local/param in Q4ZV
+  "packanimal.Q4ZV:Q48U": "boss_list"   // local/param in Q4ZV
+}
+
+--- SOURCE: packanimal.m ---
+inherits sk_table;
+
+function obj get_or_create_backpack(obj Q68D) {
+	obj character_backpack = getBackpack(item_obj);
+	if (character_backpack == NULL()) {
+		character_backpack = createGlobalObjectIn(0x0E75, item_obj);
+		if (!isValid(character_backpack)) {
+			return(NULL());
+		}
+		if (!equipObj(character_backpack, item_obj, 0x15)) {
+			deleteObject(character_backpack);
+			return(NULL());
+		}
+	}
+	return(character_backpack);
+}
+
+function int is_pet_loyal_to_owner(obj Q5HY, obj pet) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	if (!isInList(boss_list, target_player)) {
+		return(0x00);
+	}
+	if (!hasObjVar(pet, "myLoyalty")) {
+		return(0x00);
+	}
+	int myLoyalty = getObjVar(pet, "myLoyalty");
+	if (myLoyalty < 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger use {
+	int given_item;
+	obj Q491 = get_or_create_backpack(this);
+	if (Q491 == NULL()) {
+		return(0x00);
+	}
+	if (isDead(user)) {
+		return(0x00);
+	}
+	if (isEditing(user) || is_pet_loyal_to_owner(user, this)) {
+		given_item = openContainer(user, Q491);
+	} else {
+		if (testSkill(user, 0x1C)) {
+			given_item = openContainer(user, Q491);
+		} else {
+			ebarkTo(user, user, "You fail to peek into the animal's pack.");
+		}
+	}
+	return(0x00);
+}
+
+function int Q4V0(obj Q57P) {
+	if (isDead(Q57P)) {
+		return(0x00);
+	}
+	if (isEditing(Q57P) || is_pet_loyal_to_owner(Q57P, this)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger objaccess(0x05) {
+	return(!Q4V0(user))}
+
+trigger objaccess(0x07) {
+	return(!Q4V0(user))}
+
+trigger objaccess(0x08) {
+	if (usedon == this) {
+		return(0x01);
+	}
+	if (isContainer(usedon) && Q4V0(user)) {
+		int given_item = openContainer(user, usedon);
+	}
+	return(0x00);
+}
+
+trigger give {
+	obj Q491 = get_or_create_backpack(this);
+	if (Q491 == NULL()) {
+		return(0x00);
+	}
+	if (!canHold(Q491, givenobj)) {
+		if (!isEditing(giver)) {
+			return(0x00);
+		}
+	}
+	if (isEditing(giver) || is_pet_loyal_to_owner(giver, this)) {
+		int Q52Q = putObjContainer(givenobj, Q491);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
+}
+
+function int check_multi_at_location(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(target_player)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(location_coordinate));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int check_disabled_feature(obj user, string Q5H3, int Q480) {
+	if (is_disabled_flag) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int Q41R(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int Q4XW = getHeight(usedon);
+			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc Q671 = getLocation(user);
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", item_type_id);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int has_crystal_var;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		has_crystal_var = getObjVar(target_player, "origNotoriety");
+	} else {
+		has_crystal_var = getNotoriety(target_player);
+	}
+	return(has_crystal_var);
+}
+
+function int Q4SN(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
+	if (isInvisible(item_from_corpse)) {
+		setInvisible(item_from_corpse, 0x00);
+	}
+	if (remove_hide_skill_script) {
+		if (hasScript(item_from_corpse, "hidesk")) {
+			detachScript(item_from_corpse, "hidesk");
+		}
+	}
+	return();
+}
+
+function void Q661(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj target_player = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		target_player = getObjVar(spell_effect_object, "caster");
+	}
+	return(target_player);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int given_item = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
+			if (object_type_id == (valid_item_types[board_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void Q48E(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x00);
+	list Q5DT;
+	message(Q61K, "uninvis", Q5DT);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int Q4YW(loc Q5U8, loc dest) {
+	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
+}
+
+function int Q4YX(loc Q5U8, loc dest) {
+	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (Q4YX(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (Q4YW(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (Q4YW(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: pet.m ===
+Inherits: guard → housestuff → multistuff → add_door_to_key → lock_it → globals
+
+PROPOSED RENAMES:
+{
+  "pet.Q4XQ": "play_special_attack_animation"   // function or member
+  "pet.Q4XR": "play_heavy_attack_animation"   // function or member
+  "pet.Q4UB": "play_attack_animation"   // function or member
+  "pet.Q4SC": "get_loyalty_value"   // function or member
+  "pet.Q4RF": "format_boss_names_string"   // function or member
+  "pet.Q4PB": "find_name_index_in_list"   // function or member
+  "pet.Q4BY": "check_next_word_is_me"   // function or member
+  "pet.Q4BX": "handle_attack_command"   // function or member
+  "pet.Q4BU": "handle_friend_command"   // function or member
+  "pet.Q4BS": "handle_fetch_command"   // function or member
+  "pet.Q4C5": "handle_transfer_command"   // function or member
+  "pet.Q458": "add_pet_boss"   // function or member
+  "pet.Q4BW": "check_hiring_keywords"   // function or member
+  "pet.Q65I": "disable_pet_behaviors"   // function or member
+  "pet.Q4ZX": "has_matching_resource"   // function or member
+  "pet.Q4RF:Q60M": "formatted_names_string"   // local/param in Q4RF
+  "pet.Q4RF:Q4NR": "total_bounty_count"   // local/param in Q4RF
+  "pet.Q4PB:Q698": "command_string"   // local/param in Q4PB
+  "pet.Q4BY:Q618": "word_separator"   // local/param in Q4BY
+  "pet.Q4BY:Q4V9": "next_index"   // local/param in Q4BY
+  "pet.Q4BY:Q56K": "next_word"   // local/param in Q4BY
+  "pet.Q4BY:Q4QI": "unused_variable"   // local/param in Q4BY
+  "pet.Q4BX:Q698": "command_string"   // local/param in Q4BX
+  "pet.Q4BU:Q698": "command_string"   // local/param in Q4BU
+  "pet.Q4BS:Q698": "command_string"   // local/param in Q4BS
+  "pet.Q4C5:Q698": "command_string"   // local/param in Q4C5
+  "pet.Q458:Q5CJ": "boss_obj"   // local/param in Q458
+  "pet.Q4BW:Q4QI": "unused_variable"   // local/param in Q4BW
+  "pet.Q4BW:Q618": "word_separator"   // local/param in Q4BW
+  "pet.Q4BW:Q698": "command_string"   // local/param in Q4BW
+  "pet.Q4BW:Q4W5": "hiring_keywords_list"   // local/param in Q4BW
+  "pet.Q4ZX:Q518": "board_index"   // local/param in Q4ZX
+  "pet.Q4ZX:Q4NH": "pet_resource_name"   // local/param in Q4ZX
+  "pet.Q4ZX:Q5KO": "given_resource_name"   // local/param in Q4ZX
+  "pet.Q4ZX:Q4Q7": "pet_resources_list"   // local/param in Q4ZX
+  "pet.Q4ZX:Q5KP": "given_resources_list"   // local/param in Q4ZX
+}
+
+--- SOURCE: pet.m ---
+inherits guard;
+
+forward void play_heavy_attack_animation();
+
+forward void play_special_attack_animation();
+
+forward void play_attack_animation();
+
+forward int isPet(obj );
+
+forward int get_loyalty_value();
+
+forward string format_boss_names_string();
+
+forward int Q4DZ();
+
+forward void Q4LJ(obj );
+
+forward void Q4LP(obj );
+
+forward void Q4JT(obj );
+
+forward void Q4IH(obj );
+
+forward int Q4KK(obj , int );
+
+forward int find_name_index_in_list(list , obj );
+
+forward int Q5HB(obj , obj , string );
+
+forward int check_next_word_is_me(int , list );
+
+forward int handle_attack_command(obj , string , obj );
+
+forward int Q4BV(obj , string , obj , int );
+
+forward int handle_friend_command(obj , string , obj );
+
+forward int Q4BZ(obj , string , obj );
+
+forward int Q4C2(obj , string , obj );
+
+forward int Q4BT(obj , string , obj , int );
+
+forward int handle_fetch_command(obj , string , obj );
+
+forward int Q4BP(obj , string , obj );
+
+forward int Q4BR(obj , string , obj );
+
+forward int Q4C1(obj , string , obj );
+
+forward int Q4C0(obj , string , obj );
+
+forward int Q4C3(obj , string , obj );
+
+forward int handle_transfer_command(obj , string , obj );
+
+forward string Q4S4();
+
+forward void add_pet_boss(obj , obj );
+
+forward void Q4LK(obj , obj , obj );
+
+forward void Q4LO(obj , obj , obj );
+
+forward void Q4LM(obj , obj , obj );
+
+forward void Q4LL(obj , obj , obj );
+
+forward void Q4LN(obj , obj , obj );
+
+forward void Q4LQ(obj , obj , obj );
+
+forward int check_hiring_keywords(string , obj , obj );
+
+forward void disable_pet_behaviors(obj );
+
+forward int has_matching_resource(obj , obj );
+
+member int Q54C;
+
+function void play_special_attack_animation() {
+	if (getObjType(this) < 0xC8) {
+		animateMobile(this, 0x11, 0x05, 0x01, 0x00, 0x00);
+	} else {
+		animateMobile(this, 0x09, 0x05, 0x01, 0x00, 0x00);
+	}
+	return();
+}
+
+function void play_heavy_attack_animation() {
+	if (getObjType(this) < 0xC8) {
+		animateMobile(this, 0x12, 0x05, 0x01, 0x00, 0x00);
+	} else {
+		animateMobile(this, 0x0A, 0x03, 0x01, 0x00, 0x00);
+	}
+	return();
+}
+
+function void play_attack_animation() {
+	if (getObjType(this) < 0xC8) {
+		animateMobile(this, 0x0B, 0x05, 0x01, 0x00, 0x00);
+	} else {
+		animateMobile(this, 0x03, 0x05, 0x01, 0x00, 0x00);
+	}
+	return();
+}
+
+function int isPet(obj this) {
+	return((hasObjVar(this, "isPet")));
+}
+
+function int get_loyalty_value() {
+	if (!hasObjVar(this, "myLoyalty")) {
+		return(0x00);
+	}
+	int myLoyalty = getObjVar(this, "myLoyalty");
+	if (myLoyalty > 0x64) {
+		myLoyalty = 0x64;
+		setObjVar(this, "myLoyalty", myLoyalty);
+	}
+	return(myLoyalty);
+}
+
+function string format_boss_names_string() {
+	string formatted_names_string;
+	list myBoss;
+	int total_bounty_count;
+	if (!hasObjListVar(this, "myBoss")) {
+		return("myself");
+	}
+	getObjListVar(myBoss, this, "myBoss");
+	total_bounty_count = numInList(myBoss);
+	for (int i = 0x00; i < total_bounty_count; i++) {
+		concat(formatted_names_string, getName(myBoss[i]));
+		if (i < (total_bounty_count - 0x02)) {
+			concat(formatted_names_string, ", ");
+		} else {
+			if (i == (total_bounty_count - 0x02)) {
+				if (total_bounty_count == 0x02) {
+					concat(formatted_names_string, " and ");
+				} else {
+					concat(formatted_names_string, " and ");
+				}
+			}
+		}
+	}
+	return(formatted_names_string);
+}
+
+function int Q4DZ() {
+
+member int petAckSfx = 0x00;
+
+member int petRefuseSfx = 0x00;
+	if (hasObjVar(this, "petAckSfx")) {
+		petAckSfx = getObjVar(this, "petAckSfx");
+	}
+	if (hasObjVar(this, "petRefuseSfx")) {
+		petRefuseSfx = getObjVar(this, "petRefuseSfx");
+	}
+	return((petAckSfx + petRefuseSfx));
+}
+
+function int isOwnedPet(obj it) {
+	if (hasObjListVar(this, "myBoss")) {
+		list Q4TN;
+		getObjListVar(Q4TN, this, "myBoss");
+		if (numInList(Q4TN) > 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+trigger message("armageddon") {
+	int Q52T = args[0x00];
+	if (isOwnedPet(this)) {
+		if (Q52T >= 0x01) {
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger creation {
+	string Q498;
+	if (0x00) {
+		bark(this, "Debug mode activated on pet/hireling script.");
+	}
+	if (!Q4DZ()) {
+		Q498 = "Failed to attach sounds to a pet/hireling named: " + getName(this);
+		debugMessage(Q498);
+		return(0x01);
+	}
+	if (0x00) {
+		if (!hasObjListVar(this, "myBoss")) {
+			bark(this, "Failed to find myBoss list var");
+		}
+	}
+	if (hasObjListVar(this, "myBoss")) {
+		disable_pet_behaviors(this);
+		list Q4TN;
+		getObjListVar(Q4TN, this, "myBoss");
+		obj blah = Q4TN[0x00];
+		if (!getCompileFlag(0x01)) {
+			setNotoriety(this, getNotoriety(blah));
+		}
+		if (0x00) {
+			Q498 = "Successfully found boss " + format_boss_names_string() + ".";
+			bark(this, Q498);
+		}
+	}
+	return(0x01);
+}
+
+function void Q4LJ(obj pet) {
+	if (isPet(pet)) {
+		play_heavy_attack_animation();
+		sfx(getLocation(pet), petAckSfx, 0x00);
+	} else {
+		bark(pet, "Very well.");
+	}
+	return;
+}
+
+function void Q4LP(obj pet) {
+	if (isPet(pet)) {
+		play_special_attack_animation();
+		sfx(getLocation(pet), petRefuseSfx, 0x00);
+	} else {
+		bark(pet, "Sorry, but no.");
+	}
+	return;
+}
+
+function void Q4JT(obj pet) {
+	if (isPet(pet)) {
+		play_special_attack_animation();
+		sfx(getLocation(pet), petRefuseSfx, 0x00);
+	} else {
+		bark(pet, "I do not understand.");
+	}
+	return;
+}
+
+function void Q4IH(obj this) {
+	string Q58D;
+	obj Q5ZW = getTopmostContainer(this);
+	if (Q5ZW != NULL()) {
+		int given_item = teleport(this, getLocation(Q5ZW));
+		obj Q4WM = getItemAtSlot(Q5ZW, 0x19);
+		if (Q4WM != NULL()) {
+			deleteObject(Q4WM);
+		}
+	}
+	setObjVar(this, "defensive", 0x01);
+	setObjVar(this, "controllerTimeout", 0x02 * 0x3C * 0x04);
+	callbackAdvanced(this, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+	if (!isPet(this)) {
+		bark(this, "I quit.");
+	} else {
+		Q4LP(this);
+		Q58D = getName(this) + " appears to have decided that it is better off without a master!";
+		toUpper(Q58D, 0x00, 0x01);
+		bark(this, Q58D);
+	}
+	if (hasObjListVar(this, "myBoss")) {
+		removeObjVar(this, "myBoss");
+	}
+	if (hasObjVar(this, "myLoyalty")) {
+		removeObjVar(this, "myLoyalty");
+	}
+	if (hasObjVar(this, "petWhoFollow")) {
+		removeObjVar(this, "petWhoFollow");
+	}
+	stopFollowing(this);
+	Q4DG(this);
+	enableBehaviors(this);
+	if (!getCompileFlag(0x01)) {
+		setNotoriety(this, 0x00);
+	}
+	if (isPet(this)) {
+		detachScript(this, "pet");
+	}
+	return;
+}
+
+trigger lookedat {
+	if (isPet(this)) {
+		barkTo(this, looker, "(tame)");
+	}
+	return(0x01);
+}
+
+function int Q4KK(obj this, int Q57Y) {
+	int myLoyalty;
+	string debug;
+	myLoyalty = get_loyalty_value();
+	if (0x00) {
+		debug = myLoyalty;
+		bark(this, debug);
+	}
+	if ((random(0x00, 0x64) + Q57Y) > myLoyalty) {
+		Q4LP(this);
+		if (myLoyalty < 0x00) {
+			Q4IH(this);
+		}
+		return(0x00);
+	}
+	myLoyalty = myLoyalty + 0x01;
+	setObjVar(this, "myLoyalty", myLoyalty);
+	Q4LJ(this);
+	return(0x01);
+}
+
+trigger speech("*") {
+	if (!is_pet_has_boss(this, speaker)) {
+		return(0x01);
+	}
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+	if (isPet(this)) {
+		play_special_attack_animation();
+	}
+	if (Q5HB(this, speaker, arg)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int find_name_index_in_list(list text, obj this) {
+	string command_string;
+	for (int i = 0x00; i < numInList(text); i++) {
+		command_string = text[i];
+		if (command_string == getName(this)) {
+			return(i + 0x01);
+		}
+	}
+	return(0xFF);
+}
+
+function int check_next_word_is_me(int Q618, list text) {
+	int next_index;
+	string next_word;
+	int unused_variable;
+	unused_variable = 0x00;
+	next_index = word_separator + 0x01;
+	if (next_index < numInList(text)) {
+		next_word = text[next_index];
+		if (next_word == "me") {
+			unused_variable = 0x01;
+		}
+	}
+	return(unused_variable);
+}
+
+function int Q5HB(obj this, obj speaker, string arg) {
+	list text;
+	int Q4QI = 0x00;
+	int Q618 = 0x00;
+	int Q53X;
+	int Q4V9;
+	string Q698;
+	if (0x00) {
+		bark(this, "Parsing a command.");
+	}
+	split(text, arg);
+	Q618 = find_name_index_in_list(text, this);
+	if (Q618 == 0xFF) {
+		if (0x00) {
+			bark(this, "Name not found.");
+		}
+		return(0x00);
+	}
+	if (Q618 >= numInList(text)) {
+		if (0x00) {
+			bark(this, "Name only thing found.");
+		}
+		return(0x00);
+	}
+	if (get_loyalty_value() < 0x01) {
+		return(0x00);
+	}
+	if (!getCompileFlag(0x01)) {
+		setNotoriety(this, getNotoriety(speaker));
+	}
+	Q698 = text[Q618];
+	Q4V9 = check_next_word_is_me(Q618, text);
+	if (Q4BV(this, Q698, speaker, Q4V9)) {
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	if (0x00) {
+		bark(this, "Passed the dead check.");
+	}
+	if (handle_attack_command(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (handle_friend_command(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4BZ(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4C2(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4BT(this, Q698, speaker, Q4V9)) {
+		return(0x01);
+	}
+	if (handle_fetch_command(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4BP(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4BR(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4C1(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4C0(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (Q4C3(this, Q698, speaker)) {
+		return(0x01);
+	}
+	if (handle_transfer_command(this, Q698, speaker)) {
+		return(0x01);
+	}
+	Q4JT(this);
+	return(0x00);
+}
+
+function int handle_attack_command(obj this, string Q698, obj speaker) {
+	if ((command_string != "attack") && (command_string != "kill")) {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to attack.");
+	}
+	setObjVar(this, "petAttack", 0x01);
+	if (!isPet(this)) {
+		bark(this, "Who should I attack?");
+	} else {
+		systemMessage(speaker, "Select the victim.");
+	}
+	targetObj(speaker, this);
+	return(0x01);
+}
+
+function int Q4BV(obj this, string Q698, obj speaker, int Q4V9) {
+	if (Q698 != "guard") {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to guard.");
+	}
+	if (Q4V9) {
+		if (get_loyalty_value() > 0x00) {
+			copyControllerInfo(this, speaker);
+			add_guard_protection(speaker, this);
+			Q4LJ(this);
+			return(0x01);
+		}
+	}
+	setObjVar(this, "petGuard", 0x01);
+	if (!isPet(this)) {
+		bark(this, "Tell me what to guard.");
+	} else {
+		systemMessage(speaker, "Click on the object, person, or place to guard.");
+	}
+	targetLoc(speaker, this);
+	return(0x01);
+}
+
+function int handle_friend_command(obj this, string Q698, obj speaker) {
+	if (command_string != "friend") {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to befriend.");
+	}
+	setObjVar(this, "petFriend", 0x01);
+	if (!isPet(this)) {
+		bark(this, "I shall obey this person's orders as if they were your own.");
+	} else {
+		systemMessage(speaker, "Click on the player whom you wish to make a co-owner.");
+	}
+	targetObj(speaker, this);
+	return(0x01);
+}
+
+function int Q4BZ(obj this, string Q698, obj speaker) {
+	int Q4E3 = 0x00;
+	if (Q698 != "patrol") {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to patrol.");
+	}
+	if (hasObjVar(this, "continuePatrol")) {
+		Q4E3 = getObjVar(this, "continuePatrol");
+	}
+	if (!Q4E3) {
+		setObjVar(this, "continuePatrol", 0x01);
+		if (!isPet(this)) {
+			bark(this, "Patrolling.");
+		} else {
+			Q4LJ(this);
+			barkTo(this, speaker, "Your pet begins to patrol.");
+		}
+		Q5HF(this);
+	} else {
+		setObjVar(this, "continuePatrol", 0x00);
+		if (!isPet(this)) {
+			bark(this, "Stopping patrol.");
+		} else {
+			Q4LJ(this);
+			barkTo(this, speaker, "Your pet stops patrolling.");
+		}
+	}
+	return(0x01);
+}
+
+function int Q4C2(obj this, string Q698, obj speaker) {
+	if (Q698 != "stay") {
+		return(0x00);
+	}
+	if (!Q4KK(this, 0x00)) {
+		return(0x01);
+	}
+	removeObjVar(this, "petWhoFollow");
+	stopFollowing(this);
+	disable_pet_behaviors(this);
+	return(0x01);
+}
+
+function int Q4BT(obj this, string Q698, obj speaker, int Q4V9) {
+	if (Q698 != "follow") {
+		return(0x00);
+	}
+	if (Q4V9) {
+		if (is_pet_has_boss(this, speaker)) {
+			if (get_loyalty_value() > 0x00) {
+				Q4LJ(this);
+			}
+			setObjVar(this, "petWhoFollow", speaker);
+			followNpc(this, speaker, 0x00);
+		}
+		return(0x01);
+	}
+	setObjVar(this, "petFollow", 0x01);
+	if (!isPet(this)) {
+		bark(this, "Who shall I follow?");
+	} else {
+		systemMessage(speaker, "Click on the person to follow.");
+	}
+	targetObj(speaker, this);
+	return(0x01);
+}
+
+function int handle_fetch_command(obj this, string Q698, obj speaker) {
+	if ((command_string != "fetch") && (command_string != "get") && (command_string != "bring")) {
+		return(0x00);
+	}
+	if (getWeight(this) > 0x64) {
+		if (!isPet(this)) {
+			bark(this, "I am already carrying too much.");
+		} else {
+			systemMessage(speaker, "Your pet couldn't possibly carry any more.");
+		}
+		return(0x00);
+	}
+	setObjVar(this, "petFetch", 0x01);
+	if (!isPet(this)) {
+		bark(this, "What shall I get for you?");
+	} else {
+		systemMessage(speaker, "Click on the object to fetch.");
+	}
+	targetObj(speaker, this);
+	return(0x01);
+}
+
+function int Q4BP(obj this, string Q698, obj speaker) {
+	if (Q698 != "come") {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to come.");
+	}
+	if ((is_pet_has_boss(this, speaker)) && (Q4KK(this, 0x00))) {
+		walkTo(this, getLocation(speaker), 0x0A);
+	}
+	return(0x01);
+}
+
+function int Q4BR(obj this, string Q698, obj speaker) {
+	if (Q698 != "drop") {
+		return(0x00);
+	}
+	if (0x00) {
+		bark(this, "Got order to drop.");
+	}
+	list Q4E4;
+	obj Q5ZX;
+	getContents(Q4E4, this);
+	Q4LJ(this);
+	for (int Q53X = 0x00; Q53X < numInList(Q4E4); Q53X++) {
+		Q5ZX = Q4E4[Q53X];
+		int Q68N = teleport(Q5ZX, getLocation(this));
+	}
+	return(0x01);
+}
+
+function int Q4C1(obj this, string Q698, obj speaker) {
+	if (Q698 != "report") {
+		return(0x00);
+	}
+	if (isPet(this)) {
+		return(0x00);
+	}
+	callBack(this, 0x01, 0x1A);
+	bark(this, "I currently accept orders from " + format_boss_names_string() + ".");
+	bark(this, "I am " + Q4S4() + " about my job.");
+	if (hasObjVar(this, "petWhoFollow")) {
+		obj Q609 = getObjVar(this, "petWhoFollow");
+		bark(this, "I am following " + getName(Q609) + ".");
+	}
+	return(0x01);
+}
+
+function int Q4C0(obj this, string Q698, obj speaker) {
+	if (Q698 != "release") {
+		return(0x00);
+	}
+	if (isPet(this)) {
+		Q4LJ(this);
+	} else {
+		bark(this, "I thank thee for thy kindness!");
+	}
+	shortcallback(this, 0x08, 0x08);
+	if (isPet(this)) {
+		setObjVar(this, "petCanTame", 0x00);
+	}
+	Q4IH(this);
+	return(0x01);
+}
+
+function int Q4C3(obj this, string Q698, obj speaker) {
+	if (Q698 != "stop") {
+		return(0x00);
+	}
+	if (isPet(this)) {
+		Q4LJ(this);
+	} else {
+		bark(this, "Very well, I am no longer guarding or following.");
+	}
+	Q4DG(this);
+	stopFollowing(this);
+	return(0x01);
+}
+
+function int handle_transfer_command(obj this, string Q698, obj speaker) {
+	if (command_string != "transfer") {
+		return(0x00);
+	}
+	setObjVar(this, "petTransfer", 0x01);
+	if (!isPet(this)) {
+		bark(this, "Whom do you wish me to work for?");
+	} else {
+		systemMessage(speaker, "Click on the person to transfer ownership to.");
+	}
+	targetObj(speaker, this);
+	return(0x01);
+}
+
+function string Q4S4() {
+	string Q4V4;
+	int Q54A = get_loyalty_value() / 0x0A;
+	switch(Q54A) {
+	default
+		Q4V4 = "confused";
+		break;
+	case 0x01
+		Q4V4 = "extremely unhappy";
+		break;
+	case 0x02
+		Q4V4 = "rather unhappy";
+		break;
+	case 0x03
+		Q4V4 = "unhappy";
+		break;
+	case 0x04
+		Q4V4 = "content, I suppose,";
+		break;
+	case 0x05
+		Q4V4 = "content";
+		break;
+	case 0x06
+		Q4V4 = "happy";
+		break;
+	case 0x07
+		Q4V4 = "rather happy";
+		break;
+	case 0x08
+		Q4V4 = "very happy";
+		break;
+	case 0x09
+		Q4V4 = "extremely happy";
+		break;
+	case 0x0A
+		Q4V4 = "wonderfully happy";
+		break;
+	}
+	return(Q4V4);
+}
+
+trigger callback(0x43) {
+	if (!hasObjVar(this, "askedMyLoyalty")) {
+		return(0x01);
+	}
+	obj Q46Z = getObjVar(this, "askedMyLoyalty");
+	removeObjVar(this, "askedMyLoyalty");
+	barkTo(Q46Z, Q46Z, "Your pet looks " + Q4S4() + ".");
+	return(0x01);
+}
+
+trigger targetloc {
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	if (hasObjVar(this, "petGuard")) {
+		if (Q4KK(this, 0x00)) {
+			Q4UG(place, this);
+		}
+		removeObjVar(this, "petGuard");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		removeObjVar(this, "petAttack");
+		removeObjVar(this, "petGuard");
+		removeObjVar(this, "petFollow");
+		removeObjVar(this, "petFetch");
+		removeObjVar(this, "petFriend");
+		removeObjVar(this, "petTransfer");
+		return(0x00);
+	}
+	if (hasObjVar(this, "petAttack")) {
+		Q4LK(this, usedon, user);
+		return(0x00);
+	}
+	if (hasObjVar(this, "petGuard")) {
+		Q4LO(this, usedon, user);
+		return(0x00);
+	}
+	if (hasObjVar(this, "petFollow")) {
+		Q4LM(this, usedon, user);
+		return(0x00);
+	}
+	if (hasObjVar(this, "petFetch")) {
+		Q4LL(this, usedon, user);
+		return(0x00);
+	}
+	if (hasObjVar(this, "petFriend")) {
+		Q4LN(this, usedon, user);
+		return(0x00);
+	}
+	if (hasObjVar(this, "petTransfer")) {
+		Q4LQ(this, usedon, user);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void add_pet_boss(obj pet, obj Q5CJ) {
+	list myBoss;
+	if (!hasObjListVar(pet, "myBoss")) {
+		setObjVar(pet, "myBoss", myBoss);
+	}
+	getObjListVar(myBoss, pet, "myBoss");
+	if (!isInList(myBoss, boss_obj)) {
+		appendToList(myBoss, boss_obj);
+	}
+	setObjVar(pet, "myBoss", myBoss);
+	return();
+}
+
+function void Q4LN(obj this, obj usedon, obj user) {
+	debugMessage("I are here");
+	if (Q4KK(this, 0x00)) {
+		string Q60K;
+		if (hasObjVar(this, "isPet")) {
+			Q60K = "I shall obey the orders given me by " + getName(usedon) + " and treat " + getHimHer(usedon) + " as a friend.";
+			bark(this, Q60K);
+		} else {
+			Q60K = getName(this) + " will not guard against " + getName(usedon) + " and will obey " + getHisHer(usedon) + " orders as if they were your own.";
+			systemMessage(user, Q60K);
+			if (isPlayer(usedon)) {
+				Q60K = getName(user) + " has granted you the ability to give orders to " + getHisHer(user) + " pet " + getName(this) + ". This creature will now consider you a friend.";
+				systemMessage(usedon, Q60K);
+			}
+		}
+		debugMessage("I are here2");
+		receiveHelpfulActionFrom(usedon, user);
+		add_pet_boss(this, usedon);
+	}
+	return();
+}
+
+function void Q4LL(obj this, obj usedon, obj user) {
+	if (Q4KK(this, 0x00)) {
+		loc place = getLocation(usedon);
+		walkTo(this, place, 0x0B);
+
+member obj Q5F7 = usedon;
+
+member obj Q5HZ = user;
+	}
+	removeObjVar(this, "petFetch");
+	return();
+}
+
+function void Q4LM(obj this, obj usedon, obj user) {
+	if (is_pet_has_boss(this, usedon)) {
+		Q4LJ(this);
+	} else {
+		if (!Q4KK(this, 0x00)) {
+			return();
+		}
+	}
+	if (usedon == this) {
+		removeObjVar(this, "petWhoFollow");
+		stopFollowing(this);
+	} else {
+		setObjVar(this, "petWhoFollow", usedon);
+		followNpc(this, usedon, 0x00);
+	}
+	removeObjVar(this, "petFollow");
+	return();
+}
+
+function void Q4LO(obj this, obj usedon, obj user) {
+	if (is_pet_has_boss(this, usedon)) {
+		copyControllerInfo(this, user);
+		add_guard_protection(usedon, this);
+	} else {
+		if (Q4KK(this, 0x00)) {
+			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
+			if (!check_mobile_has_house_key(Q4UO, user)) {
+				bark(this, "Items in other people's houses or ships cannot be guarded.");
+				Q4LP(this);
+				return();
+			}
+			if (isInContainer(usedon)) {
+				bark(this, "Items in containers cannot be guarded.");
+				Q4LP(this);
+				return();
+			}
+			if (thinksItsAtHome(usedon)) {
+				bark(this, "Other people's items cannot be guarded.");
+				Q4LP(this);
+				return();
+			}
+			if (isMobile(usedon)) {
+				if (!isPlayer(usedon)) {
+					if (!is_pet_has_boss(usedon, user)) {
+						bark(this, "Living things other than pets cannot be guarded.");
+						Q4LP(this);
+						return();
+					}
+				}
+			}
+			copyControllerInfo(this, user);
+			add_guard_protection(usedon, this);
+		}
+	}
+	if (0x00) {
+		bark(this, "done any guarding I'd do, returning.");
+	}
+	removeObjVar(this, "petGuard");
+	return();
+}
+
+function void Q4LK(obj this, obj usedon, obj user) {
+	int Q57Y;
+	Q57Y = getStrength(usedon) + getDexterity(usedon) + getSkillLevel(usedon, 0x05) + getSkillLevel(usedon, 0x1B);
+	Q57Y = Q57Y - (getStrength(this) + getDexterity(this) + getSkillLevel(this, 0x05) + getSkillLevel(this, 0x1B));
+	Q57Y = Q57Y / 0x0A;
+	if ((isHuman(usedon)) && (isNPC(usedon)) && (isHuman(this))) {
+		bark(this, "I am no murderer!");
+		return();
+	}
+	if (Q4KK(this, Q57Y)) {
+		if (0x00) {
+			bark(this, "Attacking!");
+		}
+		copyControllerInfo(this, user);
+		Q4DG(this);
+		setObjVar(this, "controllerTimeout", 0x02 * 0x3C * 0x04);
+		callbackAdvanced(this, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+		setObjVar(this, "victim", usedon);
+		setObjVar(this, "user", user);
+		walkTo(this, getLocation(usedon), 0x10);
+		attack(this, usedon);
+		if (!getCompileFlag(0x01)) {
+			criminalAct(user, usedon, 0x01, 0x0A);
+			callGuards(user, getLocation(user), 0x02);
+		}
+	}
+	removeObjVar(this, "petAttack");
+	return();
+}
+
+function void Q4LQ(obj this, obj usedon, obj user) {
+	if (!isPlayer(usedon)) {
+		if (isPet(this)) {
+			Q4LP(this);
+		} else {
+			bark(this, "Uhh... Sure. If you say so. Uh-huh. No problem. Soon as it gives an order, I'll obey...");
+		}
+		removeObjVar(this, "petTransfer");
+		return();
+	}
+	removeObjVar(this, "myBoss");
+	add_pet_boss(this, usedon);
+	receiveHelpfulActionFrom(usedon, user);
+	removeObjVar(this, "petTransfer");
+	if (isPet(this)) {
+		Q4LJ(this);
+	} else {
+		bark(this, "Very well, I transfer my allegiance.");
+	}
+	if (hasObjVar(this, "petWhoFollow")) {
+		removeObjVar(this, "petWhoFollow");
+	}
+	stopFollowing(this);
+	Q4DG(this);
+	return();
+}
+
+trigger pathnotfound(0x0A) {
+	if (isPet(this)) {
+		Q4JT(this);
+		return(0x00);
+	}
+	bark(this, "I see no way to reach thee!");
+	return(0x00);
+}
+
+trigger pathfound(0x0B) {
+	if (!isMoveable(Q5F7, this)) {
+		Q4LP(this);
+		return(0x00);
+	}
+	if (containedBy(Q5F7) != NULL()) {
+		Q4LP(this);
+		return(0x00);
+	}
+	if (isAtHome(Q5F7)) {
+		Q4LP(this);
+		return(0x00);
+	}
+	if (getWeight(Q5F7) > (getStrength(this) / 0x02)) {
+		Q4LP(this);
+		return(0x00);
+	}
+	if (!putObjContainer(Q5F7, this)) {
+		Q4LP(this);
+		return(0x00);
+	}
+	loc place = getLocation(Q5HZ);
+	walkTo(this, place, 0x0C);
+	return(0x00);
+}
+
+trigger pathfound(0x0C) {
+	if (!canHold(Q5HZ, Q5F7)) {
+		if (!isPet(this)) {
+			bark(this, "I can't give you " + getName(Q5F7));
+		} else {
+			Q4LP(this);
+		}
+		return(0x00);
+	}
+	if (giveItem(Q5HZ, Q5F7) == NULL()) {
+		if (!isPet(this)) {
+			bark(this, "I can't give you " + getName(Q5F7));
+		} else {
+			Q4LP(this);
+		}
+	}
+	Q4LJ(this);
+	return(0x00);
+}
+
+trigger pathnotfound(0x0C) {
+	if (isPet(this)) {
+		Q4JT(this);
+		return(0x00);
+	}
+	bark(this, "I see no way to reach you!");
+	return(0x00);
+}
+
+trigger pathnotfound(0x10) {
+	obj victim = getObjVar(this, "victim");
+	obj user = getObjVar(this, "user");
+	removeObjVar(this, "victim");
+	removeObjVar(this, "user");
+	attack(this, victim);
+	return(0x00);
+}
+
+trigger pathfound(0x10) {
+	obj victim = getObjVar(this, "victim");
+	obj user = getObjVar(this, "user");
+	removeObjVar(this, "victim");
+	removeObjVar(this, "user");
+	attack(this, victim);
+	return(0x00);
+}
+
+function int check_hiring_keywords(string arg, obj speaker, obj this) {
+	list text;
+	split(text, arg);
+	int unused_variable = 0x00;
+	int word_separator = 0x00;
+	string command_string;
+	list hiring_keywords_list = "hire", "hireling", "hiring", "mercenary", "servant", "work";
+	for (int i = 0x00; i < numInList(text); i++) {
+		command_string = text[i];
+		if (isInList(hiring_keywords_list, command_string)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+trigger speech("*") {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() > 0x00)) {
+		return(0x01);
+	}
+	if (!isHuman(this)) {
+		return(0x01);
+	}
+	if (!check_hiring_keywords(arg, speaker, this)) {
+		return(0x01);
+	}
+	string Q44O = "I am available for hire for ";
+	int Q4PT = getObjVar(this, "hirelingWages");
+	Q4PT = Q4PT * 0x0A;
+	string Q444 = Q4PT;
+	concat(Q44O, Q444);
+	concat(Q44O, " gold coins a day. If thou dost give me gold, I will work for thee.");
+	bark(this, Q44O);
+	add_pet_boss(this, speaker);
+	setObjVar(this, "myLoyalty", 0x00);
+	return(0x00);
+}
+
+function void disable_pet_behaviors(obj pet) {
+	disableBehaviors(pet);
+	clearBehavior(pet, 0x02);
+	clearBehavior(pet, 0x40);
+	return();
+}
+
+function int has_matching_resource(obj this, obj givenobj) {
+	int i;
+	int board_index;
+	string pet_resource_name;
+	string given_resource_name;
+	list pet_resources_list;
+	list given_resources_list;
+	if (!getResourcesOnObj(givenobj, 0x03, given_resources_list)) {
+		return(0x00);
+	}
+	if (!getResourcesOnObj(this, 0x00, pet_resources_list)) {
+		return(0x00);
+	}
+	for (i = 0x00; i < numInList(pet_resources_list); i++) {
+		for (board_index = 0x00; board_index < numInList(given_resources_list); board_index++) {
+			pet_resource_name = pet_resources_list[i];
+			given_resource_name = given_resources_list[board_index];
+			if (pet_resource_name == given_resource_name) {
+				return(0x01);
+			}
+		}
+	}
+	return(0x00);
+}
+
+trigger give {
+	int Q4QI;
+	int gold_amount;
+	int Q57Y;
+	int myLoyalty;
+	string Q47P;
+	string Q58D;
+	string Q5J5 = "s";
+	if (!is_pet_has_boss(this, giver)) {
+		return(0x01);
+	}
+	if (isPet(this)) {
+		if (!has_matching_resource(this, givenobj)) {
+			return(0x01);
+		}
+		setObjVar(this, "myLoyalty", 0x64);
+		int Q4TW = eatObject(this, givenobj);
+		play_attack_animation();
+		deleteObject(givenobj);
+		barkTo(this, giver, "Your pet looks happier.");
+		disable_pet_behaviors(this);
+		return(0x00);
+	}
+	if (getObjType(givenobj) != 0x0EED) {
+		return(0x01);
+	}
+	Q4QI = getResource(gold_amount, givenobj, "gold", 0x03, 0x02);
+	if (!Q4QI) {
+		bark(this, "This is counterfeit gold!");
+		return(0x00);
+	}
+	if (hasObjVar(this, "hirelingWages")) {
+		Q57Y = getObjVar(this, "hirelingWages");
+		Q57Y = Q57Y * 0x0A;
+		gold_amount = gold_amount / Q57Y;
+	}
+	if (gold_amount < 0x01) {
+		bark(this, "Thou must pay me more than this!");
+		return(0x00);
+	}
+	int Q4G0 = get_loyalty_value();
+	if (Q4G0 < 0x4B) {
+		Q4G0 = 0x4B + gold_amount;
+	} else {
+		Q4G0 = Q4G0 + gold_amount;
+	}
+	myLoyalty = Q4G0;
+	setObjVar(this, "myLoyalty", myLoyalty);
+	myLoyalty = myLoyalty - 0x4B;
+	Q47P = myLoyalty;
+	if (myLoyalty < 0x02) {
+		Q5J5 = "";
+	}
+	Q58D = "I thank thee for paying me. I will work for thee for the next " + Q47P + " day" + Q5J5 + ".";
+	bark(this, Q58D);
+	disable_pet_behaviors(this);
+	deleteObject(givenobj);
+	return(0x00);
+}
+
+trigger time("hour:**") {
+	string Q60K;
+	if (Q54C < 0x03) {
+		Q54C++;
+		return(0x01);
+	}
+	Q54C = 0x00;
+	if (hasObjVar(this, "isInStables")) {
+		return(0x01);
+	}
+	if (get_loyalty_value() > 0x0A) {
+		return(0x01);
+	}
+	if (!isPet(this)) {
+		list Q5N8 = "I am considering quitting.", "This job doth not pay enough.", "'Tis time to be thinking about a new master.", "Should I not be paid soon?", "I think more gold is required to keep me around much longer.", "If my master wisheth me near, payment would be needed!", "Soon I shall be free of this employment.", "My loyalty hath eroded, for lack of pay.", "My term of service is ending, unless I be paid more.", "'Tis crass of me, but I want gold.", "Methinks I shall quit my job soon.";
+		Q60K = Q5N8[random(0x00, (numInList(Q5N8) - 0x01))];
+		bark(this, Q60K);
+		return(0x01);
+	}
+	list Q4Q0;
+	getPlayersInRange(Q4Q0, getLocation(this), 0x10);
+	for (int Q53X = 0x00; Q53X < numInList(Q4Q0); Q53X++) {
+		obj Q46F = Q4Q0[Q53X];
+		if (is_pet_has_boss(this, Q46F)) {
+			barkTo(this, Q46F, "Your pet looks rather unhappy.");
+			Q4LP(this);
+		}
+	}
+	return(0x01);
+}
+
+trigger time("hour:12") {
+	int myLoyalty;
+	if (!hasObjListVar(this, "myBoss")) {
+		return(0x01);
+	}
+	if (hasObjVar(this, "isInStables")) {
+		return(0x01);
+	}
+	myLoyalty = get_loyalty_value();
+	myLoyalty = myLoyalty - 0x01;
+	if (myLoyalty == 0x00) {
+		Q4IH(this);
+		return(0x01);
+	}
+	setObjVar(this, "myLoyalty", myLoyalty);
+	return(0x01);
+}
+
+trigger seekfood {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger seekdesire {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger seekshelter {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger death {
+	list Q4O3;
+	obj Q61K;
+	getEquipment(Q4O3, this);
+	for (int i = 0x00; i < numInList(Q4O3); i++) {
+		Q61K = Q4O3[i];
+		deleteObject(Q61K);
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: guard.m ---
+inherits housestuff;
+
+trigger creation {
+
+member int guardFromUse = 0x01;
+	if (hasObjVar(this, "guardFromUse")) {
+		guardFromUse = getObjVar(this, "guardFromUse");
+		if (0x00) {
+			bark(this, "Getting guard from use behavior.");
+		}
+	}
+
+member int guardFromProximity = 0x01;
+	if (hasObjVar(this, "guardFromProximity")) {
+		guardFromProximity = getObjVar(this, "guardFromProximity");
+		if (0x00) {
+			bark(this, "Getting guard from proximity behavior.");
+		}
+	}
+
+member int guardFromAttack = 0x01;
+	if (hasObjVar(this, "guardFromAttack")) {
+		guardFromAttack = getObjVar(this, "guardFromAttack");
+		if (0x00) {
+			bark(this, "Getting guard from attack behavior.");
+		}
+	}
+
+member int myGuardReaction = 0x01;
+	if (hasObjVar(this, "myGuardReaction")) {
+		myGuardReaction = getObjVar(this, "myGuardReaction");
+		if (0x00) {
+			bark(this, "Getting guard reaction.");
+		}
+	}
+
+member int myPatrolDistance = 0x1E;
+	if (hasObjVar(this, "myPatrolDistance")) {
+		myPatrolDistance = getObjVar(this, "myPatrolDistance");
+		if (0x00) {
+			bark(this, "Getting patrol distance.");
+		}
+	}
+
+member list guardList;
+
+member list Q5HE;
+
+member int Q68M;
+	return(0x01);
+}
+
+trigger objectloaded {
+	int num = deduplicate_list(guardList);
+	return(0x01);
+}
+
+function void add_guard_protection(obj Q4UI, obj Q607) {
+	if (!isValid(protected_object)) {
+		return();
+	}
+	if (isInContainer(protected_object)) {
+		bark(protected_object, "This is in a container and cannot be guarded.");
+		return();
+	}
+	list existing_guards_list;
+	if (!isInList(guardList, protected_object)) {
+		appendToList(guardList, protected_object);
+	}
+	attachScript(protected_object, "guarded");
+	if (hasObjVar(protected_object, "myGuards")) {
+		getObjListVar(existing_guards_list, protected_object, "myGuards");
+	}
+	if (!isInList(existing_guards_list, guard_character)) {
+		appendToList(existing_guards_list, guard_character);
+	}
+	setObjVar(protected_object, "myGuards", existing_guards_list);
+	if (0x00) {
+		bark(protected_object, "I am now guarded.");
+	}
+	return;
+}
+
+function void remove_guard_protection(obj Q4IO) {
+	detachScript(guarded_object, "guarded");
+	while (isInList(guardList, guarded_object)) {
+		if (0x00) {
+			bark(guarded_object, "I am not guarded anymore.");
+		}
+		removeSpecificItem(guardList, guarded_object);
+	}
+	return;
+}
+
+trigger callback(0x52) {
+	int Q65N = 0x00;
+	if (!hasObjVar(this, "guardedObjectOffender")) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "guardedObjectComplaint")) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "guardedObjectSecond")) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "guardedObjectSender")) {
+		return(0x00);
+	}
+	obj Q5ZR = getObjVar(this, "guardedObjectOffender");
+	int Q615 = getObjVar(this, "guardedObjectComplaint");
+	obj corpse = getObjVar(this, "guardedObjectSecond");
+	obj sender = getObjVar(this, "guardedObjectSender");
+	removeObjVar(this, "guardedObjectOffender");
+	removeObjVar(this, "guardedObjectComplaint");
+	removeObjVar(this, "guardedObjectSecond");
+	removeObjVar(this, "guardedObjectSender");
+	if (Q5ZR == this) {
+		return(0x01);
+	}
+	if (hasObjListVar(this, "myBoss")) {
+		list Q53J;
+		getObjListVar(Q53J, this, "myBoss");
+		obj Q5ZV;
+		for (int i = 0x00; i < numInList(Q53J); i++) {
+			Q5ZV = Q53J[i];
+			if (Q5ZV == Q5ZR) {
+				if (0x00) {
+					bark(this, "My boss breached guard, so I don't care.");
+				}
+				return(0x01);
+			}
+		}
+	}
+	if (0x00) {
+		string Q4TO = Q615;
+		bark(this, Q4TO);
+	}
+	int Q4YQ = 0x00;
+	switch(Q615) {
+	case 0x00
+		if (0x00) {
+			bark(this, "Guarding from use.");
+		}
+		if (guardFromUse == 0x01) {
+			Q65N = 0x01;
+		}
+		if (corpse != NULL()) {
+			if (0x00) {
+				bark(this, "Violated my owner's corpse!");
+			}
+			Q4YQ = 0x01;
+		}
+		setCriminal(Q5ZR, 0x01E0);
+		break;
+	case 0x01
+		if (0x00) {
+			bark(this, "Guarding from proximity!");
+		}
+		if (guardFromProximity == 0x01) {
+			Q65N = 0x01;
+		}
+		break;
+	case 0x02
+		if (0x00) {
+			bark(this, "Guarding from attack or theft!");
+		}
+		if (guardFromAttack == 0x01) {
+			Q65N = 0x01;
+		}
+		Q4YQ = 0x01;
+		break;
+	case 0x03
+		remove_guard_protection(sender);
+		stopFollowing(this);
+		add_guard_protection(corpse, this);
+		if (0x00) {
+			bark(this, "My guarded mobile died, so I am guarding its corpse!");
+		}
+		break;
+	default
+		if (0x00) {
+			bark(this, "Fell through to default type!");
+		}
+		Q65N = 0x00;
+		break;
+	}
+	int Q4MW;
+	if (isMobile(sender) && Q4YQ) {
+		Q65N = 0x01;
+		Q4MW = 0x01;
+	}
+	if (Q4YQ) {
+		Q65N = 0x01;
+		Q4MW = 0x01;
+	}
+	if (!Q65N) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, sender)) {
+		if (0x00) {
+			bark(this, "Cannot see the guarded object.");
+		}
+		return(0x00);
+	}
+	if (!isInList(guardList, sender)) {
+		if (0x00) {
+			bark(this, "Not an object in my guardList.");
+		}
+		return(0x00);
+	}
+	int Q60U = myGuardReaction;
+	if (Q4MW) {
+		if (0x00) {
+			bark(this, "Attack override!");
+		}
+		Q60U = 0x03;
+	}
+	switch(Q60U) {
+	case 0x01
+		if (hasObjVar(this, "isPet")) {
+			string Q44N;
+			Q44N = getName(this) + " looks somewhat annoyed.");
+			bark(this, Q44N);
+		} else {
+			bark(this, "Please leave that alone.");
+		}
+		break;
+	case 0x02
+		loc Q47H = getLocation(Q5ZR);
+		loc Q48C = interpose(Q47H, getLocation(sender));
+		if (0x00) {
+			bark(this, "Interposing myself!");
+		}
+		walkTo(this, Q48C, 0x02);
+		break;
+	case 0x03
+		if (0x00) {
+			bark(this, "Attacking the interloper!");
+		}
+		attack(this, Q5ZR);
+		break;
+	default
+		if (0x00) {
+			bark(this, "Couldn't interpret a guard reaction.");
+		}
+		return(0x00);
+	}
+	return(0x00);
+}
+
+trigger pathfound(0x02) {
+	if (0x00) {
+		bark(this, "I am interposed!");
+	}
+	return(0x00);
+}
+
+trigger pathnotfound(0x02) {
+	if (0x00) {
+		bark(this, "Can't get a path to interpose.");
+	}
+	return(0x00);
+}
+
+function void Q4UG(loc Q5IM, obj this) {
+	walkTo(this, Q5IM, 0x03);
+	obj Q5BR = createNoResObjectAt(0x01, Q5IM);
+	add_guard_protection(Q5BR, this);
+	return;
+}
+
+trigger pathfound(0x03) {
+	if (0x00) {
+		bark(this, "Moved to place to guard.");
+	}
+	return(0x00);
+}
+
+trigger pathnotfound(0x03) {
+	if (0x00) {
+		bark(this, "I can't get to that place to guard it effectively.");
+	}
+	return(0x00);
+}
+
+function void Q5WB(loc Q5IM) {
+	int Q4QI = 0x00;
+	for (int Q4Z9 = 0x00; Q4Z9 < numInList(guardList); Q4Z9 = Q4Z9 + 0x01) {
+		obj Q5FX;
+		Q5FX = guardList[Q4Z9];
+		loc Q62H = getLocation(Q5FX);
+		if (Q62H == Q5IM) {
+			Q4QI = 0x01;
+			break;
+		}
+	}
+	if (!Q4QI) {
+		return;
+	}
+	remove_guard_protection(Q5FX);
+	deleteObject(Q5FX);
+	return;
+}
+
+function void Q66D() {
+	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
+		if (!isValid(guardList[Q4BA])) {
+			remove_guard_protection(guardList[Q4BA]);
+		}
+	}
+	return;
+}
+
+function void Q66H(obj this) {
+	debugMessage("starting update of patrol path");
+	list Q5C6;
+	int Q45I = 0x01;
+	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
+		obj Q4UJ;
+		loc Q5VD = getLocation(Q4UJ);
+		Q4UJ = guardList[Q4BA];
+		Q45I = 0x01;
+		int Q4IL = getDistanceInTiles(getLocation(this), Q5VD);
+		if (Q4IL > myPatrolDistance) {
+			if (!isMobile(Q4UJ)) {
+				remove_guard_protection(Q4UJ);
+			}
+			Q45I = 0x00;
+		}
+		if (Q45I) {
+			appendToList(Q5C6, Q4UJ);
+		}
+	}
+	copyList(Q5HE, Q5C6);
+	return;
+}
+
+function void Q5HF(obj this) {
+	int myPatrolDelay = 0x1E;
+	if (hasObjVar(this, "myPatrolDelay")) {
+		myPatrolDelay = getObjVar(this, "myPatrolDelay");
+	}
+	Q66H(this);
+	if (Q68M == numInList(Q5HE)) {
+		Q68M = 0x00;
+	}
+	if (numInList(Q5HE) < 0x01) {
+		debugMessage("I have nothing in my list of items to patrol.");
+		return();
+	}
+	loc where = getLocation(Q5HE[Q68M]));
+	if (0x00) {
+		bark(this, "Walking to next patrol point.");
+	}
+	walkTo(this, where, 0x04);
+	Q68M++;
+	int Q5SZ = 0x01;
+	if (hasObjVar(this, "continuePatrol")) {
+		Q5SZ = getObjVar(this, "continuePatrol");
+	}
+	if (Q5SZ == 0x01) {
+		callBack(this, myPatrolDelay, 0x17);
+	}
+	return;
+}
+
+trigger callback(0x17) {
+	Q5HF(this);
+	return(0x01);
+}
+
+function int should_continue_patrol(obj Q5HY) {
+	int patrol_continue_flag = getObjVar(target_player, "continuePatrol");
+	if (patrol_continue_flag == 0x01) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger pathnotfound(0x04) {
+	if (0x00) {
+		bark(this, "COuld not reach next patrol point.");
+	}
+	return(0x00);
+}
+
+trigger pathfound(0x04) {
+	if (0x00) {
+		bark(this, "At next patrol point.");
+	}
+	return(0x00);
+}
+
+trigger foundfood {
+	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
+		obj Q5Z4 = guardList[Q4BA];
+		if (target == Q5Z4) {
+			if (0x00) {
+				bark(target, "I'm guarded but my guard tried to eat me!");
+			}
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger callback(0x1A) {
+	if (numInList(guardList) < 0x01) {
+		return(0x00);
+	}
+	bark(this, "I am guarding the following:");
+	string Q44Q;
+	for (int Q53X = 0x00; Q53X < numInList(guardList); Q53X++) {
+		Q44Q = getName(guardList[Q53X]);
+		if (Q44Q != "unused") {
+			bark(this, Q44Q);
+		}
+	}
+	return(0x00);
+}
+
+function void Q4DG(obj this) {
+	obj Q612;
+	for (int i = 0x00; i < numInList(guardList); i++) {
+		Q612 = guardList[i];
+		remove_guard_protection(Q612);
+	}
+	return();
+}
+
+
+--- INHERITED: housestuff.m ---
+inherits multistuff;
+
+member int Q5NG;
+
+function int calculate_door_gump_id(int Q65M, int state) {
+	return(0x64 + (item_type_id * 0x02) + state);
+}
+
+function int Q4X3(obj Q5AK, int state) {
+	string Q5N7;
+	int myhousetype = getObjVar(Q5AK, "myhousetype");
+	int Q5CT = calculate_door_gump_id(myhousetype, state);
+	int Q5NC = recycleMulti(Q5AK, Q5CT);
+	if (Q5NC > 0x00) {
+		setObjVar(Q5AK, "myhousestate", state);
+	}
+	return(Q5NC);
+}
+
+function obj Q4X5(int Q65M, loc place) {
+	Q5NG = (0x00 - 0x06);
+	int Q59C = calculate_door_gump_id(Q65M, 0x00);
+	if (areMobilesInMultiArea(Q59C, place)) {
+		Q5NG = (0x00 - 0x09);
+		return(NULL());
+	}
+	obj Q5AK = makeMultiInstCheck(place, Q59C, 0x08, (0x00 - 0x03), Q5NG, 0x00, 0x00, 0x00);
+	if (Q5AK != NULL()) {
+		setObjVar(Q5AK, "myhousetype", Q65M);
+		setObjVar(Q5AK, "myhousestate", 0x00);
+		string Q5AS;
+		getCurrentTimeStr(Q5AS);
+		setObjVar(Q5AK, "creationtime", Q5AS);
+	}
+	return(Q5AK);
+}
+
+function int Q4X4(obj Q5AK, int Q5CX) {
+	int Q5AR = getObjVar(Q5AK, "myhousestate");
+	if (Q5CX != Q5AR) {
+		return(Q4X3(Q5AK, Q5CX));
+	}
+	return(0x00);
+}
+
+function int Q4WX(int Q65M) {
+	int Q59C = calculate_door_gump_id(Q65M, 0x00);
+	return(getNumInMultiType(Q59C) * 0xC8);
+}
+
+function loc Q4X1(int Q65M, loc place) {
+	loc Q63N;
+	loc Q48Y;
+	int Q4XN = calculate_door_gump_id(Q65M, 0x00);
+	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+		setY(place, getY(place) - getY(Q48Y));
+	}
+	return(place);
+}
+
+function void mark_for_multi_delete(obj it) {
+	setObjVar(it, "multiDelete", 0x01);
+	return();
+}
+
+
+--- INHERITED: multistuff.m ---
+inherits add_door_to_key;
+
+function int check_mobile_has_house_key(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		house_door_object = getObjVar(house, "myhousedoor");
+	}
+	if (house_door_object == NULL()) {
+		if (hasObjListVar(house, "myhousedoors")) {
+			list unlock_list;
+			getObjListVar(unlock_list, house, "myhousedoors");
+			if (numInList(unlock_list) > 0x00) {
+				house_door_object = unlock_list[0x00];
+			}
+		}
+	}
+	if (house_door_object == NULL()) {
+		return(0x00);
+	}
+	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (has_crystal_var == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4X6(obj house, obj Q5HY) {
+	return(check_mobile_has_house_key(house, Q5HY));
+}
+
+function string format_placement_error_message(int num, string name, string terrain) {
+	string current_item_in_contents = "A ";
+	concat(current_item_in_contents, name);
+	concat(current_item_in_contents, " can not be created here.");
+	if (num == (0x00 - 0x09)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  A living creature is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num == (0x00 - 0x05)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num <= (0x00 - 0x02)) {
+		current_item_in_contents = "An internal error occured.  Please notify a game master that you received this message.");
+		return(current_item_in_contents);
+	}
+	if (num == (0x00 - 0x01)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.");
+		return(current_item_in_contents);
+	}
+	if (num == 0x00) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num > 0x00) {
+		current_item_in_contents = "";
+		return(current_item_in_contents);
+	}
+	return(current_item_in_contents);
+}
+
+function void reset_multi_decay(obj multi) {
+	if (getDecayMax(multi) == 0xFFFF) {
+		return;
+	}
+	int location_description_type = setDecayCount(multi, 0x00);
+	setObjVar(multi, "decayvisits", 0x00);
+	return;
+}
+
+function int is_multi_decaying(obj multi) {
+	int decay_count = getDecayCount(multi);
+	if (decay_count > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4TL(obj me) {
+	obj multi = getMultiSlaveId(me);
+	int Q4FW = getDecayCount(multi);
+	if (getDecayMax(multi) == 0xFFFF) {
+		resetMultiCarriedDecay(multi);
+		return(0x00);
+	}
+	if (Q4FW > 0x00) {
+		reset_multi_decay(multi);
+		resetMultiCarriedDecay(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int has_custom_multi_name(obj multi) {
+	return(hasObjVar(multi, "mymultiname"));
+}
+
+function string Q58N(obj multi) {
+	string name = getObjVar(multi, "mymultiname");
+	return(name);
+}
+
+function void set_custom_multi_name(obj multi, string name) {
+	setObjVar(multi, "mymultiname", name);
+	return;
+}
+
+function void remove_custom_multi_name(obj multi) {
+	removeObjVar(multi, "mymultiname");
+	return;
+}
+
+function int Q58K(obj Q5AK, obj Q68S, string Q68D) {
+	if (Q4X6(Q5AK, Q68S)) {
+		if (Q4TL(Q5AK)) {
+			string Q5CQ = "Your ";
+			concat(Q5CQ, Q68D);
+			concat(Q5CQ, "'s age and its contents have been refreshed.");
+			systemMessage(Q68S, Q5CQ);
+			string Q5AS;
+			getCurrentTimeStr(Q5AS);
+			setObjVar(Q5AK, "refreshtime", Q5AS);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q58L(obj Q5AK, list Q68S, string Q68D) {
+	int Q52R = numInList(Q68S);
+	obj Q5HY;
+	for (int i = 0x00; i < Q52R; i++) {
+		Q5HY = Q68S[i];
+		if (Q58K(Q5AK, Q5HY, Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function void Q4D1(obj me, obj Q68S, string Q68D) {
+	obj Q5AK = getMultiSlaveId(me);
+	if (is_multi_decaying(Q5AK)) {
+		int Q527 = Q58K(Q5AK, Q68S, Q68D);
+	}
+	return();
+}
+
+function void Q58J(obj me, obj Q68S, string Q68D) {
+	string Q5XK;
+	obj multi = getMultiSlaveId(me);
+	int Q4H3 = getDecayMax(multi);
+	if (Q4H3 == 0xFFFF) {
+		Q5XK = " is ageless.";
+	} else {
+		int decay_count = getDecayCount(multi);
+		if (decay_count == 0x00) {
+			Q5XK = " is like new.";
+		} else {
+			if (decay_count < (Q4H3 / 0x04)) {
+				Q5XK = " is slightly worn.";
+			} else {
+				if (decay_count < (0x02 * Q4H3 / 0x04)) {
+					Q5XK = " is somewhat worn.";
+				} else {
+					if (decay_count < (0x03 * Q4H3 / 0x04)) {
+						Q5XK = " is fairly worn.";
+					} else {
+						if (decay_count < (0x13 * Q4H3 / 0x14)) {
+							Q5XK = " is greatly worn.";
+						} else {
+							Q5XK = " is in danger of collapsing.";
+						}
+					}
+				}
+			}
+		}
+	}
+	string Q5CQ = "This ";
+	concat(Q5CQ, item_obj);
+	concat(Q5CQ, Q5XK);
+	barkTo(me, target_player, Q5CQ);
+	return();
+}
+
+function int Q58Y(obj Q5AK) {
+	list Q57V;
+	loc Q4VS = getLocation(Q5AK);
+	getMobsInRange(Q57V, Q4VS, 0x07);
+	int num = numInList(Q57V);
+	if (num > 0x00) {
+		Q4TL(Q5AK);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int get_multi_decay_type(obj multi) {
+	if (hasScript(multi, "housedecay")) {
+		return(0x00);
+	} else {
+		if (hasScript(multi, "shipdecay")) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function obj Q4YP(obj user, loc where) {
+	list Q4ND;
+	getObjectsInRange(Q4ND, where, 0x02);
+	int num = numInList(Q4ND);
+	for (int i = 0x00; i < num; i++) {
+		obj it = Q4ND[i];
+		if (isMultiComp(it)) {
+			obj multi = getMultiSlaveId(it);
+			if (get_multi_decay_type(multi) == 0x00) {
+				if (Q4X6(multi, user)) {
+					return(multi);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void Q4WQ(obj house, obj it) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	appendToList(Q5AV, it);
+	setObjVar(house, "vendors", Q5AV);
+	return();
+}
+
+function int Q4WR(obj house) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	if (numInList(Q5AV) >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4WY(obj house, list Q5AV) {
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	return();
+}
+
+function void Q4X2(obj house, obj vendor) {
+	if (hasObjListVar(house, "vendors")) {
+		list Q5AV;
+		getObjListVar(Q5AV, house, "vendors");
+		removeSpecificItem(Q5AV, vendor);
+		if (numInList(Q5AV) > 0x00) {
+			setObjVar(house, "vendors", Q5AV);
+		} else {
+			removeObjVar(house, "vendors");
+		}
+	}
+	return();
+}
+
+function void Q4WS(obj house) {
+	list Q5AV;
+	Q4WY(house, Q5AV);
+	obj vendor;
+	int num = numInList(Q5AV);
+	for (int i = 0x00; i < num; i++) {
+		vendor = Q5AV[i];
+		if (isValid(vendor)) {
+			list args;
+			appendToList(args, house);
+			message(vendor, "housedecay", args);
+		}
+	}
+	removeObjVar(house, "vendors");
+	return();
+}
+
+function void remove_guildstone(obj multi) {
+	removeObjVar(multi, "guildstone");
+	return();
+}
+
+function void Q58I(obj multi, obj Q5WA) {
+	setObjVar(multi, "guildstone", Q5WA);
+	return();
+}
+
+function int has_guildstone(obj multi) {
+	return(hasObjVar(multi, "guildstone"));
+}
+
+function obj Q58M(obj multi) {
+	obj Q5WA = NULL();
+	if (hasObjVar(multi, "guildstone")) {
+		Q5WA = getObjVar(multi, "guildstone");
+	}
+	return(Q5WA);
+}
+
+function int Q58X(obj multi, obj Q5WA) {
+	if (has_guildstone(multi)) {
+		return(0x00);
+	}
+	Q58I(multi, Q5WA);
+	return(0x01);
+}
+
+function int Q4ST(obj Q4H5) {
+	if (!hasObjVar(ship_deed, "myshiptype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(ship_deed, "myshiptype"));
+}
+
+function int Q4S1(obj Q4H5) {
+	if (!hasObjVar(ship_deed, "myhousetype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(ship_deed, "myhousetype"));
+}
+
+function int Q4A4(obj Q68S, int Q4OX) {
+	if (getFameLevel(target_player) < Q4OX) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4A3(obj Q68S, int Q4X9) {
+	int Q4OX = 0x00;
+	switch(Q4X9) {
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x14
+		Q4OX = 0x02;
+		break;
+	case 0x06
+	case 0x07
+		Q4OX = 0x01;
+		break;
+	case 0x08
+	case 0x09
+	case 0x0A
+		Q4OX = 0x03;
+		break;
+	case 0x0B
+	case 0x0C
+	case 0x0D
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A6(obj Q68S, int Q5SR) {
+	int Q4OX = 0x00;
+	switch(Q5SR) {
+	case 0x00
+	case 0x01
+		Q4OX = 0x02;
+		break;
+	case 0x02
+	case 0x03
+		Q4OX = 0x03;
+		break;
+	case 0x04
+	case 0x05
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A5(obj Q68S, obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(Q4A3(Q68S, Q65M));
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(Q4A6(Q68S, Q65M));
+		}
+	}
+	return(0x01);
+}
+
+function int Q591(obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(0x00);
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function void handle_multi_callback(obj multi, obj Q68S) {
+	return();
+}
+
+function obj get_multi_null_object(obj multi) {
+	return(NULL());
+}
+
+function void cleanup_multi_object(obj Q68S, obj multi) {
+	return();
+}
+
+function void process_multi_object_event(obj Q68S, obj multi) {
+	return();
+}
+
+function obj get_null_result(obj Q68S) {
+	return(NULL());
+}
+
+function obj get_null_object(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q596(obj Q68S, int Q65M) {
+	switch(Q65M) {
+	case 0x00
+		return(get_null_object(Q68S));
+		break;
+	case 0x01
+		return(get_null_result(Q68S));
+		break;
+	}
+	return(NULL());
+}
+
+function int Q594(obj Q68S, int Q65M) {
+	obj multi = Q596(Q68S, Q65M);
+	if (multi != NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q590(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to buy this!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int Q58Z(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to build this!");
+			return(0x00);
+		}
+		if (!Q594(user, Q591(Q4H5))) {
+			barkTo(Q4H5, user, "You already own one of those!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: add_door_to_key.m ---
+inherits lock_it;
+
+function int attach_lockable_to_key(obj lockable, obj key) {
+	list unlock_list;
+	int key_item_type = getObjType(key);
+	switch(key_item_type) {
+	case 0x100E
+	case 0x100F
+	case 0x1010
+	case 0x1012
+	case 0x1013
+		break;
+	default
+		bark(key, "Honestly, I'm not a key.");
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(key, "whatIUnlock")) {
+		getObjListVar(unlock_list, key, "whatIUnlock");
+	}
+	appendToList(unlock_list, lockable);
+	setObjVar(key, "whatIUnlock", unlock_list);
+	return(0x01);
+}
+
+function int can_unlock(obj key, obj lockable) {
+	if (!hasObjVar(key, "whatIUnlock")) {
+		return(0x00);
+	}
+	list attached_lockables;
+	getObjListVar(attached_lockables, key, "whatIUnlock");
+	if (isInList(attached_lockables, lockable)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int toggle_lock(obj key, obj lockable) {
+	if (!hasObjVar(lockable, "isLocked")) {
+		int one = getObjVar(lockable, "lockLevel");
+		setObjVar(lockable, "isLocked", one);
+		return(0x01);
+	}
+	removeObjVar(lockable, "isLocked");
+	return(0x00);
+}
+
+
+--- INHERITED: lock_it.m ---
+inherits globals;
+
+member int lockLevel;
+
+function int lock_it(obj Q4XN, int start, int stop) {
+	if (!hasObjVar(Q4XN, "isLocked")) {
+		attachScript(Q4XN, "locked");
+		lockLevel = random(start, stop);
+		setObjVar(Q4XN, "isLocked", lockLevel);
+		setObjVar(Q4XN, "lockLevel", lockLevel);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int set_random_lock_level(obj Q4XN, int start, int stop) {
+	lockLevel = random(start, stop);
+	setObjVar(crystal_obj, "lockLevel", lockLevel);
+	return(0x01);
+}
+
+function void Q53P(obj Q4XN) {
+	if (!hasObjVar(crystal_obj, "isLocked")) {
+		int Q53R = getObjVar(crystal_obj, "lockLevel");
+		setObjVar(crystal_obj, "isLocked", Q53R);
+	}
+	return();
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
+}
+
+function int check_multi_at_location(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(target_player)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(location_coordinate));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int check_disabled_feature(obj user, string Q5H3, int Q480) {
+	if (is_disabled_flag) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int Q41R(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int Q4XW = getHeight(usedon);
+			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc Q671 = getLocation(user);
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", item_type_id);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int has_crystal_var;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		has_crystal_var = getObjVar(target_player, "origNotoriety");
+	} else {
+		has_crystal_var = getNotoriety(target_player);
+	}
+	return(has_crystal_var);
+}
+
+function int Q4SN(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
+	if (isInvisible(item_from_corpse)) {
+		setInvisible(item_from_corpse, 0x00);
+	}
+	if (remove_hide_skill_script) {
+		if (hasScript(item_from_corpse, "hidesk")) {
+			detachScript(item_from_corpse, "hidesk");
+		}
+	}
+	return();
+}
+
+function void Q661(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj target_player = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		target_player = getObjVar(spell_effect_object, "caster");
+	}
+	return(target_player);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int given_item = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
+			if (object_type_id == (valid_item_types[board_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void Q48E(obj Q61K) {
+	remove_invisibility_and_hide_script(Q61K, 0x00);
+	list Q5DT;
+	message(Q61K, "uninvis", Q5DT);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int Q4YW(loc Q5U8, loc dest) {
+	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
+}
+
+function int Q4YX(loc Q5U8, loc dest) {
+	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (Q4YX(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (Q4YW(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (Q4YW(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+Respond ONLY with the JSON array.

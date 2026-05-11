@@ -4,12 +4,12 @@ member int count;
 
 member list Q488;
 
-function void Q4JU(obj Q486) {
+function void earthquake_base_handler(obj Q486) {
 	return();
 }
 
 function int Q50E(obj caster, obj victim) {
-	if (!Q50H(caster, victim)) {
+	if (!is_valid_harm_target(caster, victim)) {
 		return(0x00);
 	}
 	if (isGuard(victim)) {
@@ -20,15 +20,15 @@ function int Q50E(obj caster, obj victim) {
 
 function int Q4JK(obj user) {
 	int Q5NC = 0x00;
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	count = 0x00;
-	sfx(user_loc, 0x020D, 0x00);
+	sfx(Q4VS, 0x020D, 0x00);
 	clearList(Q488);
 	list Q5KB;
-	getMobsInRange(Q5KB, user_loc, 0x0A);
+	getMobsInRange(Q5KB, Q4VS, 0x0A);
 	for (int Q61N = 0x00; Q61N < numInList(Q5KB); Q61N++) {
 		obj victim = Q5KB[Q61N];
-		if (Q50G(victim)) {
+		if (is_valid_spell_target(victim)) {
 			if (Q50E(user, victim)) {
 				appendToList(Q488, victim);
 			}
@@ -45,15 +45,15 @@ function int Q4JK(obj user) {
 			gold_amount = gold_amount / 0x04;
 		}
 		disableBehaviors(Q68A);
-		Q4JU(Q68A);
-		Q5UK(user, Q68A, 0x01, 0x00);
+		earthquake_base_handler(Q68A);
+		handle_pvp_crime_report(user, Q68A, 0x01, 0x00);
 		if (gold_amount > 0x00) {
 			Q527 = Q428(this, gold_amount, user, Q68A, 0x08, 0x00);
 			Q5NC = 0x01;
 		}
 	}
 	shortcallback(this, 0x02, 0x36);
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(0x01);
 }
 
@@ -63,7 +63,7 @@ trigger callback(0x36) {
 		for (int Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
 			Q692 = Q488[Q61N];
 			if (isValid(Q692)) {
-				Q4JU(Q692);
+				earthquake_base_handler(Q692);
 			}
 		}
 		shortcallback(this, 0x02, 0x36);
@@ -77,6 +77,6 @@ trigger callback(0x36) {
 			}
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(0x00);
 }

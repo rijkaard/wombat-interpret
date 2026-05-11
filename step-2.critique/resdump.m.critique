@@ -1,0 +1,20 @@
+{
+  "script": "resdump.m",
+  "commentary": "Three locals need correction: the first parameter is called 'crystal_obj' but is the generic target being inspected; the loop-bound variable is misleadingly named 'cumulative_raw_skills'; the getResource output holder is called 'target_level' but is just a numeric result.",
+  "renames": {
+    "resdump.Q47U": { "verdict": "accept" },
+    "resdump.Q47U:Q4XN": { "verdict": "suggest", "suggestion": "target_obj", "reason": "'crystal_obj' is not descriptive; this is the object passed in whose resources are being inspected." },
+    "resdump.Q47U:Q65M": { "verdict": "accept" },
+    "resdump.Q47U:Q5N0": { "verdict": "accept" },
+    "resdump.Q47U:Q63R": { "verdict": "suggest", "suggestion": "resource_count", "reason": "Assigned numInList(resource_names) and used as a loop bound; 'cumulative_raw_skills' is wrong domain." },
+    "resdump.Q47U:Q5WG": { "verdict": "accept" },
+    "resdump.Q47U:Q5WH": { "verdict": "accept" },
+    "resdump.Q47U:Q5WI": { "verdict": "accept" },
+    "resdump.Q47U:Q5WJ": { "verdict": "accept" },
+    "resdump.Q47U:Q5WK": { "verdict": "accept" },
+    "resdump.Q47U:Q5MV": { "verdict": "suggest", "suggestion": "amount", "reason": "Reused as the output holder for each getResource call (min, max, region, custom); 'target_level' implies a difficulty level rather than a quantity." },
+    "resdump.Q47U:Q56O": { "verdict": "accept" },
+    "resdump.Q47U:Q65S": { "verdict": "accept" },
+    "resdump.Q47U:Q5NL": { "verdict": "accept" }
+  }
+}

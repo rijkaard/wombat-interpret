@@ -7,7 +7,7 @@ function void Q41O(obj Q4P2, obj target) {
 	if (isCounselor(target) || isDead(target)) {
 		return();
 	}
-	if (Q41L(Q4P2, target)) {
+	if (is_target_within_vertical_range(Q4P2, target)) {
 		sfx(getLocation(target), 0x0205, 0x00);
 		if (!hasScript(target, "poisoned")) {
 			int resist = 0x00;
@@ -35,9 +35,9 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	list Q5HR;
-	getMobsInRange(Q5HR, user_loc, 0x01);
+	getMobsInRange(Q5HR, Q4VS, 0x01);
 	for (int i = 0x00; i < numInList(Q5HR); i++) {
 		obj target = Q5HR[i];
 		Q41O(this, target);

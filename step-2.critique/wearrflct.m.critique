@@ -1,0 +1,9 @@
+{
+  "script": "wearrflct.m",
+  "commentary": "",
+  "renames": {
+    "wearrflct.Q53Z": {
+      "verdict": "accept"
+    }
+  }
+}

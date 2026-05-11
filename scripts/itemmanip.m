@@ -1,50 +1,50 @@
 inherits sndfx;
 
-function void Q5XR(obj Q5G0, int newType) {
-	int Q5G2 = getObjType(Q5G0);
-	string Q5WW = Q5G2;
-	string Q5WV = newType;
-	if (Q5G2 != newType) {
-		setType(Q5G0, newType);
-		attachScript(Q5G0, Q5WV);
-		detachScript(Q5G0, Q5WW);
+function void change_object_type_and_script(obj Q5G0, int newType) {
+	int old_object_type = getObjType(target_object);
+	string old_type_string = old_object_type;
+	string new_type_string = newType;
+	if (old_object_type != newType) {
+		setType(target_object, newType);
+		attachScript(target_object, new_type_string);
+		detachScript(target_object, old_type_string);
 	}
 	return();
 }
 
-function void Q4XA(obj looker, string Q5N4) {
-	int Q5N2;
-	if (getResource(Q5N2, this, Q5N4, 0x03, 0x02)) {
-		if (Q5N2 > 0x00) {
-			string Q5WY = Q5N2;
-			barkTo(this, looker, "contains " + Q5WY + " " + Q5N4);
+function void describe_resource_contents(obj looker, string Q5N4) {
+	int resource_amount_contained;
+	if (getResource(resource_amount_contained, this, resource_type_name, 0x03, 0x02)) {
+		if (resource_amount_contained > 0x00) {
+			string amount_string_for_bark = resource_amount_contained;
+			barkTo(this, looker, "contains " + amount_string_for_bark + " " + resource_type_name);
 		}
 	} else {
 	}
 	return();
 }
 
-function void Q4DV(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
-	int Q4YD;
-	int Q4YB;
-	int Q55Y;
-	int Q4P9;
-	int Q4P8;
+function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+	int source_resource_amount;
+	int dest_current_amount;
+	int dest_max_capacity;
+	int overflow_remainder;
+	int final_destination_amount;
 	int given_item;
-	given_item = getResource(Q4YD, Q5UB, Q5N4, 0x03, 0x02);
-	given_item = getResource(Q4YB, Q4HS, Q5N4, 0x03, 0x02);
-	given_item = getResource(Q55Y, Q4HS, Q5N4, 0x03, 0x00);
-	if (Q4YB + Q4YD > Q55Y) {
-		transferResources(Q4HS, Q5UB, Q55Y - Q4YB, Q5N4);
-		Q4P8 = Q55Y;
-		Q4P9 = Q4YD - (Q55Y - Q4YB);
+	given_item = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
+	given_item = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
+	given_item = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
+	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
+		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
+		final_destination_amount = dest_max_capacity;
+		overflow_remainder = source_resource_amount - (dest_max_capacity - dest_current_amount);
 	} else {
-		transferResources(Q4HS, Q5UB, Q4YD, Q5N4);
-		Q4P8 = Q4YB + Q4YD;
-		Q4P9 = 0x00;
+		transferResources(destination_container, source_container, source_resource_amount, resource_type_name);
+		final_destination_amount = dest_current_amount + source_resource_amount;
+		overflow_remainder = 0x00;
 	}
-	appendToList(Q5NJ, Q4P9);
-	appendToList(Q5NJ, Q4P8);
+	appendToList(result_values_list, overflow_remainder);
+	appendToList(result_values_list, final_destination_amount);
 	return();
 }
 
@@ -82,29 +82,29 @@ function void Q5J8(int north, int east, int south, int west) {
 		int Q5L6 = random(0x00, 0x01);
 		if (Q5L6) {
 			if (Q4HC > 0x00) {
-				Q5XR(this, west);
+				change_object_type_and_script(this, west);
 			} else {
-				Q5XR(this, east);
+				change_object_type_and_script(this, east);
 			}
 		} else {
 			if (Q4HD > 0x00) {
-				Q5XR(this, north);
+				change_object_type_and_script(this, north);
 			} else {
-				Q5XR(this, south);
+				change_object_type_and_script(this, south);
 			}
 		}
 	} else {
 		if (Q44V > Q44W) {
 			if (Q4HC > 0x00) {
-				Q5XR(this, west);
+				change_object_type_and_script(this, west);
 			} else {
-				Q5XR(this, east);
+				change_object_type_and_script(this, east);
 			}
 		} else {
 			if (Q4HD > 0x00) {
-				Q5XR(this, north);
+				change_object_type_and_script(this, north);
 			} else {
-				Q5XR(this, south);
+				change_object_type_and_script(this, south);
 			}
 		}
 	}
@@ -113,8 +113,8 @@ function void Q5J8(int north, int east, int south, int west) {
 	return();
 }
 
-function int Q50A(int Q5HC) {
-	switch(Q5HC) {
+function int is_metal_armor(int Q5HC) {
+	switch(item_type_id) {
 	case 0x0C95
 	case 0x0C96
 	case 0x0C9E
@@ -261,8 +261,8 @@ function int Q50A(int Q5HC) {
 	return(0x00);
 }
 
-function int Q4ZI(int Q5HC) {
-	switch(Q5HC) {
+function int is_slashing_weapon(int Q5HC) {
+	switch(item_type_id) {
 	case 0x025C
 	case 0x025D
 	case 0x025E
@@ -344,67 +344,67 @@ function int Q4ZI(int Q5HC) {
 	return(0x00);
 }
 
-function int Q4ZJ(int Q5HC) {
-	if ((Q5HC >= 0xDC) && (Q5HC <= 0xE7)) {
+function int is_wieldable_armor(int Q5HC) {
+	if ((item_type_id >= 0xDC) && (item_type_id <= 0xE7)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0xEC) && (Q5HC <= 0xF7)) {
+	if ((item_type_id >= 0xEC) && (item_type_id <= 0xF7)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0xFC) && (Q5HC <= 0x0107)) {
+	if ((item_type_id >= 0xFC) && (item_type_id <= 0x0107)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x010C) && (Q5HC <= 0x0117)) {
+	if ((item_type_id >= 0x010C) && (item_type_id <= 0x0117)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x011E) && (Q5HC <= 0x0129)) {
+	if ((item_type_id >= 0x011E) && (item_type_id <= 0x0129)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x0141) && (Q5HC <= 0x0144)) {
+	if ((item_type_id >= 0x0141) && (item_type_id <= 0x0144)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x01D3) && (Q5HC <= 0x01DA)) {
+	if ((item_type_id >= 0x01D3) && (item_type_id <= 0x01DA)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x021F) && (Q5HC <= 0x0243)) {
+	if ((item_type_id >= 0x021F) && (item_type_id <= 0x0243)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x06CD) && (Q5HC <= 0x06DD)) {
+	if ((item_type_id >= 0x06CD) && (item_type_id <= 0x06DD)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x06EB) && (Q5HC <= 0x06FE)) {
+	if ((item_type_id >= 0x06EB) && (item_type_id <= 0x06FE)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x0709) && (Q5HC <= 0x0720)) {
+	if ((item_type_id >= 0x0709) && (item_type_id <= 0x0720)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x0727) && (Q5HC <= 0x073E)) {
+	if ((item_type_id >= 0x0727) && (item_type_id <= 0x073E)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x0745) && (Q5HC <= 0x075C)) {
+	if ((item_type_id >= 0x0745) && (item_type_id <= 0x075C)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x07BD) && (Q5HC <= 0x07D4)) {
+	if ((item_type_id >= 0x07BD) && (item_type_id <= 0x07D4)) {
 		return(0x01);
 	}
-	if ((Q5HC >= 0x0245) && (Q5HC <= 0x026D)) {
+	if ((item_type_id >= 0x0245) && (item_type_id <= 0x026D)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q46J(obj user, obj Q66L) {
-	if (hasObjVar(Q66L, "lifeRemaining")) {
-		int lifeRemaining = getObjVar(Q66L, "lifeRemaining");
+function int consume_item_durability(obj user, obj Q66L) {
+	if (hasObjVar(target_item, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
 		if (lifeRemaining > 0x01) {
-			setObjVar(Q66L, "lifeRemaining", (lifeRemaining - 0x01));
+			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
 		} else {
 			string name = getNameByType(getObjType(this));
 			systemMessage(user, "You destroyed the " + name + ".");
 			return(0x01);
 		}
 	} else {
-		setObjVar(Q66L, "lifeRemaining", 0x32);
+		setObjVar(target_item, "lifeRemaining", 0x32);
 	}
 	return(0x00);
 }

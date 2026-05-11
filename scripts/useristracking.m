@@ -1,6 +1,6 @@
 inherits globals;
 
-forward void Q4RJ(string , int );
+forward void append_direction_text_to_description(string , int );
 
 forward void Q47N(obj , int );
 
@@ -45,13 +45,13 @@ trigger speech("stop") {
 
 function void Q47N(obj trackee, int Q4IE) {
 	string Q47R = getName(trackee) + " is ";
-	Q4RJ(Q47R, Q4IE);
+	append_direction_text_to_description(Q47R, Q4IE);
 	ebarkTo(this, this, Q47R);
 	return();
 }
 
-function void Q4RJ(string description, int Q4IE) {
-	switch(Q4IE) {
+function void append_direction_text_to_description(string description, int Q4IE) {
+	switch(primary_direction) {
 	case 0x00
 		description = description + "to the North.";
 		break;

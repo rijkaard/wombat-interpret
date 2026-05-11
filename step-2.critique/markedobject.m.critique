@@ -1,0 +1,9 @@
+{
+  "script": "markedobject.m",
+  "commentary": "The Q4NJ parameter is an integer city index, not an object; 'item_object' is misleading. Q5AH is a city destination location, not a character location.",
+  "renames": {
+    "markedobject.Q4RH:Q4NJ": { "verdict": "suggest", "suggestion": "city_index", "reason": "The parameter is an integer index into a city list, not an object of any kind." },
+    "markedobject.Q4RH:Q5AH": { "verdict": "suggest", "suggestion": "city_location", "reason": "This is a city recall destination location, not a character's personal location." },
+    "markedobject.Q4TG:Q4NJ": { "verdict": "suggest", "suggestion": "city_index", "reason": "Same as Q4RH: the parameter is an integer city index used in a switch, not an object." }
+  }
+}

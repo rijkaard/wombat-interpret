@@ -1,0 +1,10 @@
+{
+  "script": "conttest.m",
+  "commentary": "The local obj variable Q4XN holds the result of createGlobalObjectIn and has no connection to crystals; the name crystal_obj was recycled from a shared renaming pool.",
+  "renames": {
+    "conttest.Q4P6": { "verdict": "accept" },
+    "conttest.Q4P6:Q4E2": { "verdict": "accept" },
+    "conttest.Q4P6:Q65M": { "verdict": "accept" },
+    "conttest.Q4P6:Q4XN": { "verdict": "suggest", "suggestion": "created_obj", "reason": "The variable holds the result of createGlobalObjectIn in a container test script; no crystals are involved." }
+  }
+}

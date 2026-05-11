@@ -16,78 +16,78 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q5RY(obj ship) {
-	list Q5J1;
-	getPlayersOnMulti(Q5J1, ship);
-	int num = numInList(Q5J1);
-	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
-		obj player = Q5J1[Q4EJ];
+function void attach_ship_hack_to_occupants(obj ship) {
+	list nearby_players;
+	getPlayersOnMulti(nearby_players, ship);
+	int num = numInList(nearby_players);
+	for (int door_index = 0x00; door_index < num; door_index++) {
+		obj player = nearby_players[door_index];
 		attachScript(player, "shipnakedhack");
 	}
 	return();
 }
 
-function int Q5SO(obj Q5AK, int Q4IE, int Q58B) {
+function int try_move_direction_with_fallback(obj Q5AK, int Q4IE, int Q58B) {
 	loc location;
-	int Q5NC;
-	location = getLocation(Q5AK);
-	for (int Q5CS = Q58B; Q5CS > 0x00; Q5CS--) {
-		moveDir(location, Q4IE);
+	int has_crystal_var;
+	location = getLocation(parent_ship);
+	for (int remaining_moves = move_distance; remaining_moves > 0x00; remaining_moves--) {
+		moveDir(location, primary_direction);
 	}
-	Q5NC = moveMultiCheck(Q5AK, location, Q43W);
-	if (Q5NC <= 0x00) {
-		int Q5GH = (Q4IE + 0x04) % 0x08;
-		while ((Q5NC <= 0x00) && (Q58B > 0x01)) {
-			Q58B--;
-			moveDir(location, Q5GH);
-			Q5NC = moveMultiCheck(Q5AK, location, Q43W);
+	has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
+	if (has_crystal_var <= 0x00) {
+		int fallback_direction = (primary_direction + 0x04) % 0x08;
+		while ((has_crystal_var <= 0x00) && (move_distance > 0x01)) {
+			move_distance--;
+			moveDir(location, fallback_direction);
+			has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
 		}
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
-function int Q5SM(obj ship, int Q5M5) {
-	int Q4FX = getObjVar(ship, "myshipdir");
-	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+function int calculate_relative_plank_direction(obj ship, int Q5M5) {
+	int ship_direction = getObjVar(ship, "myshipdir");
+	return((((ship_direction * 0x02) + direction_offset) % 0x08));
 }
 
 function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
-	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+	return(try_move_direction_with_fallback(Q5AK, calculate_relative_plank_direction(Q5AK, Q4IE), Q58B));
 }
 
-function int Q5SS(int myshiptype, int Q4IE) {
-	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+function int calculate_multi_index(int myshiptype, int Q4IE) {
+	return(0x00 + (myshiptype * 0x04) + (primary_direction * 0x01));
 }
 
-function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
-	string Q5N7;
-	int myshiptype = getObjVar(Q5AK, "myshiptype");
-	int Q5CT = 0x00 + (myshiptype * 0x04) + (Q4IE * 0x01);
-	int Q5NC = recycleMultiCheckRotate(Q5AK, Q5CT, Q43W, Q4AG);
-	if (Q5NC > 0x00) {
-		setObjVar(Q5AK, "myshipdir", Q4IE);
+function int rotate_ship_multi(obj Q5AK, int Q4IE, int Q4AG) {
+	string threat_message;
+	int myshiptype = getObjVar(parent_ship, "myshiptype");
+	int multi_check_index = 0x00 + (myshiptype * 0x04) + (primary_direction * 0x01);
+	int has_crystal_var = recycleMultiCheckRotate(parent_ship, multi_check_index, Q43W, rotation_angle);
+	if (has_crystal_var > 0x00) {
+		setObjVar(parent_ship, "myshipdir", primary_direction);
 	}
-	return(Q5NC);
+	return(has_crystal_var);
 }
 
-function obj Q5SE(int Q5SR, int Q4ID, loc place) {
+function obj create_multi_with_collision_check(int Q5SR, int Q4ID, loc place) {
 	Q5NG = (0x00 - 0x06);
-	int Q5BF = 0x00;
-	Q5BF--;
-	int Q59C = 0x00 + (Q5SR * 0x04) + (Q4ID * 0x01);
-	obj Q5AK = NULL();
-	if (areMobilesInMultiArea(Q59C, place)) {
+	int z_coordinate = 0x00;
+	z_coordinate--;
+	int multi_type_offset = 0x00 + (ship_size * 0x04) + (compass_direction * 0x01);
+	obj parent_ship = NULL();
+	if (areMobilesInMultiArea(multi_type_offset, place)) {
 		Q5NG = (0x00 - 0x09);
 		return(NULL());
 	}
-	Q5AK = makeMultiInstCheck(place, Q59C, Q43W, 0x00, Q5NG, 0x00, Q5BF, Q5BF);
-	return(Q5AK);
+	parent_ship = makeMultiInstCheck(place, multi_type_offset, Q43W, 0x00, Q5NG, 0x00, z_coordinate, z_coordinate);
+	return(parent_ship);
 }
 
 function obj Q5SD(int Q5SR, loc place) {
 	obj ship;
 	int Q4IE = 0x05;
-	ship = Q5SE(Q5SR, 0x00, place);
+	ship = create_multi_with_collision_check(Q5SR, 0x00, place);
 	if (ship != NULL()) {
 		Q4IE = 0x00;
 	}
@@ -101,8 +101,8 @@ function obj Q5SD(int Q5SR, loc place) {
 	return(ship);
 }
 
-function int Q5SN(obj Q62O) {
-	return(hasObjVar(Q62O, "shipcommand"));
+function int has_ship_command(obj Q62O) {
+	return(hasObjVar(target_object, "shipcommand"));
 }
 
 function int Q5SJ(obj ship) {
@@ -110,11 +110,11 @@ function int Q5SJ(obj ship) {
 	if (Q62O == NULL()) {
 		return(0x00);
 	}
-	return(Q5SN(Q62O));
+	return(has_ship_command(Q62O));
 }
 
 function int Q5S4(obj ship, int Q5M5, obj Q62O) {
-	int Q4ID = Q5SM(ship, Q5M5);
+	int Q4ID = calculate_relative_plank_direction(ship, Q5M5);
 	int Q58G = getMultiType(ship);
 	loc Q4OI;
 	loc Q4OJ;
@@ -193,11 +193,11 @@ function int Q5S4(obj ship, int Q5M5, obj Q62O) {
 		Q65T = 0x01;
 		return(Q5ND);
 	}
-	Q5RY(ship);
+	attach_ship_hack_to_occupants(ship);
 	return(moveMultiMapSwitch(ship, Q5CP, Q43W));
 }
 
-function int Q5S0(int Q65M) {
-	int Q59C = 0x00 + (Q65M * 0x04);
-	return(getNumInMultiType(Q59C) * 0xDC);
+function int calculate_component_cost(int Q65M) {
+	int multi_type_offset = 0x00 + (item_type_id * 0x04);
+	return(getNumInMultiType(multi_type_offset) * 0xDC);
 }

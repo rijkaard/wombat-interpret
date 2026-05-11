@@ -2,11 +2,11 @@ inherits spelskil;
 
 function int Q4K9(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q50G(usedon)) {
+	if (is_valid_spell_target(usedon)) {
 		int Q5MJ;
-		loc user_loc = getLocation(user);
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(user_loc, there));
+		faceHere(user, getDirectionInternal(Q4VS, there));
 		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
 		sfx(there, 0x01F2, 0x00);
 		if (hasObjVar(this, "magicItemBonus")) {
@@ -27,6 +27,6 @@ function int Q4K9(obj user, obj usedon) {
 			Q5NC = 0x01;
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

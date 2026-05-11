@@ -4,7 +4,7 @@ member list Q5FB;
 
 forward void cleanup();
 
-forward void Q4RJ(string , loc , loc );
+forward void append_direction_to_description(string , loc , loc );
 
 trigger message("canUseSkill") {
 	return(0x00);
@@ -74,9 +74,9 @@ function void cleanup() {
 	return();
 }
 
-function void Q4RJ(string description, loc user_loc, loc there) {
-	int Q4IE = getDirectionInternal(user_loc, there);
-	switch(Q4IE) {
+function void append_direction_to_description(string description, loc Q4VS, loc there) {
+	int primary_direction = getDirectionInternal(Q4VS, there);
+	switch(primary_direction) {
 	case 0x00
 		description = description + "to the North.";
 		break;

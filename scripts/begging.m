@@ -41,9 +41,9 @@ trigger targetobj {
 		barkTo(usedon, user, "There is little chance of getting money from that!");
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x04) {
+	if (getDistanceInTiles(Q4VS, there) > 0x04) {
 		int Q66P = getObjType(usedon);
 		if (Q66P == 0x0190) {
 			systemMessage(this, "You are too far away to beg from him.");

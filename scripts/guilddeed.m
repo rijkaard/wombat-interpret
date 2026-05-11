@@ -23,11 +23,11 @@ member obj myHome;
 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or on a ship.");
 		return(0x00);
 	}
-	if (!Q593(myHome, Q4QV)) {
+	if (!check_mobile_has_house_key(myHome, Q4QV)) {
 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or ship you own!");
 		return(0x00);
 	}
-	if (Q58Q(myHome)) {
+	if (has_guildstone(myHome)) {
 		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in a given house or ship.");
 		return(0x00);
 	}
@@ -74,7 +74,7 @@ trigger message("canChangeName") {
 	}
 	setObjVar(guild, "guildName", name);
 	setObjVar(guild, "lookAtText", "The Guildstone for " + name);
-	Q4X0(guild);
+	mark_for_multi_delete(guild);
 	setObjVar(guild, "myHome", myHome);
 	attachScript(guild, "guildstone");
 	deleteObject(this);

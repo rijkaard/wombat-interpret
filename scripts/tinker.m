@@ -22,32 +22,32 @@ member int Q68R;
 
 forward void Q4ER();
 
-function int Q46J(obj user, obj Q66L) {
-	if (hasObjVar(Q66L, "lifeRemaining")) {
-		int lifeRemaining = getObjVar(Q66L, "lifeRemaining");
+function int decrement_item_durability(obj user, obj Q66L) {
+	if (hasObjVar(target_item, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
 		if (lifeRemaining > 0x01) {
-			setObjVar(Q66L, "lifeRemaining", (lifeRemaining - 0x01));
+			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
 		} else {
 			string name = getNameByType(getObjType(this));
 			systemMessage(user, "You destroyed the " + name + ".");
 			return(0x01);
 		}
 	} else {
-		setObjVar(Q66L, "lifeRemaining", 0x32);
+		setObjVar(target_item, "lifeRemaining", 0x32);
 	}
 	return(0x00);
 }
 
-function void Q5IH(obj Q68S, obj item, string Q56O) {
-	obj Q5HA = getBackpack(Q68S);
-	string Q5AI = Q56O;
-	if (isValid(Q5HA) && canHold(Q5HA, item)) {
-		concat(Q5AI, " in your backpack.");
-		int Q527 = putObjContainer(item, Q5HA);
+function void place_item_with_message(obj Q68S, obj item, string Q56O) {
+	obj player_backpack = getBackpack(target_player);
+	string delivery_message = item_message_text;
+	if (isValid(player_backpack) && canHold(player_backpack, item)) {
+		concat(delivery_message, " in your backpack.");
+		int container_result = putObjContainer(item, player_backpack);
 	} else {
-		concat(Q5AI, " at your feet.");
+		concat(delivery_message, " at your feet.");
 	}
-	systemMessage(Q68S, Q5AI);
+	systemMessage(target_player, delivery_message);
 	return();
 }
 
@@ -80,7 +80,7 @@ trigger use {
 	case 0x105A
 		Q5L6 = random(0x00, 0x01) + 0x1057;
 		Q5NB = createNoResObjectAt(Q5L6, getLocation(user));
-		Q5IH(user, Q5NB, "You assemble the parts, and put the sextant");
+		place_item_with_message(user, Q5NB, "You assemble the parts, and put the sextant");
 		destroyOne(this);
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -210,7 +210,7 @@ trigger targetobj {
 			obj Q58H = isAnyMultiBelow(getLocation(usedon));
 			int Q5H5 = 0x00;
 			if (Q58H != NULL()) {
-				if (Q593(Q58H, user)) {
+				if (check_mobile_has_house_key(Q58H, user)) {
 					Q5H5 = 0x01;
 				}
 			}
@@ -383,7 +383,7 @@ trigger targetobj {
 			removeObjVar(usedon, "inUse");
 		}
 		Q5NB = requestCreateObjectAt(Q5L6, getLocation(user));
-		Q5IH(user, Q5NB, "You create " + description);
+		place_item_with_message(user, Q5NB, "You create " + description);
 		destroyOne(this);
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -523,13 +523,13 @@ function void Q4ER() {
 		default
 			break;
 		}
-		Q5IH(Q62D, Q4F0, "You create " + name + " and put " + Q5M0);
+		place_item_with_message(Q62D, Q4F0, "You create " + name + " and put " + Q5M0);
 		given_item = getResource(Q55R, Q5UC, "metal", 0x03, 0x02);
 	} else {
 		Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
 		transferResources(Q4F0, Q5UC, Q55S, "wood");
 		name = getName(Q4F0);
-		Q5IH(Q62D, Q4F0, "You create " + name + " and put it");
+		place_item_with_message(Q62D, Q4F0, "You create " + name + " and put it");
 		given_item = getResource(Q55R, Q5UC, "wood", 0x03, 0x02);
 	}
 	if (hasObjVar(this, "inUse")) {
@@ -538,7 +538,7 @@ function void Q4ER() {
 	if (Q55R < 0x01) {
 		deleteObject(Q5UC);
 	}
-	if (Q46J(Q62D, this)) {
+	if (decrement_item_durability(Q62D, this)) {
 		deleteObject(this);
 	}
 	return();

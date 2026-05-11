@@ -1,0 +1,13 @@
+{
+  "script": "quest_murder_victim",
+  "commentary": "The local name current_item_in_contents in build_murder_victim_claim is carried over from the inherited script's generic temp variable and is misleading here where it holds a randomly selected phrase string, not an iterated container element.",
+  "renames": {
+    "quest_murder_victim.Q4F9": { "verdict": "accept" },
+    "quest_murder_victim.Q4F9:Q5LW": { "verdict": "accept" },
+    "quest_murder_victim.Q4F9:Q58D": {
+      "verdict": "suggest",
+      "suggestion": "selected_phrase",
+      "reason": "The variable holds a randomly picked string from justification_phrases, not an item being iterated from a container, so current_item_in_contents is semantically wrong here."
+    }
+  }
+}

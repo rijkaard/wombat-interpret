@@ -1,0 +1,11 @@
+{
+  "script": "wearagil.m",
+  "commentary": "Q4HX appears to have already been renamed to detach_wear_enchantment_script (matching the virtual declared in wearstat); proposing remove_wear_script would create a name mismatch with the parent-class override.",
+  "renames": {
+    "wearagil.Q4HX": {
+      "verdict": "suggest",
+      "suggestion": "detach_wear_enchantment_script",
+      "reason": "This function overrides the same-named virtual in wearstat; the name must match the parent and remove_wear_script is less descriptive of what it does."
+    }
+  }
+}

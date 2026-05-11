@@ -1,0 +1,20 @@
+{
+  "script": "keyring.m",
+  "commentary": "The loop index in attempt_unlock_with_keys is named 'door_index' but iterates over keys, not doors.",
+  "renames": {
+    "keyring.Q51S": { "verdict": "accept" },
+    "keyring.Q4ZG": { "verdict": "accept" },
+    "keyring.Q51U": { "verdict": "accept" },
+    "keyring.Q4BK": { "verdict": "accept" },
+    "keyring.Q51S:Q5NV": { "verdict": "accept" },
+    "keyring.Q51S:Q65M": { "verdict": "accept" },
+    "keyring.Q51S:Q4E4": { "verdict": "accept" },
+    "keyring.Q4ZG:Q4XN": { "verdict": "accept" },
+    "keyring.Q51U:Q5NV": { "verdict": "accept" },
+    "keyring.Q51U:Q51V": { "verdict": "accept" },
+    "keyring.Q51U:Q4EJ": { "verdict": "suggest", "suggestion": "key_index", "reason": "The variable iterates over keys_in_keyring, not doors; 'door_index' misidentifies what is being indexed." },
+    "keyring.Q51U:Q51R": { "verdict": "accept" },
+    "keyring.Q4BK:Q4XN": { "verdict": "accept" },
+    "keyring.Q4BK:Q5OK": { "verdict": "accept" }
+  }
+}

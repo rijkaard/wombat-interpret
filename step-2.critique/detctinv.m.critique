@@ -1,0 +1,13 @@
+{
+  "script": "detctinv.m",
+  "commentary": "nearby_objects_list should drop the _list suffix for consistency with the parallel nearby_mobs local.",
+  "renames": {
+    "detctinv.Q4JG": { "verdict": "accept" },
+    "detctinv.Q4JG:Q5VE": { "verdict": "accept" },
+    "detctinv.Q4JG:Q4B3": { "verdict": "accept" },
+    "detctinv.Q4JG:Q4YN": { "verdict": "accept" },
+    "detctinv.Q4JG:Q4YM": { "verdict": "suggest", "suggestion": "nearby_objects", "reason": "Consistent with nearby_mobs; the _list suffix is redundant when both locals are lists." },
+    "detctinv.Q4JG:Q4B0": { "verdict": "accept" },
+    "detctinv.Q4JG:Q4Y0": { "verdict": "accept" }
+  }
+}

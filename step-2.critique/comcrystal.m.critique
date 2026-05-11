@@ -1,0 +1,18 @@
+{
+  "script": "comcrystal.m",
+  "commentary": "Q535 holds linked crystal objects, not user objects, so get_connected_users_count misrepresents what is counted; the display string itself calls them 'links'. The recycled local name has_crystal_var in is_com_crystal is opaque.",
+  "renames": {
+    "comcrystal.Q42O": { "verdict": "suggest", "suggestion": "get_link_count", "reason": "Q535 is a list of linked crystal objects and the bark output labels them 'links', not users." },
+    "comcrystal.Q431": { "verdict": "accept" },
+    "comcrystal.Q42M": { "verdict": "accept" },
+    "comcrystal.Q4YY": { "verdict": "accept" },
+    "comcrystal.Q5RA": { "verdict": "accept" },
+    "comcrystal.Q656": { "verdict": "accept" },
+    "comcrystal.Q4SO": { "verdict": "accept" },
+    "comcrystal.Q442": { "verdict": "accept" },
+    "comcrystal.Q4YY:Q4XN": { "verdict": "accept" },
+    "comcrystal.Q4YY:Q5NC": { "verdict": "suggest", "suggestion": "result", "reason": "It is a plain boolean return value of hasObjVar, not a meaningful 'crystal var' of any kind." },
+    "comcrystal.Q656:Q4XN": { "verdict": "accept" },
+    "comcrystal.Q4SO:Q65M": { "verdict": "accept" }
+  }
+}

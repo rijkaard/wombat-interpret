@@ -1,16 +1,16 @@
 inherits tilesets;
 
-forward int Q4Z1(loc );
+forward int is_location_excluded_from_scan(loc );
 
-forward int Q50P(loc );
+forward int is_valid_world_location(loc );
 
 forward void Q4MO(loc );
 
-forward void Q5IK(loc );
+forward void spawn_terrain_flora(loc );
 
-forward void Q4B4(loc );
+forward void randomize_location_elevation(loc );
 
-forward void Q5IL(loc );
+forward void set_random_tile(loc );
 
 forward void Q4M6(loc );
 
@@ -18,37 +18,37 @@ forward void Q4JN(loc );
 
 forward void Q5OH(int );
 
-forward void Q4MP(int , loc );
+forward void restore_terrain_from_undo_history(int , loc );
 
-forward void Q5L5(loc );
+forward void apply_terrain_raise(loc );
 
-forward void Q545(loc );
+forward void apply_terrain_lower(loc );
 
-forward void Q4JL(obj );
+forward void show_building_tools_menu(obj );
 
-forward void Q5RB();
+forward void request_elevation_filter_minimum();
 
-forward void Q5RI();
+forward void show_terrain_type_selector();
 
-forward void Q5RG();
+forward void request_terrain_scan_area();
 
-forward void Q5IA();
+forward void show_transition_type_menu();
 
 forward void Q5RR();
 
-forward void Q479();
+forward void show_embankment_type_selector();
 
-forward void Q5I8();
+forward void show_terrain_type_menu();
 
-forward void Q4B5();
+forward void prompt_elevation_and_randomization();
 
-forward void Q5ZH();
+forward void show_terrain_type_deselector();
 
 forward void Q65Z();
 
-forward void Q5L4();
+forward void prompt_terrain_raise_amount();
 
-forward void Q544();
+forward void prompt_terrain_lower_amount();
 
 trigger creation {
 
@@ -88,28 +88,28 @@ member list Q5RJ;
 	return(0x01);
 }
 
-function int Q4Z1(loc Q5H7) {
-	int Q6A0 = getZ(Q5H7);
-	if (Q6A0 < Q542) {
+function int is_location_excluded_from_scan(loc Q5H7) {
+	int elevation_value = getZ(location_to_check);
+	if (elevation_value < Q542) {
 		return(0x01);
 	}
-	if (Q6A0 > Q4W0) {
+	if (elevation_value > Q4W0) {
 		return(0x01);
 	}
 	if (numInList(Q5ZF) < 0x02) {
 		return(0x00);
 	}
-	int t = getTile(Q5H7);
+	int t = getTile(location_to_check);
 	if (!isInList(Q5ZF, t)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q50P(loc place) {
+function int is_valid_world_location(loc place) {
 	int x = getX(place);
 	int y = getY(place);
-	int Q6A0 = getZ(place);
+	int elevation_value = getZ(place);
 	if (x < 0x00) {
 		return(0x00);
 	}
@@ -122,20 +122,20 @@ function int Q50P(loc place) {
 	if (y > 0x0BB8) {
 		return(0x00);
 	}
-	if (Q6A0 > 0x7F) {
+	if (elevation_value > 0x7F) {
 		return(0x00);
 	}
-	if (Q6A0 < (0x00 - 0x7F)) {
+	if (elevation_value < (0x00 - 0x7F)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q502(int t) {
+function int is_mountain_tile(int t) {
 	return(isInList(Q5RF, t));
 }
 
-function int Q503(int t) {
+function int is_water_tile(int t) {
 	return(isInList(Q5RJ, t));
 }
 
@@ -170,54 +170,54 @@ function void Q4MO(loc place) {
 	lower = getTile(Q5DL);
 	setX(Q5DL, x - 0x01);
 	Q546 = getTile(Q5DL);
-	if (Q502(Q4AU)) {
+	if (is_mountain_tile(Q4AU)) {
 		return();
 	}
-	if ((Q502(Q66J)) && (!Q502(left)) && (!Q502(Q66I))) {
+	if ((is_mountain_tile(Q66J)) && (!is_mountain_tile(left)) && (!is_mountain_tile(Q66I))) {
 		Q62L = 0x07;
 		c = 0x01;
 	}
-	if ((Q502(Q66K)) && (!Q502(right)) && (!Q502(Q66I))) {
+	if ((is_mountain_tile(Q66K)) && (!is_mountain_tile(right)) && (!is_mountain_tile(Q66I))) {
 		Q62L = 0x08;
 		c = 0x01;
 	}
-	if ((Q502(Q547)) && (!Q502(right)) && (!Q502(lower))) {
+	if ((is_mountain_tile(Q547)) && (!is_mountain_tile(right)) && (!is_mountain_tile(lower))) {
 		Q62L = 0x09;
 		c = 0x01;
 	}
-	if ((Q502(Q546)) && (!Q502(left)) && (!Q502(lower))) {
+	if ((is_mountain_tile(Q546)) && (!is_mountain_tile(left)) && (!is_mountain_tile(lower))) {
 		Q62L = 0x0A;
 		c = 0x01;
 	}
-	if ((Q502(left)) && (!Q502(right))) {
+	if ((is_mountain_tile(left)) && (!is_mountain_tile(right))) {
 		Q62L = 0x03;
 		c = 0x01;
 	}
-	if ((Q502(right)) && (!Q502(left))) {
+	if ((is_mountain_tile(right)) && (!is_mountain_tile(left))) {
 		Q62L = 0x06;
 		c = 0x01;
 	}
-	if ((Q502(Q66I)) && (!Q502(lower))) {
+	if ((is_mountain_tile(Q66I)) && (!is_mountain_tile(lower))) {
 		Q62L = 0x04;
 		c = 0x01;
 	}
-	if ((Q502(lower)) && (!Q502(Q66I))) {
+	if ((is_mountain_tile(lower)) && (!is_mountain_tile(Q66I))) {
 		Q62L = 0x05;
 		c = 0x01;
 	}
-	if ((Q502(left)) && (Q502(Q66I))) {
+	if ((is_mountain_tile(left)) && (is_mountain_tile(Q66I))) {
 		Q62L = 0x0D;
 		c = 0x01;
 	}
-	if ((Q502(left)) && (Q502(lower))) {
+	if ((is_mountain_tile(left)) && (is_mountain_tile(lower))) {
 		Q62L = 0x0C;
 		c = 0x01;
 	}
-	if ((Q502(right)) && (Q502(Q66I))) {
+	if ((is_mountain_tile(right)) && (is_mountain_tile(Q66I))) {
 		Q62L = 0x0E;
 		c = 0x01;
 	}
-	if ((Q502(right)) && (Q502(lower))) {
+	if ((is_mountain_tile(right)) && (is_mountain_tile(lower))) {
 		Q62L = 0x0B;
 		c = 0x01;
 	}
@@ -227,18 +227,18 @@ function void Q4MO(loc place) {
 	return();
 }
 
-function void Q5IK(loc place) {
+function void spawn_terrain_flora(loc place) {
 	list s;
 	string e;
-	string Q5H7;
-	Q5H7 = "" + getX(place) + " " + getY(place) + " " + getZ(place);
+	string location_to_check;
+	location_to_check = "" + getX(place) + " " + getY(place) + " " + getZ(place);
 	int x;
 	if (random(0x00, 0x05) > 0x03) {
 		switch(Q5W4) {
 		case 0x00
 			s = "newtree", "underbrush", "newlog", "newrock";
 			e = s[random(0x00, numInList(s) - 0x01)];
-			escript(gm, e, Q5H7);
+			escript(gm, e, location_to_check);
 			break;
 		case 0x01
 			if (random(0x00, 0x03)) {
@@ -268,7 +268,7 @@ function void Q5IK(loc place) {
 		case 0x02
 			s = "newjtree", "newjbrush", "newjbrush", "newjbrush", "newjlog", "newrock", "newjshroom";
 			e = s[random(0x00, numInList(s) - 0x01)];
-			escript(gm, e, Q5H7);
+			escript(gm, e, location_to_check);
 			break;
 		case 0x03
 			if (random(0x00, 0x0A)) {
@@ -279,7 +279,7 @@ function void Q5IK(loc place) {
 			createStatic(place, x);
 			break;
 		case 0x04
-			escript(gm, "newtree", Q5H7);
+			escript(gm, "newtree", location_to_check);
 			break;
 		case 0x05
 			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CC4, 0x0C94, 0x0C93, 0x0C98, 0x0C97, 0x0CA7;
@@ -290,14 +290,14 @@ function void Q5IK(loc place) {
 			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0D05, 0x324E, 0x3250, 0x324D, 0x324C, 0x0CF8, 0x0CFB, 0x0CFE, 0x0D01;
 			x = s[random(0x00, numInList(s) - 0x01)];
 			createStatic(place, x);
-			loc Q5DL;
+			loc adjacent_tile_location;
 			if (x == 0x324E) {
-				Q5DL = place;
+				adjacent_tile_location = place;
 				setY(place, (getY(place) - 0x01));
 				createStatic(place, 0x324F);
 			}
 			if (x == 0x3250) {
-				Q5DL = place;
+				adjacent_tile_location = place;
 				setX(place, (getX(place) - 0x01));
 				createStatic(place, 0x324F);
 			}
@@ -314,17 +314,17 @@ function void Q5IK(loc place) {
 					createStatic(place, 0x0CD9);
 				}
 			} else {
-				escript(gm, "newrock", Q5H7);
+				escript(gm, "newrock", location_to_check);
 			}
 			break;
 		case 0x08
-			escript(gm, "underbrush", Q5H7);
+			escript(gm, "underbrush", location_to_check);
 			break;
 		case 0x09
-			escript(gm, "newrock", Q5H7);
+			escript(gm, "newrock", location_to_check);
 			break;
 		case 0x0A
-			escript(gm, "newshroom", Q5H7);
+			escript(gm, "newshroom", location_to_check);
 			break;
 		default
 			break;
@@ -333,49 +333,49 @@ function void Q5IK(loc place) {
 	return();
 }
 
-function void Q4B4(loc place) {
+function void randomize_location_elevation(loc place) {
 	setElevation(place, Q4NL + (random((0x00 - Q4NK), Q4NK)));
 	return();
 }
 
-function void Q5L5(loc place) {
-	int Q5CG = getZ(place);
-	Q5CG = Q5CG + Q4NL;
-	setElevation(place, Q5CG);
+function void apply_terrain_raise(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation + Q4NL;
+	setElevation(place, current_elevation);
 	return();
 }
 
-function void Q545(loc place) {
-	int Q5CG = getZ(place);
-	Q5CG = Q5CG - Q4NL;
-	setElevation(place, Q5CG);
+function void apply_terrain_lower(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation - Q4NL;
+	setElevation(place, current_elevation);
 	return();
 }
 
-function void Q5IL(loc place) {
+function void set_random_tile(loc place) {
 	setTile(place, Q5ZG[random(0x01, numInList(Q5ZG) - 0x01)]);
 	return();
 }
 
-function int Q4Z3(loc place) {
-	int Q63M;
-	int Q52M;
-	int Q5NS;
-	int Q48W;
-	Q63M = getElevation(place);
-	loc Q52P = getX(place), getY(place) + 0x01, 0x00;
-	Q52M = getElevation(Q52P);
-	loc Q5NU = getX(place) + 0x01, getY(place), 0x00;
-	Q5NS = getElevation(Q5NU);
-	loc Q48X = getX(place) + 0x01, getY(place) + 0x01, 0x00;
-	Q48W = getElevation(Q48X);
-	if (Q63M != Q48W) {
+function int is_terrain_flat_at_location(loc place) {
+	int center_elevation;
+	int south_elevation;
+	int east_elevation;
+	int southeast_elevation;
+	center_elevation = getElevation(place);
+	loc south_location = getX(place), getY(place) + 0x01, 0x00;
+	south_elevation = getElevation(south_location);
+	loc east_location = getX(place) + 0x01, getY(place), 0x00;
+	east_elevation = getElevation(east_location);
+	loc southeast_location = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	southeast_elevation = getElevation(southeast_location);
+	if (center_elevation != southeast_elevation) {
 		return(0x00);
 	}
-	if (Q63M != Q5NS) {
+	if (center_elevation != east_elevation) {
 		return(0x00);
 	}
-	if (Q63M != Q52M) {
+	if (center_elevation != south_elevation) {
 		return(0x00);
 	}
 	return(0x01);
@@ -395,7 +395,7 @@ function void Q4M6(loc place) {
 	Q5NS = getElevation(Q5NU);
 	loc Q48X = getX(place) + 0x01, getY(place) + 0x01, 0x00;
 	Q48W = getElevation(Q48X);
-	if (Q4Z3(place)) {
+	if (is_terrain_flat_at_location(place)) {
 		t = 0x0230;
 		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
 		return();
@@ -458,60 +458,60 @@ function void Q4JN(loc place) {
 	lower = getTile(Q5DL);
 	setX(Q5DL, x - 0x01);
 	Q546 = getTile(Q5DL);
-	if (Q503(Q4AU)) {
+	if (is_water_tile(Q4AU)) {
 		return();
 	}
-	if ((Q503(Q66J)) && (!Q503(left)) && (!Q503(Q66I))) {
+	if ((is_water_tile(Q66J)) && (!is_water_tile(left)) && (!is_water_tile(Q66I))) {
 		Q62L = 0x0D;
 		c = 0x01;
 		Q4FA = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
 	}
-	if ((Q503(Q66K)) && (!Q503(right)) && (!Q503(Q66I))) {
+	if ((is_water_tile(Q66K)) && (!is_water_tile(right)) && (!is_water_tile(Q66I))) {
 		Q62L = 0x0E;
 		c = 0x01;
 		Q4FA = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
 	}
-	if ((Q503(Q547)) && (!Q503(right)) && (!Q503(lower))) {
+	if ((is_water_tile(Q547)) && (!is_water_tile(right)) && (!is_water_tile(lower))) {
 		Q62L = 0x0F;
 		c = 0x01;
 	}
-	if ((Q503(Q546)) && (!Q503(left)) && (!Q503(lower))) {
+	if ((is_water_tile(Q546)) && (!is_water_tile(left)) && (!is_water_tile(lower))) {
 		Q62L = 0x10;
 		c = 0x01;
 	}
-	if ((Q503(left)) && (!Q503(right))) {
+	if ((is_water_tile(left)) && (!is_water_tile(right))) {
 		Q62L = random(0x01, 0x03);
 		c = 0x01;
 		Q4FA = getX(place) - 0x01, getY(place), getZ(place);
 	}
-	if ((Q503(right)) && (!Q503(left))) {
+	if ((is_water_tile(right)) && (!is_water_tile(left))) {
 		Q62L = random(0x07, 0x09);
 		c = 0x01;
 	}
-	if ((Q503(Q66I)) && (!Q503(lower))) {
+	if ((is_water_tile(Q66I)) && (!is_water_tile(lower))) {
 		Q62L = random(0x04, 0x06);
 		c = 0x01;
 		Q4FA = getX(place), getY(place) - 0x01, getZ(place);
 	}
-	if ((Q503(lower)) && (!Q503(Q66I))) {
+	if ((is_water_tile(lower)) && (!is_water_tile(Q66I))) {
 		Q62L = random(0x0A, 0x0C);
 		c = 0x01;
 	}
-	if ((Q503(left)) && (Q503(Q66I))) {
+	if ((is_water_tile(left)) && (is_water_tile(Q66I))) {
 		Q62L = 0x0D + 0x06;
 		c = 0x01;
 	}
-	if ((Q503(left)) && (Q503(lower))) {
+	if ((is_water_tile(left)) && (is_water_tile(lower))) {
 		Q62L = 0x0C + 0x06;
 		c = 0x01;
 		Q4FA = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
 	}
-	if ((Q503(right)) && (Q503(Q66I))) {
+	if ((is_water_tile(right)) && (is_water_tile(Q66I))) {
 		Q62L = 0x0E + 0x06;
 		c = 0x01;
 		Q4FA = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
 	}
-	if ((Q503(right)) && (Q503(lower))) {
+	if ((is_water_tile(right)) && (is_water_tile(lower))) {
 		Q62L = 0x0B + 0x06;
 		c = 0x01;
 	}
@@ -522,11 +522,11 @@ function void Q4JN(loc place) {
 	return();
 }
 
-function void Q4MP(int c, loc place) {
+function void restore_terrain_from_undo_history(int c, loc place) {
 	return();
-	int Q6A0 = Q65Y[c];
+	int elevation_value = Q65Y[c];
 	int t = Q65Y[c + 0x01];
-	setElevation(place, Q6A0);
+	setElevation(place, elevation_value);
 	setTile(place, t);
 	return();
 }
@@ -548,19 +548,19 @@ function void Q5OH(int Q65M) {
 			place = x, y, 0x00;
 			Q6A0 = getElevation(place);
 			place = x, y, Q6A0;
-			if (!Q4Z1(place)) {
+			if (!is_location_excluded_from_scan(place)) {
 				switch(Q65M) {
 				case 0x01
-					Q5IL(place);
+					set_random_tile(place);
 					break;
 				case 0x02
-					Q4B4(place);
+					randomize_location_elevation(place);
 					break;
 				case 0x03
 					Q4MO(place);
 					break;
 				case 0x04
-					Q5IK(place);
+					spawn_terrain_flora(place);
 					break;
 				case 0x05
 					Q4M6(place);
@@ -571,10 +571,10 @@ function void Q5OH(int Q65M) {
 				case 0x07
 					break;
 				case 0x08
-					Q5L5(place);
+					apply_terrain_raise(place);
 					break;
 				case 0x09
-					Q545(place);
+					apply_terrain_lower(place);
 					break;
 				default
 					break;
@@ -594,41 +594,41 @@ trigger use {
 	if (!isEditing(user)) {
 		return(0x01);
 	}
-	Q4JL(user);
+	show_building_tools_menu(user);
 	return(0x00);
 }
 
-function void Q4JL(obj user) {
-	list Q56N;
+function void show_building_tools_menu(obj user) {
+	list embankment_options_list;
 	gm = user;
 	string x = Q5ZF[0x00];
-	appendToList(Q56N, 0x00);
-	appendToList(Q56N, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
-	appendToList(Q56N, 0x01);
-	appendToList(Q56N, "Set the terrain tile filter. Currently set to " + x + ".");
-	appendToList(Q56N, 0x02);
-	appendToList(Q56N, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
-	appendToList(Q56N, 0x03);
-	appendToList(Q56N, "Transition terrain.");
-	appendToList(Q56N, 0x04);
-	appendToList(Q56N, "Shade mountains (Defaults to mountain tiles unless overridden by the terrain tile filter).");
-	appendToList(Q56N, 0x05);
-	appendToList(Q56N, "Auto-embankments.");
-	appendToList(Q56N, 0x06);
-	appendToList(Q56N, "Place static items.");
-	appendToList(Q56N, 0x07);
-	appendToList(Q56N, "Change elevations.");
-	appendToList(Q56N, 0x08);
-	appendToList(Q56N, "Terrain fill.");
-	appendToList(Q56N, 0x09);
-	appendToList(Q56N, "Raise terrain.");
-	appendToList(Q56N, 0x0A);
-	appendToList(Q56N, "Lower terrain.");
+	appendToList(embankment_options_list, 0x00);
+	appendToList(embankment_options_list, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
+	appendToList(embankment_options_list, 0x01);
+	appendToList(embankment_options_list, "Set the terrain tile filter. Currently set to " + x + ".");
+	appendToList(embankment_options_list, 0x02);
+	appendToList(embankment_options_list, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
+	appendToList(embankment_options_list, 0x03);
+	appendToList(embankment_options_list, "Transition terrain.");
+	appendToList(embankment_options_list, 0x04);
+	appendToList(embankment_options_list, "Shade mountains (Defaults to mountain tiles unless overridden by the terrain tile filter).");
+	appendToList(embankment_options_list, 0x05);
+	appendToList(embankment_options_list, "Auto-embankments.");
+	appendToList(embankment_options_list, 0x06);
+	appendToList(embankment_options_list, "Place static items.");
+	appendToList(embankment_options_list, 0x07);
+	appendToList(embankment_options_list, "Change elevations.");
+	appendToList(embankment_options_list, 0x08);
+	appendToList(embankment_options_list, "Terrain fill.");
+	appendToList(embankment_options_list, 0x09);
+	appendToList(embankment_options_list, "Raise terrain.");
+	appendToList(embankment_options_list, 0x0A);
+	appendToList(embankment_options_list, "Lower terrain.");
 	if (numInList(Q65Y) > 0x00) {
-		appendToList(Q56N, 0x0B);
-		appendToList(Q56N, "Undo last operation.");
+		appendToList(embankment_options_list, 0x0B);
+		appendToList(embankment_options_list, "Undo last operation.");
 	}
-	selectType(gm, this, 0x00, "Building tools menu.", Q56N);
+	selectType(gm, this, 0x00, "Building tools menu.", embankment_options_list);
 	return();
 }
 
@@ -638,37 +638,37 @@ trigger typeselected(0x00) {
 	}
 	switch(objtype) {
 	case 0x00
-		Q5RB();
+		request_elevation_filter_minimum();
 		break;
 	case 0x01
-		Q5RI();
+		show_terrain_type_selector();
 		break;
 	case 0x02
-		Q5RG();
+		request_terrain_scan_area();
 		break;
 	case 0x03
-		Q5IA();
+		show_transition_type_menu();
 		break;
 	case 0x04
 		Q5RR();
 		break;
 	case 0x05
-		Q479();
+		show_embankment_type_selector();
 		break;
 	case 0x06
-		Q5I8();
+		show_terrain_type_menu();
 		break;
 	case 0x07
-		Q4B5();
+		prompt_elevation_and_randomization();
 		break;
 	case 0x08
-		Q5ZH();
+		show_terrain_type_deselector();
 		break;
 	case 0x09
-		Q5L4();
+		prompt_terrain_raise_amount();
 		break;
 	case 0x0A
-		Q544();
+		prompt_terrain_lower_amount();
 		break;
 	case 0x0B
 		Q65Z();
@@ -679,7 +679,7 @@ trigger typeselected(0x00) {
 	return(0x00);
 }
 
-function void Q5L4() {
+function void prompt_terrain_raise_amount() {
 	systemMessage(gm, "Enter the amount by which to move terrain up.");
 	textEntry(this, gm, 0x04, 0x00, "");
 	return();
@@ -687,7 +687,7 @@ function void Q5L4() {
 
 trigger textentry(0x04) {
 	if (button == 0x00) {
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	Q4NL = text;
@@ -695,7 +695,7 @@ trigger textentry(0x04) {
 	return(0x01);
 }
 
-function void Q544() {
+function void prompt_terrain_lower_amount() {
 	systemMessage(gm, "Enter the amount by which to move terrain lower.");
 	textEntry(this, gm, 0x05, 0x00, "");
 	return();
@@ -703,7 +703,7 @@ function void Q544() {
 
 trigger textentry(0x05) {
 	if (button == 0x00) {
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	Q4NL = text;
@@ -711,7 +711,7 @@ trigger textentry(0x05) {
 	return(0x01);
 }
 
-function void Q5RB() {
+function void request_elevation_filter_minimum() {
 	systemMessage(gm, "Enter the low end of the elevation filter:");
 	textEntry(this, gm, 0x00, 0x00, "");
 	return();
@@ -719,7 +719,7 @@ function void Q5RB() {
 
 trigger textentry(0x00) {
 	if (button == 0x00) {
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	Q542 = text;
@@ -730,32 +730,32 @@ trigger textentry(0x00) {
 
 trigger textentry(0x01) {
 	if (button == 0x00) {
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	Q4W0 = text;
-	Q4JL(gm);
+	show_building_tools_menu(gm);
 	return(0x00);
 }
 
-function void Q5RI() {
-	list Q56N;
+function void show_terrain_type_selector() {
+	list embankment_options_list;
 	string n;
 	for (int i = 0x00; i < numInList(Q45U); i++) {
-		appendToList(Q56N, i);
+		appendToList(embankment_options_list, i);
 		n = oprlist(Q45U[i], 0x00);
-		appendToList(Q56N, n);
+		appendToList(embankment_options_list, n);
 	}
-	appendToList(Q56N, numInList(Q56N));
-	appendToList(Q56N, "None.");
-	selectType(gm, this, 0x01, "Terrain types.", Q56N);
+	appendToList(embankment_options_list, numInList(embankment_options_list));
+	appendToList(embankment_options_list, "None.");
+	selectType(gm, this, 0x01, "Terrain types.", embankment_options_list);
 	return();
 }
 
 trigger typeselected(0x01) {
 	if (listindex == 0x00) {
 		systemMessage(gm, "Setting of terrain type cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	if (objtype > (numInList(Q45U) - 0x01)) {
@@ -763,11 +763,11 @@ trigger typeselected(0x01) {
 	} else {
 		copyList(Q5ZF, Q45U[objtype]);
 	}
-	Q4JL(gm);
+	show_building_tools_menu(gm);
 	return(0x00);
 }
 
-function void Q5RG() {
+function void request_terrain_scan_area() {
 	systemMessage(gm, "Enter the area of operation for the terrain scan, in (x, y) (x, y) format:");
 	textEntry(this, gm, 0x02, 0x00, "");
 	return();
@@ -776,14 +776,14 @@ function void Q5RG() {
 trigger textentry(0x02) {
 	if (button == 0x00) {
 		systemMessage(gm, "Setting of operations area cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	list t;
 	split(t, text);
 	if (numInList(t) != 0x04) {
 		systemMessage(gm, "Format for operations area incorrect.");
-		Q5RG();
+		request_terrain_scan_area();
 		return(0x00);
 	}
 	string Q69G = t[0x00];
@@ -800,28 +800,28 @@ trigger textentry(0x02) {
 	Q69Z = Q69R;
 	Q5VR = Q69N, Q69Y, 0x00;
 	Q4NU = Q69O, Q69Z, 0x00;
-	Q4JL(gm);
+	show_building_tools_menu(gm);
 	return(0x00);
 }
 
-function void Q5IA() {
-	list Q56N;
+function void show_transition_type_menu() {
+	list embankment_options_list;
 	string n;
 	for (int i = 0x00; i < numInList(Q647); i++) {
-		appendToList(Q56N, i);
+		appendToList(embankment_options_list, i);
 		n = oprlist(Q647[i], 0x00);
-		appendToList(Q56N, n);
+		appendToList(embankment_options_list, n);
 	}
-	appendToList(Q56N, numInList(Q56N));
-	appendToList(Q56N, "None.");
-	selectType(gm, this, 0x02, "Transition types.", Q56N);
+	appendToList(embankment_options_list, numInList(embankment_options_list));
+	appendToList(embankment_options_list, "None.");
+	selectType(gm, this, 0x02, "Transition types.", embankment_options_list);
 	return();
 }
 
 trigger typeselected(0x02) {
 	if (listindex == 0x00) {
 		systemMessage(gm, "Setting of transition type cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	if (objtype > (numInList(Q647) - 0x01)) {
@@ -840,24 +840,24 @@ function void Q5RR() {
 	return();
 }
 
-function void Q479() {
-	list Q56N;
+function void show_embankment_type_selector() {
+	list embankment_options_list;
 	string n;
 	for (int i = 0x00; i < numInList(Q4NM); i++) {
-		appendToList(Q56N, i);
+		appendToList(embankment_options_list, i);
 		n = oprlist(Q4NM[i], 0x00);
-		appendToList(Q56N, n);
+		appendToList(embankment_options_list, n);
 	}
-	appendToList(Q56N, numInList(Q56N));
-	appendToList(Q56N, "None.");
-	selectType(gm, this, 0x05, "Embankment types.", Q56N);
+	appendToList(embankment_options_list, numInList(embankment_options_list));
+	appendToList(embankment_options_list, "None.");
+	selectType(gm, this, 0x05, "Embankment types.", embankment_options_list);
 	return();
 }
 
 trigger typeselected(0x05) {
 	if (listindex == 0x00) {
 		systemMessage(gm, "Setting of embankment type cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	if (objtype > (numInList(Q4NM) - 0x01)) {
@@ -871,38 +871,38 @@ trigger typeselected(0x05) {
 	return(0x00);
 }
 
-function void Q5I8() {
-	list Q56N;
-	appendToList(Q56N, 0x00);
-	appendToList(Q56N, "Full forest");
-	appendToList(Q56N, 0x01);
-	appendToList(Q56N, "Desert flora and rocks");
-	appendToList(Q56N, 0x02);
-	appendToList(Q56N, "Jungle");
-	appendToList(Q56N, 0x03);
-	appendToList(Q56N, "Grassland flora");
-	appendToList(Q56N, 0x04);
-	appendToList(Q56N, "Trees only");
-	appendToList(Q56N, 0x05);
-	appendToList(Q56N, "Swamp flora (run on muck only)");
-	appendToList(Q56N, 0x06);
-	appendToList(Q56N, "Swamp trees (run on swamp water only)");
-	appendToList(Q56N, 0x07);
-	appendToList(Q56N, "Arctic forest");
-	appendToList(Q56N, 0x08);
-	appendToList(Q56N, "Underbrush");
-	appendToList(Q56N, 0x09);
-	appendToList(Q56N, "Rocks");
-	appendToList(Q56N, 0x0A);
-	appendToList(Q56N, "Mushrooms");
-	selectType(gm, this, 0x04, "Terrain types.", Q56N);
+function void show_terrain_type_menu() {
+	list embankment_options_list;
+	appendToList(embankment_options_list, 0x00);
+	appendToList(embankment_options_list, "Full forest");
+	appendToList(embankment_options_list, 0x01);
+	appendToList(embankment_options_list, "Desert flora and rocks");
+	appendToList(embankment_options_list, 0x02);
+	appendToList(embankment_options_list, "Jungle");
+	appendToList(embankment_options_list, 0x03);
+	appendToList(embankment_options_list, "Grassland flora");
+	appendToList(embankment_options_list, 0x04);
+	appendToList(embankment_options_list, "Trees only");
+	appendToList(embankment_options_list, 0x05);
+	appendToList(embankment_options_list, "Swamp flora (run on muck only)");
+	appendToList(embankment_options_list, 0x06);
+	appendToList(embankment_options_list, "Swamp trees (run on swamp water only)");
+	appendToList(embankment_options_list, 0x07);
+	appendToList(embankment_options_list, "Arctic forest");
+	appendToList(embankment_options_list, 0x08);
+	appendToList(embankment_options_list, "Underbrush");
+	appendToList(embankment_options_list, 0x09);
+	appendToList(embankment_options_list, "Rocks");
+	appendToList(embankment_options_list, 0x0A);
+	appendToList(embankment_options_list, "Mushrooms");
+	selectType(gm, this, 0x04, "Terrain types.", embankment_options_list);
 	return();
 }
 
 trigger typeselected(0x04) {
 	if (listindex == 0x00) {
 		systemMessage(gm, "Terrain fill cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	Q5W4 = objtype;
@@ -915,7 +915,7 @@ function void Q65Z() {
 	return();
 }
 
-function void Q4B5() {
+function void prompt_elevation_and_randomization() {
 	systemMessage(gm, "Enter the target elevation, then a +/- fudge factor for randomization, in the format (a, b):");
 	textEntry(this, gm, 0x03, 0x00, "");
 	return();
@@ -924,14 +924,14 @@ function void Q4B5() {
 trigger textentry(0x03) {
 	if (button == 0x00) {
 		systemMessage(gm, "Elevation changes cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	list t;
 	split(t, text);
 	if (numInList(t) != 0x02) {
 		systemMessage(gm, "Format for elevations change incorrect.");
-		Q4B5();
+		prompt_elevation_and_randomization();
 		return(0x00);
 	}
 	string Q69G = t[0x00];
@@ -939,38 +939,38 @@ trigger textentry(0x03) {
 	Q4NL = Q69G;
 	Q4NK = Q69P;
 	Q5OH(0x02);
-	Q4JL(gm);
+	show_building_tools_menu(gm);
 	return(0x00);
 }
 
-function void Q5ZH() {
-	list Q56N;
+function void show_terrain_type_deselector() {
+	list embankment_options_list;
 	string n;
 	for (int i = 0x00; i < numInList(Q45U); i++) {
-		appendToList(Q56N, i);
+		appendToList(embankment_options_list, i);
 		n = oprlist(Q45U[i], 0x00);
-		appendToList(Q56N, n);
+		appendToList(embankment_options_list, n);
 	}
-	appendToList(Q56N, numInList(Q56N));
-	appendToList(Q56N, "None.");
-	selectType(gm, this, 0x03, "Terrain types.", Q56N);
+	appendToList(embankment_options_list, numInList(embankment_options_list));
+	appendToList(embankment_options_list, "None.");
+	selectType(gm, this, 0x03, "Terrain types.", embankment_options_list);
 	return();
 }
 
 trigger typeselected(0x03) {
 	if (listindex == 0x00) {
 		systemMessage(gm, "Terrain fill cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	}
 	if (objtype > (numInList(Q45U) - 0x01)) {
 		systemMessage(gm, "Terrain fill cancelled.");
-		Q4JL(gm);
+		show_building_tools_menu(gm);
 		return(0x00);
 	} else {
 		copyList(Q5ZG, Q45U[objtype]);
 		Q5OH(0x01);
 	}
-	Q4JL(gm);
+	show_building_tools_menu(gm);
 	return(0x00);
 }

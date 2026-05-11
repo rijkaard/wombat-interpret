@@ -1,76 +1,76 @@
 inherits globals;
 
-function string Q4SG() {
-	list Q5KU = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
-	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
-	return(Q636);
+function string get_kidnapping_plea() {
+	list kidnapping_plea_options = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
+	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
+	return(callback_name);
 }
 
-function string Q4TB() {
-	list Q5KU = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
-	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
-	return(Q636);
+function string get_danger_exclamation() {
+	list kidnapping_plea_options = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
+	return(callback_name);
 }
 
-function string Q4TD() {
-	list Q5KU = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
-	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
-	return(Q636);
+function string get_random_negative_adjective() {
+	list kidnapping_plea_options = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
+	return(callback_name);
 }
 
-function string Q4RI(string Q5NW) {
-	if (Q5NW == "city_yew") {
+function string get_location_description(string Q5NW) {
+	if (location_code == "city_yew") {
 		return("the city of Yew");
 	}
-	if (Q5NW == "city_minoc") {
+	if (location_code == "city_minoc") {
 		return("the city of Minoc");
 	}
-	if (Q5NW == "city_vesper") {
+	if (location_code == "city_vesper") {
 		return("the city of Vesper");
 	}
-	if (Q5NW == "city_cove") {
+	if (location_code == "city_cove") {
 		return("the village of Cove");
 	}
-	if (Q5NW == "city_britain") {
+	if (location_code == "city_britain") {
 		return("the city of Britain");
 	}
-	if (Q5NW == "city_moonglow") {
+	if (location_code == "city_moonglow") {
 		return("the city of Moonglow");
 	}
-	if (Q5NW == "city_magincia") {
+	if (location_code == "city_magincia") {
 		return("the city of Magincia");
 	}
-	if (Q5NW == "city_ocllo") {
+	if (location_code == "city_ocllo") {
 		return("the island of Ocllo");
 	}
-	if (Q5NW == "city_skara") {
+	if (location_code == "city_skara") {
 		return("Skara Brae");
 	}
-	if (Q5NW == "city_trinsic") {
+	if (location_code == "city_trinsic") {
 		return("Trinsic");
 	}
-	if (Q5NW == "city_nujelm") {
+	if (location_code == "city_nujelm") {
 		return("Nujel'm");
 	}
-	if (Q5NW == "city_serphold") {
+	if (location_code == "city_serphold") {
 		return("Serpent's Hold");
 	}
-	if (Q5NW == "city_jhelom") {
+	if (location_code == "city_jhelom") {
 		return("the city of Jhelom");
 	}
-	if (Q5NW == "city_bucden") {
+	if (location_code == "city_bucden") {
 		return("Buccaneer's Den");
 	}
-	if (Q5NW == "shrine") {
+	if (location_code == "shrine") {
 		return("any of the shrines of the Virtues");
 	}
-	if (Q5NW == "inn") {
+	if (location_code == "inn") {
 		return("an inn where I can rest and recover");
 	}
-	if (Q5NW == "tavern") {
+	if (location_code == "tavern") {
 		return("a tavern where I can recover");
 	}
-	if (Q5NW == "city") {
+	if (location_code == "city") {
 		return("any city");
 	}
 	return("an inn");
@@ -84,7 +84,7 @@ member string Q5L1;
 	list Q5JS = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
 	Q5L1 = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
 
-member string Q5L2 = Q4RI(Q5L1);
+member string Q5L2 = get_location_description(Q5L1);
 
 member string Q67O;
 	if (!hasObjVar(this, "questVillains")) {
@@ -100,7 +100,7 @@ member string Q67O;
 	if (!Q4QX) {
 		bark_message = "the woods";
 	}
-	list postText = Q4SG(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", Q4TD() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", bark_message, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", Q4TB();
+	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", bark_message, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
 	setObjVar(Q58D, "postText", postText);
 	setObjVar(this, "myBoardPost", Q58D);
 	return(0x01);

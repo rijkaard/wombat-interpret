@@ -170,7 +170,7 @@ trigger message("requestChangeAbbr") {
 }
 
 function void Q66E(list Q4B6) {
-	list Q663;
+	list current_message_record;
 	obj guild;
 	int i;
 	for (i = 0x00; i < numInList(guilds); i++) {
@@ -181,7 +181,7 @@ function void Q66E(list Q4B6) {
 }
 
 function void Q4II(obj Q4GS) {
-	list Q663;
+	list current_message_record;
 	obj guild;
 	int i;
 	list Q4I1 = Q4GS;

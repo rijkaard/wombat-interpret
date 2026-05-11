@@ -3,11 +3,11 @@ inherits spelskil;
 function int Q4MS(obj user, loc place) {
 	int Q5NC = 0x00;
 	int damage;
-	loc user_loc = getLocation(user);
-	faceHere(user, getDirectionInternal(user_loc, place));
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
 	int walldur = 0x0A;
-	int Q4HC = getX(place) - getX(user_loc);
-	int Q4HD = getY(place) - getY(user_loc);
+	int Q4HC = getX(place) - getX(Q4VS);
+	int Q4HD = getY(place) - getY(Q4VS);
 	loc Q5ID = place;
 	loc Q5IE = place;
 	int Q44V = Q4HC;
@@ -35,8 +35,8 @@ function int Q4MS(obj user, loc place) {
 		Q5NC = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
-		Q554(user, walldur);
+		mark_as_criminal(user, walldur);
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

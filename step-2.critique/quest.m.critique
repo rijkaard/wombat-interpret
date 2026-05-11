@@ -1,0 +1,12 @@
+{
+  "script": "quest.m",
+  "commentary": "Most renames are accurate; Q66F:Q60R is typed as obj and holds the current NPC candidate, not any kind of index.",
+  "renames": {
+    "quest.Q66F": { "verdict": "accept" },
+    "quest.Q5I7": { "verdict": "accept" },
+    "quest.Q4SI": { "verdict": "accept" },
+    "quest.Q66F:Q4A9": { "verdict": "accept" },
+    "quest.Q66F:Q60R": { "verdict": "suggest", "suggestion": "candidate_npc", "reason": "The variable is declared as obj and holds the current NPC being tested in the loop, not a message index of any kind." },
+    "quest.Q4SI:Q60T": { "verdict": "accept" }
+  }
+}

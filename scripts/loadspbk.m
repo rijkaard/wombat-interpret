@@ -1,11 +1,11 @@
 inherits spelskil;
 
-function void Q4KI(obj user, obj usedon) {
+function void load_spellbook_collection(obj user, obj usedon) {
 	loc place = getLocation(usedon);
-	int Q4HC = getX(place) + 0x01;
-	int Q4HD = getY(place) + 0x01;
-	setX(place, Q4HC);
-	setY(place, Q4HD);
+	int offset_spawn_x = getX(place) + 0x01;
+	int offset_spawn_y = getY(place) + 0x01;
+	setX(place, offset_spawn_x);
+	setY(place, offset_spawn_y);
 	int dummy;
 	obj Q5OR = createGlobalObjectAt(0x0EF3, place);
 	attachScript(Q5OR, "birdi");
@@ -208,6 +208,6 @@ trigger use {
 }
 
 trigger targetobj {
-	Q4KI(user, usedon);
+	load_spellbook_collection(user, usedon);
 	return(0x00);
 }

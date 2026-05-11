@@ -6,18 +6,18 @@ member int Q454;
 
 member int Q55T;
 
-function int Q42O() {
+function int get_connected_users_count() {
 	return(numInList(Q535));
 }
 
-function int Q431() {
+function int has_charges_available() {
 	if (charges != 0x00) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q42M() {
+function int get_current_charges() {
 	return(charges);
 }
 
@@ -26,7 +26,7 @@ function void Q41H(obj Q4XN) {
 	if (hasObjVar(Q4XN, "mybasevalue")) {
 		value = getObjVar(Q4XN, "mybasevalue");
 	}
-	int Q4AX = Q42M();
+	int Q4AX = get_current_charges();
 	int Q5BE = 0x00;
 	if (Q4AX < 0x00) {
 		Q5BE = 0x03E7;
@@ -51,18 +51,18 @@ function void Q43Z(int newcharges) {
 	return();
 }
 
-function int Q580(int gold_amount_str) {
-	charges = charges + gold_amount_str;
+function int Q580(int Q463) {
+	charges = charges + Q463;
 	Q41H(this);
 	return(charges);
 }
 
-function int Q4YY(obj Q4XN) {
-	int Q5NC = hasObjVar(Q4XN, "isComCrystal");
-	return(Q5NC);
+function int is_com_crystal(obj Q4XN) {
+	int has_crystal_var = hasObjVar(crystal_obj, "isComCrystal");
+	return(has_crystal_var);
 }
 
-function void Q5RA(obj it, int status) {
+function void set_crystal_state(obj it, int status) {
 	int newType = 0x1ECD;
 	if (status) {
 		newType = 0x1ED0;
@@ -75,7 +75,7 @@ function void Q5RA(obj it, int status) {
 
 function void Q5R8(obj it, int status) {
 	Q454 = status;
-	Q5RA(it, Q454);
+	set_crystal_state(it, Q454);
 	return();
 }
 
@@ -90,18 +90,18 @@ function int Q63I(obj user, obj Q4XN) {
 	return(Q454);
 }
 
-function int Q656(obj user, obj Q4XN) {
-	if (isInList(Q535, Q4XN)) {
+function int link_crystal_to_target(obj user, obj Q4XN) {
+	if (isInList(Q535, crystal_obj)) {
 		systemMessage(user, "This crystal is already linked with that crystal.");
 		return(0x00);
 	}
-	appendToList(Q535, Q4XN);
+	appendToList(Q535, crystal_obj);
 	systemMessage(user, "That crystal has been linked to this crystal.");
 	return(0x01);
 }
 
 function int Q4BE(obj Q4XN, obj user) {
-	if (!Q431()) {
+	if (!has_charges_available()) {
 		systemMessage(user, "This crystal is out of charges.");
 		return(0x00);
 	}
@@ -109,7 +109,7 @@ function int Q4BE(obj Q4XN, obj user) {
 }
 
 function int Q5QW(obj sender, obj speaker, string arg) {
-	if (!Q431()) {
+	if (!has_charges_available()) {
 		return(0x00);
 	}
 	list Q5QZ;
@@ -150,14 +150,14 @@ function string Q4S3() {
 	}
 	concat(name, "crystal of communication");
 	concat(name, " with ");
-	int Q4AX = Q42M();
+	int Q4AX = get_current_charges();
 	if (Q4AX < 0x00) {
 		concat(name, "infinite");
 	} else {
 		name = name + Q4AX;
 	}
 	concat(name, " charges");
-	int Q5EU = Q42O();
+	int Q5EU = get_connected_users_count();
 	if (Q5EU > 0x00) {
 		concat(name, " and ");
 		name = name + Q5EU;
@@ -172,10 +172,10 @@ function void Q5RE() {
 	return();
 }
 
-function int Q4SO(obj it) {
-	int Q65M = getObjType(it);
+function int get_crystal_power_level(obj it) {
+	int item_type_id = getObjType(it);
 	int power = 0x00 - 0x01;
-	switch(Q65M) {
+	switch(item_type_id) {
 	case 0x0F25
 	case 0x0F15
 	case 0x0F23
@@ -224,7 +224,7 @@ function int Q4SO(obj it) {
 	return(power);
 }
 
-function void Q442(obj it) {
+function void destroy_item(obj it) {
 	destroyOne(it);
 	return();
 }
@@ -235,15 +235,15 @@ function int Q4CL(obj it, obj user) {
 		return(0x00);
 	}
 	int power;
-	power = Q4SO(it);
+	power = get_crystal_power_level(it);
 	if (power <= 0x00) {
 		return(0x00);
 	}
-	if (Q42M() < 0x00) {
+	if (get_current_charges() < 0x00) {
 		systemMessage(user, "This crystal can not be recharged.");
 		return(0x00);
 	}
-	if (Q42M() >= Q55T) {
+	if (get_current_charges() >= Q55T) {
 		systemMessage(user, "This crystal is already fully charged.");
 		return(0x00);
 	}
@@ -255,7 +255,7 @@ function int Q4CL(obj it, obj user) {
 		systemMessage(user, "You recharge the crystal.");
 	}
 	Q43X(num);
-	Q442(it);
+	destroy_item(it);
 	Q5RE();
 	return(0x01);
 }
@@ -296,8 +296,8 @@ trigger targetobj {
 	if (usedon == this) {
 		Q63I(user, this);
 	} else {
-		if (Q4YY(usedon)) {
-			Q656(user, usedon);
+		if (is_com_crystal(usedon)) {
+			link_crystal_to_target(user, usedon);
 		} else {
 			systemMessage(user, "You can not use this crystal on that.");
 		}

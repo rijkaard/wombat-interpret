@@ -1,0 +1,16 @@
+{
+  "script": "housekey",
+  "commentary": "Most names are accurate; one local in key_unlocks_house mislabels a door count as a contents count.",
+  "renames": {
+    "housekey.Q53Q": { "verdict": "accept" },
+    "housekey.Q666": { "verdict": "accept" },
+    "housekey.Q50T": { "verdict": "accept" },
+    "housekey.Q4X7": { "verdict": "accept" },
+    "housekey.Q4VG": { "verdict": "accept" },
+    "housekey.Q51P": { "verdict": "accept" },
+    "housekey.Q4X7:Q667": { "verdict": "accept" },
+    "housekey.Q4X7:Q55T": { "verdict": "suggest", "suggestion": "door_count", "reason": "The variable holds numInList of the house's myhousedoors list, so it counts doors, not generic contents." },
+    "housekey.Q4X7:Q4EJ": { "verdict": "accept" },
+    "housekey.Q51P:Q667": { "verdict": "accept" }
+  }
+}

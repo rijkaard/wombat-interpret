@@ -1,43 +1,43 @@
 inherits sk_table;
 
-function int Q4CC(obj user, obj key, obj usedon) {
+function int assign_key_to_container(obj user, obj key, obj usedon) {
 	if (!isEditing(user)) {
 		return(0x00);
 	}
-	list Q45K;
+	list unlocked_container_list;
 	if (hasObjListVar(usedon, "myhousedoors")) {
-		getObjListVar(Q45K, usedon, "myhousedoors");
+		getObjListVar(unlocked_container_list, usedon, "myhousedoors");
 	} else {
 		if (isMultiComp(usedon)) {
-			obj Q5TP = getMultiSlaveId(usedon);
-			if (hasObjListVar(Q5TP, "myhousedoors")) {
-				getObjListVar(Q45K, Q5TP, "myhousedoors");
+			obj multi_master_object = getMultiSlaveId(usedon);
+			if (hasObjListVar(multi_master_object, "myhousedoors")) {
+				getObjListVar(unlocked_container_list, multi_master_object, "myhousedoors");
 			} else {
-				Q45K = usedon;
+				unlocked_container_list = usedon;
 			}
 		} else {
-			Q45K = usedon;
+			unlocked_container_list = usedon;
 		}
 	}
-	setObjVar(this, "whatIUnlock", Q45K);
-	string Q65V;
+	setObjVar(this, "whatIUnlock", unlocked_container_list);
+	string container_info_message;
 	barkTo(this, user, "This key now unlocks:");
-	int Q669 = numInList(Q45K);
-	for (int Q6A0 = 0x00; Q6A0 < Q669; Q6A0++) {
-		obj Q65U = Q45K[Q6A0];
-		Q65V = objToStr(Q65U);
-		if (isValid(Q65U)) {
-			concat(Q65V, " ");
-			concat(Q65V, getName(Q65U));
+	int unlocked_container_count = numInList(unlocked_container_list);
+	for (int elevation_value = 0x00; elevation_value < unlocked_container_count; elevation_value++) {
+		obj current_container = unlocked_container_list[elevation_value];
+		container_info_message = objToStr(current_container);
+		if (isValid(current_container)) {
+			concat(container_info_message, " ");
+			concat(container_info_message, getName(current_container));
 		}
-		barkTo(this, user, Q65V);
+		barkTo(this, user, container_info_message);
 	}
 	return(0x01);
 }
 
-function int Q4CD(obj it, obj user) {
-	obj Q4WD = getTopmostContainer(it);
-	if (Q4WD != user) {
+function int is_key_in_user_inventory(obj it, obj user) {
+	obj hint_subject_object = getTopmostContainer(it);
+	if (hint_subject_object != user) {
 		systemMessage(user, "That key is unreachable.");
 		return(0x00);
 	}
@@ -45,7 +45,7 @@ function int Q4CD(obj it, obj user) {
 }
 
 trigger use {
-	if (!Q4CD(this, user)) {
+	if (!is_key_in_user_inventory(this, user)) {
 		return(0x00);
 	}
 
@@ -62,7 +62,7 @@ member int Q65M = 0x01;
 }
 
 trigger targetobj {
-	if (!Q4CD(this, user)) {
+	if (!is_key_in_user_inventory(this, user)) {
 		return(0x00);
 	}
 	if (usedon == NULL()) {
@@ -178,7 +178,7 @@ trigger targetobj {
 			}
 			break;
 		default
-			if (!Q4CC(user, this, usedon)) {
+			if (!assign_key_to_container(user, this, usedon)) {
 				systemMessage(user, "You can't make a copy of that.");
 			}
 			return(0x00);

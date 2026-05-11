@@ -1,0 +1,7 @@
+{
+  "script": "potion.m",
+  "commentary": "",
+  "renames": {
+    "potion.Q4H6": { "verdict": "accept" }
+  }
+}

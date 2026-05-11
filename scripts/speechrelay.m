@@ -1,59 +1,59 @@
-function void Q45F() {
-	obj Q4E2 = containedBy(this);
-	if (Q4E2 == NULL()) {
+function void register_speech_relay() {
+	obj target_container = containedBy(this);
+	if (target_container == NULL()) {
 		return();
 	}
 	list transmitList;
 	clearList(transmitList);
-	if (hasObjVar(Q4E2, "transmitList")) {
-		getObjListVar(transmitList, Q4E2, "transmitList");
+	if (hasObjVar(target_container, "transmitList")) {
+		getObjListVar(transmitList, target_container, "transmitList");
 	} else {
-		attachScript(Q4E2, "speechrelay");
+		attachScript(target_container, "speechrelay");
 	}
 	prependToList(transmitList, this);
-	setObjVar(Q4E2, "transmitList", transmitList);
+	setObjVar(target_container, "transmitList", transmitList);
 	return();
 }
 
-function void Q5MB() {
-	obj Q4E2 = containedBy(this);
-	if (Q4E2 == NULL()) {
+function void unregister_speech_relay() {
+	obj target_container = containedBy(this);
+	if (target_container == NULL()) {
 		return();
 	}
-	if (hasObjVar(Q4E2, "transmitList")) {
+	if (hasObjVar(target_container, "transmitList")) {
 		list transmitList;
 		clearList(transmitList);
-		getObjListVar(transmitList, Q4E2, "transmitList");
+		getObjListVar(transmitList, target_container, "transmitList");
 		removeSpecificItem(transmitList, this);
 		if (numInList(transmitList) == 0x00) {
-			removeObjVar(Q4E2, "transmitList");
-			list Q5DP;
-			message(Q4E2, "removefromparent", Q5DP);
-			detachScript(Q4E2, "speechrelay");
+			removeObjVar(target_container, "transmitList");
+			list empty_message_args;
+			message(target_container, "removefromparent", empty_message_args);
+			detachScript(target_container, "speechrelay");
 		} else {
-			setObjVar(Q4E2, "transmitList", transmitList);
+			setObjVar(target_container, "transmitList", transmitList);
 		}
 	}
 	return();
 }
 
 trigger message("removefromparent") {
-	Q5MB();
+	unregister_speech_relay();
 	return(0x01);
 }
 
 trigger creation {
-	Q45F();
+	register_speech_relay();
 	return(0x01);
 }
 
 trigger wasdropped {
-	Q45F();
+	register_speech_relay();
 	return(0x01);
 }
 
 trigger wasgotten {
-	Q5MB();
+	unregister_speech_relay();
 	return(0x01);
 }
 
@@ -75,7 +75,7 @@ trigger message("speechrelay") {
 		}
 		if (Q515) {
 			if (numInList(transmitList) == 0x00) {
-				Q5MB();
+				unregister_speech_relay();
 				removeObjVar(this, "transmitList");
 				detachScript(this, "speechrelay");
 			} else {

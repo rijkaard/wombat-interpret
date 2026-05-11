@@ -2,82 +2,82 @@ member list Q4QN;
 
 member int Q5E0;
 
-function int Q4P7(list Q57R) {
-	int Q5T8 = numInList(Q57R);
+function int filter_objects_by_criteria(list Q57R) {
+	int message_queue_count = numInList(objects_to_filter_list);
 	if (hasObjVar(this, "findScript")) {
-		int Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		string Q5OM = getObjVar(this, "findScript");
-		for (int i = 0x00; i < Q5VU; i++) {
-			obj Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (hasScript(Q57Q, Q5OM)) {
-				Q5T8++;
-				append(Q57R, Q57Q);
+		int previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		string find_script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < previous_list_count; i++) {
+			obj container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (hasScript(container_obj, find_script_name)) {
+				message_queue_count++;
+				append(objects_to_filter_list, container_obj);
 			}
 		}
 	}
 	if (hasObjVar(this, "findTemplate")) {
-		Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		int Q5ZB = getObjVar(this, "findTemplate");
-		for (i = 0x00; i < Q5VU; i++) {
-			Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (getTemplate(Q57Q) == Q5ZB) {
-				Q5T8++;
-				append(Q57R, Q57Q);
+		previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		int find_template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < previous_list_count; i++) {
+			container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (getTemplate(container_obj) == find_template_id) {
+				message_queue_count++;
+				append(objects_to_filter_list, container_obj);
 			}
 		}
 	}
 	if (hasObjVar(this, "findObjVarInt")) {
-		Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		string Q5FA = getObjVar(this, "findObjVarInt");
-		int Q578 = getObjVar(this, "minValue");
-		int Q568 = getObjVar(this, "maxValue");
-		for (i = 0x00; i < Q5VU; i++) {
-			Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (hasObjVar(Q57Q, Q5FA)) {
-				int val = getObjVar(Q57Q, Q5FA);
-				if ((val >= Q578) && (val <= Q568)) {
-					Q5T8++;
-					append(Q57R, Q57Q);
+		previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		string find_objvar_name = getObjVar(this, "findObjVarInt");
+		int objvar_min_value = getObjVar(this, "minValue");
+		int objvar_max_value = getObjVar(this, "maxValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (hasObjVar(container_obj, find_objvar_name)) {
+				int val = getObjVar(container_obj, find_objvar_name);
+				if ((val >= objvar_min_value) && (val <= objvar_max_value)) {
+					message_queue_count++;
+					append(objects_to_filter_list, container_obj);
 				}
 			}
 		}
 	}
 	if (hasObjVar(this, "findObjVarObj")) {
-		Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		Q5FA = getObjVar(this, "findObjVarObj");
-		obj Q5F9 = getObjVar(this, "objValue");
-		for (i = 0x00; i < Q5VU; i++) {
-			Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (hasObjVar(Q57Q, Q5FA)) {
-				if (Q5F9 == getObjVar(Q57Q, Q5FA)) {
-					Q5T8++;
-					append(Q57R, Q57Q);
+		previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		find_objvar_name = getObjVar(this, "findObjVarObj");
+		obj expected_objvar_value = getObjVar(this, "objValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (hasObjVar(container_obj, find_objvar_name)) {
+				if (expected_objvar_value == getObjVar(container_obj, find_objvar_name)) {
+					message_queue_count++;
+					append(objects_to_filter_list, container_obj);
 				}
 			}
 		}
 	}
 	if (hasObjVar(this, "findFame")) {
-		Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		int Q4OW = getObjVar(this, "findFame");
-		for (i = 0x00; i < Q5VU; i++) {
-			Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (getFame(Q57Q) >= Q4OW) {
-				Q5T8++;
-				append(Q57R, Q57Q);
+		previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		int fame_threshold = getObjVar(this, "findFame");
+		for (i = 0x00; i < previous_list_count; i++) {
+			container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (getFame(container_obj) >= fame_threshold) {
+				message_queue_count++;
+				append(objects_to_filter_list, container_obj);
 			}
 		}
 	}
-	return(Q5T8);
+	return(message_queue_count);
 }
 
 function void scan() {
@@ -89,7 +89,7 @@ function void scan() {
 			getPlayersInRange(Q4QN, getLocation(this), 0x1388);
 		}
 	}
-	Q5E0 = Q4P7(Q4QN);
+	Q5E0 = filter_objects_by_criteria(Q4QN);
 	return();
 }
 

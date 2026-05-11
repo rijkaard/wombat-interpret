@@ -1,20 +1,20 @@
 inherits spelskil;
 
 function void apply_birdeye(obj user, obj usedon) {
-	int delay_ticks;
-	loc user_loc = getLocation(user);
+	int Q4NC;
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	faceHere(user, getDirectionInternal(user_loc, there));
+	faceHere(user, getDirectionInternal(Q4VS, there));
 	if (hasObjVar(this, "magicItemModifier")) {
 		int magic_modifier = getObjVar(this, "magicItemModifier");
-		delay_ticks = 0x06 * magic_modifier;
+		Q4NC = 0x06 * magic_modifier;
 	} else {
-		delay_ticks = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));
+		Q4NC = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));
 	}
 	sfx(there, 0x01E9, 0x00);
 	openGump(usedon, 0x1392);
 	attachScript(usedon, "rembirdi");
-	callback(usedon, delay_ticks, 0x2B);
+	callback(usedon, Q4NC, 0x2B);
 	int item_type = getObjType(this);
 	callback(this, 0x00, 0x48);
 	return();
@@ -29,14 +29,14 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (Q5UM(user, usedon, 0x0C)) {
+	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
 		if (!Q5YC(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
 			apply_birdeye(user, usedon);
 		} else {
-			Q4RD(user);
+			display_spell_fizzle_effect(user);
 		}
 	}
 	return(0x00);

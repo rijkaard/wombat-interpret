@@ -1,0 +1,10 @@
+{
+  "script": "marker.m",
+  "commentary": "The first parameter of Q42N is proposed as 'actual_target_location' but it is specifically the marked location stored on the rune; a shorter name is more appropriate.",
+  "renames": {
+    "marker.Q42N:Q4D0": { "verdict": "suggest", "suggestion": "mark_loc", "reason": "This is the stored mark location being described; 'actual_target_location' is verbose and non-specific." },
+    "marker.Q42N:Q5M7": { "verdict": "accept" },
+    "marker.Q42N:Q5NC": { "verdict": "accept" },
+    "marker.Q430:Q4XN": { "verdict": "accept" }
+  }
+}

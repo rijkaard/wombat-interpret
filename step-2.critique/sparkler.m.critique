@@ -1,0 +1,8 @@
+{
+  "script": "sparkler.m",
+  "commentary": "",
+  "renames": {
+    "sparkler.Q52B": { "verdict": "accept" },
+    "sparkler.Q52B:Q5U8": { "verdict": "accept" }
+  }
+}

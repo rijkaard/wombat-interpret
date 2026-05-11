@@ -1,0 +1,11 @@
+{
+  "script": "wearfblmd.m",
+  "commentary": "Single-proposal batch for the Feeblemind enchantment script (INT −10 on equip); same naming issue as the other wear-enchantment scripts.",
+  "renames": {
+    "wearfblmd.Q4HX": {
+      "verdict": "suggest",
+      "suggestion": "detach_enchantment_script",
+      "reason": "Engine vocabulary is 'detach' not 'remove', and 'enchantment' carries the semantically important qualifier that 'wear_script' discards."
+    }
+  }
+}

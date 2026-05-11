@@ -1,0 +1,7 @@
+{
+  "script": "cow.m",
+  "commentary": "",
+  "renames": {
+    "cow.Q635": { "verdict": "accept" }
+  }
+}

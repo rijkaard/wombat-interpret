@@ -1,0 +1,9 @@
+{
+  "script": "daemtrap.m",
+  "commentary": "Q5DR (objects_at_destination) is declared but never populated—Q5FG (destination_objects) is the active list—so the two nearly identical names may cause confusion.",
+  "renames": {
+    "daemtrap.Q4MG": { "verdict": "accept" },
+    "daemtrap.Q4MG:Q5DR": { "verdict": "accept" },
+    "daemtrap.Q4MG:Q5FG": { "verdict": "accept" }
+  }
+}

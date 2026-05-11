@@ -1,14 +1,14 @@
 inherits sk_table;
 
-function int Q4CJ(obj Q5H7) {
-	if (!hasObjVar(Q5H7, "myBoss")) {
+function int is_creature_loyal(obj Q5H7) {
+	if (!hasObjVar(location_to_check, "myBoss")) {
 		return(0x00);
 	}
-	if (!hasObjVar(Q5H7, "myLoyalty")) {
+	if (!hasObjVar(location_to_check, "myLoyalty")) {
 		return(0x00);
 	}
-	int Q525 = getObjVar(Q5H7, "myLoyalty");
-	if (Q525 < 0x01) {
+	int skill_index = getObjVar(location_to_check, "myLoyalty");
+	if (skill_index < 0x01) {
 		return(0x00);
 	}
 	return(0x01);
@@ -58,9 +58,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x10) {
+	if (getDistanceInTiles(Q4VS, there) > 0x10) {
 		return(0x00);
 	}
 	if (Q5VJ == 0x01) {
@@ -86,7 +86,7 @@ trigger targetobj {
 			barkTo(usedon, user, "You can't incite that!");
 			return(0x00);
 		}
-		if (Q4CJ(usedon)) {
+		if (is_creature_loyal(usedon)) {
 			bark(this, "They are too loyal to their master to be provoked.");
 			return(0x00);
 		}

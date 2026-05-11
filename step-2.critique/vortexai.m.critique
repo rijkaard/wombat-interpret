@@ -1,0 +1,17 @@
+{
+  "script": "vortexai.m",
+  "commentary": "The parameter name artifact_mode_flag for the list-selector argument in remove_shields_by_type is misleading; the flag has nothing to do with artifacts — it selects between the initial tracked mob list (Q67L) and the current-range mob list (Q5CD).",
+  "renames": {
+    "vortexai.Q4DH": { "verdict": "accept" },
+    "vortexai.Q4BQ": { "verdict": "accept" },
+    "vortexai.Q4DH:Q68Q": {
+      "verdict": "suggest",
+      "suggestion": "use_secondary_list",
+      "reason": "The parameter selects between the primary tracked list (Q67L) when 0 and the current-range list (Q5CD) when 1; 'artifact_mode_flag' implies artifact logic that does not exist here."
+    },
+    "vortexai.Q4DH:Q629": { "verdict": "accept" },
+    "vortexai.Q4DH:Q61S": { "verdict": "accept" },
+    "vortexai.Q4BQ:Q629": { "verdict": "accept" },
+    "vortexai.Q4BQ:Q4XM": { "verdict": "accept" }
+  }
+}

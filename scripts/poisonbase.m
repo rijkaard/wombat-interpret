@@ -2,18 +2,18 @@ inherits spelskil;
 
 function int Q4LR(obj user, obj usedon, int Q5NM) {
 	int Q5NC = 0x00;
-	if (Q50G(usedon)) {
+	if (is_valid_spell_target(usedon)) {
 		int Q5JD;
 		int Q66X;
-		loc user_loc = getLocation(user);
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(user_loc, there));
+		faceHere(user, getDirectionInternal(Q4VS, there));
 		doMobAnimation(usedon, 0x374A, 0x0A, 0x0F, 0x00, 0x00);
 		sfx(there, 0x0205, 0x00);
 		if (!hasScript(usedon, "poisoned")) {
 			Q422(user, usedon, 0x00, Q5NM);
 			receiveUnhealthyActionFrom(usedon, user);
-			Q5UK(user, usedon, 0x02, Q5NM);
+			handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
 			if (isValid(usedon) && (!Q4CN(user, usedon, 0x03))) {
 				Q66X = getSkillLevel(user, 0x19);
 				if (random(0x01, 0x64) < Q66X) {
@@ -32,6 +32,6 @@ function int Q4LR(obj user, obj usedon, int Q5NM) {
 			}
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

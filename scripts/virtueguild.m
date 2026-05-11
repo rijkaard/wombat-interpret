@@ -20,7 +20,7 @@ function void removedFromSpecialGuild() {
 		message(Q5RU, "destroyVirtueShield", args);
 	}
 	setDefaultReturn(0x01);
-	detachScript(this, Q4RU(Q4RR()));
+	detachScript(this, get_guild_type_identifier(get_guild_type()));
 	return();
 }
 

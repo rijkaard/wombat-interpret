@@ -1,0 +1,15 @@
+{
+  "script": "tailorbase.m",
+  "commentary": "The item_quantity parameter in get_resource_description is actually a boolean plural flag, not a quantity count.",
+  "renames": {
+    "tailorbase.Q4S6": { "verdict": "accept" },
+    "tailorbase.Q4S5": { "verdict": "accept" },
+    "tailorbase.Q4S6:Q69U": { "verdict": "accept" },
+    "tailorbase.Q4S6:Q4DO": { "verdict": "accept" },
+    "tailorbase.Q4S6:Q52J": { "verdict": "accept" },
+    "tailorbase.Q4S6:Q5NE": { "verdict": "accept" },
+    "tailorbase.Q4S5:Q5KY": { "verdict": "suggest", "suggestion": "use_plural", "reason": "The parameter is a boolean flag selecting plural vs singular form, not an item quantity count." },
+    "tailorbase.Q4S5:Q5NF": { "verdict": "accept" },
+    "tailorbase.Q4S5:Q513": { "verdict": "accept" }
+  }
+}

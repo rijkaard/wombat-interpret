@@ -1,98 +1,98 @@
 inherits add_door_to_key;
 
-function int Q593(obj house, obj Q5HY) {
-	obj Q5AB = NULL();
+function int check_mobile_has_house_key(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
 	if (hasObjVar(house, "myhousedoor")) {
-		Q5AB = getObjVar(house, "myhousedoor");
+		house_door_object = getObjVar(house, "myhousedoor");
 	}
-	if (Q5AB == NULL()) {
+	if (house_door_object == NULL()) {
 		if (hasObjListVar(house, "myhousedoors")) {
 			list unlock_list;
 			getObjListVar(unlock_list, house, "myhousedoors");
 			if (numInList(unlock_list) > 0x00) {
-				Q5AB = unlock_list[0x00];
+				house_door_object = unlock_list[0x00];
 			}
 		}
 	}
-	if (Q5AB == NULL()) {
+	if (house_door_object == NULL()) {
 		return(0x00);
 	}
-	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
-	if (Q5NC == NULL()) {
+	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (has_crystal_var == NULL()) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 function int Q4X6(obj house, obj Q5HY) {
-	return(Q593(house, Q5HY));
+	return(check_mobile_has_house_key(house, Q5HY));
 }
 
-function string Q592(int num, string name, string terrain) {
-	string Q58D = "A ";
-	concat(Q58D, name);
-	concat(Q58D, " can not be created here.");
+function string format_placement_error_message(int num, string name, string terrain) {
+	string current_item_in_contents = "A ";
+	concat(current_item_in_contents, name);
+	concat(current_item_in_contents, " can not be created here.");
 	if (num == (0x00 - 0x09)) {
-		Q58D = "A ";
-		concat(Q58D, name);
-		concat(Q58D, " can not be created here.  A living creature is blocking the ");
-		concat(Q58D, name);
-		concat(Q58D, ".");
-		return(Q58D);
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  A living creature is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
 	}
 	if (num == (0x00 - 0x05)) {
-		Q58D = "A ";
-		concat(Q58D, name);
-		concat(Q58D, " can not be created here.  Either something is blocking the ");
-		concat(Q58D, name);
-		concat(Q58D, " or part of the ");
-		concat(Q58D, name);
-		concat(Q58D, " would not be on ");
-		concat(Q58D, terrain);
-		concat(Q58D, ".");
-		return(Q58D);
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
 	}
 	if (num <= (0x00 - 0x02)) {
-		Q58D = "An internal error occured.  Please notify a game master that you received this message.");
-		return(Q58D);
+		current_item_in_contents = "An internal error occured.  Please notify a game master that you received this message.");
+		return(current_item_in_contents);
 	}
 	if (num == (0x00 - 0x01)) {
-		Q58D = "A ";
-		concat(Q58D, name);
-		concat(Q58D, " can not be created here.");
-		return(Q58D);
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.");
+		return(current_item_in_contents);
 	}
 	if (num == 0x00) {
-		Q58D = "A ";
-		concat(Q58D, name);
-		concat(Q58D, " can not be created here.  Either something is blocking the ");
-		concat(Q58D, name);
-		concat(Q58D, " or part of the ");
-		concat(Q58D, name);
-		concat(Q58D, " would not be on ");
-		concat(Q58D, terrain);
-		concat(Q58D, ".");
-		return(Q58D);
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
 	}
 	if (num > 0x00) {
-		Q58D = "";
-		return(Q58D);
+		current_item_in_contents = "";
+		return(current_item_in_contents);
 	}
-	return(Q58D);
+	return(current_item_in_contents);
 }
 
-function void Q59B(obj multi) {
+function void reset_multi_decay(obj multi) {
 	if (getDecayMax(multi) == 0xFFFF) {
 		return;
 	}
-	int Q5ND = setDecayCount(multi, 0x00);
+	int location_description_type = setDecayCount(multi, 0x00);
 	setObjVar(multi, "decayvisits", 0x00);
 	return;
 }
 
-function int Q58S(obj multi) {
-	int Q4FW = getDecayCount(multi);
-	if (Q4FW > 0x00) {
+function int is_multi_decaying(obj multi) {
+	int decay_count = getDecayCount(multi);
+	if (decay_count > 0x00) {
 		return(0x01);
 	}
 	return(0x00);
@@ -106,14 +106,14 @@ function int Q4TL(obj me) {
 		return(0x00);
 	}
 	if (Q4FW > 0x00) {
-		Q59B(multi);
+		reset_multi_decay(multi);
 		resetMultiCarriedDecay(multi);
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q58R(obj multi) {
+function int has_custom_multi_name(obj multi) {
 	return(hasObjVar(multi, "mymultiname"));
 }
 
@@ -122,12 +122,12 @@ function string Q58N(obj multi) {
 	return(name);
 }
 
-function void Q58V(obj multi, string name) {
+function void set_custom_multi_name(obj multi, string name) {
 	setObjVar(multi, "mymultiname", name);
 	return;
 }
 
-function void Q58U(obj multi) {
+function void remove_custom_multi_name(obj multi) {
 	removeObjVar(multi, "mymultiname");
 	return;
 }
@@ -162,7 +162,7 @@ function int Q58L(obj Q5AK, list Q68S, string Q68D) {
 
 function void Q4D1(obj me, obj Q68S, string Q68D) {
 	obj Q5AK = getMultiSlaveId(me);
-	if (Q58S(Q5AK)) {
+	if (is_multi_decaying(Q5AK)) {
 		int Q527 = Q58K(Q5AK, Q68S, Q68D);
 	}
 	return();
@@ -175,20 +175,20 @@ function void Q58J(obj me, obj Q68S, string Q68D) {
 	if (Q4H3 == 0xFFFF) {
 		Q5XK = " is ageless.";
 	} else {
-		int Q4FW = getDecayCount(multi);
-		if (Q4FW == 0x00) {
+		int decay_count = getDecayCount(multi);
+		if (decay_count == 0x00) {
 			Q5XK = " is like new.";
 		} else {
-			if (Q4FW < (Q4H3 / 0x04)) {
+			if (decay_count < (Q4H3 / 0x04)) {
 				Q5XK = " is slightly worn.";
 			} else {
-				if (Q4FW < (0x02 * Q4H3 / 0x04)) {
+				if (decay_count < (0x02 * Q4H3 / 0x04)) {
 					Q5XK = " is somewhat worn.";
 				} else {
-					if (Q4FW < (0x03 * Q4H3 / 0x04)) {
+					if (decay_count < (0x03 * Q4H3 / 0x04)) {
 						Q5XK = " is fairly worn.";
 					} else {
-						if (Q4FW < (0x13 * Q4H3 / 0x14)) {
+						if (decay_count < (0x13 * Q4H3 / 0x14)) {
 							Q5XK = " is greatly worn.";
 						} else {
 							Q5XK = " is in danger of collapsing.";
@@ -199,16 +199,16 @@ function void Q58J(obj me, obj Q68S, string Q68D) {
 		}
 	}
 	string Q5CQ = "This ";
-	concat(Q5CQ, Q68D);
+	concat(Q5CQ, item_obj);
 	concat(Q5CQ, Q5XK);
-	barkTo(me, Q68S, Q5CQ);
+	barkTo(me, target_player, Q5CQ);
 	return();
 }
 
 function int Q58Y(obj Q5AK) {
 	list Q57V;
-	loc user_loc = getLocation(Q5AK);
-	getMobsInRange(Q57V, user_loc, 0x07);
+	loc Q4VS = getLocation(Q5AK);
+	getMobsInRange(Q57V, Q4VS, 0x07);
 	int num = numInList(Q57V);
 	if (num > 0x00) {
 		Q4TL(Q5AK);
@@ -217,7 +217,7 @@ function int Q58Y(obj Q5AK) {
 	return(0x00);
 }
 
-function int Q58P(obj multi) {
+function int get_multi_decay_type(obj multi) {
 	if (hasScript(multi, "housedecay")) {
 		return(0x00);
 	} else {
@@ -236,7 +236,7 @@ function obj Q4YP(obj user, loc where) {
 		obj it = Q4ND[i];
 		if (isMultiComp(it)) {
 			obj multi = getMultiSlaveId(it);
-			if (Q58P(multi) == 0x00) {
+			if (get_multi_decay_type(multi) == 0x00) {
 				if (Q4X6(multi, user)) {
 					return(multi);
 				}
@@ -305,7 +305,7 @@ function void Q4WS(obj house) {
 	return();
 }
 
-function void Q58T(obj multi) {
+function void remove_guildstone(obj multi) {
 	removeObjVar(multi, "guildstone");
 	return();
 }
@@ -315,7 +315,7 @@ function void Q58I(obj multi, obj Q5WA) {
 	return();
 }
 
-function int Q58Q(obj multi) {
+function int has_guildstone(obj multi) {
 	return(hasObjVar(multi, "guildstone"));
 }
 
@@ -328,7 +328,7 @@ function obj Q58M(obj multi) {
 }
 
 function int Q58X(obj multi, obj Q5WA) {
-	if (Q58Q(multi)) {
+	if (has_guildstone(multi)) {
 		return(0x00);
 	}
 	Q58I(multi, Q5WA);
@@ -336,21 +336,21 @@ function int Q58X(obj multi, obj Q5WA) {
 }
 
 function int Q4ST(obj Q4H5) {
-	if (!hasObjVar(Q4H5, "myshiptype")) {
+	if (!hasObjVar(ship_deed, "myshiptype")) {
 		return(0x00 - 0x01);
 	}
-	return(getobjvar_int(Q4H5, "myshiptype"));
+	return(getobjvar_int(ship_deed, "myshiptype"));
 }
 
 function int Q4S1(obj Q4H5) {
-	if (!hasObjVar(Q4H5, "myhousetype")) {
+	if (!hasObjVar(ship_deed, "myhousetype")) {
 		return(0x00 - 0x01);
 	}
-	return(getobjvar_int(Q4H5, "myhousetype"));
+	return(getobjvar_int(ship_deed, "myhousetype"));
 }
 
 function int Q4A4(obj Q68S, int Q4OX) {
-	if (getFameLevel(Q68S) < Q4OX) {
+	if (getFameLevel(target_player) < Q4OX) {
 		return(0x00);
 	}
 	return(0x01);
@@ -431,37 +431,37 @@ function int Q591(obj Q4H5) {
 	return(0x02);
 }
 
-function void Q58W(obj multi, obj Q68S) {
+function void handle_multi_callback(obj multi, obj Q68S) {
 	return();
 }
 
-function obj Q58O(obj multi) {
+function obj get_multi_null_object(obj multi) {
 	return(NULL());
 }
 
-function void Q599(obj Q68S, obj multi) {
+function void cleanup_multi_object(obj Q68S, obj multi) {
 	return();
 }
 
-function void Q598(obj Q68S, obj multi) {
+function void process_multi_object_event(obj Q68S, obj multi) {
 	return();
 }
 
-function obj Q597(obj Q68S) {
+function obj get_null_result(obj Q68S) {
 	return(NULL());
 }
 
-function obj Q595(obj Q68S) {
+function obj get_null_object(obj Q68S) {
 	return(NULL());
 }
 
 function obj Q596(obj Q68S, int Q65M) {
 	switch(Q65M) {
 	case 0x00
-		return(Q595(Q68S));
+		return(get_null_object(Q68S));
 		break;
 	case 0x01
-		return(Q597(Q68S));
+		return(get_null_result(Q68S));
 		break;
 	}
 	return(NULL());

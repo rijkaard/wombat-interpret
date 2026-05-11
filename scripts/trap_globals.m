@@ -1,16 +1,16 @@
 inherits globals;
 
-forward void Q4DB();
+forward void clear_trap_vars();
 
-forward int Q4YA(obj , obj );
+forward int get_is_locked(obj , obj );
 
-function void Q4DB() {
+function void clear_trap_vars() {
 	removeObjVar(this, "trapLevel");
 	removeObjVar(this, "trapType");
 	return();
 }
 
-function int Q4YA(obj user, obj this) {
+function int get_is_locked(obj user, obj this) {
 	int locked = 0x00;
 	if (hasObjVar(this, "isLocked")) {
 		locked = getObjVar(this, "isLocked");

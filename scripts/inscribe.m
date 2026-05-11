@@ -30,7 +30,7 @@ member int finished;
 
 forward void Q4YH(int Q5UT);
 
-forward void Q4DB();
+forward void clear_all_spell_lists();
 
 function int Q65B(obj user, obj usedon) {
 	if (isAtHome(usedon)) {
@@ -64,9 +64,9 @@ function int Q65B(obj user, obj usedon) {
 		sortList(Q5V0, 0x04);
 		for (Q5UP = 0x00; Q5UP < Q5EA; Q5UP++) {
 			Q626 = Q5V0[Q5UP];
-			Q5UU = Q4T2(Q626);
+			Q5UU = get_spell_index_from_item(Q626);
 			Q5US = Q42S(Q626);
-			Q627 = Q4SX(Q5US);
+			Q627 = get_spell_mana_cost(Q5US);
 			if (!Q4A8(Q62D, Q5US)) {
 				Q5UP++;
 				continue;
@@ -75,7 +75,7 @@ function int Q65B(obj user, obj usedon) {
 				Q5UP++;
 				continue;
 			}
-			Q5X2 = Q4T0(Q5UU);
+			Q5X2 = get_spell_name_by_index(Q5UU);
 			switch(Q5US) {
 			case 0x01
 				appendToList(Q4PF, Q5UU + 0x2080);
@@ -166,8 +166,8 @@ function int Q65B(obj user, obj usedon) {
 	return(0x01);
 }
 
-function int Q65A(obj user, obj usedon) {
-	int Q66P = getObjType(usedon);
+function int copy_book_to_target(obj user, obj usedon) {
+	int item_type_id = getObjType(usedon);
 	if (isAtHome(usedon)) {
 		systemMessage(user, "That book belongs to someone else.");
 		if (hasObjVar(usedon, "inUse")) {
@@ -175,9 +175,9 @@ function int Q65A(obj user, obj usedon) {
 		}
 		return(0x00);
 	}
-	int Q5KZ = getBookPages(usedon);
+	int source_book_page_count = getBookPages(usedon);
 	if (Q5U9 == NULL()) {
-		if (Q5KZ == 0x00) {
+		if (source_book_page_count == 0x00) {
 			systemMessage(user, "Can't copy an empty book.");
 			if (hasObjVar(usedon, "inUse")) {
 				removeObjVar(usedon, "inUse");
@@ -188,7 +188,7 @@ function int Q65A(obj user, obj usedon) {
 		systemMessage(user, "Select a book to copy this to.");
 		targetObj(user, this);
 	} else {
-		if (Q66P == 0x0FEF) {
+		if (item_type_id == 0x0FEF) {
 			systemMessage(user, "Cannot write into that book.");
 			if (hasObjVar(Q5U9, "inUse")) {
 				removeObjVar(Q5U9, "inUse");
@@ -198,7 +198,7 @@ function int Q65A(obj user, obj usedon) {
 			}
 			return(0x00);
 		}
-		if (Q66P == 0x0FF0) {
+		if (item_type_id == 0x0FF0) {
 			systemMessage(user, "Cannot write into that book.");
 			if (hasObjVar(Q5U9, "inUse")) {
 				removeObjVar(Q5U9, "inUse");
@@ -218,16 +218,16 @@ function int Q65A(obj user, obj usedon) {
 			}
 			return(0x00);
 		}
-		int Q4IA = 0x96;
-		int Q4OU = 0x00;
-		if (testAndLearnSkill(user, 0x17, Q4IA, 0x32) <= 0x00) {
-			Q4OU = 0x01;
+		int minimum_skill_level = 0x96;
+		int copy_failed_flag = 0x00;
+		if (testAndLearnSkill(user, 0x17, minimum_skill_level, 0x32) <= 0x00) {
+			copy_failed_flag = 0x01;
 		} else {
-			int Q5NB;
-			Q5NB = copybook(usedon, Q5U9);
+			int copybook_result;
+			copybook_result = copybook(usedon, Q5U9);
 			sfx(getLocation(Q62D), 0x0249, 0x00);
-			if (Q5NB == 0x00) {
-				Q4OU = 0x01;
+			if (copybook_result == 0x00) {
+				copy_failed_flag = 0x01;
 			}
 		}
 		if (hasObjVar(Q5U9, "inUse")) {
@@ -237,7 +237,7 @@ function int Q65A(obj user, obj usedon) {
 			removeObjVar(usedon, "inUse");
 		}
 		Q5U9 = NULL();
-		if (Q4OU) {
+		if (copy_failed_flag) {
 			systemMessage(user, "You fail to make a copy of the book.");
 			return(0x00);
 		} else {
@@ -255,22 +255,22 @@ trigger callback(0x4D) {
 	if (!finished) {
 		systemMessage(this, "You have waited too long to make your inscribe selection, your inscription attempt has timed out.")}
 	detachScript(this, "inscribe");
-	Q4DB();
+	clear_all_spell_lists();
 	return(0x00);
 }
 
-function void Q5M3(obj it, int Q4MY) {
-	int Q4H9 = 0x3C;
-	if (Q4MY) {
-		Q4H9 = 0x0A;
+function void schedule_inscription_callback(obj it, int Q4MY) {
+	int callback_delay_ticks = 0x3C;
+	if (is_immediate_callback) {
+		callback_delay_ticks = 0x0A;
 		finished = 0x01;
 	}
-	callback(it, Q4H9, 0x4D);
+	callback(it, callback_delay_ticks, 0x4D);
 	return();
 }
 
 trigger message("useSkill") {
-	Q5M3(this, 0x00);
+	schedule_inscription_callback(this, 0x00);
 	systemMessage(this, "What would you like to inscribe?");
 	Q5U9 = NULL();
 	targetObj(this, this);
@@ -305,7 +305,7 @@ function int Q61L(obj user, obj usedon) {
 		setObjVar(Q56M, "inUse", 0x00);
 		attachscript(Q56M, "removeinuse");
 		callback(Q56M, 0x3C, 0x1B);
-		return(Q65A(user, usedon));
+		return(copy_book_to_target(user, usedon));
 		break;
 	default
 		systemMessage(user, "Can't inscribe that item.");
@@ -323,15 +323,15 @@ function int Q61L(obj user, obj usedon) {
 
 trigger targetobj {
 	if (!Q61L(user, usedon)) {
-		Q4DB();
-		Q5M3(this, 0x01);
+		clear_all_spell_lists();
+		schedule_inscription_callback(this, 0x01);
 	} else {
-		Q5M3(this, 0x00);
+		schedule_inscription_callback(this, 0x00);
 	}
 	return(0x00);
 }
 
-function int Q4D7(obj user, int listindex, int objtype) {
+function int handle_spell_selection(obj user, int listindex, int objtype) {
 	if (listindex == 0x00) {
 		return(0x00);
 	}
@@ -371,11 +371,11 @@ function int Q4D7(obj user, int listindex, int objtype) {
 }
 
 trigger typeselected(0x1C) {
-	if (!Q4D7(user, listindex, objtype)) {
-		Q4DB();
-		Q5M3(this, 0x01);
+	if (!handle_spell_selection(user, listindex, objtype)) {
+		clear_all_spell_lists();
+		schedule_inscription_callback(this, 0x01);
 	} else {
-		Q5M3(this, 0x00);
+		schedule_inscription_callback(this, 0x00);
 	}
 	return(0x00);
 }
@@ -384,8 +384,8 @@ function void Q5UV(int listindex, int objtype) {
 	if (listindex != 0x00) {
 		Q4YH(objtype - 0x2080);
 	}
-	Q4DB();
-	Q5M3(this, 0x01);
+	clear_all_spell_lists();
+	schedule_inscription_callback(this, 0x01);
 	return();
 }
 
@@ -431,19 +431,19 @@ trigger typeselected(0x24) {
 
 function void Q4YH(int Q5UT) {
 	list Q5MR;
-	Q4SL(Q5MR, Q5UT);
+	populate_spell_reagents(Q5MR, Q5UT);
 	loc Q66U = getLocation(Q62D);
-	if (!Q5YB(Q62D, Q5MR)) {
+	if (!consume_spell_reagents(Q62D, Q5MR)) {
 		systemMessage(Q62D, "You lack the necessary reagents to inscribe this spell.");
 		return();
 	}
-	int Q5US = Q4SY(Q5UT);
-	int Q55B = Q4SX(Q5US);
+	int Q5US = calculate_spell_difficulty(Q5UT);
+	int Q55B = get_spell_mana_cost(Q5US);
 	if (Q49R(Q62D, Q66U, Q55B)) {
 		loseMana(Q62D, Q55B);
 		int Q4OU = 0x00;
-		int Q4IA = Q4SW(Q4T1(Q5UT));
-		if (!Q4A8(Q62D, Q4T1(Q5UT))) {
+		int Q4IA = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(Q5UT));
+		if (!Q4A8(Q62D, calculate_spell_difficulty_variant(Q5UT))) {
 			Q4OU = 0x01;
 		}
 		if (!Q4OU) {
@@ -456,7 +456,7 @@ function void Q4YH(int Q5UT) {
 			destroyOne(Q56M);
 			return();
 		}
-		int Q5AL = Q4T3(Q5UT);
+		int Q5AL = get_spell_graphic_id(Q5UT);
 		Q43Q = requestCreateObjectAt(Q5AL, getLocation(Q62D));
 		destroyOne(Q56M);
 		string Q5WZ;
@@ -491,7 +491,7 @@ function void Q4YH(int Q5UT) {
 	return();
 }
 
-function void Q4DB() {
+function void clear_all_spell_lists() {
 	clearList(Q5V0);
 	clearList(Q4PF);
 	clearList(Q5QM);

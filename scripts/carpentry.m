@@ -12,11 +12,11 @@ member int Q694;
 
 member int Q512;
 
-forward void Q5QQ();
+forward void show_chair_selection_menu();
 
-forward void Q5QS();
+forward void open_table_selection_menu();
 
-forward void Q5QR();
+forward void open_woodworking_item_menu();
 
 trigger use {
 	if (hasObjVar(this, "inUse")) {
@@ -92,13 +92,13 @@ trigger targetobj {
 trigger typeselected(0x04) {
 	switch(listindex) {
 	case 0x01
-		Q5QQ();
+		show_chair_selection_menu();
 		break;
 	case 0x02
-		Q5QS();
+		open_table_selection_menu();
 		break;
 	case 0x03
-		Q5QR();
+		open_woodworking_item_menu();
 		break;
 	default
 		if (hasObjVar(Q62B, "inUse")) {
@@ -117,21 +117,21 @@ trigger typeselected(0x04) {
 	return(0x00);
 }
 
-function void Q5QQ() {
+function void show_chair_selection_menu() {
 	list chairs = 0x0B5E, "stool takes 9 wood", 0x0A2A, "stool takes 9 wood", 0x0B5A, "chair takes 13 wood", 0x0B56, "chair takes 13 wood", 0x0B4E, "chair takes 15 wood", 0x0B52, "chair takes 15 wood", 0x0B2C, "bench takes 17 wood", 0x0B2F, "chair takes 17 wood", 0x0B33, "throne takes 19 wood";
 	selectType(Q62D, this, 0x05, "choose a chair", chairs);
 	return();
 }
 
-function void Q5QS() {
+function void open_table_selection_menu() {
 	list tables = 0x0B34, "table takes 17 wood", 0x0B4A, "writing table takes 17 wood", 0x0B7C, "table takes 23 wood", 0x0B7D, "table takes 27 wood";
 	selectType(Q62D, this, 0x06, "choose a table", tables);
 	return();
 }
 
-function void Q5QR() {
-	list Q4AF = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
-	selectType(Q62D, this, 0x07, "choose an item", Q4AF);
+function void open_woodworking_item_menu() {
+	list woodworking_item_list = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
+	selectType(Q62D, this, 0x07, "choose an item", woodworking_item_list);
 	return();
 }
 
@@ -168,7 +168,7 @@ trigger typeselected(0x05) {
 	}
 	if (Q697 + 0x01 > Q694) {
 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
-		Q5QQ();
+		show_chair_selection_menu();
 		return(0x00);
 	}
 	Q512 = 0x01;
@@ -202,7 +202,7 @@ trigger typeselected(0x06) {
 	}
 	if (Q697 + 0x01 > Q694) {
 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
-		Q5QS();
+		open_table_selection_menu();
 		return(0x00);
 	}
 	Q512 = 0x01;
@@ -247,7 +247,7 @@ trigger typeselected(0x07) {
 	}
 	if (Q697 + 0x01 > Q694) {
 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
-		Q5QR();
+		open_woodworking_item_menu();
 		return(0x00);
 	}
 	Q512 = 0x01;
@@ -345,7 +345,7 @@ trigger targetloc {
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	if (Q46J(user, this)) {
+	if (consume_item_durability(user, this)) {
 		deleteObject(this);
 	}
 	return(0x00);

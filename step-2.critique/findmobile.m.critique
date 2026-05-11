@@ -1,0 +1,13 @@
+{
+  "script": "findmobile.m",
+  "commentary": "Two locals are misnamed: the filtered count has no connection to message queues, and the iterated object is not necessarily a container.",
+  "renames": {
+    "findmobile.Q4P7": { "verdict": "accept" },
+    "findmobile.Q4P7:Q57R": { "verdict": "accept" },
+    "findmobile.Q4P7:Q5T8": { "verdict": "suggest", "suggestion": "match_count", "reason": "This variable holds the count of objects passing the filter criteria, not any queue of messages." },
+    "findmobile.Q4P7:Q5VU": { "verdict": "accept" },
+    "findmobile.Q4P7:Q5OM": { "verdict": "accept" },
+    "findmobile.Q4P7:Q57Q": { "verdict": "suggest", "suggestion": "candidate", "reason": "The object is any item being tested against filter criteria, not specifically a container." },
+    "findmobile.Q4P7:Q5ZB": { "verdict": "accept" }
+  }
+}

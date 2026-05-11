@@ -1,27 +1,27 @@
 inherits sk_table;
 
-function obj Q4SE(obj Q68D) {
-	obj Q491 = getBackpack(Q68D);
-	if (Q491 == NULL()) {
-		Q491 = createGlobalObjectIn(0x0E75, Q68D);
-		if (!isValid(Q491)) {
+function obj get_or_create_backpack(obj Q68D) {
+	obj character_backpack = getBackpack(item_obj);
+	if (character_backpack == NULL()) {
+		character_backpack = createGlobalObjectIn(0x0E75, item_obj);
+		if (!isValid(character_backpack)) {
 			return(NULL());
 		}
-		if (!equipObj(Q491, Q68D, 0x15)) {
-			deleteObject(Q491);
+		if (!equipObj(character_backpack, item_obj, 0x15)) {
+			deleteObject(character_backpack);
 			return(NULL());
 		}
 	}
-	return(Q491);
+	return(character_backpack);
 }
 
-function int Q4ZV(obj Q5HY, obj pet) {
-	list Q48U;
+function int is_pet_loyal_to_owner(obj Q5HY, obj pet) {
+	list boss_list;
 	if (!hasObjListVar(pet, "myBoss")) {
 		return(0x00);
 	}
-	getObjListVar(Q48U, pet, "myBoss");
-	if (!isInList(Q48U, Q5HY)) {
+	getObjListVar(boss_list, pet, "myBoss");
+	if (!isInList(boss_list, target_player)) {
 		return(0x00);
 	}
 	if (!hasObjVar(pet, "myLoyalty")) {
@@ -36,14 +36,14 @@ function int Q4ZV(obj Q5HY, obj pet) {
 
 trigger use {
 	int given_item;
-	obj Q491 = Q4SE(this);
+	obj Q491 = get_or_create_backpack(this);
 	if (Q491 == NULL()) {
 		return(0x00);
 	}
 	if (isDead(user)) {
 		return(0x00);
 	}
-	if (isEditing(user) || Q4ZV(user, this)) {
+	if (isEditing(user) || is_pet_loyal_to_owner(user, this)) {
 		given_item = openContainer(user, Q491);
 	} else {
 		if (testSkill(user, 0x1C)) {
@@ -59,7 +59,7 @@ function int Q4V0(obj Q57P) {
 	if (isDead(Q57P)) {
 		return(0x00);
 	}
-	if (isEditing(Q57P) || Q4ZV(Q57P, this)) {
+	if (isEditing(Q57P) || is_pet_loyal_to_owner(Q57P, this)) {
 		return(0x01);
 	}
 	return(0x00);
@@ -82,7 +82,7 @@ trigger objaccess(0x08) {
 }
 
 trigger give {
-	obj Q491 = Q4SE(this);
+	obj Q491 = get_or_create_backpack(this);
 	if (Q491 == NULL()) {
 		return(0x00);
 	}
@@ -91,7 +91,7 @@ trigger give {
 			return(0x00);
 		}
 	}
-	if (isEditing(giver) || Q4ZV(giver, this)) {
+	if (isEditing(giver) || is_pet_loyal_to_owner(giver, this)) {
 		int Q52Q = putObjContainer(givenobj, Q491);
 		return(0x01);
 	}

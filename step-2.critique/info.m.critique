@@ -1,0 +1,12 @@
+{
+  "script": "info.m",
+  "commentary": "One local name misidentifies a general hue value as hair-specific.",
+  "renames": {
+    "info.Q47O": { "verdict": "accept" },
+    "info.Q47O:Q5T5": { "verdict": "accept" },
+    "info.Q47O:Q4PP": { "verdict": "accept" },
+    "info.Q47O:Q4E4": { "verdict": "accept" },
+    "info.Q47O:Q57X": { "verdict": "accept" },
+    "info.Q47O:Q4XG": { "verdict": "suggest", "suggestion": "obj_hue", "reason": "This local stores getHue() on any non-mobile object; the 'hair' prefix is wrong since it applies to all non-mobile types." }
+  }
+}

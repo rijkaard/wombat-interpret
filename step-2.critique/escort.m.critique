@@ -1,0 +1,10 @@
+{
+  "script": "escort.m",
+  "commentary": "The parameter Q65M in select_escort_dialogue is named item_type_id but it represents an escort quest type selector (0-7), not an item type; item_type_id is already used in globals.m for a different purpose.",
+  "renames": {
+    "escort.Q4SF": { "verdict": "accept" },
+    "escort.Q4RI": { "verdict": "accept" },
+    "escort.Q4SF:Q65M": { "verdict": "suggest", "suggestion": "escort_type", "reason": "The value is a quest/escort archetype index (0-7), not an item type ID; item_type_id is misleading and clashes with its usage in globals.m." },
+    "escort.Q4RI:Q5NW": { "verdict": "accept" }
+  }
+}

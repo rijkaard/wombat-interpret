@@ -1,0 +1,11 @@
+{
+  "script": "wearclmsy.m",
+  "commentary": "Single-proposal batch for the Clumsy enchantment script (DEX −10 on equip); the proposed name drops 'enchantment' context and uses 'remove' where the engine API consistently uses 'detach'.",
+  "renames": {
+    "wearclmsy.Q4HX": {
+      "verdict": "suggest",
+      "suggestion": "detach_enchantment_script",
+      "reason": "The engine uses 'detach' (detachScript) not 'remove', and 'enchantment' is the meaningful qualifier; 'wear_script' is too generic and loses the enchantment context."
+    }
+  }
+}

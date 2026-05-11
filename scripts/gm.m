@@ -11,10 +11,10 @@ trigger creation {
 member string guildName;
 
 member int Q59L;
-	loc user_loc = getLocation(this);
-	setObjVar(this, "myGuildLocation", user_loc);
+	loc Q4VS = getLocation(this);
+	setObjVar(this, "myGuildLocation", Q4VS);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, user_loc, 0x03E8);
+	goLoiter(this, Q4VS, 0x03E8);
 	callBack(this, 0x64, 0x60);
 	setBehavior(this, 0x02);
 	if (hasObjVar(this, "guildMember")) {

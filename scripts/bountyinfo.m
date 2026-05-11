@@ -14,12 +14,12 @@ trigger decay {
 	return(0x00);
 }
 
-function void Q5M1() {
+function void setup_callback_timer() {
 	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
 	return();
 }
 
-function void Q66G() {
+function void broadcast_bounty_update() {
 	if (!Q454) {
 		return();
 	}
@@ -58,14 +58,14 @@ trigger destroyed {
 	if (subject == NULL()) {
 		return(0x01);
 	}
-	Q66G();
+	broadcast_bounty_update();
 	return(0x01);
 }
 
 function void Q5QV(obj recipient) {
 	list args = subject, bounty, Q5XI;
 	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
-	Q56V(recipient, "bountyInfo", args);
+	send_delayed_message(recipient, "bountyInfo", args);
 	return();
 }
 
@@ -74,8 +74,8 @@ trigger message("setBountyActivity") {
 		return(0x01);
 	}
 	Q454 = oprlist(args, 0x01);
-	Q5M1();
-	Q66G();
+	setup_callback_timer();
+	broadcast_bounty_update();
 	return(0x01);
 }
 
@@ -97,7 +97,7 @@ trigger message("addBounty") {
 			copyList(Q5XH, args[0x04]);
 		}
 	}
-	Q5M1();
+	setup_callback_timer();
 	return(0x00);
 }
 
@@ -108,7 +108,7 @@ trigger message("updateBountyDesc") {
 	removeItem(args, 0x00);
 	Q5XH = args;
 	Q454 = 0x01;
-	Q66G();
+	broadcast_bounty_update();
 	return(0x01);
 }
 
@@ -145,7 +145,7 @@ trigger message("takeBounty") {
 function void teleported() {
 	list args = subject;
 	messageToRange(getLocation(this), 0x01, "consolidateBounty", args);
-	Q66G();
+	broadcast_bounty_update();
 	callback(this, random(0x0E10, 0x0FA0), 0x2F);
 	return();
 }
@@ -161,7 +161,7 @@ trigger serverswitch {
 }
 
 trigger callback(0x2F) {
-	Q66G();
+	broadcast_bounty_update();
 	callback(this, random(0x0E10, 0x0FA0), 0x2F);
 	return(0x01);
 }

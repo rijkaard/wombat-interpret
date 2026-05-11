@@ -2,10 +2,10 @@ inherits spelskil;
 
 function int Q4KO(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q50J(usedon)) {
-		loc user_loc = getLocation(user);
+	if (is_valid_object(usedon)) {
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(user_loc, there));
+		faceHere(user, getDirectionInternal(Q4VS, there));
 		int item = getObjType(usedon);
 		loc Q61G = there;
 		loc Q61H = there;
@@ -38,11 +38,11 @@ function int Q4KO(obj user, obj usedon) {
 				}
 			}
 		}
-		Q5UL(user, getLocation(usedon), 0x02, 0x00);
+		report_crime_at_location(user, getLocation(usedon), 0x02, 0x00);
 	}
 	if (!Q5NC) {
 		barkToHued(user, user, 0x22, "Hmmm...I can't trap that.");
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

@@ -1,0 +1,12 @@
+{
+  "script": "polymrphbase.m",
+  "commentary": "The local `objects_at_destination` is misleading; it is an empty args list passed to the undoincognito message, not a collection of objects at a destination.",
+  "renames": {
+    "polymrphbase.Q4MV": { "verdict": "accept" },
+    "polymrphbase.Q4MU": { "verdict": "accept" },
+    "polymrphbase.Q4MU:Q5F4": { "verdict": "accept" },
+    "polymrphbase.Q4MU:Q5FH": { "verdict": "accept" },
+    "polymrphbase.Q4MU:Q51J": { "verdict": "accept" },
+    "polymrphbase.Q4MU:Q5DR": { "verdict": "suggest", "suggestion": "undoincognito_args", "reason": "The list is an empty args container passed to the undoincognito message, not a set of objects at a destination." }
+  }
+}

@@ -1,6 +1,6 @@
 inherits housestuff;
 
-function void Q4WV(obj Q5AO, loc Q5CV) {
+function void placeholder_cleanup_function(obj Q5AO, loc Q5CV) {
 	return();
 }
 
@@ -19,39 +19,39 @@ function obj Q4WU(obj Q4H5, obj user, loc place) {
 	Q5NG = (0x00 - 0x07);
 	obj Q5AO = Q4X5(Q65M, Q5CV);
 	if (Q5AO == NULL()) {
-		string Q58D = Q592(Q5NG, "house", "valid terrain");
+		string Q58D = format_placement_error_message(Q5NG, "house", "valid terrain");
 		barkTo(user, user, Q58D);
 		return(Q5AO);
 	}
-	Q4WV(Q5AO, Q5CV);
+	placeholder_cleanup_function(Q5AO, Q5CV);
 	setObjVar(Q5AO, "mydeed", Q4H5);
 	return(Q5AO);
 }
 
-function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
-	loc Q575 = getLocation(user);
-	loc user_loc = getLocation(Q5AB);
-	moveDir(user_loc, 0x04);
-	list Q51X = 0x100E, 0x100F, 0x1010, 0x1013;
-	int num = random(0x00, (numInList(Q51X) - 0x01));
-	int Q51W = Q51X[num];
+function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+	loc user_location = getLocation(user);
+	loc Q4VS = getLocation(house_door_object);
+	moveDir(Q4VS, 0x04);
+	list available_key_types = 0x100E, 0x100F, 0x1010, 0x1013;
+	int num = random(0x00, (numInList(available_key_types) - 0x01));
+	int selected_key_type = available_key_types[num];
 	obj key = NULL();
-	obj Q47G = NULL();
+	obj key_destination_container = NULL();
 	if (bank) {
 		fixBank(user);
-		Q47G = getItemAtSlot(user, 0x1D);
-		if (Q47G == NULL()) {
-			Q47G = getBackpack(user);
+		key_destination_container = getItemAtSlot(user, 0x1D);
+		if (key_destination_container == NULL()) {
+			key_destination_container = getBackpack(user);
 			bank = 0x00;
 		}
 	} else {
-		Q47G = getBackpack(user);
+		key_destination_container = getBackpack(user);
 	}
-	if (Q47G == NULL()) {
-		key = createGlobalObjectAt(Q51W, Q575);
+	if (key_destination_container == NULL()) {
+		key = createGlobalObjectAt(selected_key_type, user_location);
 		barkTo(user, user, "A house key is now at my feet.");
 	} else {
-		key = createGlobalObjectIn(Q51W, Q47G);
+		key = createGlobalObjectIn(selected_key_type, key_destination_container);
 		if (bank) {
 			barkTo(user, user, "A house key is now in my safety deposit box.");
 		} else {
@@ -60,21 +60,21 @@ function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
 	}
 	if (key == NULL()) {
 		bark(user, "Ack, a key could not be created!");
-		deleteObject(Q5AO);
+		deleteObject(deed_object);
 		return(0x00);
 	}
 	attachScript(key, "key");
 	list unlock_list;
-	if (hasObjVar(Q5AO, "myhousedoors")) {
-		getObjListVar(unlock_list, Q5AO, "myhousedoors");
+	if (hasObjVar(deed_object, "myhousedoors")) {
+		getObjListVar(unlock_list, deed_object, "myhousedoors");
 	}
-	int Q55T = numInList(unlock_list);
-	for (int Q4EJ = 0x00; Q4EJ < Q55T; Q4EJ++) {
-		Q5AB = unlock_list[Q4EJ];
-		attach_lockable_to_key(Q5AB, key);
+	int contents_item_count = numInList(unlock_list);
+	for (int door_index = 0x00; door_index < contents_item_count; door_index++) {
+		house_door_object = unlock_list[door_index];
+		attach_lockable_to_key(house_door_object, key);
 	}
-	if (Q5AP != NULL()) {
-		attach_lockable_to_key(Q5AP, key);
+	if (optional_extra_door != NULL()) {
+		attach_lockable_to_key(optional_extra_door, key);
 	}
 	attachScript(key, "housekey");
 	return(0x01);
@@ -82,7 +82,7 @@ function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
 
 function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {
 	transferAllResources(Q5AO, Q4H5);
-	Q59B(Q5AO);
+	reset_multi_decay(Q5AO);
 	obj Q5AB = NULL();
 	if (hasObjVar(Q5AO, "myhousedoor")) {
 		Q5AB = getobjvar_obj(Q5AO, "myhousedoor");
@@ -99,8 +99,8 @@ function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {
 		setObjVar(Q5AO, "creatorId", user);
 		setObjVar(Q5AO, "creatorName", Q4F8);
 	}
-	int Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x00);
-	Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x01);
+	int Q5NC = create_house_deed_key(user, Q5AO, Q5AB, Q5AP, 0x00);
+	Q5NC = create_house_deed_key(user, Q5AO, Q5AB, Q5AP, 0x01);
 	if (Q5AO != NULL()) {
 		deleteObject(Q4H5);
 	}
@@ -133,7 +133,7 @@ trigger use {
 	}
 	loc Q63N;
 	loc Q48Y;
-	int Q4XN = Q4WW(Q65M, 0x00);
+	int Q4XN = calculate_door_gump_id(Q65M, 0x00);
 	int Q69W = 0x00;
 	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
 		Q69W = getY(Q48Y);

@@ -1,0 +1,15 @@
+{
+  "script": "guard.m",
+  "commentary": "One parameter name is misleading about the type of object being passed; all other renames are accurate.",
+  "renames": {
+    "guard.Q4UH": { "verdict": "accept" },
+    "guard.Q5WC": { "verdict": "accept" },
+    "guard.Q4ZW": { "verdict": "accept" },
+    "guard.Q4UH:Q4UI": { "verdict": "accept" },
+    "guard.Q4UH:Q607": { "verdict": "accept" },
+    "guard.Q4UH:Q517": { "verdict": "accept" },
+    "guard.Q5WC:Q4IO": { "verdict": "accept" },
+    "guard.Q4ZW:Q5HY": { "verdict": "suggest", "suggestion": "patrol_obj", "reason": "The parameter is the NPC being checked for continue-patrol state, not necessarily a player; target_player is misleading for a guard patrol function." },
+    "guard.Q4ZW:Q5SZ": { "verdict": "accept" }
+  }
+}

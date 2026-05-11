@@ -1,0 +1,8 @@
+{
+  "script": "drink.m",
+  "commentary": "update_empty_container_appearance is misleading — the function runs on filled containers to set their typed appearance, not only on empty ones.",
+  "renames": {
+    "drink.Q5R9": { "verdict": "suggest", "suggestion": "update_container_appearance", "reason": "The function sets appearance based on drink type for both empty and filled containers, so empty is incorrect." },
+    "drink.Q5R9:Q62A": { "verdict": "accept" }
+  }
+}

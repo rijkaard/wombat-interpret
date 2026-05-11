@@ -43,8 +43,8 @@ trigger ooruse {
 	}
 	int Q49D = getObjType(this);
 	loc there = getLocation(this);
-	loc user_loc = getLocation(user);
-	faceHere(user, getDirectionInternal(user_loc, there));
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, there));
 	if (Q4FQ != NULL()) {
 		barkTo(user, user, "Wait until it's clear!");
 		return(0x01);
@@ -120,8 +120,8 @@ trigger ooruse {
 		return(0x01);
 	}
 	string Q57I;
-	int Q5IW = getX(user_loc);
-	int Q5IX = getY(user_loc);
+	int Q5IW = getX(Q4VS);
+	int Q5IX = getY(Q4VS);
 	int Q49E = getX(there);
 	int Q49F = getY(there);
 	if (Q49D == 0x100A) {

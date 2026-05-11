@@ -1,38 +1,38 @@
 inherits spelskil;
 
-function void Q4KH(obj usedon) {
+function void load_reagent_collection(obj usedon) {
 	int dummy;
 	for (int i = 0x00; i < 0x0B; i++) {
-		obj Q5LF = requestCreateObjectIn(0x0F7A, usedon);
-		if (Q5LF == NULL()) {
+		obj garlic_reagent = requestCreateObjectIn(0x0F7A, usedon);
+		if (garlic_reagent == NULL()) {
 			return();
 		}
-		obj Q5LG = requestCreateObjectIn(0x0F7B, usedon);
-		if (Q5LG == NULL()) {
+		obj ginseng_reagent = requestCreateObjectIn(0x0F7B, usedon);
+		if (ginseng_reagent == NULL()) {
 			return();
 		}
-		obj Q5LH = requestCreateObjectIn(0x0F84, usedon);
-		if (Q5LH == NULL()) {
+		obj mandrake_root = requestCreateObjectIn(0x0F84, usedon);
+		if (mandrake_root == NULL()) {
 			return();
 		}
-		obj Q5LI = requestCreateObjectIn(0x0F85, usedon);
-		if (Q5LI == NULL()) {
+		obj nightshade_herb = requestCreateObjectIn(0x0F85, usedon);
+		if (nightshade_herb == NULL()) {
 			return();
 		}
-		obj Q5LJ = requestCreateObjectIn(0x0F86, usedon);
-		if (Q5LJ == NULL()) {
+		obj blood_moss_herb = requestCreateObjectIn(0x0F86, usedon);
+		if (blood_moss_herb == NULL()) {
 			return();
 		}
-		obj Q5LK = requestCreateObjectIn(0x0F88, usedon);
-		if (Q5LK == NULL()) {
+		obj black_pearl_reagent = requestCreateObjectIn(0x0F88, usedon);
+		if (black_pearl_reagent == NULL()) {
 			return();
 		}
-		obj Q5LL = requestCreateObjectIn(0x0F8C, usedon);
-		if (Q5LL == NULL()) {
+		obj sulfurous_ash = requestCreateObjectIn(0x0F8C, usedon);
+		if (sulfurous_ash == NULL()) {
 			return();
 		}
-		obj Q5LM = requestCreateObjectIn(0x0F8D, usedon);
-		if (Q5LM == NULL()) {
+		obj spider_silk_reagent = requestCreateObjectIn(0x0F8D, usedon);
+		if (spider_silk_reagent == NULL()) {
 			return();
 		}
 	}
@@ -40,6 +40,6 @@ function void Q4KH(obj usedon) {
 }
 
 trigger creation {
-	Q4KH(this);
+	load_reagent_collection(this);
 	return(0x00);
 }

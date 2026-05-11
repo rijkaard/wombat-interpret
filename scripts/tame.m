@@ -22,7 +22,7 @@ trigger callback(0x5C) {
 	return(0x00);
 }
 
-function void Q5LB(obj animal) {
+function void bark_encouragement_to_animal(obj animal) {
 	string name = getName(animal);
 	removePrefix(name, "a ");
 	removePrefix(name, "an ");
@@ -70,7 +70,7 @@ trigger callback(0x5D) {
 	Q5YI++;
 	if (Q5YI < 0x05) {
 		if (random(0x00, 0x01) == 0x00) {
-			Q5LB(Q487);
+			bark_encouragement_to_animal(Q487);
 		}
 		shortCallback(this, 0x08, 0x5D);
 		return(0x00);

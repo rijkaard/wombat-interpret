@@ -1,38 +1,38 @@
 inherits globals;
 
-function int Q5SK(obj house, obj Q5HY) {
-	obj Q5AB = NULL();
+function int can_player_unlock_house(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
 	if (hasObjListVar(house, "myhousedoors")) {
 		list doors;
 		getObjListVar(doors, house, "myhousedoors");
 		if (numInList(doors) > 0x00) {
-			Q5AB = doors[0x00];
+			house_door_object = doors[0x00];
 		}
 	} else {
 		if (hasObjVar(house, "myhousedoor")) {
-			Q5AB = getObjVar(house, "myhousedoor");
+			house_door_object = getObjVar(house, "myhousedoor");
 		}
 	}
-	if (Q5AB == NULL()) {
+	if (house_door_object == NULL()) {
 		return(0x00);
 	}
-	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
-	if (Q5NC == NULL()) {
+	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (has_crystal_var == NULL()) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function void Q43Y(obj Q62K, obj ship, loc where) {
+function void create_ship_claim_ticket_description(obj Q62K, obj ship, loc where) {
 	string desc = "a ship claim ticket";
-	loc Q5M7;
-	string Q47A;
-	int Q5NC = getLocalizedDesc(Q47A, Q5M7, where, where);
-	if (Q5NC) {
+	loc location_coordinate;
+	string location_description;
+	int has_crystal_var = getLocalizedDesc(location_description, location_coordinate, where, where);
+	if (has_crystal_var) {
 		concat(desc, " from ");
-		concat(desc, Q47A);
+		concat(desc, location_description);
 	}
-	setObjVar(Q62K, "lookAtText", desc);
+	setObjVar(ticket_object, "lookAtText", desc);
 	return();
 }
 
@@ -57,7 +57,7 @@ function obj Q440(obj ship, loc where) {
 		string Q57O = getObjVar(ship, "mymultiname");
 		setObjVar(Q62K, "mymultiname", Q57O);
 	}
-	Q43Y(Q62K, ship, where);
+	create_ship_claim_ticket_description(Q62K, ship, where);
 	setObjVar(Q62K, "claimloc", where);
 	setObjVar(Q62K, "shipobj", ship);
 	attachScript(Q62K, "shipclaim");
@@ -65,9 +65,9 @@ function obj Q440(obj ship, loc where) {
 	return(Q62K);
 }
 
-function void Q425(obj user, obj Q4XN) {
-	barkTo(Q4XN, user, "What ship do you want to dock?");
-	targetObj(user, Q4XN);
+function void request_docking_fee(obj user, obj Q4XN) {
+	barkTo(crystal_obj, user, "What ship do you want to dock?");
+	targetObj(user, crystal_obj);
 	return();
 }
 
@@ -75,7 +75,7 @@ trigger speech("*") {
 	list Q69B;
 	split(Q69B, arg);
 	if (isInList(Q69B, "dock")) {
-		Q425(speaker, this);
+		request_docking_fee(speaker, this);
 		return(0x00);
 	}
 	return(0x01);
@@ -94,7 +94,7 @@ trigger targetobj {
 	}
 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
 		obj ship = getMultiSlaveId(usedon);
-		if (Q5SK(ship, user)) {
+		if (can_player_unlock_house(ship, user)) {
 			obj Q62K = Q440(ship, getLocation(this));
 			if (Q62K == NULL()) {
 				barkTo(this, user, "I could not dock the ship.");

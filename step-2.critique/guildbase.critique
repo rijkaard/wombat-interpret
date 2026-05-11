@@ -1,0 +1,56 @@
+{
+  "script": "guildbase",
+  "commentary": "The Q65M param is named item_type_id in all four functions but it carries a guild type discriminant (0=standard, 2=order, 3=chaos), not an item type; the local string variables named item_adjective inherit the same wrong framing; and the two find_script_name locals carry no sense of what they name.",
+  "renames": {
+    "guildbase.Q4RE": { "verdict": "accept" },
+    "guildbase.Q4RR": { "verdict": "accept" },
+    "guildbase.Q4RT": { "verdict": "accept" },
+    "guildbase.Q4RS": { "verdict": "accept" },
+    "guildbase.Q4RV": { "verdict": "accept" },
+    "guildbase.Q4RU": {
+      "verdict": "suggest",
+      "suggestion": "get_guild_script_name",
+      "reason": "The function returns a script name string (orderguild/chaosguild) used directly with hasScript/attachScript, making script_name more precise than identifier."
+    },
+    "guildbase.Q4RT:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "guild_type",
+      "reason": "The parameter is a guild type discriminant (0/2/3), not an item type id."
+    },
+    "guildbase.Q4RT:Q65P": {
+      "verdict": "suggest",
+      "suggestion": "type_article",
+      "reason": "The variable holds the guild type article phrase (an order/a chaos/a standard), not an item adjective."
+    },
+    "guildbase.Q4RS:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "guild_type",
+      "reason": "Same as Q4RT:Q65M — the parameter is a guild type discriminant, not an item type id."
+    },
+    "guildbase.Q4RS:Q65P": {
+      "verdict": "suggest",
+      "suggestion": "type_suffix",
+      "reason": "The variable holds the parenthetical guild suffix ((Order)/(Chaos)/empty), not an item adjective."
+    },
+    "guildbase.Q4RV:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "guild_type",
+      "reason": "Same pattern — a guild type discriminant, not an item type id."
+    },
+    "guildbase.Q4RV:Q5OM": {
+      "verdict": "suggest",
+      "suggestion": "stone_script_name",
+      "reason": "The variable holds the guildstone script name (orderguildstone/chaosguildstone/guildstone); find_script_name implies a search that does not occur."
+    },
+    "guildbase.Q4RU:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "guild_type",
+      "reason": "Same pattern — a guild type discriminant, not an item type id."
+    },
+    "guildbase.Q4RU:Q5OM": {
+      "verdict": "suggest",
+      "suggestion": "guild_script_name",
+      "reason": "Holds the guild script name (orderguild/chaosguild) passed directly to hasScript/attachScript; find_script_name implies a search that does not occur."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "script": "pkpost.m",
+  "commentary": "The function parameter Q47Z is specifically a bulletin board object (obtained via findClosestBBoard), so naming it container_object is too generic and misleading.",
+  "renames": {
+    "pkpost.Q42G": { "verdict": "accept" },
+    "pkpost.Q42G:Q47Z": { "verdict": "suggest", "suggestion": "bulletin_board", "reason": "The parameter is explicitly the result of findClosestBBoard, not a generic container." },
+    "pkpost.Q42G:Q4E4": { "verdict": "accept" },
+    "pkpost.Q42G:Q55T": { "verdict": "accept" }
+  }
+}

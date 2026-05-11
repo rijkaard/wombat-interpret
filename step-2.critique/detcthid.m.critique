@@ -1,0 +1,10 @@
+{
+  "script": "detcthid.m",
+  "commentary": "",
+  "renames": {
+    "detcthid.Q4JF": { "verdict": "accept" },
+    "detcthid.Q4JF:Q4VV": { "verdict": "accept" },
+    "detcthid.Q4JF:Q4VX": { "verdict": "accept" },
+    "detcthid.Q4JF:Q4VW": { "verdict": "accept" }
+  }
+}

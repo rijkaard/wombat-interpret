@@ -1,0 +1,14 @@
+{
+  "script": "sumdeadtemp.m",
+  "commentary": "The param rename for Q5AF:Q68D conflicts with the function's own name: calling the corpse argument `item_obj` is generic and misleading when `is_player_corpse` makes clear the argument is a corpse.",
+  "renames": {
+    "sumdeadtemp.Q5AA": { "verdict": "accept" },
+    "sumdeadtemp.Q5AF": { "verdict": "accept" },
+    "sumdeadtemp.Q4SB": { "verdict": "accept" },
+    "sumdeadtemp.Q5AA:Q4E4": { "verdict": "accept" },
+    "sumdeadtemp.Q5AA:Q61K": { "verdict": "accept" },
+    "sumdeadtemp.Q5AA:Q5NC": { "verdict": "accept" },
+    "sumdeadtemp.Q5AF:Q68D": { "verdict": "suggest", "suggestion": "corpse", "reason": "`item_obj` is too generic; the function is `is_player_corpse` and the argument is always a corpse object." },
+    "sumdeadtemp.Q4SB:Q5UZ": { "verdict": "accept" }
+  }
+}

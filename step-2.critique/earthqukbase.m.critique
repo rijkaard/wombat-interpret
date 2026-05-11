@@ -1,0 +1,8 @@
+{
+  "script": "earthqukbase.m",
+  "commentary": "The handler parameter name earthquake_obj is too generic; at every call site the argument is a victim mobile, matching the pattern of other spell scripts.",
+  "renames": {
+    "earthqukbase.Q4JU": { "verdict": "accept" },
+    "earthqukbase.Q4JU:Q486": { "verdict": "suggest", "suggestion": "victim", "reason": "At every call site the argument is a victim mobile, making victim more precise than the generic earthquake_obj." }
+  }
+}

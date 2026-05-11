@@ -1,0 +1,12 @@
+{
+  "script": "tutwisp.m",
+  "commentary": "The local named current_item_in_contents in create_dragon_slaying_notice is misleading — it holds the newly created notice book object, not an element being iterated from a container.",
+  "renames": {
+    "tutwisp.Q57Z": { "verdict": "accept" },
+    "tutwisp.Q4HA": { "verdict": "accept" },
+    "tutwisp.Q4EU": { "verdict": "accept" },
+    "tutwisp.Q5JU": { "verdict": "accept" },
+    "tutwisp.Q5JU:Q58D": { "verdict": "suggest", "suggestion": "notice_obj", "reason": "The variable holds the newly created book object placed into the board, not an item being iterated from a container, so current_item_in_contents is misleading." },
+    "tutwisp.Q5JU:Q4UO": { "verdict": "accept" }
+  }
+}

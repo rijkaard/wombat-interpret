@@ -1,34 +1,34 @@
 inherits sndfx;
 
-function obj Q55L(obj guard, obj killer) {
-	obj Q58D;
-	obj Q4QI;
-	obj Q47Z = findClosestBBoard(getLocation(guard));
-	list Q4E4;
-	int Q55K = 0x00;
+function obj find_bounty_claim_for_killer(obj guard, obj killer) {
+	obj current_item_in_contents;
+	obj unused_variable;
+	obj container_object = findClosestBBoard(getLocation(guard));
+	list container_contents_list;
+	int found_index = 0x00;
 	int blah;
-	string Q4GQ;
-	int gold_amount_str;
-	getContents(Q4E4, Q47Z);
-	int Q55T = numInList(Q4E4);
-	for (int i = 0x00; i < Q55T; i++) {
-		Q58D = Q4E4[i];
-		if (getObjType(Q58D) == 0x0EB0) {
+	string gold_amount_string;
+	int Q463;
+	getContents(container_contents_list, container_object);
+	int contents_item_count = numInList(container_contents_list);
+	for (int i = 0x00; i < contents_item_count; i++) {
+		current_item_in_contents = container_contents_list[i];
+		if (getObjType(current_item_in_contents) == 0x0EB0) {
 			if (0x00) {
-				blah = getResource(gold_amount_str, Q58D, "gold", 0x03, 0x02);
-				Q4GQ = gold_amount_str;
-				bark(guard, "Message has " + Q4GQ + " gold reward.");
+				blah = getResource(Q463, current_item_in_contents, "gold", 0x03, 0x02);
+				gold_amount_string = Q463;
+				bark(guard, "Message has " + gold_amount_string + " gold reward.");
 			}
-			if (hasObjVar(Q58D, "killer")) {
-				Q4QI = getObjVar(Q58D, "killer");
-				if (killer == Q4QI) {
+			if (hasObjVar(current_item_in_contents, "killer")) {
+				unused_variable = getObjVar(current_item_in_contents, "killer");
+				if (killer == unused_variable) {
 					if (0x00) {
 						bark(guard, "Posting for " + getName(killer) + " found!");
-						blah = getResource(gold_amount_str, Q58D, "gold", 0x03, 0x02);
-						Q4GQ = gold_amount_str;
-						bark(guard, "Message has " + Q4GQ + " gold reward.");
+						blah = getResource(Q463, current_item_in_contents, "gold", 0x03, 0x02);
+						gold_amount_string = Q463;
+						bark(guard, "Message has " + gold_amount_string + " gold reward.");
 					}
-					return(Q58D);
+					return(current_item_in_contents);
 				}
 			}
 		}
@@ -50,7 +50,7 @@ trigger give {
 	}
 	obj killer = getObjVar(givenobj, "bountyObjID");
 	obj Q4DA = getObjVar(givenobj, "bountyClaimant");
-	obj Q58D = Q55L(this, killer);
+	obj Q58D = find_bounty_claim_for_killer(this, killer);
 	if (Q58D == NULL()) {
 		bark(this, "There is indeed a price on this head, but not here. Travel on, my friend, to a precinct of the guards that will pay thee.");
 		return(0x00);
@@ -65,16 +65,16 @@ trigger give {
 		return(0x00);
 	}
 	deleteObject(givenobj);
-	int gold_amount_str;
+	int Q463;
 	string Q4GQ;
-	int blah = getResource(gold_amount_str, Q58D, "gold", 0x03, 0x02);
-	Q4GQ = gold_amount_str;
+	int blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+	Q4GQ = Q463;
 	obj reward = createNoResObjectAt(0x0EED, getLocation(giver));
-	transferResources(reward, Q58D, gold_amount_str, "gold");
+	transferResources(reward, Q58D, Q463, "gold");
 	if (giveItem(giver, reward) == NULL()) {
 		int Q4TR = teleport(reward, getLocation(giver));
 	}
-	string Q65L = "The reward is " + gold_amount_str + " gold pieces. Here you go!");
+	string Q65L = "The reward is " + Q463 + " gold pieces. Here you go!");
 	bark(this, Q65L);
 	deleteObject(Q58D);
 	sfx(getLocation(giver), 0x35, 0x00);

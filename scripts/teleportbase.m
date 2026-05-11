@@ -1,11 +1,11 @@
 inherits spelskil;
 
-function int Q46G(loc place, int range) {
-	list Q5FJ;
-	getObjectsInRange(Q5FJ, place, range);
-	int num = numInList(Q5FJ);
+function int check_for_multi_component_in_range(loc place, int range) {
+	list objects_in_range;
+	getObjectsInRange(objects_in_range, place, range);
+	int num = numInList(objects_in_range);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q5FJ[i];
+		obj it = objects_in_range[i];
 		if (isMultiComp(it)) {
 			return(0x01);
 		}
@@ -44,9 +44,9 @@ function loc Q4TC(obj user, loc place) {
 			systemMessage(user, "Cannot teleport to that spot.");
 			return(Q4OT);
 		}
-		if ((0x07 == canExistAt(target, Q4XW, 0x01)) && (!Q4ZQ(target))) {
+		if ((0x07 == canExistAt(target, Q4XW, 0x01)) && (!is_location_in_multi(target))) {
 			if (0x00 == numInList(Q5HS)) {
-				if (Q46G(target, 0x05)) {
+				if (check_for_multi_component_in_range(target, 0x05)) {
 					systemMessage(user, "Cannot teleport to that spot.");
 					return(Q4OT);
 				}
@@ -68,10 +68,10 @@ function int Q4MM(obj user, loc there) {
 	there = Q4TC(user, there);
 	if (getZ(there) != (0x00 - 0x80)) {
 		int Q4NA;
-		loc user_loc = getLocation(user);
+		loc Q4VS = getLocation(user);
 		int Q5ZL = teleport(user, there);
 		if (Q5ZL) {
-			doLocAnimation(user_loc, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			doLocAnimation(Q4VS, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 			sfx(there, 0x01FE, 0x00);
 			Q5NC = 0x01;
@@ -79,6 +79,6 @@ function int Q4MM(obj user, loc there) {
 			bark(user, "I can't teleport there!");
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

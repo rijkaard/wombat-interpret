@@ -23,37 +23,37 @@ trigger use {
 	return(0x00);
 }
 
-function void Q5V4(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
-	loc Q5V8 = getLocation(Q5V7);
-	loc Q5BZ = Q5V8;
-	int Q5GS;
-	obj Q68I;
+function void setup_spinning_wheel_animation(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
+	loc wheel_location = getLocation(wheel_object);
+	loc current_location = wheel_location;
+	int original_wheel_type;
+	obj active_wheel_object;
 	int Q5BP;
-	int Q5V9 = getObjType(Q5V7);
-	switch(Q5V9) {
+	int wheel_type_id = getObjType(wheel_object);
+	switch(wheel_type_id) {
 	case 0x1015
-		Q5GS = 0x1015;
-		Q68I = Q5V7;
-		setType(Q68I, 0x1016);
+		original_wheel_type = 0x1015;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x1016);
 		break;
 	case 0x1019
-		Q5GS = 0x1019;
-		Q68I = Q5V7;
-		setType(Q68I, 0x101A);
+		original_wheel_type = 0x1019;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101A);
 		break;
 	case 0x101C
-		Q5GS = 0x101C;
-		Q68I = Q5V7;
-		setType(Q68I, 0x101D);
+		original_wheel_type = 0x101C;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101D);
 		break;
 	}
-	setObjVar(Q68I, "SOURCE", this);
-	setObjVar(Q68I, "CREATE_THIS", Q5BX);
-	setObjVar(Q68I, "HUE", Q5UA);
-	setObjVar(Q68I, "USER", user);
-	setObjVar(Q68I, "ORIGINAL_TYPE", Q5GS);
-	setObjVar(Q68I, "SPINVALUE", Q5V6);
-	callback(Q68I, 0x05, 0x20);
+	setObjVar(active_wheel_object, "SOURCE", this);
+	setObjVar(active_wheel_object, "CREATE_THIS", script_name);
+	setObjVar(active_wheel_object, "HUE", hue_color);
+	setObjVar(active_wheel_object, "USER", user);
+	setObjVar(active_wheel_object, "ORIGINAL_TYPE", original_wheel_type);
+	setObjVar(active_wheel_object, "SPINVALUE", spin_value);
+	callback(active_wheel_object, 0x05, 0x20);
 	return();
 }
 
@@ -112,7 +112,7 @@ trigger targetobj {
 			removeObjVar(this, "inUse");
 		}
 		transferResources(usedon, this, Q5V6, "cloth");
-		Q5V4(user, usedon, Q5V5, Q5V6, Q5UA);
+		setup_spinning_wheel_animation(user, usedon, Q5V5, Q5V6, Q5UA);
 		break;
 	case 0x1016
 	case 0x101A

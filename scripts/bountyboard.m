@@ -2,14 +2,14 @@ inherits globals;
 
 member list Q4GP;
 
-function void Q5M4() {
+function void register_board_with_master() {
 	list args;
 	multiMessageToLoc(getMasterObjLoc(0x00), "registerBoard", args);
 	return();
 }
 
 trigger callback(0x2F) {
-	Q5M4();
+	register_board_with_master();
 	return(0x01);
 }
 
@@ -25,7 +25,7 @@ trigger objectloaded {
 }
 
 trigger creation {
-	Q5M4();
+	register_board_with_master();
 	return(0x01);
 }
 
@@ -60,12 +60,12 @@ trigger message("setBounty") {
 	return(0x01);
 }
 
-function string Q4RW(int Q4XG) {
-	if (!Q4XG) {
+function string get_hair_color_description(int Q4XG) {
+	if (!hair_hue_offset) {
 		return("");
 	}
-	Q4XG = Q4XG - 0x044C;
-	switch(Q4XG) {
+	hair_hue_offset = hair_hue_offset - 0x044C;
+	switch(hair_hue_offset) {
 	case 0x00
 		return("indeterminate color");
 		break;
@@ -156,58 +156,58 @@ function string Q4RW(int Q4XG) {
 	return("outlandishly colored");
 }
 
-function string Q4RX(int Q65M) {
-	string Q5Y4;
-	switch(Q65M) {
+function string get_hair_description_from_type(int Q65M) {
+	string selected_bounty_text;
+	switch(item_type_id) {
 	case 0x2049
-		Q5Y4 = "hair in two pigtails";
+		selected_bounty_text = "hair in two pigtails";
 		break;
 	case 0x2047
-		Q5Y4 = "curly hair";
+		selected_bounty_text = "curly hair";
 		break;
 	case 0x2046
-		Q5Y4 = "hair tied in buns";
+		selected_bounty_text = "hair tied in buns";
 		break;
 	case 0x204A
-		Q5Y4 = "shaved head and topknot";
+		selected_bounty_text = "shaved head and topknot";
 		break;
 	case 0x203C
-		Q5Y4 = "hair worn long";
+		selected_bounty_text = "hair worn long";
 		break;
 	case 0x2044
-		Q5Y4 = "a mohawk hairstyle";
+		selected_bounty_text = "a mohawk hairstyle";
 		break;
 	case 0x203D
-		Q5Y4 = "hair tied back";
+		selected_bounty_text = "hair tied back";
 		break;
 	case 0x2045
-		Q5Y4 = "pageboy hair";
+		selected_bounty_text = "pageboy hair";
 		break;
 	case 0x2048
-		Q5Y4 = "receding hairline";
+		selected_bounty_text = "receding hairline";
 		break;
 	case 0x203B
-		Q5Y4 = "hair worn short";
+		selected_bounty_text = "hair worn short";
 		break;
 	default
-		Q5Y4 = "bald";
+		selected_bounty_text = "bald";
 		break;
 	}
-	return(Q5Y4);
+	return(selected_bounty_text);
 }
 
-function string Q4SU(int Q4XG) {
-	string Q5Y4;
-	Q4XG = Q4XG - 0x03E8;
-	Q4XG = Q4XG - 0x8000;
-	switch(Q4XG) {
+function string get_skin_color_description(int Q4XG) {
+	string selected_bounty_text;
+	hair_hue_offset = hair_hue_offset - 0x03E8;
+	hair_hue_offset = hair_hue_offset - 0x8000;
+	switch(hair_hue_offset) {
 	case 0x0F
 	case 0x16
 	case 0x1D
 	case 0x1E
 	case 0x24
 	case 0x25
-		Q5Y4 = "pale";
+		selected_bounty_text = "pale";
 		break;
 	case 0x08
 	case 0x09
@@ -221,7 +221,7 @@ function string Q4SU(int Q4XG) {
 	case 0x11
 	case 0x12
 	case 0x2E
-		Q5Y4 = "fair";
+		selected_bounty_text = "fair";
 		break;
 	case 0x0A
 	case 0x0B
@@ -233,7 +233,7 @@ function string Q4SU(int Q4XG) {
 	case 0x27
 	case 0x28
 	case 0x2F
-		Q5Y4 = "tanned";
+		selected_bounty_text = "tanned";
 		break;
 	case 0x03
 	case 0x04
@@ -244,7 +244,7 @@ function string Q4SU(int Q4XG) {
 	case 0x2A
 	case 0x30
 	case 0x38
-		Q5Y4 = "copper";
+		selected_bounty_text = "copper";
 		break;
 	case 0x06
 	case 0x07
@@ -261,46 +261,46 @@ function string Q4SU(int Q4XG) {
 	case 0x31
 	case 0x32
 	case 0x39
-		Q5Y4 = "dark";
+		selected_bounty_text = "dark";
 		break;
 	case 0x33
 	case 0x34
 	case 0x35
-		Q5Y4 = "yellow";
+		selected_bounty_text = "yellow";
 		break;
 	default
-		Q5Y4 = "deathly";
+		selected_bounty_text = "deathly";
 		break;
 	}
-	return(Q5Y4);
+	return(selected_bounty_text);
 }
 
-function string Q4RY(int murderCount) {
-	list Q5Y8 = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
-	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
-	return(Q5Y4);
+function string get_murder_threat_description(int murderCount) {
+	list bounty_announcement_list = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
+	return(selected_bounty_text);
 }
 
-function string Q4J2(int bounty) {
-	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
-	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
-	return(Q5Y4);
+function string get_random_bounty_header_phrase(int bounty) {
+	list bounty_announcement_list = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
+	return(selected_bounty_text);
 }
 
-function obj Q5K6(obj Q47Z, obj Q521) {
-	obj Q58D;
+function obj find_bounty_for_killer(obj Q47Z, obj Q521) {
+	obj current_item_in_contents;
 	obj killer;
-	obj Q4QI;
-	list Q4E4;
-	getContents(Q4E4, Q47Z);
-	int Q55T = numInList(Q4E4);
-	for (int i = 0x00; i < Q55T; i++) {
-		Q58D = Q4E4[i];
-		if (getObjType(Q58D) == 0x0EB0) {
-			if (hasObjVar(Q58D, "killer")) {
-				killer = getObjVar(Q58D, "killer");
-				if (killer == Q521) {
-					return(Q58D);
+	obj unused_variable;
+	list container_contents_list;
+	getContents(container_contents_list, container_object);
+	int contents_item_count = numInList(container_contents_list);
+	for (int i = 0x00; i < contents_item_count; i++) {
+		current_item_in_contents = container_contents_list[i];
+		if (getObjType(current_item_in_contents) == 0x0EB0) {
+			if (hasObjVar(current_item_in_contents, "killer")) {
+				killer = getObjVar(current_item_in_contents, "killer");
+				if (killer == killer_object) {
+					return(current_item_in_contents);
 				}
 			}
 		}
@@ -321,7 +321,7 @@ function void postKillerToBB(list args) {
 		int Q4UT = oprlist(args[0x03], 0x02);
 		int Q4UR = oprlist(args[0x03], 0x03);
 		int Q5TN = oprlist(args[0x03], 0x04);
-		obj Q58D = Q5K6(this, killer);
+		obj Q58D = find_bounty_for_killer(this, killer);
 		if (Q58D == NULL()) {
 			Q58D = createNoResObjectIn(0x0EB0, this);
 		}
@@ -369,13 +369,13 @@ function void postKillerToBB(list args) {
 			Q4W6 = "his";
 			Q4VJ = "he";
 		}
-		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + get_murder_threat_description(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + get_random_bounty_header_phrase(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
 		appendToList(postText, "  A description:");
 		if (Q4UR) {
-			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+			appendToList(postText, "    - " + get_hair_color_description(Q4UR) + " hair");
 		}
-		appendToList(postText, "    - " + Q4RX(Q4UT));
-		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+		appendToList(postText, "    - " + get_hair_description_from_type(Q4UT));
+		appendToList(postText, "    - " + get_skin_color_description(Q5TN) + " skin");
 		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
 		appendToList(postText, "head, and give it to a guard");
 		appendToList(postText, "to claim your reward.");

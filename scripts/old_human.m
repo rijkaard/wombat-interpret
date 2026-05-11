@@ -2,7 +2,7 @@ inherits human_funcs;
 
 forward int Q4CE(string );
 
-forward int Q506(obj );
+forward int check_nearby_scavenge_targets(obj );
 
 forward void Q4M5(obj );
 
@@ -55,7 +55,7 @@ trigger speech("*") {
 		}
 		return(0x01);
 	}
-	if (Q4BO(this)) {
+	if (get_current_target_count(this)) {
 		bark(this, "I am too busy fighting to deal with thee!");
 		return(0x00);
 	}
@@ -65,7 +65,7 @@ trigger speech("*") {
 			debugMessage("Internal recognition keyword called.");
 		}
 		replyTo(this, speaker, "@InternalRecognition");
-		Q4J9(this);
+		start_conversation_pause(this);
 	}
 	if (!Q4M7(this, speaker, arg)) {
 		return(0x00);
@@ -90,9 +90,9 @@ trigger speech("*") {
 			bark(this, "Responding now.");
 		}
 		replyTo(this, speaker, arg);
-		Q4J9(this);
+		start_conversation_pause(this);
 	}
-	Q45D(this, speaker);
+	add_to_recent_memory(this, speaker);
 	return(0x00);
 }
 
@@ -100,7 +100,7 @@ trigger enterrange(0x01) {
 	if (hasObjVar(this, "StandingOnMe")) {
 		return(0x01);
 	}
-	if (!Q50K(this, target)) {
+	if (!can_see_player_target(this, target)) {
 		return(0x01);
 	}
 	setObjVar(this, "StandingOnMe", target);
@@ -123,7 +123,7 @@ trigger leaverange(0x01) {
 }
 
 trigger callback(0x0A) {
-	if (Q4BO(this)) {
+	if (get_current_target_count(this)) {
 		return(0x00);
 	}
 	if (!hasObjVar(this, "StandingOnMe")) {
@@ -131,9 +131,9 @@ trigger callback(0x0A) {
 	}
 	obj Q4UN = getObjVar(this, "StandingOnMe");
 	loc Q61E = getLocation(Q4UN);
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	removeObjVar(this, "StandingOnMe");
-	if (getDistanceInTiles(user_loc, Q61E) < 0x02) {
+	if (getDistanceInTiles(Q4VS, Q61E) < 0x02) {
 		if (0x00) {
 			bark(this, "You're standing too close, go away.");
 		}
@@ -161,10 +161,10 @@ trigger creation {
 	return(0x01);
 }
 
-function int Q506(obj this) {
-	list Q5XE;
-	getObjectsInRange(Q5XE, getLocation(this), 0x0A);
-	if (numInList(Q5XE) == 0x00) {
+function int check_nearby_scavenge_targets(obj this) {
+	list static_objects_list;
+	getObjectsInRange(static_objects_list, getLocation(this), 0x0A);
+	if (numInList(static_objects_list) == 0x00) {
 		if (0x00) {
 			debugMessage("Nothing nearby to scavenge.");
 		}
@@ -175,7 +175,7 @@ function int Q506(obj this) {
 
 trigger callback(0x0B) {
 	callback(this, 0x3C, 0x0B);
-	if (!Q506(this)) {
+	if (!check_nearby_scavenge_targets(this)) {
 		return(0x01);
 	}
 	Q4M5(this);
@@ -187,7 +187,7 @@ function void Q4M5(obj this) {
 	getObjectsInRange(Q5XE, getLocation(this), 0x0A);
 	int Q60R = random(0x00, numInList(Q5XE) - 0x01);
 	obj Q61K = Q5XE[Q60R];
-	if (!Q5W3(this, Q61K)) {
+	if (!check_static_objects_at_location(this, Q61K)) {
 		return();
 	}
 	if (getWeight(Q61K) > 0x14) {
@@ -196,7 +196,7 @@ function void Q4M5(obj this) {
 		}
 		return();
 	}
-	if (Q4Z8(this, Q61K)) {
+	if (is_object_in_guard_list(this, Q61K)) {
 		return();
 	}
 	if (getObjType(Q61K) == 0x00) {
@@ -223,7 +223,7 @@ trigger pathfound(0x08) {
 	}
 	loc there = getLocation(Q5OI);
 	int Q4ON = getDirectionInternal(getLocation(this), there);
-	Q4J3(this, Q4ON);
+	face_and_animate_action(this, Q4ON);
 	if (giveItem(this, Q5OI) == NULL()) {
 		int bar = putObjContainer(Q5OI, this);
 	}
@@ -232,14 +232,14 @@ trigger pathfound(0x08) {
 }
 
 trigger leaverange(0x05) {
-	if (Q50K(this, target)) {
-		Q45D(this, target);
+	if (can_see_player_target(this, target)) {
+		add_to_recent_memory(this, target);
 	}
 	return(0x01);
 }
 
 trigger enterrange(0x0A) {
-	if (!Q50K(this, target)) {
+	if (!can_see_player_target(this, target)) {
 		return(0x01);
 	}
 	if (0x00) {
@@ -250,7 +250,7 @@ trigger enterrange(0x0A) {
 }
 
 trigger 0x012C enterrange(0x05) {
-	if (!Q50K(this, target)) {
+	if (!can_see_player_target(this, target)) {
 		return(0x01);
 	}
 	if (!isFacingPerson(this, target)) {
@@ -264,15 +264,15 @@ trigger 0x012C enterrange(0x05) {
 		if (getNotoriety(target) > 0x5A) {
 			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				Q4M4(this, Q602);
+				face_and_cast_action(this, Q602);
 			} else {
-				Q4J3(this, Q602);
+				face_and_animate_action(this, Q602);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
-		Q4J9(this);
+		start_conversation_pause(this);
 	}
-	if (!Q5W3(this, this)) {
+	if (!check_static_objects_at_location(this, this)) {
 		return(0x01);
 	}
 	if (hasObjVar(this, "myJobLocation")) {
@@ -283,7 +283,7 @@ trigger 0x012C enterrange(0x05) {
 	}
 	if (isShopkeeper(this)) {
 		replyTo(this, target, "@InternalGreeting");
-		Q4J9(this);
+		start_conversation_pause(this);
 	}
 	return(0x01)}
 
@@ -392,7 +392,7 @@ function int Q5TJ(obj this, obj speaker, string arg) {
 		}
 		string Q60K = Q56X[random(0x00, 0x04)];
 		bark(this, Q60K);
-		Q4J9(this);
+		start_conversation_pause(this);
 		list Q5TC;
 		string Q59Z = "I can teach thee of ";
 		if (0x00) {
@@ -412,7 +412,7 @@ function int Q5TJ(obj this, obj speaker, string arg) {
 		}
 		if (numInList(Q5TC) == 0x00) {
 			bark(this, "Alas, I cannot teach thee anything.");
-			Q4J9(this);
+			start_conversation_pause(this);
 			return(0x00);
 		}
 		for (Q65G = 0x00; Q65G < numInList(Q5TC); Q65G++) {
@@ -1020,25 +1020,25 @@ function int Q5TJ(obj this, obj speaker, string arg) {
 			bark(this, Q60Z);
 		}
 		bark(this, "'Tis not something I can teach thee of.");
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
 	if (getSkillLevel(this, Q5TI) < getSkillLevel(speaker, Q5TI)) {
 		bark(this, "I cannot teach thee, for thou knowest more than I!");
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
-	int gold_amount_str = (getSkillLevel(this, Q5TI) - getSkillLevel(speaker, Q5TI));
-	if (gold_amount_str < 0x01) {
+	int Q463 = (getSkillLevel(this, Q5TI) - getSkillLevel(speaker, Q5TI));
+	if (Q463 < 0x01) {
 		bark(this, "I cannot teach thee, for thou knowest all I can teach!");
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
-	gold_amount_str = gold_amount_str * 0x0A;
-	string Q5ZZ = gold_amount_str;
+	Q463 = Q463 * 0x0A;
+	string Q5ZZ = Q463;
 	string Q44N = "I can teach thee, for a fee. For " + Q5ZZ + " gold coins, I can teach thee all I know. For less, I shall teach thee less.";
 	bark(this, Q44N);
-	Q4J9(this);
+	start_conversation_pause(this);
 	setObjVar(this, "trainerSkillToTeach", Q5TI);
 	setObjVar(speaker, "trainingSkillToLearn", Q5TI);
 	return(0x00);
@@ -1101,7 +1101,7 @@ function int Q5LX(obj this, obj speaker, string arg) {
 		string Q4W7 = getName(speaker);
 		if (Q60L != Q4W7) {
 			replyTo(this, Q5B5[Q518], "@InternalNameRecognition");
-			Q4J9(this);
+			start_conversation_pause(this);
 			if (0x00) {
 				debugMessage("doing Convo Pause");
 			}
@@ -1173,7 +1173,7 @@ function int Q5VF(obj this, obj speaker, string arg) {
 		}
 		setObjVar(this, "CurrentNeedString", bar);
 		replyTo(this, speaker, "@InternalNeedResponse");
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
 	return(0x01);
@@ -1317,7 +1317,7 @@ function int Q4C4(obj this, obj speaker, string arg) {
 		}
 		Q613 = "It is " + Q57B + " " + Q4WP + ".";
 		bark(this, Q613);
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
 	return(0x01);
@@ -1766,8 +1766,8 @@ function int Q4TP(obj this, obj speaker, string arg) {
 	}
 	string Q601;
 	loc Q5ZU;
-	loc user_loc = getLocation(this);
-	Q4QI = findClosestArea(Q601, Q5ZU, Q5QL, user_loc, Q4TS);
+	loc Q4VS = getLocation(this);
+	Q4QI = findClosestArea(Q601, Q5ZU, Q5QL, Q4VS, Q4TS);
 	if (Q601 == "") {
 		if (Q4QT == "") {
 			if (Q5J5 == 0x00) {
@@ -1788,13 +1788,13 @@ function int Q4TP(obj this, obj speaker, string arg) {
 	}
 	string Q5N7 = "Thou seekest " + Q618 + Q601 + "?";
 	bark(this, Q5N7);
-	Q4J9(this);
+	start_conversation_pause(this);
 	if (!Q4QI) {
 		bark(this, "I know not where to find that.");
 		return(0x00);
 	}
-	string Q602 = getDirection(user_loc, Q5ZU);
-	string Q603 = getDistance(user_loc, Q5ZU);
+	string Q602 = getDirection(Q4VS, Q5ZU);
+	string Q603 = getDistance(Q4VS, Q5ZU);
 	Q5N7 = "'Tis " + Q603 + " " + Q602 + " from here.";
 	if (Q603 == "right here") {
 		Q5N7 = "But 'tis " + Q603 + "! Look thee " + Q602 + ".";
@@ -1873,7 +1873,7 @@ trigger convofunc("Attack") {
 }
 
 trigger convofunc("getHint") {
-	setConvoRet(Q4TQ(this, talker));
+	setConvoRet(generate_rumor_message(this, talker));
 	return(0x00);
 }
 
@@ -1881,9 +1881,9 @@ function int Q4M7(obj this, obj speaker, string arg) {
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	loc there = getLocation(speaker);
-	if (getDistanceInTiles(user_loc, there) > 0x03) {
+	if (getDistanceInTiles(Q4VS, there) > 0x03) {
 		return(0x01);
 	}
 	list Q51Z;
@@ -1939,12 +1939,12 @@ function int Q4M7(obj this, obj speaker, string arg) {
 		}
 		if (!Q4QI) {
 			bark(this, "I am sorry, I do not have my wares here with me. Mayhap if thou didst catch me in my shop.");
-			Q4J9(this);
+			start_conversation_pause(this);
 			return(0x00);
 		}
 	} else {
 		bark(this, "Alas, I have no shop! I cannot do business with thee.");
-		Q4J9(this);
+		start_conversation_pause(this);
 		return(0x00);
 	}
 	int guildMember = 0xFF;
@@ -1957,11 +1957,11 @@ function int Q4M7(obj this, obj speaker, string arg) {
 	}
 	if (Q5SW == guildMember) {
 		bark(this, "As thou'rt of my same guild, I shall discount my wares to thee.");
-		Q4J9(this);
+		start_conversation_pause(this);
 	}
 	shopKeeperOpenBusiness(this, speaker);
 	setObjVar(this, "wasAskedBuy", 0x01);
-	Q4J9(this);
+	start_conversation_pause(this);
 	return(0x01);
 }
 
@@ -2016,7 +2016,7 @@ function int Q4CE(string Q46R) {
 		}
 	}
 	if (Q4QM) {
-		Q4J9(this);
+		start_conversation_pause(this);
 		obj Q611 = Q61X[0x00];
 		string Q58D = getHeShe(Q611) + " is " + getDirection(getLocation(this), getLocation(Q611)) + ".";
 		bark(this, Q58D);
@@ -2054,10 +2054,10 @@ trigger give {
 				if (0x00) {
 					bark(this, "And we agree on what to learn.");
 				}
-				int gold_amount_str;
-				int Q51L = getResource(gold_amount_str, givenobj, "gold", 0x03, 0x02);
+				int Q463;
+				int Q51L = getResource(Q463, givenobj, "gold", 0x03, 0x02);
 				if (0x00) {
-					string Q50R = gold_amount_str;
+					string Q50R = Q463;
 					bark(this, Q50R);
 					if (!Q51L) {
 						bark(this, "Failed to get gold resource on item.");
@@ -2067,26 +2067,26 @@ trigger give {
 					bark(this, "I require gold in payment!");
 					return(0x00);
 				}
-				if (gold_amount_str < 0x0A) {
+				if (Q463 < 0x0A) {
 					bark(this, "'Tis but a pittance! I require 10 gold at a minimum.");
 					return(0x00);
 				}
-				gold_amount_str = gold_amount_str / 0x0A;
-				if (gold_amount_str > 0x00) {
+				Q463 = Q463 / 0x0A;
+				if (Q463 > 0x00) {
 					if (0x00) {
 						bark(this, "And I was paid.");
 					}
-					if (gold_amount_str > getSkillLevel(this, Q5TI)) {
+					if (Q463 > getSkillLevel(this, Q5TI)) {
 						if (0x00) {
 							bark(this, "Overpaid, even.");
 						}
-						gold_amount_str = getSkillLevel(this, Q5TI) - getSkillLevel(giver, Q5TI);
+						Q463 = getSkillLevel(this, Q5TI) - getSkillLevel(giver, Q5TI);
 					}
-					addSkillLevel(giver, Q5TI, gold_amount_str);
+					addSkillLevel(giver, Q5TI, Q463);
 					bark(this, "Let me show thee something of how this is done.");
-					Q4J9(this);
+					start_conversation_pause(this);
 					if ((isShopkeeper(this)) && (getObjType(givenobj) == 0x0EED)) {
-						int Q5B1 = depositIntoBank(this, givenobj, gold_amount_str);
+						int Q5B1 = depositIntoBank(this, givenobj, Q463);
 					} else {
 						if (!putObjContainer(givenobj, this)) {
 							if (teleport(givenobj, getLocation(this))) {
@@ -2155,7 +2155,7 @@ trigger give {
 		string Q58D;
 		Q58D = "Thou art giving me " + Q60X + "?";
 		bark(this, Q58D);
-		Q4J9(this);
+		start_conversation_pause(this);
 		obj Q60Y;
 		int Q5ZP;
 		int Q4NA;
@@ -2170,7 +2170,7 @@ trigger give {
 				}
 				bark(this, Q44P);
 			}
-			Q4J9(this);
+			start_conversation_pause(this);
 			if (0x00) {
 				bark(this, "Accepting item.");
 			}
@@ -2276,7 +2276,7 @@ trigger give {
 			setDesireLevel(this, 0xC8);
 			if (Q60Y == NULL()) {
 				bark(this, "I thank thee.");
-				bark(this, Q4TQ(this, giver));
+				bark(this, generate_rumor_message(this, giver));
 				intRet(0x01);
 				return(0x00);
 			}
@@ -2305,7 +2305,7 @@ trigger give {
 		bark(this, "Thy hands are full, so here 'tis, on the ground.");
 		i = teleport(givenobj, getLocation(giver));
 	}
-	Q4J9(this);
+	start_conversation_pause(this);
 	return(0x00);
 }
 

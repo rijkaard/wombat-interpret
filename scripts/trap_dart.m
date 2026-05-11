@@ -7,7 +7,7 @@ trigger creation {
 }
 
 trigger message("removeTrap") {
-	Q4DB();
+	clear_trap_vars();
 	detachScript(this, "trap_dart");
 	return(0x00);
 }
@@ -15,7 +15,7 @@ trigger message("removeTrap") {
 trigger message("triggerTrap") {
 	obj user;
 	user = args[0x00];
-	if (Q4YA(user, this) > 0x00) {
+	if (get_is_locked(user, this) > 0x00) {
 		return(0x01);
 	}
 	barkTo(this, user, "A dart imbeds itself into your flesh.");
@@ -25,7 +25,7 @@ trigger message("triggerTrap") {
 	}
 	int damage = random(0x05, 0x0F) * Q52T;
 	doDamage(this, user, damage);
-	Q4DB();
+	clear_trap_vars();
 	detachScript(this, "trap_dart");
 	return(0x01);
 }

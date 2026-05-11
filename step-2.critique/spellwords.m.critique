@@ -1,0 +1,8 @@
+{
+  "script": "spellwords.m",
+  "commentary": "",
+  "renames": {
+    "spellwords.Q41A": { "verdict": "accept" },
+    "spellwords.Q441": { "verdict": "accept" }
+  }
+}

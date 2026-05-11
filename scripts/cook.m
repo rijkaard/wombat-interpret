@@ -8,69 +8,69 @@ function void Q4E9(obj user, obj Q66M, int Q4QY) {
 	return();
 }
 
-function int Q4Z2(int Q66P) {
-	int Q4PD = 0x00;
-	switch(Q66P) {
+function int is_cooking_ingredient(int Q66P) {
+	int ingredient_valid = 0x00;
+	switch(item_type_id) {
 	case 0x0DE9
 	case 0x0FAC
 	case 0x0FB1
 	case 0x19AA
 	case 0x19BB
-		Q4PD = 0x01;
+		ingredient_valid = 0x01;
 		break;
 	}
-	if ((Q66P >= 0x0461) && (Q66P <= 0x0466)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0461) && (item_type_id <= 0x0466)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x046A) && (Q66P <= 0x046F)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x046A) && (item_type_id <= 0x046F)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0475) && (Q66P <= 0x0480)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0475) && (item_type_id <= 0x0480)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x092B) && (Q66P <= 0x0933)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x092B) && (item_type_id <= 0x0933)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0937) && (Q66P <= 0x0942)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0937) && (item_type_id <= 0x0942)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0945) && (Q66P <= 0x0950)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0945) && (item_type_id <= 0x0950)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0953) && (Q66P <= 0x095E)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0953) && (item_type_id <= 0x095E)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0961) && (Q66P <= 0x096C)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0961) && (item_type_id <= 0x096C)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x0DE3) && (Q66P <= 0x0DE8)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x0DE3) && (item_type_id <= 0x0DE8)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x12EE) && (Q66P <= 0x134D)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x12EE) && (item_type_id <= 0x134D)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x197A) && (Q66P <= 0x19A9)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x197A) && (item_type_id <= 0x19A9)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x19AB) && (Q66P <= 0x19B6)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x19AB) && (item_type_id <= 0x19B6)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x1A19) && (Q66P <= 0x1A74)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x1A19) && (item_type_id <= 0x1A74)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x5D7E) && (Q66P <= 0x5D93)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x5D7E) && (item_type_id <= 0x5D93)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x343B) && (Q66P <= 0x346C)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x343B) && (item_type_id <= 0x346C)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x3547) && (Q66P <= 0x354C)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x3547) && (item_type_id <= 0x354C)) {
+		ingredient_valid = 0x01;
 	}
-	if ((Q66P >= 0x398C) && (Q66P <= 0x399F)) {
-		Q4PD = 0x01;
+	if ((item_type_id >= 0x398C) && (item_type_id <= 0x399F)) {
+		ingredient_valid = 0x01;
 	}
-	return(Q4PD);
+	return(ingredient_valid);
 }
 
 function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
@@ -79,7 +79,7 @@ function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
 		return();
 	}
 	int Q66P = getObjType(Q66M);
-	if (Q4Z2(Q66P)) {
+	if (is_cooking_ingredient(Q66P)) {
 		if (!testSkill(user, 0x0D)) {
 			systemMessage(user, "You burn the food to a crisp! It's ruined.");
 			destroyOne(this);

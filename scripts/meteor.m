@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = Q4BB(this, args);
+	obj user = extract_user_from_container(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	Q5RD(user, this);
-	Q4WN(user, this, 0x02);
+	super_target_location(user, this, 0x02);
 	return(0x00);
 }
 
@@ -36,7 +36,7 @@ trigger targetloc {
 	if (Q4LT(user, place, this)) {
 		Q4LA(user, place);
 	} else {
-		Q4RD(user);
+		display_spell_fizzle_effect(user);
 	}
 	return(0x00);
 }

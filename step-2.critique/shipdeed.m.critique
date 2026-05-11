@@ -1,0 +1,15 @@
+{
+  "script": "shipdeed.m",
+  "commentary": "Q5AO is the newly created ship object, not the deed — 'deed_object' is a misidentification; also Q5AB and Q55T can be tightened.",
+  "renames": {
+    "shipdeed.Q5SF": { "verdict": "accept" },
+    "shipdeed.Q5SF:Q4H5": { "verdict": "accept" },
+    "shipdeed.Q5SF:Q5AO": { "verdict": "suggest", "suggestion": "ship_obj", "reason": "Q5AO is the result of Q5SD() (the newly placed ship multi), not the deed; calling it 'deed_object' is wrong." },
+    "shipdeed.Q5SF:Q51X": { "verdict": "accept" },
+    "shipdeed.Q5SF:Q51W": { "verdict": "accept" },
+    "shipdeed.Q5SF:Q47G": { "verdict": "accept" },
+    "shipdeed.Q5SF:Q5AB": { "verdict": "suggest", "suggestion": "ship_door", "reason": "The list iterated is 'myhousedoors' on a ship, so 'house_door_object' imports misleading house context; 'ship_door' is accurate and concise." },
+    "shipdeed.Q5SF:Q55T": { "verdict": "suggest", "suggestion": "door_count", "reason": "The value is numInList of the doors unlock list, not a generic contents count." },
+    "shipdeed.Q5SF:Q4EJ": { "verdict": "accept" }
+  }
+}

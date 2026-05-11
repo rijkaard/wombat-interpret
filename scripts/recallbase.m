@@ -4,7 +4,7 @@ member loc Q5G6;
 
 member obj caster;
 
-function int Q43T(obj user, obj usedon) {
+function int validate_recall_target(obj user, obj usedon) {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -25,7 +25,7 @@ function int Q43T(obj user, obj usedon) {
 
 function int Q4LY(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q43T(user, usedon)) {
+	if (validate_recall_target(user, usedon)) {
 		loc Q55E = getObjVar(usedon, "markLoc");
 		Q5G6 = getLocation(user);
 		caster = user;
@@ -35,15 +35,15 @@ function int Q4LY(obj user, obj usedon) {
 			systemMessage(caster, "Thou art too encumbered to move.");
 			Q4OU = 0x01;
 		}
-		if (!Q4OU && (!Q50M(Q5G6) || !Q50L(Q55E))) {
+		if (!Q4OU && (!is_teleport_source_allowed(Q5G6) || !is_teleport_destination_allowed(Q55E))) {
 			systemMessage(caster, "You can not teleport into that area.");
 			Q4OU = 0x01;
 		}
 		if (!Q4OU) {
-			Q4MN(user, Q55E);
+			trigger_teleport_object(user, Q55E);
 			Q5NC = 0x01;
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

@@ -1,0 +1,16 @@
+{
+  "script": "remincognito.m",
+  "commentary": "",
+  "renames": {
+    "remincognito.Q448": { "verdict": "accept" },
+    "remincognito.Q448:Q5TM": { "verdict": "accept" },
+    "remincognito.Q448:Q4UT": { "verdict": "accept" },
+    "remincognito.Q448:Q4UQ": { "verdict": "accept" },
+    "remincognito.Q448:Q4US": { "verdict": "accept" },
+    "remincognito.Q448:Q4EL": { "verdict": "suggest", "suggestion": "equip_result", "reason": "The variable is unused after assignment so the verbose hair-specific prefix adds noise; a generic equip_result is sufficient." },
+    "remincognito.Q448:Q4OQ": { "verdict": "accept" },
+    "remincognito.Q448:Q4OO": { "verdict": "accept" },
+    "remincognito.Q448:Q4OP": { "verdict": "accept" },
+    "remincognito.Q448:Q4EM": { "verdict": "suggest", "suggestion": "facial_equip_result", "reason": "Mirrors the suggested equip_result pattern for the hair slot; the full facial_hair_equip_result is redundant given the adjacent facial_hair_item already provides context." }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "script": "loadreag.m",
+  "commentary": "Reagent locals are inconsistently suffixed: some append _reagent, some _herb, two have neither; all should drop the redundant suffix and use the plain reagent name.",
+  "renames": {
+    "loadreag.Q4KH": { "verdict": "accept" },
+    "loadreag.Q4KH:Q5LF": { "verdict": "suggest", "suggestion": "garlic", "reason": "Short-lived loop local; the _reagent suffix is redundant noise when the name already identifies the item." },
+    "loadreag.Q4KH:Q5LG": { "verdict": "suggest", "suggestion": "ginseng", "reason": "Same as garlic: _reagent suffix adds no information." },
+    "loadreag.Q4KH:Q5LH": { "verdict": "accept" },
+    "loadreag.Q4KH:Q5LI": { "verdict": "suggest", "suggestion": "nightshade", "reason": "Nightshade is not specifically an herb in UO terminology and _herb is inconsistent with sibling names." },
+    "loadreag.Q4KH:Q5LJ": { "verdict": "suggest", "suggestion": "blood_moss", "reason": "Blood moss is not classified as an herb; _herb suffix is inaccurate and inconsistent." },
+    "loadreag.Q4KH:Q5LK": { "verdict": "suggest", "suggestion": "black_pearl", "reason": "The _reagent suffix is redundant; other accepted names (mandrake_root, sulfurous_ash) carry no such suffix." },
+    "loadreag.Q4KH:Q5LL": { "verdict": "accept" },
+    "loadreag.Q4KH:Q5LM": { "verdict": "suggest", "suggestion": "spider_silk", "reason": "The _reagent suffix is redundant and inconsistent with mandrake_root and sulfurous_ash." }
+  }
+}

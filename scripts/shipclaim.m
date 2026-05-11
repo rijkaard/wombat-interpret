@@ -38,7 +38,7 @@ trigger targetloc {
 		Q5NC = canMultiExistAt(Q5AO, place, Q43W);
 	}
 	if (Q5NC <= 0x00) {
-		string Q58D = Q592(Q5NG, "ship", "water");
+		string Q58D = format_placement_error_message(Q5NG, "ship", "water");
 		barkTo(user, user, Q58D);
 		return(0x01);
 	}
@@ -54,7 +54,7 @@ trigger use {
 	} else {
 		Q5SR = getObjVar(this, "myshiptype");
 	}
-	int multi = Q5SS(Q5SR, 0x00);
+	int multi = calculate_multi_index(Q5SR, 0x00);
 	barkTo(user, user, "Where do you wish to place the ship?");
 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
 	return(0x00);
@@ -67,7 +67,7 @@ trigger creation {
 	} else {
 		Q5AU = getObjVar(this, "myshiptype");
 	}
-	setObjVar(this, "mybasevalue", Q5S0(Q5AU));
+	setObjVar(this, "mybasevalue", calculate_component_cost(Q5AU));
 	setObjVar(this, "fakeCont", 0x01);
 	return(0x01);
 }

@@ -42,18 +42,18 @@ function int Q43D(obj user, obj usedon) {
 function int Q4KT(obj user, obj usedon) {
 	int Q5NC = 0x00;
 	if (Q43D(user, usedon)) {
-		loc user_loc = getLocation(user);
-		if (Q50L(user_loc)) {
+		loc Q4VS = getLocation(user);
+		if (is_teleport_destination_allowed(Q4VS)) {
 			Q5NC = 0x01;
-			setObjVar(usedon, "markLoc", user_loc);
+			setObjVar(usedon, "markLoc", Q4VS);
 			list Q5DR;
 			message(usedon, "marked", Q5DR);
 			doLocAnimation(getLocation(usedon), 0x3779, 0x0A, 0x0F, 0x00, 0x00);
-			sfx(user_loc, 0x01FA, 0x00);
+			sfx(Q4VS, 0x01FA, 0x00);
 		} else {
 			systemMessage(user, "Thy spell doth not appear to work...");
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

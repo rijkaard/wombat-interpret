@@ -1,0 +1,7 @@
+{
+  "script": "convo.m",
+  "commentary": "",
+  "renames": {
+    "convo.Q4E7": { "verdict": "accept" }
+  }
+}

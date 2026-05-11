@@ -16,7 +16,7 @@ trigger use {
 	if (isInContainer(this)) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	int newType;
 	obj Q5BL;
 	int Q62A = getObjType(this);
@@ -33,7 +33,7 @@ trigger use {
 			}
 		}
 		int bedroll = getObjType(this);
-		sfx(user_loc, 0x57, 0x00);
+		sfx(Q4VS, 0x57, 0x00);
 		if (bedroll == 0x0A55) {
 			if (random(0x01, 0x02) == 0x01) {
 				newType = 0x0A58;
@@ -53,12 +53,12 @@ trigger use {
 	case 0x0A57
 	case 0x0A58
 	case 0x0A59
-		sfx(user_loc, 0x57, 0x00);
+		sfx(Q4VS, 0x57, 0x00);
 		if (random(0x01, 0x02) == 0x01) {
-			Q5BL = createNoResObjectAt(0x0A55, user_loc);
+			Q5BL = createNoResObjectAt(0x0A55, Q4VS);
 			attachScript(Q5BL, "2645");
 		} else {
-			Q5BL = createNoResObjectAt(0x0A56, user_loc);
+			Q5BL = createNoResObjectAt(0x0A56, Q4VS);
 			attachScript(Q5BL, "2646");
 		}
 		deleteObject(this);

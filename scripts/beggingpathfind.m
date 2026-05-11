@@ -42,8 +42,8 @@ function void resolve_begging(obj beggar, obj victim) {
 		return();
 	}
 	string bark_message = "Here, have ");
-	string gold_amount_str = gold_amount;
-	concat(bark_message, gold_amount_str);
+	string Q463 = gold_amount;
+	concat(bark_message, Q463);
 	concat(bark_message, " gold coin");
 	if (gold_amount > 0x01) {
 		concat(bark_message, "s.");

@@ -1,0 +1,15 @@
+{
+  "script": "key.m",
+  "commentary": "Two locals have names that don't match their actual use: the loop counter in assign_key_to_container is not an elevation value, and the topmost-container check variable is not a hint subject.",
+  "renames": {
+    "key.Q4CC": { "verdict": "accept" },
+    "key.Q4CD": { "verdict": "accept" },
+    "key.Q4CC:Q45K": { "verdict": "accept" },
+    "key.Q4CC:Q5TP": { "verdict": "accept" },
+    "key.Q4CC:Q65V": { "verdict": "accept" },
+    "key.Q4CC:Q669": { "verdict": "accept" },
+    "key.Q4CC:Q6A0": { "verdict": "suggest", "suggestion": "i", "reason": "This is a plain loop index into the unlocked container list; naming it 'elevation_value' is wrong and confusing." },
+    "key.Q4CC:Q65U": { "verdict": "accept" },
+    "key.Q4CD:Q4WD": { "verdict": "suggest", "suggestion": "topmost_container", "reason": "The variable holds the result of getTopmostContainer(it) compared against user; 'hint_subject_object' does not describe its purpose." }
+  }
+}

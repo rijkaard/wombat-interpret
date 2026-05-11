@@ -51,43 +51,43 @@ member int Q68M;
 }
 
 trigger objectloaded {
-	int num = Q5MA(guardList);
+	int num = deduplicate_list(guardList);
 	return(0x01);
 }
 
-function void Q4UH(obj Q4UI, obj Q607) {
-	if (!isValid(Q4UI)) {
+function void add_guard_protection(obj Q4UI, obj Q607) {
+	if (!isValid(protected_object)) {
 		return();
 	}
-	if (isInContainer(Q4UI)) {
-		bark(Q4UI, "This is in a container and cannot be guarded.");
+	if (isInContainer(protected_object)) {
+		bark(protected_object, "This is in a container and cannot be guarded.");
 		return();
 	}
-	list Q517;
-	if (!isInList(guardList, Q4UI)) {
-		appendToList(guardList, Q4UI);
+	list existing_guards_list;
+	if (!isInList(guardList, protected_object)) {
+		appendToList(guardList, protected_object);
 	}
-	attachScript(Q4UI, "guarded");
-	if (hasObjVar(Q4UI, "myGuards")) {
-		getObjListVar(Q517, Q4UI, "myGuards");
+	attachScript(protected_object, "guarded");
+	if (hasObjVar(protected_object, "myGuards")) {
+		getObjListVar(existing_guards_list, protected_object, "myGuards");
 	}
-	if (!isInList(Q517, Q607)) {
-		appendToList(Q517, Q607);
+	if (!isInList(existing_guards_list, guard_character)) {
+		appendToList(existing_guards_list, guard_character);
 	}
-	setObjVar(Q4UI, "myGuards", Q517);
+	setObjVar(protected_object, "myGuards", existing_guards_list);
 	if (0x00) {
-		bark(Q4UI, "I am now guarded.");
+		bark(protected_object, "I am now guarded.");
 	}
 	return;
 }
 
-function void Q5WC(obj Q4IO) {
-	detachScript(Q4IO, "guarded");
-	while (isInList(guardList, Q4IO)) {
+function void remove_guard_protection(obj Q4IO) {
+	detachScript(guarded_object, "guarded");
+	while (isInList(guardList, guarded_object)) {
 		if (0x00) {
-			bark(Q4IO, "I am not guarded anymore.");
+			bark(guarded_object, "I am not guarded anymore.");
 		}
-		removeSpecificItem(guardList, Q4IO);
+		removeSpecificItem(guardList, guarded_object);
 	}
 	return;
 }
@@ -170,9 +170,9 @@ trigger callback(0x52) {
 		Q4YQ = 0x01;
 		break;
 	case 0x03
-		Q5WC(sender);
+		remove_guard_protection(sender);
 		stopFollowing(this);
-		Q4UH(corpse, this);
+		add_guard_protection(corpse, this);
 		if (0x00) {
 			bark(this, "My guarded mobile died, so I am guarding its corpse!");
 		}
@@ -265,7 +265,7 @@ trigger pathnotfound(0x02) {
 function void Q4UG(loc Q5IM, obj this) {
 	walkTo(this, Q5IM, 0x03);
 	obj Q5BR = createNoResObjectAt(0x01, Q5IM);
-	Q4UH(Q5BR, this);
+	add_guard_protection(Q5BR, this);
 	return;
 }
 
@@ -297,7 +297,7 @@ function void Q5WB(loc Q5IM) {
 	if (!Q4QI) {
 		return;
 	}
-	Q5WC(Q5FX);
+	remove_guard_protection(Q5FX);
 	deleteObject(Q5FX);
 	return;
 }
@@ -305,7 +305,7 @@ function void Q5WB(loc Q5IM) {
 function void Q66D() {
 	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
 		if (!isValid(guardList[Q4BA])) {
-			Q5WC(guardList[Q4BA]);
+			remove_guard_protection(guardList[Q4BA]);
 		}
 	}
 	return;
@@ -323,7 +323,7 @@ function void Q66H(obj this) {
 		int Q4IL = getDistanceInTiles(getLocation(this), Q5VD);
 		if (Q4IL > myPatrolDistance) {
 			if (!isMobile(Q4UJ)) {
-				Q5WC(Q4UJ);
+				remove_guard_protection(Q4UJ);
 			}
 			Q45I = 0x00;
 		}
@@ -369,9 +369,9 @@ trigger callback(0x17) {
 	return(0x01);
 }
 
-function int Q4ZW(obj Q5HY) {
-	int Q5SZ = getObjVar(Q5HY, "continuePatrol");
-	if (Q5SZ == 0x01) {
+function int should_continue_patrol(obj Q5HY) {
+	int patrol_continue_flag = getObjVar(target_player, "continuePatrol");
+	if (patrol_continue_flag == 0x01) {
 		return(0x01);
 	}
 	return(0x00);
@@ -423,7 +423,7 @@ function void Q4DG(obj this) {
 	obj Q612;
 	for (int i = 0x00; i < numInList(guardList); i++) {
 		Q612 = guardList[i];
-		Q5WC(Q612);
+		remove_guard_protection(Q612);
 	}
 	return();
 }

@@ -1,0 +1,16 @@
+{
+  "script": "fillcontainerwithfurniture.m",
+  "commentary": "",
+  "renames": {
+    "fillcontainerwithfurniture.Q4JX": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q4E2": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q56F": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q5E7": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q55X": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q4E5": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q5JX": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q60E": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q5DB": { "verdict": "accept" },
+    "fillcontainerwithfurniture.Q4JX:Q53L": { "verdict": "accept" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "script": "bspiritai.m",
+  "commentary": "remove_artifact_by_type is misleading — the parameter selects which list to operate on (active vs candidate), not which artifact type to remove; the type filtered (0x0336) is always the same.",
+  "renames": {
+    "bspiritai.Q4DH": { "verdict": "suggest", "suggestion": "remove_artifact_by_mode", "reason": "The parameter controls which list (active or candidate) is used, not which type to remove — the removed type is always the same hardcoded value." },
+    "bspiritai.Q4BQ": { "verdict": "accept" },
+    "bspiritai.Q4DH:Q68Q": { "verdict": "accept" },
+    "bspiritai.Q4DH:Q629": { "verdict": "accept" },
+    "bspiritai.Q4DH:Q61S": { "verdict": "accept" },
+    "bspiritai.Q4BQ:Q629": { "verdict": "accept" },
+    "bspiritai.Q4BQ:Q4XM": { "verdict": "accept" }
+  }
+}

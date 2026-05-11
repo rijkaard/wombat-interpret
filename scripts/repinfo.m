@@ -9,47 +9,47 @@ trigger use {
 	return(0x00);
 }
 
-function void Q5KN(obj user, obj target, string Q539) {
-	if (!hasObjVar(target, Q539)) {
+function void display_object_list_var(obj user, obj target, string Q539) {
+	if (!hasObjVar(target, var_name_list)) {
 		return();
 	}
-	string Q58D = Q539 + ": ";
-	list Q5FC;
-	getObjListVar(Q5FC, target, Q539);
-	for (int i = 0x00; i < numInList(Q5FC); i++) {
-		obj Q4G3 = Q5FC[i];
-		if (!isValid(Q5FC[i])) {
-			concat(Q58D, "(" + objtoint(Q4G3) + "), ");
+	string current_item_in_contents = var_name_list + ": ";
+	list object_list;
+	getObjListVar(object_list, target, var_name_list);
+	for (int i = 0x00; i < numInList(object_list); i++) {
+		obj location_coordinate = object_list[i];
+		if (!isValid(object_list[i])) {
+			concat(current_item_in_contents, "(" + objtoint(location_coordinate) + "), ");
 		} else {
-			concat(Q58D, getName(Q4G3) + ", ");
+			concat(current_item_in_contents, getName(location_coordinate) + ", ");
 		}
 	}
-	systemMessage(user, Q58D);
+	systemMessage(user, current_item_in_contents);
 	return();
 }
 
-function void Q5KL(obj user, obj target, string Q676) {
-	if (!hasObjVar(target, Q676)) {
+function void display_integer_var(obj user, obj target, string Q676) {
+	if (!hasObjVar(target, var_name)) {
 		return();
 	}
-	string Q58D = Q676 + ": ";
-	int val = getObjVar(target, Q676);
-	systemMessage(user, Q58D + val);
+	string current_item_in_contents = var_name + ": ";
+	int val = getObjVar(target, var_name);
+	systemMessage(user, current_item_in_contents + val);
 	return();
 }
 
-function void Q5KM(obj user, obj target, string Q676) {
-	if (!hasObjVar(target, Q676)) {
+function void display_object_var(obj user, obj target, string Q676) {
+	if (!hasObjVar(target, var_name)) {
 		return();
 	}
-	string Q58D = Q676 + ": ";
-	obj Q4G3 = getObjVar(target, Q676);
-	if (!isValid(Q4G3)) {
-		concat(Q58D, "(" + objtoint(Q4G3) + "), ");
+	string current_item_in_contents = var_name + ": ";
+	obj location_coordinate = getObjVar(target, var_name);
+	if (!isValid(location_coordinate)) {
+		concat(current_item_in_contents, "(" + objtoint(location_coordinate) + "), ");
 	} else {
-		concat(Q58D, getName(Q4G3) + ", ");
+		concat(current_item_in_contents, getName(location_coordinate) + ", ");
 	}
-	systemMessage(user, Q58D);
+	systemMessage(user, current_item_in_contents);
 	return();
 }
 
@@ -63,12 +63,12 @@ trigger targetobj {
 		return(0x00);
 	}
 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
-	Q5KN(user, usedon, "aggressionVictimList");
-	Q5KN(user, usedon, "lawfullyDamaged");
-	Q5KN(user, usedon, "canReportIdList");
-	Q5KN(user, usedon, "crimeVictimList");
-	Q5KL(user, usedon, "murderCount");
-	Q5KL(user, usedon, "criminal");
-	Q5KM(user, usedon, "controller");
+	display_object_list_var(user, usedon, "aggressionVictimList");
+	display_object_list_var(user, usedon, "lawfullyDamaged");
+	display_object_list_var(user, usedon, "canReportIdList");
+	display_object_list_var(user, usedon, "crimeVictimList");
+	display_integer_var(user, usedon, "murderCount");
+	display_integer_var(user, usedon, "criminal");
+	display_object_var(user, usedon, "controller");
 	return(0x00);
 }

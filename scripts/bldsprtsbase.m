@@ -13,7 +13,7 @@ function obj Q553(loc location, obj Q5UY, obj caster) {
 		setObjVar(spirit, "summonDifficulty", 0x01F4);
 		callback(spirit, 0x78, 0x08);
 		if (!getCompileFlag(0x01)) {
-			Q5UL(spirit, location, 0x02, 0x00);
+			report_crime_at_location(spirit, location, 0x02, 0x00);
 		}
 		int Q4XF = doNPCHandleStates(spirit);
 	}
@@ -23,8 +23,8 @@ function obj Q553(loc location, obj Q5UY, obj caster) {
 function int Q4IZ(obj user, loc place) {
 	int Q5NC = 0x00;
 	int damage;
-	loc user_loc = getLocation(user);
-	faceHere(user, getDirectionInternal(user_loc, place));
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
 	list Q5FG;
 	getObjectsAt(Q5FG, place);
 	if (numInList(Q5FG) == 0x00) {
@@ -32,7 +32,7 @@ function int Q4IZ(obj user, loc place) {
 		Q57L = user;
 		Q4E1 = place;
 		if (!getCompileFlag(0x01)) {
-			Q5UL(user, place, 0x02, 0x00);
+			report_crime_at_location(user, place, 0x02, 0x00);
 		}
 		obj Q5VB = Q553(Q4E1, this, user);
 		if (isValid(Q5VB)) {
@@ -41,6 +41,6 @@ function int Q4IZ(obj user, loc place) {
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

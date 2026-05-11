@@ -1,0 +1,7 @@
+{
+  "script": "tame.m",
+  "commentary": "",
+  "renames": {
+    "tame.Q5LB": { "verdict": "accept" }
+  }
+}

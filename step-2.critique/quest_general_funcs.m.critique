@@ -1,0 +1,33 @@
+{
+  "script": "quest_general_funcs.m",
+  "commentary": "Several locals reuse a generic 'current_item_in_contents' name inappropriate to their context, and 'threat_message' / 'fetch_reason_text' appear in functions where they do not describe threats or fetch reasons.",
+  "renames": {
+    "quest_general_funcs.Q4BN": { "verdict": "accept" },
+    "quest_general_funcs.Q4LW": { "verdict": "accept" },
+    "quest_general_funcs.Q4RO": { "verdict": "accept" },
+    "quest_general_funcs.Q4RP": { "verdict": "accept" },
+    "quest_general_funcs.Q57S": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP": { "verdict": "accept" },
+    "quest_general_funcs.Q4C7": { "verdict": "accept" },
+    "quest_general_funcs.Q59D": { "verdict": "accept" },
+    "quest_general_funcs.Q4LW:Q58D": { "verdict": "suggest", "suggestion": "greeting_bark", "reason": "The variable holds the target's name with an exclamation mark for barking, not a generic content item." },
+    "quest_general_funcs.Q4RO:Q5K7": { "verdict": "accept" },
+    "quest_general_funcs.Q4RO:Q58D": { "verdict": "suggest", "suggestion": "greeting", "reason": "The variable accumulates the final greeting string returned by the function; 'current_item_in_contents' is a generic carry-over name that gives no context." },
+    "quest_general_funcs.Q4RO:Q5DI": { "verdict": "accept" },
+    "quest_general_funcs.Q4RP:Q5N7": { "verdict": "suggest", "suggestion": "reward_message", "reason": "The variable builds the NPC's payment offer text, not a threat; 'threat_message' is misleading here." },
+    "quest_general_funcs.Q4RP:Q4D4": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP:Q5B5": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP:Q4QI": { "verdict": "suggest", "suggestion": "item_name_matched", "reason": "The variable is a boolean flag set when the player's speech matches a word in the reward item's name, so 'unused_variable' is actively misleading." },
+    "quest_general_funcs.Q4CP:Q5N5": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP:Q58D": { "verdict": "suggest", "suggestion": "response", "reason": "The variable holds the NPC's refusal response string; 'current_item_in_contents' carries no meaning in this context." },
+    "quest_general_funcs.Q4CP:Q59W": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP:Q4HL": { "verdict": "accept" },
+    "quest_general_funcs.Q4CP:Q4WD": { "verdict": "accept" },
+    "quest_general_funcs.Q4C7:Q58D": { "verdict": "suggest", "suggestion": "response", "reason": "The variable accumulates the location-hint response string; 'current_item_in_contents' is generic and gives no context." },
+    "quest_general_funcs.Q4C7:Q4WD": { "verdict": "accept" },
+    "quest_general_funcs.Q4C7:Q65M": { "verdict": "accept" },
+    "quest_general_funcs.Q59D:Q59W": { "verdict": "suggest", "suggestion": "justification_text", "reason": "This variable builds the murder justification clause, not a fetch reason; 'fetch_reason_text' is a copy-paste from the fetch quest code." },
+    "quest_general_funcs.Q59D:Q5LW": { "verdict": "accept" },
+    "quest_general_funcs.Q59D:Q5Y9": { "verdict": "accept" }
+  }
+}

@@ -12,7 +12,7 @@ trigger lookedat {
 		Q45W(Q4GA);
 	}
 	string name;
-	name = Q4RB(this);
+	name = get_item_description(this);
 	if (hasObjVar(this, "beenIdentified")) {
 		if (Q4ZD(looker) > 0x00) {
 			string Q54S = getObjVar(this, "MagicItemName");
@@ -30,15 +30,15 @@ trigger lookedat {
 }
 
 trigger creation {
-	setObjVar(this, "lookAtText", Q4RB(this));
+	setObjVar(this, "lookAtText", get_item_description(this));
 	return(0x00);
 }
 
 function void Q45W(obj Q4GA) {
 	if (isInList(Q5HU, Q4GA)) {
-		for (int Q623 = 0x00; Q623 < numInList(Q5HU); Q623++) {
-			obj Q67B = Q5HU[Q623];
-			if (Q4GA == Q67B) {
+		for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
+			obj current_player = Q5HU[list_index];
+			if (Q4GA == current_player) {
 				return();
 			}
 		}
@@ -52,9 +52,9 @@ function void Q45W(obj Q4GA) {
 }
 
 function int Q4ZD(obj looker) {
-	for (int Q623 = 0x00; Q623 < numInList(Q5HU); Q623++) {
-		obj Q67B = Q5HU[Q623];
-		if (looker == Q67B) {
+	for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
+		obj current_player = Q5HU[list_index];
+		if (looker == current_player) {
 			return(0x01);
 		}
 	}

@@ -1,27 +1,27 @@
 inherits globals;
 
-function void Q434(obj Q61K, int delay_ticks, int Q65M) {
-	switch(Q65M) {
+function void apply_immunity_buff(obj Q61K, int Q4NC, int Q65M) {
+	switch(item_type_id) {
 	case 0x00
-		setObjVar(Q61K, "poisonImmunity", 0x01);
-		if (delay_ticks != 0x00) {
-			callback(Q61K, delay_ticks, 0x96)}
+		setObjVar(item_from_corpse, "poisonImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(item_from_corpse, Q4NC, 0x96)}
 		;
 		break;
 	case 0x01
-		setObjVar(Q61K, "coldImmunity", 0x01);
-		if (delay_ticks != 0x00) {
-			callback(Q61K, delay_ticks, 0x97)}
+		setObjVar(item_from_corpse, "coldImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(item_from_corpse, Q4NC, 0x97)}
 		;
 		break;
 	case 0x02
-		setObjVar(Q61K, "fireImmunity", 0x01);
-		if (delay_ticks != 0x00) {
-			callback(Q61K, delay_ticks, 0x98)}
+		setObjVar(item_from_corpse, "fireImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(item_from_corpse, Q4NC, 0x98)}
 		;
 		break;
 	default
-		bark(Q61K, "Invalid immunity type.");
+		bark(item_from_corpse, "Invalid immunity type.");
 		break;
 	}
 	return();

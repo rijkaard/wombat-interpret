@@ -1,0 +1,24 @@
+{
+  "script": "oracle.m",
+  "commentary": "Most renames are accurate; the key issue is that 'found_index' is used for two different string variables that hold keyword values, not indices, and 'target_message_keyword' is misleading in display_oracle_messages where no search is occurring.",
+  "renames": {
+    "oracle.Q5T0": { "verdict": "accept" },
+    "oracle.Q4PC": { "verdict": "accept" },
+    "oracle.Q4QL": { "verdict": "accept" },
+    "oracle.Q5GJ": { "verdict": "accept" },
+    "oracle.Q5T0:Q45T": { "verdict": "accept" },
+    "oracle.Q5T0:Q51K": { "verdict": "suggest", "suggestion": "message_keyword", "reason": "In display_oracle_messages this holds the keyword of the current record being displayed, not a search target, so 'target' is misleading." },
+    "oracle.Q5T0:Q663": { "verdict": "accept" },
+    "oracle.Q4PC:Q51K": { "verdict": "accept" },
+    "oracle.Q4PC:Q4Y2": { "verdict": "accept" },
+    "oracle.Q4PC:Q663": { "verdict": "accept" },
+    "oracle.Q4PC:Q55K": { "verdict": "suggest", "suggestion": "record_keyword", "reason": "This variable holds a string keyword extracted from the oracle record for comparison, not an index." },
+    "oracle.Q4QL:Q51K": { "verdict": "accept" },
+    "oracle.Q4QL:Q55K": { "verdict": "suggest", "suggestion": "input_keyword", "reason": "This holds a word from the input list w being matched against oracle keywords, not a 'found index'." },
+    "oracle.Q4QL:Q663": { "verdict": "accept" },
+    "oracle.Q4QL:Q518": { "verdict": "accept" },
+    "oracle.Q5GJ:Q4XT": { "verdict": "accept" },
+    "oracle.Q5GJ:Q663": { "verdict": "accept" },
+    "oracle.Q5GJ:Q65L": { "verdict": "accept" }
+  }
+}

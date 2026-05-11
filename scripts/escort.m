@@ -10,10 +10,10 @@ member string Q4O7;
 
 member int Q4DE;
 
-forward string Q4RI(string );
+forward string get_destination_display_name(string );
 
-function void Q4SF(int Q65M) {
-	switch(Q65M) {
+function void select_escort_dialogue(int Q65M) {
+	switch(item_type_id) {
 	default
 	case 0x00
 		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
@@ -53,8 +53,8 @@ function void Q5JV(obj this) {
 	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
 	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
 	list postText = Q636;
-	Q4SF(Q65M);
-	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", Q4RI(Q4O8) + ".", "    " + getName(this);
+	select_escort_dialogue(Q65M);
+	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", get_destination_display_name(Q4O8) + ".", "    " + getName(this);
 	string blah;
 	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
 		blah = Q48N[Q53X];
@@ -69,50 +69,50 @@ function void Q5JV(obj this) {
 	return();
 }
 
-function string Q4RI(string Q5NW) {
-	if (Q5NW == "city_yew") {
+function string get_destination_display_name(string Q5NW) {
+	if (location_code == "city_yew") {
 		return("the city of Yew");
 	}
-	if (Q5NW == "city_minoc") {
+	if (location_code == "city_minoc") {
 		return("the city of Minoc");
 	}
-	if (Q5NW == "city_vesper") {
+	if (location_code == "city_vesper") {
 		return("the city of Vesper");
 	}
-	if (Q5NW == "city_cove") {
+	if (location_code == "city_cove") {
 		return("the village of Cove");
 	}
-	if (Q5NW == "city_britain") {
+	if (location_code == "city_britain") {
 		return("the city of Britain");
 	}
-	if (Q5NW == "city_moonglow") {
+	if (location_code == "city_moonglow") {
 		return("the city of Moonglow");
 	}
-	if (Q5NW == "city_magincia") {
+	if (location_code == "city_magincia") {
 		return("the city of Magincia");
 	}
-	if (Q5NW == "city_ocllo") {
+	if (location_code == "city_ocllo") {
 		return("the island of Ocllo");
 	}
-	if (Q5NW == "city_skara") {
+	if (location_code == "city_skara") {
 		return("Skara Brae");
 	}
-	if (Q5NW == "city_trinsic") {
+	if (location_code == "city_trinsic") {
 		return("Trinsic");
 	}
-	if (Q5NW == "city_nujelm") {
+	if (location_code == "city_nujelm") {
 		return("Nujel'm");
 	}
-	if (Q5NW == "city_serphold") {
+	if (location_code == "city_serphold") {
 		return("Serpent's Hold");
 	}
-	if (Q5NW == "city_jhelom") {
+	if (location_code == "city_jhelom") {
 		return("the city of Jhelom");
 	}
-	if (Q5NW == "city_bucden") {
+	if (location_code == "city_bucden") {
 		return("Buccaneer's Den");
 	}
-	if (Q5NW == "dungn") {
+	if (location_code == "dungn") {
 		return("a dungeon");
 	}
 	return("somewhere");
@@ -145,7 +145,7 @@ trigger creation {
 		Q65M = random(0x00, 0x07);
 		setObjVar(this, "questEscortType", Q65M);
 	}
-	Q4O7 = Q4RI(Q4O8);
+	Q4O7 = get_destination_display_name(Q4O8);
 	switch(Q65M) {
 	default
 	case 0x00
@@ -167,7 +167,7 @@ trigger creation {
 
 trigger 0x64 enterrange(0x01) {
 	if (hasObjVar(this, "isWaitingForEscort")) {
-		bark(this, "I am waiting for my escort to " + Q4RI(Q4O8) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
+		bark(this, "I am waiting for my escort to " + get_destination_display_name(Q4O8) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
 	}
 	return(0x01)}
 
@@ -176,7 +176,7 @@ trigger speech("*") {
 		obj Q4O5 = getObjVar(this, "myEscort");
 		if (speaker == Q4O5) {
 			followNpc(this, speaker, 0x00);
-			string Q58D = "Lead on! Payment will be made when we arrive in " + Q4RI(Q4O8) + ".";
+			string Q58D = "Lead on! Payment will be made when we arrive in " + get_destination_display_name(Q4O8) + ".";
 			bark(this, Q58D);
 		}
 	}
@@ -203,7 +203,7 @@ trigger speech("I will take thee") {
 		obj Q58F = getObjVar(this, "myBoardPost");
 		deleteObject(Q58F);
 	}
-	string Q58D = "Lead on! Payment will be made when we arrive in " + Q4RI(Q4O8) + ".";
+	string Q58D = "Lead on! Payment will be made when we arrive in " + get_destination_display_name(Q4O8) + ".";
 	bark(this, Q58D);
 	removeObjVar(this, "isWaitingForEscort");
 	followNpc(this, speaker, 0x00);

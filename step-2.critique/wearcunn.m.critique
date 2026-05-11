@@ -1,0 +1,11 @@
+{
+  "script": "wearcunn.m",
+  "commentary": "Single-proposal batch for the Cunning enchantment script (INT +10 on equip); same naming issue as the other wear-enchantment scripts — the proposed name misuses 'remove' and drops 'enchantment'.",
+  "renames": {
+    "wearcunn.Q4HX": {
+      "verdict": "suggest",
+      "suggestion": "detach_enchantment_script",
+      "reason": "Engine vocabulary is 'detach' not 'remove', and 'enchantment' carries the semantically important qualifier that 'wear_script' discards."
+    }
+  }
+}

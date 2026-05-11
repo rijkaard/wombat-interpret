@@ -1,50 +1,50 @@
 inherits globals;
 
-function void Q448() {
+function void restore_original_appearance() {
 	if (hasObjVar(this, "origName")) {
 		string s = getObjVar(this, "origName");
 		removeObjVar(this, "origName");
 		setRealName(this, s);
 	}
 	if (hasObjVar(this, "origSkinColor")) {
-		int Q5TM = getObjVar(this, "origSkinColor");
+		int original_skin_color = getObjVar(this, "origSkinColor");
 		removeObjVar(this, "origSkinColor");
-		setPartialHue(this, Q5TM);
+		setPartialHue(this, original_skin_color);
 	}
 	if (hasObjVar(this, "origHairStyle")) {
-		int Q4UT = getObjVar(this, "origHairStyle");
+		int original_hair_style = getObjVar(this, "origHairStyle");
 		removeObjVar(this, "origHairStyle");
-		int Q4UQ = 0x00;
+		int original_hair_color = 0x00;
 		if (hasObjVar(this, "origHairColor")) {
-			Q4UQ = getObjVar(this, "origHairColor");
+			original_hair_color = getObjVar(this, "origHairColor");
 			removeObjVar(this, "origHairColor");
 		}
-		obj Q4US = getItemAtSlot(this, 0x0B);
-		if (Q4US != NULL()) {
-			deleteObject(Q4US);
+		obj hair_item = getItemAtSlot(this, 0x0B);
+		if (hair_item != NULL()) {
+			deleteObject(hair_item);
 		}
-		if (Q4UT) {
-			Q4US = createNoResObjectIn(Q4UT, this);
-			setHue(Q4US, Q4UQ);
-			int Q4EL = equipObj(Q4US, this, 0x0B);
+		if (original_hair_style) {
+			hair_item = createNoResObjectIn(original_hair_style, this);
+			setHue(hair_item, original_hair_color);
+			int hair_equip_result = equipObj(hair_item, this, 0x0B);
 		}
 	}
 	if (hasObjVar(this, "origFacialHairStyle")) {
-		int Q4OQ = getObjVar(this, "origFacialHairStyle");
+		int original_facial_hair_style = getObjVar(this, "origFacialHairStyle");
 		removeObjVar(this, "origFacialHairStyle");
-		int Q4OO = 0x00;
+		int original_facial_hair_color = 0x00;
 		if (hasObjVar(this, "origFacialHairColor")) {
-			Q4OO = getObjVar(this, "origFacialHairColor");
+			original_facial_hair_color = getObjVar(this, "origFacialHairColor");
 			removeObjVar(this, "origFacialHairColor");
 		}
-		obj Q4OP = getItemAtSlot(this, 0x10);
-		if (Q4OP != NULL()) {
-			deleteObject(Q4OP);
+		obj facial_hair_item = getItemAtSlot(this, 0x10);
+		if (facial_hair_item != NULL()) {
+			deleteObject(facial_hair_item);
 		}
-		if (Q4OQ) {
-			Q4OP = createNoResObjectIn(Q4OQ, this);
-			setHue(Q4OP, Q4OO);
-			int Q4EM = equipObj(Q4OP, this, 0x10);
+		if (original_facial_hair_style) {
+			facial_hair_item = createNoResObjectIn(original_facial_hair_style, this);
+			setHue(facial_hair_item, original_facial_hair_color);
+			int facial_hair_equip_result = equipObj(facial_hair_item, this, 0x10);
 		}
 	}
 	detachScript(this, "remincognito");
@@ -52,11 +52,11 @@ function void Q448() {
 }
 
 trigger callback(0x1D) {
-	Q448();
+	restore_original_appearance();
 	return(0x01);
 }
 
 trigger message("undoincognito") {
-	Q448();
+	restore_original_appearance();
 	return(0x01);
 }

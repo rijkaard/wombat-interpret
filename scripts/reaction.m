@@ -9,8 +9,8 @@ trigger washit {
 	if (isValid(attacker)) {
 		if (!isGuard(attacker)) {
 			loc there = getLocation(attacker);
-			loc user_loc = getLocation(this);
-			if (getDistanceInTiles(user_loc, there) <= 0x01) {
+			loc Q4VS = getLocation(this);
+			if (getDistanceInTiles(Q4VS, there) <= 0x01) {
 				int Q5HV = 0x0A + getSkillLevel(this, 0x19) / 0x04;
 				int Q474 = damamt * Q5HV / 0x64;
 				int Q5YD = damamt - Q474;

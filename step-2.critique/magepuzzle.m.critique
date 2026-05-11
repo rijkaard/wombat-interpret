@@ -1,0 +1,7 @@
+{
+  "script": "magepuzzle.m",
+  "commentary": "Only one rename proposed; the script has many unnamed members and functions (Q5JJ, Q5JK, Q5HH–Q5HK, Q4WE–Q4WH, Q4KD, Q5GF, Q4EP) that are not covered.",
+  "renames": {
+    "magepuzzle.Q4KD:Q514": { "verdict": "accept" }
+  }
+}

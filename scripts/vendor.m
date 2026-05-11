@@ -1,18 +1,18 @@
-forward void Q4LE();
+forward void check_status_message();
 
 inherits globals;
 
-function void Q4LE() {
+function void check_status_message() {
 	list args;
 	message(getBackpack(this), "checkStatus", args);
 	return();
 }
 
-function obj Q4SD() {
+function obj get_owner() {
 	return(getObjVar(this, "owner"));
 }
 
-function void Q4CG(obj owner) {
+function void update_owner_murder_count(obj owner) {
 	if (isMurderer(owner)) {
 		int ownerMurderCount = 0x00;
 		if (hasObjVar(this, "ownerMurderCount")) {
@@ -53,10 +53,10 @@ trigger creation {
 	}
 	attachScript(getBackpack(this), "vended");
 	if (hasObjVar(this, "owner")) {
-		bark(this, "Greetings " + getName(Q4SD()) + ", I am " + getName(this) + " and will be working for you.");
-		Q4CG(Q4SD());
+		bark(this, "Greetings " + getName(get_owner()) + ", I am " + getName(this) + " and will be working for you.");
+		update_owner_murder_count(get_owner());
 	}
-	Q4LE();
+	check_status_message();
 	return(0x00);
 }
 
@@ -67,7 +67,7 @@ trigger use {
 	if (!hasObjVar(this, "owner")) {
 		setObjVar(this, "owner", user);
 		bark(this, "I am now working for " + getName(user) + ".");
-		Q4CG(user);
+		update_owner_murder_count(user);
 	}
 	barkTo(this, user, "Take a look at my goods.");
 	int given_item = openContainer(user, getBackpack(this));
@@ -75,11 +75,11 @@ trigger use {
 }
 
 trigger give {
-	if (giver != Q4SD()) {
+	if (giver != get_owner()) {
 		barkTo(this, giver, "I can only accept items from the shop owner.");
 		return(0x00);
 	}
-	Q4CG(giver);
+	update_owner_murder_count(giver);
 	if (getObjType(givenobj) == 0x0EED) {
 		int quantity = getQuantity(givenobj);
 		deleteObject(givenobj);
@@ -99,8 +99,8 @@ trigger give {
 }
 
 function void Q5VS(obj speaker) {
-	if (speaker == Q4SD()) {
-		Q4CG(speaker);
+	if (speaker == get_owner()) {
+		update_owner_murder_count(speaker);
 		barkTo(this, speaker, "You own this shop, just take what you want.");
 		return();
 	}
@@ -109,44 +109,44 @@ function void Q5VS(obj speaker) {
 	return();
 }
 
-function obj Q64F(obj user, obj owner, int Q63R) {
+function obj withdraw_gold_for_user(obj user, obj owner, int Q63R) {
 	list goldOwnerList;
 	list goldQuantityList;
 	getObjListVar(goldOwnerList, this, "goldOwnerList");
 	getObjListVar(goldQuantityList, this, "goldQuantityList");
-	obj Q5BT = NULL();
+	obj transferred_gold_object = NULL();
 	for (int i = 0x00; 0x01; i++) {
 		if (i >= numInList(goldOwnerList)) {
-			return(Q5BT);
+			return(transferred_gold_object);
 		}
-		obj Q4FL = goldOwnerList[i];
-		if (owner == Q4FL) {
-			int Q5EB = goldQuantityList[i];
-			if (Q5EB > Q63R) {
-				setItem(goldQuantityList, Q5EB - Q63R, i);
-				Q5EB = Q63R;
+		obj current_owner = goldOwnerList[i];
+		if (owner == current_owner) {
+			int owner_gold_amount = goldQuantityList[i];
+			if (owner_gold_amount > cumulative_raw_skills) {
+				setItem(goldQuantityList, owner_gold_amount - cumulative_raw_skills, i);
+				owner_gold_amount = cumulative_raw_skills;
 			} else {
 				removeItem(goldOwnerList, i);
 				removeItem(goldQuantityList, i);
 			}
 			obj gold = containsObjType(this, 0x0EED);
 			if (gold != NULL()) {
-				int Q63T = getQuantity(gold);
-				if (Q5EB > Q63T) {
-					debugMessage("Tried to transfer " + Q5EB + " gold from vendor with only " + Q63T + " gold.");
-					Q5EB = Q63T;
+				int available_gold_quantity = getQuantity(gold);
+				if (owner_gold_amount > available_gold_quantity) {
+					debugMessage("Tried to transfer " + owner_gold_amount + " gold from vendor with only " + available_gold_quantity + " gold.");
+					owner_gold_amount = available_gold_quantity;
 					clearList(goldOwnerList);
 					clearList(goldQuantityList);
 				}
-				Q5BT = createNoResObjectIn(0x0EED, getBackpack(user));
-				transferGeneric(Q5BT, gold, Q5EB);
+				transferred_gold_object = createNoResObjectIn(0x0EED, getBackpack(user));
+				transferGeneric(transferred_gold_object, gold, owner_gold_amount);
 				break;
 			}
 		}
 	}
 	setObjVar(this, "goldOwnerList", goldOwnerList);
 	setObjVar(this, "goldQuantityList", goldQuantityList);
-	return(Q5BT);
+	return(transferred_gold_object);
 }
 
 function void Q4DP(obj user) {
@@ -155,7 +155,7 @@ function void Q4DP(obj user) {
 		barkTo(this, user, "You are overloaded already.");
 		return();
 	}
-	obj gold = Q64F(user, user, Q4TX);
+	obj gold = withdraw_gold_for_user(user, user, Q4TX);
 	if (gold == NULL()) {
 		barkTo(this, user, "I am holding no gold for you.");
 		return();
@@ -208,8 +208,8 @@ trigger objaccess(0x05) {
 	if (isEditing(user)) {
 		return(0x00);
 	}
-	if (user == Q4SD()) {
-		Q4CG(user);
+	if (user == get_owner()) {
+		update_owner_murder_count(user);
 		return(0x00);
 	}
 	barkTo(this, user, "If you'd like to purchase an item, just say so.");
@@ -220,8 +220,8 @@ trigger objaccess(0x07) {
 	if (isEditing(user)) {
 		return(0x00);
 	}
-	if (user == Q4SD()) {
-		Q4CG(user);
+	if (user == get_owner()) {
+		update_owner_murder_count(user);
 		return(0x00);
 	}
 	barkTo(this, user, "I can only accept items from the shop owner.");
@@ -271,13 +271,13 @@ function int Q4SP() {
 	return(Q5MH);
 }
 
-function int Q4RQ(obj owner) {
+function int get_gold_quantity_for_owner(obj owner) {
 	list goldOwnerList;
 	getObjListVar(goldOwnerList, this, "goldOwnerList");
 	int quantity = 0x00;
 	for (int i = 0x00; i < numInList(goldOwnerList); i++) {
-		obj Q4FL = goldOwnerList[i];
-		if (owner == Q4FL) {
+		obj current_owner = goldOwnerList[i];
+		if (owner == current_owner) {
 			list goldQuantityList;
 			getObjListVar(goldQuantityList, this, "goldQuantityList");
 			quantity = goldQuantityList[i];
@@ -289,13 +289,13 @@ function int Q4RQ(obj owner) {
 
 function void Q5MO(obj user) {
 	if (!isEditing(user)) {
-		if (Q4SD() != user) {
+		if (get_owner() != user) {
 			barkTo(this, user, "Why would you care?  You don't run this shop.");
 			return();
 		}
 	}
-	Q4CG(user);
-	int quantity = Q4RQ(user);
+	update_owner_murder_count(user);
+	int quantity = get_gold_quantity_for_owner(user);
 	int myAccount = getObjVar(this, "myAccount");
 	barkTo(this, user, "I am holding " + quantity + " gold for you.");
 	int Q5MH = Q4SP();
@@ -311,7 +311,7 @@ function void Q5MO(obj user) {
 	return();
 }
 
-function void Q4DB() {
+function void kill_vendor_on_death() {
 	bark(this, "I regret nothing!");
 	list args;
 	message(getBackpack(this), "cleanup", args);
@@ -326,13 +326,13 @@ function int Q5HG() {
 	int myAccount = getObjVar(this, "myAccount");
 	myAccount = myAccount - Q5SX;
 	if (myAccount < 0x00) {
-		obj gold = Q64F(this, Q4SD(), 0x00 - myAccount);
+		obj gold = withdraw_gold_for_user(this, get_owner(), 0x00 - myAccount);
 		if (gold != NULL()) {
 			myAccount = myAccount + getQuantity(gold);
 			deleteObject(gold);
 		}
 		if (myAccount < 0x00) {
-			Q4DB();
+			kill_vendor_on_death();
 			return(0x00);
 		}
 	}
@@ -471,12 +471,12 @@ trigger callback(0x81) {
 	if (getCreationLoc(this) != getLocation(this)) {
 		int given_item = teleport(this, getCreationLoc(this));
 	}
-	Q4LE();
+	check_status_message();
 	return(0x01);
 }
 
 trigger message("housedecay") {
-	Q4DB();
+	kill_vendor_on_death();
 	return(0x01);
 }
 

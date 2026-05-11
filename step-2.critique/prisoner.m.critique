@@ -1,0 +1,17 @@
+{
+  "script": "prisoner.m",
+  "commentary": "The locals Q5KU and Q636 are named identically across three functions even though they hold semantically different data in each; Q636 named `callback_name` in all three is particularly wrong since it holds a random string value, not a callback name.",
+  "renames": {
+    "prisoner.Q4SG": { "verdict": "accept" },
+    "prisoner.Q4TB": { "verdict": "accept" },
+    "prisoner.Q4TD": { "verdict": "accept" },
+    "prisoner.Q4RI": { "verdict": "accept" },
+    "prisoner.Q4SG:Q5KU": { "verdict": "accept" },
+    "prisoner.Q4SG:Q636": { "verdict": "suggest", "suggestion": "chosen_plea", "reason": "The variable holds a randomly selected plea string, not a callback name." },
+    "prisoner.Q4TB:Q5KU": { "verdict": "suggest", "suggestion": "exclamation_options", "reason": "The list contains danger exclamations, not kidnapping pleas, so the name is copied incorrectly from Q4SG." },
+    "prisoner.Q4TB:Q636": { "verdict": "suggest", "suggestion": "chosen_exclamation", "reason": "The variable holds a randomly selected exclamation string, not a callback name." },
+    "prisoner.Q4TD:Q5KU": { "verdict": "suggest", "suggestion": "adjective_options", "reason": "The list contains negative adjectives, not kidnapping pleas, so the name is copied incorrectly from Q4SG." },
+    "prisoner.Q4TD:Q636": { "verdict": "suggest", "suggestion": "chosen_adjective", "reason": "The variable holds a randomly selected adjective string, not a callback name." },
+    "prisoner.Q4RI:Q5NW": { "verdict": "accept" }
+  }
+}

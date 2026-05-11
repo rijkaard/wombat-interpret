@@ -1,0 +1,18 @@
+{
+  "script": "find",
+  "commentary": "The function name and parameter name are too verbose; the local 'message_queue_count' is semantically wrong — it tracks matched objects, not queued messages; 'container_obj' is misleading because it suggests a UO inventory container rather than an iterable candidate.",
+  "renames": {
+    "find.Q4P7": { "verdict": "suggest", "suggestion": "filter_objects", "reason": "'by_criteria' is implicit in any filter function and adds noise without meaning." },
+    "find.Q4P7:Q57R": { "verdict": "suggest", "suggestion": "objects_to_filter", "reason": "The trailing '_list' is redundant since the declared type already conveys it." },
+    "find.Q4P7:Q5T8": { "verdict": "suggest", "suggestion": "match_count", "reason": "This variable tracks the number of matched objects, not anything related to a message queue." },
+    "find.Q4P7:Q5VU": { "verdict": "accept" },
+    "find.Q4P7:Q5OM": { "verdict": "accept" },
+    "find.Q4P7:Q57Q": { "verdict": "suggest", "suggestion": "candidate", "reason": "'container_obj' implies a UO inventory container, but this is just an iterable element being tested against criteria." },
+    "find.Q4P7:Q5ZB": { "verdict": "accept" },
+    "find.Q4P7:Q5FA": { "verdict": "accept" },
+    "find.Q4P7:Q578": { "verdict": "accept" },
+    "find.Q4P7:Q568": { "verdict": "accept" },
+    "find.Q4P7:Q5F9": { "verdict": "accept" },
+    "find.Q4P7:Q4OW": { "verdict": "accept" }
+  }
+}

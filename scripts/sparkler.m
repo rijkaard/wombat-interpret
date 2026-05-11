@@ -12,12 +12,12 @@ trigger creation {
 	return(0x00);
 }
 
-function void Q52B() {
-	loc Q5U8 = getLocation(this);
-	changeLoc(Q5U8, 0x00, 0x00, 0x0A);
-	dest = Q5U8;
+function void fire_sparkler_missile() {
+	loc origin_location = getLocation(this);
+	changeLoc(origin_location, 0x00, 0x00, 0x0A);
+	dest = origin_location;
 	changeLoc(dest, random(0x00 - 0x02, 0x02), random(0x00 - 0x02, 0x02), 0x20);
-	doMissile_Loc2Loc(Q5U8, dest, 0x36E4, 0x05, 0x00, 0x00);
+	doMissile_Loc2Loc(origin_location, dest, 0x36E4, 0x05, 0x00, 0x00);
 	shortCallback(this, 0x03, 0x2F);
 	state = 0x01;
 	return();
@@ -27,7 +27,7 @@ trigger use {
 	if (state == 0x00) {
 		systemMessage(user, "You launch a firework!");
 		state = 0x01;
-		Q52B();
+		fire_sparkler_missile();
 		return(0x00);
 	}
 	systemMessage(user, "Wait until the one in the air has exploded first.");

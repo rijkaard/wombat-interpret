@@ -19,12 +19,12 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function void Q4HX(obj it) {
+function void detach_wear_enchantment_script(obj it) {
 	debugMessage("Error!  womfunc meant as pure virtual called!");
 	return();
 }
 
-function int Q53Z() {
+function int consume_charge() {
 	int charges = 0x00;
 	if (hasObjVar(this, "charges")) {
 		charges = getObjVar(this, "charges");
@@ -47,17 +47,17 @@ function void Q4MB(obj it, int add) {
 		da = 0x00 - Q4HZ;
 		Q4XL = 0x00 - Q4YI;
 	}
-	Q43H(it, 0x00, Q5O7);
-	Q43H(it, 0x01, da);
-	Q43H(it, 0x02, Q4XL);
+	modify_character_stat(it, 0x00, Q5O7);
+	modify_character_stat(it, 0x01, da);
+	modify_character_stat(it, 0x02, Q4XL);
 	return();
 }
 
 trigger equip {
-	if (Q53Z()) {
+	if (consume_charge()) {
 		Q4MB(equippedon, 0x01);
 	} else {
-		Q4HX(this);
+		detach_wear_enchantment_script(this);
 	}
 	return(0x01);
 }
@@ -70,9 +70,9 @@ trigger unequip {
 trigger time("min:*0") {
 	if (isEquipped(this)) {
 		obj it = containedBy(this);
-		if (!Q53Z()) {
+		if (!consume_charge()) {
 			Q4MB(it, 0x00);
-			Q4HX(this);
+			detach_wear_enchantment_script(this);
 		}
 	}
 	return(0x01);

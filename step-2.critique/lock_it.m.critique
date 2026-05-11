@@ -1,0 +1,9 @@
+{
+  "script": "lock_it.m",
+  "commentary": "Q53P has no proposed function-level rename despite being a distinct unnamed function; the param renames to crystal_obj are consistent with the codebase convention but obscure the semantic meaning.",
+  "renames": {
+    "lock_it.Q53O": { "verdict": "accept" },
+    "lock_it.Q53O:Q4XN": { "verdict": "suggest", "suggestion": "lock_target", "reason": "crystal_obj is a generic globals placeholder; this param is specifically the object whose lock level is being set, so a local name is clearer." },
+    "lock_it.Q53P:Q4XN": { "verdict": "suggest", "suggestion": "lock_target", "reason": "Same reasoning as Q53O: the param is the object receiving the lock state, not a generic crystal." }
+  }
+}

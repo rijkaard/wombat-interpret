@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int Q41S(int listindex, obj usedon) {
+function int check_resurrection_validity(int listindex, obj usedon) {
 	if (listindex == 0x00) {
 		return(0x00);
 	}
@@ -10,23 +10,23 @@ function int Q41S(int listindex, obj usedon) {
 	if ((!hasObjVar(usedon, "resurrectLocation")) || (!hasObjVar(usedon, "resurrectCaster"))) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(usedon);
+	loc Q4VS = getLocation(usedon);
 	loc there = getObjVar(usedon, "resurrectLocation");
 	obj caster = getObjVar(usedon, "resurrectCaster");
-	if (user_loc != there) {
+	if (Q4VS != there) {
 		systemMessage(usedon, "Thou hast wandered too far from the site of thy resurrection!");
 		return(0x00);
 	}
 	loc target = getLocation(usedon);
-	int Q4XW = getHeight(usedon);
-	if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+	int object_height = getHeight(usedon);
+	if (0x07 != canExistAt(target, object_height, 0x01)) {
 		systemMessage(usedon, "Thou can not be resurrected there!");
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function void Q43V(obj usedon) {
+function void clear_resurrect_data(obj usedon) {
 	removeObjVar(usedon, "resurrectLocation");
 	removeObjVar(usedon, "resurrectCaster");
 	removeObjVar(usedon, "resurrectType");
@@ -36,26 +36,26 @@ function void Q43V(obj usedon) {
 
 function void Q43U(obj usedon) {
 	setMobFlag(usedon, 0x02, 0x00);
-	Q43V(usedon);
+	clear_resurrect_data(usedon);
 	detachScript(usedon, "resmenu");
 	return();
 }
 
-function void Q4KW(obj usedon) {
+function void prompt_resurrection_choice(obj usedon) {
 	string desc = getObjVar(usedon, "resurrectDesc");
-	list Q59P;
-	appendToList(Q59P, 0x00);
-	appendToList(Q59P, "YES - You choose to try to come back to life now.");
-	appendToList(Q59P, 0x01);
-	appendToList(Q59P, "NO - You prefer to remain a ghost for now.");
-	selectType(usedon, this, 0x2D, desc, Q59P);
+	list report_menu_options;
+	appendToList(report_menu_options, 0x00);
+	appendToList(report_menu_options, "YES - You choose to try to come back to life now.");
+	appendToList(report_menu_options, 0x01);
+	appendToList(report_menu_options, "NO - You prefer to remain a ghost for now.");
+	selectType(usedon, this, 0x2D, desc, report_menu_options);
 	return();
 }
 
 trigger creation {
 	callback(this, 0xB4, 0x7E);
 	setMobFlag(this, 0x02, 0x01);
-	Q4KW(this);
+	prompt_resurrection_choice(this);
 	return(0x01);
 }
 
@@ -80,7 +80,7 @@ trigger callback(0x7E) {
 }
 
 trigger typeselected(0x2D) {
-	if (!Q41S(listindex, user)) {
+	if (!check_resurrection_validity(listindex, user)) {
 		Q43U(this);
 		return(0x01);
 	}

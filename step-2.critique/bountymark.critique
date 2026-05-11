@@ -1,0 +1,10 @@
+{
+  "script": "bountymark",
+  "commentary": "get_killer_kill_count is misleading because the function is called with both the attacker and the bounty-marked victim as arguments — it is a general kill-count lookup, not specific to a killer.",
+  "renames": {
+    "bountymark.Q4S2": { "verdict": "suggest", "suggestion": "get_kill_count", "reason": "Called with both attacker and victim (this), so 'killer' in the name is inaccurate." },
+    "bountymark.Q5HL": { "verdict": "accept" },
+    "bountymark.Q4S2:Q51M": { "verdict": "accept" },
+    "bountymark.Q5HL:Q5HY": { "verdict": "accept" }
+  }
+}

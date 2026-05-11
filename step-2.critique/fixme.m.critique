@@ -1,0 +1,8 @@
+{
+  "script": "fixme.m",
+  "commentary": "",
+  "renames": {
+    "fixme.Q50I": { "verdict": "accept" },
+    "fixme.Q50I:Q65M": { "verdict": "accept" }
+  }
+}

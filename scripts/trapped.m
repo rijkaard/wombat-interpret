@@ -38,8 +38,8 @@ trigger message("TRAP") {
 		bark(this, "You are hurt!");
 	}
 	if (hasObjVar(this, "TrapTeleportLoc")) {
-		loc user_loc = getObjVar(this, "TrapTeleportLoc");
-		int Q64U = teleport(victim, user_loc);
+		loc Q4VS = getObjVar(this, "TrapTeleportLoc");
+		int Q64U = teleport(victim, Q4VS);
 	} else {
 		bark(this, "No teleportation set on trap.");
 	}

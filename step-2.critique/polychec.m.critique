@@ -1,0 +1,10 @@
+{
+  "script": "polychec.m",
+  "commentary": "",
+  "renames": {
+    "polychec.Q5ME": { "verdict": "accept" },
+    "polychec.Q5ME:Q51J": { "verdict": "accept" },
+    "polychec.Q5ME:Q5FK": { "verdict": "accept" },
+    "polychec.Q5ME:Q5JI": { "verdict": "accept" }
+  }
+}

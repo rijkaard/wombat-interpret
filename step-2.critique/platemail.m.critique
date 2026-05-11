@@ -1,0 +1,7 @@
+{
+  "script": "platemail.m",
+  "commentary": "",
+  "renames": {
+    "platemail.Q5RL": { "verdict": "accept" }
+  }
+}

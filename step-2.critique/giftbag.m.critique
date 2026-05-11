@@ -1,0 +1,13 @@
+{
+  "script": "giftbag.m",
+  "commentary": "",
+  "renames": {
+    "giftbag.Q4S0": { "verdict": "accept" },
+    "giftbag.Q45E": { "verdict": "accept" },
+    "giftbag.Q4S0:Q4DR": { "verdict": "accept" },
+    "giftbag.Q45E:Q47J": { "verdict": "accept" },
+    "giftbag.Q45E:Q65M": { "verdict": "accept" },
+    "giftbag.Q45E:Q4DR": { "verdict": "accept" },
+    "giftbag.Q45E:Q5OL": { "verdict": "accept" }
+  }
+}

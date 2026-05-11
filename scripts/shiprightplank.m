@@ -16,7 +16,7 @@ trigger ooruse {
 	}
 	int Q5NC = Q5SA(0x00, this, user);
 	if (!Q5S7(this, 0x00, "shiprightplank")) {
-		Q5S6(getMultiSlaveId(this));
+		play_music_to_ship_occupants(getMultiSlaveId(this));
 	}
 	return(0x00);
 }
@@ -28,7 +28,7 @@ trigger use {
 	}
 	int Q5NC = Q5SA(0x00, this, user);
 	if (!Q5S7(this, 0x00, "shiprightplank")) {
-		Q5S6(getMultiSlaveId(this));
+		play_music_to_ship_occupants(getMultiSlaveId(this));
 	}
 	return(0x01);
 }

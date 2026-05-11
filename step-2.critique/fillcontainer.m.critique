@@ -1,0 +1,15 @@
+{
+  "script": "fillcontainer.m",
+  "commentary": "",
+  "renames": {
+    "fillcontainer.Q4JX": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q56F": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q5E7": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q55X": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q4E5": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q5JX": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q60E": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q5DB": { "verdict": "accept" },
+    "fillcontainer.Q4JX:Q53L": { "verdict": "accept" }
+  }
+}

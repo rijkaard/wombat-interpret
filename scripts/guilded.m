@@ -1,10 +1,10 @@
 forward string guildName();
 
-forward string Q4UL();
+forward string get_guild_abbreviation();
 
 forward string myGuildTitle();
 
-forward void Q4TI(obj this);
+forward void notify_guildstone_of_guild_update(obj this);
 
 forward void cleanup(obj this);
 
@@ -22,7 +22,7 @@ trigger lookedat {
 }
 
 trigger objectloaded {
-	Q4TI(this);
+	notify_guildstone_of_guild_update(this);
 	return(0x01);
 }
 
@@ -34,7 +34,7 @@ function string guildName() {
 	return(x);
 }
 
-function string Q4UL() {
+function string get_guild_abbreviation() {
 	if (!hasObjVar(me, "guildAbbreviation")) {
 		cleanup(me);
 	}
@@ -55,18 +55,18 @@ trigger creation {
 	setObjVar(this, "guildName", "unaffiliated");
 	setObjVar(this, "guildAbbreviation", "none");
 	setObjVar(this, "myGuildTitle", "");
-	Q4TI(this);
+	notify_guildstone_of_guild_update(this);
 	return(0x01);
 }
 
-function void Q4TI(obj this) {
+function void notify_guildstone_of_guild_update(obj this) {
 	if (!hasObjVar(this, "guildstoneId")) {
 		cleanup(me);
 		return();
 	}
-	obj Q4UE = getObjVar(this, "guildstoneId");
+	obj guildstone_object = getObjVar(this, "guildstoneId");
 	list blah;
-	multimessage(Q4UE, "updateMyGuildInfo", blah);
+	multimessage(guildstone_object, "updateMyGuildInfo", blah);
 	return();
 }
 
@@ -79,8 +79,8 @@ trigger message("updateGuildInfo") {
 		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
 		setObjVar(this, "guildName", Q43M);
 	}
-	if (Q43L != Q4UL()) {
-		systemMessage(this, "Your guild abbreviation has changed from " + Q4UL() + " to " + Q43L + ".");
+	if (Q43L != get_guild_abbreviation()) {
+		systemMessage(this, "Your guild abbreviation has changed from " + get_guild_abbreviation() + " to " + Q43L + ".");
 		setObjVar(this, "guildAbbreviation", Q43L);
 	}
 	if (Q43O != myGuildTitle()) {

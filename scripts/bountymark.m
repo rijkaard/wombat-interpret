@@ -7,13 +7,13 @@ trigger creation {
 	return(0x01);
 }
 
-function int Q4S2(obj killer) {
+function int get_killer_kill_count(obj killer) {
 	if (!hasObjListVar(killer, "killcount")) {
 		return(0x00);
 	}
-	list Q51M;
-	getObjListVar(Q51M, killer, "killcount");
-	return(numInList(Q51M));
+	list victim_name_list;
+	getObjListVar(victim_name_list, killer, "killcount");
+	return(numInList(victim_name_list));
 }
 
 trigger time("hour:12") {
@@ -33,18 +33,18 @@ trigger time("hour:12") {
 	return(0x01);
 }
 
-function void Q5HL(obj Q5HY) {
+function void penalize_player_stats(obj Q5HY) {
 	if (0x00) {
-		bark(Q5HY, "Penalizing stats.");
+		bark(target_player, "Penalizing stats.");
 	}
 	for (int i = 0x00; i < 0x2E; i++) {
-		loseSkillLevel(Q5HY, i, (getSkillLevel(Q5HY, i) / 0x0A));
+		loseSkillLevel(target_player, i, (getSkillLevel(target_player, i) / 0x0A));
 	}
 	int given_item;
 	for (i = 0x00; i < 0x03; i++) {
-		given_item = modifyRealStat(Q5HY, i, (0x00 - getRealStat(Q5HY, i) / 0x0A));
+		given_item = modifyRealStat(target_player, i, (0x00 - getRealStat(target_player, i) / 0x0A));
 	}
-	removeObjVar(Q5HY, "killcount");
+	removeObjVar(target_player, "killcount");
 	return();
 }
 
@@ -58,7 +58,7 @@ trigger death {
 		}
 		return(0x01);
 	}
-	if (Q4S2(attacker) >= Q4S2(this)) {
+	if (get_killer_kill_count(attacker) >= get_killer_kill_count(this)) {
 		if (0x00) {
 			bark(this, "You have a higher killcount than the victim and cannot claim the bounty.");
 		}
@@ -74,7 +74,7 @@ trigger death {
 	}
 	setObjVar(head, "bountyObjID", this);
 	setObjVar(head, "bountyClaimant", attacker);
-	Q5HL(this);
+	penalize_player_stats(this);
 	shortCallback(this, 0x7F, 0x01);
 	return(0x01);
 }

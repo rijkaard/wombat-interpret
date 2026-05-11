@@ -1,25 +1,25 @@
 inherits itemmanip;
 
-function void Q5IH(obj Q68S, obj item, string Q56O) {
-	obj Q5HA = getBackpack(Q68S);
-	string Q5AI = Q56O;
-	if (isValid(Q5HA) && canHold(Q5HA, item)) {
-		concat(Q5AI, " in your backpack.");
-		int Q527 = putObjContainer(item, Q5HA);
+function void give_item_to_player(obj Q68S, obj item, string Q56O) {
+	obj player_backpack = getBackpack(target_player);
+	string delivery_message = item_message_text;
+	if (isValid(player_backpack) && canHold(player_backpack, item)) {
+		concat(delivery_message, " in your backpack.");
+		int container_result = putObjContainer(item, player_backpack);
 	} else {
-		concat(Q5AI, " at your feet.");
+		concat(delivery_message, " at your feet.");
 	}
-	systemMessage(Q68S, Q5AI);
+	systemMessage(target_player, delivery_message);
 	return();
 }
 
-function void Q4Y8() {
+function void initialize_arrow_recipes() {
 	deleteArray(0x01);
 	if (isArrayInit(0x01)) {
 		return();
 	}
-	list Q4DS = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
-	initArray(0x01, 0x05, 0x05, Q4DS);
+	list recipe_column_headers = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+	initArray(0x01, 0x05, 0x05, recipe_column_headers);
 	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
 	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
 	setArrayIntElem(0x01, 0x00, 0x01, 0x1BD4);
@@ -33,52 +33,52 @@ function void Q4Y8() {
 	setArrayIntElem(0x01, 0x00, 0x04, 0x13FD);
 	setArrayIntElem(0x01, 0x02, 0x04, 0x0384);
 	for (int i = 0x00; i < 0x05; i++) {
-		int Q65M = getArrayIntElem(0x01, 0x00, i);
-		obj Q61Z = createNoResObjectAt(Q65M, getLocation(this));
+		int item_type_id = getArrayIntElem(0x01, 0x00, i);
+		obj sample_item = createNoResObjectAt(item_type_id, getLocation(this));
 		int wood = 0x00;
-		int given_item = getResource(wood, Q61Z, "wood", 0x03, 0x00);
+		int given_item = getResource(wood, sample_item, "wood", 0x03, 0x00);
 		setArrayIntElem(0x01, 0x03, i, wood);
-		deleteObject(Q61Z);
+		deleteObject(sample_item);
 	}
 	return();
 }
 
 trigger creation {
-	Q4Y8();
+	initialize_arrow_recipes();
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q4Y8();
+	initialize_arrow_recipes();
 	return(0x01);
 }
 
-forward int Q4YR(obj );
+forward int is_bladed_weapon(obj );
 
-function void Q4IU(obj Q57Q, int Q467) {
-	if (getItemAtSlot(Q57Q, 0x19) != NULL()) {
+function void animate_weapon_swing(obj Q57Q, int Q467) {
+	if (getItemAtSlot(container_obj, 0x19) != NULL()) {
 		return();
 	}
-	if (getObjType(Q57Q) >= 0x0190) {
-		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+	if (getObjType(container_obj) >= 0x0190) {
+		animateMobile(container_obj, animation_id, 0x14, 0x01, 0x00, 0x00);
 	}
 	return();
 }
 
-function obj Q4EN(loc Q4EC) {
-	obj Q48G = createNoResObjectAt(random(0x122A, 0x122F), Q4EC);
-	attachScript(Q48G, "deletethis");
-	callback(Q48G, 0x01A4, 0x1B);
-	return(Q48G);
+function obj spawn_bladed_weapon(loc Q4EC) {
+	obj weapon_obj = createNoResObjectAt(random(0x122A, 0x122F), spawn_location);
+	attachScript(weapon_obj, "deletethis");
+	callback(weapon_obj, 0x01A4, 0x1B);
+	return(weapon_obj);
 }
 
-function obj Q4EO(loc Q4EC, int Q65M, string Q65P, string Q67J) {
-	obj Q48M = createNoResObjectAt(Q65M, Q4EC);
-	setObjVar(Q48M, "nameVar", Q67J);
-	setObjVar(Q48M, "lookAtText", Q65P + " of " + Q67J);
-	int given_item = makeValueless(Q48M);
-	callbackAdvanced(Q48M, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
-	return(Q48M);
+function obj create_named_weapon(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+	obj crafted_item = createNoResObjectAt(item_type_id, spawn_location);
+	setObjVar(crafted_item, "nameVar", crafter_name);
+	setObjVar(crafted_item, "lookAtText", item_adjective + " of " + crafter_name);
+	int given_item = makeValueless(crafted_item);
+	callbackAdvanced(crafted_item, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	return(crafted_item);
 }
 
 function void Q4JH(obj user, obj usedon) {
@@ -113,41 +113,41 @@ function void Q4JH(obj user, obj usedon) {
 				Q51J = teleport(Q4FF, Q4EC);
 			}
 		}
-		Q495 = Q4EN(Q4EC);
-		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+		Q495 = spawn_bladed_weapon(Q4EC);
+		Q48M = create_named_weapon(Q4EC, 0x1DA0, "head", name);
 		copyObjVar(Q48M, usedon, "controller");
 		deleteObject(usedon);
-		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
-		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
-		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
-		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
-		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+		Q48M = create_named_weapon(Q4EC, 0x1DA1, "left arm", name);
+		Q48M = create_named_weapon(Q4EC, 0x1DA2, "right arm", name);
+		Q48M = create_named_weapon(Q4EC, 0x1DA3, "left leg", name);
+		Q48M = create_named_weapon(Q4EC, 0x1DA4, "right leg", name);
+		Q48M = create_named_weapon(Q4EC, 0x1D9F, "torso", name);
 		break;
 	case 0x1DA0
 		deleteObject(usedon);
-		Q495 = Q4EN(Q4EC);
-		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
-		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+		Q495 = spawn_bladed_weapon(Q4EC);
+		Q48M = create_named_weapon(Q4EC, 0x1CF0, "brain", name);
+		Q48M = create_named_weapon(Q4EC, 0x1AE2, "skull", name);
 		break;
 	case 0x1D9F
 		deleteObject(usedon);
-		Q495 = Q4EN(Q4EC);
-		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
-		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
-		Q48M = Q4EO(Q4EC, 0x1CED, "heart", name);
-		Q48M = Q4EO(Q4EC, 0x1CEC, "entrails", name);
+		Q495 = spawn_bladed_weapon(Q4EC);
+		Q48M = create_named_weapon(Q4EC, 0x1B17, "ribcage", name);
+		Q48M = create_named_weapon(Q4EC, 0x1CEE, "liver", name);
+		Q48M = create_named_weapon(Q4EC, 0x1CED, "heart", name);
+		Q48M = create_named_weapon(Q4EC, 0x1CEC, "entrails", name);
 		break;
 	case 0x1DA4
 	case 0x1DA3
 		deleteObject(usedon);
-		Q495 = Q4EN(Q4EC);
-		Q48M = Q4EO(Q4EC, 0x1B11, "femur", name);
+		Q495 = spawn_bladed_weapon(Q4EC);
+		Q48M = create_named_weapon(Q4EC, 0x1B11, "femur", name);
 		break;
 	case 0x1DA1
 	case 0x1DA2
 		deleteObject(usedon);
-		Q495 = Q4EN(Q4EC);
-		Q48M = Q4EO(Q4EC, 0x1B12, "armbone", name);
+		Q495 = spawn_bladed_weapon(Q4EC);
+		Q48M = create_named_weapon(Q4EC, 0x1B12, "armbone", name);
 		break;
 	}
 	return();
@@ -192,7 +192,7 @@ trigger targetobj {
 			setObjVar(usedon, "woolOnSheep", 0x01);
 			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
 			transferResources(Q617, usedon, Q4DL, "cloth");
-			Q5IH(user, Q617, "You place the wool");
+			give_item_to_player(user, Q617, "You place the wool");
 		} else {
 			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
 		}
@@ -252,13 +252,13 @@ trigger targetobj {
 		}
 		obj fish = createNoResObjectAt(0x097A, getLocation(user));
 		transferResources(fish, usedon, 0x04, "fish");
-		Q5IH(user, fish, "You cut the fish into steaks and put them");
+		give_item_to_player(user, fish, "You cut the fish into steaks and put them");
 		destroyOne(usedon);
 		return(0x00);
 		break;
 	}
 	if (hasObjVar(usedon, "chopable")) {
-		if (Q4YR(this)) {
+		if (is_bladed_weapon(this)) {
 			list Q5FE;
 			int Q5G8 = 0x00;
 			int Q49U = 0x00;
@@ -324,7 +324,7 @@ trigger targetobj {
 	callback(Q48H, 0x01A4, 0x1B);
 	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
 		if (value > 0x00) {
-			Q4IU(user, 0x20);
+			animate_weapon_swing(user, 0x20);
 			Q60X = createNoResObjectAt(0x09F1, Q60S);
 			transferResources(Q60X, usedon, value, "meat");
 			Q4QI = 0x01;
@@ -339,7 +339,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
 		if (value > 0x00) {
-			Q4IU(user, 0x20);
+			animate_weapon_swing(user, 0x20);
 			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
 			transferResources(Q60X, usedon, value, "leather");
 			Q4QI = 0x01;
@@ -354,7 +354,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
 		if (value > 0x00) {
-			Q4IU(user, 0x20);
+			animate_weapon_swing(user, 0x20);
 			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
 			transferResources(Q60X, usedon, value, "fur");
 			Q4QI = 0x01;
@@ -369,7 +369,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
 		if (value > 0x00) {
-			Q4IU(user, 0x20);
+			animate_weapon_swing(user, 0x20);
 			Q60X = createNoResObjectAt(0x1BD1, Q60S);
 			transferResources(Q60X, usedon, value, "feathers");
 			Q4QI = 0x01;
@@ -384,7 +384,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "cloth", 0x03, 0x02)) {
 		if (value > 0x00) {
-			Q4IU(user, 0x20);
+			animate_weapon_swing(user, 0x20);
 			Q60X = createNoResObjectAt(0x101F, Q60S);
 			transferResources(Q60X, usedon, value, "cloth");
 			Q4QI = 0x01;
@@ -404,7 +404,7 @@ trigger targetobj {
 }
 
 function void Q54J(obj user) {
-	Q4IU(user, 0x0D);
+	animate_weapon_swing(user, 0x0D);
 	shortCallback(this, 0x03, 0x6F);
 	return();
 }
@@ -422,8 +422,8 @@ trigger targetloc {
 	int given_item;
 	int Q694;
 	obj Q47F = getBackpack(user);
-	if (Q4YR(this)) {
-		if (Q50A(objtype)) {
+	if (is_bladed_weapon(this)) {
+		if (is_metal_armor(objtype)) {
 			if (!isEquipped(this)) {
 				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
 				return(0x00);
@@ -443,7 +443,7 @@ trigger targetloc {
 			systemMessage(user, "You can't use an axe on that.");
 		}
 	} else {
-		if (Q50A(objtype)) {
+		if (is_metal_armor(objtype)) {
 			Q4D6 = getChunkEgg(place);
 			given_item = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
 			if (Q694 > 0x00) {
@@ -499,14 +499,14 @@ trigger callback(0x6E) {
 	}
 	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
 	transferResources(log, Q4D6, 0x0A, "wood");
-	Q5IH(user, log, "You put some logs");
+	give_item_to_player(user, log, "You put some logs");
 	returnResourcesToBank(Q4D6, 0x14, "wood");
 	return(0x00);
 }
 
 function void Q4PS(obj user) {
 	sfx(getLocation(user), 0x55, 0x00);
-	Q4IU(user, 0x21);
+	animate_weapon_swing(user, 0x21);
 	callback(this, 0x02, 0x6D);
 	return();
 }
@@ -591,12 +591,12 @@ trigger callback(0x6D) {
 		cleanup();
 		return(0x00);
 	}
-	Q5IH(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+	give_item_to_player(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
 	cleanup();
 	return(0x00);
 }
 
-function int Q4YR(obj weapon) {
+function int is_bladed_weapon(obj weapon) {
 	switch(getObjType(weapon)) {
 	case 0x0F43
 	case 0x0F44

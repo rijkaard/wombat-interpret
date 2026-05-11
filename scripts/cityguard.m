@@ -11,13 +11,13 @@ trigger message("armageddon") {
 }
 
 trigger creation {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	setBehavior(this, 0x02);
 	int time = random(0x0A, 0x14);
 	callback(this, time, 0x63);
-	setObjVar(this, "myGuardPost", user_loc);
+	setObjVar(this, "myGuardPost", Q4VS);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, user_loc, 0x03E8);
+	goLoiter(this, Q4VS, 0x03E8);
 	callBack(this, 0x64, 0x62);
 	return(0x00);
 }
@@ -40,55 +40,55 @@ trigger pathnotfound(0x15) {
 	return(0x00);
 }
 
-function void Q4K7(obj this, obj target) {
-	string Q5N7;
-	list Q5N8;
-	string Q5H4;
-	int Q602;
-	string Q4GZ;
-	int Q4H0;
+function void warn_suspicious_target(obj this, obj target) {
+	string threat_message;
+	list threat_message_list;
+	string guard_speech_line;
+	int direction_to_target;
+	string notoriety_or_karma_value;
+	int target_notoriety_or_karma;
 	if (!getCompileFlag(0x01)) {
-		Q4H0 = getNotoriety(target);
+		target_notoriety_or_karma = getNotoriety(target);
 	} else {
-		Q4H0 = getKarma(target);
+		target_notoriety_or_karma = getKarma(target);
 	}
-	Q4GZ = Q4H0;
-	int Q60O;
+	notoriety_or_karma_value = target_notoriety_or_karma;
+	int karma_level_value;
 	if (!getCompileFlag(0x01)) {
-		Q60O = (0x00 - (getNotoriety(target) / 0x0A));
+		karma_level_value = (0x00 - (getNotoriety(target) / 0x0A));
 	} else {
-		Q60O = getKarmaLevel(target);
+		karma_level_value = getKarmaLevel(target);
 	}
-	Q5N8 = "Don't do anything foolish.", "We'll be keeping an eye on thee.", "I know thy type. Break not the laws, or else suffer punishment!", "Thou hast a suspicious look about thee.", "I trust thee not, nor should anyone. Thou art a ruffian.", "Faugh, another scoundrel to keep an eye on!", "I have heard of thee--keep thee to the straight and narrow whilst here!", "If I catch thee breaking laws, thy neck will be on the line.", "Thou hast an unsavory reputation--best that thou dost not prove that thou earnst it.", "Thou art known as a criminal. Do not draw the attention of the guards with thy deeds, or risk death!", "Mine eye is on thee, scoundrel. Break not the law.", "Thou art a scofflaw, but while here thou SHALT obey the laws, or suffer.", "Look thee who crawled out from under a rock! Well, thou shalt not do anything illegal whilst I am watching thee!", "The guards well know thee and thy nefarious ways! Be sure to behave thyself!", "Scum! Stay not overlong here, for thou art not welcome!", "I hope that thou art merely visiting, for we mislike knaves mingling with our citizens.", "Thou shouldst leave this city before any decide to lynch thee.", "I should arrest thee now, before thou dost something terrible. Thou art well known as a rogue of the worst kind.";
-	int Q60R = random(0x00, 0x0C) + (Q60O / 0x02);
-	Q5N7 = Q5N8[Q60R];
-	Q5H4 = getName(target) + "! " + Q5N7;
-	Q602 = getDirectionInternal(getLocation(this), getLocation(target));
-	faceHere(this, Q602);
-	bark(this, Q5H4);
+	threat_message_list = "Don't do anything foolish.", "We'll be keeping an eye on thee.", "I know thy type. Break not the laws, or else suffer punishment!", "Thou hast a suspicious look about thee.", "I trust thee not, nor should anyone. Thou art a ruffian.", "Faugh, another scoundrel to keep an eye on!", "I have heard of thee--keep thee to the straight and narrow whilst here!", "If I catch thee breaking laws, thy neck will be on the line.", "Thou hast an unsavory reputation--best that thou dost not prove that thou earnst it.", "Thou art known as a criminal. Do not draw the attention of the guards with thy deeds, or risk death!", "Mine eye is on thee, scoundrel. Break not the law.", "Thou art a scofflaw, but while here thou SHALT obey the laws, or suffer.", "Look thee who crawled out from under a rock! Well, thou shalt not do anything illegal whilst I am watching thee!", "The guards well know thee and thy nefarious ways! Be sure to behave thyself!", "Scum! Stay not overlong here, for thou art not welcome!", "I hope that thou art merely visiting, for we mislike knaves mingling with our citizens.", "Thou shouldst leave this city before any decide to lynch thee.", "I should arrest thee now, before thou dost something terrible. Thou art well known as a rogue of the worst kind.";
+	int selected_message_index = random(0x00, 0x0C) + (karma_level_value / 0x02);
+	threat_message = threat_message_list[selected_message_index];
+	guard_speech_line = getName(target) + "! " + threat_message;
+	direction_to_target = getDirectionInternal(getLocation(this), getLocation(target));
+	faceHere(this, direction_to_target);
+	bark(this, guard_speech_line);
 	setObjVar(target, "cityguardJustWarnedMe", 0x01);
 	return();
 }
 
-function void Q4K6(obj this, obj target) {
-	string Q5N7;
-	list Q5N8;
-	string Q5H4;
-	int Q602;
-	string Q4GZ;
-	int Q4H0;
+function void aggro_criminal_target(obj this, obj target) {
+	string threat_message;
+	list threat_message_list;
+	string guard_speech_line;
+	int direction_to_target;
+	string notoriety_or_karma_value;
+	int target_notoriety_or_karma;
 	if (!getCompileFlag(0x01)) {
-		Q4H0 = getNotoriety(target);
+		target_notoriety_or_karma = getNotoriety(target);
 	} else {
-		Q4H0 = getKarma(target);
+		target_notoriety_or_karma = getKarma(target);
 	}
-	Q4GZ = Q4H0;
-	Q5N8 = "Thou'rt wanted!", "Flee now before I behead thee, scum!", "How nice of thee to come to meet my blade.", "Stand back, everyone, a dastardly criminal approaches.", "Now, I shall kill thee.", "A warrant is outstanding for thy execution.", "Thou hast made a fatal mistake by showing thy filthy face.", "'Twill be a pleasure to dispatch a scoundrel such as thee.", "Beware, all, whilst I dispose of this evildoer.", "'Tis a shame that thou canst not reform, for now I shall have to kill thee.", "Thy sort is not welcome here. Thou hadst best run now.", "Get out of our city, scum!";
-	Q5N7 = Q5N8[random(0x00, 0x0B)];
-	Q5H4 = getName(target) + "! " + Q5N7;
-	Q602 = getDirectionInternal(getLocation(this), getLocation(target));
-	faceHere(this, Q602);
-	bark(this, Q5H4);
+	notoriety_or_karma_value = target_notoriety_or_karma;
+	threat_message_list = "Thou'rt wanted!", "Flee now before I behead thee, scum!", "How nice of thee to come to meet my blade.", "Stand back, everyone, a dastardly criminal approaches.", "Now, I shall kill thee.", "A warrant is outstanding for thy execution.", "Thou hast made a fatal mistake by showing thy filthy face.", "'Twill be a pleasure to dispatch a scoundrel such as thee.", "Beware, all, whilst I dispose of this evildoer.", "'Tis a shame that thou canst not reform, for now I shall have to kill thee.", "Thy sort is not welcome here. Thou hadst best run now.", "Get out of our city, scum!";
+	threat_message = threat_message_list[random(0x00, 0x0B)];
+	guard_speech_line = getName(target) + "! " + threat_message;
+	direction_to_target = getDirectionInternal(getLocation(this), getLocation(target));
+	faceHere(this, direction_to_target);
+	bark(this, guard_speech_line);
 	walkTo(this, getLocation(target), 0x11);
 	setObjVar(this, "guyToKill", target);
 	return();
@@ -107,23 +107,23 @@ trigger enterrange(0x06) {
 	if (!getCompileFlag(0x01)) {
 		if (getNotoriety(target) < (0x00 - 0x64)) {
 			bark(this, "You're evil, and must die!");
-			Q4K6(this, target);
+			aggro_criminal_target(this, target);
 			return(0x01);
 		}
 		if (getNotoriety(target) < (0x00 - 0x14)) {
 			if (random(0x00, 0x0A) == 0x05) {
-				Q4K7(this, target);
+				warn_suspicious_target(this, target);
 			}
 		}
 	} else {
 		if (isMurderer(target)) {
 			bark(this, "You're a murderer, and must die!");
-			Q4K6(this, target);
+			aggro_criminal_target(this, target);
 			return(0x01);
 		}
 		if (isCriminal(target)) {
 			if (random(0x00, 0x0A) == 0x05) {
-				Q4K7(this, target);
+				warn_suspicious_target(this, target);
 			}
 		}
 	}

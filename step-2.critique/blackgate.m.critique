@@ -1,0 +1,7 @@
+{
+  "script": "blackgate.m",
+  "commentary": "",
+  "renames": {
+    "blackgate.Q5GF": { "verdict": "accept" }
+  }
+}

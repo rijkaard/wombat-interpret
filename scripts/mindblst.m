@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = Q4BB(this, args);
+	obj user = extract_user_from_container(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	Q5RD(user, this);
-	Q4WO(user, this);
+	super_target_object(user, this);
 	return(0x00);
 }
 
@@ -22,7 +22,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (Q5UM(user, usedon, 0x0C)) {
+	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
 		if (!Q5YC(user, this)) {
 			return(0x00);
 		}
@@ -35,7 +35,7 @@ trigger targetobj {
 				Q4LB(user, usedon, 0x00);
 			}
 		} else {
-			Q4RD(user);
+			display_spell_fizzle_effect(user);
 		}
 	}
 	return(0x00);

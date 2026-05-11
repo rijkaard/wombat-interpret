@@ -1,0 +1,10 @@
+{
+  "script": "calm",
+  "commentary": "nearby_creatures_and_players is accurate but unwieldy for a loop-heavy function; the loop variable current_target_entity is also verbose for what amounts to a simple iteration variable.",
+  "renames": {
+    "calm.Q4J4": { "verdict": "accept" },
+    "calm.Q4J4:Q5J1": { "verdict": "accept" },
+    "calm.Q4J4:Q5XF": { "verdict": "suggest", "suggestion": "entities_in_range", "reason": "Shorter and equally precise; the list holds both NPCs and players gathered within range." },
+    "calm.Q4J4:Q5Z4": { "verdict": "suggest", "suggestion": "entity", "reason": "Used solely as a loop iteration variable; short scoped name is cleaner and conventional." }
+  }
+}

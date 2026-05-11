@@ -1,27 +1,27 @@
 inherits housestuff;
 
-function void Q5T6(obj Q4XN) {
-	if (hasScript(Q4XN, "locked")) {
-		detachScript(Q4XN, "locked");
+function void unlock_door_object(obj Q4XN) {
+	if (hasScript(crystal_obj, "locked")) {
+		detachScript(crystal_obj, "locked");
 	}
-	if (hasObjVar(Q4XN, "isLocked")) {
-		removeObjVar(Q4XN, "isLocked");
+	if (hasObjVar(crystal_obj, "isLocked")) {
+		removeObjVar(crystal_obj, "isLocked");
 	}
-	if (hasObjVar(Q4XN, "lockLevel")) {
-		removeObjVar(Q4XN, "lockLevel");
+	if (hasObjVar(crystal_obj, "lockLevel")) {
+		removeObjVar(crystal_obj, "lockLevel");
 	}
 	return();
 }
 
 trigger creation {
-	Q5T6(this);
+	unlock_door_object(this);
 	obj Q5AK = getMultiSlaveId(this);
 	setObjVar(Q5AK, "myhousesign", this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q5T6(this);
+	unlock_door_object(this);
 	return(0x01);
 }
 
@@ -41,8 +41,8 @@ trigger textentry(0x17) {
 	obj Q5AK = getMultiSlaveId(this);
 	if (Q4X6(Q5AK, sender) || isEditing(sender)) {
 		if (text == "") {
-			if (Q58R(Q5AK)) {
-				Q58U(Q5AK);
+			if (has_custom_multi_name(Q5AK)) {
+				remove_custom_multi_name(Q5AK);
 				barkTo(this, sender, "I now say nothing.");
 			}
 		} else {
@@ -50,7 +50,7 @@ trigger textentry(0x17) {
 			concat(Q5N7, text);
 			concat(Q5N7, ".");
 			barkTo(this, sender, Q5N7);
-			Q58V(Q5AK, text);
+			set_custom_multi_name(Q5AK, text);
 		}
 	}
 	return(0x00);
@@ -58,7 +58,7 @@ trigger textentry(0x17) {
 
 trigger lookedat {
 	obj Q5AK = getMultiSlaveId(this);
-	if (Q58R(Q5AK)) {
+	if (has_custom_multi_name(Q5AK)) {
 		barkTo(this, looker, Q58N(Q5AK));
 		Q58J(this, looker, "house");
 		return(0x00);

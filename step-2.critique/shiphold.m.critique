@@ -1,0 +1,8 @@
+{
+  "script": "shiphold.m",
+  "commentary": "The parameter name 'crystal_obj' is a misapplied generic placeholder; the param is the hold container being registered.",
+  "renames": {
+    "shiphold.Q41V": { "verdict": "accept" },
+    "shiphold.Q41V:Q4XN": { "verdict": "suggest", "suggestion": "hold_obj", "reason": "'crystal_obj' is a generic name from another context; Q4XN is the hold container passed to getMultiSlaveId and stored as 'myshiphold'." }
+  }
+}

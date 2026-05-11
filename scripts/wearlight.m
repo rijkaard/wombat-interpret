@@ -15,7 +15,7 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function int Q53Z() {
+function int consume_charge_and_return_remaining() {
 	int charges = getObjVar(this, "charges");
 	returnResourcesToBank(this, 0x03, "magic");
 	if (charges <= 0x00) {
@@ -27,7 +27,7 @@ function int Q53Z() {
 }
 
 trigger equip {
-	if (Q53Z()) {
+	if (consume_charge_and_return_remaining()) {
 		Q5FY = getLightVal(equippedon);
 		setLight(equippedon, 0x0F, 0x01);
 	} else {
@@ -44,7 +44,7 @@ trigger unequip {
 
 trigger time("min:*0") {
 	if (isEquipped(this)) {
-		if (!Q53Z()) {
+		if (!consume_charge_and_return_remaining()) {
 			setLight(containedBy(this), Q5FY, 0x01);
 			detachScript(this, "wearlight");
 		}

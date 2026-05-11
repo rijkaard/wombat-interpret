@@ -1,0 +1,22 @@
+{
+  "script": "shipplank.m",
+  "commentary": "The local Q5AH in play_music_to_ship_occupants is the ship's location, not a character location — the proposed name is misleading.",
+  "renames": {
+    "shipplank.Q5RV": { "verdict": "accept" },
+    "shipplank.Q5S3": { "verdict": "accept" },
+    "shipplank.Q5S2": { "verdict": "accept" },
+    "shipplank.Q5SB": { "verdict": "accept" },
+    "shipplank.Q5S6": { "verdict": "accept" },
+    "shipplank.Q5RV:Q5IP": { "verdict": "accept" },
+    "shipplank.Q5RV:Q5AK": { "verdict": "accept" },
+    "shipplank.Q5S3:Q5T4": { "verdict": "accept" },
+    "shipplank.Q5S3:Q65M": { "verdict": "accept" },
+    "shipplank.Q5S2:Q5T4": { "verdict": "accept" },
+    "shipplank.Q5S2:Q65M": { "verdict": "accept" },
+    "shipplank.Q5SB:Q5T4": { "verdict": "accept" },
+    "shipplank.Q5SB:Q65M": { "verdict": "accept" },
+    "shipplank.Q5S6:Q5AH": { "verdict": "suggest", "suggestion": "ship_location", "reason": "The variable holds getLocation(ship), not a character's location." },
+    "shipplank.Q5S6:Q57V": { "verdict": "accept" },
+    "shipplank.Q5S6:Q62I": { "verdict": "accept" }
+  }
+}

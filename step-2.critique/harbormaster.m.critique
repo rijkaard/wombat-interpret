@@ -1,0 +1,12 @@
+{
+  "script": "harbormaster.m",
+  "commentary": "Q5NC is an obj (result of mobileHasObjWithListObjOfObj), not a boolean; 'has_crystal_var' reads as a flag but it's the matching key object.",
+  "renames": {
+    "harbormaster.Q5SK": { "verdict": "accept" },
+    "harbormaster.Q425": { "verdict": "accept" },
+    "harbormaster.Q5SK:Q5HY": { "verdict": "accept" },
+    "harbormaster.Q5SK:Q5AB": { "verdict": "accept" },
+    "harbormaster.Q5SK:Q5NC": { "verdict": "suggest", "suggestion": "key_obj", "reason": "The variable holds an obj returned by mobileHasObjWithListObjOfObj, not a boolean flag; 'key_obj' accurately reflects that it is the matching key object (or NULL)." },
+    "harbormaster.Q425:Q4XN": { "verdict": "accept" }
+  }
+}

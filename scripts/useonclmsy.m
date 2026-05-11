@@ -15,7 +15,7 @@ trigger callback(0x2F) {
 }
 
 trigger use {
-	Q4WO(user, this);
+	super_target_object(user, this);
 	return(0x00);
 }
 

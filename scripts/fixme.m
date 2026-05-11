@@ -1,8 +1,8 @@
 inherits sk_table;
 
-function int Q50I(obj item) {
-	int Q65M = getObjType(item);
-	if ((Q65M == 0x1E5E) || (Q65M == 0x1E5F)) {
+function int is_item_fixable(obj item) {
+	int item_type_id = getObjType(item);
+	if ((item_type_id == 0x1E5E) || (item_type_id == 0x1E5F)) {
 		return(0x00);
 	}
 	if (isMobile(item)) {
@@ -19,7 +19,7 @@ trigger creation {
 		obj Q47G = getBackpack(this);
 		if (Q47G != NULL()) {
 			for (i = 0x00; i < numInList(Q47I); i++) {
-				if (Q50I(Q47I[i])) {
+				if (is_item_fixable(Q47I[i])) {
 					bark(this, "Found: " + getName(Q47I[i]) + "(" + getObjType(Q47I[i]) + ")");
 					int given_item = putObjContainer(Q47I[i], Q47G);
 				}
@@ -27,7 +27,7 @@ trigger creation {
 		} else {
 			loc Q4UD = getLocation(this);
 			for (i = 0x00; i < numInList(Q47I); i++) {
-				if (Q50I(Q47I[i])) {
+				if (is_item_fixable(Q47I[i])) {
 					bark(this, "Found: " + getName(Q47I[i]) + "(" + getObjType(Q47I[i]) + ")");
 					int bar = teleport(Q47I[i], Q4UD);
 				}

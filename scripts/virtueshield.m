@@ -9,13 +9,13 @@ trigger callback(0x1E) {
 	return(0x01);
 }
 
-function void Q4HV() {
+function void trigger_callback() {
 	shortcallback(this, 0x01, 0x1E);
 	return();
 }
 
 trigger message("destroyVirtueShield") {
-	Q4HV();
+	trigger_callback();
 	return(0x01);
 }
 

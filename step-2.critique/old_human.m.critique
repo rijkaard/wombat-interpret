@@ -1,0 +1,8 @@
+{
+  "script": "old_human.m",
+  "commentary": "The local Q5XE in check_nearby_scavenge_targets holds all objects from getObjectsInRange, not only statics; static_objects_list is misleading.",
+  "renames": {
+    "old_human.Q506": { "verdict": "accept" },
+    "old_human.Q506:Q5XE": { "verdict": "suggest", "suggestion": "nearby_objects", "reason": "getObjectsInRange returns all objects (items, mobiles, etc.), not only statics, so static_objects_list is inaccurate." }
+  }
+}

@@ -9,10 +9,10 @@ trigger message("armageddon") {
 }
 
 trigger creation {
-	loc user_loc = getLocation(this);
-	setObjVar(this, "myJobLocation", user_loc);
+	loc Q4VS = getLocation(this);
+	setObjVar(this, "myJobLocation", Q4VS);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, user_loc, 0x03E8);
+	goLoiter(this, Q4VS, 0x03E8);
 	return(0x01);
 }
 

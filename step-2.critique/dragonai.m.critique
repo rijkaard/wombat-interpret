@@ -1,0 +1,10 @@
+{
+  "script": "dragonai.m",
+  "commentary": "The direction_offset param name misrepresents the value, which is a cardinal facing direction (0-7), not an offset.",
+  "renames": {
+    "dragonai.Q41B": { "verdict": "accept" },
+    "dragonai.Q41E": { "verdict": "accept" },
+    "dragonai.Q45M": { "verdict": "accept" },
+    "dragonai.Q45M:Q4OS": { "verdict": "suggest", "suggestion": "facing_dir", "reason": "The value comes from getFacing() and is a 0-7 cardinal direction, not an offset." }
+  }
+}

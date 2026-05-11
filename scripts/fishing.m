@@ -24,9 +24,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x04) {
+	if (getDistanceInTiles(Q4VS, there) > 0x04) {
 		systemMessage(user, "You need to be closer to the water to fish!");
 		return(0x00);
 	}
@@ -58,9 +58,9 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = place;
-	if (getDistanceInTiles(user_loc, there) > 0x04) {
+	if (getDistanceInTiles(Q4VS, there) > 0x04) {
 		systemMessage(user, "You need to be closer to the water to fish!");
 		return(0x00);
 	}

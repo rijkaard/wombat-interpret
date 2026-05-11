@@ -2,9 +2,9 @@ inherits globals;
 
 forward void addMessage(list );
 
-forward void Q5T0();
+forward void display_oracle_messages();
 
-forward int Q4PC(string );
+forward int find_oracle_message_index(string );
 
 member string Q4FN;
 
@@ -23,36 +23,36 @@ function void addMessage(list Q58D) {
 	return();
 }
 
-function void Q5T0() {
-	list Q45T;
-	getObjListVar(Q45T, this, "oracleMessages");
-	if (numInList(Q45T) < 0x01) {
+function void display_oracle_messages() {
+	list oracle_messages;
+	getObjListVar(oracle_messages, this, "oracleMessages");
+	if (numInList(oracle_messages) < 0x01) {
 		bark(this, "No messages are set.");
 		return();
 	}
-	string Q51K;
+	string target_message_keyword;
 	string t;
-	list Q663;
-	for (int i = 0x00; i < numInList(Q45T); i++) {
-		copyList(Q663, Q45T[i]);
-		Q51K = Q663[0x00];
-		t = Q663[0x01];
-		bark(this, "'" + t + "', Keyword: '" + Q51K + "'.'");
+	list current_message_record;
+	for (int i = 0x00; i < numInList(oracle_messages); i++) {
+		copyList(current_message_record, oracle_messages[i]);
+		target_message_keyword = current_message_record[0x00];
+		t = current_message_record[0x01];
+		bark(this, "'" + t + "', Keyword: '" + target_message_keyword + "'.'");
 	}
 	return();
 }
 
-function int Q4PC(string Q51K) {
-	int Q4Y2;
+function int find_oracle_message_index(string Q51K) {
+	int message_index;
 	list a;
 	getObjListVar(a, this, "oracleMessages");
-	list Q663;
-	string Q55K;
+	list current_message_record;
+	string found_index;
 	for (int i = 0x00; i < numInList(a); i++) {
-		copyList(Q663, a[i]);
-		Q55K = Q663[0x00];
-		if (Q51K == Q55K) {
-			return(Q4Y2);
+		copyList(current_message_record, a[i]);
+		found_index = current_message_record[0x00];
+		if (target_message_keyword == found_index) {
+			return(message_index);
 		}
 	}
 	return(0x00 - 0x01);
@@ -73,7 +73,7 @@ trigger textentry(0x24) {
 }
 
 trigger textentry(0x23) {
-	int Q4Y2 = Q4PC(text);
+	int Q4Y2 = find_oracle_message_index(text);
 	if (Q4Y2 == (0x00 - 0x01)) {
 		systemMessage(sender, "That keyword was not found.");
 		return(0x00);
@@ -116,7 +116,7 @@ trigger typeselected(0x3A) {
 	}
 	switch(objtype) {
 	case 0x00
-		Q5T0();
+		display_oracle_messages();
 		break;
 	case 0x01
 		systemMessage(user, "Enter the text of the oracle message:");
@@ -138,32 +138,32 @@ trigger typeselected(0x3A) {
 	return(0x00);
 }
 
-function int Q4QL(list w) {
+function int find_first_matching_message_index(list w) {
 	list a;
 	getObjListVar(a, this, "oracleMessages");
-	string Q51K;
-	string Q55K;
-	list Q663;
+	string target_message_keyword;
+	string found_index;
+	list current_message_record;
 	for (int i = 0x00; i < numInList(w); i++) {
-		Q55K = w[i];
-		for (int Q518 = 0x00; Q518 < numInList(a); Q518++) {
-			copyList(Q663, a[Q518]);
-			Q51K = Q663[0x00];
-			if (Q51K == Q55K) {
-				return(Q518);
+		found_index = w[i];
+		for (int board_index = 0x00; board_index < numInList(a); board_index++) {
+			copyList(current_message_record, a[board_index]);
+			target_message_keyword = current_message_record[0x00];
+			if (target_message_keyword == found_index) {
+				return(board_index);
 			}
 		}
 	}
 	return(0xFF);
 }
 
-function string Q5GJ(int Q4XT) {
-	list Q663;
+function string get_oracle_message_text(int Q4XT) {
+	list current_message_record;
 	list a;
 	getObjListVar(a, this, "oracleMessages");
-	copyList(Q663, a[Q4XT]);
-	string Q65L = Q663[0x01];
-	return(Q65L);
+	copyList(current_message_record, a[message_record_index]);
+	string message_text = current_message_record[0x01];
+	return(message_text);
 }
 
 trigger speech("*") {
@@ -172,9 +172,9 @@ trigger speech("*") {
 	}
 	list Q69B;
 	split(Q69B, arg);
-	int Q4QI = Q4QL(Q69B);
+	int Q4QI = find_first_matching_message_index(Q69B);
 	if (Q4QI != 0xFF) {
-		bark(this, Q5GJ(Q4QI));
+		bark(this, get_oracle_message_text(Q4QI));
 		return(0x00);
 	}
 	return(0x01);

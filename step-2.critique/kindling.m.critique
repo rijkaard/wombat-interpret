@@ -1,0 +1,9 @@
+{
+  "script": "kindling.m",
+  "commentary": "",
+  "renames": {
+    "kindling.Q65E": { "verdict": "accept" },
+    "kindling.Q65E:Q62J": { "verdict": "accept" },
+    "kindling.Q65E:Q47F": { "verdict": "accept" }
+  }
+}

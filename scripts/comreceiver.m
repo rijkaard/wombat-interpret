@@ -1,6 +1,6 @@
 inherits guildbase;
 
-function void Q4DQ() {
+function void send_location_to_relay() {
 	list args;
 	appendToList(args, getLocation(this));
 	multiMessageToLoc(getRelayLoc(this), "collect", args);
@@ -8,16 +8,16 @@ function void Q4DQ() {
 }
 
 trigger online {
-	Q4DQ();
+	send_location_to_relay();
 	return(0x01);
 }
 
 trigger serverswitch {
-	Q4DQ();
+	send_location_to_relay();
 	return(0x01);
 }
 
 trigger message("requestCollection") {
-	Q4DQ();
+	send_location_to_relay();
 	return(0x01);
 }

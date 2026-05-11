@@ -1,0 +1,8 @@
+{
+  "script": "hidesk.m",
+  "commentary": "The function name is accurate; the loop variable name is verbose for a simple iteration element.",
+  "renames": {
+    "hidesk.Q4V8": { "verdict": "accept" },
+    "hidesk.Q4V8:Q4CZ": { "verdict": "suggest", "suggestion": "candidate", "reason": "It is a loop iteration variable holding one element from the list; a short name like candidate is clearer than the wordy target_in_list." }
+  }
+}

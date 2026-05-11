@@ -10,20 +10,20 @@ member loc Q5DE;
 
 trigger creation {
 	setObjVar(this, "isTrapped", 0x01);
-	loc user_loc = getLocation(this);
-	int x = getX(user_loc);
-	int y = getY(user_loc);
+	loc Q4VS = getLocation(this);
+	int x = getX(Q4VS);
+	int y = getY(Q4VS);
 	Q5OF = getObjType(this);
 	switch(Q5OF) {
 	case 0x1116
-		Q68C = user_loc;
-		setX(Q68C, getX(user_loc) + 0x01);
+		Q68C = Q4VS;
+		setX(Q68C, getX(Q4VS) + 0x01);
 		x = getX(Q68C);
 		y = getY(Q68C);
 		break;
 	case 0x1103
-		Q5DE = user_loc;
-		setY(Q5DE, getY(user_loc) + 0x01);
+		Q5DE = Q4VS;
+		setY(Q5DE, getY(Q4VS) + 0x01);
 		break;
 	}
 	return(0x00);
@@ -31,7 +31,7 @@ trigger creation {
 
 trigger message("activate") {
 	Q5OF = getObjType(this);
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	Q5XS = 0x01;
 	if (hasObjVar(this, "disarmed")) {
 		switch(Q5OF) {
@@ -54,21 +54,21 @@ trigger message("activate") {
 	} else {
 		switch(Q5OF) {
 		case 0x1103
-			doLocAnimation(user_loc, 0x1104, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(Q4VS, 0x1104, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x1116
-			doLocAnimation(user_loc, 0x1117, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(Q4VS, 0x1117, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x11AC
-			doLocAnimation(user_loc, 0x11AD, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(Q4VS, 0x11AD, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x11B1
-			doLocAnimation(user_loc, 0x11B2, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(Q4VS, 0x11B2, 0x03, 0x06, 0x00, 0x00);
 			break;
 		default
 			break;
 		}
-		sfx(user_loc, 0x021C, 0x00);
+		sfx(Q4VS, 0x021C, 0x00);
 		shortcallback(this, 0x02, 0x23);
 	}
 	return(0x00);
@@ -76,24 +76,24 @@ trigger message("activate") {
 
 trigger message("deactivate") {
 	Q5OF = getObjType(this);
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	Q5XS = 0x00;
 	switch(Q5OF) {
 	case 0x1107
 		setType(this, 0x1103);
-		doLocAnimation(user_loc, 0x1106, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(Q4VS, 0x1106, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x111A
 		setType(this, 0x1116);
-		doLocAnimation(user_loc, 0x1119, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(Q4VS, 0x1119, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x11B0
 		setType(this, 0x11AC);
-		doLocAnimation(user_loc, 0x11AF, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(Q4VS, 0x11AF, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x11B5
 		setType(this, 0x11B1);
-		doLocAnimation(user_loc, 0x11B4, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(Q4VS, 0x11B4, 0x03, 0x05, 0x00, 0x00);
 		break;
 	default
 		break;
@@ -105,7 +105,7 @@ trigger enterrange(0x01) {
 	list Q67M;
 	int i;
 	Q5OF = getObjType(this);
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	if (hasObjVar(this, "disarmed")) {
 		callback(this, 0x64, 0x2F);
 	} else {
@@ -118,7 +118,7 @@ trigger enterrange(0x01) {
 				for (i = 0x00; i < numInList(Q67M); i++) {
 					loseHP(Q67M[i], dice(0x02, 0x14));
 				}
-				sfx(user_loc, 0x021C, 0x00);
+				sfx(Q4VS, 0x021C, 0x00);
 				shortcallback(this, 0x02, 0x24);
 			}
 			break;
@@ -129,7 +129,7 @@ trigger enterrange(0x01) {
 				for (i = 0x00; i < numInList(Q67M); i++) {
 					loseHP(Q67M[i], dice(0x02, 0x14));
 				}
-				sfx(user_loc, 0x021C, 0x00);
+				sfx(Q4VS, 0x021C, 0x00);
 				shortcallback(this, 0x02, 0x24);
 			}
 			break;
@@ -145,7 +145,7 @@ trigger enterrange(0x01) {
 }
 
 trigger enterrange(0x00) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	if (!hasObjVar(this, "disarmed")) {
 		switch(Q5OF) {
 		case 0x1116
@@ -155,13 +155,13 @@ trigger enterrange(0x00) {
 		case 0x11AC
 			setType(this, 0x11AD);
 			loseHP(target, dice(0x02, 0x14));
-			sfx(user_loc, 0x021C, 0x00);
+			sfx(Q4VS, 0x021C, 0x00);
 			shortcallback(this, 0x02, 0x24);
 			break;
 		case 0x11B2
 			setType(this, 0x11B3);
 			loseHP(target, dice(0x02, 0x14));
-			sfx(user_loc, 0x021C, 0x00);
+			sfx(Q4VS, 0x021C, 0x00);
 			shortcallback(this, 0x02, 0x24);
 			break;
 		default
@@ -196,20 +196,20 @@ trigger callback(0x23) {
 }
 
 trigger callback(0x24) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	list Q67G;
 	switch(Q5OF) {
 	case 0x1117
-		getMobsAt(Q67G, user_loc);
+		getMobsAt(Q67G, Q4VS);
 		break;
 	case 0x1104
-		getMobsAt(Q67G, user_loc);
+		getMobsAt(Q67G, Q4VS);
 		break;
 	case 0x11AD
-		getMobsAt(Q67G, user_loc);
+		getMobsAt(Q67G, Q4VS);
 		break;
 	case 0x11B2
-		getMobsAt(Q67G, user_loc);
+		getMobsAt(Q67G, Q4VS);
 		break;
 	default
 		break;

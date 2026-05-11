@@ -1,0 +1,9 @@
+{
+  "script": "gatetrvlbase.m",
+  "commentary": "The parameter to get_travel_destination is the caller's source location, not the destination; travel_location conflates source and destination.",
+  "renames": {
+    "gatetrvlbase.Q446": { "verdict": "accept" },
+    "gatetrvlbase.Q42F": { "verdict": "accept" },
+    "gatetrvlbase.Q42F:Q65F": { "verdict": "suggest", "suggestion": "source_loc", "reason": "Q65F is the user's current location passed in for mapping to a destination, so travel_location ambiguously implies it is already the destination." }
+  }
+}

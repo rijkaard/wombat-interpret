@@ -1,0 +1,15 @@
+{
+  "script": "spellwand.m",
+  "commentary": "Q5NC in can_character_start_casting carries the generic has_crystal_var placeholder rather than a name reflecting its actual role.",
+  "renames": {
+    "spellwand.Q4ZO": { "verdict": "accept" },
+    "spellwand.Q49T": { "verdict": "accept" },
+    "spellwand.Q5VL": { "verdict": "accept" },
+    "spellwand.Q4ZO:Q68S": { "verdict": "accept" },
+    "spellwand.Q4ZO:Q5A8": { "verdict": "accept" },
+    "spellwand.Q4ZO:Q5NC": { "verdict": "suggest", "suggestion": "can_cast", "reason": "has_crystal_var is a generic placeholder; the variable holds the messageret result indicating whether the character can start casting." },
+    "spellwand.Q49T:Q68S": { "verdict": "accept" },
+    "spellwand.Q49T:Q67Y": { "verdict": "accept" },
+    "spellwand.Q5VL:Q5A8": { "verdict": "accept" }
+  }
+}

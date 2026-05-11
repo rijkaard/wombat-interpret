@@ -1,0 +1,9 @@
+{
+  "script": "comprobe.m",
+  "commentary": "",
+  "renames": {
+    "comprobe.Q4DU": { "verdict": "accept" },
+    "comprobe.Q4DU:Q5T8": { "verdict": "accept" },
+    "comprobe.Q4DU:Q56S": { "verdict": "accept" }
+  }
+}

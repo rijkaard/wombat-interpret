@@ -1,0 +1,16 @@
+{
+  "script": "spinning",
+  "commentary": "Three locals need correction: script_name is the product type string not a script identifier, spin_value is a quantity not a value, and hue_color is redundant (hue is already a color).",
+  "renames": {
+    "spinning.Q5V4": { "verdict": "accept" },
+    "spinning.Q5V4:Q5V7": { "verdict": "accept" },
+    "spinning.Q5V4:Q5BX": { "verdict": "suggest", "suggestion": "product_name", "reason": "This parameter holds the product type string ('yarn' or 'thread') stored in the CREATE_THIS objvar, not a generic script name." },
+    "spinning.Q5V4:Q5V6": { "verdict": "suggest", "suggestion": "spin_amount", "reason": "This is the numeric quantity of resource units to spin (30, 10, or 60), not a vague 'value'." },
+    "spinning.Q5V4:Q5UA": { "verdict": "suggest", "suggestion": "hue", "reason": "Hue is already a color concept; the _color suffix is redundant." },
+    "spinning.Q5V4:Q5V8": { "verdict": "accept" },
+    "spinning.Q5V4:Q5BZ": { "verdict": "accept" },
+    "spinning.Q5V4:Q5GS": { "verdict": "accept" },
+    "spinning.Q5V4:Q68I": { "verdict": "accept" },
+    "spinning.Q5V4:Q5V9": { "verdict": "accept" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "script": "housestuff.m",
+  "commentary": "",
+  "renames": {
+    "housestuff.Q4WW": { "verdict": "accept" },
+    "housestuff.Q4X0": { "verdict": "accept" },
+    "housestuff.Q4WW:Q65M": { "verdict": "accept" }
+  }
+}

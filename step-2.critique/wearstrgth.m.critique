@@ -1,0 +1,9 @@
+{
+  "script": "wearstrgth.m",
+  "commentary": "",
+  "renames": {
+    "wearstrgth.Q4HX": {
+      "verdict": "accept"
+    }
+  }
+}

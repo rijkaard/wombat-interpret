@@ -1,0 +1,8 @@
+{
+  "script": "housesign.m",
+  "commentary": "The function body operates on the member `crystal_obj` rather than the passed parameter, making the param rename to `crystal_obj` consistent with actual usage even if architecturally odd.",
+  "renames": {
+    "housesign.Q5T6": { "verdict": "accept" },
+    "housesign.Q5T6:Q4XN": { "verdict": "accept" }
+  }
+}

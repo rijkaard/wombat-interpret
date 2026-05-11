@@ -1,0 +1,14 @@
+{
+  "script": "tinker.m",
+  "commentary": "",
+  "renames": {
+    "tinker.Q46J": { "verdict": "accept" },
+    "tinker.Q5IH": { "verdict": "accept" },
+    "tinker.Q46J:Q66L": { "verdict": "accept" },
+    "tinker.Q5IH:Q68S": { "verdict": "accept" },
+    "tinker.Q5IH:Q56O": { "verdict": "accept" },
+    "tinker.Q5IH:Q5HA": { "verdict": "accept" },
+    "tinker.Q5IH:Q5AI": { "verdict": "accept" },
+    "tinker.Q5IH:Q527": { "verdict": "suggest", "suggestion": "put_result", "reason": "The variable holds the return value of putObjContainer, not a generic container result; a shorter name scoped to its single use is clearer." }
+  }
+}

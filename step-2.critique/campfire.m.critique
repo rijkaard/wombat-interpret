@@ -1,0 +1,8 @@
+{
+  "script": "campfire.m",
+  "commentary": "",
+  "renames": {
+    "campfire.Q459": { "verdict": "accept" },
+    "campfire.Q5M9": { "verdict": "accept" }
+  }
+}

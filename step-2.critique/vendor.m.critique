@@ -1,0 +1,18 @@
+{
+  "script": "vendor.m",
+  "commentary": "The local parameter Q63R in withdraw_gold_for_user is named 'cumulative_raw_skills', which is entirely wrong — it is the maximum gold amount to withdraw.",
+  "renames": {
+    "vendor.Q4LE": { "verdict": "accept" },
+    "vendor.Q4SD": { "verdict": "accept" },
+    "vendor.Q4CG": { "verdict": "accept" },
+    "vendor.Q64F": { "verdict": "accept" },
+    "vendor.Q4RQ": { "verdict": "accept" },
+    "vendor.Q4DB": { "verdict": "accept" },
+    "vendor.Q64F:Q63R": { "verdict": "suggest", "suggestion": "amount", "reason": "This is the maximum gold quantity to withdraw, not anything skill-related; 'cumulative_raw_skills' is a mis-attribution from another context." },
+    "vendor.Q64F:Q5BT": { "verdict": "accept" },
+    "vendor.Q64F:Q4FL": { "verdict": "accept" },
+    "vendor.Q64F:Q5EB": { "verdict": "accept" },
+    "vendor.Q64F:Q63T": { "verdict": "accept" },
+    "vendor.Q4RQ:Q4FL": { "verdict": "accept" }
+  }
+}

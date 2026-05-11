@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = Q4BB(this, args);
+	obj user = extract_user_from_container(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	Q5RD(user, this);
-	Q48A(user, this);
+	target_object_direct(user, this);
 	return(0x00);
 }
 
@@ -26,7 +26,7 @@ trigger targetobj {
 		systemMessage(user, "That can not be protected.");
 		return(0x00);
 	}
-	if (Q5UM(user, usedon, 0x0C)) {
+	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
 		if (!Q5YC(user, this)) {
 			return(0x00);
 		}
@@ -39,7 +39,7 @@ trigger targetobj {
 				Q4LV(user, usedon);
 			}
 		} else {
-			Q4RD(user);
+			display_spell_fizzle_effect(user);
 		}
 	}
 	return(0x00);
@@ -52,9 +52,9 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	if (Q41X(user, target)) {
+	if (has_magic_reflection(user, target)) {
 		Q4LV(target, user);
-		Q5MF(target);
+		remove_reflection_effect(target);
 	} else {
 		Q4LV(user, target);
 	}

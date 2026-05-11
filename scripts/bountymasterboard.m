@@ -15,22 +15,22 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function int Q4T6() {
-	int Q4NR = numInList(Q490);
-	int start = Q4NR - 0x14;
+function int calculate_bounty_list_start_index() {
+	int total_bounty_count = numInList(Q490);
+	int start = total_bounty_count - 0x14;
 	if (start < 0x00) {
 		start = 0x00;
 	}
 	return(start);
 }
 
-function int Q4RL() {
+function int get_active_bounties_count() {
 	return(numInList(Q490));
 }
 
 trigger lookedat {
-	int start = Q4T6();
-	int Q4NR = Q4RL();
+	int start = calculate_bounty_list_start_index();
+	int Q4NR = get_active_bounties_count();
 	int Q55T = 0x00;
 	int Q576 = 0x00;
 	if (Q4NR > 0x00) {
@@ -41,23 +41,23 @@ trigger lookedat {
 	return(0x00);
 }
 
-function void Q66B(int start, int Q4NR) {
+function void update_bounty_boards(int start, int Q4NR) {
 	if (hasCallback(this, 0x2F)) {
 		return();
 	}
-	for (int Q518 = numInList(Q48J) - 0x01; Q518 >= 0x00; Q518--) {
+	for (int board_index = numInList(Q48J) - 0x01; board_index >= 0x00; board_index--) {
 		list args;
-		multiMessage(Q48J[Q518], "clearBounties", args);
-		for (int i = Q4NR - 0x01; i >= start; i--) {
-			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
-			multiMessage(Q48J[Q518], "setBounty", Q490[i]);
+		multiMessage(Q48J[board_index], "clearBounties", args);
+		for (int i = total_bounty_count - 0x01; i >= start; i--) {
+			debugMessage("updating board#" + board_index + " with bounty#" + i + ".");
+			multiMessage(Q48J[board_index], "setBounty", Q490[i]);
 		}
 	}
 	return();
 }
 
 trigger callback(0x2F) {
-	Q66B(Q4T6(), Q4RL());
+	update_bounty_boards(calculate_bounty_list_start_index(), get_active_bounties_count());
 	return(0x01);
 }
 
@@ -105,11 +105,11 @@ trigger message("updateBounty") {
 			return(0x01);
 		}
 		Q45H = addBounty(args);
-		start = Q4T6();
+		start = calculate_bounty_list_start_index();
 		if (Q45H < start) {
 			return(0x01);
 		}
-		Q66B(start, Q4RL());
+		update_bounty_boards(start, get_active_bounties_count());
 	} else {
 		int Q5FW = oprlist(Q490[i], 0x01);
 		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
@@ -123,11 +123,11 @@ trigger message("updateBounty") {
 				i = Q45H;
 			}
 		}
-		start = Q4T6();
+		start = calculate_bounty_list_start_index();
 		if (i < start) {
 			return(0x01);
 		}
-		Q66B(start, Q4RL());
+		update_bounty_boards(start, get_active_bounties_count());
 	}
 	return(0x01);
 }

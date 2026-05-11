@@ -1,16 +1,16 @@
 inherits guard;
 
-forward void Q4XR();
+forward void play_heavy_attack_animation();
 
-forward void Q4XQ();
+forward void play_special_attack_animation();
 
-forward void Q4UB();
+forward void play_attack_animation();
 
 forward int isPet(obj );
 
-forward int Q4SC();
+forward int get_loyalty_value();
 
-forward string Q4RF();
+forward string format_boss_names_string();
 
 forward int Q4DZ();
 
@@ -24,17 +24,17 @@ forward void Q4IH(obj );
 
 forward int Q4KK(obj , int );
 
-forward int Q4PB(list , obj );
+forward int find_name_index_in_list(list , obj );
 
 forward int Q5HB(obj , obj , string );
 
-forward int Q4BY(int , list );
+forward int check_next_word_is_me(int , list );
 
-forward int Q4BX(obj , string , obj );
+forward int handle_attack_command(obj , string , obj );
 
 forward int Q4BV(obj , string , obj , int );
 
-forward int Q4BU(obj , string , obj );
+forward int handle_friend_command(obj , string , obj );
 
 forward int Q4BZ(obj , string , obj );
 
@@ -42,7 +42,7 @@ forward int Q4C2(obj , string , obj );
 
 forward int Q4BT(obj , string , obj , int );
 
-forward int Q4BS(obj , string , obj );
+forward int handle_fetch_command(obj , string , obj );
 
 forward int Q4BP(obj , string , obj );
 
@@ -54,11 +54,11 @@ forward int Q4C0(obj , string , obj );
 
 forward int Q4C3(obj , string , obj );
 
-forward int Q4C5(obj , string , obj );
+forward int handle_transfer_command(obj , string , obj );
 
 forward string Q4S4();
 
-forward void Q458(obj , obj );
+forward void add_pet_boss(obj , obj );
 
 forward void Q4LK(obj , obj , obj );
 
@@ -72,15 +72,15 @@ forward void Q4LN(obj , obj , obj );
 
 forward void Q4LQ(obj , obj , obj );
 
-forward int Q4BW(string , obj , obj );
+forward int check_hiring_keywords(string , obj , obj );
 
-forward void Q65I(obj );
+forward void disable_pet_behaviors(obj );
 
-forward int Q4ZX(obj , obj );
+forward int has_matching_resource(obj , obj );
 
 member int Q54C;
 
-function void Q4XQ() {
+function void play_special_attack_animation() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x11, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -89,7 +89,7 @@ function void Q4XQ() {
 	return();
 }
 
-function void Q4XR() {
+function void play_heavy_attack_animation() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x12, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -98,7 +98,7 @@ function void Q4XR() {
 	return();
 }
 
-function void Q4UB() {
+function void play_attack_animation() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x0B, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -111,7 +111,7 @@ function int isPet(obj this) {
 	return((hasObjVar(this, "isPet")));
 }
 
-function int Q4SC() {
+function int get_loyalty_value() {
 	if (!hasObjVar(this, "myLoyalty")) {
 		return(0x00);
 	}
@@ -123,30 +123,30 @@ function int Q4SC() {
 	return(myLoyalty);
 }
 
-function string Q4RF() {
-	string Q60M;
+function string format_boss_names_string() {
+	string formatted_names_string;
 	list myBoss;
-	int Q4NR;
+	int total_bounty_count;
 	if (!hasObjListVar(this, "myBoss")) {
 		return("myself");
 	}
 	getObjListVar(myBoss, this, "myBoss");
-	Q4NR = numInList(myBoss);
-	for (int i = 0x00; i < Q4NR; i++) {
-		concat(Q60M, getName(myBoss[i]));
-		if (i < (Q4NR - 0x02)) {
-			concat(Q60M, ", ");
+	total_bounty_count = numInList(myBoss);
+	for (int i = 0x00; i < total_bounty_count; i++) {
+		concat(formatted_names_string, getName(myBoss[i]));
+		if (i < (total_bounty_count - 0x02)) {
+			concat(formatted_names_string, ", ");
 		} else {
-			if (i == (Q4NR - 0x02)) {
-				if (Q4NR == 0x02) {
-					concat(Q60M, " and ");
+			if (i == (total_bounty_count - 0x02)) {
+				if (total_bounty_count == 0x02) {
+					concat(formatted_names_string, " and ");
 				} else {
-					concat(Q60M, " and ");
+					concat(formatted_names_string, " and ");
 				}
 			}
 		}
 	}
-	return(Q60M);
+	return(formatted_names_string);
 }
 
 function int Q4DZ() {
@@ -200,7 +200,7 @@ trigger creation {
 		}
 	}
 	if (hasObjListVar(this, "myBoss")) {
-		Q65I(this);
+		disable_pet_behaviors(this);
 		list Q4TN;
 		getObjListVar(Q4TN, this, "myBoss");
 		obj blah = Q4TN[0x00];
@@ -208,7 +208,7 @@ trigger creation {
 			setNotoriety(this, getNotoriety(blah));
 		}
 		if (0x00) {
-			Q498 = "Successfully found boss " + Q4RF() + ".";
+			Q498 = "Successfully found boss " + format_boss_names_string() + ".";
 			bark(this, Q498);
 		}
 	}
@@ -217,7 +217,7 @@ trigger creation {
 
 function void Q4LJ(obj pet) {
 	if (isPet(pet)) {
-		Q4XR();
+		play_heavy_attack_animation();
 		sfx(getLocation(pet), petAckSfx, 0x00);
 	} else {
 		bark(pet, "Very well.");
@@ -227,7 +227,7 @@ function void Q4LJ(obj pet) {
 
 function void Q4LP(obj pet) {
 	if (isPet(pet)) {
-		Q4XQ();
+		play_special_attack_animation();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
 	} else {
 		bark(pet, "Sorry, but no.");
@@ -237,7 +237,7 @@ function void Q4LP(obj pet) {
 
 function void Q4JT(obj pet) {
 	if (isPet(pet)) {
-		Q4XQ();
+		play_special_attack_animation();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
 	} else {
 		bark(pet, "I do not understand.");
@@ -297,7 +297,7 @@ trigger lookedat {
 function int Q4KK(obj this, int Q57Y) {
 	int myLoyalty;
 	string debug;
-	myLoyalty = Q4SC();
+	myLoyalty = get_loyalty_value();
 	if (0x00) {
 		debug = myLoyalty;
 		bark(this, debug);
@@ -316,12 +316,12 @@ function int Q4KK(obj this, int Q57Y) {
 }
 
 trigger speech("*") {
-	if (!Q4BD(this, speaker)) {
+	if (!is_pet_has_boss(this, speaker)) {
 		return(0x01);
 	}
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
 	if (isPet(this)) {
-		Q4XQ();
+		play_special_attack_animation();
 	}
 	if (Q5HB(this, speaker, arg)) {
 		return(0x00);
@@ -329,30 +329,30 @@ trigger speech("*") {
 	return(0x01);
 }
 
-function int Q4PB(list text, obj this) {
-	string Q698;
+function int find_name_index_in_list(list text, obj this) {
+	string command_string;
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if (Q698 == getName(this)) {
+		command_string = text[i];
+		if (command_string == getName(this)) {
 			return(i + 0x01);
 		}
 	}
 	return(0xFF);
 }
 
-function int Q4BY(int Q618, list text) {
-	int Q4V9;
-	string Q56K;
-	int Q4QI;
-	Q4QI = 0x00;
-	Q4V9 = Q618 + 0x01;
-	if (Q4V9 < numInList(text)) {
-		Q56K = text[Q4V9];
-		if (Q56K == "me") {
-			Q4QI = 0x01;
+function int check_next_word_is_me(int Q618, list text) {
+	int next_index;
+	string next_word;
+	int unused_variable;
+	unused_variable = 0x00;
+	next_index = word_separator + 0x01;
+	if (next_index < numInList(text)) {
+		next_word = text[next_index];
+		if (next_word == "me") {
+			unused_variable = 0x01;
 		}
 	}
-	return(Q4QI);
+	return(unused_variable);
 }
 
 function int Q5HB(obj this, obj speaker, string arg) {
@@ -366,7 +366,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 		bark(this, "Parsing a command.");
 	}
 	split(text, arg);
-	Q618 = Q4PB(text, this);
+	Q618 = find_name_index_in_list(text, this);
 	if (Q618 == 0xFF) {
 		if (0x00) {
 			bark(this, "Name not found.");
@@ -379,14 +379,14 @@ function int Q5HB(obj this, obj speaker, string arg) {
 		}
 		return(0x00);
 	}
-	if (Q4SC() < 0x01) {
+	if (get_loyalty_value() < 0x01) {
 		return(0x00);
 	}
 	if (!getCompileFlag(0x01)) {
 		setNotoriety(this, getNotoriety(speaker));
 	}
 	Q698 = text[Q618];
-	Q4V9 = Q4BY(Q618, text);
+	Q4V9 = check_next_word_is_me(Q618, text);
 	if (Q4BV(this, Q698, speaker, Q4V9)) {
 		return(0x01);
 	}
@@ -396,10 +396,10 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (0x00) {
 		bark(this, "Passed the dead check.");
 	}
-	if (Q4BX(this, Q698, speaker)) {
+	if (handle_attack_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4BU(this, Q698, speaker)) {
+	if (handle_friend_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (Q4BZ(this, Q698, speaker)) {
@@ -411,7 +411,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (Q4BT(this, Q698, speaker, Q4V9)) {
 		return(0x01);
 	}
-	if (Q4BS(this, Q698, speaker)) {
+	if (handle_fetch_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (Q4BP(this, Q698, speaker)) {
@@ -429,15 +429,15 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (Q4C3(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4C5(this, Q698, speaker)) {
+	if (handle_transfer_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	Q4JT(this);
 	return(0x00);
 }
 
-function int Q4BX(obj this, string Q698, obj speaker) {
-	if ((Q698 != "attack") && (Q698 != "kill")) {
+function int handle_attack_command(obj this, string Q698, obj speaker) {
+	if ((command_string != "attack") && (command_string != "kill")) {
 		return(0x00);
 	}
 	if (0x00) {
@@ -461,9 +461,9 @@ function int Q4BV(obj this, string Q698, obj speaker, int Q4V9) {
 		bark(this, "Got order to guard.");
 	}
 	if (Q4V9) {
-		if (Q4SC() > 0x00) {
+		if (get_loyalty_value() > 0x00) {
 			copyControllerInfo(this, speaker);
-			Q4UH(speaker, this);
+			add_guard_protection(speaker, this);
 			Q4LJ(this);
 			return(0x01);
 		}
@@ -478,8 +478,8 @@ function int Q4BV(obj this, string Q698, obj speaker, int Q4V9) {
 	return(0x01);
 }
 
-function int Q4BU(obj this, string Q698, obj speaker) {
-	if (Q698 != "friend") {
+function int handle_friend_command(obj this, string Q698, obj speaker) {
+	if (command_string != "friend") {
 		return(0x00);
 	}
 	if (0x00) {
@@ -536,7 +536,7 @@ function int Q4C2(obj this, string Q698, obj speaker) {
 	}
 	removeObjVar(this, "petWhoFollow");
 	stopFollowing(this);
-	Q65I(this);
+	disable_pet_behaviors(this);
 	return(0x01);
 }
 
@@ -545,8 +545,8 @@ function int Q4BT(obj this, string Q698, obj speaker, int Q4V9) {
 		return(0x00);
 	}
 	if (Q4V9) {
-		if (Q4BD(this, speaker)) {
-			if (Q4SC() > 0x00) {
+		if (is_pet_has_boss(this, speaker)) {
+			if (get_loyalty_value() > 0x00) {
 				Q4LJ(this);
 			}
 			setObjVar(this, "petWhoFollow", speaker);
@@ -564,8 +564,8 @@ function int Q4BT(obj this, string Q698, obj speaker, int Q4V9) {
 	return(0x01);
 }
 
-function int Q4BS(obj this, string Q698, obj speaker) {
-	if ((Q698 != "fetch") && (Q698 != "get") && (Q698 != "bring")) {
+function int handle_fetch_command(obj this, string Q698, obj speaker) {
+	if ((command_string != "fetch") && (command_string != "get") && (command_string != "bring")) {
 		return(0x00);
 	}
 	if (getWeight(this) > 0x64) {
@@ -593,7 +593,7 @@ function int Q4BP(obj this, string Q698, obj speaker) {
 	if (0x00) {
 		bark(this, "Got order to come.");
 	}
-	if ((Q4BD(this, speaker)) && (Q4KK(this, 0x00))) {
+	if ((is_pet_has_boss(this, speaker)) && (Q4KK(this, 0x00))) {
 		walkTo(this, getLocation(speaker), 0x0A);
 	}
 	return(0x01);
@@ -625,7 +625,7 @@ function int Q4C1(obj this, string Q698, obj speaker) {
 		return(0x00);
 	}
 	callBack(this, 0x01, 0x1A);
-	bark(this, "I currently accept orders from " + Q4RF() + ".");
+	bark(this, "I currently accept orders from " + format_boss_names_string() + ".");
 	bark(this, "I am " + Q4S4() + " about my job.");
 	if (hasObjVar(this, "petWhoFollow")) {
 		obj Q609 = getObjVar(this, "petWhoFollow");
@@ -665,8 +665,8 @@ function int Q4C3(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int Q4C5(obj this, string Q698, obj speaker) {
-	if (Q698 != "transfer") {
+function int handle_transfer_command(obj this, string Q698, obj speaker) {
+	if (command_string != "transfer") {
 		return(0x00);
 	}
 	setObjVar(this, "petTransfer", 0x01);
@@ -681,7 +681,7 @@ function int Q4C5(obj this, string Q698, obj speaker) {
 
 function string Q4S4() {
 	string Q4V4;
-	int Q54A = Q4SC() / 0x0A;
+	int Q54A = get_loyalty_value() / 0x0A;
 	switch(Q54A) {
 	default
 		Q4V4 = "confused";
@@ -781,14 +781,14 @@ trigger targetobj {
 	return(0x01);
 }
 
-function void Q458(obj pet, obj Q5CJ) {
+function void add_pet_boss(obj pet, obj Q5CJ) {
 	list myBoss;
 	if (!hasObjListVar(pet, "myBoss")) {
 		setObjVar(pet, "myBoss", myBoss);
 	}
 	getObjListVar(myBoss, pet, "myBoss");
-	if (!isInList(myBoss, Q5CJ)) {
-		appendToList(myBoss, Q5CJ);
+	if (!isInList(myBoss, boss_obj)) {
+		appendToList(myBoss, boss_obj);
 	}
 	setObjVar(pet, "myBoss", myBoss);
 	return();
@@ -811,7 +811,7 @@ function void Q4LN(obj this, obj usedon, obj user) {
 		}
 		debugMessage("I are here2");
 		receiveHelpfulActionFrom(usedon, user);
-		Q458(this, usedon);
+		add_pet_boss(this, usedon);
 	}
 	return();
 }
@@ -830,7 +830,7 @@ member obj Q5HZ = user;
 }
 
 function void Q4LM(obj this, obj usedon, obj user) {
-	if (Q4BD(this, usedon)) {
+	if (is_pet_has_boss(this, usedon)) {
 		Q4LJ(this);
 	} else {
 		if (!Q4KK(this, 0x00)) {
@@ -849,13 +849,13 @@ function void Q4LM(obj this, obj usedon, obj user) {
 }
 
 function void Q4LO(obj this, obj usedon, obj user) {
-	if (Q4BD(this, usedon)) {
+	if (is_pet_has_boss(this, usedon)) {
 		copyControllerInfo(this, user);
-		Q4UH(usedon, this);
+		add_guard_protection(usedon, this);
 	} else {
 		if (Q4KK(this, 0x00)) {
 			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
-			if (!Q593(Q4UO, user)) {
+			if (!check_mobile_has_house_key(Q4UO, user)) {
 				bark(this, "Items in other people's houses or ships cannot be guarded.");
 				Q4LP(this);
 				return();
@@ -872,7 +872,7 @@ function void Q4LO(obj this, obj usedon, obj user) {
 			}
 			if (isMobile(usedon)) {
 				if (!isPlayer(usedon)) {
-					if (!Q4BD(usedon, user)) {
+					if (!is_pet_has_boss(usedon, user)) {
 						bark(this, "Living things other than pets cannot be guarded.");
 						Q4LP(this);
 						return();
@@ -880,7 +880,7 @@ function void Q4LO(obj this, obj usedon, obj user) {
 				}
 			}
 			copyControllerInfo(this, user);
-			Q4UH(usedon, this);
+			add_guard_protection(usedon, this);
 		}
 	}
 	if (0x00) {
@@ -931,7 +931,7 @@ function void Q4LQ(obj this, obj usedon, obj user) {
 		return();
 	}
 	removeObjVar(this, "myBoss");
-	Q458(this, usedon);
+	add_pet_boss(this, usedon);
 	receiveHelpfulActionFrom(usedon, user);
 	removeObjVar(this, "petTransfer");
 	if (isPet(this)) {
@@ -1029,16 +1029,16 @@ trigger pathfound(0x10) {
 	return(0x00);
 }
 
-function int Q4BW(string arg, obj speaker, obj this) {
+function int check_hiring_keywords(string arg, obj speaker, obj this) {
 	list text;
 	split(text, arg);
-	int Q4QI = 0x00;
-	int Q618 = 0x00;
-	string Q698;
-	list Q4W5 = "hire", "hireling", "hiring", "mercenary", "servant", "work";
+	int unused_variable = 0x00;
+	int word_separator = 0x00;
+	string command_string;
+	list hiring_keywords_list = "hire", "hireling", "hiring", "mercenary", "servant", "work";
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if (isInList(Q4W5, Q698)) {
+		command_string = text[i];
+		if (isInList(hiring_keywords_list, command_string)) {
 			return(0x01);
 		}
 	}
@@ -1046,13 +1046,13 @@ function int Q4BW(string arg, obj speaker, obj this) {
 }
 
 trigger speech("*") {
-	if (hasObjListVar(this, "myBoss") && (Q4SC() > 0x00)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() > 0x00)) {
 		return(0x01);
 	}
 	if (!isHuman(this)) {
 		return(0x01);
 	}
-	if (!Q4BW(arg, speaker, this)) {
+	if (!check_hiring_keywords(arg, speaker, this)) {
 		return(0x01);
 	}
 	string Q44O = "I am available for hire for ";
@@ -1062,36 +1062,36 @@ trigger speech("*") {
 	concat(Q44O, Q444);
 	concat(Q44O, " gold coins a day. If thou dost give me gold, I will work for thee.");
 	bark(this, Q44O);
-	Q458(this, speaker);
+	add_pet_boss(this, speaker);
 	setObjVar(this, "myLoyalty", 0x00);
 	return(0x00);
 }
 
-function void Q65I(obj pet) {
+function void disable_pet_behaviors(obj pet) {
 	disableBehaviors(pet);
 	clearBehavior(pet, 0x02);
 	clearBehavior(pet, 0x40);
 	return();
 }
 
-function int Q4ZX(obj this, obj givenobj) {
+function int has_matching_resource(obj this, obj givenobj) {
 	int i;
-	int Q518;
-	string Q4NH;
-	string Q5KO;
-	list Q4Q7;
-	list Q5KP;
-	if (!getResourcesOnObj(givenobj, 0x03, Q5KP)) {
+	int board_index;
+	string pet_resource_name;
+	string given_resource_name;
+	list pet_resources_list;
+	list given_resources_list;
+	if (!getResourcesOnObj(givenobj, 0x03, given_resources_list)) {
 		return(0x00);
 	}
-	if (!getResourcesOnObj(this, 0x00, Q4Q7)) {
+	if (!getResourcesOnObj(this, 0x00, pet_resources_list)) {
 		return(0x00);
 	}
-	for (i = 0x00; i < numInList(Q4Q7); i++) {
-		for (Q518 = 0x00; Q518 < numInList(Q5KP); Q518++) {
-			Q4NH = Q4Q7[i];
-			Q5KO = Q5KP[Q518];
-			if (Q4NH == Q5KO) {
+	for (i = 0x00; i < numInList(pet_resources_list); i++) {
+		for (board_index = 0x00; board_index < numInList(given_resources_list); board_index++) {
+			pet_resource_name = pet_resources_list[i];
+			given_resource_name = given_resources_list[board_index];
+			if (pet_resource_name == given_resource_name) {
 				return(0x01);
 			}
 		}
@@ -1107,19 +1107,19 @@ trigger give {
 	string Q47P;
 	string Q58D;
 	string Q5J5 = "s";
-	if (!Q4BD(this, giver)) {
+	if (!is_pet_has_boss(this, giver)) {
 		return(0x01);
 	}
 	if (isPet(this)) {
-		if (!Q4ZX(this, givenobj)) {
+		if (!has_matching_resource(this, givenobj)) {
 			return(0x01);
 		}
 		setObjVar(this, "myLoyalty", 0x64);
 		int Q4TW = eatObject(this, givenobj);
-		Q4UB();
+		play_attack_animation();
 		deleteObject(givenobj);
 		barkTo(this, giver, "Your pet looks happier.");
-		Q65I(this);
+		disable_pet_behaviors(this);
 		return(0x00);
 	}
 	if (getObjType(givenobj) != 0x0EED) {
@@ -1139,7 +1139,7 @@ trigger give {
 		bark(this, "Thou must pay me more than this!");
 		return(0x00);
 	}
-	int Q4G0 = Q4SC();
+	int Q4G0 = get_loyalty_value();
 	if (Q4G0 < 0x4B) {
 		Q4G0 = 0x4B + gold_amount;
 	} else {
@@ -1154,7 +1154,7 @@ trigger give {
 	}
 	Q58D = "I thank thee for paying me. I will work for thee for the next " + Q47P + " day" + Q5J5 + ".";
 	bark(this, Q58D);
-	Q65I(this);
+	disable_pet_behaviors(this);
 	deleteObject(givenobj);
 	return(0x00);
 }
@@ -1169,7 +1169,7 @@ trigger time("hour:**") {
 	if (hasObjVar(this, "isInStables")) {
 		return(0x01);
 	}
-	if (Q4SC() > 0x0A) {
+	if (get_loyalty_value() > 0x0A) {
 		return(0x01);
 	}
 	if (!isPet(this)) {
@@ -1182,7 +1182,7 @@ trigger time("hour:**") {
 	getPlayersInRange(Q4Q0, getLocation(this), 0x10);
 	for (int Q53X = 0x00; Q53X < numInList(Q4Q0); Q53X++) {
 		obj Q46F = Q4Q0[Q53X];
-		if (Q4BD(this, Q46F)) {
+		if (is_pet_has_boss(this, Q46F)) {
 			barkTo(this, Q46F, "Your pet looks rather unhappy.");
 			Q4LP(this);
 		}
@@ -1198,7 +1198,7 @@ trigger time("hour:12") {
 	if (hasObjVar(this, "isInStables")) {
 		return(0x01);
 	}
-	myLoyalty = Q4SC();
+	myLoyalty = get_loyalty_value();
 	myLoyalty = myLoyalty - 0x01;
 	if (myLoyalty == 0x00) {
 		Q4IH(this);
@@ -1209,21 +1209,21 @@ trigger time("hour:12") {
 }
 
 trigger seekfood {
-	if (hasObjListVar(this, "myBoss") && (Q4SC() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 trigger seekdesire {
-	if (hasObjListVar(this, "myBoss") && (Q4SC() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 trigger seekshelter {
-	if (hasObjListVar(this, "myBoss") && (Q4SC() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);

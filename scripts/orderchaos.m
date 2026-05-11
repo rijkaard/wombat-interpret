@@ -4,15 +4,15 @@ member obj Q5YH;
 
 member int Q4YU;
 
-function int Q4V6(obj Q68S) {
-	if (hasObjType(Q68S, 0x1BC3) || hasObjTypeInBank(Q68S, 0x1BC3)) {
+function int has_order_sigil(obj Q68S) {
+	if (hasObjType(target_player, 0x1BC3) || hasObjTypeInBank(target_player, 0x1BC3)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4VC(obj Q68S) {
-	if (hasObjType(Q68S, 0x1BC4) || hasObjTypeInBank(Q68S, 0x1BC4) || hasObjType(Q68S, 0x1BC5) || hasObjTypeInBank(Q68S, 0x1BC5)) {
+function int has_chaos_sigil(obj Q68S) {
+	if (hasObjType(target_player, 0x1BC4) || hasObjTypeInBank(target_player, 0x1BC4) || hasObjType(target_player, 0x1BC5) || hasObjTypeInBank(target_player, 0x1BC5)) {
 		return(0x01);
 	}
 	return(0x00);
@@ -20,16 +20,16 @@ function int Q4VC(obj Q68S) {
 
 function int Q4VD(obj Q68S) {
 	if (Q4YU) {
-		return(Q4V6(Q68S));
+		return(has_order_sigil(Q68S));
 	}
-	return(Q4VC(Q68S));
+	return(has_chaos_sigil(Q68S));
 }
 
 function int Q4VB(obj Q68S) {
 	if (Q4YU) {
-		return(Q4VC(Q68S));
+		return(has_chaos_sigil(Q68S));
 	}
-	return(Q4V6(Q68S));
+	return(has_order_sigil(Q68S));
 }
 
 function int Q5YE(obj speaker, obj this) {
@@ -91,14 +91,14 @@ function int isOrderGuard(obj speaker) {
 	return(hasScript(speaker, "orderguild"));
 }
 
-function int Q4ZT(obj speaker) {
+function int get_appropriate_guard_check_order_mode(obj speaker) {
 	if (Q4YU) {
 		return(isOrderGuard(speaker));
 	}
 	return(isChaosGuard(speaker));
 }
 
-function int Q500(obj speaker) {
+function int get_appropriate_guard_check_chaos_mode(obj speaker) {
 	if (Q4YU) {
 		return(isChaosGuard(speaker));
 	}
@@ -108,7 +108,7 @@ function int Q500(obj speaker) {
 function void Q4CQ(obj speaker) {
 	list Q5H7;
 	string Q58D;
-	if (Q500(speaker)) {
+	if (get_appropriate_guard_check_chaos_mode(speaker)) {
 		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		if (!Q4VD(speaker)) {
@@ -123,7 +123,7 @@ function void Q4CQ(obj speaker) {
 		bark(this, Q58D);
 		return();
 	}
-	if (Q4ZT(speaker)) {
+	if (get_appropriate_guard_check_order_mode(speaker)) {
 		Q5H7 = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		bark(this, Q58D);
@@ -169,7 +169,7 @@ function int Q4V2(obj speaker) {
 	if (speaker != Q5YH) {
 		return(0x01);
 	}
-	if ((getNotoriety(speaker) < 0x7F) || Q4VC(speaker) || Q4V6(speaker)) {
+	if ((getNotoriety(speaker) < 0x7F) || has_chaos_sigil(speaker) || has_order_sigil(speaker)) {
 		Q5YH = NULL();
 		return(0x00);
 	}
@@ -192,7 +192,7 @@ function int Q4V2(obj speaker) {
 	return(0x00);
 }
 
-function int Q4UZ(obj speaker) {
+function int check_speaker_is_dialogue_partner(obj speaker) {
 	if (speaker != Q5YH) {
 		return(0x01);
 	}
@@ -210,9 +210,9 @@ trigger speech("yea") {
 }
 
 trigger speech("no") {
-	return(Q4UZ(speaker));
+	return(check_speaker_is_dialogue_partner(speaker));
 }
 
 trigger speech("nay") {
-	return(Q4UZ(speaker));
+	return(check_speaker_is_dialogue_partner(speaker));
 }

@@ -1,0 +1,17 @@
+{
+  "script": "harbormastertest.m",
+  "commentary": "Q425 in the test variant performs no fee check at all, making 'request_docking_fee' semantically wrong; Q5NC in Q5SK is an obj (not a flag), and Q5NC in Q43Y is an int success flag from getLocalizedDesc (not an obj).",
+  "renames": {
+    "harbormastertest.Q5SK": { "verdict": "accept" },
+    "harbormastertest.Q43Y": { "verdict": "accept" },
+    "harbormastertest.Q425": { "verdict": "suggest", "suggestion": "initiate_docking", "reason": "The test version skips all fee logic and only prompts for ship selection, so 'request_docking_fee' misrepresents what the function does." },
+    "harbormastertest.Q5SK:Q5HY": { "verdict": "accept" },
+    "harbormastertest.Q5SK:Q5AB": { "verdict": "accept" },
+    "harbormastertest.Q5SK:Q5NC": { "verdict": "suggest", "suggestion": "key_obj", "reason": "Holds an obj returned by mobileHasObjWithListObjOfObj; 'has_crystal_var' implies a boolean but this is the actual key object (or NULL)." },
+    "harbormastertest.Q43Y:Q62K": { "verdict": "accept" },
+    "harbormastertest.Q43Y:Q5M7": { "verdict": "accept" },
+    "harbormastertest.Q43Y:Q47A": { "verdict": "accept" },
+    "harbormastertest.Q43Y:Q5NC": { "verdict": "suggest", "suggestion": "has_location_desc", "reason": "Here Q5NC is an int return value from getLocalizedDesc indicating whether a description was found, not an object; the name should reflect its boolean-int nature." },
+    "harbormastertest.Q425:Q4XN": { "verdict": "accept" }
+  }
+}

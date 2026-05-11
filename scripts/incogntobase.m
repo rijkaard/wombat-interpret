@@ -1,9 +1,9 @@
 inherits spelskil;
 
-function int Q4V7(obj it) {
+function int is_player_human_type(obj it) {
 	if (isMobile(it)) {
-		int Q65M = getObjType(it);
-		if ((Q65M == 0x0190) || (Q65M == 0x0191)) {
+		int item_type_id = getObjType(it);
+		if ((item_type_id == 0x0190) || (item_type_id == 0x0191)) {
 			return(0x01);
 		}
 	}
@@ -11,10 +11,10 @@ function int Q4V7(obj it) {
 }
 
 function int Q49Z(obj usedon) {
-	if (!Q50G(usedon)) {
+	if (!is_valid_spell_target(usedon)) {
 		return(0x00);
 	}
-	if (!Q4V7(usedon)) {
+	if (!is_player_human_type(usedon)) {
 		return(0x00);
 	}
 	if (hasScript(usedon, "remincognito")) {
@@ -30,16 +30,16 @@ function int Q4KA(obj user, obj usedon) {
 	int Q5NC = 0x00;
 	if (Q49Z(usedon)) {
 		Q5NC = 0x01;
-		int delay_ticks;
+		int Q4NC;
 		int Q4G8;
-		loc user_loc = getLocation(user);
+		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
 		doMobAnimation(usedon, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
 		sfx(there, 0x01EC, 0x00);
 		if (getSkillLevel(user, 0x19) < 0x0A) {
-			delay_ticks = 0x06;
+			Q4NC = 0x06;
 		} else {
-			delay_ticks = 0x06 * getSkillLevel(user, 0x19) / 0x05;
+			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05;
 		}
 		int Q527 = Q41J(user, usedon, 0x00, this);
 		obj Q4US = getItemAtSlot(usedon, 0x0B);
@@ -86,8 +86,8 @@ function int Q4KA(obj user, obj usedon) {
 			}
 		}
 		attachScript(usedon, "remincognito");
-		callback(usedon, delay_ticks, 0x1D);
+		callback(usedon, Q4NC, 0x1D);
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

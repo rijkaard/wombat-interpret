@@ -1,0 +1,29 @@
+{
+  "script": "bladed.m",
+  "commentary": "The first parameter of animate_weapon_swing is named container_obj but it is the mobile performing the animation, not a container.",
+  "renames": {
+    "bladed.Q5IH": { "verdict": "accept" },
+    "bladed.Q4Y8": { "verdict": "accept" },
+    "bladed.Q4IU": { "verdict": "accept" },
+    "bladed.Q4EN": { "verdict": "accept" },
+    "bladed.Q4EO": { "verdict": "accept" },
+    "bladed.Q4YR": { "verdict": "accept" },
+    "bladed.Q5IH:Q68S": { "verdict": "accept" },
+    "bladed.Q5IH:Q56O": { "verdict": "accept" },
+    "bladed.Q5IH:Q5HA": { "verdict": "accept" },
+    "bladed.Q5IH:Q5AI": { "verdict": "accept" },
+    "bladed.Q5IH:Q527": { "verdict": "accept" },
+    "bladed.Q4Y8:Q4DS": { "verdict": "accept" },
+    "bladed.Q4Y8:Q65M": { "verdict": "accept" },
+    "bladed.Q4Y8:Q61Z": { "verdict": "accept" },
+    "bladed.Q4IU:Q57Q": { "verdict": "suggest", "suggestion": "wielder", "reason": "The parameter is the mobile performing the weapon swing animation, not a container; container_obj is actively misleading here." },
+    "bladed.Q4IU:Q467": { "verdict": "accept" },
+    "bladed.Q4EN:Q4EC": { "verdict": "accept" },
+    "bladed.Q4EN:Q48G": { "verdict": "accept" },
+    "bladed.Q4EO:Q4EC": { "verdict": "accept" },
+    "bladed.Q4EO:Q65M": { "verdict": "accept" },
+    "bladed.Q4EO:Q65P": { "verdict": "accept" },
+    "bladed.Q4EO:Q67J": { "verdict": "accept" },
+    "bladed.Q4EO:Q48M": { "verdict": "accept" }
+  }
+}

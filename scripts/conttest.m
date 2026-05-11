@@ -1,13 +1,13 @@
-function int Q4P6(obj Q4E2, int Q65M) {
+function int create_objects_in_container(obj Q4E2, int Q65M) {
 	int num = 0x00;
-	obj Q4XN;
-	for (; num < Q65M; num++) {
-		Q4XN = createGlobalObjectIn(Q65M, Q4E2);
+	obj crystal_obj;
+	for (; num < item_type_id; num++) {
+		crystal_obj = createGlobalObjectIn(item_type_id, target_container);
 	}
 	return(0x01);
 }
 
 trigger speech("*") {
-	int Q5NC = Q4P6(this, 0x13FA);
+	int Q5NC = create_objects_in_container(this, 0x13FA);
 	return(0x01);
 }

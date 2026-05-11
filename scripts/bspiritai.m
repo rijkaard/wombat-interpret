@@ -20,23 +20,23 @@ forward void Q4GJ(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void Q4DH(int Q68Q);
+forward void remove_artifact_by_type(int Q68Q);
 
-forward void Q4BQ();
+forward void remove_invalid_artifact_items();
 
 trigger creation {
-	loc user_loc = getLocation(this);
-	sfx(user_loc, 0x0212, 0x00);
+	loc Q4VS = getLocation(this);
+	sfx(Q4VS, 0x0212, 0x00);
 	setMaxFatigue(this, 0x03E7);
 	setCurFatigue(this, 0x03E7);
 	enableBehaviors(this);
-	getMobsInRange(Q67L, user_loc, 0x06);
+	getMobsInRange(Q67L, Q4VS, 0x06);
 	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
 		setItem(Q67K, 0x01, Q5GY);
 	}
-	Q4BQ();
+	remove_invalid_artifact_items();
 	int Q68Q = 0x00;
-	Q4DH(Q68Q);
+	remove_artifact_by_type(Q68Q);
 	if (0x00 < numInList(Q67L)) {
 		shortcallback(this, 0x03, 0x2F);
 		Q5YK();
@@ -47,27 +47,27 @@ trigger creation {
 	return(0x00);
 }
 
-function void Q4DH(int Q68Q) {
-	if (Q68Q == 0x00) {
+function void remove_artifact_by_type(int Q68Q) {
+	if (artifact_mode_flag == 0x00) {
 		if (0x00 < numInList(Q67L)) {
-			for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
-				int Q61S = getObjType(Q67L[Q629]);
-				if (isValid(Q67L[Q629])) {
-					if (Q61S == 0x0336) {
-						removeItem(Q67L, Q629);
-						removeItem(Q67K, Q629);
+			for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
+				int checked_item_type_id = getObjType(Q67L[item_index]);
+				if (isValid(Q67L[item_index])) {
+					if (checked_item_type_id == 0x0336) {
+						removeItem(Q67L, item_index);
+						removeItem(Q67K, item_index);
 					}
 				}
 			}
 		}
 	} else {
 		if (0x00 < numInList(Q5CD)) {
-			for (Q629 = 0x00; Q629 < numInList(Q5CD); Q629++) {
-				if (!isValid(Q67L[Q629])) {
-					Q61S = getObjType(Q5CD[Q629]);
-					if (Q61S == 0x0336) {
-						removeItem(Q5CD, Q629);
-						removeItem(Q5CC, Q629);
+			for (item_index = 0x00; item_index < numInList(Q5CD); item_index++) {
+				if (!isValid(Q67L[item_index])) {
+					checked_item_type_id = getObjType(Q5CD[item_index]);
+					if (checked_item_type_id == 0x0336) {
+						removeItem(Q5CD, item_index);
+						removeItem(Q5CC, item_index);
 					}
 				}
 			}
@@ -77,17 +77,17 @@ function void Q4DH(int Q68Q) {
 }
 
 function void Q5YK() {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	int Q4IK;
 	loc there;
-	Q4BQ();
+	remove_invalid_artifact_items();
 	if (0x00 == numInList(Q67L)) {
 		shortcallback(this, 0x01, 0x35);
 	}
 	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
 		if (isValid(Q67L[Q629])) {
 			there = getLocation(Q67L[Q629]);
-			Q4IK = getDistanceInTiles(user_loc, there);
+			Q4IK = getDistanceInTiles(Q4VS, there);
 			if (Q4IK == 0x00) {
 				Q4IK = 0x01;
 			}
@@ -128,8 +128,8 @@ function void Q5YK() {
 					if (isValid(Q67L[Q4CW])) {
 						loc Q5JP = getLocation(Q67L[Q4CW]);
 						loc Q5JQ = getLocation(Q67L[Q5D4]);
-						int Q4IM = getDistance(user_loc, Q5JP);
-						int Q4IN = getDistance(user_loc, Q5JQ);
+						int Q4IM = getDistance(Q4VS, Q5JP);
+						int Q4IN = getDistance(Q4VS, Q5JQ);
 						if (Q4IM > Q4IN) {
 							Q5KI = Q67K[Q4CW];
 							Q5KH = Q67L[Q4CW];
@@ -152,10 +152,10 @@ function void Q5YK() {
 }
 
 function void Q4TV(obj victim) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	loc there = getLocation(victim);
 	trackee = victim;
-	int Q5R6 = getDistanceInTiles(user_loc, there);
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
 	if (Q5R6 < 0x01) {
 		Q5R6 = 0x01;
 		if (!isValid(victim)) {
@@ -175,20 +175,20 @@ function void Q4GJ(obj victim, int damage) {
 	}
 	Q423(this, victim, damage, 0x01, 0x00);
 	sfx(getLocation(this), 0x023B, 0x00);
-	if (Q50G(victim)) {
+	if (is_valid_spell_target(victim)) {
 		attachScript(victim, "poisoned");
 		setObjVar(victim, "poison_strength", 0x02);
 	}
 	return();
 }
 
-function void Q4BQ() {
-	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
-		if (isValid(Q67L[Q629])) {
-			int Q4XM = getObjType(Q67L[Q629]);
-			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-				removeItem(Q67L, Q629);
-				removeItem(Q67K, Q629);
+function void remove_invalid_artifact_items() {
+	for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
+		if (isValid(Q67L[item_index])) {
+			int item_type_id = getObjType(Q67L[item_index]);
+			if ((item_type_id == 0x0192) || (item_type_id == 0x0193)) {
+				removeItem(Q67L, item_index);
+				removeItem(Q67K, item_index);
 			}
 		}
 	}
@@ -196,9 +196,9 @@ function void Q4BQ() {
 }
 
 trigger callback(0x34) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	loc there = getLocation(trackee);
-	int Q5R6 = getDistanceInTiles(user_loc, there);
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
 	if (Q5R6 <= 0x01) {
 		if (!isValid(trackee)) {
 			return(0x00);
@@ -206,12 +206,12 @@ trigger callback(0x34) {
 		Q4GJ(trackee, 0x07);
 		Q5YK();
 	} else {
-		getMobsInRange(Q5CD, user_loc, 0x06);
+		getMobsInRange(Q5CD, Q4VS, 0x06);
 		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
 			setItem(Q5CC, 0x01, Q5GY);
 		}
 		int Q68Q = 0x01;
-		Q4DH(Q68Q);
+		remove_artifact_by_type(Q68Q);
 		if (0x00 < numInList(Q5CD)) {
 			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
 				int Q4XM = getObjType(Q5CD[Q5CI]);
@@ -232,29 +232,29 @@ trigger callback(0x34) {
 		}
 		if (Q4G9 == numInList(Q67L)) {
 			walkTo(this, there, 0x0F);
-			sfx(user_loc, 0x023A, 0x00);
+			sfx(Q4VS, 0x023A, 0x00);
 			shortcallback(this, Q5R6, 0x34);
 			return(0x00);
 		}
 		if (numInList(Q67L) < 0x01) {
-			sfx(user_loc, 0x023A, 0x00);
+			sfx(Q4VS, 0x023A, 0x00);
 			shortcallback(this, Q5R6, 0x35);
 			return(0x00);
 		}
 		Q5YK();
 	}
-	sfx(user_loc, 0x023A, 0x00);
+	sfx(Q4VS, 0x023A, 0x00);
 	return(0x00);
 }
 
 trigger callback(0x35) {
-	loc user_loc = getLocation(this);
-	getMobsInRange(Q5CD, user_loc, 0x06);
+	loc Q4VS = getLocation(this);
+	getMobsInRange(Q5CD, Q4VS, 0x06);
 	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
 		setItem(Q5CC, 0x01, Q5GY);
 	}
 	int Q68Q = 0x01;
-	Q4DH(Q68Q);
+	remove_artifact_by_type(Q68Q);
 	if (0x00 < numInList(Q5CD)) {
 		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
 			int Q4XM = getObjType(Q5CD[Q5CI]);
@@ -276,7 +276,7 @@ trigger callback(0x35) {
 	} else {
 		shortcallback(this, 0x02, 0x35);
 	}
-	sfx(user_loc, 0x023A, 0x00);
+	sfx(Q4VS, 0x023A, 0x00);
 	return(0x00);
 }
 
@@ -298,8 +298,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc user_loc = getLocation(this);
-	sfx(user_loc, 0x023A, 0x00);
+	loc Q4VS = getLocation(this);
+	sfx(Q4VS, 0x023A, 0x00);
 	shortcallback(this, 0x03, 0x2F);
 	return(0x00);
 }

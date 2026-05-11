@@ -8,7 +8,7 @@ trigger creation {
 }
 
 trigger use {
-	if (!Q4H6(user)) {
+	if (!consume_potion(user)) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);

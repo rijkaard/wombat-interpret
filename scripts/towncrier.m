@@ -29,14 +29,14 @@ trigger speech("news") {
 	return(0x01);
 }
 
-function void Q67N() {
-	string Q58D;
-	string Q4IC;
+function void display_crier_messages() {
+	string current_item_in_contents;
+	string message_index;
 	systemMessage(gm, "TOWN CRIER MESSAGES");
 	for (int i = 0x00; i < numInList(Q63X); i++) {
-		Q4IC = i;
-		Q58D = Q63X[i];
-		systemMessage(gm, Q4IC + ": " + Q58D);
+		message_index = i;
+		current_item_in_contents = Q63X[i];
+		systemMessage(gm, message_index + ": " + current_item_in_contents);
 	}
 	return;
 }
@@ -55,7 +55,7 @@ trigger textentry(0x26) {
 	return(0x00);
 }
 
-function loc Q63Z() {
+function loc get_town_center_location() {
 	return(getMasterObjLoc(0x02));
 }
 
@@ -71,7 +71,7 @@ trigger textentry(0x25) {
 	systemMessage(gm, Q58D);
 	list Q638;
 	appendToList(Q638, text);
-	multiMessageToLoc(Q63Z(), "towncrieraddmessage", Q638);
+	multiMessageToLoc(get_town_center_location(), "towncrieraddmessage", Q638);
 	return(0x00);
 }
 
@@ -92,7 +92,7 @@ trigger textentry(0x27) {
 	systemMessage(gm, Q61F);
 	list args;
 	appendToList(args, Q58D);
-	multiMessageToLoc(Q63Z(), "towncrierremovemessage", args);
+	multiMessageToLoc(get_town_center_location(), "towncrierremovemessage", args);
 	return(0x00);
 }
 
@@ -137,7 +137,7 @@ trigger typeselected(0x3C) {
 	}
 	switch(objtype) {
 	case 0x00
-		Q67N();
+		display_crier_messages();
 		break;
 	case 0x01
 		systemMessage(gm, "Type in the message you wish to add: ");
@@ -163,14 +163,14 @@ trigger typeselected(0x3C) {
 function void Q63Y(obj it) {
 	list Q638;
 	appendToList(Q638, it);
-	multiMessageToLoc(Q63Z(), "towncrieradd", Q638);
+	multiMessageToLoc(get_town_center_location(), "towncrieradd", Q638);
 	return();
 }
 
 function void Q640(obj it) {
 	list Q638;
 	appendToList(Q638, it);
-	multiMessageToLoc(Q63Z(), "towncrierremove", Q638);
+	multiMessageToLoc(get_town_center_location(), "towncrierremove", Q638);
 	return();
 }
 

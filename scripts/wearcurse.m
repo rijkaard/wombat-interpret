@@ -7,7 +7,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q4HX(obj it) {
+function void detach_wear_enchantment_script(obj it) {
 	detachScript(it, "wearcurse");
 	return();
 }

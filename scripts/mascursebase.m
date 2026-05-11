@@ -7,8 +7,8 @@ function int Q4KU(obj user, loc place) {
 	int Q527;
 	for (int x = 0x00; x < numInList(Q5HT); x++) {
 		obj Q5HY = Q5HT[x];
-		if (Q50G(Q5HY)) {
-			if (!Q433(Q5HY)) {
+		if (is_valid_spell_target(Q5HY)) {
+			if (!is_reflective_object(Q5HY)) {
 				if (Q4IT(user, Q5HY, 0x00, 0x00)) {
 					Q5NC = 0x01;
 				}
@@ -16,7 +16,7 @@ function int Q4KU(obj user, loc place) {
 		}
 	}
 	sfx(place, 0x01FB, 0x00);
-	Q5UK(user, NULL(), 0x02, 0x00);
-	Q5UQ(this);
+	handle_pvp_crime_report(user, NULL(), 0x02, 0x00);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }

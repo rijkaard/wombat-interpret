@@ -43,7 +43,7 @@ function void Q4P5(obj Q4NO, obj user) {
 	}
 	int Q5K0 = Q5JY[0x02];
 	setObjVar(Q5C7, "power", Q5K0);
-	Q5RE(Q5C7, Q5JZ);
+	set_look_at_text(Q5C7, Q5JZ);
 	string Q5OM = Q5JY[0x03];
 	if (Q5OM == "") {
 		Q5OM = Q5K1;

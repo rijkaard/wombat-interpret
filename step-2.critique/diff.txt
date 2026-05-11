@@ -1,0 +1,341 @@
+Changed renames: 231 of 1520 total
+
+"bladed.Q4IU:Q57Q"               "container_obj" → "wielder"  // The parameter is the mobile performing the weapon swing animation, not a container; container_obj is actively misleading here.
+"bounty.Q4SU:Q4XG"               "hair_hue_offset" → "skin_hue_offset"  // This variable holds the body hue of the killer (via getHue(killer)) used to determine skin tone, not hair hue.
+"bountyboard.Q4RX:Q65M"          "item_type_id" → "hair_type_id"  // The parameter is a hair item type used in a switch to pick a style description; hair_type_id is more precise than the generic item_type_id.
+"bountyboard.Q4RX:Q5Y4"          "selected_bounty_text" → "hair_desc"  // The variable holds a hair style description string; selected_bounty_text is misleading in a function that has nothing to do with bounties.
+"bountyboard.Q4SU:Q4XG"          "hair_hue_offset" → "skin_hue_offset"  // This parameter is used to compute a skin-tone bucket, not a hair hue; carrying the hair_hue_offset name into the skin-color function is incorrect.
+"bountyboard.Q4SU:Q5Y4"          "selected_bounty_text" → "skin_desc"  // The variable holds a skin color description string; selected_bounty_text is misleading in get_skin_color_description.
+"bountyboard.Q4RY"               "get_murder_threat_description" → "get_random_murder_threat_phrase"  // The murder count parameter is unused and the selection is purely random, matching the naming pattern of the parallel function get_random_bounty_header_phrase.
+"bountyboard.Q4RY:Q5Y8"          "bounty_announcement_list" → "threat_phrase_list"  // The list holds murder-threat phrases, not bounty announcements; threat_phrase_list is accurate and avoids confusion with the header-phrase list in Q4J2.
+"bountyboard.Q4RY:Q5Y4"          "selected_bounty_text" → "threat_phrase"  // The variable holds the randomly selected murder threat phrase; selected_bounty_text is too generic for this helper function.
+"bountyboard.Q4J2:Q5Y8"          "bounty_announcement_list" → "header_phrase_list"  // The list holds bounty header opening phrases; header_phrase_list distinguishes it from the threat phrase list used in get_murder_threat_description.
+"bountyboard.Q4J2:Q5Y4"          "selected_bounty_text" → "header_phrase"  // The variable holds the randomly selected header phrase; selected_bounty_text is too generic for this function.
+"bountyclaim.Q55L:Q4QI"          "unused_variable" → "stored_killer"  // The variable is assigned getObjVar(current_item_in_contents, "killer") and then compared to the killer parameter; it is actively used, not unused.
+"bountymark.Q4S2"                "get_killer_kill_count" → "get_kill_count"  // Called with both attacker and victim (this), so 'killer' in the name is inaccurate.
+"bspiritai.Q4DH"                 "remove_artifact_by_type" → "remove_artifact_by_mode"  // The parameter controls which list (active or candidate) is used, not which type to remove — the removed type is always the same hardcoded value.
+"build.Q5IK:Q5H7"                "location_to_check" → "coord_string"  // This local is a string built from x/y/z coordinates passed to escript, not a loc value, so location_to_check is misleading.
+"build.Q4JL:Q56N"                "embankment_options_list" → "options"  // This list holds general tool menu entries unrelated to embankments; the embankment name is a copy-paste from a more specific function.
+"build.Q5RI:Q56N"                "embankment_options_list" → "options"  // This is a generic selectType options list for terrain types, not embankment options.
+"build.Q5IA:Q56N"                "embankment_options_list" → "options"  // This is a generic selectType options list for transition types, not embankment options.
+"build.Q479:Q56N"                "embankment_options_list" → "embankment_options"  // Embankment-specific context makes the name accurate, but _list suffix is redundant.
+"build.Q5I8:Q56N"                "embankment_options_list" → "options"  // This list holds terrain flora placement type entries, not embankment options.
+"build.Q5ZH"                     "show_terrain_type_deselector" → "show_random_tile_type_selector"  // The function selects which tile types to use for random fill (populates Q5ZG); nothing is being deselected.
+"build.Q5ZH:Q56N"                "embankment_options_list" → "options"  // This list holds tile type entries for random fill selection, not embankment options.
+"calm.Q4J4:Q5XF"                 "nearby_creatures_and_players" → "entities_in_range"  // Shorter and equally precise; the list holds both NPCs and players gathered within range.
+"calm.Q4J4:Q5Z4"                 "current_target_entity" → "entity"  // Used solely as a loop iteration variable; short scoped name is cleaner and conventional.
+"carpentry.Q5QQ"                 "show_chair_selection_menu" → "open_chair_selection_menu"  // show_chair_selection_menu uses show_ while the parallel functions use open_; unifying to open_ is consistent with the other two menu functions.
+"cityguard.Q4K7:Q5N7"            "threat_message" → "warning_message"  // The messages in warn_suspicious_target are cautionary warnings (watch thyself, don't break laws), not threats; threat_message fits aggro_criminal_target better.
+"cityguard.Q4K7:Q5N8"            "threat_message_list" → "warning_message_list"  // Parallel rename to warning_message; the list is a pool of warning speeches, not threats.
+"comcrystal.Q42O"                "get_connected_users_count" → "get_link_count"  // Q535 is a list of linked crystal objects and the bark output labels them 'links', not users.
+"comcrystal.Q4YY:Q5NC"           "has_crystal_var" → "result"  // It is a plain boolean return value of hasObjVar, not a meaningful 'crystal var' of any kind.
+"conttest.Q4P6:Q4XN"             "crystal_obj" → "created_obj"  // The variable holds the result of createGlobalObjectIn in a container test script; no crystals are involved.
+"corpse.Q4UW"                    "check_corpse_decay_health" → "flag_human_corpse_access"  // The function only calls receiveUnhealthyActionFrom when the corpse is a human body type; 'check_corpse_decay_health' implies a health/decay query that never happens.
+"defbonus.Q424:Q4XN"             "crystal_obj" → "armor"  // crystal_obj is a generic placeholder; this parameter is the armor item whose max AC is read in a defense-bonus script.
+"defbonus.Q424:Q5NC"             "has_crystal_var" → "result"  // has_crystal_var is a generic placeholder; this holds the int return value of setMaxArmorClass.
+"detctinv.Q4JG:Q4YM"             "nearby_objects_list" → "nearby_objects"  // Consistent with nearby_mobs; the _list suffix is redundant when both locals are lists.
+"dragonai.Q45M:Q4OS"             "direction_offset" → "facing_dir"  // The value comes from getFacing() and is a 0-7 cardinal direction, not an offset.
+"drink.Q5R9"                     "update_empty_container_appearance" → "update_container_appearance"  // The function sets appearance based on drink type for both empty and filled containers, so empty is incorrect.
+"duperfind.Q4Z6"                 "is_specific_item_type" → "is_gold_coin_type"  // Avoids collision with globals.is_specific_item_type (which checks 0x0EFA) and accurately describes the 0x0EED gold-coin check.
+"earthqukbase.Q4JU:Q486"         "earthquake_obj" → "victim"  // At every call site the argument is a victim mobile, making victim more precise than the generic earthquake_obj.
+"escort.Q4SF:Q65M"               "item_type_id" → "escort_type"  // The value is a quest/escort archetype index (0-7), not an item type ID; item_type_id is misleading and clashes with its usage in globals.m.
+"find.Q4P7"                      "filter_objects_by_criteria" → "filter_objects"  // 'by_criteria' is implicit in any filter function and adds noise without meaning.
+"find.Q4P7:Q57R"                 "objects_to_filter_list" → "objects_to_filter"  // The trailing '_list' is redundant since the declared type already conveys it.
+"find.Q4P7:Q5T8"                 "message_queue_count" → "match_count"  // This variable tracks the number of matched objects, not anything related to a message queue.
+"find.Q4P7:Q57Q"                 "container_obj" → "candidate"  // 'container_obj' implies a UO inventory container, but this is just an iterable element being tested against criteria.
+"findmobile.Q4P7:Q5T8"           "message_queue_count" → "match_count"  // This variable holds the count of objects passing the filter criteria, not any queue of messages.
+"findmobile.Q4P7:Q57Q"           "container_obj" → "candidate"  // The object is any item being tested against filter criteria, not specifically a container.
+"gatetrvlbase.Q42F:Q65F"         "travel_location" → "source_loc"  // Q65F is the user's current location passed in for mapping to a destination, so travel_location ambiguously implies it is already the destination.
+"globals.Q4ZZ"                   "check_multi_at_locations_equal" → "is_obj_on_same_multi_as_loc"  // The function compares an object's multi to a location's multi, not two locations to each other — check_multi_at_locations_equal implies the latter.
+"globals.Q4ZZ:Q4G3"              "location_coordinate" → "where"  // location_coordinate is verbose for a loc parameter; where is the idiomatic short form used in other functions in this file for the same type.
+"globals.Q4ZS"                   "check_multi_at_location" → "is_obj_on_multi"  // The function is a boolean predicate returning whether the object's location resolves to the given multi; is_ prefix makes the intent clear and matches the pattern of other predicates.
+"globals.Q4ZS:Q68S"              "target_player" → "subject"  // target_player implies a player character but the parameter is any object being tested against the multi; subject is neutral and accurate.
+"globals.Q4SA:Q4G3"              "location_coordinate" → "where"  // Same as Q4ZZ:Q4G3 — where is the idiomatic short form used throughout this file for loc parameters.
+"globals.Q4BL"                   "check_disabled_feature" → "is_feature_disabled"  // The function returns 1 when the feature is disabled and messages the user; is_feature_disabled matches the boolean-int return convention used throughout this file.
+"globals.Q4BL:Q480"              "is_disabled_flag" → "is_disabled"  // is_disabled_flag is redundant; the is_ prefix already signals a boolean int and _flag adds nothing.
+"globals.Q4BD"                   "is_pet_has_boss" → "pet_has_boss"  // is_pet_has_boss is ungrammatical; pet_has_boss reads as a clean predicate matching the subject-verb pattern used for other boolean functions.
+"globals.Q426:Q65M"              "item_type_id" → "resurrect_type"  // The parameter is passed directly to the resurrectType obj-var on the target; resurrect_type is specific where item_type_id is generic.
+"globals.Q4SM:Q5NC"              "has_crystal_var" → "orig_notoriety"  // The local holds the notoriety value to be returned — has_crystal_var is a stale placeholder that describes nothing about its actual content.
+"globals.Q662"                   "remove_invisibility_and_hide_script" → "remove_invis_and_hidesk"  // The proposed name is excessively long; hidesk is the exact script name used in the code so the abbreviation is lossless and more concise.
+"globals.Q662:Q61K"              "item_from_corpse" → "target_obj"  // The parameter is any object whose visibility state is being cleared, not necessarily an item from a corpse; item_from_corpse is misleading.
+"globals.Q662:Q5MG"              "remove_hide_skill_script" → "remove_hidesk"  // The parameter is a boolean int flag controlling whether the hidesk script is detached; remove_hide_skill_script is verbose and the exact script name is more precise.
+"globals.Q4RM:Q68S"              "target_player" → "caster"  // This local in get_spell_caster holds the retrieved caster object being returned; target_player contradicts the variable's actual role.
+"globals.Q4HU:Q5NC"              "has_crystal_var" → "teleport_result"  // In cleanup_corpse_contents this variable captures the int return value of teleport(); has_crystal_var is a leftover placeholder name.
+"globals.Q41Y:Q518"              "board_index" → "type_index"  // board_index implies a game board concept; this is simply the inner loop index over valid_item_types, so type_index is accurate and unambiguous.
+"guard.Q4ZW:Q5HY"                "target_player" → "patrol_obj"  // The parameter is the NPC being checked for continue-patrol state, not necessarily a player; target_player is misleading for a guard patrol function.
+"guarded.Q49I:Q65M"              "item_type_id" → "offense_type"  // The value is an offense code (use/entered/attack/death) stored as guardedObjectComplaint, not an item type id.
+"guildbase.Q4RT:Q65M"            "item_type_id" → "guild_type"  // The parameter is a guild type discriminant (0/2/3), not an item type id.
+"guildbase.Q4RT:Q65P"            "item_adjective" → "type_article"  // The variable holds the guild type article phrase (an order/a chaos/a standard), not an item adjective.
+"guildbase.Q4RS:Q65M"            "item_type_id" → "guild_type"  // Same as Q4RT:Q65M — the parameter is a guild type discriminant, not an item type id.
+"guildbase.Q4RS:Q65P"            "item_adjective" → "type_suffix"  // The variable holds the parenthetical guild suffix ((Order)/(Chaos)/empty), not an item adjective.
+"guildbase.Q4RV:Q65M"            "item_type_id" → "guild_type"  // Same pattern — a guild type discriminant, not an item type id.
+"guildbase.Q4RV:Q5OM"            "find_script_name" → "stone_script_name"  // The variable holds the guildstone script name (orderguildstone/chaosguildstone/guildstone); find_script_name implies a search that does not occur.
+"guildbase.Q4RU"                 "get_guild_type_identifier" → "get_guild_script_name"  // The function returns a script name string (orderguild/chaosguild) used directly with hasScript/attachScript, making script_name more precise than identifier.
+"guildbase.Q4RU:Q65M"            "item_type_id" → "guild_type"  // Same pattern — a guild type discriminant, not an item type id.
+"guildbase.Q4RU:Q5OM"            "find_script_name" → "guild_script_name"  // Holds the guild script name (orderguild/chaosguild) passed directly to hasScript/attachScript; find_script_name implies a search that does not occur.
+"harbormaster.Q5SK:Q5NC"         "has_crystal_var" → "key_obj"  // The variable holds an obj returned by mobileHasObjWithListObjOfObj, not a boolean flag; 'key_obj' accurately reflects that it is the matching key object (or NULL).
+"harbormastertest.Q5SK:Q5NC"     "has_crystal_var" → "key_obj"  // Holds an obj returned by mobileHasObjWithListObjOfObj; 'has_crystal_var' implies a boolean but this is the actual key object (or NULL).
+"harbormastertest.Q43Y:Q5NC"     "has_crystal_var" → "has_location_desc"  // Here Q5NC is an int return value from getLocalizedDesc indicating whether a description was found, not an object; the name should reflect its boolean-int nature.
+"harbormastertest.Q425"          "request_docking_fee" → "initiate_docking"  // The test version skips all fee logic and only prompts for ship selection, so 'request_docking_fee' misrepresents what the function does.
+"hidesk.Q4V8:Q4CZ"               "target_in_list" → "candidate"  // It is a loop iteration variable holding one element from the list; a short name like candidate is clearer than the wordy target_in_list.
+"hintgivetest.Q43A:Q4XN"         "crystal_obj" → "hint_obj"  // This is the object output from getHint representing the quest item; crystal_obj is a generic placeholder name that does not convey its purpose.
+"hintgivetest.Q43A:Q5NC"         "has_crystal_var" → "hint_found"  // This holds the boolean return value of getHint indicating success; has_crystal_var is a generic pattern name that obscures the meaning.
+"hintgivetest.Q43B:Q4XN"         "crystal_obj" → "hint_obj"  // Same as Q43A; this is the quest object from getHint and crystal_obj is a meaningless generic name.
+"hintgivetest.Q43B:Q5NC"         "has_crystal_var" → "hint_found"  // Same as Q43A; this is the boolean success flag from getHint and has_crystal_var is a generic placeholder.
+"housedeed.Q4WT:Q5AO"            "deed_object" → "house_object"  // Q5AO is the placed house multi structure, not the deed item; calling it deed_object conflicts with Q4H5 which is the actual deed.
+"housedeed.Q4WT:Q5AP"            "optional_extra_door" → "house_sign_object"  // The caller passes myhousesign into Q5AP, so optional_extra_door is inaccurate; it is the house sign which is attached to the key as an extra lockable.
+"housedeed.Q4WT:Q55T"            "contents_item_count" → "door_count"  // This is the count of doors in the unlock list, not generic contents; door_count is shorter and accurate.
+"housekey.Q4X7:Q55T"             "contents_item_count" → "door_count"  // The variable holds numInList of the house's myhousedoors list, so it counts doors, not generic contents.
+"human.Q506:Q4QI"                "unused_variable" → "nearby_check"  // The variable holds the result of objIsInRange and is immediately used in an if-test, so calling it unused_variable is misleading.
+"human_funcs.Q4CH:Q4QI"          "unused_variable" → "matched"  // The variable accumulates keyword match results and is returned, making `unused_variable` incorrect.
+"human_funcs.Q4Z8:Q61K"          "item_from_corpse" → "obj_to_check"  // The parameter is any object being tested against the guard list, not specifically an item from a corpse.
+"human_funcs.Q4LZ:Q4QI"          "unused_variable" → "found"  // The variable is the boolean match result that is returned, so `unused_variable` is incorrect.
+"human_funcs.Q5W3:Q61K"          "item_from_corpse" → "target_obj"  // The parameter is a general object whose location is checked for statics, not specifically an item from a corpse.
+"human_funcs.Q5W3:Q527"          "container_result" → "static_obj"  // The variable holds a static world object retrieved from the static objects list, not a container result.
+"identify.Q4XP:Q43P"             "magic_item_name_value" → "name"  // The variable holds a single string result returned immediately; 'name' is unambiguous in context and the _value suffix adds no information.
+"identify.Q4RB:Q4R4"             "full_item_description" → "description"  // The word 'full' and 'item' are redundant given the function is already get_item_description; 'description' is concise and unambiguous.
+"identify.Q4RB:Q5NC"             "has_crystal_var" → "has_magic"  // has_crystal_var is a generic inherited-module placeholder; in this function the int holds whether the item has a magic resource, so has_magic is precise.
+"immunity.Q434:Q61K"             "item_from_corpse" → "target"  // item_from_corpse is an inherited-module label for a different concept; the parameter is any object receiving an immunity buff, so 'target' is accurate and unambiguous.
+"immunity.Q434:Q65M"             "item_type_id" → "immunity_type"  // item_type_id implies an object-type integer, but this int selects 0/1/2 for poison/cold/fire immunity; immunity_type names its actual role.
+"incite.Q4CJ:Q5H7"               "location_to_check" → "creature"  // The parameter is an NPC obj checked for loyalty ObjVars; 'location_to_check' is wrong in type and meaning.
+"incite.Q4CJ:Q525"               "skill_index" → "loyalty"  // The int comes from getObjVar(..., 'myLoyalty') and is compared as a loyalty level; 'skill_index' is wrong and unrelated.
+"incogntobase.Q4V7"              "is_player_human_type" → "is_human_mobile"  // The function checks isMobile() then human body types 0x0190/0x0191 on any mobile, not only players; 'player' is misleading.
+"info.Q47O:Q4XG"                 "hair_hue_offset" → "obj_hue"  // This local stores getHue() on any non-mobile object; the 'hair' prefix is wrong since it applies to all non-mobile types.
+"jailcheck.Q65W"                 "teleport_jailed_player_to_unjail_location" → "teleport_to_unjail_location"  // The 'jailed_player' part is redundant context already implied by the script; shorter name is clearer.
+"jailcheck.Q65W:Q527"            "container_result" → "teleport_result"  // The variable holds the int return value of teleport(), not a container; 'container_result' is misleading.
+"key.Q4CC:Q6A0"                  "elevation_value" → "i"  // This is a plain loop index into the unlocked container list; naming it 'elevation_value' is wrong and confusing.
+"key.Q4CD:Q4WD"                  "hint_subject_object" → "topmost_container"  // The variable holds the result of getTopmostContainer(it) compared against user; 'hint_subject_object' does not describe its purpose.
+"keyring.Q51U:Q4EJ"              "door_index" → "key_index"  // The variable iterates over keys_in_keyring, not doors; 'door_index' misidentifies what is being indexed.
+"loadreag.Q4KH:Q5LF"             "garlic_reagent" → "garlic"  // Short-lived loop local; the _reagent suffix is redundant noise when the name already identifies the item.
+"loadreag.Q4KH:Q5LG"             "ginseng_reagent" → "ginseng"  // Same as garlic: _reagent suffix adds no information.
+"loadreag.Q4KH:Q5LI"             "nightshade_herb" → "nightshade"  // Nightshade is not specifically an herb in UO terminology and _herb is inconsistent with sibling names.
+"loadreag.Q4KH:Q5LJ"             "blood_moss_herb" → "blood_moss"  // Blood moss is not classified as an herb; _herb suffix is inaccurate and inconsistent.
+"loadreag.Q4KH:Q5LK"             "black_pearl_reagent" → "black_pearl"  // The _reagent suffix is redundant; other accepted names (mandrake_root, sulfurous_ash) carry no such suffix.
+"loadreag.Q4KH:Q5LM"             "spider_silk_reagent" → "spider_silk"  // The _reagent suffix is redundant and inconsistent with mandrake_root and sulfurous_ash.
+"lock_it.Q53O:Q4XN"              "crystal_obj" → "lock_target"  // crystal_obj is a generic globals placeholder; this param is specifically the object whose lock level is being set, so a local name is clearer.
+"lock_it.Q53P:Q4XN"              "crystal_obj" → "lock_target"  // Same reasoning as Q53O: the param is the object receiving the lock state, not a generic crystal.
+"markedobject.Q4RH:Q4NJ"         "item_object" → "city_index"  // The parameter is an integer index into a city list, not an object of any kind.
+"markedobject.Q4RH:Q5AH"         "character_location" → "city_location"  // This is a city recall destination location, not a character's personal location.
+"markedobject.Q4TG:Q4NJ"         "item_object" → "city_index"  // Same as Q4RH: the parameter is an integer city index used in a switch, not an object.
+"marker.Q42N:Q4D0"               "actual_target_location" → "mark_loc"  // This is the stored mark location being described; 'actual_target_location' is verbose and non-specific.
+"multistuff.Q593:Q5NC"           "has_crystal_var" → "found_key_obj"  // 'has_crystal_var' is a stale label from a different context; this holds the obj returned by mobileHasObjWithListObjOfObj, i.e. the key object found on the player.
+"multistuff.Q59B:Q5ND"           "location_description_type" → "unused_result"  // The variable is assigned setDecayCount's return value and never read; 'location_description_type' is entirely wrong for a discarded int result.
+"nonhuman.Q4KE:Q518"             "board_index" → "syllable_index"  // This counter iterates over syllables within a word, not any kind of board; board_index is a copy-paste label from unrelated code.
+"old_human.Q506:Q5XE"            "static_objects_list" → "nearby_objects"  // getObjectsInRange returns all objects (items, mobiles, etc.), not only statics, so static_objects_list is inaccurate.
+"opengate.Q4K1:Q59P"             "report_menu_options" → "menu_options"  // 'report_menu_options' imports a 'report' prefix with no meaning in a confirmation dialog context.
+"opengate.Q4C6"                  "is_moongate_blocked_by_justice_region" → "exits_justice_region"  // The function detects that the gate leads out of a justice region (triggering a confirmation prompt), not that anything is blocked.
+"opengate.Q4ZP:Q5YU"             "player_z_coordinate" → "player_z"  // '_coordinate' is redundant noise for a scoped local whose type and usage already make its meaning clear.
+"opengate.Q4ZP:Q5AW"             "gate_z_coordinate" → "gate_z"  // Same verbosity issue as player_z_coordinate; 'gate_z' is the established short form for the paired variable.
+"oracle.Q5T0:Q51K"               "target_message_keyword" → "message_keyword"  // In display_oracle_messages this holds the keyword of the current record being displayed, not a search target, so 'target' is misleading.
+"oracle.Q4PC:Q55K"               "found_index" → "record_keyword"  // This variable holds a string keyword extracted from the oracle record for comparison, not an index.
+"oracle.Q4QL:Q55K"               "found_index" → "input_keyword"  // This holds a word from the input list w being matched against oracle keywords, not a 'found index'.
+"orderchaos.Q4ZT"                "get_appropriate_guard_check_order_mode" → "is_speaker_same_faction"  // The function returns whether the speaker belongs to the same guard faction as this NPC; 'get_appropriate_guard_check_order_mode' is verbose and 'order_mode' is misleading since it handles both modes.
+"orderchaos.Q500"                "get_appropriate_guard_check_chaos_mode" → "is_speaker_rival_faction"  // Symmetric with Q4ZT; the function checks if the speaker is in the opposing faction, and 'chaos_mode' suffix is equally misleading.
+"orderchaos.Q4UZ"                "check_speaker_is_dialogue_partner" → "handle_nay_response"  // This function handles the 'no'/'nay' speech trigger by barking and clearing the dialogue partner, not merely checking who the speaker is.
+"pet.Q4RF:Q4NR"                  "total_bounty_count" → "total_boss_count"  // This holds numInList(myBoss), the count of boss entries in the pet's owner list, not a bounty count.
+"pet.Q4PB:Q698"                  "command_string" → "current_word"  // In find_name_index_in_list this variable holds each word from the text list during iteration, not a command string.
+"pet.Q4BY:Q618"                  "word_separator" → "name_index"  // This parameter is the index of the pet's name found within the spoken text list, not a word separator.
+"pet.Q4BY:Q4QI"                  "unused_variable" → "is_me"  // This variable is the function's return value (1 if next word is 'me', 0 otherwise) and is used by callers, so 'unused_variable' is incorrect.
+"pkpost.Q42G:Q47Z"               "container_object" → "bulletin_board"  // The parameter is explicitly the result of findClosestBBoard, not a generic container.
+"player.Q4TI"                    "notify_guild_removal" → "verify_guild_membership"  // The function checks that the guild still exists and syncs info on objectloaded; it does not specifically notify of removal.
+"player.Q4TI:Q55H"               "message_origin_location" → "broadcast_origin"  // This is a sentinel loc (0,0,-80) used as the source for multiMessageToLoc broadcast, not a meaningful message origin location.
+"poisoned.Q5JE"                  "check_poison_readiness" → "is_poison_active"  // The function returns whether the poison tick loop should continue; readiness implies preparation rather than an active-state check.
+"polymrphbase.Q4MU:Q5DR"         "objects_at_destination" → "undoincognito_args"  // The list is an empty args container passed to the undoincognito message, not a set of objects at a destination.
+"prisoner.Q4SG:Q636"             "callback_name" → "chosen_plea"  // The variable holds a randomly selected plea string, not a callback name.
+"prisoner.Q4TB:Q5KU"             "kidnapping_plea_options" → "exclamation_options"  // The list contains danger exclamations, not kidnapping pleas, so the name is copied incorrectly from Q4SG.
+"prisoner.Q4TB:Q636"             "callback_name" → "chosen_exclamation"  // The variable holds a randomly selected exclamation string, not a callback name.
+"prisoner.Q4TD:Q5KU"             "kidnapping_plea_options" → "adjective_options"  // The list contains negative adjectives, not kidnapping pleas, so the name is copied incorrectly from Q4SG.
+"prisoner.Q4TD:Q636"             "callback_name" → "chosen_adjective"  // The variable holds a randomly selected adjective string, not a callback name.
+"quest.Q66F:Q60R"                "selected_message_index" → "candidate_npc"  // The variable is declared as obj and holds the current NPC being tested in the loop, not a message index of any kind.
+"quest_general_funcs.Q4LW:Q58D"  "current_item_in_contents" → "greeting_bark"  // The variable holds the target's name with an exclamation mark for barking, not a generic content item.
+"quest_general_funcs.Q4RO:Q58D"  "current_item_in_contents" → "greeting"  // The variable accumulates the final greeting string returned by the function; 'current_item_in_contents' is a generic carry-over name that gives no context.
+"quest_general_funcs.Q4RP:Q5N7"  "threat_message" → "reward_message"  // The variable builds the NPC's payment offer text, not a threat; 'threat_message' is misleading here.
+"quest_general_funcs.Q4CP:Q4QI"  "unused_variable" → "item_name_matched"  // The variable is a boolean flag set when the player's speech matches a word in the reward item's name, so 'unused_variable' is actively misleading.
+"quest_general_funcs.Q4CP:Q58D"  "current_item_in_contents" → "response"  // The variable holds the NPC's refusal response string; 'current_item_in_contents' carries no meaning in this context.
+"quest_general_funcs.Q4C7:Q58D"  "current_item_in_contents" → "response"  // The variable accumulates the location-hint response string; 'current_item_in_contents' is generic and gives no context.
+"quest_general_funcs.Q59D:Q59W"  "fetch_reason_text" → "justification_text"  // This variable builds the murder justification clause, not a fetch reason; 'fetch_reason_text' is a copy-paste from the fetch quest code.
+"quest_murder_victim.Q4F9:Q58D"  "current_item_in_contents" → "selected_phrase"  // The variable holds a randomly picked string from justification_phrases, not an item being iterated from a container, so current_item_in_contents is semantically wrong here.
+"range.Q5RH:Q69E"                "range_change_result" → "result"  // The return value of changeRange is never read, so the verbose range_change_result adds no clarity over the conventional short name result.
+"remincognito.Q448:Q4EL"         "hair_equip_result" → "equip_result"  // The variable is unused after assignment so the verbose hair-specific prefix adds noise; a generic equip_result is sufficient.
+"remincognito.Q448:Q4EM"         "facial_hair_equip_result" → "facial_equip_result"  // Mirrors the suggested equip_result pattern for the hair slot; the full facial_hair_equip_result is redundant given the adjacent facial_hair_item already provides context.
+"reminvis.Q5MC:Q4XN"             "crystal_obj" → "target"  // The function makes any invisible object visible, not crystal-specific objects, so crystal_obj is misleading for this parameter.
+"rempara.Q5MD:Q4XN"              "crystal_obj" → "target"  // The parameter is never used inside the function (the body operates on the ambient crystal_obj), and naming it crystal_obj would shadow an existing in-scope name; target reflects what is passed at all call sites (this).
+"repinfo.Q5KN:Q539"              "var_name_list" → "var_name"  // The param is a string key name, not a list; matches the 'var_name' used for the same role in Q5KL and Q5KM.
+"repinfo.Q5KN:Q58D"              "current_item_in_contents" → "msg"  // This is a string display buffer built up for systemMessage, not an item from any container.
+"repinfo.Q5KN:Q4G3"              "location_coordinate" → "list_item"  // Declared as obj and holds each element of object_list; 'location_coordinate' implies a loc type which is incorrect.
+"repinfo.Q5KL:Q58D"              "current_item_in_contents" → "msg"  // Same pattern as Q5KN:Q58D — a string buffer passed to systemMessage, not a container item.
+"repinfo.Q5KM:Q58D"              "current_item_in_contents" → "msg"  // Same pattern as Q5KN:Q58D — a string buffer passed to systemMessage, not a container item.
+"repinfo.Q5KM:Q4G3"              "location_coordinate" → "list_item"  // Holds the obj retrieved from the obj-list var; 'location_coordinate' implies a loc type which is incorrect.
+"resdump.Q47U:Q4XN"              "crystal_obj" → "target_obj"  // 'crystal_obj' is not descriptive; this is the object passed in whose resources are being inspected.
+"resdump.Q47U:Q63R"              "cumulative_raw_skills" → "resource_count"  // Assigned numInList(resource_names) and used as a loop bound; 'cumulative_raw_skills' is wrong domain.
+"resdump.Q47U:Q5MV"              "target_level" → "amount"  // Reused as the output holder for each getResource call (min, max, region, custom); 'target_level' implies a difficulty level rather than a quantity.
+"resmenu.Q4KW:Q59P"              "report_menu_options" → "menu_options"  // 'report' implies a crime-report context; this is simply the options list passed to selectType for the resurrection yes/no prompt.
+"scissors.Q66C:Q69U"             "resource_count_string" → "amount_str"  // The type is already string, so '_string' suffix is redundant; a short name suffices for this single-use conversion local.
+"scissors.Q66C:Q5C2"             "resource_display_text" → "display_text"  // Dropping 'resource_' prefix makes it shorter without losing clarity, since the whole function is resource-display-related.
+"shipdeed.Q5SF:Q5AO"             "deed_object" → "ship_obj"  // Q5AO is the result of Q5SD() (the newly placed ship multi), not the deed; calling it 'deed_object' is wrong.
+"shipdeed.Q5SF:Q5AB"             "house_door_object" → "ship_door"  // The list iterated is 'myhousedoors' on a ship, so 'house_door_object' imports misleading house context; 'ship_door' is accurate and concise.
+"shipdeed.Q5SF:Q55T"             "contents_item_count" → "door_count"  // The value is numInList of the doors unlock list, not a generic contents count.
+"shiphold.Q41V:Q4XN"             "crystal_obj" → "hold_obj"  // 'crystal_obj' is a generic name from another context; Q4XN is the hold container passed to getMultiSlaveId and stored as 'myshiphold'.
+"shipplank.Q5S6:Q5AH"            "character_location" → "ship_location"  // The variable holds getLocation(ship), not a character's location.
+"shiptillerman.Q5S1"             "can_player_unlock_house" → "can_player_unlock_ship"  // The function checks ship key ownership specifically, not a house, so 'house' in the name is misleading in this context.
+"shiptillerman.Q62S"             "get_tillerman_variable" → "get_nav_point_index"  // Q5BA is the current nav point index; 'tillerman_variable' is too vague to convey its purpose.
+"speechrelay.Q5MB:Q5DP"          "empty_message_args" → "args"  // The list is immediately passed as message args and the 'empty' qualifier adds noise; args is sufficient at this scope.
+"spellwand.Q4ZO:Q5NC"            "has_crystal_var" → "can_cast"  // has_crystal_var is a generic placeholder; the variable holds the messageret result indicating whether the character can start casting.
+"spelskil.Q4SW:Q52T"             "quest_difficulty_level" → "circle_level"  // The parameter is a spell circle number used to compute cast time, not a quest difficulty level; quest_difficulty_level is a misleading cross-context name.
+"spelskil.Q501:Q5F8"             "switch_state_id" → "obj_type"  // The local holds the result of getObjType; switch_state_id implies a state machine index, not an object type ID.
+"spelskil.Q4SZ"                  "increment_value" → "increment_spell_circle"  // The function specifically increments a spell circle ID, not a generic value; increment_value conveys no domain meaning.
+"spelskil.Q4SX:Q52T"             "quest_difficulty_level" → "circle_level"  // Same param as Q4SW:Q52T — it's the spell circle level, not a quest difficulty level.
+"spelskil.Q4ES:Q5F8"             "switch_state_id" → "obj_type"  // The parameter is the object type ID to create, not a switch-state identifier.
+"spelskil.Q4T3:Q5NC"             "has_crystal_var" → "graphic_id"  // The local holds the resolved spell graphic/object type ID, not a boolean crystal-var flag.
+"spelskil.Q42P:Q527"             "container_result" → "scaled_damage"  // The local is an intermediate scaled damage value, not a container or result of a container operation.
+"spelskil.Q42Q:Q52T"             "quest_difficulty_level" → "circle_level"  // Same pattern as other Q52T params — it's a spell circle level used to scale damage, not a quest difficulty level.
+"spelskil.Q42Q:Q527"             "container_result" → "scaled_damage"  // Same as Q42P:Q527 — holds intermediate scaled damage, not a container result.
+"spelskil.Q41X:Q5NC"             "has_crystal_var" → "has_reflection"  // The local is a boolean flag for whether the target has magic reflection, not a generic crystal-var.
+"spelskil.Q41L:Q5NC"             "has_crystal_var" → "in_range"  // The local is a boolean return value for whether the target is within vertical range, not a crystal-var flag.
+"spelskil.Q43H:Q5NC"             "has_crystal_var" → "result"  // The local holds the return value of modifyStat and is never used as a flag; has_crystal_var implies a boolean check.
+"spelskil.Q4T7"                  "get_skill_icon_id" → "get_stat_gump_icon_id"  // The function returns a gump icon ID for a stat (not a skill), and 'skill_icon_id' implies skill-table lookup rather than a gump graphic.
+"spelskil.Q4T7:Q4ID"             "compass_direction" → "is_up"  // compass_direction is misleading for a flag that selects between up/down stat gump icons; is_up or direction_up matches the actual branch logic.
+"spelskil.Q42R:Q52T"             "quest_difficulty_level" → "circle_level"  // Same Q52T pattern — this is the spell circle level driving the damage table, not a quest difficulty level.
+"spelskil.Q4RN:Q52T"             "quest_difficulty_level" → "circle_level"  // Same Q52T pattern — it's the spell circle level used to compute delay, not a quest difficulty level.
+"spelskil.Q4BB:Q4WD"             "hint_subject_object" → "container"  // The local holds the result of getTopmostContainer(this); hint_subject_object is overly verbose and misleading about what the value is.
+"spelskil.Q5UR:Q5NC"             "has_crystal_var" → "disabled"  // The parameter is a flag suppressing the mana drain callback; has_crystal_var carries no meaning about its purpose.
+"spinning.Q5V4:Q5BX"             "script_name" → "product_name"  // This parameter holds the product type string ('yarn' or 'thread') stored in the CREATE_THIS objvar, not a generic script name.
+"spinning.Q5V4:Q5V6"             "spin_value" → "spin_amount"  // This is the numeric quantity of resource units to spin (30, 10, or 60), not a vague 'value'.
+"spinning.Q5V4:Q5UA"             "hue_color" → "hue"  // Hue is already a color concept; the _color suffix is redundant.
+"stables.Q42T"                   "item_in_container_list" → "obj_list_var_contains"  // The function calls hasObjListVar and isInList on an object's named objlist var, not on a container's contents.
+"stables.Q42T:Q61K"              "item_from_corpse" → "list_owner"  // This parameter is the object whose objlist var is queried (e.g. the pet); it has nothing to do with a corpse.
+"statfix.Q5ML:Q5NC"              "has_crystal_var" → "discard"  // This local is used only to sink the return values of setStatMod and setStatAttributeMax; `has_crystal_var` implies a boolean crystal-ownership check which is unrelated.
+"sumdeadtemp.Q5AF:Q68D"          "item_obj" → "corpse"  // `item_obj` is too generic; the function is `is_player_corpse` and the argument is always a corpse object.
+"swapitem.Q5XR"                  "change_object_type_and_scripts" → "swap_object_type"  // Shorter verb_noun form that matches the file name; detaching the old script and attaching the new one is inherent to swapping the type, not a separate concern worth naming.
+"tailor.Q4OV:Q5HM"               "cloth_loss_amount" → "material_loss_amount"  // The variable is also used to destroy leather in the leather branch, so cloth_loss_amount is misleading.
+"tailorbase.Q4S5:Q5KY"           "item_quantity" → "use_plural"  // The parameter is a boolean flag selecting plural vs singular form, not an item quantity count.
+"tinker.Q5IH:Q527"               "container_result" → "put_result"  // The variable holds the return value of putObjContainer, not a generic container result; a shorter name scoped to its single use is clearer.
+"torch.Q532:Q62A"                "current_container_type" → "item_type"  // getObjType returns the object's tile type ID, not anything related to containers.
+"torch.Q659:Q62A"                "current_container_type" → "item_type"  // Same as above — getObjType(this) is the light source's tile type, not a container type.
+"torch.Q658:Q62A"                "current_container_type" → "item_type"  // Same misnomer — getObjType(this) in blow_out_light_source is the object's tile type.
+"torch.Q49C:Q62A"                "current_container_type" → "item_type"  // Same misnomer — getObjType(this) in extinguish_light_source is the object's tile type.
+"towncrier.Q67N:Q58D"            "current_item_in_contents" → "crier_msg"  // The variable holds a single message string from the crier list; current_item_in_contents is verbose and misuses container-contents terminology.
+"tracking.Q4RJ:Q4IE"             "primary_direction" → "dir"  // It is a simple integer direction returned by getDirectionInternal; primary_direction is verbose for a short-lived loop-body local used only in a switch.
+"trap_globals.Q4YA"              "get_is_locked" → "is_locked"  // The function is a simple boolean predicate checking the isLocked objvar; get_is_locked redundantly prefixes get onto a predicate that reads naturally as is_locked.
+"trap_single.Q64S:Q4I2"          "damage_mult_local" → "damage_mult"  // The _local suffix is noise; the variable is already unambiguously local and damage_mult is sufficient.
+"tutwisp.Q5JU:Q58D"              "current_item_in_contents" → "notice_obj"  // The variable holds the newly created book object placed into the board, not an item being iterated from a container, so current_item_in_contents is misleading.
+"useristracking.Q4RJ:Q4IE"       "primary_direction" → "direction"  // The parameter is a plain direction integer; 'primary_direction' implies a hierarchy that doesn't exist here.
+"vendor.Q64F:Q63R"               "cumulative_raw_skills" → "amount"  // This is the maximum gold quantity to withdraw, not anything skill-related; 'cumulative_raw_skills' is a mis-attribution from another context.
+"virtueshield.Q4HV"              "trigger_callback" → "schedule_destroy"  // 'trigger_callback' names the mechanism, not the intent; the function exists only to schedule the shield destruction callback.
+"vortexai.Q4DH:Q68Q"             "artifact_mode_flag" → "use_secondary_list"  // The parameter selects between the primary tracked list (Q67L) when 0 and the current-range list (Q5CD) when 1; 'artifact_mode_flag' implies artifact logic that does not exist here.
+"wearagil.Q4HX"                  "remove_wear_script" → "detach_wear_enchantment_script"  // This function overrides the same-named virtual in wearstat; the name must match the parent and remove_wear_script is less descriptive of what it does.
+"wearbless.Q4HX"                 "remove_wear_script" → "detach_wear_enchantment_script"  // This function overrides the virtual in wearstat already named detach_wear_enchantment_script; the override must share the same name.
+"wearclmsy.Q4HX"                 "remove_wear_script" → "detach_enchantment_script"  // The engine uses 'detach' (detachScript) not 'remove', and 'enchantment' is the meaningful qualifier; 'wear_script' is too generic and loses the enchantment context.
+"wearcunn.Q4HX"                  "remove_wear_script" → "detach_enchantment_script"  // Engine vocabulary is 'detach' not 'remove', and 'enchantment' carries the semantically important qualifier that 'wear_script' discards.
+"wearcurse.Q4HX"                 "remove_wear_script" → "detach_enchantment_script"  // Engine vocabulary is 'detach' not 'remove', and 'enchantment' carries the semantically important qualifier that 'wear_script' discards.
+"wearfblmd.Q4HX"                 "remove_wear_script" → "detach_enchantment_script"  // Engine vocabulary is 'detach' not 'remove', and 'enchantment' carries the semantically important qualifier that 'wear_script' discards.
+"wearinvis.Q53Z"                 "consume_charge_and_return_remaining" → "consume_charge"  // Sibling scripts wearprtct and wearrflct name this identical pattern consume_charge; the return value is consumed only as a boolean, so the verbose suffix is not needed.
+"wearlight.Q53Z"                 "consume_charge_and_return_remaining" → "consume_charge"  // Identical function pattern is named consume_charge in wearprtct, wearrflct, and wearstat; consistency across the family outweighs the verbose return-value annotation.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bladed.m: The first parameter of animate_weapon_swing is named container_obj but it is the mobile performing the animation, not a container.
+  bounty.m: In get_skin_tone_description the hue variable is proposed as hair_hue_offset but it holds the body/skin hue, not hair.
+  bountyboard.m: Several locals reuse 'selected_bounty_text' across unrelated helper functions (hair, skin, threat), making each one misleading in context; and 'hair_hue_offset' is copied verbatim into the skin-color function where it describes a skin hue, not hair.
+  bountyclaim.m: The local named unused_variable is in fact used: it receives the killer obj-var and is tested in the comparison immediately after; the name is flatly wrong.
+  bountymark: get_killer_kill_count is misleading because the function is called with both the attacker and the bounty-marked victim as arguments — it is a general kill-count lookup, not specific to a killer.
+  bspiritai.m: remove_artifact_by_type is misleading — the parameter selects which list to operate on (active vs candidate), not which artifact type to remove; the type filtered (0x0336) is always the same.
+  build.m: show_terrain_type_deselector is inaccurate — the function selects tile types for random fill, not deselects anything; and embankment_options_list is used as the local name for generic menu option lists throughout most functions where it has nothing to do with embankments.
+  calm: nearby_creatures_and_players is accurate but unwieldy for a loop-heavy function; the loop variable current_target_entity is also verbose for what amounts to a simple iteration variable.
+  carpentry.m: The three menu-opener functions use inconsistent verb prefixes (show_ vs open_); all three call selectType in the same pattern, so the verb should be uniform.
+  cityguard.m: The locals named threat_message and threat_message_list in warn_suspicious_target describe warning/caution speech rather than threats; in aggro_criminal_target the same names are accurate. The notoriety_or_karma_value local in both functions is assigned but never read after assignment, so the name matters less than its being dead code.
+  comcrystal.m: Q535 holds linked crystal objects, not user objects, so get_connected_users_count misrepresents what is counted; the display string itself calls them 'links'. The recycled local name has_crystal_var in is_com_crystal is opaque.
+  conttest.m: The local obj variable Q4XN holds the result of createGlobalObjectIn and has no connection to crystals; the name crystal_obj was recycled from a shared renaming pool.
+  corpse.m: check_corpse_decay_health misnames the function: it neither checks decay nor health, but flags an unhealthy-action event on human-corpse access.
+  daemtrap.m: Q5DR (objects_at_destination) is declared but never populated—Q5FG (destination_objects) is the active list—so the two nearly identical names may cause confusion.
+  defbonus.m: Two of the four renames use generic placeholder names (crystal_obj, has_crystal_var) that do not reflect their roles in this armor-bonus context.
+  detctinv.m: nearby_objects_list should drop the _list suffix for consistency with the parallel nearby_mobs local.
+  dragonai.m: The direction_offset param name misrepresents the value, which is a cardinal facing direction (0-7), not an offset.
+  drink.m: update_empty_container_appearance is misleading — the function runs on filled containers to set their typed appearance, not only on empty ones.
+  duperfind.m: The proposed name is_specific_item_type for Q4Z6 collides with the identically-named function already defined in the inherited globals chain (which checks type 0x0EFA); Q4Z6 checks 0x0EED (gold coins) and should carry a name that distinguishes its purpose.
+  earthqukbase.m: The handler parameter name earthquake_obj is too generic; at every call site the argument is a victim mobile, matching the pattern of other spell scripts.
+  escort.m: The parameter Q65M in select_escort_dialogue is named item_type_id but it represents an escort quest type selector (0-7), not an item type; item_type_id is already used in globals.m for a different purpose.
+  find: The function name and parameter name are too verbose; the local 'message_queue_count' is semantically wrong — it tracks matched objects, not queued messages; 'container_obj' is misleading because it suggests a UO inventory container rather than an iterable candidate.
+  findmobile.m: Two locals are misnamed: the filtered count has no connection to message queues, and the iterated object is not necessarily a container.
+  gatetrvlbase.m: The parameter to get_travel_destination is the caller's source location, not the destination; travel_location conflates source and destination.
+  globals.m: Several locals retain placeholder names from the Q-era (has_crystal_var, board_index); a few parameter names are misleading about the type or role of the object being passed.
+  guard.m: One parameter name is misleading about the type of object being passed; all other renames are accurate.
+  guarded: Most renames are accurate; the main issue is that Q49I:Q65M is named item_type_id but the value is an offense code (0=use, 1=entered range, 2=attack/gotten, 3=death) stored as guardedObjectComplaint — it has nothing to do with item types.
+  guildbase: The Q65M param is named item_type_id in all four functions but it carries a guild type discriminant (0=standard, 2=order, 3=chaos), not an item type; the local string variables named item_adjective inherit the same wrong framing; and the two find_script_name locals carry no sense of what they name.
+  harbormaster.m: Q5NC is an obj (result of mobileHasObjWithListObjOfObj), not a boolean; 'has_crystal_var' reads as a flag but it's the matching key object.
+  harbormastertest.m: Q425 in the test variant performs no fee check at all, making 'request_docking_fee' semantically wrong; Q5NC in Q5SK is an obj (not a flag), and Q5NC in Q43Y is an int success flag from getLocalizedDesc (not an obj).
+  hidesk.m: The function name is accurate; the loop variable name is verbose for a simple iteration element.
+  hintgivetest.m: Function names are good; has_crystal_var is a generic pattern name that should reflect the actual boolean meaning, and crystal_obj does not describe the hint object it holds.
+  housedeed.m: Two parameter names in create_house_deed_key are misleading: Q5AO is the placed house multi object not the deed, and Q5AP is the house sign not a door; the door-list count variable name is also off.
+  housekey: Most names are accurate; one local in key_unlocks_house mislabels a door count as a contents count.
+  housesign.m: The function body operates on the member `crystal_obj` rather than the passed parameter, making the param rename to `crystal_obj` consistent with actual usage even if architecturally odd.
+  human.m: The param Q4QI in Q506 is actively used as the return value of objIsInRange and then immediately tested; calling it `unused_variable` is incorrect.
+  human_funcs.m: Several locals named `unused_variable` are actually used as return values or match flags; the param `Q61K` in guard-list and static-object functions is a general object, not specifically from a corpse.
+  identify.m: Three locals carry over the generic has_crystal_var placeholder or are over-specified; trimming them improves readability without losing clarity.
+  immunity.m: The two parameter names are borrowed from unrelated inherited-module slots and describe the wrong things entirely.
+  incite.m: Both parameter names for is_creature_loyal are wrong: the obj is a creature, not a location, and the int is a loyalty value, not a skill index.
+  incogntobase.m: The function checks any mobile for human body type, not specifically players; the name 'is_player_human_type' implies player-only.
+  info.m: One local name misidentifies a general hue value as hair-specific.
+  jailcheck.m: One local variable is misnamed: the return value of teleport() is an int result, not a container.
+  key.m: Two locals have names that don't match their actual use: the loop counter in assign_key_to_container is not an elevation value, and the topmost-container check variable is not a hint subject.
+  keyring.m: The loop index in attempt_unlock_with_keys is named 'door_index' but iterates over keys, not doors.
+  loadreag.m: Reagent locals are inconsistently suffixed: some append _reagent, some _herb, two have neither; all should drop the redundant suffix and use the plain reagent name.
+  lock_it.m: Q53P has no proposed function-level rename despite being a distinct unnamed function; the param renames to crystal_obj are consistent with the codebase convention but obscure the semantic meaning.
+  magepuzzle.m: Only one rename proposed; the script has many unnamed members and functions (Q5JJ, Q5JK, Q5HH–Q5HK, Q4WE–Q4WH, Q4KD, Q5GF, Q4EP) that are not covered.
+  markedobject.m: The Q4NJ parameter is an integer city index, not an object; 'item_object' is misleading. Q5AH is a city destination location, not a character location.
+  marker.m: The first parameter of Q42N is proposed as 'actual_target_location' but it is specifically the marked location stored on the rune; a shorter name is more appropriate.
+  masterguildstone.m: Both Q663 locals are declared but never assigned or read within their respective functions; names are acceptable as documentation.
+  multistuff.m: Two locals are misnamed: Q5NC carries a misleading 'crystal_var' label from a different context, and Q5ND in reset_multi_decay is named 'location_description_type' when it just holds the discarded return value of setDecayCount.
+  nonhuman.m: The inner syllable-loop counter Q518 is mislabeled board_index; it iterates syllables within a word and has nothing to do with boards.
+  old_human.m: The local Q5XE in check_nearby_scavenge_targets holds all objects from getObjectsInRange, not only statics; static_objects_list is misleading.
+  opengate: Three issues: 'report_menu_options' carries a misleading 'report' prefix for what is a plain Yes/No dialog list; 'is_moongate_blocked_by_justice_region' implies prevention but the gate is not blocked — it merely prompts for confirmation when crossing out of a justice region; the '_coordinate' suffix on the two z-value locals is needlessly verbose for scoped variables.
+  oracle.m: Most renames are accurate; the key issue is that 'found_index' is used for two different string variables that hold keyword values, not indices, and 'target_message_keyword' is misleading in display_oracle_messages where no search is occurring.
+  orderchaos.m: The two 'get_appropriate_guard_check_*_mode' names are verbose and the mode suffix is confusing since each function serves both order and chaos contexts; the 'check_speaker_is_dialogue_partner' name misrepresents a handler that performs an action and returns a status.
+  pet.m: Four locals need correction: the boss count is not a bounty count, find_name_index_in_list iterates over words not commands, check_next_word_is_me receives a name index not a separator, and its return variable is used externally so 'unused_variable' is wrong.
+  pkpost.m: The function parameter Q47Z is specifically a bulletin board object (obtained via findClosestBBoard), so naming it container_object is too generic and misleading.
+  player.m: notify_guild_removal misrepresents the function's purpose (it validates/syncs guild membership on load, not specifically notifying of removal), and the sentinel broadcast location variable name is confusing.
+  poisoned.m: check_poison_readiness is a weak name for a function that determines whether the poison effect should continue ticking.
+  polymrphbase.m: The local `objects_at_destination` is misleading; it is an empty args list passed to the undoincognito message, not a collection of objects at a destination.
+  prisoner.m: The locals Q5KU and Q636 are named identically across three functions even though they hold semantically different data in each; Q636 named `callback_name` in all three is particularly wrong since it holds a random string value, not a callback name.
+  quest.m: Most renames are accurate; Q66F:Q60R is typed as obj and holds the current NPC candidate, not any kind of index.
+  quest_general_funcs.m: Several locals reuse a generic 'current_item_in_contents' name inappropriate to their context, and 'threat_message' / 'fetch_reason_text' appear in functions where they do not describe threats or fetch reasons.
+  quest_murder_victim: The local name current_item_in_contents in build_murder_victim_claim is carried over from the inherited script's generic temp variable and is misleading here where it holds a randomly selected phrase string, not an iterated container element.
+  range: The range_change_result local is unused after assignment, so a shorter name is preferable per the locals convention.
+  reminvis.m: The param name crystal_obj is misleading here — reminvis attaches to any invisible object (not crystals specifically); the function is a general visibility restorer.
+  rempara: The function name is accurate; the parameter rename is problematic because crystal_obj is already an ambient name in scope from the inherited chain and the parameter itself is never referenced inside the function body.
+  repinfo.m: Several locals are misnamed: the string-building buffer is called 'current_item_in_contents' but it's a message string, not a container item; the loop variable Q4G3 is typed obj but named 'location_coordinate'; Q539 should match the Q676 pattern used in the sibling functions.
+  resdump.m: Three locals need correction: the first parameter is called 'crystal_obj' but is the generic target being inspected; the loop-bound variable is misleadingly named 'cumulative_raw_skills'; the getResource output holder is called 'target_level' but is just a numeric result.
+  resmenu.m: One local needs correction: the selectType options list is called 'report_menu_options' but 'report' is wrong context here.
+  scissors.m: Function name and resource_amount are solid; the two intermediate string locals are over-named for their narrow scope.
+  shipdeed.m: Q5AO is the newly created ship object, not the deed — 'deed_object' is a misidentification; also Q5AB and Q55T can be tightened.
+  shiphold.m: The parameter name 'crystal_obj' is a misapplied generic placeholder; the param is the hold container being registered.
+  shipplank.m: The local Q5AH in play_music_to_ship_occupants is the ship's location, not a character location — the proposed name is misleading.
+  shiptillerman.m: Q5S1 checks ship ownership in a ship context so 'house' in the name is misleading; Q62S returns the nav point index, not a generic tillerman variable.
+  speechrelay.m: empty_message_args is overly verbose for a trivial empty list used in a single message call.
+  spellwand.m: Q5NC in can_character_start_casting carries the generic has_crystal_var placeholder rather than a name reflecting its actual role.
+  spelskil.m: Several local/param names use 'has_crystal_var' or 'switch_state_id'/'container_result' where those generic placeholders don't describe the actual value; a few function names are slightly off but mostly acceptable.
+  spinning: Three locals need correction: script_name is the product type string not a script identifier, spin_value is a quantity not a value, and hue_color is redundant (hue is already a color).
+  stables: The function item_in_container_list is misnamed (it checks an objlist var, not a container) and its first parameter item_from_corpse is entirely wrong (it is the object that owns the list, not something from a corpse).
+  statfix.m: The param rename `has_crystal_var` for Q5ML:Q5NC is technically consistent with the project-wide convention but the name is misleading in this context where it is used as a discard target for setStatMod/setStatAttributeMax return values, not a crystal-related flag.
+  sumdeadtemp.m: The param rename for Q5AF:Q68D conflicts with the function's own name: calling the corpse argument `item_obj` is generic and misleading when `is_player_corpse` makes clear the argument is a corpse.
+  swapitem: Function name is accurate but too verbose and does not follow the preferred verb_noun format; the script-swap is an implementation detail of the type change.
+  tailor.m: cloth_loss_amount is reused for leather material loss in the leather branch, making the name misleading in that context.
+  tailorbase.m: The item_quantity parameter in get_resource_description is actually a boolean plural flag, not a quantity count.
+  torch: current_container_type is a misnomer throughout — getObjType returns the tile/item type ID of the light source object itself, not a container type; all four Q62A locals should be renamed.
+  towncrier.m: The two local names in display_crier_messages diverge in quality: message_index is fine, but current_item_in_contents is verbose and borrows container terminology that does not apply here.
+  trap_globals.m: get_is_locked is an awkward name for a predicate function; is_locked better matches the boolean-check convention used elsewhere in this codebase.
+  trap_single.m: damage_mult_local carries a redundant _local suffix that adds noise without meaning in a locals context.
+  tutwisp.m: The local named current_item_in_contents in create_dragon_slaying_notice is misleading — it holds the newly created notice book object, not an element being iterated from a container.
+  useristracking.m: The function name is accurate but the direction parameter local name 'primary_direction' overstates its role — it's just the direction int, not a compound concept.
+  vendor.m: The local parameter Q63R in withdraw_gold_for_user is named 'cumulative_raw_skills', which is entirely wrong — it is the maximum gold amount to withdraw.
+  virtueshield.m: The proposed name 'trigger_callback' is too generic — the function's sole purpose is to schedule the shield's self-destruction via a short callback.
+  vortexai.m: The parameter name artifact_mode_flag for the list-selector argument in remove_shields_by_type is misleading; the flag has nothing to do with artifacts — it selects between the initial tracked mob list (Q67L) and the current-range mob list (Q5CD).
+  wearagil.m: Q4HX appears to have already been renamed to detach_wear_enchantment_script (matching the virtual declared in wearstat); proposing remove_wear_script would create a name mismatch with the parent-class override.
+  wearbless.m: Same issue as wearagil: Q4HX overrides the detach_wear_enchantment_script virtual in wearstat and must keep that name; remove_wear_script would be inconsistent with the parent.
+  wearclmsy.m: Single-proposal batch for the Clumsy enchantment script (DEX −10 on equip); the proposed name drops 'enchantment' context and uses 'remove' where the engine API consistently uses 'detach'.
+  wearcunn.m: Single-proposal batch for the Cunning enchantment script (INT +10 on equip); same naming issue as the other wear-enchantment scripts — the proposed name misuses 'remove' and drops 'enchantment'.
+  wearcurse.m: Single-proposal batch for the Curse enchantment script (all three stats −10 on equip); same naming issue as the other wear-enchantment scripts.
+  wearfblmd.m: Single-proposal batch for the Feeblemind enchantment script (INT −10 on equip); same naming issue as the other wear-enchantment scripts.
+  wearinvis.m: The proposed name is inconsistent with the parallel charge-consuming function in sibling scripts wearprtct and wearrflct, which both use the simpler consume_charge; the return value is used only for truthiness at all call sites, so the _and_return_remaining suffix adds length without adding clarity.
+  wearlight.m: Same naming inconsistency as wearinvis: the proposed name diverges from the consume_charge convention used by wearprtct and wearrflct for structurally identical functions.

@@ -10,7 +10,7 @@ member int Q42Y;
 
 member int Q4FG;
 
-function void Q5JB(obj victim, int strength) {
+function void apply_poison_damage_by_strength(obj victim, int strength) {
 	Q4FG = getCurHP(victim);
 	switch(strength) {
 	case 0x01
@@ -41,7 +41,7 @@ function void Q5JB(obj victim, int strength) {
 	return();
 }
 
-function int Q5JE(obj victim) {
+function int check_poison_readiness(obj victim) {
 	if (isDead(this)) {
 		return(0x00);
 	}
@@ -56,43 +56,43 @@ function int Q5JE(obj victim) {
 }
 
 trigger creation {
-	if (!Q5JE(this)) {
-		Q660(this);
+	if (!check_poison_readiness(this)) {
+		cure_poison_effect(this);
 		return(0x00);
 	}
 	strength = getObjVar(this, "poison_strength");
 	setPoisoned(this, 0x01);
 	Q4R0 = 0x0F;
-	Q5JB(this, strength);
+	apply_poison_damage_by_strength(this, strength);
 	Q5JF = (random(0x0A, 0x14) * strength);
 	callBack(this, Q4R0, 0x53);
 	return(0x01);
 }
 
 trigger callback(0x53) {
-	if (!Q5JE(this)) {
-		Q660(this);
+	if (!check_poison_readiness(this)) {
+		cure_poison_effect(this);
 		return(0x00);
 	}
 	Q5JF--;
 	if (Q5JF < 0x01) {
 		systemMessage(this, "The poison seems to have worn off.");
-		Q660(this);
+		cure_poison_effect(this);
 		return(0x00);
 	}
 	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
-	if (!Q5JE(this)) {
-		Q660(this);
+	if (!check_poison_readiness(this)) {
+		cure_poison_effect(this);
 		return(0x00);
 	} else {
 		if (!random(0x00, 0x02)) {
 			strength = getObjVar(this, "poison_strength");
-			Q5JB(this, strength);
+			apply_poison_damage_by_strength(this, strength);
 		}
 		callBack(this, Q4R0, 0x53);
 		return(0x00);
 	}
-	Q660(this);
+	cure_poison_effect(this);
 	return(0x00);
 }
 

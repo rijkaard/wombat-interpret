@@ -1,0 +1,8 @@
+{
+  "script": "bountyinfo.m",
+  "commentary": "",
+  "renames": {
+    "bountyinfo.Q5M1": { "verdict": "accept" },
+    "bountyinfo.Q66G": { "verdict": "accept" }
+  }
+}

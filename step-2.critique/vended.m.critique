@@ -1,0 +1,10 @@
+{
+  "script": "vended.m",
+  "commentary": "",
+  "renames": {
+    "vended.Q4TJ": { "verdict": "accept" },
+    "vended.Q4SH": { "verdict": "accept" },
+    "vended.Q4YS": { "verdict": "accept" },
+    "vended.Q4TJ:Q63O": { "verdict": "accept" }
+  }
+}

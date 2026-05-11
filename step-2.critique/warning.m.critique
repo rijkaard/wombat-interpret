@@ -1,0 +1,8 @@
+{
+  "script": "warning.m",
+  "commentary": "",
+  "renames": {
+    "warning.Q4TK": { "verdict": "accept" },
+    "warning.Q4TK:Q56O": { "verdict": "accept" }
+  }
+}

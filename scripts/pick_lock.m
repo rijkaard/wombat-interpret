@@ -15,9 +15,9 @@ trigger targetobj {
 		return(0x00);
 	}
 	int Q53M = getObjVar(usedon, "isLocked");
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x03) {
+	if (getDistanceInTiles(Q4VS, there) > 0x03) {
 		bark(user, "I am too far away to do that.");
 		return(0x00);
 	}

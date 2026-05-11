@@ -28,25 +28,25 @@ trigger leaverange(0x03) {
 	return(deactret);
 }
 
-function void Q5RH(obj this) {
-	int Q69E;
+function void apply_range_changes(obj this) {
+	int range_change_result;
 	if (hasObjVar(this, "act")) {
 		int act = getobjvar_int(this, "act");
-		Q69E = changeRange(this, 0x00, 0x03, act);
+		range_change_result = changeRange(this, 0x00, 0x03, act);
 	}
 	if (hasObjVar(this, "deact")) {
 		int deact = getobjvar_int(this, "deact");
-		Q69E = changeRange(this, 0x01, 0x03, deact);
+		range_change_result = changeRange(this, 0x01, 0x03, deact);
 	}
 	return;
 }
 
 trigger creation {
-	Q5RH(this);
+	apply_range_changes(this);
 	return(0x00);
 }
 
 trigger objectloaded {
-	Q5RH(this);
+	apply_range_changes(this);
 	return(0x00);
 }

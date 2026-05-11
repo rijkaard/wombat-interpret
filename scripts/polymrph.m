@@ -4,9 +4,9 @@ member int Q59T;
 
 trigger use {
 	if (!hasObjVar(user, "oldBodyType")) {
-		Q4MV(user);
+		initiate_creature_selection(user);
 	} else {
-		Q4RD(user);
+		display_spell_fizzle_effect(user);
 	}
 	return(0x00);
 }
@@ -18,12 +18,12 @@ function void Q43S(obj user, int newType) {
 }
 
 trigger message("castspell") {
-	obj user = Q4BB(this, args);
+	obj user = extract_user_from_container(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	if (hasObjVar(user, "oldBodyType")) {
-		Q4RD(user);
+		display_spell_fizzle_effect(user);
 		return(0x00);
 	}
 	if (!Q5YC(user, this)) {
@@ -32,7 +32,7 @@ trigger message("castspell") {
 	if ((!(hasObjVar(user, "oldBodyType"))) && (Q4LT(user, getLocation(user), this))) {
 		Q43R(user, Q59T);
 	} else {
-		Q4RD(user);
+		display_spell_fizzle_effect(user);
 	}
 	return(0x00);
 }

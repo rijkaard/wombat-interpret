@@ -16,7 +16,7 @@ trigger creation {
 	return(0x01);
 }
 
-function int Q4H6(obj user) {
+function int consume_potion(obj user) {
 	if (!getFreeHandSlot(user)) {
 		systemMessage(user, "You must have a free hand to drink a potion.");
 		return(0x00);
@@ -35,7 +35,7 @@ trigger use {
 	if (hasObjVar(this, "power")) {
 		Q53K = getObjVar(this, "power");
 	}
-	if (!Q4H6(user)) {
+	if (!consume_potion(user)) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);

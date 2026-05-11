@@ -1,0 +1,9 @@
+{
+  "script": "corpse.m",
+  "commentary": "check_corpse_decay_health misnames the function: it neither checks decay nor health, but flags an unhealthy-action event on human-corpse access.",
+  "renames": {
+    "corpse.Q4RG": { "verdict": "accept" },
+    "corpse.Q4UW": { "verdict": "suggest", "suggestion": "flag_human_corpse_access", "reason": "The function only calls receiveUnhealthyActionFrom when the corpse is a human body type; 'check_corpse_decay_health' implies a health/decay query that never happens." },
+    "corpse.Q4UW:Q4ED": { "verdict": "accept" }
+  }
+}

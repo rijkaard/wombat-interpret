@@ -1,0 +1,8 @@
+{
+  "script": "slimesplit",
+  "commentary": "",
+  "renames": {
+    "slimesplit.Q5VC": { "verdict": "accept" },
+    "slimesplit.Q5VC:Q4XB": { "verdict": "accept" }
+  }
+}

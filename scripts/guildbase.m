@@ -1,6 +1,6 @@
 inherits multistuff;
 
-function string Q4RE(obj player) {
+function string get_player_display_name(obj player) {
 	string name;
 	if (hasObjVar(player, "origName")) {
 		name = getObjVar(player, "origName");
@@ -10,79 +10,79 @@ function string Q4RE(obj player) {
 	return(name);
 }
 
-function int Q4RR() {
+function int get_guild_type() {
 	if (!hasObjVar(this, "guildType")) {
 		return(0x00);
 	}
 	return(getObjVar(this, "guildType"));
 }
 
-function string Q4RT(int Q65M) {
-	string Q65P;
-	switch(Q65M) {
+function string get_guild_type_article(int Q65M) {
+	string item_adjective;
+	switch(item_type_id) {
 	case 0x02
-		Q65P = "an order";
+		item_adjective = "an order";
 		break;
 	case 0x03
-		Q65P = "a chaos";
+		item_adjective = "a chaos";
 		break;
 	default
-		Q65P = "a standard";
+		item_adjective = "a standard";
 		break;
 	}
-	return(Q65P);
+	return(item_adjective);
 }
 
-function string Q4RS(int Q65M) {
-	string Q65P;
-	switch(Q65M) {
+function string get_guild_type_suffix(int Q65M) {
+	string item_adjective;
+	switch(item_type_id) {
 	case 0x02
-		Q65P = "(Order)";
+		item_adjective = "(Order)";
 		break;
 	case 0x03
-		Q65P = "(Chaos)";
+		item_adjective = "(Chaos)";
 		break;
 	default
-		Q65P = "";
+		item_adjective = "";
 		break;
 	}
-	return(Q65P);
+	return(item_adjective);
 }
 
-function string Q4RV(int Q65M) {
-	string Q5OM;
-	switch(Q65M) {
+function string get_guildstone_type_name(int Q65M) {
+	string find_script_name;
+	switch(item_type_id) {
 	case 0x02
-		Q5OM = "orderguildstone";
+		find_script_name = "orderguildstone";
 		break;
 	case 0x03
-		Q5OM = "chaosguildstone";
+		find_script_name = "chaosguildstone";
 		break;
 	default
-		Q5OM = "guildstone";
+		find_script_name = "guildstone";
 		break;
 	}
-	return(Q5OM);
+	return(find_script_name);
 }
 
-function string Q4RU(int Q65M) {
-	string Q5OM;
-	switch(Q65M) {
+function string get_guild_type_identifier(int Q65M) {
+	string find_script_name;
+	switch(item_type_id) {
 	case 0x02
-		Q5OM = "orderguild";
+		find_script_name = "orderguild";
 		break;
 	case 0x03
-		Q5OM = "chaosguild";
+		find_script_name = "chaosguild";
 		break;
 	default
-		Q5OM = "";
+		find_script_name = "";
 		break;
 	}
-	return(Q5OM);
+	return(find_script_name);
 }
 
 function int Q56L(obj player, int Q65M) {
-	string Q5OM = Q4RU(Q65M);
+	string Q5OM = get_guild_type_identifier(Q65M);
 	if (Q5OM == "") {
 		return(0x01);
 	}
@@ -106,7 +106,7 @@ function void Q5MP(obj player) {
 		return();
 	}
 	obj Q4XN = getObjVar(player, "guildstoneId");
-	list info = Q4RE(player);
+	list info = get_player_display_name(player);
 	if (Q4XN == NULL()) {
 		message(player, "removedFromGuild", args);
 		return();

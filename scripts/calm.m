@@ -8,16 +8,16 @@ member int badSound;
 	return(0x01);
 }
 
-function void Q4J4(obj user) {
-	list Q5J1;
-	list Q5XF;
-	getNPCsInRange(Q5XF, getLocation(user), 0x0C);
-	getPlayersInRange(Q5J1, getLocation(user), 0x0C);
+function void perform_calm_ability(obj user) {
+	list nearby_players;
+	list nearby_creatures_and_players;
+	getNPCsInRange(nearby_creatures_and_players, getLocation(user), 0x0C);
+	getPlayersInRange(nearby_players, getLocation(user), 0x0C);
 	int i;
-	obj Q5Z4;
-	for (i = 0x00; i < numInList(Q5J1); i++) {
-		Q5Z4 = Q5J1[i];
-		appendToList(Q5XF, Q5Z4);
+	obj current_target_entity;
+	for (i = 0x00; i < numInList(nearby_players); i++) {
+		current_target_entity = nearby_players[i];
+		appendToList(nearby_creatures_and_players, current_target_entity);
 	}
 	if (!testSkill(user, 0x1D)) {
 		sfx(getLocation(user), badSound, 0x3C);
@@ -26,14 +26,14 @@ function void Q4J4(obj user) {
 	}
 	if (!testSkill(user, 0x09)) {
 		sfx(getLocation(user), badSound, 0x3C);
-		for (i = 0x00; i < numInList(Q5XF); i++) {
-			Q5Z4 = Q5XF[i];
-			if (Q5Z4 == user) {
+		for (i = 0x00; i < numInList(nearby_creatures_and_players); i++) {
+			current_target_entity = nearby_creatures_and_players[i];
+			if (current_target_entity == user) {
 				barkTo(user, user, "You attempt to calm everyone, but fail.");
 			} else {
-				if (isPlayer(Q5Z4)) {
-					if (getCombatMode(Q5Z4)) {
-						barkTo(Q5Z4, Q5Z4, "You hear music, and for a moment are distracted.");
+				if (isPlayer(current_target_entity)) {
+					if (getCombatMode(current_target_entity)) {
+						barkTo(current_target_entity, current_target_entity, "You hear music, and for a moment are distracted.");
 					}
 				}
 			}
@@ -41,18 +41,18 @@ function void Q4J4(obj user) {
 		return();
 	}
 	sfx(getLocation(user), goodSound, 0x3C);
-	for (i = 0x00; i < numInList(Q5XF); i++) {
-		Q5Z4 = Q5XF[i];
-		if (Q5Z4 == user) {
+	for (i = 0x00; i < numInList(nearby_creatures_and_players); i++) {
+		current_target_entity = nearby_creatures_and_players[i];
+		if (current_target_entity == user) {
 			systemMessage(user, "You play your hypnotic music, stopping the battle.");
 		} else {
-			if (isPlayer(Q5Z4)) {
-				if (getCombatMode(Q5Z4)) {
-					barkTo(Q5Z4, Q5Z4, "You hear lovely music, and forget to continue battling!");
+			if (isPlayer(current_target_entity)) {
+				if (getCombatMode(current_target_entity)) {
+					barkTo(current_target_entity, current_target_entity, "You hear lovely music, and forget to continue battling!");
 				}
 			}
 		}
-		stopAttack(Q5XF[i]);
+		stopAttack(nearby_creatures_and_players[i]);
 	}
 	return();
 }
@@ -73,7 +73,7 @@ trigger message("useSkill") {
 		if (hasObj(this, Q60D)) {
 			goodSound = getObjVar(Q60D, "goodSound");
 			badSound = getObjVar(Q60D, "badSound");
-			Q4J4(this);
+			perform_calm_ability(this);
 			return(0x00);
 		}
 	}
@@ -86,9 +86,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x01) {
+	if (getDistanceInTiles(Q4VS, there) > 0x01) {
 		systemMessage(user, "That is too far away!");
 		return(0x00);
 	}
@@ -99,6 +99,6 @@ trigger targetobj {
 	badSound = getObjVar(usedon, "badSound");
 	goodSound = getObjVar(usedon, "goodSound");
 	setObjVar(user, "lastInstrument", usedon);
-	Q4J4(user);
+	perform_calm_ability(user);
 	return(0x00);
 }

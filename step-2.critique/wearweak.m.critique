@@ -1,0 +1,9 @@
+{
+  "script": "wearweak.m",
+  "commentary": "",
+  "renames": {
+    "wearweak.Q4HX": {
+      "verdict": "accept"
+    }
+  }
+}

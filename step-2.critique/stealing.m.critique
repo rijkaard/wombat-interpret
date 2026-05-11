@@ -1,0 +1,7 @@
+{
+  "script": "stealing.m",
+  "commentary": "",
+  "renames": {
+    "stealing.Q4ZF": { "verdict": "accept" }
+  }
+}

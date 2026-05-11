@@ -1,7 +1,7 @@
 inherits housestuff;
 
 trigger creation {
-	int Q53S = Q53O(this, 0x0100, 0x0100);
+	int Q53S = set_random_lock_level(this, 0x0100, 0x0100);
 	obj Q5AK = getMultiSlaveId(this);
 	setObjVar(Q5AK, "myhousedoor", this);
 	list unlock_list;

@@ -18,13 +18,13 @@ trigger targetloc {
 	}
 	if (objtype == 0x00) {
 		int Q62L = getTileAt(place);
-		if (Q4ZJ(Q62L)) {
+		if (is_wieldable_armor(Q62L)) {
 			Q4S7(user, place);
 		} else {
 			systemMessage(user, "You can't mine there.");
 		}
 	} else {
-		if (Q4ZI(objtype)) {
+		if (is_slashing_weapon(objtype)) {
 			Q4S7(user, place);
 		} else {
 			systemMessage(user, "You can't mine that.");
@@ -112,7 +112,7 @@ trigger callback(0x72) {
 	} else {
 		systemMessage(user, "You dig some ore and put it at your feet.");
 	}
-	if (Q46J(user, this)) {
+	if (consume_item_durability(user, this)) {
 		deleteObject(this);
 	}
 	return(0x00);

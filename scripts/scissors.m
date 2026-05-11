@@ -1,21 +1,21 @@
 inherits sndfx;
 
-function void Q66C(obj item) {
+function void update_resource_description(obj item) {
 	int given_item;
-	string Q69U;
-	string Q5C2;
-	int Q664;
-	given_item = getResource(Q664, item, "cloth", 0x03, 0x02);
+	string resource_count_string;
+	string resource_display_text;
+	int resource_amount;
+	given_item = getResource(resource_amount, item, "cloth", 0x03, 0x02);
 	if (given_item) {
-		Q69U = Q664;
-		Q5C2 = Q69U + " yards of cloth";
-		setObjVar(item, "lookAtText", Q5C2);
+		resource_count_string = resource_amount;
+		resource_display_text = resource_count_string + " yards of cloth";
+		setObjVar(item, "lookAtText", resource_display_text);
 	} else {
-		given_item = getResource(Q664, item, "leather", 0x03, 0x02);
+		given_item = getResource(resource_amount, item, "leather", 0x03, 0x02);
 		if (given_item) {
-			Q69U = Q664;
-			Q5C2 = Q69U + " yards of leather";
-			setObjVar(item, "lookAtText", Q5C2);
+			resource_count_string = resource_amount;
+			resource_display_text = resource_count_string + " yards of leather";
+			setObjVar(item, "lookAtText", resource_display_text);
 		}
 	}
 	return();
@@ -76,7 +76,7 @@ trigger targetobj {
 			sfx(location, 0x0248, 0x00);
 			setHue(Q47L, Q5UA);
 			transferResources(Q47L, usedon, 0x01, "cloth");
-			Q66C(usedon);
+			update_resource_description(usedon);
 			systemMessage(user, "You cut some cloth into a bandage, and put it in your backpack");
 			if (Q4DL == 0x01) {
 				deleteObject(usedon);

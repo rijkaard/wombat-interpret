@@ -1,0 +1,12 @@
+{
+  "script": "range",
+  "commentary": "The range_change_result local is unused after assignment, so a shorter name is preferable per the locals convention.",
+  "renames": {
+    "range.Q5RH": { "verdict": "accept" },
+    "range.Q5RH:Q69E": {
+      "verdict": "suggest",
+      "suggestion": "result",
+      "reason": "The return value of changeRange is never read, so the verbose range_change_result adds no clarity over the conventional short name result."
+    }
+  }
+}

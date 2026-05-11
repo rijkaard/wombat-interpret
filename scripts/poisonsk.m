@@ -23,9 +23,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x03) {
+	if (getDistanceInTiles(Q4VS, there) > 0x03) {
 		systemMessage(this, "That is too far away for you to use.");
 		return(0x00);
 	}

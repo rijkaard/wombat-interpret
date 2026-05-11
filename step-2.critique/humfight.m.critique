@@ -1,0 +1,8 @@
+{
+  "script": "humfight.m",
+  "commentary": "",
+  "renames": {
+    "humfight.Q5LC": { "verdict": "accept" },
+    "humfight.Q5LC:Q4OL": { "verdict": "accept" }
+  }
+}

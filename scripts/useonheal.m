@@ -20,7 +20,7 @@ trigger use {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	Q48A(user, this);
+	target_object_direct(user, this);
 	return(0x00);
 }
 

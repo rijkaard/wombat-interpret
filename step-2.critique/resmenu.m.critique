@@ -1,0 +1,11 @@
+{
+  "script": "resmenu.m",
+  "commentary": "One local needs correction: the selectType options list is called 'report_menu_options' but 'report' is wrong context here.",
+  "renames": {
+    "resmenu.Q41S": { "verdict": "accept" },
+    "resmenu.Q43V": { "verdict": "accept" },
+    "resmenu.Q4KW": { "verdict": "accept" },
+    "resmenu.Q41S:Q4XW": { "verdict": "accept" },
+    "resmenu.Q4KW:Q59P": { "verdict": "suggest", "suggestion": "menu_options", "reason": "'report' implies a crime-report context; this is simply the options list passed to selectType for the resurrection yes/no prompt." }
+  }
+}

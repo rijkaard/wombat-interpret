@@ -1,61 +1,61 @@
 inherits spelskil;
 
-function string Q4XP(obj Q5F3) {
-	string Q43P;
-	if (hasObjVar(Q5F3, "MagicItemName")) {
-		Q43P = getObjVar(Q5F3, "MagicItemName");
+function string get_magic_item_name(obj Q5F3) {
+	string magic_item_name_value;
+	if (hasObjVar(magic_item_object, "MagicItemName")) {
+		magic_item_name_value = getObjVar(magic_item_object, "MagicItemName");
 	} else {
-		Q43P = "";
+		magic_item_name_value = "";
 	}
-	return(Q43P);
+	return(magic_item_name_value);
 }
 
-function string Q4RB(obj item) {
-	string Q5K9 = "";
-	string Q4R4 = "";
-	int Q5NC = 0x00;
+function string get_item_description(obj item) {
+	string description_article = "";
+	string full_item_description = "";
+	int has_crystal_var = 0x00;
 	int val = 0x00;
-	Q5K9 = getArticle(getObjType(item));
-	Q5NC = getResource(val, item, "magic", 0x03, 0x02);
-	if (Q5NC) {
+	description_article = getArticle(getObjType(item));
+	has_crystal_var = getResource(val, item, "magic", 0x03, 0x02);
+	if (has_crystal_var) {
 		if (val > 0x00) {
-			if (Q5K9 != "") {
-				Q5K9 = Q5K9 + " ";
+			if (description_article != "") {
+				description_article = description_article + " ";
 			}
-			Q5K9 = Q5K9 + "magic";
+			description_article = description_article + "magic";
 		}
 	}
-	if (Q5K9 != "") {
-		Q5K9 = Q5K9 + " ";
+	if (description_article != "") {
+		description_article = description_article + " ";
 	}
-	Q4R4 = Q5K9 + getNameByType(getObjType(item));
-	return(Q4R4);
+	full_item_description = description_article + getNameByType(getObjType(item));
+	return(full_item_description);
 }
 
-function obj Q4RZ(obj item) {
-	obj Q4BA;
-	obj Q5KE = item;
+function obj find_item_owner_mobile(obj item) {
+	obj parent_container;
+	obj current_container = item;
 	int first = 0x01;
-	while ((first == 0x01) || (isContainer(Q5KE))) {
+	while ((first == 0x01) || (isContainer(current_container))) {
 		first = 0x00;
-		Q4BA = containedBy(Q5KE);
-		if (Q4BA == NULL()) {
+		parent_container = containedBy(current_container);
+		if (parent_container == NULL()) {
 			return(NULL());
 		}
-		if (isPlayer(Q4BA)) {
-			return(Q4BA);
+		if (isPlayer(parent_container)) {
+			return(parent_container);
 		}
-		if (isNPC(Q4BA)) {
-			return(Q4BA);
+		if (isNPC(parent_container)) {
+			return(parent_container);
 		}
-		Q5KE = Q4BA;
+		current_container = parent_container;
 	}
 	return(NULL());
 }
 
 function string Q4JM(obj user, obj usedon) {
 	string name;
-	name = Q4XP(usedon);
+	name = get_magic_item_name(usedon);
 	if (name == "") {
 		doLookAt(user, usedon);
 		return(name);

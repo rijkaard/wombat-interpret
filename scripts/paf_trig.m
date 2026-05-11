@@ -12,7 +12,7 @@ function void Q41N(obj Q4P2, obj target) {
 	if (isCounselor(target) || isDead(target)) {
 		return();
 	}
-	if (Q41L(Q4P2, target)) {
+	if (is_target_within_vertical_range(Q4P2, target)) {
 		sfx(getLocation(target), 0x0204, 0x00);
 		if ((!hasScript(target, "rempara")) && (!getMobFlag(target, 0x02))) {
 			int resist = 0x00;

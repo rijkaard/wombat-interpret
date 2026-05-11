@@ -1,0 +1,17 @@
+{
+  "script": "nonhuman.m",
+  "commentary": "The inner syllable-loop counter Q518 is mislabeled board_index; it iterates syllables within a word and has nothing to do with boards.",
+  "renames": {
+    "nonhuman.Q4KE": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q52S": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q60V": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q56B": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q566": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q610": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q618": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q5KV": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q4AE": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q68P": { "verdict": "accept" },
+    "nonhuman.Q4KE:Q518": { "verdict": "suggest", "suggestion": "syllable_index", "reason": "This counter iterates over syllables within a word, not any kind of board; board_index is a copy-paste label from unrelated code." }
+  }
+}

@@ -16,7 +16,7 @@ trigger use {
 }
 
 trigger targetobj {
-	if (!Q5UM(user, usedon, 0x0C)) {
+	if (!validate_target_visibility_and_range(user, usedon, 0x0C)) {
 		return(0x00);
 	}
 	setObjVar(this, "thrower", user);
@@ -86,7 +86,7 @@ trigger callback(0x1B) {
 		obj it = Q5BC[Q623];
 		Q50Y = getZ(getLocation(it));
 		if ((Q50Y >= Q5A6) && (Q50Y <= (Q5A6 + 0x05))) {
-			Q5UK(thrower, it, 0x01, 0x00);
+			handle_pvp_crime_report(thrower, it, 0x01, 0x00);
 			int damage = random(power / 0x02, power);
 			Q423(thrower, it, damage, 0x04, 0x00);
 		}

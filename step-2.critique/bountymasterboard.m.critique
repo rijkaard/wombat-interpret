@@ -1,0 +1,12 @@
+{
+  "script": "bountymasterboard.m",
+  "commentary": "",
+  "renames": {
+    "bountymasterboard.Q4T6": { "verdict": "accept" },
+    "bountymasterboard.Q4RL": { "verdict": "accept" },
+    "bountymasterboard.Q66B": { "verdict": "accept" },
+    "bountymasterboard.Q4T6:Q4NR": { "verdict": "accept" },
+    "bountymasterboard.Q66B:Q4NR": { "verdict": "accept" },
+    "bountymasterboard.Q66B:Q518": { "verdict": "accept" }
+  }
+}

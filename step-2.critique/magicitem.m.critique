@@ -1,0 +1,10 @@
+{
+  "script": "magicitem.m",
+  "commentary": "",
+  "renames": {
+    "magicitem.Q45W:Q623": { "verdict": "accept" },
+    "magicitem.Q45W:Q67B": { "verdict": "accept" },
+    "magicitem.Q4ZD:Q623": { "verdict": "accept" },
+    "magicitem.Q4ZD:Q67B": { "verdict": "accept" }
+  }
+}

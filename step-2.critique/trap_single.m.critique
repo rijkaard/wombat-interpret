@@ -1,0 +1,26 @@
+{
+  "script": "trap_single.m",
+  "commentary": "damage_mult_local carries a redundant _local suffix that adds noise without meaning in a locals context.",
+  "renames": {
+    "trap_single.Q64S": { "verdict": "accept" },
+    "trap_single.Q64S:Q443": { "verdict": "accept" },
+    "trap_single.Q64S:Q673": { "verdict": "accept" },
+    "trap_single.Q64S:Q674": { "verdict": "accept" },
+    "trap_single.Q64S:Q675": { "verdict": "accept" },
+    "trap_single.Q64S:Q67D": { "verdict": "accept" },
+    "trap_single.Q64S:Q65C": { "verdict": "accept" },
+    "trap_single.Q64S:Q4I3": { "verdict": "accept" },
+    "trap_single.Q64S:Q4I4": { "verdict": "accept" },
+    "trap_single.Q64S:Q4I2": {
+      "verdict": "suggest",
+      "suggestion": "damage_mult",
+      "reason": "The _local suffix is noise; the variable is already unambiguously local and damage_mult is sufficient."
+    },
+    "trap_single.Q64S:Q43C": { "verdict": "accept" },
+    "trap_single.Q64S:Q43J": { "verdict": "accept" },
+    "trap_single.Q64S:Q437": { "verdict": "accept" },
+    "trap_single.Q64S:Q438": { "verdict": "accept" },
+    "trap_single.Q64S:Q439": { "verdict": "accept" },
+    "trap_single.Q64S:Q648": { "verdict": "accept" }
+  }
+}

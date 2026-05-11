@@ -1,0 +1,19 @@
+{
+  "script": "guarded",
+  "commentary": "Most renames are accurate; the main issue is that Q49I:Q65M is named item_type_id but the value is an offense code (0=use, 1=entered range, 2=attack/gotten, 3=death) stored as guardedObjectComplaint — it has nothing to do with item types.",
+  "renames": {
+    "guarded.Q41I": { "verdict": "accept" },
+    "guarded.Q49I": { "verdict": "accept" },
+    "guarded.Q59K": { "verdict": "accept" },
+    "guarded.Q49I:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "offense_type",
+      "reason": "The value is an offense code (use/entered/attack/death) stored as guardedObjectComplaint, not an item type id."
+    },
+    "guarded.Q49I:Q5QN": { "verdict": "accept" },
+    "guarded.Q49I:Q44M": { "verdict": "accept" },
+    "guarded.Q49I:Q5BU": { "verdict": "accept" },
+    "guarded.Q59K:Q57V": { "verdict": "accept" },
+    "guarded.Q59K:Q4FI": { "verdict": "accept" }
+  }
+}

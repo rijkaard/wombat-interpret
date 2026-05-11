@@ -4,11 +4,11 @@ member int picking;
 
 member obj Q62D;
 
-forward void Q4MU(obj user, int delay_ticks);
+forward void prepare_polymorph_transformation(obj user, int Q4NC);
 
 function int Q43R(obj user, int newType) {
 	int Q5NC = 0x00;
-	if (Q50G(user)) {
+	if (is_valid_spell_target(user)) {
 		if (newType >= 0x00) {
 			if (isRiding(user)) {
 				int Q52Q = unRide(user);
@@ -21,15 +21,15 @@ function int Q43R(obj user, int newType) {
 			}
 			setType(user, newType);
 			setHue(user, 0x00);
-			int delay_ticks = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
+			int Q4NC = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
 			if (isScroll()) {
-				delay_ticks = 0x3C;
+				Q4NC = 0x3C;
 			}
-			Q4MU(user, delay_ticks);
+			prepare_polymorph_transformation(user, Q4NC);
 			Q5NC = 0x01;
 		}
 	}
-	Q5UQ(this);
+	trigger_mana_drain(this);
 	return(Q5NC);
 }
 
@@ -110,7 +110,7 @@ trigger typeselected(0x1B) {
 	return(0x00);
 }
 
-function void Q4MV(obj user) {
+function void initiate_creature_selection(obj user) {
 	list monsters = 0x20CF, "Bear, Black", 0x20DB, "Bear, Grizzly", 0x20E1, "Bear, Polar", 0x20D1, "Chicken", 0x20D3, "Daemon", 0x20D5, "Dog", 0x20D8, "Ettin", 0x20D9, "Gargoyle", 0x20F5, "Gorilla", 0x20CD, "Human, Male", 0x20CE, "Human, Female", 0x20DE, "Lizard Man", 0x20DF, "Ogre", 0x20E0, "Orc", 0x2119, "Panther", 0x20E8, "Slime", 0x20E9, "Troll", 0x20EA, "Wolf";
 	Q62D = user;
 	picking = 0x01;
@@ -118,28 +118,28 @@ function void Q4MV(obj user) {
 	return();
 }
 
-function void Q4MU(obj user, int delay_ticks) {
-	obj Q5F4;
+function void prepare_polymorph_transformation(obj user, int Q4NC) {
+	obj equipped_item;
 	obj Q69F;
-	list Q5FH;
-	int Q51J;
+	list removed_items_list;
+	int equip_result;
 	if (hasScript(Q62D, "remincognito")) {
-		list Q5DR;
-		message(Q62D, "undoincognito", Q5DR);
+		list objects_at_destination;
+		message(Q62D, "undoincognito", objects_at_destination);
 	}
 	for (int x = 0x01; x < 0x11; x++) {
-		Q5F4 = getItemAtSlot(Q62D, x);
-		if (isValid(Q5F4)) {
+		equipped_item = getItemAtSlot(Q62D, x);
+		if (isValid(equipped_item)) {
 			debugMessage("removing items");
-			Q51J = putObjContainer(Q5F4, Q62D);
-			appendToList(Q5FH, Q5F4);
-			setObjVar(Q5F4, "objSlot", x);
-			if (!Q51J) {
+			equip_result = putObjContainer(equipped_item, Q62D);
+			appendToList(removed_items_list, equipped_item);
+			setObjVar(equipped_item, "objSlot", x);
+			if (!equip_result) {
 				debugMessage("item stacker error");
 			}
 		}
 	}
-	setObjVar(user, "notMyItems", Q5FH);
+	setObjVar(user, "notMyItems", removed_items_list);
 	attachScript(user, "polychec");
-	callback(user, delay_ticks, 0x14)return();
+	callback(user, Q4NC, 0x14)return();
 }

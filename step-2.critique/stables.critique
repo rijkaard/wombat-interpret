@@ -1,0 +1,15 @@
+{
+  "script": "stables",
+  "commentary": "The function item_in_container_list is misnamed (it checks an objlist var, not a container) and its first parameter item_from_corpse is entirely wrong (it is the object that owns the list, not something from a corpse).",
+  "renames": {
+    "stables.Q5N6": { "verdict": "accept" },
+    "stables.Q42T": { "verdict": "suggest", "suggestion": "obj_list_var_contains", "reason": "The function calls hasObjListVar and isInList on an object's named objlist var, not on a container's contents." },
+    "stables.Q5VI": { "verdict": "accept" },
+    "stables.Q5N6:Q5C1": { "verdict": "accept" },
+    "stables.Q5N6:Q4E4": { "verdict": "accept" },
+    "stables.Q42T:Q61K": { "verdict": "suggest", "suggestion": "list_owner", "reason": "This parameter is the object whose objlist var is queried (e.g. the pet); it has nothing to do with a corpse." },
+    "stables.Q42T:Q5FM": { "verdict": "accept" },
+    "stables.Q42T:Q4NJ": { "verdict": "accept" },
+    "stables.Q5VI:Q5I2": { "verdict": "accept" }
+  }
+}

@@ -2,42 +2,42 @@ inherits itemmanip;
 
 member int Q4H8;
 
-function string Q4S6(obj item) {
+function string get_container_resource_string(obj item) {
 	int given_item;
 	int bar;
-	string Q69U;
-	int Q4DO;
-	int Q52J;
-	string Q5NE;
-	given_item = getResource(Q4DO, item, "cloth", 0x03, 0x02);
-	bar = getResource(Q52J, item, "leather", 0x03, 0x02);
-	if (Q4DO > 0x00) {
-		Q69U = Q4DO;
-		if (Q4DO > 0x01) {
-			Q5NE = Q69U + " yards of cloth";
+	string resource_count_string;
+	int cloth_amount;
+	int leather_amount;
+	string resource_description;
+	given_item = getResource(cloth_amount, item, "cloth", 0x03, 0x02);
+	bar = getResource(leather_amount, item, "leather", 0x03, 0x02);
+	if (cloth_amount > 0x00) {
+		resource_count_string = cloth_amount;
+		if (cloth_amount > 0x01) {
+			resource_description = resource_count_string + " yards of cloth";
 		} else {
-			Q5NE = Q69U + " yard of cloth";
+			resource_description = resource_count_string + " yard of cloth";
 		}
-		return(Q5NE);
+		return(resource_description);
 	}
-	if (Q52J > 0x00) {
-		Q69U = Q52J;
-		if (Q52J > 0x01) {
-			Q5NE = Q69U + " yards of leather";
+	if (leather_amount > 0x00) {
+		resource_count_string = leather_amount;
+		if (leather_amount > 0x01) {
+			resource_description = resource_count_string + " yards of leather";
 		} else {
-			Q5NE = Q69U + " yard of leather";
+			resource_description = resource_count_string + " yard of leather";
 		}
-		return(Q5NE);
+		return(resource_description);
 	}
-	Q5NE = "useless scraps";
+	resource_description = "useless scraps";
 	Q4H8 = 0x01;
-	return(Q5NE);
+	return(resource_description);
 }
 
-function string Q4S5(obj item, int Q5KY) {
-	string Q5NF;
-	int Q513 = getObjType(item);
-	switch(Q513) {
+function string get_resource_description(obj item, int Q5KY) {
+	string item_description;
+	int object_type_id = getObjType(item);
+	switch(object_type_id) {
 	case 0x0F95
 	case 0x0F96
 	case 0x0F97
@@ -46,10 +46,10 @@ function string Q4S5(obj item, int Q5KY) {
 	case 0x0F9A
 	case 0x0F9B
 	case 0x0F9C
-		if (Q5KY == 0x01) {
-			Q5NF = "bolts of cloth";
+		if (item_quantity == 0x01) {
+			item_description = "bolts of cloth";
 		} else {
-			Q5NF = "a bolt of cloth";
+			item_description = "a bolt of cloth";
 		}
 		break;
 	case 0x175D
@@ -60,42 +60,42 @@ function string Q4S5(obj item, int Q5KY) {
 	case 0x1762
 	case 0x1763
 	case 0x1764
-		if (Q5KY == 0x01) {
-			Q5NF = "piles of folded cloth";
+		if (item_quantity == 0x01) {
+			item_description = "piles of folded cloth";
 		} else {
-			Q5NF = "a pile of folded cloth";
+			item_description = "a pile of folded cloth";
 		}
 		break;
 	case 0x1765
 	case 0x1766
 	case 0x1767
 	case 0x1768
-		if (Q5KY == 0x01) {
-			Q5NF = "pieces of cloth";
+		if (item_quantity == 0x01) {
+			item_description = "pieces of cloth";
 		} else {
-			Q5NF = "a piece of cloth";
+			item_description = "a piece of cloth";
 		}
 		break;
 	case 0x1067
 	case 0x1068
 	case 0x1081
 	case 0x1082
-		if (Q5KY == 0x01) {
-			Q5NF = "pieces of leather";
+		if (item_quantity == 0x01) {
+			item_description = "pieces of leather";
 		} else {
-			Q5NF = "a piece of leather";
+			item_description = "a piece of leather";
 		}
 		break;
 	case 0x1078
 	case 0x1079
-		if (Q5KY == 0x01) {
-			Q5NF = "piles of hides";
+		if (item_quantity == 0x01) {
+			item_description = "piles of hides";
 		} else {
-			Q5NF = "a pile of hides";
+			item_description = "a pile of hides";
 		}
 		break;
 	}
-	return(Q5NF);
+	return(item_description);
 }
 
 trigger lookedat {
@@ -105,12 +105,12 @@ trigger lookedat {
 	Q4H8 = 0x00;
 	int Q460 = getQuantity(this);
 	string Q461 = Q460;
-	Q45Z = Q4S6(this);
+	Q45Z = get_container_resource_string(this);
 	if (Q460 > 0x01) {
-		Q55J = Q4S5(this, 0x01);
+		Q55J = get_resource_description(this, 0x01);
 		Q53V = Q461 + " " + Q55J + " (" + Q45Z + ") ";
 	} else {
-		Q55J = Q4S5(this, 0x00);
+		Q55J = get_resource_description(this, 0x00);
 		Q53V = Q55J + " (" + Q45Z + ") ";
 	}
 	barkTo(this, looker, Q53V);

@@ -1,0 +1,18 @@
+{
+  "script": "bountyclaim.m",
+  "commentary": "The local named unused_variable is in fact used: it receives the killer obj-var and is tested in the comparison immediately after; the name is flatly wrong.",
+  "renames": {
+    "bountyclaim.Q55L": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q58D": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q4QI": {
+      "verdict": "suggest",
+      "suggestion": "stored_killer",
+      "reason": "The variable is assigned getObjVar(current_item_in_contents, \"killer\") and then compared to the killer parameter; it is actively used, not unused."
+    },
+    "bountyclaim.Q55L:Q47Z": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q4E4": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q55K": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q4GQ": { "verdict": "accept" },
+    "bountyclaim.Q55L:Q55T": { "verdict": "accept" }
+  }
+}

@@ -2,35 +2,35 @@ member list Q4QN;
 
 member int Q5E0;
 
-function int Q4P7(list Q57R) {
-	int Q5T8 = numInList(Q57R);
+function int filter_objects_by_criteria(list Q57R) {
+	int message_queue_count = numInList(objects_to_filter_list);
 	if (hasObjVar(this, "findScript")) {
-		int Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		string Q5OM = getObjVar(this, "findScript");
-		for (int i = 0x00; i < Q5VU; i++) {
-			obj Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (hasScript(Q57Q, Q5OM)) {
-				Q5T8++;
-				append(Q57R, Q57Q);
+		int previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		string find_script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < previous_list_count; i++) {
+			obj container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (hasScript(container_obj, find_script_name)) {
+				message_queue_count++;
+				append(objects_to_filter_list, container_obj);
 			}
 		}
 	}
 	if (hasObjVar(this, "findTemplate")) {
-		Q5VU = Q5T8;
-		Q5T8 = 0x00;
-		int Q5ZB = getObjVar(this, "findTemplate");
-		for (i = 0x00; i < Q5VU; i++) {
-			Q57Q = Q57R[0x00];
-			removeItem(Q57R, 0x00);
-			if (getTemplate(Q57Q) == Q5ZB) {
-				Q5T8++;
-				append(Q57R, Q57Q);
+		previous_list_count = message_queue_count;
+		message_queue_count = 0x00;
+		int find_template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < previous_list_count; i++) {
+			container_obj = objects_to_filter_list[0x00];
+			removeItem(objects_to_filter_list, 0x00);
+			if (getTemplate(container_obj) == find_template_id) {
+				message_queue_count++;
+				append(objects_to_filter_list, container_obj);
 			}
 		}
 	}
-	return(Q5T8);
+	return(message_queue_count);
 }
 
 function void scan() {
@@ -42,7 +42,7 @@ function void scan() {
 			getPlayersInRange(Q4QN, getLocation(this), 0x01F4);
 		}
 	}
-	Q5E0 = Q4P7(Q4QN);
+	Q5E0 = filter_objects_by_criteria(Q4QN);
 	return();
 }
 

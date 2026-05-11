@@ -1,0 +1,8 @@
+{
+  "script": "useristracking.m",
+  "commentary": "The function name is accurate but the direction parameter local name 'primary_direction' overstates its role — it's just the direction int, not a compound concept.",
+  "renames": {
+    "useristracking.Q4RJ": { "verdict": "accept" },
+    "useristracking.Q4RJ:Q4IE": { "verdict": "suggest", "suggestion": "direction", "reason": "The parameter is a plain direction integer; 'primary_direction' implies a hierarchy that doesn't exist here." }
+  }
+}

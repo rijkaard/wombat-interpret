@@ -8,44 +8,44 @@ member int Q5AE;
 
 forward int Q4CB(obj it, list Q514);
 
-function int Q4Z6(obj Q68D) {
-	int Q65M = getObjType(Q68D);
-	if (Q65M == 0x0EED) {
+function int is_specific_item_type(obj Q68D) {
+	int item_type_id = getObjType(item_obj);
+	if (item_type_id == 0x0EED) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4ZY(obj Q68D) {
-	int Q65M = getObjType(Q68D);
-	if ((Q65M >= 0x0F78) && (Q65M <= 0x0F91)) {
+function int is_item_type_in_range_0f78_0f91(obj Q68D) {
+	int item_type_id = getObjType(item_obj);
+	if ((item_type_id >= 0x0F78) && (item_type_id <= 0x0F91)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4ZE(obj Q68D) {
-	int Q65M = getObjType(Q68D);
-	if ((Q65M >= 0x1BE3) && (Q65M <= 0x1BFA)) {
+function int is_item_type_in_range_1be3_1bfa(obj Q68D) {
+	int item_type_id = getObjType(item_obj);
+	if ((item_type_id >= 0x1BE3) && (item_type_id <= 0x1BFA)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
 function int Q4CA(obj Q68D) {
-	if (Q4ZY(Q68D)) {
+	if (is_item_type_in_range_0f78_0f91(Q68D)) {
 		Q5AM = Q5AM + getQuantity(Q68D);
 		if (Q5AM > 0x00013880) {
 			return(0x01);
 		}
 	}
-	if (Q4Z6(Q68D)) {
+	if (is_specific_item_type(Q68D)) {
 		Q5AC = Q5AC + getQuantity(Q68D);
 		if (Q5AC > 0x00061A80) {
 			return(0x01);
 		}
 	}
-	if (Q4ZE(Q68D)) {
+	if (is_item_type_in_range_1be3_1bfa(Q68D)) {
 		Q5AE = Q5AE + getQuantity(Q68D);
 		if (Q5AE > 0x2710) {
 			return(0x01);
@@ -100,35 +100,35 @@ function int Q4BM(obj it) {
 	return(0x00);
 }
 
-function int Q4CS(obj Q68S) {
-	int s = getRealStrength(Q68S);
-	int d = getRealDexterity(Q68S);
-	int i = getRealIntelligence(Q68S);
-	int Q5W7 = abs(s) + abs(d) + abs(i);
-	int Q5TT = abs(getStatMod(Q68S, 0x00));
-	int Q4IR = abs(getStatMod(Q68S, 0x01));
-	int Q4XV = abs(getStatMod(Q68S, 0x02));
-	int Q5W6 = Q5TT + Q4IR + Q4XV;
-	if ((s < 0x00) || (d < 0x00) || (i < 0x00) || (s > 0x69) || (d > 0x69) || (i > 0x69) || (Q5W7 > 0xEB)) {
+function int is_character_stats_invalid(obj Q68S) {
+	int s = getRealStrength(target_player);
+	int d = getRealDexterity(target_player);
+	int i = getRealIntelligence(target_player);
+	int base_stats_total = abs(s) + abs(d) + abs(i);
+	int strength_mod_abs = abs(getStatMod(target_player, 0x00));
+	int dexterity_mod_abs = abs(getStatMod(target_player, 0x01));
+	int intelligence_mod_abs = abs(getStatMod(target_player, 0x02));
+	int stat_mods_total = strength_mod_abs + dexterity_mod_abs + intelligence_mod_abs;
+	if ((s < 0x00) || (d < 0x00) || (i < 0x00) || (s > 0x69) || (d > 0x69) || (i > 0x69) || (base_stats_total > 0xEB)) {
 		return(0x01);
 	}
-	if ((Q5TT > 0x0F) || (Q4IR > 0x0F) || (Q4XV > 0x0F) || (Q5W6 > 0x28)) {
+	if ((strength_mod_abs > 0x0F) || (dexterity_mod_abs > 0x0F) || (intelligence_mod_abs > 0x0F) || (stat_mods_total > 0x28)) {
 		return(0x01);
 	}
-	int Q63R = 0x00;
-	int Q63W = 0x00;
-	for (int Q525 = 0x00; Q525 < 0x2E; Q525++) {
-		int Q4FC = getSkillLevelNoStatNoMod(Q68S, Q525);
-		int Q44X = abs(Q4FC);
-		int Q4G1 = getSkillMod(Q68S, Q525);
-		int Q44Y = abs(Q4G1);
-		if ((Q4FC < 0x00) || (Q4FC > 0x041A) || (Q44Y > 0x012C)) {
+	int cumulative_raw_skills = 0x00;
+	int cumulative_skill_mods = 0x00;
+	for (int skill_index = 0x00; skill_index < 0x2E; skill_index++) {
+		int raw_skill_value = getSkillLevelNoStatNoMod(target_player, skill_index);
+		int raw_skill_value_abs = abs(raw_skill_value);
+		int skill_modifier_value = getSkillMod(target_player, skill_index);
+		int skill_modifier_value_abs = abs(skill_modifier_value);
+		if ((raw_skill_value < 0x00) || (raw_skill_value > 0x041A) || (skill_modifier_value_abs > 0x012C)) {
 			return(0x01);
 		}
-		Q63R = Q63R + Q44X;
-		Q63W = Q63W + Q44Y;
+		cumulative_raw_skills = cumulative_raw_skills + raw_skill_value_abs;
+		cumulative_skill_mods = cumulative_skill_mods + skill_modifier_value_abs;
 	}
-	if ((Q63R > 0x1BBC) || (Q63W > 0x01F4)) {
+	if ((cumulative_raw_skills > 0x1BBC) || (cumulative_skill_mods > 0x01F4)) {
 		return(0x01);
 	}
 	return(0x00);

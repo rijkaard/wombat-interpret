@@ -2,9 +2,9 @@ inherits globals;
 
 function string Q42N(loc Q4D0, loc Q5K4) {
 	string desc;
-	loc Q5M7;
-	int Q5NC = getLocalizedDesc(desc, Q5M7, Q4D0, Q5K4);
-	if (!Q5NC) {
+	loc location_coordinate;
+	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, actual_target_location, Q5K4);
+	if (!has_crystal_var) {
 		desc = "an unknown location";
 	}
 	return(desc);
@@ -33,12 +33,12 @@ trigger message("marked") {
 }
 
 function void Q430(obj Q4XN, obj user) {
-	if (!hasObjVar(Q4XN, "markLoc")) {
+	if (!hasObjVar(crystal_obj, "markLoc")) {
 		systemMessage(user, "That rune is not yet marked.");
 		return();
 	}
 	systemMessage(user, "Please enter a description for this marked object:");
-	textEntry(Q4XN, user, 0x15, 0x00, "");
+	textEntry(crystal_obj, user, 0x15, 0x00, "");
 	return();
 }
 

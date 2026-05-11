@@ -1,23 +1,23 @@
 inherits shipstuff;
 
-function void Q41V(obj Q4XN) {
-	obj ship = getMultiSlaveId(Q4XN);
+function void register_ship_hold(obj Q4XN) {
+	obj ship = getMultiSlaveId(crystal_obj);
 	if (ship == NULL()) {
 		return();
 	}
 	if (!hasObjVar(ship, "myshiphold")) {
-		setObjVar(ship, "myshiphold", Q4XN);
+		setObjVar(ship, "myshiphold", crystal_obj);
 	}
 	return();
 }
 
 trigger creation {
-	Q41V(this);
+	register_ship_hold(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q41V(this);
+	register_ship_hold(this);
 	return(0x01);
 }
 
@@ -29,7 +29,7 @@ trigger use {
 	if (ship == NULL()) {
 		return(0x01);
 	}
-	if (!Q4ZS(user, ship)) {
+	if (!check_multi_at_location(user, ship)) {
 		barkTo(user, user, "You must be on the ship to open the hold.");
 		return(0x00);
 	}

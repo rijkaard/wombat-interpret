@@ -1,0 +1,13 @@
+{
+  "script": "orderchaos.m",
+  "commentary": "The two 'get_appropriate_guard_check_*_mode' names are verbose and the mode suffix is confusing since each function serves both order and chaos contexts; the 'check_speaker_is_dialogue_partner' name misrepresents a handler that performs an action and returns a status.",
+  "renames": {
+    "orderchaos.Q4V6": { "verdict": "accept" },
+    "orderchaos.Q4VC": { "verdict": "accept" },
+    "orderchaos.Q4ZT": { "verdict": "suggest", "suggestion": "is_speaker_same_faction", "reason": "The function returns whether the speaker belongs to the same guard faction as this NPC; 'get_appropriate_guard_check_order_mode' is verbose and 'order_mode' is misleading since it handles both modes." },
+    "orderchaos.Q500": { "verdict": "suggest", "suggestion": "is_speaker_rival_faction", "reason": "Symmetric with Q4ZT; the function checks if the speaker is in the opposing faction, and 'chaos_mode' suffix is equally misleading." },
+    "orderchaos.Q4UZ": { "verdict": "suggest", "suggestion": "handle_nay_response", "reason": "This function handles the 'no'/'nay' speech trigger by barking and clearing the dialogue partner, not merely checking who the speaker is." },
+    "orderchaos.Q4V6:Q68S": { "verdict": "accept" },
+    "orderchaos.Q4VC:Q68S": { "verdict": "accept" }
+  }
+}

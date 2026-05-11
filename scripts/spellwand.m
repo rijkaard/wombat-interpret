@@ -1,32 +1,32 @@
-function int Q4ZO(obj Q68S) {
-	list Q5A8;
-	int Q5NC = messageret(this, Q68S, "spellcanstartcast", Q5A8);
-	return(Q5NC);
+function int can_character_start_casting(obj Q68S) {
+	list callback_args;
+	int has_crystal_var = messageret(this, target_player, "spellcanstartcast", callback_args);
+	return(has_crystal_var);
 }
 
-function int Q49T(obj Q68S, obj Q67Y) {
-	return(hasObjEquipped(Q68S, Q67Y));
+function int is_object_equipped(obj Q68S, obj Q67Y) {
+	return(hasObjEquipped(target_player, item_object));
 }
 
 function int Q49S(obj Q68S, obj Q67Y) {
 	if (hasObjEquipped(Q68S, Q67Y)) {
-		if (Q4ZO(Q68S)) {
+		if (can_character_start_casting(Q68S)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function void Q5VL(obj user) {
-	list Q5A8;
+function void initiate_spell_casting(obj user) {
+	list callback_args;
 	attachScript(user, "spellwords");
-	message(user, "spellstartcast", Q5A8);
+	message(user, "spellstartcast", callback_args);
 	return();
 }
 
 trigger use {
 	if (Q49S(user, this)) {
-		Q5VL(user);
+		initiate_spell_casting(user);
 	}
 	return(0x01);
 }

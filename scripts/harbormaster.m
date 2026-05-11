@@ -1,23 +1,23 @@
 inherits multistuff;
 
-function int Q5SK(obj house, obj Q5HY) {
-	obj Q5AB = NULL();
+function int can_player_unlock_house(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
 	if (hasObjListVar(house, "myhousedoors")) {
 		list doors;
 		getObjListVar(doors, house, "myhousedoors");
 		if (numInList(doors) > 0x00) {
-			Q5AB = doors[0x00];
+			house_door_object = doors[0x00];
 		}
 	} else {
 		if (hasObjVar(house, "myhousedoor")) {
-			Q5AB = getObjVar(house, "myhousedoor");
+			house_door_object = getObjVar(house, "myhousedoor");
 		}
 	}
-	if (Q5AB == NULL()) {
+	if (house_door_object == NULL()) {
 		return(0x00);
 	}
-	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
-	if (Q5NC == NULL()) {
+	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (has_crystal_var == NULL()) {
 		return(0x00);
 	}
 	return(0x01);
@@ -32,7 +32,7 @@ function void Q43Y(obj Q62K, obj ship, loc where) {
 		concat(desc, " from ");
 		concat(desc, Q47A);
 	}
-	if (Q58R(ship)) {
+	if (has_custom_multi_name(ship)) {
 		concat(desc, " for the ");
 		concat(desc, Q58N(ship));
 	}
@@ -81,13 +81,13 @@ function obj Q440(obj ship, loc where) {
 	return(Q62K);
 }
 
-function void Q425(obj user, obj Q4XN) {
+function void request_docking_fee(obj user, obj Q4XN) {
 	if (amtGoldInBank(user) < 0x19) {
 		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
 		return();
 	}
-	barkTo(Q4XN, user, "I charge 25 gold for docking thy ship.  What ship do you want to dock?");
-	targetObj(user, Q4XN);
+	barkTo(crystal_obj, user, "I charge 25 gold for docking thy ship.  What ship do you want to dock?");
+	targetObj(user, crystal_obj);
 	return();
 }
 
@@ -95,7 +95,7 @@ trigger speech("*") {
 	list Q69B;
 	split(Q69B, arg);
 	if (isInList(Q69B, "dock")) {
-		Q425(speaker, this);
+		request_docking_fee(speaker, this);
 		return(0x00);
 	} else {
 		if (isInList(Q69B, "job")) {
@@ -123,7 +123,7 @@ trigger targetobj {
 	}
 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
 		obj ship = getMultiSlaveId(usedon);
-		if (Q5SK(ship, user)) {
+		if (can_player_unlock_house(ship, user)) {
 			obj Q62K = Q440(ship, getLocation(this));
 			if (Q62K == NULL()) {
 				barkTo(this, user, "I could not dock the ship.");

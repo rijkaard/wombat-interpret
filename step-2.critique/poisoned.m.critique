@@ -1,0 +1,8 @@
+{
+  "script": "poisoned.m",
+  "commentary": "check_poison_readiness is a weak name for a function that determines whether the poison effect should continue ticking.",
+  "renames": {
+    "poisoned.Q5JB": { "verdict": "accept" },
+    "poisoned.Q5JE": { "verdict": "suggest", "suggestion": "is_poison_active", "reason": "The function returns whether the poison tick loop should continue; readiness implies preparation rather than an active-state check." }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "script": "statfix.m",
+  "commentary": "The param rename `has_crystal_var` for Q5ML:Q5NC is technically consistent with the project-wide convention but the name is misleading in this context where it is used as a discard target for setStatMod/setStatAttributeMax return values, not a crystal-related flag.",
+  "renames": {
+    "statfix.Q5LY": { "verdict": "accept" },
+    "statfix.Q5ML": { "verdict": "accept" },
+    "statfix.Q5ON": { "verdict": "accept" },
+    "statfix.Q5LY:Q68S": { "verdict": "accept" },
+    "statfix.Q5ML:Q68S": { "verdict": "accept" },
+    "statfix.Q5ML:Q5W5": { "verdict": "accept" },
+    "statfix.Q5ML:Q5LU": { "verdict": "accept" },
+    "statfix.Q5ML:Q5W0": { "verdict": "accept" },
+    "statfix.Q5ML:Q5NC": { "verdict": "suggest", "suggestion": "discard", "reason": "This local is used only to sink the return values of setStatMod and setStatAttributeMax; `has_crystal_var` implies a boolean crystal-ownership check which is unrelated." },
+    "statfix.Q5ML:Q5NG": { "verdict": "accept" },
+    "statfix.Q5ON:Q5OQ": { "verdict": "accept" }
+  }
+}

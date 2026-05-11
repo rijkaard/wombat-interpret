@@ -7,6 +7,6 @@ trigger creation {
 }
 
 trigger use {
-	Q4NG(user, 0x09EA);
+	consume_food(user, 0x09EA);
 	return(0x01);
 }

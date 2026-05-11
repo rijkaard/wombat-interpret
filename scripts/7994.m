@@ -13,6 +13,6 @@ trigger creation {
 }
 
 trigger callback(0x48) {
-	Q5QJ(this);
+	cleanup_spellbook_item(this);
 	return(0x00);
 }

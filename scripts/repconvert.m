@@ -1,6 +1,6 @@
 inherits globals;
 
-function void Q4DF() {
+function void clear_bounty_data() {
 	detachScript(this, "bounty");
 	detachScript(this, "bountyclaim");
 	detachScript(this, "bountymark");
@@ -13,7 +13,7 @@ function void Q4DF() {
 }
 
 trigger online {
-	Q4DF();
+	clear_bounty_data();
 	return(0x01);
 }
 
@@ -36,7 +36,7 @@ trigger creation {
 	setMurderCount(this, murderCount);
 	setResurrectionResources(this);
 	callback(this, 0x0A, 0x04D2);
-	Q4DF();
+	clear_bounty_data();
 	return(0x00);
 }
 

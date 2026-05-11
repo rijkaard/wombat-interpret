@@ -1,0 +1,9 @@
+{
+  "script": "guilded.m",
+  "commentary": "",
+  "renames": {
+    "guilded.Q4UL": { "verdict": "accept" },
+    "guilded.Q4TI": { "verdict": "accept" },
+    "guilded.Q4TI:Q4UE": { "verdict": "accept" }
+  }
+}

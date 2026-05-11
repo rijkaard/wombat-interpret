@@ -1,0 +1,7 @@
+{
+  "script": "telknsisbase.m",
+  "commentary": "",
+  "renames": {
+    "telknsisbase.Q4CU": { "verdict": "accept" }
+  }
+}

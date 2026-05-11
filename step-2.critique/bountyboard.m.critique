@@ -1,0 +1,64 @@
+{
+  "script": "bountyboard.m",
+  "commentary": "Several locals reuse 'selected_bounty_text' across unrelated helper functions (hair, skin, threat), making each one misleading in context; and 'hair_hue_offset' is copied verbatim into the skin-color function where it describes a skin hue, not hair.",
+  "renames": {
+    "bountyboard.Q5M4": { "verdict": "accept" },
+    "bountyboard.Q4RW": { "verdict": "accept" },
+    "bountyboard.Q4RX": { "verdict": "accept" },
+    "bountyboard.Q4SU": { "verdict": "accept" },
+    "bountyboard.Q4RY": {
+      "verdict": "suggest",
+      "suggestion": "get_random_murder_threat_phrase",
+      "reason": "The murder count parameter is unused and the selection is purely random, matching the naming pattern of the parallel function get_random_bounty_header_phrase."
+    },
+    "bountyboard.Q4J2": { "verdict": "accept" },
+    "bountyboard.Q5K6": { "verdict": "accept" },
+    "bountyboard.Q4RW:Q4XG": { "verdict": "accept" },
+    "bountyboard.Q4RX:Q65M": {
+      "verdict": "suggest",
+      "suggestion": "hair_type_id",
+      "reason": "The parameter is a hair item type used in a switch to pick a style description; hair_type_id is more precise than the generic item_type_id."
+    },
+    "bountyboard.Q4RX:Q5Y4": {
+      "verdict": "suggest",
+      "suggestion": "hair_desc",
+      "reason": "The variable holds a hair style description string; selected_bounty_text is misleading in a function that has nothing to do with bounties."
+    },
+    "bountyboard.Q4SU:Q4XG": {
+      "verdict": "suggest",
+      "suggestion": "skin_hue_offset",
+      "reason": "This parameter is used to compute a skin-tone bucket, not a hair hue; carrying the hair_hue_offset name into the skin-color function is incorrect."
+    },
+    "bountyboard.Q4SU:Q5Y4": {
+      "verdict": "suggest",
+      "suggestion": "skin_desc",
+      "reason": "The variable holds a skin color description string; selected_bounty_text is misleading in get_skin_color_description."
+    },
+    "bountyboard.Q4RY:Q5Y8": {
+      "verdict": "suggest",
+      "suggestion": "threat_phrase_list",
+      "reason": "The list holds murder-threat phrases, not bounty announcements; threat_phrase_list is accurate and avoids confusion with the header-phrase list in Q4J2."
+    },
+    "bountyboard.Q4RY:Q5Y4": {
+      "verdict": "suggest",
+      "suggestion": "threat_phrase",
+      "reason": "The variable holds the randomly selected murder threat phrase; selected_bounty_text is too generic for this helper function."
+    },
+    "bountyboard.Q4J2:Q5Y8": {
+      "verdict": "suggest",
+      "suggestion": "header_phrase_list",
+      "reason": "The list holds bounty header opening phrases; header_phrase_list distinguishes it from the threat phrase list used in get_murder_threat_description."
+    },
+    "bountyboard.Q4J2:Q5Y4": {
+      "verdict": "suggest",
+      "suggestion": "header_phrase",
+      "reason": "The variable holds the randomly selected header phrase; selected_bounty_text is too generic for this function."
+    },
+    "bountyboard.Q5K6:Q47Z": { "verdict": "accept" },
+    "bountyboard.Q5K6:Q521": { "verdict": "accept" },
+    "bountyboard.Q5K6:Q58D": { "verdict": "accept" },
+    "bountyboard.Q5K6:Q4QI": { "verdict": "accept" },
+    "bountyboard.Q5K6:Q4E4": { "verdict": "accept" },
+    "bountyboard.Q5K6:Q55T": { "verdict": "accept" }
+  }
+}

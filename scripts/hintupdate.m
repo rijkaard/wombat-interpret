@@ -16,10 +16,10 @@ function void hintupdate(int Q65M, obj item) {
 	if (getResource(val, item, "magic", 0x03, 0x02)) {
 		Q5MV = val;
 	}
-	Q4RC = Q4RB(item);
-	Q5UI = Q4XP(item);
+	Q4RC = get_item_description(item);
+	Q5UI = get_magic_item_name(item);
 	location = getLocation(item);
-	Q5IY = Q4RZ(item);
+	Q5IY = find_item_owner_mobile(item);
 	if (Q5IY != NULL()) {
 		Q5J0 = getName(Q5IY);
 	}

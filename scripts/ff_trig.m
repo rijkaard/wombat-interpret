@@ -3,7 +3,7 @@ inherits spelskil;
 member int Q4W8;
 
 trigger message("hitsomething") {
-	obj caster = Q4RM(this);
+	obj caster = get_spell_caster(this);
 	obj Q4U2 = args[0x00];
 	if (caster == Q4U2) {
 		Q4W8 = 0x01;
@@ -16,10 +16,10 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q41M(obj Q4P2, obj target, int gold_amount_str) {
-	if (Q41L(Q4P2, target)) {
+function void Q41M(obj Q4P2, obj target, int Q463) {
+	if (is_target_within_vertical_range(Q4P2, target)) {
 		sfx(getLocation(target), 0x0208, 0x00);
-		obj caster = Q4RM(Q4P2);
+		obj caster = get_spell_caster(Q4P2);
 		if ((Q4W8) || (target == caster)) {
 			caster = NULL();
 		} else {
@@ -28,7 +28,7 @@ function void Q41M(obj Q4P2, obj target, int gold_amount_str) {
 			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
 		}
 		Q556(target);
-		int Q527 = Q427(NULL(), gold_amount_str, this, target, 0x04, 0x00);
+		int Q527 = Q427(NULL(), Q463, this, target, 0x04, 0x00);
 	}
 	return();
 }
@@ -40,9 +40,9 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	list Q5HR;
-	getMobsInRange(Q5HR, user_loc, 0x00);
+	getMobsInRange(Q5HR, Q4VS, 0x00);
 	for (int i = 0x00; i < numInList(Q5HR); i++) {
 		obj target = Q5HR[i];
 		Q41M(this, target, 0x02);

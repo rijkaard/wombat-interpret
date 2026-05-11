@@ -1,0 +1,22 @@
+{
+  "script": "cityguard.m",
+  "commentary": "The locals named threat_message and threat_message_list in warn_suspicious_target describe warning/caution speech rather than threats; in aggro_criminal_target the same names are accurate. The notoriety_or_karma_value local in both functions is assigned but never read after assignment, so the name matters less than its being dead code.",
+  "renames": {
+    "cityguard.Q4K7": { "verdict": "accept" },
+    "cityguard.Q4K6": { "verdict": "accept" },
+    "cityguard.Q4K7:Q5N7": { "verdict": "suggest", "suggestion": "warning_message", "reason": "The messages in warn_suspicious_target are cautionary warnings (watch thyself, don't break laws), not threats; threat_message fits aggro_criminal_target better." },
+    "cityguard.Q4K7:Q5N8": { "verdict": "suggest", "suggestion": "warning_message_list", "reason": "Parallel rename to warning_message; the list is a pool of warning speeches, not threats." },
+    "cityguard.Q4K7:Q5H4": { "verdict": "accept" },
+    "cityguard.Q4K7:Q602": { "verdict": "accept" },
+    "cityguard.Q4K7:Q4GZ": { "verdict": "accept" },
+    "cityguard.Q4K7:Q4H0": { "verdict": "accept" },
+    "cityguard.Q4K7:Q60O": { "verdict": "accept" },
+    "cityguard.Q4K7:Q60R": { "verdict": "accept" },
+    "cityguard.Q4K6:Q5N7": { "verdict": "accept" },
+    "cityguard.Q4K6:Q5N8": { "verdict": "accept" },
+    "cityguard.Q4K6:Q5H4": { "verdict": "accept" },
+    "cityguard.Q4K6:Q602": { "verdict": "accept" },
+    "cityguard.Q4K6:Q4GZ": { "verdict": "accept" },
+    "cityguard.Q4K6:Q4H0": { "verdict": "accept" }
+  }
+}

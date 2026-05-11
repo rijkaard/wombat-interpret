@@ -1,0 +1,14 @@
+{
+  "script": "towncrier.m",
+  "commentary": "The two local names in display_crier_messages diverge in quality: message_index is fine, but current_item_in_contents is verbose and borrows container terminology that does not apply here.",
+  "renames": {
+    "towncrier.Q67N": { "verdict": "accept" },
+    "towncrier.Q63Z": { "verdict": "accept" },
+    "towncrier.Q67N:Q58D": {
+      "verdict": "suggest",
+      "suggestion": "crier_msg",
+      "reason": "The variable holds a single message string from the crier list; current_item_in_contents is verbose and misuses container-contents terminology."
+    },
+    "towncrier.Q67N:Q4IC": { "verdict": "accept" }
+  }
+}

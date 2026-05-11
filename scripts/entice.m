@@ -54,9 +54,9 @@ trigger targetobj {
 		Q603 = 0x00;
 		break;
 	}
-	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > Q603) {
+	if (getDistanceInTiles(Q4VS, there) > Q603) {
 		systemMessage(user, "You cannot do that at such a distance!");
 		return(0x00);
 	}

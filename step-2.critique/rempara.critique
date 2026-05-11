@@ -1,0 +1,8 @@
+{
+  "script": "rempara",
+  "commentary": "The function name is accurate; the parameter rename is problematic because crystal_obj is already an ambient name in scope from the inherited chain and the parameter itself is never referenced inside the function body.",
+  "renames": {
+    "rempara.Q5MD": { "verdict": "accept" },
+    "rempara.Q5MD:Q4XN": { "verdict": "suggest", "suggestion": "target", "reason": "The parameter is never used inside the function (the body operates on the ambient crystal_obj), and naming it crystal_obj would shadow an existing in-scope name; target reflects what is passed at all call sites (this)." }
+  }
+}

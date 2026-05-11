@@ -1,0 +1,11 @@
+{
+  "script": "wearlight.m",
+  "commentary": "Same naming inconsistency as wearinvis: the proposed name diverges from the consume_charge convention used by wearprtct and wearrflct for structurally identical functions.",
+  "renames": {
+    "wearlight.Q53Z": {
+      "verdict": "suggest",
+      "suggestion": "consume_charge",
+      "reason": "Identical function pattern is named consume_charge in wearprtct, wearrflct, and wearstat; consistency across the family outweighs the verbose return-value annotation."
+    }
+  }
+}

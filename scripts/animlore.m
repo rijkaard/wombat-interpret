@@ -46,9 +46,9 @@ trigger targetobj {
 		barkTo(this, this, "That's not an animal!");
 		return(0x00);
 	}
-	loc user_loc = getLocation(this);
+	loc Q4VS = getLocation(this);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(user_loc, there) > 0x10) {
+	if (getDistanceInTiles(Q4VS, there) > 0x10) {
 		barkTo(usedon, this, "I am too far away to do that.");
 		return(0x00);
 	}

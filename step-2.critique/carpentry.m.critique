@@ -1,0 +1,10 @@
+{
+  "script": "carpentry.m",
+  "commentary": "The three menu-opener functions use inconsistent verb prefixes (show_ vs open_); all three call selectType in the same pattern, so the verb should be uniform.",
+  "renames": {
+    "carpentry.Q5QQ": { "verdict": "suggest", "suggestion": "open_chair_selection_menu", "reason": "show_chair_selection_menu uses show_ while the parallel functions use open_; unifying to open_ is consistent with the other two menu functions." },
+    "carpentry.Q5QS": { "verdict": "accept" },
+    "carpentry.Q5QR": { "verdict": "accept" },
+    "carpentry.Q5QR:Q4AF": { "verdict": "accept" }
+  }
+}
