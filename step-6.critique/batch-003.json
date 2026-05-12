@@ -1,0 +1,72 @@
+[
+  {
+    "script": "spelskil.m",
+    "commentary": "One param name clashes with an existing function in the same script; all other renames are accurate.",
+    "renames": {
+      "spelskil.Q4LU": { "verdict": "accept" },
+      "spelskil.Q427": { "verdict": "accept" },
+      "spelskil.Q42B": { "verdict": "accept" },
+      "spelskil.Q4LU:Q5UX": { "verdict": "accept" },
+      "spelskil.Q4LU:Q50V": { "verdict": "suggest", "suggestion": "from_scroll", "reason": "The script already defines a function named `is_scroll`; using that name for a local parameter causes a shadowing clash." },
+      "spelskil.Q4LU:Q5US": { "verdict": "accept" },
+      "spelskil.Q4LU:Q55B": { "verdict": "accept" },
+      "spelskil.Q4LU:Q5TG": { "verdict": "accept" },
+      "spelskil.Q4LU:Q4IB": { "verdict": "accept" },
+      "spelskil.Q427:Q5UY": { "verdict": "accept" },
+      "spelskil.Q427:Q5UW": { "verdict": "accept" },
+      "spelskil.Q427:Q5U8": { "verdict": "accept" },
+      "spelskil.Q427:Q65M": { "verdict": "accept" },
+      "spelskil.Q427:Q5NQ": { "verdict": "accept" },
+      "spelskil.Q42B:Q5UY": { "verdict": "accept" },
+      "spelskil.Q42B:Q45Y": { "verdict": "accept" },
+      "spelskil.Q42B:Q5U8": { "verdict": "accept" },
+      "spelskil.Q42B:Q5YQ": { "verdict": "accept" },
+      "spelskil.Q42B:Q65M": { "verdict": "accept" },
+      "spelskil.Q42B:Q5I0": { "verdict": "accept" },
+      "spelskil.Q42B:Q5HY": { "verdict": "accept" },
+      "spelskil.Q42B:Q527": { "verdict": "accept" },
+      "spelskil.Q42B:Q5UF": { "verdict": "accept" },
+      "spelskil.Q42B:Q4HT": { "verdict": "accept" },
+      "spelskil.Q42B:Q4IJ": { "verdict": "accept" },
+      "spelskil.Q42B:Q5KX": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "statbase.m",
+    "commentary": "All renames are accurate; `fizzled` correctly describes the variable that is set when `apply_stat_effect_if_absent` returns false.",
+    "renames": {
+      "statbase.Q4MA": { "verdict": "accept" },
+      "statbase.Q4MA:Q5VX": { "verdict": "accept" },
+      "statbase.Q4MA:Q4ID": { "verdict": "accept" },
+      "statbase.Q4MA:Q5NM": { "verdict": "accept" },
+      "statbase.Q4MA:Q5NC": { "verdict": "accept" },
+      "statbase.Q4MA:Q463": { "verdict": "accept" },
+      "statbase.Q4MA:Q4NC": { "verdict": "accept" },
+      "statbase.Q4MA:Q4VS": { "verdict": "accept" },
+      "statbase.Q4MA:Q52W": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "strengthbase.m",
+    "commentary": "The `fizzled` label for Q5NC is wrong in this function: on success the variable receives the return of `apply_spell_notoriety`, not a fizzle flag.",
+    "renames": {
+      "strengthbase.Q4MD": { "verdict": "accept" },
+      "strengthbase.Q4MD:Q5NC": { "verdict": "suggest", "suggestion": "notoriety_delta", "reason": "Unlike its homonym in statbase, this variable is assigned the return of `apply_spell_notoriety` on the success path, not a fizzle indicator." },
+      "strengthbase.Q4MD:Q5WQ": { "verdict": "accept" },
+      "strengthbase.Q4MD:Q4NC": { "verdict": "accept" },
+      "strengthbase.Q4MD:Q4VS": { "verdict": "accept" },
+      "strengthbase.Q4MD:Q52W": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vortexai.m",
+    "commentary": "The name `result` for Q5NC is too generic; the variable holds the per-iteration return of `apply_stat_effect_if_absent`.",
+    "renames": {
+      "vortexai.Q4GJ": { "verdict": "accept" },
+      "vortexai.Q4GJ:Q4VS": { "verdict": "accept" },
+      "vortexai.Q4GJ:Q5VZ": { "verdict": "accept" },
+      "vortexai.Q4GJ:Q4NC": { "verdict": "accept" },
+      "vortexai.Q4GJ:Q5NC": { "verdict": "suggest", "suggestion": "effect_applied", "reason": "`result` is too vague; the value is the boolean return of `apply_stat_effect_if_absent` indicating whether the debuff was actually applied." }
+    }
+  }
+]

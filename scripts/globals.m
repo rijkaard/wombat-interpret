@@ -403,30 +403,30 @@ function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, stri
 	return(0x01);
 }
 
-function void Q5Z2(obj boss, loc destination) {
-	list Q57T;
-	list Q48U;
+function void teleport_followers(obj boss, loc destination) {
+	list mobs;
+	list boss_list;
 	obj it;
-	int Q642 = 0x00;
-	getMobsInRange(Q57T, getLocation(boss), 0x19);
-	for (int i = 0x00; i < numInList(Q57T); i++) {
-		it = Q57T[i];
-		Q642 = 0x00;
+	int should_teleport = 0x00;
+	getMobsInRange(mobs, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		it = mobs[i];
+		should_teleport = 0x00;
 		if (hasObjListVar(it, "myBoss")) {
-			getObjListVar(Q48U, it, "myBoss");
-			if (isInList(Q48U, boss)) {
+			getObjListVar(boss_list, it, "myBoss");
+			if (isInList(boss_list, boss)) {
 				if (getLeader(it) == boss) {
-					Q642 = 0x01;
+					should_teleport = 0x01;
 				}
 			}
 		} else {
 			if (isNPC(it)) {
 				if (getLeader(it) == boss) {
-					Q642 = 0x01;
+					should_teleport = 0x01;
 				}
 			}
 		}
-		if (Q642) {
+		if (should_teleport) {
 			if (check_britannia_boundary_allowed(it, getLocation(it), destination, "teleport there")) {
 				int r = teleport(it, destination);
 			}

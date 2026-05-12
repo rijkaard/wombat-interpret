@@ -18,7 +18,7 @@ forward void Q5YK();
 
 forward void Q4TV(obj victim);
 
-forward void Q4GJ(obj victim, int damage);
+forward void strike_target(obj victim, int damage);
 
 forward void Q5GP();
 
@@ -159,7 +159,7 @@ function void Q4TV(obj victim) {
 	int Q5R6 = getDistanceInTiles(Q4VS, there);
 	if (Q5R6 < 0x01) {
 		Q5R6 = 0x01;
-		Q4GJ(victim, 0x1E);
+		strike_target(victim, 0x1E);
 	} else {
 		walkTo(Q67S, there, 0x0E);
 		shortcallback(Q67S, Q5R6, 0x34);
@@ -167,17 +167,17 @@ function void Q4TV(obj victim) {
 	return();
 }
 
-function void Q4GJ(obj victim, int damage) {
-	loc Q4VS = getLocation(Q67S);
-	sfx(Q4VS, 0x28, 0x00);
+function void strike_target(obj victim, int damage) {
+	loc self_loc = getLocation(Q67S);
+	sfx(self_loc, 0x28, 0x00);
 	if (!is_valid_spell_target(victim)) {
 		return();
 	}
 	doDamageType(Q67S, victim, damage, 0x02);
-	int Q5VZ = 0x00 - 0x0A;
-	int Q4NC = 0xB4;
+	int stat_delta = 0x00 - 0x0A;
+	int duration = 0xB4;
 	for (int s = 0x00; s < 0x03; s++) {
-		int Q5NC = apply_stat_effect_if_absent(victim, s, Q5VZ, Q4NC);
+		int effect_applied = apply_stat_effect_if_absent(victim, s, stat_delta, duration);
 	}
 	return();
 }
@@ -198,7 +198,7 @@ trigger callback(0x34) {
 	loc there = getLocation(trackee);
 	int Q5R6 = getDistanceInTiles(Q4VS, there);
 	if (Q5R6 <= 0x01) {
-		Q4GJ(trackee, 0x0C);
+		strike_target(trackee, 0x0C);
 		Q5YK();
 	} else {
 		getMobsInRange(Q5CD, Q4VS, 0x06);
@@ -281,7 +281,7 @@ trigger enterrange(0x04) {
 }
 
 trigger enterrange(0x00) {
-	Q4GJ(target, 0x1E);
+	strike_target(target, 0x1E);
 	Q5YK();
 	return(0x01);
 }

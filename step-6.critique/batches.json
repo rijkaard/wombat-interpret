@@ -1,0 +1,26 @@
+[
+  {
+    "scripts": [
+      "allstatbase",
+      "bspiritai",
+      "earthqukbase",
+      "globals"
+    ]
+  },
+  {
+    "scripts": [
+      "inscribe",
+      "multistuff",
+      "pet",
+      "shipplank"
+    ]
+  },
+  {
+    "scripts": [
+      "spelskil",
+      "statbase",
+      "strengthbase",
+      "vortexai"
+    ]
+  }
+]

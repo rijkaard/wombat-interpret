@@ -23,7 +23,7 @@ function void Q41K(obj Q4P2, obj target, int Q4GH) {
 			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
 		}
 		scatter_npc(target);
-		int Q527 = Q427(NULL(), Q4GH, this, target, 0x02, 0x00);
+		int Q527 = apply_spell_damage_by_circle(NULL(), Q4GH, this, target, 0x02, 0x00);
 	}
 	return();
 }

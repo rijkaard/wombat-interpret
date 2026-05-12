@@ -29,10 +29,10 @@ trigger targetobj {
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4MD(usedon, user);
+				apply_strength_spell(usedon, user);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4MD(user, usedon);
+				apply_strength_spell(user, usedon);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -49,10 +49,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4MD(target, user);
+		apply_strength_spell(target, user);
 		remove_reflection_effect(target);
 	} else {
-		Q4MD(user, target);
+		apply_strength_spell(user, target);
 	}
 	return(0x00);
 }

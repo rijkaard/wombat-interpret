@@ -144,36 +144,36 @@ function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
 	return;
 }
 
-function int Q5SA(int Q5T4, obj Q5IB, obj user) {
-	try_refresh_decay_on_use(Q5IB, user, "ship");
+function int handle_plank_use(int Q5T4, obj Q5IB, obj user) {
+	try_refresh_decay_on_use(plank, user, "ship");
 	remove_invis_and_hidesk(user, 0x00);
-	int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
-	int Q50S = hasObjVar(Q5IB, "isLocked");
-	int Q50Q = isEditing(user);
-	if (Q50Q && Q50S && !Q5GC) {
+	int on_ship = isOnMulti(user, getMultiSlaveId(plank));
+	int is_locked = hasObjVar(plank, "isLocked");
+	int is_editing = isEditing(user);
+	if (is_editing && is_locked && !on_ship) {
 		barkTo(user, user, "That is locked, but you open it with your godly powers.");
 	} else {
-		if (Q50S && !Q5GC) {
+		if (is_locked && !on_ship) {
 			barkTo(user, user, "That is locked.");
 			return(0x00);
 		}
 	}
-	if (is_valid_plank_combination(Q5T4, getObjType(Q5IB))) {
-		loc Q5J4 = getLocation(Q5IB);
-		if (getDistanceInTiles(Q5J4, getLocation(user)) > 0x09) {
+	if (is_valid_plank_combination(plank_type, getObjType(plank))) {
+		loc plank_loc = getLocation(plank);
+		if (getDistanceInTiles(plank_loc, getLocation(user)) > 0x09) {
 			return(0x00);
 		}
-		loc Q5CP = getLocation(Q5IB);
-		setZ(Q5CP, getZ(Q5CP) + getSurfaceHeight(Q5IB));
-		if ((!Q5GC) && (getDistanceInTiles(Q5J4, getLocation(user)) > 0x01) && canSeeLoc(user, Q5CP)) {
-			int Q5NC = teleport(user, Q5CP);
+		loc board_loc = getLocation(plank);
+		setZ(board_loc, getZ(board_loc) + getSurfaceHeight(plank));
+		if ((!on_ship) && (getDistanceInTiles(plank_loc, getLocation(user)) > 0x01) && canSeeLoc(user, board_loc)) {
+			int tele_result = teleport(user, board_loc);
 			return(0x00 - 0x01);
 		}
-		if (areObjectsOn(Q5IB)) {
+		if (areObjectsOn(plank)) {
 			return(0x00);
 		}
 	}
-	toggle_plank_and_schedule_close(Q5T4, Q5IB, Q50S);
+	toggle_plank_and_schedule_close(plank_type, plank, is_locked);
 	return(0x01);
 }
 

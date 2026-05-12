@@ -183,34 +183,34 @@ function int check_cast_conditions(obj user, loc usedon, int Q55B) {
 	return(validate_cast_prereqs(user, mana_cost));
 }
 
-function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
+function int attempt_spell_cast(obj user, loc usedon, int Q5UX, int Q50V) {
 	if (isPlayer(user)) {
 		if (hasObjVar(user, "spellCastersLevel")) {
 			removeObjVar(user, "spellCastersLevel");
 		}
 	}
 	remove_invis_and_hidesk(user, 0x00);
-	int Q5US = calculate_spell_difficulty(Q5UX);
-	int Q55B = get_spell_mana_cost(Q5US);
-	if (!check_cast_conditions(user, usedon, Q55B)) {
+	int circle = calculate_spell_difficulty(spell_index);
+	int mana_cost = get_spell_mana_cost(circle);
+	if (!check_cast_conditions(user, usedon, mana_cost)) {
 		return(0x00);
 	}
-	int Q5TG = 0x00;
-	if (Q50V) {
-		Q5TG = 0x02;
+	int circle_reduction = 0x00;
+	if (from_scroll) {
+		circle_reduction = 0x02;
 	}
-	int Q4IB = calculate_spell_cast_time_ms(Q5US - Q5TG);
-	if (testAndLearnSkill(user, 0x19, Q4IB, 0x28) <= 0x00) {
+	int cast_time_ms = calculate_spell_cast_time_ms(circle - circle_reduction);
+	if (testAndLearnSkill(user, 0x19, cast_time_ms, 0x28) <= 0x00) {
 		return(0x00);
 	}
-	loseMana(user, Q55B);
+	loseMana(user, mana_cost);
 	return(0x01);
 }
 
 function int Q4LT(obj user, loc usedon, obj Q5UY) {
 	int Q50V = is_scroll(Q5UY);
 	int Q5UX = get_spell_index_from_item(Q5UY);
-	return(Q4LU(user, usedon, Q5UX, Q50V));
+	return(attempt_spell_cast(user, usedon, Q5UX, Q50V));
 }
 
 function int consume_spell_reagents(obj user, list Q5BD) {
@@ -1738,47 +1738,47 @@ function int apply_spell_damage_typed(obj Q5UY, int Q45Y, obj Q5U8, obj dest, in
 	return(damage);
 }
 
-function int Q427(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int damage = calculate_spell_damage_by_level(Q5UW);
-	return(apply_spell_damage_typed(Q5UY, damage, Q5U8, dest, Q65M, Q5NQ));
+function int apply_spell_damage_by_circle(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int damage = calculate_spell_damage_by_level(circle);
+	return(apply_spell_damage_typed(spell, damage, caster, dest, damage_type, reverse));
 }
 
 function int Q429(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
 	int Q5UW = get_spell_circle(Q5UY);
-	return(Q427(Q5UY, Q5UW, Q5U8, dest, Q65M, Q5NQ));
+	return(apply_spell_damage_by_circle(Q5UY, Q5UW, Q5U8, dest, Q65M, Q5NQ));
 }
 
-function int Q42B(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) {
-	int num = numInList(Q5YQ);
-	int damage = Q45Y;
+function int apply_typed_damage_to_targets(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) {
+	int num = numInList(targets);
+	int damage = base_damage;
 	if (num > 0x01) {
 		damage = damage * 0x02;
 	}
-	int Q5I0 = damage / num;
-	if ((Q45Y > 0x00) && (Q5I0 <= 0x00)) {
-		Q5I0 = 0x01;
+	int damage_per_target = damage / num;
+	if ((base_damage > 0x00) && (damage_per_target <= 0x00)) {
+		damage_per_target = 0x01;
 	}
-	obj Q5HY;
-	int Q527;
-	loc Q5UF = getLocation(Q5U8);
-	loc Q4HT;
-	int Q4IJ;
-	int Q5KX;
+	obj target;
+	int applied_damage;
+	loc caster_loc = getLocation(caster);
+	loc target_loc;
+	int dist;
+	int unused;
 	for (int i = 0x00; i < num; i++) {
-		Q5HY = Q5YQ[i];
-		if (isValid(Q5HY)) {
-			Q4HT = getLocation(Q5HY);
-			Q4IJ = getDistanceInTiles(Q5UF, Q4HT);
-			Q527 = apply_spell_damage_typed(Q5UY, Q5I0, Q5U8, Q5HY, Q65M, 0x00);
-			scriptTrig(Q5HY, 0x01, Q5U8);
+		target = targets[i];
+		if (isValid(target)) {
+			target_loc = getLocation(target);
+			dist = getDistanceInTiles(caster_loc, target_loc);
+			applied_damage = apply_spell_damage_typed(spell, damage_per_target, caster, target, damage_type, 0x00);
+			scriptTrig(target, 0x01, caster);
 		}
 	}
-	return(Q45Y);
+	return(base_damage);
 }
 
 function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
 	int damage = calculate_spell_damage_by_level(Q5UW);
-	return(Q42B(range, Q5UY, damage, Q5U8, Q5YQ, Q65M));
+	return(apply_typed_damage_to_targets(range, Q5UY, damage, Q5U8, Q5YQ, Q65M));
 }
 
 function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {

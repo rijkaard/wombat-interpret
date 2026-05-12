@@ -9,7 +9,7 @@ function int Q4KU(obj user, loc place) {
 		obj Q5HY = Q5HT[x];
 		if (is_valid_spell_target(Q5HY)) {
 			if (!is_reflective_object(Q5HY)) {
-				if (Q4IT(user, Q5HY, 0x00, 0x00)) {
+				if (apply_all_stat_effect(user, Q5HY, 0x00, 0x00)) {
 					Q5NC = 0x01;
 				}
 			}

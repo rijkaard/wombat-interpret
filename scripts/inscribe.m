@@ -28,7 +28,7 @@ member list Q4NI;
 
 member int finished;
 
-forward void Q4YH(int Q5UT);
+forward void inscribe_spell(int Q5UT);
 
 forward void clear_all_spell_lists();
 
@@ -382,7 +382,7 @@ trigger typeselected(0x1C) {
 
 function void Q5UV(int listindex, int objtype) {
 	if (listindex != 0x00) {
-		Q4YH(objtype - 0x2080);
+		inscribe_spell(objtype - 0x2080);
 	}
 	clear_all_spell_lists();
 	schedule_inscription_callback(this, 0x01);
@@ -429,48 +429,48 @@ trigger typeselected(0x24) {
 	return(0x00);
 }
 
-function void Q4YH(int Q5UT) {
-	list Q5MR;
-	populate_spell_reagents(Q5MR, Q5UT);
-	loc Q66U = getLocation(Q62D);
-	if (!consume_spell_reagents(Q62D, Q5MR)) {
+function void inscribe_spell(int Q5UT) {
+	list reagents;
+	populate_spell_reagents(reagents, spell_index);
+	loc caster_loc = getLocation(Q62D);
+	if (!consume_spell_reagents(Q62D, reagents)) {
 		systemMessage(Q62D, "You lack the necessary reagents to inscribe this spell.");
 		return();
 	}
-	int Q5US = calculate_spell_difficulty(Q5UT);
-	int Q55B = get_spell_mana_cost(Q5US);
-	if (check_cast_conditions(Q62D, Q66U, Q55B)) {
-		loseMana(Q62D, Q55B);
-		int Q4OU = 0x00;
-		int Q4IA = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(Q5UT));
-		if (!can_attempt_spell(Q62D, calculate_spell_difficulty_variant(Q5UT))) {
-			Q4OU = 0x01;
+	int circle = calculate_spell_difficulty(spell_index);
+	int mana_cost = get_spell_mana_cost(circle);
+	if (check_cast_conditions(Q62D, caster_loc, mana_cost)) {
+		loseMana(Q62D, mana_cost);
+		int failed = 0x00;
+		int cast_time = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(spell_index));
+		if (!can_attempt_spell(Q62D, calculate_spell_difficulty_variant(spell_index))) {
+			failed = 0x01;
 		}
-		if (!Q4OU) {
-			if (testAndLearnSkill(Q62D, 0x17, Q4IA, 0x32) <= 0x00) {
-				Q4OU = 0x01;
+		if (!failed) {
+			if (testAndLearnSkill(Q62D, 0x17, cast_time, 0x32) <= 0x00) {
+				failed = 0x01;
 			}
 		}
-		if (Q4OU) {
+		if (failed) {
 			systemMessage(Q62D, "You fail to inscribe the scroll, and the scroll is ruined.");
 			destroyOne(Q56M);
 			return();
 		}
-		int Q5AL = get_spell_graphic_id(Q5UT);
-		Q43Q = requestCreateObjectAt(Q5AL, getLocation(Q62D));
+		int scroll_type = get_spell_graphic_id(spell_index);
+		Q43Q = requestCreateObjectAt(scroll_type, getLocation(Q62D));
 		destroyOne(Q56M);
-		string Q5WZ;
-		Q5WZ = Q5AL;
-		attachscript(Q43Q, Q5WZ);
-		int Q4Q1;
-		obj Q47G = getBackpack(Q62D);
-		if (canHold(Q47G, Q43Q)) {
-			Q4Q1 = putObjContainer(Q43Q, Q47G);
+		string scroll_script;
+		scroll_script = scroll_type;
+		attachscript(Q43Q, scroll_script);
+		int place_result;
+		obj backpack = getBackpack(Q62D);
+		if (canHold(backpack, Q43Q)) {
+			place_result = putObjContainer(Q43Q, backpack);
 			sfx(getLocation(Q62D), 0x0249, 0x00);
 			systemMessage(Q62D, "You inscribe the spell and put the scroll in your backpack.");
 		} else {
 			if (isValid(Q56M)) {
-				Q4Q1 = teleport(Q56M, getLocation(Q62D));
+				place_result = teleport(Q56M, getLocation(Q62D));
 			}
 			sfx(getLocation(Q62D), 0x0249, 0x00);
 			systemMessage(Q62D, "You inscribe the spell and put the scroll at your feet.");

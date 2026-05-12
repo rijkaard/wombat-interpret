@@ -1,0 +1,20 @@
+Changed renames: 7 of 110 total
+
+"allstatbase.Q4IT:Q5NM"   "spell_num" → "reverse"  // Q5NM is passed as the reverse/swap-aggressor flag to apply_damage_clamped, handle_pvp_crime_report, and trigger_spell_effect, not as a spell number.
+"allstatbase.Q4IT:Q4NC"   "stat_modifier" → "duration"  // Q4NC is computed as a scaled skill or magic-item value and passed as the duration argument to apply_stat_effect_if_absent, not as a stat modifier.
+"inscribe.Q4YH:Q5US"      "difficulty" → "circle"  // This holds the return value of calculate_spell_difficulty, which is the spell circle number; 'difficulty' is what it was computed from, not what it represents.
+"pet.Q4LO:Q4UO"           "multi_below" → "target_multi"  // multi_below names the API used to obtain it rather than its role as the multi structure the target object sits on.
+"spelskil.Q4LU:Q50V"      "is_scroll" → "from_scroll"  // The script already defines a function named `is_scroll`; using that name for a local parameter causes a shadowing clash.
+"strengthbase.Q4MD:Q5NC"  "fizzled" → "notoriety_delta"  // Unlike its homonym in statbase, this variable is assigned the return of `apply_spell_notoriety` on the success path, not a fizzle indicator.
+"vortexai.Q4GJ:Q5NC"      "result" → "effect_applied"  // `result` is too vague; the value is the boolean return of `apply_stat_effect_if_absent` indicating whether the debuff was actually applied.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  allstatbase.m: Two locals in Q4IT are misnamed: Q5NM is a reverse/swap flag not a spell number, and Q4NC is the effect duration not a stat modifier.
+  inscribe.m: Q5US is the spell circle (output of calculate_spell_difficulty), not a raw difficulty value; renaming it to match the broader codebase convention would improve consistency.
+  pet.m: Q4LO's local Q4UO is named multi_below, which describes the API call but not the variable's role; target_multi is more informative in context.
+  spelskil.m: One param name clashes with an existing function in the same script; all other renames are accurate.
+  statbase.m: All renames are accurate; `fizzled` correctly describes the variable that is set when `apply_stat_effect_if_absent` returns false.
+  strengthbase.m: The `fizzled` label for Q5NC is wrong in this function: on success the variable receives the return of `apply_spell_notoriety`, not a fizzle flag.
+  vortexai.m: The name `result` for Q5NC is too generic; the variable holds the per-iteration return of `apply_stat_effect_if_absent`.

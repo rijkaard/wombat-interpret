@@ -475,24 +475,24 @@ function int can_own_multi_of_type(obj Q68S, int Q65M) {
 	return(0x01);
 }
 
-function int Q590(obj user, obj Q4H5) {
+function int check_deed_buy_allowed(obj user, obj Q4H5) {
 	if (getCompileFlag(0x02)) {
-		if (!check_fame_for_deed(user, Q4H5)) {
-			barkTo(Q4H5, user, "You are not famous enough to buy this!");
+		if (!check_fame_for_deed(user, deed)) {
+			barkTo(deed, user, "You are not famous enough to buy this!");
 			return(0x00);
 		}
 	}
 	return(0x01);
 }
 
-function int Q58Z(obj user, obj Q4H5) {
+function int check_deed_place_allowed(obj user, obj Q4H5) {
 	if (getCompileFlag(0x02)) {
-		if (!check_fame_for_deed(user, Q4H5)) {
-			barkTo(Q4H5, user, "You are not famous enough to build this!");
+		if (!check_fame_for_deed(user, deed)) {
+			barkTo(deed, user, "You are not famous enough to build this!");
 			return(0x00);
 		}
-		if (!can_own_multi_of_type(user, get_multi_category(Q4H5))) {
-			barkTo(Q4H5, user, "You already own one of those!");
+		if (!can_own_multi_of_type(user, get_multi_category(deed))) {
+			barkTo(deed, user, "You already own one of those!");
 			return(0x00);
 		}
 	}

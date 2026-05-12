@@ -21,7 +21,7 @@ trigger enterrange(0x00) {
 				}
 			}
 		}
-		Q5Z2(target, destination);
+		teleport_followers(target, destination);
 		setLastValidTerrainLoc(target, destination);
 		int r = teleport(target, destination);
 		return(!r);

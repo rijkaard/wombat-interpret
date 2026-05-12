@@ -26,7 +26,7 @@ trigger use {
 	doLocAnimation(Q61J, 0x36BD, 0x0A, 0x0F, 0x00, 0x00);
 	doLocAnimation(getLocation(this), 0x36BD, 0x0A, 0x0F, 0x00, 0x00);
 	sfx(getLocation(this), 0x0207, 0x00);
-	int Q527 = Q427(NULL(), 0x02, NULL(), user, 0x04, 0x00);
+	int Q527 = apply_spell_damage_by_circle(NULL(), 0x02, NULL(), user, 0x04, 0x00);
 	detachScript(this, "mgtp_use");
 	return(0x00);
 }

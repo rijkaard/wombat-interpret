@@ -22,7 +22,7 @@ function void prompt_moongate_confirmation(obj me, obj player) {
 }
 
 function int Q4K2(obj me, obj player) {
-	Q5Z2(player, Q4OG);
+	teleport_followers(player, Q4OG);
 	if (teleport(player, Q4OG)) {
 		sfx(getLocation(player), 0x01FE, 0x00);
 		return(0x01);

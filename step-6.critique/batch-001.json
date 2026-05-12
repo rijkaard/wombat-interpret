@@ -1,0 +1,59 @@
+[
+  {
+    "script": "allstatbase.m",
+    "commentary": "Two locals in Q4IT are misnamed: Q5NM is a reverse/swap flag not a spell number, and Q4NC is the effect duration not a stat modifier.",
+    "renames": {
+      "allstatbase.Q4IT": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q4ID": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q5NM": {
+        "verdict": "suggest",
+        "suggestion": "reverse",
+        "reason": "Q5NM is passed as the reverse/swap-aggressor flag to apply_damage_clamped, handle_pvp_crime_report, and trigger_spell_effect, not as a spell number."
+      },
+      "allstatbase.Q4IT:Q5NC": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q4NC": {
+        "verdict": "suggest",
+        "suggestion": "duration",
+        "reason": "Q4NC is computed as a scaled skill or magic-item value and passed as the duration argument to apply_stat_effect_if_absent, not as a stat modifier."
+      },
+      "allstatbase.Q4IT:Q4VS": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q5VZ": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q52W": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q5A7": { "verdict": "accept" },
+      "allstatbase.Q4IT:Q5AN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bspiritai.m",
+    "commentary": "",
+    "renames": {
+      "bspiritai.Q4TV": { "verdict": "accept" },
+      "bspiritai.Q4TV:Q4VS": { "verdict": "accept" },
+      "bspiritai.Q4TV:Q5R6": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "earthqukbase.m",
+    "commentary": "",
+    "renames": {
+      "earthqukbase.Q4JK": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q5NC": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q4VS": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q5KB": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q61N": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q68A": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q45Y": { "verdict": "accept" },
+      "earthqukbase.Q4JK:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "globals.m",
+    "commentary": "",
+    "renames": {
+      "globals.Q5Z2": { "verdict": "accept" },
+      "globals.Q5Z2:Q57T": { "verdict": "accept" },
+      "globals.Q5Z2:Q48U": { "verdict": "accept" },
+      "globals.Q5Z2:Q642": { "verdict": "accept" }
+    }
+  }
+]

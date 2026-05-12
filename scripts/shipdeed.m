@@ -51,7 +51,7 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	if (!Q58Z(user, this)) {
+	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
 	int Q5SR;
@@ -88,7 +88,7 @@ trigger targetloc {
 }
 
 trigger use {
-	if (!Q58Z(user, this)) {
+	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
 	int Q5SR;
@@ -118,7 +118,7 @@ trigger canbuy {
 	if (!getCompileFlag(0x02)) {
 		return(0x01);
 	}
-	if (!Q590(buyer, this)) {
+	if (!check_deed_buy_allowed(buyer, this)) {
 		return(0x00);
 	}
 	return(0x01);

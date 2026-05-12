@@ -1,0 +1,50 @@
+[
+  {
+    "script": "inscribe.m",
+    "commentary": "Q5US is the spell circle (output of calculate_spell_difficulty), not a raw difficulty value; renaming it to match the broader codebase convention would improve consistency.",
+    "renames": {
+      "inscribe.Q4YH": { "verdict": "accept" },
+      "inscribe.Q4YH:Q5UT": { "verdict": "accept" },
+      "inscribe.Q4YH:Q5MR": { "verdict": "accept" },
+      "inscribe.Q4YH:Q66U": { "verdict": "accept" },
+      "inscribe.Q4YH:Q5US": { "verdict": "suggest", "suggestion": "circle", "reason": "This holds the return value of calculate_spell_difficulty, which is the spell circle number; 'difficulty' is what it was computed from, not what it represents." },
+      "inscribe.Q4YH:Q55B": { "verdict": "accept" },
+      "inscribe.Q4YH:Q4OU": { "verdict": "accept" },
+      "inscribe.Q4YH:Q4IA": { "verdict": "accept" },
+      "inscribe.Q4YH:Q5AL": { "verdict": "accept" },
+      "inscribe.Q4YH:Q5WZ": { "verdict": "accept" },
+      "inscribe.Q4YH:Q4Q1": { "verdict": "accept" },
+      "inscribe.Q4YH:Q47G": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "multistuff.m",
+    "commentary": "",
+    "renames": {
+      "multistuff.Q590": { "verdict": "accept" },
+      "multistuff.Q58Z": { "verdict": "accept" },
+      "multistuff.Q590:Q4H5": { "verdict": "accept" },
+      "multistuff.Q58Z:Q4H5": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "pet.m",
+    "commentary": "Q4LO's local Q4UO is named multi_below, which describes the API call but not the variable's role; target_multi is more informative in context.",
+    "renames": {
+      "pet.Q4C2": { "verdict": "accept" },
+      "pet.Q4BP": { "verdict": "accept" },
+      "pet.Q4LN": { "verdict": "accept" },
+      "pet.Q4LL": { "verdict": "accept" },
+      "pet.Q4LM": { "verdict": "accept" },
+      "pet.Q4LO": { "verdict": "accept" },
+      "pet.Q4LK": { "verdict": "accept" },
+      "pet.Q4C2:Q698": { "verdict": "accept" },
+      "pet.Q4BP:Q698": { "verdict": "accept" },
+      "pet.Q4LN:Q60K": { "verdict": "accept" },
+      "pet.Q4LL:Q5F7": { "verdict": "accept" },
+      "pet.Q4LL:Q5HZ": { "verdict": "accept" },
+      "pet.Q4LO:Q4UO": { "verdict": "suggest", "suggestion": "target_multi", "reason": "multi_below names the API used to obtain it rather than its role as the multi structure the target object sits on." },
+      "pet.Q4LK:Q57Y": { "verdict": "accept" }
+    }
+  }
+]

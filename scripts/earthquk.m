@@ -14,7 +14,7 @@ trigger message("castspell") {
 		return(0x00);
 	}
 	if (Q4LT(user, getLocation(user), this)) {
-		Q4JK(user);
+		cast_earthquake(user);
 	} else {
 		display_spell_fizzle_effect(user);
 	}

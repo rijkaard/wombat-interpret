@@ -38,13 +38,13 @@ forward int handle_friend_command(obj , string , obj );
 
 forward int handle_patrol_command(obj , string , obj );
 
-forward int Q4C2(obj , string , obj );
+forward int handle_stay_command(obj , string , obj );
 
 forward int handle_follow_command(obj , string , obj , int );
 
 forward int handle_fetch_command(obj , string , obj );
 
-forward int Q4BP(obj , string , obj );
+forward int handle_come_command(obj , string , obj );
 
 forward int handle_drop_command(obj , string , obj );
 
@@ -60,15 +60,15 @@ forward string get_loyalty_description();
 
 forward void add_pet_boss(obj , obj );
 
-forward void Q4LK(obj , obj , obj );
+forward void execute_attack_command(obj , obj , obj );
 
-forward void Q4LO(obj , obj , obj );
+forward void execute_guard_command(obj , obj , obj );
 
-forward void Q4LM(obj , obj , obj );
+forward void execute_follow_command(obj , obj , obj );
 
-forward void Q4LL(obj , obj , obj );
+forward void execute_fetch_command(obj , obj , obj );
 
-forward void Q4LN(obj , obj , obj );
+forward void execute_friend_command(obj , obj , obj );
 
 forward void execute_transfer_command(obj , obj , obj );
 
@@ -405,7 +405,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (handle_patrol_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4C2(this, Q698, speaker)) {
+	if (handle_stay_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (handle_follow_command(this, Q698, speaker, Q4V9)) {
@@ -414,7 +414,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (handle_fetch_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4BP(this, Q698, speaker)) {
+	if (handle_come_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (handle_drop_command(this, Q698, speaker)) {
@@ -527,8 +527,8 @@ function int handle_patrol_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int Q4C2(obj this, string Q698, obj speaker) {
-	if (Q698 != "stay") {
+function int handle_stay_command(obj this, string Q698, obj speaker) {
+	if (cmd != "stay") {
 		return(0x00);
 	}
 	if (!check_loyalty(this, 0x00)) {
@@ -586,8 +586,8 @@ function int handle_fetch_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int Q4BP(obj this, string Q698, obj speaker) {
-	if (Q698 != "come") {
+function int handle_come_command(obj this, string Q698, obj speaker) {
+	if (cmd != "come") {
 		return(0x00);
 	}
 	if (0x00) {
@@ -755,23 +755,23 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (hasObjVar(this, "petAttack")) {
-		Q4LK(this, usedon, user);
+		execute_attack_command(this, usedon, user);
 		return(0x00);
 	}
 	if (hasObjVar(this, "petGuard")) {
-		Q4LO(this, usedon, user);
+		execute_guard_command(this, usedon, user);
 		return(0x00);
 	}
 	if (hasObjVar(this, "petFollow")) {
-		Q4LM(this, usedon, user);
+		execute_follow_command(this, usedon, user);
 		return(0x00);
 	}
 	if (hasObjVar(this, "petFetch")) {
-		Q4LL(this, usedon, user);
+		execute_fetch_command(this, usedon, user);
 		return(0x00);
 	}
 	if (hasObjVar(this, "petFriend")) {
-		Q4LN(this, usedon, user);
+		execute_friend_command(this, usedon, user);
 		return(0x00);
 	}
 	if (hasObjVar(this, "petTransfer")) {
@@ -794,19 +794,19 @@ function void add_pet_boss(obj pet, obj Q5CJ) {
 	return();
 }
 
-function void Q4LN(obj this, obj usedon, obj user) {
+function void execute_friend_command(obj this, obj usedon, obj user) {
 	debugMessage("I are here");
 	if (check_loyalty(this, 0x00)) {
-		string Q60K;
+		string msg;
 		if (hasObjVar(this, "isPet")) {
-			Q60K = "I shall obey the orders given me by " + getName(usedon) + " and treat " + getHimHer(usedon) + " as a friend.";
-			bark(this, Q60K);
+			msg = "I shall obey the orders given me by " + getName(usedon) + " and treat " + getHimHer(usedon) + " as a friend.";
+			bark(this, msg);
 		} else {
-			Q60K = getName(this) + " will not guard against " + getName(usedon) + " and will obey " + getHisHer(usedon) + " orders as if they were your own.";
-			systemMessage(user, Q60K);
+			msg = getName(this) + " will not guard against " + getName(usedon) + " and will obey " + getHisHer(usedon) + " orders as if they were your own.";
+			systemMessage(user, msg);
 			if (isPlayer(usedon)) {
-				Q60K = getName(user) + " has granted you the ability to give orders to " + getHisHer(user) + " pet " + getName(this) + ". This creature will now consider you a friend.";
-				systemMessage(usedon, Q60K);
+				msg = getName(user) + " has granted you the ability to give orders to " + getHisHer(user) + " pet " + getName(this) + ". This creature will now consider you a friend.";
+				systemMessage(usedon, msg);
 			}
 		}
 		debugMessage("I are here2");
@@ -816,20 +816,20 @@ function void Q4LN(obj this, obj usedon, obj user) {
 	return();
 }
 
-function void Q4LL(obj this, obj usedon, obj user) {
+function void execute_fetch_command(obj this, obj usedon, obj user) {
 	if (check_loyalty(this, 0x00)) {
 		loc place = getLocation(usedon);
 		walkTo(this, place, 0x0B);
 
-member obj Q5F7 = usedon;
+member obj fetch_target = usedon;
 
-member obj Q5HZ = user;
+member obj fetch_recipient = user;
 	}
 	removeObjVar(this, "petFetch");
 	return();
 }
 
-function void Q4LM(obj this, obj usedon, obj user) {
+function void execute_follow_command(obj this, obj usedon, obj user) {
 	if (pet_has_boss(this, usedon)) {
 		play_ack_response(this);
 	} else {
@@ -848,14 +848,14 @@ function void Q4LM(obj this, obj usedon, obj user) {
 	return();
 }
 
-function void Q4LO(obj this, obj usedon, obj user) {
+function void execute_guard_command(obj this, obj usedon, obj user) {
 	if (pet_has_boss(this, usedon)) {
 		copyControllerInfo(this, user);
 		add_guard_protection(usedon, this);
 	} else {
 		if (check_loyalty(this, 0x00)) {
-			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
-			if (!check_mobile_has_house_key(Q4UO, user)) {
+			obj target_multi = isAnyMultiBelow(getLocation(usedon));
+			if (!check_mobile_has_house_key(target_multi, user)) {
 				bark(this, "Items in other people's houses or ships cannot be guarded.");
 				play_refuse_response(this);
 				return();
@@ -890,16 +890,16 @@ function void Q4LO(obj this, obj usedon, obj user) {
 	return();
 }
 
-function void Q4LK(obj this, obj usedon, obj user) {
-	int Q57Y;
-	Q57Y = getStrength(usedon) + getDexterity(usedon) + getSkillLevel(usedon, 0x05) + getSkillLevel(usedon, 0x1B);
-	Q57Y = Q57Y - (getStrength(this) + getDexterity(this) + getSkillLevel(this, 0x05) + getSkillLevel(this, 0x1B));
-	Q57Y = Q57Y / 0x0A;
+function void execute_attack_command(obj this, obj usedon, obj user) {
+	int difficulty;
+	difficulty = getStrength(usedon) + getDexterity(usedon) + getSkillLevel(usedon, 0x05) + getSkillLevel(usedon, 0x1B);
+	difficulty = difficulty - (getStrength(this) + getDexterity(this) + getSkillLevel(this, 0x05) + getSkillLevel(this, 0x1B));
+	difficulty = difficulty / 0x0A;
 	if ((isHuman(usedon)) && (isNPC(usedon)) && (isHuman(this))) {
 		bark(this, "I am no murderer!");
 		return();
 	}
-	if (check_loyalty(this, Q57Y)) {
+	if (check_loyalty(this, difficulty)) {
 		if (0x00) {
 			bark(this, "Attacking!");
 		}
