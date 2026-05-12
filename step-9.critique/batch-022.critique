@@ -1,0 +1,40 @@
+[
+  {
+    "script": "shipplank.m",
+    "commentary": "",
+    "renames": {
+      "shipplank.Q49K": { "verdict": "accept" },
+      "shipplank.Q49L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shipstuff.m",
+    "commentary": "Q43W is passed to move, recycle, rotate, and make multi-check calls — not exclusively move operations; Q5NG is the elevation out-param to makeMultiInstCheck pre-seeded with error codes, not a general result; Q65T is set in the non-map-switch branch of move_ship_or_map_switch, so did_map_switch is backwards.",
+    "renames": {
+      "shipstuff.Q43W": { "verdict": "suggest", "suggestion": "multi_check_flags", "reason": "The value 0x03 is passed to moveMultiCheck, recycleMultiCheck, recycleMultiCheckRotate, and makeMultiInstCheck alike, so move_check_flags understates its scope." },
+      "shipstuff.Q58A": { "verdict": "accept" },
+      "shipstuff.Q5NG": { "verdict": "suggest", "suggestion": "placement_elev", "reason": "The variable is the elevation out-param passed by reference to makeMultiInstCheck and pre-initialized to error sentinel values (-6, -9), not a generic multi result." },
+      "shipstuff.Q65T": { "verdict": "suggest", "suggestion": "did_normal_move", "reason": "Q65T is set to 1 in the isInMap branch (the regular move path), not in the map-switch path, so did_map_switch inverts the actual semantics." }
+    }
+  },
+  {
+    "script": "shiptillerman.m",
+    "commentary": "",
+    "renames": {
+      "shiptillerman.Q5BA": { "verdict": "accept" },
+      "shiptillerman.Q55D": { "verdict": "accept" },
+      "shiptillerman.Q5ST": { "verdict": "accept" },
+      "shiptillerman.Q5SI": { "verdict": "accept" },
+      "shiptillerman.Q5SC": { "verdict": "accept" },
+      "shiptillerman.Q4V5": { "verdict": "accept" },
+      "shiptillerman.Q464": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shrine.m",
+    "commentary": "",
+    "renames": {
+      "shrine.Q5T1": { "verdict": "accept" }
+    }
+  }
+]

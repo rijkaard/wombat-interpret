@@ -1,0 +1,35 @@
+[
+  {
+    "script": "ballofyarn.m",
+    "commentary": "",
+    "renames": {
+      "ballofyarn.Q66W": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "blackgate.m",
+    "commentary": "",
+    "renames": {
+      "blackgate.Q66A": { "verdict": "accept" },
+      "blackgate.Q5U4": { "verdict": "accept" },
+      "blackgate.Q63R": { "verdict": "accept" },
+      "blackgate.Q533": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "blacksmith.m",
+    "commentary": "",
+    "renames": {
+      "blacksmith.Q62D": { "verdict": "accept" },
+      "blacksmith.Q5NZ": { "verdict": "suggest", "suggestion": "recipe_indices", "reason": "The member is a list of integer indices into the recipe array, not a list of lists; dropping '_list' suffix matches the concise style used for other list locals in the file and avoids redundancy." }
+    }
+  },
+  {
+    "script": "bldsprtsbase.m",
+    "commentary": "",
+    "renames": {
+      "bldsprtsbase.Q4E1": { "verdict": "accept" },
+      "bldsprtsbase.Q57L": { "verdict": "accept" }
+    }
+  }
+]

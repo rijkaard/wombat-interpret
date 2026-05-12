@@ -1,8 +1,8 @@
 inherits spelskil;
 
-member loc Q4E1;
+member loc summon_loc;
 
-member obj Q57L;
+member obj caster;
 
 function obj summon_spirit(loc location, obj Q5UY, obj caster) {
 	obj spirit = createGlobalNPCAt(0x023E, location, 0x00);
@@ -29,12 +29,12 @@ function int summon_blood_spirit(obj user, loc place) {
 	getObjectsAt(objects_at_loc, place);
 	if (numInList(objects_at_loc) == 0x00) {
 		doLocAnimation(place, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
-		Q57L = user;
-		Q4E1 = place;
+		caster = user;
+		summon_loc = place;
 		if (!getCompileFlag(0x01)) {
 			report_crime_at_location(user, place, 0x02, 0x00);
 		}
-		obj spirit = summon_spirit(Q4E1, this, user);
+		obj spirit = summon_spirit(summon_loc, this, user);
 		if (isValid(spirit)) {
 			success = 0x01;
 		}

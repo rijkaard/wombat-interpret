@@ -1,0 +1,33 @@
+[
+  {
+    "script": "cityguard.m",
+    "commentary": "Q57A is declared as a member int but never referenced anywhere in the script body; guard_state is plausible for a guard NPC but cannot be verified from usage evidence.",
+    "renames": {
+      "cityguard.Q57A": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "comcrystal.m",
+    "commentary": "",
+    "renames": {
+      "comcrystal.Q535": { "verdict": "accept" },
+      "comcrystal.Q454": { "verdict": "accept" },
+      "comcrystal.Q55T": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "comprobe.m",
+    "commentary": "",
+    "renames": {
+      "comprobe.Q56Q": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cov1_gas_trap_daemon.m",
+    "commentary": "Q5DQ is a member list that is never populated anywhere in the script; it is always passed empty as the args parameter to messageToRange calls.",
+    "renames": {
+      "cov1_gas_trap_daemon.Q5XX": { "verdict": "accept" },
+      "cov1_gas_trap_daemon.Q5DQ": { "verdict": "suggest", "suggestion": "empty_args", "reason": "The list is never populated in the script and is always passed empty to messageToRange; msg_args implies substantive content that isn't there." }
+    }
+  }
+]

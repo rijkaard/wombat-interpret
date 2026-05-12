@@ -2,7 +2,7 @@ inherits spelskil;
 
 member int delay_ticks;
 
-member int Q5VX;
+member int stat_type;
 
 member int gold_amount_str;
 
@@ -39,11 +39,11 @@ trigger use {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);
-	if (!apply_stat_effect_if_absent(user, Q5VX, Q53K, delay_ticks)) {
+	if (!apply_stat_effect_if_absent(user, stat_type, Q53K, delay_ticks)) {
 		systemMessage(user, "You are already under a similar effect.");
 	} else {
 		doMobAnimation(user, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
-		sfx(getLocation(user), get_stat_effect_sfx_id(Q5VX, Q53K), 0x00);
+		sfx(getLocation(user), get_stat_effect_sfx_id(stat_type, Q53K), 0x00);
 		obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
 		deleteObject(this);
 	}

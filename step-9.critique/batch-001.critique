@@ -1,0 +1,35 @@
+[
+  {
+    "script": "addobjvarobj.m",
+    "commentary": "",
+    "renames": {
+      "addobjvarobj.Q5F6": { "verdict": "suggest", "suggestion": "item_to_add", "reason": "The member holds the first targeted object specifically so it can be added to a second target; 'item_to_add' is more precise than the generic 'pending_obj'." }
+    }
+  },
+  {
+    "script": "alchemy.m",
+    "commentary": "",
+    "renames": {
+      "alchemy.Q5K3": { "verdict": "accept" },
+      "alchemy.Q5JY": { "verdict": "accept" },
+      "alchemy.Q5LP": { "verdict": "accept" },
+      "alchemy.Q4R3": { "verdict": "suggest", "suggestion": "grind_count", "reason": "The member is incremented each callback tick and compared to a target count (3), so 'grind_count' is more idiomatic than 'grind_step'." },
+      "alchemy.Q4FQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "amnesty4.m",
+    "commentary": "",
+    "renames": {
+      "amnesty4.Q4ID": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "atkbonus.m",
+    "commentary": "",
+    "renames": {
+      "atkbonus.Q688": { "verdict": "accept" },
+      "atkbonus.Q471": { "verdict": "accept" }
+    }
+  }
+]

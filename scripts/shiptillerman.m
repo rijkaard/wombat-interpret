@@ -1,18 +1,18 @@
 inherits shipstuff;
 
-member int Q5BA;
+member int nav_point_index;
 
-member obj Q55D;
+member obj nav_map;
 
-member int Q5ST;
+member int ship_width;
 
-member int Q5SI;
+member int ship_height;
 
-member int Q5SC;
+member int ship_max_dimension;
 
-member int Q4V5;
+member int callback_active;
 
-member int Q464;
+member int anchor_down;
 
 forward int Q62Q(obj Q62O, int Q4DW, int Q478);
 
@@ -73,18 +73,18 @@ function void initialize_ship_dimensions(obj ship) {
 	loc multi_min_bounds;
 	loc multi_max_bounds;
 	int has_crystal_var = getMultiExtents(ship_multi_type, multi_min_bounds, multi_max_bounds);
-	Q5ST = getX(multi_max_bounds) - getX(multi_min_bounds) + 0x01;
-	Q5SI = getY(multi_max_bounds) - getY(multi_min_bounds) + 0x01;
-	Q5SC = Q5ST;
-	if (Q5SI > Q5SC) {
-		Q5SC = Q5SI;
+	ship_width = getX(multi_max_bounds) - getX(multi_min_bounds) + 0x01;
+	ship_height = getY(multi_max_bounds) - getY(multi_min_bounds) + 0x01;
+	ship_max_dimension = ship_width;
+	if (ship_height > ship_max_dimension) {
+		ship_max_dimension = ship_height;
 	}
 	return;
 }
 
 trigger creation {
-	Q464 = 0x01;
-	Q4V5 = 0x00;
+	anchor_down = 0x01;
+	callback_active = 0x00;
 	obj ship = getMultiSlaveId(this);
 	if (ship == NULL()) {
 		bark(this, "Ar, I have no ship!");
@@ -92,7 +92,7 @@ trigger creation {
 	}
 	setObjVar(ship, "myshiptillerman", this);
 	set_global_ship_id((0x00 - 0x01));
-	Q55D = NULL();
+	nav_map = NULL();
 	initialize_ship_dimensions(ship);
 	return(0x01);
 }
@@ -124,8 +124,8 @@ function void set_ship_command(obj Q62O, int Q4DW) {
 	}
 	int cleared_command = get_and_clear_ship_command(tillerman);
 	setObjVar(tillerman, "shipcommand", command);
-	if (Q4V5 == 0x00) {
-		Q4V5 = 0x01;
+	if (callback_active == 0x00) {
+		callback_active = 0x01;
 		shortCallback(this, 0x02, 0x31);
 	}
 	return;
@@ -178,47 +178,47 @@ function int Q62R(obj Q62O, int Q5WD) {
 		bark(Q62O, "Blimey, I have no ship!");
 		return(0x00);
 	}
-	if ((!isValid(Q55D)) || (!isMap(Q55D))) {
+	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
 		bark(Q62O, "I have seen no map, sir.");
-		Q55D = NULL();
+		nav_map = NULL();
 		return(0x00);
 	}
-	if (getDistanceInTiles(getLocation(Q55D), getLocation(Q62O)) > 0x0F) {
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(Q62O)) > 0x0F) {
 		bark(Q62O, "The map is too far away from me, sir.");
-		Q55D = NULL();
+		nav_map = NULL();
 		return(0x00);
 	}
 	loc Q5B8;
-	if (!getMapPoint(Q5B8, Q55D, Q5BA)) {
+	if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
 		Q5N7 = "Nav point ";
-		Q63B = Q5BA + 0x01;
+		Q63B = nav_point_index + 0x01;
 		concat(Q5N7, Q63B);
 		concat(Q5N7, " is invalid, sir.");
 		bark(Q62O, Q5N7);
-		Q5BA = (0x00 - 0x01);
+		nav_point_index = (0x00 - 0x01);
 		return(0x00);
 	}
 	loc Q5SL = getLocation(ship);
-	if (getDistanceInTiles(Q5SL, Q5B8) <= Q5SC) {
+	if (getDistanceInTiles(Q5SL, Q5B8) <= ship_max_dimension) {
 		if (Q5WD) {
 			Q5N7 = "We have arrived at nav ";
-			Q63B = Q5BA + 0x01;
+			Q63B = nav_point_index + 0x01;
 			concat(Q5N7, Q63B);
 			concat(Q5N7, ", sir.");
 			bark(Q62O, Q5N7);
-			Q5BA++;
+			nav_point_index++;
 			int Q5FV = get_and_clear_ship_command(Q62O);
 			return(0x00);
 		}
-		Q5BA++;
-		if (!getMapPoint(Q5B8, Q55D, Q5BA)) {
-			Q5BA = (0x00 - 0x01);
+		nav_point_index++;
+		if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+			nav_point_index = (0x00 - 0x01);
 			bark(Q62O, "The course is completed, sir.");
 			Q5FV = get_and_clear_ship_command(Q62O);
 			return(0x00);
 		}
 		Q5N7 = "Heading to nav point ";
-		Q63B = Q5BA + 0x01;
+		Q63B = nav_point_index + 0x01;
 		concat(Q5N7, Q63B);
 		concat(Q5N7, ", sir.");
 		bark(Q62O, Q5N7);
@@ -256,7 +256,7 @@ function int Q62Q(obj Q62O, int Q4DW, int Q478) {
 		bark(this, "Ar, I have no ship!");
 		return(0x00);
 	}
-	if (Q464 == 0x01) {
+	if (anchor_down == 0x01) {
 		bark(this, "Ar, the anchor is down sir!");
 		return(0x00);
 	}
@@ -313,10 +313,10 @@ function int Q62Q(obj Q62O, int Q4DW, int Q478) {
 				bark(Q62O, "Ar, turbulent water!")save_current_ship_command(Q62O);
 				Q5NC = move_ship_or_map_switch(ship, Q5CK, Q62O);
 				if (!Q478) {
-					if (!Q65T) {
+					if (!did_normal_move) {
 						Q5FV = get_and_clear_ship_command(Q62O);
 					} else {
-						Q65T = 0x00;
+						did_normal_move = 0x00;
 					}
 				}
 				return(0x00);
@@ -345,7 +345,7 @@ function int Q62Q(obj Q62O, int Q4DW, int Q478) {
 }
 
 trigger callback(0x31) {
-	Q4V5 = 0x00;
+	callback_active = 0x00;
 	if (containedBy(this) != NULL()) {
 		return(0x01);
 	}
@@ -353,7 +353,7 @@ trigger callback(0x31) {
 		int Q4DW = getObjVar(this, "shipcommand");
 		if (Q62Q(this, Q4DW, 0x00)) {
 			shortCallback(this, 0x02, 0x31);
-			Q4V5 = 0x01;
+			callback_active = 0x01;
 			return(0x01);
 		}
 		if (hasObjVar(this, "shipqueuedcommand")) {
@@ -519,8 +519,8 @@ trigger speech("*") {
 			return(0x01);
 		}
 		if (((Q44J == "drop") && (Q44K == "anchor")) || ((Q44J == "lower") && (Q44K == "anchor"))) {
-			if (Q464 != 0x01) {
-				Q464 = 0x01;
+			if (anchor_down != 0x01) {
+				anchor_down = 0x01;
 				bark(this, "Ar, anchor dropped sir.");
 				Q5FV = get_and_clear_ship_command(this);
 			} else {
@@ -529,8 +529,8 @@ trigger speech("*") {
 			return(0x01);
 		}
 		if (((Q44J == "raise") && (Q44K == "anchor")) || ((Q44J == "lift") && (Q44K == "anchor")) || ((Q44J == "hoist") && (Q44K == "anchor"))) {
-			if (Q464 != 0x00) {
-				Q464 = 0x00;
+			if (anchor_down != 0x00) {
+				anchor_down = 0x00;
 				bark(this, "Ar, anchor raised sir.");
 			} else {
 				bark(this, "Ar, the anchor has not been dropped sir.");
@@ -760,7 +760,7 @@ trigger give {
 				bark(this, "Arrrr, this map has no course on it!");
 			} else {
 				bark(this, "A map!");
-				Q55D = givenobj;
+				nav_map = givenobj;
 			}
 		}
 	} else {
@@ -770,12 +770,12 @@ trigger give {
 }
 
 function void set_global_ship_id(int Q5J7) {
-	Q5BA = ship_id;
+	nav_point_index = ship_id;
 	return;
 }
 
 function int get_nav_point_index() {
-	return(Q5BA);
+	return(nav_point_index);
 }
 
 trigger objectloaded {

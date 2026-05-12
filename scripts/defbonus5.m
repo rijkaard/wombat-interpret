@@ -1,9 +1,9 @@
 inherits defbonus;
 
-member int Q4H7;
+member int armor_bonus_scaled;
 
 trigger creation {
-	Q4H7 = 0xFA;
-	apply_armor_bonus(this, Q4H7 / 0x0A);
+	armor_bonus_scaled = 0xFA;
+	apply_armor_bonus(this, armor_bonus_scaled / 0x0A);
 	return(0x01);
 }

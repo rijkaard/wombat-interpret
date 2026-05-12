@@ -6,19 +6,19 @@ forward void create_garment();
 
 forward void handle_tailoring_failure();
 
-member obj Q62D;
+member obj crafter;
 
-member obj Q5UC;
+member obj material_obj;
 
-member int Q5C5;
+member int garment_type;
 
-member int Q55M;
+member int material_amount;
 
-member int Q55S;
+member int material_cost;
 
-member int Q55N;
+member int is_cloth_bolt;
 
-member int Q5UA;
+member int material_hue;
 
 trigger use {
 	if (hasObjVar(this, "inUse")) {
@@ -40,8 +40,8 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	Q62D = user;
-	Q5UC = usedon;
+	crafter = user;
+	material_obj = usedon;
 	int Q4Q1;
 	int Q66S = getObjType(usedon);
 	switch(Q66S) {
@@ -60,27 +60,27 @@ trigger targetobj {
 			}
 			return(0x00);
 		}
-		if (hasObjVar(Q5UC, "inUse")) {
+		if (hasObjVar(material_obj, "inUse")) {
 			systemMessage(user, "Someone else is using that cloth.");
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
 			}
 			return(0x00);
 		} else {
-			setObjVar(Q5UC, "inUse", 0x01);
-			attachscript(Q5UC, "removeinuse");
-			callback(Q5UC, 0x3C, 0x1B);
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-		if (Q55M > 0x00) {
-			Q55N = 0x01;
-			Q5UA = getHue(Q5UC);
+		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x01;
+			material_hue = getHue(material_obj);
 			list Q4DM = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc";
-			selectType(Q62D, this, 0x11, "Choose a category.", Q4DM);
+			selectType(crafter, this, 0x11, "Choose a category.", Q4DM);
 		} else {
 			bark(user, "There's no cloth on that");
-			if (hasObjVar(Q5UC, "inUse")) {
-				removeObjVar(Q5UC, "inUse");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
 			}
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
@@ -107,27 +107,27 @@ trigger targetobj {
 			}
 			return(0x00);
 		}
-		if (hasObjVar(Q5UC, "inUse")) {
+		if (hasObjVar(material_obj, "inUse")) {
 			systemMessage(user, "Someone else is using that cloth.");
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
 			}
 			return(0x00);
 		} else {
-			setObjVar(Q5UC, "inUse", 0x01);
-			attachscript(Q5UC, "removeinuse");
-			callback(Q5UC, 0x3C, 0x1B);
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-		if (Q55M > 0x00) {
-			Q55N = 0x01;
-			Q5UA = getHue(Q5UC);
+		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x01;
+			material_hue = getHue(material_obj);
 			list cloth = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc", 0x0F95, "bolt of cloth";
-			selectType(Q62D, this, 0x11, "Choose a category.", cloth);
+			selectType(crafter, this, 0x11, "Choose a category.", cloth);
 		} else {
 			bark(user, "There's no cloth on that");
-			if (hasObjVar(Q5UC, "inUse")) {
-				removeObjVar(Q5UC, "inUse");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
 			}
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
@@ -148,26 +148,26 @@ trigger targetobj {
 			}
 			return(0x00);
 		}
-		if (hasObjVar(Q5UC, "inUse")) {
+		if (hasObjVar(material_obj, "inUse")) {
 			systemMessage(user, "Someone else is using that leather.");
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
 			}
 			return(0x00);
 		} else {
-			setObjVar(Q5UC, "inUse", 0x01);
-			attachscript(Q5UC, "removeinuse");
-			callback(Q5UC, 0x3C, 0x1B);
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
-		if (Q55M > 0x00) {
-			Q55N = 0x00;
+		Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x00;
 			list leather = 0x1710, "footwear", 0x13CC, "leather armor", 0x13DB, "studded armor", 0x1C02, "female armor";
-			selectType(Q62D, this, 0x12, "Choose a category.", leather);
+			selectType(crafter, this, 0x12, "Choose a category.", leather);
 		} else {
 			bark(user, "There's no leather on that");
-			if (hasObjVar(Q5UC, "inUse")) {
-				removeObjVar(Q5UC, "inUse");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
 			}
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
@@ -189,23 +189,23 @@ trigger typeselected(0x11) {
 	switch(listindex) {
 	case 0x01
 		list shirts = 0x1517, "Shirt - takes 8 cloth.", 0x1515, "Cloak - takes 14 cloth.", 0x1EFD, "Fancy shirt - takes 8 cloth.", 0x1EFF, "Fancy dress - takes 12 cloth.", 0x1F01, "Plain dress - takes 10 cloth.", 0x1F03, "Robe - takes 16 cloth.";
-		selectType(Q62D, this, 0x13, "What kind of shirt?", shirts);
+		selectType(crafter, this, 0x13, "What kind of shirt?", shirts);
 		break;
 	case 0x02
 		list pants = 0x1539, "Fancy pants - takes 8 cloth.", 0x1537, "Kilt - takes 8 cloth.", 0x1516, "Skirt - takes 10 cloth.";
-		selectType(Q62D, this, 0x14, "What kind of pants?", pants);
+		selectType(crafter, this, 0x14, "What kind of pants?", pants);
 		break;
 	case 0x03
 		list misc = 0x1544, "Skullcap - takes 2 cloth.", 0x1540, "Bandana - takes 2 cloth.", 0x1541, "Body sash - takes 4 cloth.", 0x153B, "Half apron - takes 6 cloth.", 0x153D, "Full apron - takes 10 cloth.";
-		selectType(Q62D, this, 0x15, "What do you want to make?", misc);
+		selectType(crafter, this, 0x15, "What do you want to make?", misc);
 		break;
 	case 0x04
 		list bolt = 0x0F95, "Bolt of cloth - takes 50 cloth.", 0x0F96, "Bolt of cloth - takes 50 cloth.", 0x0F97, "Bolt of cloth - takes 50 cloth.";
-		selectType(Q62D, this, 0x3B, "What do you want to make?", bolt);
+		selectType(crafter, this, 0x3B, "What do you want to make?", bolt);
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -217,27 +217,27 @@ trigger typeselected(0x11) {
 }
 
 trigger typeselected(0x13) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x1517
 	case 0x1EFD
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x1F01
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	case 0x1EFF
-		Q55S = 0x0C;
+		material_cost = 0x0C;
 		break;
 	case 0x1515
-		Q55S = 0x0E;
+		material_cost = 0x0E;
 		break;
 	case 0x1F03
-		Q55S = 0x10;
+		material_cost = 0x10;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -245,11 +245,11 @@ trigger typeselected(0x13) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -257,8 +257,8 @@ trigger typeselected(0x13) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -267,18 +267,18 @@ trigger typeselected(0x13) {
 }
 
 trigger typeselected(0x14) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x1539
 	case 0x1537
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x1516
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -286,11 +286,11 @@ trigger typeselected(0x14) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -298,8 +298,8 @@ trigger typeselected(0x14) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -308,24 +308,24 @@ trigger typeselected(0x14) {
 }
 
 trigger typeselected(0x15) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x1544
 	case 0x1540
-		Q55S = 0x02;
+		material_cost = 0x02;
 		break;
 	case 0x1541
-		Q55S = 0x04;
+		material_cost = 0x04;
 		break;
 	case 0x153B
-		Q55S = 0x06;
+		material_cost = 0x06;
 		break;
 	case 0x153D
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -333,11 +333,11 @@ trigger typeselected(0x15) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -345,8 +345,8 @@ trigger typeselected(0x15) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -355,16 +355,16 @@ trigger typeselected(0x15) {
 }
 
 trigger typeselected(0x3B) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x0F95
 	case 0x0F96
 	case 0x0F97
-		Q55S = 0x32;
+		material_cost = 0x32;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -372,11 +372,11 @@ trigger typeselected(0x3B) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -384,8 +384,8 @@ trigger typeselected(0x3B) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -397,23 +397,23 @@ trigger typeselected(0x12) {
 	switch(listindex) {
 	case 0x01
 		list Q5SU = 0x170B, "Boots - take 8 leather.", 0x170D, "Sandals - take 4 leather.", 0x1710, "Shoes - take 6 leather.", 0x1712, "Thigh boots - take 10 leather.";
-		selectType(Q62D, this, 0x26, "What kind of shoes?", Q5SU);
+		selectType(crafter, this, 0x26, "What kind of shoes?", Q5SU);
 		break;
 	case 0x02
 		list Q52K = 0x13C7, "Leather gorget - takes 4 leather.", 0x13C6, "Leather gloves - takes 6 leather.", 0x13C5, "Leather sleeves - takes 8 leather.", 0x13CB, "Leather leggings - takes 10 leather.", 0x13CC, "Leather tunic - takes 12 leather.";
-		selectType(Q62D, this, 0x16, "What kind of leather armor?", Q52K);
+		selectType(crafter, this, 0x16, "What kind of leather armor?", Q52K);
 		break;
 	case 0x03
 		list Q5XD = 0x13D6, "Studded gorget - takes 6 leather.", 0x13D5, "Studded gloves - takes 8 leather.", 0x13D4, "Studded sleeves - takes 10 leather.", 0x13DA, "Studded leggings - takes 12 leather.", 0x13DB, "Studded tunic - takes 14 leather.";
-		selectType(Q62D, this, 0x17, "What kind of studded armor?", Q5XD);
+		selectType(crafter, this, 0x17, "What kind of studded armor?", Q5XD);
 		break;
 	case 0x04
 		list Q4P0 = 0x1C00, "Shorts - take 4 leather.", 0x1C02, "One piece - takes 10 leather.", 0x1C06, "One Piece - takes 8 leather.", 0x1C08, "Skirt - takes 6 leather.", 0x1C0A, "Top - takes 4 leather.", 0x1C0C, "Top - takes 4 leather.";
-		selectType(Q62D, this, 0x2A, "What kind of female armor?", Q4P0);
+		selectType(crafter, this, 0x2A, "What kind of female armor?", Q4P0);
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -425,23 +425,23 @@ trigger typeselected(0x12) {
 }
 
 trigger typeselected(0x26) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x170D
-		Q55S = 0x04;
+		material_cost = 0x04;
 		break;
 	case 0x1710
-		Q55S = 0x06;
+		material_cost = 0x06;
 		break;
 	case 0x170B
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x1712
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -449,11 +449,11 @@ trigger typeselected(0x26) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -461,8 +461,8 @@ trigger typeselected(0x26) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -471,26 +471,26 @@ trigger typeselected(0x26) {
 }
 
 trigger typeselected(0x16) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x13C7
-		Q55S = 0x04;
+		material_cost = 0x04;
 		break;
 	case 0x13C6
-		Q55S = 0x06;
+		material_cost = 0x06;
 		break;
 	case 0x13C5
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x13CB
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	case 0x13CC
-		Q55S = 0x0C;
+		material_cost = 0x0C;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -498,11 +498,11 @@ trigger typeselected(0x16) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -510,8 +510,8 @@ trigger typeselected(0x16) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -520,26 +520,26 @@ trigger typeselected(0x16) {
 }
 
 trigger typeselected(0x17) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x13D6
-		Q55S = 0x06;
+		material_cost = 0x06;
 		break;
 	case 0x13D5
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x13D4
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	case 0x13DA
-		Q55S = 0x0C;
+		material_cost = 0x0C;
 		break;
 	case 0x13DB
-		Q55S = 0x0E;
+		material_cost = 0x0E;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -547,11 +547,11 @@ trigger typeselected(0x17) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -559,8 +559,8 @@ trigger typeselected(0x17) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -569,25 +569,25 @@ trigger typeselected(0x17) {
 }
 
 trigger typeselected(0x2A) {
-	Q5C5 = objtype;
+	garment_type = objtype;
 	switch(objtype) {
 	case 0x1C00
 	case 0x1C0A
 	case 0x1C0C
-		Q55S = 0x04;
+		material_cost = 0x04;
 		break;
 	case 0x1C08
-		Q55S = 0x06;
+		material_cost = 0x06;
 		break;
 	case 0x1C06
-		Q55S = 0x08;
+		material_cost = 0x08;
 		break;
 	case 0x1C02
-		Q55S = 0x0A;
+		material_cost = 0x0A;
 		break;
 	default
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -595,11 +595,11 @@ trigger typeselected(0x2A) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
-	if (Q55S > Q55M) {
-		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
-		if (hasObjVar(Q5UC, "inUse")) {
-			removeObjVar(Q5UC, "inUse");
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -607,8 +607,8 @@ trigger typeselected(0x2A) {
 		return(0x00);
 	}
 	attempt_tailoring();
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
@@ -618,17 +618,17 @@ trigger typeselected(0x2A) {
 
 function void create_garment() {
 	obj garment;
-	int cloth_remainder = 0x32 - Q55S;
+	int cloth_remainder = 0x32 - material_cost;
 	obj leftover_cloth;
 	list temp_list;
-	int material_remaining = Q55M - Q55S;
+	int material_remaining = material_amount - material_cost;
 	int result;
-	obj backpack = getBackpack(Q62D);
-	loc location = getLocation(Q62D);
-	string name = getNameByType(Q5C5);
-	if (Q55N) {
-		Q55N = 0x00;
-		switch(getObjType(Q5UC)) {
+	obj backpack = getBackpack(crafter);
+	loc location = getLocation(crafter);
+	string name = getNameByType(garment_type);
+	if (is_cloth_bolt) {
+		is_cloth_bolt = 0x00;
+		switch(getObjType(material_obj)) {
 		case 0x0F95
 		case 0x0F96
 		case 0x0F97
@@ -637,61 +637,61 @@ function void create_garment() {
 		case 0x0F9A
 		case 0x0F9B
 		case 0x0F9C
-			leftover_cloth = createNoResObjectAt(0x1766, getLocation(Q62D));
-			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			leftover_cloth = createNoResObjectAt(0x1766, getLocation(crafter));
+			garment = createNoResObjectAt(garment_type, getLocation(crafter));
 			sfx(location, 0x0248, 0x00);
-			transferResources(leftover_cloth, Q5UC, 0x32, "cloth");
-			transferResources(garment, leftover_cloth, Q55S, "cloth");
-			setHue(leftover_cloth, Q5UA);
-			setHue(garment, Q5UA);
+			transferResources(leftover_cloth, material_obj, 0x32, "cloth");
+			transferResources(garment, leftover_cloth, material_cost, "cloth");
+			setHue(leftover_cloth, material_hue);
+			setHue(garment, material_hue);
 			if (canHold(backpack, leftover_cloth)) {
 				int put_result = putObjContainer(leftover_cloth, backpack);
-				systemMessage(Q62D, "You place the left-over cloth pieces into your backpack");
+				systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
 			} else {
-				systemMessage(Q62D, "You place the left over cloth pieces at your feet.");
+				systemMessage(crafter, "You place the left over cloth pieces at your feet.");
 			}
 			int src_cloth_amt;
 			int leftover_cloth_amt;
 			result = getResource(leftover_cloth_amt, leftover_cloth, "cloth", 0x03, 0x02);
-			result = getResource(src_cloth_amt, Q5UC, "cloth", 0x03, 0x02);
-			if ((getQuantity(Q5UC) == 0x01) && (src_cloth_amt < 0x32)) {
-				deleteObject(Q5UC);
+			result = getResource(src_cloth_amt, material_obj, "cloth", 0x03, 0x02);
+			if ((getQuantity(material_obj) == 0x01) && (src_cloth_amt < 0x32)) {
+				deleteObject(material_obj);
 			}
 			if ((getQuantity(leftover_cloth) == 0x01) && (leftover_cloth_amt < 0x01)) {
 				deleteObject(leftover_cloth);
 			}
 			break;
 		default
-			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			garment = createNoResObjectAt(garment_type, getLocation(crafter));
 			sfx(location, 0x0248, 0x00);
-			transferResources(garment, Q5UC, Q55S, "cloth");
-			setHue(garment, Q5UA);
-			if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
-				deleteObject(Q5UC);
+			transferResources(garment, material_obj, material_cost, "cloth");
+			setHue(garment, material_hue);
+			if ((getQuantity(material_obj) == 0x01) && (material_remaining < 0x01)) {
+				deleteObject(material_obj);
 			}
 			break;
 		}
 	} else {
-		garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+		garment = createNoResObjectAt(garment_type, getLocation(crafter));
 		sfx(location, 0x0248, 0x00);
-		transferResources(garment, Q5UC, Q55S, "leather");
-		if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
-			deleteObject(Q5UC);
+		transferResources(garment, material_obj, material_cost, "leather");
+		if ((getQuantity(material_obj) == 0x01) && (material_remaining < 0x01)) {
+			deleteObject(material_obj);
 		}
 	}
 	if (canHold(backpack, garment)) {
 		put_result = putObjContainer(garment, backpack);
-		systemMessage(Q62D, "You create the " + name + " and put it in your backpack.");
+		systemMessage(crafter, "You create the " + name + " and put it in your backpack.");
 	} else {
-		systemMessage(Q62D, "You create the " + name + " and put it at your feet.");
+		systemMessage(crafter, "You create the " + name + " and put it at your feet.");
 	}
-	if (hasObjVar(Q5UC, "inUse")) {
-		removeObjVar(Q5UC, "inUse");
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	if (consume_item_durability(Q62D, this)) {
+	if (consume_item_durability(crafter, this)) {
 		deleteObject(this);
 	}
 	return();
@@ -704,13 +704,13 @@ function void handle_tailoring_failure() {
 	int material_loss_amount;
 	int transfer_amount;
 	list unused_resource_list;
-	int Q55R = Q55M - Q55S;
+	int Q55R = material_amount - material_cost;
 	int Q4Q1;
-	obj user_backpack = getBackpack(Q62D);
-	loc location = getLocation(Q62D);
+	obj user_backpack = getBackpack(crafter);
+	loc location = getLocation(crafter);
 	string resource_type;
 	resource_type = "cloth";
-	skill_tier_level = (getSkillLevelReal(Q62D, 0x22) / 0x64);
+	skill_tier_level = (getSkillLevelReal(crafter, 0x22) / 0x64);
 	switch(skill_tier_level) {
 	case 0x0A
 	case 0x09
@@ -727,11 +727,11 @@ function void handle_tailoring_failure() {
 		damage_multiplier = 0x01;
 		break;
 	}
-	material_loss_amount = (Q55S / damage_multiplier) - (random(0x00, (Q55S / damage_multiplier)));
+	material_loss_amount = (material_cost / damage_multiplier) - (random(0x00, (material_cost / damage_multiplier)));
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	switch(getObjType(Q5UC)) {
+	switch(getObjType(material_obj)) {
 	case 0x0F95
 	case 0x0F96
 	case 0x0F97
@@ -741,20 +741,20 @@ function void handle_tailoring_failure() {
 	case 0x0F9B
 	case 0x0F9C
 		transfer_amount = 0x32 - material_loss_amount;
-		created_cloth_item = createNoResObjectAt(0x1766, getLocation(Q62D));
-		transferResources(created_cloth_item, Q5UC, transfer_amount, "cloth");
-		setHue(created_cloth_item, Q5UA);
+		created_cloth_item = createNoResObjectAt(0x1766, getLocation(crafter));
+		transferResources(created_cloth_item, material_obj, transfer_amount, "cloth");
+		setHue(created_cloth_item, material_hue);
 		if (canHold(user_backpack, created_cloth_item)) {
 			int container_insert_result = putObjContainer(created_cloth_item, user_backpack);
-			systemMessage(Q62D, "You place the left-over cloth pieces into your backpack");
+			systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
 		} else {
-			systemMessage(Q62D, "You place the left over cloth pieces at your feet.");
+			systemMessage(crafter, "You place the left over cloth pieces at your feet.");
 		}
-		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
 		int extracted_resource_amount;
-		Q4Q1 = getResource(extracted_resource_amount, Q5UC, "cloth", 0x03, 0x02);
-		if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x32)) {
-			deleteObject(Q5UC);
+		Q4Q1 = getResource(extracted_resource_amount, material_obj, "cloth", 0x03, 0x02);
+		if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x32)) {
+			deleteObject(material_obj);
 		}
 		break;
 	case 0x175D
@@ -769,8 +769,8 @@ function void handle_tailoring_failure() {
 	case 0x1766
 	case 0x1767
 	case 0x1768
-		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
-		returnResourcesToBank(Q5UC, material_loss_amount, "cloth");
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
+		returnResourcesToBank(material_obj, material_loss_amount, "cloth");
 		break;
 	case 0x1067
 	case 0x1068
@@ -778,19 +778,19 @@ function void handle_tailoring_failure() {
 	case 0x1082
 	case 0x1078
 	case 0x1079
-		systemMessage(Q62D, "Tailoring failed. Some of the leather is ruined.");
-		returnResourcesToBank(Q5UC, material_loss_amount, "leather");
+		systemMessage(crafter, "Tailoring failed. Some of the leather is ruined.");
+		returnResourcesToBank(material_obj, material_loss_amount, "leather");
 		break;
 	}
-	Q4Q1 = getResource(extracted_resource_amount, Q5UC, resource_type, 0x03, 0x02);
-	if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x01)) {
-		deleteObject(Q5UC);
+	Q4Q1 = getResource(extracted_resource_amount, material_obj, resource_type, 0x03, 0x02);
+	if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x01)) {
+		deleteObject(material_obj);
 	}
 	return();
 }
 
 function void attempt_tailoring() {
-	int skill_check = testSkillReal(Q62D, 0x22);
+	int skill_check = testSkillReal(crafter, 0x22);
 	if (skill_check < 0x01) {
 		handle_tailoring_failure();
 	} else {

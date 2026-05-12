@@ -1,17 +1,17 @@
 inherits multistuff;
 
-member int Q43W;
+member int multi_check_flags;
 
-member int Q58A;
+member int initialized;
 
-member int Q5NG;
+member int placement_elev;
 
-member int Q65T;
+member int did_normal_move;
 
 trigger creation {
-	if (!Q58A) {
-		Q43W = 0x03;
-		Q58A = 0x01;
+	if (!initialized) {
+		multi_check_flags = 0x03;
+		initialized = 0x01;
 	}
 	return(0x01);
 }
@@ -34,13 +34,13 @@ function int try_move_direction_with_fallback(obj Q5AK, int Q4IE, int Q58B) {
 	for (int remaining_moves = move_distance; remaining_moves > 0x00; remaining_moves--) {
 		moveDir(location, primary_direction);
 	}
-	has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
+	has_crystal_var = moveMultiCheck(parent_ship, location, multi_check_flags);
 	if (has_crystal_var <= 0x00) {
 		int fallback_direction = (primary_direction + 0x04) % 0x08;
 		while ((has_crystal_var <= 0x00) && (move_distance > 0x01)) {
 			move_distance--;
 			moveDir(location, fallback_direction);
-			has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
+			has_crystal_var = moveMultiCheck(parent_ship, location, multi_check_flags);
 		}
 	}
 	return(has_crystal_var);
@@ -63,7 +63,7 @@ function int rotate_ship_multi(obj Q5AK, int Q4IE, int Q4AG) {
 	string threat_message;
 	int myshiptype = getObjVar(parent_ship, "myshiptype");
 	int multi_check_index = 0x00 + (myshiptype * 0x04) + (primary_direction * 0x01);
-	int has_crystal_var = recycleMultiCheckRotate(parent_ship, multi_check_index, Q43W, rotation_angle);
+	int has_crystal_var = recycleMultiCheckRotate(parent_ship, multi_check_index, multi_check_flags, rotation_angle);
 	if (has_crystal_var > 0x00) {
 		setObjVar(parent_ship, "myshipdir", primary_direction);
 	}
@@ -71,16 +71,16 @@ function int rotate_ship_multi(obj Q5AK, int Q4IE, int Q4AG) {
 }
 
 function obj create_multi_with_collision_check(int Q5SR, int Q4ID, loc place) {
-	Q5NG = (0x00 - 0x06);
+	placement_elev = (0x00 - 0x06);
 	int z_coordinate = 0x00;
 	z_coordinate--;
 	int multi_type_offset = 0x00 + (ship_size * 0x04) + (compass_direction * 0x01);
 	obj parent_ship = NULL();
 	if (areMobilesInMultiArea(multi_type_offset, place)) {
-		Q5NG = (0x00 - 0x09);
+		placement_elev = (0x00 - 0x09);
 		return(NULL());
 	}
-	parent_ship = makeMultiInstCheck(place, multi_type_offset, Q43W, 0x00, Q5NG, 0x00, z_coordinate, z_coordinate);
+	parent_ship = makeMultiInstCheck(place, multi_type_offset, multi_check_flags, 0x00, placement_elev, 0x00, z_coordinate, z_coordinate);
 	return(parent_ship);
 }
 
@@ -189,12 +189,12 @@ function int move_ship_or_map_switch(obj ship, int Q5M5, obj Q62O) {
 		if (hasObjVar(tillerman, "oldshipcommand")) {
 			removeObjVar(tillerman, "oldshipcommand");
 		}
-		int move_result = moveMultiCheck(ship, dest, Q43W);
-		Q65T = 0x01;
+		int move_result = moveMultiCheck(ship, dest, multi_check_flags);
+		did_normal_move = 0x01;
 		return(move_result);
 	}
 	attach_ship_hack_to_occupants(ship);
-	return(moveMultiMapSwitch(ship, dest, Q43W));
+	return(moveMultiMapSwitch(ship, dest, multi_check_flags));
 }
 
 function int calculate_component_cost(int Q65M) {

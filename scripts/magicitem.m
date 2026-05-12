@@ -1,6 +1,6 @@
 inherits identify;
 
-member list Q5HU;
+member list seen_by;
 
 forward void track_looker(obj Q4GA);
 
@@ -35,25 +35,25 @@ trigger creation {
 }
 
 function void track_looker(obj Q4GA) {
-	if (isInList(Q5HU, player)) {
-		for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
-			obj current_player = Q5HU[list_index];
+	if (isInList(seen_by, player)) {
+		for (int list_index = 0x00; list_index < numInList(seen_by); list_index++) {
+			obj current_player = seen_by[list_index];
 			if (player == current_player) {
 				return();
 			}
 		}
 	} else {
-		appendToList(Q5HU, player);
+		appendToList(seen_by, player);
 	}
-	if (numInList(Q5HU) > 0x04) {
-		removeItem(Q5HU, 0x05);
+	if (numInList(seen_by) > 0x04) {
+		removeItem(seen_by, 0x05);
 	}
 	return();
 }
 
 function int has_seen_item(obj looker) {
-	for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
-		obj current_player = Q5HU[list_index];
+	for (int list_index = 0x00; list_index < numInList(seen_by); list_index++) {
+		obj current_player = seen_by[list_index];
 		if (looker == current_player) {
 			return(0x01);
 		}

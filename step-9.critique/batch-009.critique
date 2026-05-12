@@ -1,0 +1,30 @@
+[
+  {
+    "script": "des1_ankh_user.m",
+    "commentary": "",
+    "renames": {
+      "des1_ankh_user.Q5MZ": { "verdict": "accept" },
+      "des1_ankh_user.Q5MY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dragonai.m",
+    "commentary": "Q421/Q420 naming is inverted in mnemonic order relative to declaration order but correct semantically; Q57M is never assigned in the shown source, making effect_target hard to verify, but it is not wrong.",
+    "renames": {
+      "dragonai.Q494": { "verdict": "accept" },
+      "dragonai.Q4DJ": { "verdict": "accept" },
+      "dragonai.Q49P": { "verdict": "accept" },
+      "dragonai.Q421": { "verdict": "accept" },
+      "dragonai.Q420": { "verdict": "accept" },
+      "dragonai.Q57H": { "verdict": "accept" },
+      "dragonai.Q57M": { "verdict": "suggest", "suggestion": "melee_trig_target", "reason": "Q57M is only used in the melee branch of callback(0x2F) as the object passed to scriptTrig, so a name that signals both its melee context and trigger role is clearer than the generic effect_target." }
+    }
+  },
+  {
+    "script": "dramaticentrance.m",
+    "commentary": "",
+    "renames": {
+      "dramaticentrance.Q62D": { "verdict": "accept" }
+    }
+  }
+]

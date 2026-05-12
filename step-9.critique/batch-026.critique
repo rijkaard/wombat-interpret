@@ -1,0 +1,14 @@
+[
+  {
+    "script": "vortexai.m",
+    "commentary": "",
+    "renames": {
+      "vortexai.Q67L": { "verdict": "accept" },
+      "vortexai.Q67K": { "verdict": "accept" },
+      "vortexai.Q5CD": { "verdict": "accept" },
+      "vortexai.Q5CC": { "verdict": "accept" },
+      "vortexai.Q67S": { "verdict": "accept" },
+      "vortexai.Q4G9": { "verdict": "accept" }
+    }
+  }
+]

@@ -64,10 +64,10 @@ trigger targetloc {
 	} else {
 		Q5SR = getObjVar(this, "myshiptype");
 	}
-	Q5NG = 0x00 - 0x05;
+	placement_elev = 0x00 - 0x05;
 	obj Q5AO = create_ship_at(Q5SR, place);
 	if (Q5AO == NULL()) {
-		string Q58D = format_placement_error_message(Q5NG, "ship", "water");
+		string Q58D = format_placement_error_message(placement_elev, "ship", "water");
 		barkTo(user, user, Q58D);
 		return(0x01);
 	}

@@ -4,11 +4,11 @@ member obj subject;
 
 member int bounty;
 
-member int Q454;
+member int is_active;
 
-member string Q5XI;
+member string killer_name;
 
-member list Q5XH;
+member list descriptor_list;
 
 trigger decay {
 	return(0x00);
@@ -20,12 +20,12 @@ function void setup_callback_timer() {
 }
 
 function void broadcast_bounty_update() {
-	if (!Q454) {
+	if (!is_active) {
 		return();
 	}
-	list args = subject, bounty, Q5XI;
-	if (numInList(Q5XH) > 0x00) {
-		appendToList(args, Q5XH);
+	list args = subject, bounty, killer_name;
+	if (numInList(descriptor_list) > 0x00) {
+		appendToList(args, descriptor_list);
 	}
 	messageToRange(getMasterObjLoc(0x00), 0x01, "updateBounty", args);
 	return();
@@ -36,15 +36,15 @@ trigger lookedat {
 		return(0x00);
 	}
 	string Q452 = "(active)";
-	if (!Q454) {
+	if (!is_active) {
 		Q452 = "(inactive)";
 	}
 	string Q520 = "???";
-	if (numInList(Q5XH) > 0x00) {
-		int Q523 = Q5XH[0x00];
+	if (numInList(descriptor_list) > 0x00) {
+		int Q523 = descriptor_list[0x00];
 		Q520 = Q523;
 	}
-	barkTo(this, looker, "Bounty for " + Q5XI + " (" + objtoint(subject) + ") with " + Q520 + " kills and " + bounty + " gold. " + Q452);
+	barkTo(this, looker, "Bounty for " + killer_name + " (" + objtoint(subject) + ") with " + Q520 + " kills and " + bounty + " gold. " + Q452);
 	return(0x00);
 }
 
@@ -63,7 +63,7 @@ trigger destroyed {
 }
 
 function void send_bounty_info(obj recipient) {
-	list args = subject, bounty, Q5XI;
+	list args = subject, bounty, killer_name;
 	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
 	send_delayed_message(recipient, "bountyInfo", args);
 	return();
@@ -73,7 +73,7 @@ trigger message("setBountyActivity") {
 	if (subject != oprlist(args, 0x00)) {
 		return(0x01);
 	}
-	Q454 = oprlist(args, 0x01);
+	is_active = oprlist(args, 0x01);
 	setup_callback_timer();
 	broadcast_bounty_update();
 	return(0x01);
@@ -87,14 +87,14 @@ trigger message("addBounty") {
 	}
 	bounty = bounty + oprlist(args, 0x01);
 	if (args[0x02]) {
-		Q454 = 0x01;
+		is_active = 0x01;
 	}
-	if (Q5XI == "") {
-		Q5XI = args[0x03];
+	if (killer_name == "") {
+		killer_name = args[0x03];
 	}
-	if (numInList(Q5XH) == 0x00) {
+	if (numInList(descriptor_list) == 0x00) {
 		if (numInList(args) > 0x04) {
-			copyList(Q5XH, args[0x04]);
+			copyList(descriptor_list, args[0x04]);
 		}
 	}
 	setup_callback_timer();
@@ -106,8 +106,8 @@ trigger message("updateBountyDesc") {
 		return(0x01);
 	}
 	removeItem(args, 0x00);
-	Q5XH = args;
-	Q454 = 0x01;
+	descriptor_list = args;
+	is_active = 0x01;
 	broadcast_bounty_update();
 	return(0x01);
 }
@@ -119,7 +119,7 @@ trigger message("consolidateBounty") {
 	if (subject != oprlist(args, 0x00)) {
 		return(0x01);
 	}
-	args = subject, bounty, Q454, "", Q5XH;
+	args = subject, bounty, is_active, "", descriptor_list;
 	message(sender, "addBounty", args);
 	setDefaultReturn(0x01);
 	subject = NULL();
@@ -128,13 +128,13 @@ trigger message("consolidateBounty") {
 }
 
 trigger message("takeBounty") {
-	if (!Q454) {
+	if (!is_active) {
 		return(0x01);
 	}
 	if (subject != oprlist(args, 0x00)) {
 		return(0x01);
 	}
-	bark(this, "(" + objtoint(args[0x01]) + ") is collecting this bounty for " + Q5XI);
+	bark(this, "(" + objtoint(args[0x01]) + ") is collecting this bounty for " + killer_name);
 	send_bounty_info(args[0x01]);
 	setDefaultReturn(0x01);
 	bounty = 0x00;

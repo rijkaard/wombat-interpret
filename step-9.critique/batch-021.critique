@@ -1,0 +1,31 @@
+[
+  {
+    "script": "sha_boulder_two.m",
+    "commentary": "",
+    "renames": {
+      "sha_boulder_two.Q59J": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sha_door_one_switch_one.m",
+    "commentary": "",
+    "renames": {
+      "sha_door_one_switch_one.Q4N2": { "verdict": "accept" },
+      "sha_door_one_switch_one.Q5DQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sha_gas_switch_one.m",
+    "commentary": "Q5DQ is also passed as the objvar sentinel value to setObjVar, not only as message args, but msg_args remains the dominant and accurate use.",
+    "renames": {
+      "sha_gas_switch_one.Q5DQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shepherdscrook.m",
+    "commentary": "",
+    "renames": {
+      "shepherdscrook.Q46A": { "verdict": "accept" }
+    }
+  }
+]

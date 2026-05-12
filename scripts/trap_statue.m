@@ -1,10 +1,10 @@
 inherits globals;
 
-member int Q5W8;
+member int original_tile_type;
 
 trigger creation {
-	Q5W8 = getObjType(this);
-	setObjVar(this, "statueTileNumberFlag", Q5W8);
+	original_tile_type = getObjType(this);
+	setObjVar(this, "statueTileNumberFlag", original_tile_type);
 	return(0x00);
 }
 

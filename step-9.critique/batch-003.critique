@@ -1,0 +1,37 @@
+[
+  {
+    "script": "bountyboard.m",
+    "commentary": "",
+    "renames": {
+      "bountyboard.Q4GP": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountyinfo.m",
+    "commentary": "",
+    "renames": {
+      "bountyinfo.Q454": { "verdict": "accept" },
+      "bountyinfo.Q5XI": { "verdict": "accept" },
+      "bountyinfo.Q5XH": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountymasterboard.m",
+    "commentary": "board_list could be more precisely named registered_board_list, but is acceptable as-is.",
+    "renames": {
+      "bountymasterboard.Q490": { "verdict": "accept" },
+      "bountymasterboard.Q48J": { "verdict": "suggest", "suggestion": "registered_board_list", "reason": "The list holds boards registered via the registerBoard message, so the name should reflect that it is specifically registered boards rather than a generic board collection." }
+    }
+  },
+  {
+    "script": "bspiritai.m",
+    "commentary": "",
+    "renames": {
+      "bspiritai.Q67L": { "verdict": "accept" },
+      "bspiritai.Q67K": { "verdict": "accept" },
+      "bspiritai.Q5CD": { "verdict": "accept" },
+      "bspiritai.Q5CC": { "verdict": "accept" },
+      "bspiritai.Q4G9": { "verdict": "accept" }
+    }
+  }
+]

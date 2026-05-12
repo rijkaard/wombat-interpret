@@ -1,6 +1,6 @@
 inherits globals;
 
-member obj Q66W;
+member obj activating_user;
 
 trigger creation {
 	int Q62A = getObjType(this);
@@ -14,7 +14,7 @@ trigger creation {
 }
 
 trigger use {
-	Q66W = user;
+	activating_user = user;
 	int Q62A = getObjType(this);
 	int Q4Q1;
 	loc Q61U = getLocation(this);
@@ -121,7 +121,7 @@ trigger callback(0x3B) {
 	if (findGoodSpotNearWithElev(Q4EK, getZ(Q4EK) - 0x08, getZ(Q4EK) + 0x10, 0x02, getTileHeight(Q4PY), 0x00)) {
 		flour = createNoResObjectAt(Q4PY, Q4EK);
 	} else {
-		loc Q66U = getLocation(Q66W);
+		loc Q66U = getLocation(activating_user);
 		flour = createNoResObjectAt(Q4PY, Q66U);
 	}
 	transferResources(flour, this, 0x14, "flour");

@@ -1,0 +1,12 @@
+{
+  "sawtrap.Q5XS": "is_active",
+  "sawtrap.Q5OF": "obj_type",
+  "sawtrap.Q68C": "blade_east_loc",
+  "sawtrap.Q5DE": "blade_south_loc",
+  "sha_boulder.Q59J": "move_dir",
+  "sha_boulder_two.Q59J": "move_dir",
+  "sha_door_one_switch_one.Q4N2": "door_loc",
+  "sha_door_one_switch_one.Q5DQ": "msg_args",
+  "sha_gas_switch_one.Q5DQ": "msg_args",
+  "shepherdscrook.Q46A": "animal_selected"
+}

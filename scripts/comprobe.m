@@ -2,7 +2,7 @@ inherits globals;
 
 member obj recipient;
 
-member list Q56Q;
+member list message_queue;
 
 trigger decay {
 	return(0x00);
@@ -24,31 +24,31 @@ trigger lookedat {
 		return(0x00);
 	}
 	systemMessage(looker, "Messages for " + objtoint(recipient) + ":");
-	int Q5T8 = numInList(Q56Q);
-	printList(Q56Q);
+	int Q5T8 = numInList(message_queue);
+	printList(message_queue);
 	for (int i = 0x00; i < Q5T8; i++) {
-		string Q56S = oprlist(Q56Q[0x00], 0x00);
+		string Q56S = oprlist(message_queue[0x00], 0x00);
 		systemMessage(looker, Q56S);
 	}
 	return(0x00);
 }
 
 function void process_message_queue() {
-	int message_queue_count = numInList(Q56Q);
+	int message_queue_count = numInList(message_queue);
 	for (int i = 0x00; i < message_queue_count; i++) {
 		list args;
-		copyList(args, Q56Q[0x00]);
+		copyList(args, message_queue[0x00]);
 		string message_string = args[0x00];
 		removeItem(args, 0x00);
 		message(recipient, message_string, args);
-		removeItem(Q56Q, 0x00);
+		removeItem(message_queue, 0x00);
 	}
 	deleteObjectNoFall(this);
 	return();
 }
 
 trigger message("addMessage") {
-	appendToList(Q56Q, args);
+	appendToList(message_queue, args);
 	callback(this, 0x00278D00, 0x4E);
 	return(0x00);
 }
@@ -61,10 +61,10 @@ trigger message("consolidate") {
 	if (recipient != Q5R4) {
 		return(0x01);
 	}
-	int Q5T8 = numInList(Q56Q);
+	int Q5T8 = numInList(message_queue);
 	for (int i = 0x00; i < Q5T8; i++) {
-		message(sender, "addMessage", Q56Q[0x00]);
-		removeItem(Q56Q, 0x00);
+		message(sender, "addMessage", message_queue[0x00]);
+		removeItem(message_queue, 0x00);
 	}
 	setDefaultReturn(0x01);
 	deleteObjectNoFall(this);

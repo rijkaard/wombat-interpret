@@ -1,6 +1,6 @@
 inherits bountyclaim;
 
-member int Q57A;
+member int guard_state;
 
 trigger message("armageddon") {
 	int Q52T = args[0x00];

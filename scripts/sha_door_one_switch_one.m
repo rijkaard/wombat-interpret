@@ -1,18 +1,18 @@
 inherits globals;
 
-member loc Q4N2;
+member loc door_loc;
 
-member list Q5DQ;
+member list msg_args;
 
 trigger creation {
-	Q4N2 = 0x15C2, 0xC6, 0x00;
+	door_loc = 0x15C2, 0xC6, 0x00;
 	return(0x00);
 }
 
 trigger use {
 	if (!hasObjVar(this, "doorSwitchWorking")) {
 		setObjVar(this, "doorSwitchWorking", 0x01);
-		messageToRange(Q4N2, 0x01, "unlock", Q5DQ);
+		messageToRange(door_loc, 0x01, "unlock", msg_args);
 		callback(this, 0x1E, 0x26);
 		return(0x01);
 	}
@@ -22,7 +22,7 @@ trigger use {
 trigger callback(0x26) {
 	if (hasObjVar(this, "doorSwitchWorking")) {
 		removeObjVar(this, "doorSwitchWorking");
-		messageToRange(Q4N2, 0x01, "lockup", Q5DQ);
+		messageToRange(door_loc, 0x01, "lockup", msg_args);
 	}
 	return(0x00);
 }

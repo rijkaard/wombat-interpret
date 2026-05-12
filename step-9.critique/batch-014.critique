@@ -1,0 +1,34 @@
+[
+  {
+    "script": "jailcheck.m",
+    "commentary": "",
+    "renames": {
+      "jailcheck.Q5M6": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "l1floortrigger.m",
+    "commentary": "",
+    "renames": {
+      "l1floortrigger.Q5DQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "lightngbase.m",
+    "commentary": "",
+    "renames": {
+      "lightngbase.Q5NQ": { "verdict": "accept" },
+      "lightngbase.Q57L": { "verdict": "accept" },
+      "lightngbase.Q57M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magarrowbase.m",
+    "commentary": "",
+    "renames": {
+      "magarrowbase.Q5NQ": { "verdict": "accept" },
+      "magarrowbase.Q57L": { "verdict": "accept" },
+      "magarrowbase.Q57M": { "verdict": "accept" }
+    }
+  }
+]

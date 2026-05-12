@@ -1,0 +1,14 @@
+{
+  "dye.Q66O": "dye_tub",
+  "earthqukbase.Q488": "targets",
+  "ef_trig.Q4W8": "caster_hit",
+  "escort.Q65M": "escort_type",
+  "escort.Q4O8": "dest_code",
+  "escort.Q48N": "dialogue_lines",
+  "escort.Q4O7": "dest_name",
+  "escort.Q4DE": "check_count",
+  "explosonbase.Q5NQ": "reflected",
+  "explosonbase.Q57L": "caster",
+  "explosonbase.Q57M": "target",
+  "ff_trig.Q4W8": "caster_hit"
+}

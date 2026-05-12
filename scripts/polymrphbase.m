@@ -2,7 +2,7 @@ inherits sumdaem;
 
 member int picking;
 
-member obj Q62D;
+member obj target;
 
 forward void prepare_polymorph_transformation(obj user, int Q4NC);
 
@@ -13,11 +13,11 @@ function int apply_polymorph(obj user, int newType) {
 			if (isRiding(user)) {
 				int unride_result = unRide(user);
 			}
-			if (!(hasObjVar(Q62D, "oldBodyType"))) {
-				setObjVar(Q62D, "oldBodyType", getObjType(Q62D));
+			if (!(hasObjVar(target, "oldBodyType"))) {
+				setObjVar(target, "oldBodyType", getObjType(target));
 			}
-			if (!(hasObjVar(Q62D, "oldHue"))) {
-				setObjVar(Q62D, "oldHue", getHue(Q62D));
+			if (!(hasObjVar(target, "oldHue"))) {
+				setObjVar(target, "oldHue", getHue(target));
 			}
 			setType(user, newType);
 			setHue(user, 0x00);
@@ -106,13 +106,13 @@ trigger typeselected(0x1B) {
 		systemMessage(user, "Unknown body type");
 		break;
 	}
-	cast_polymorph(Q62D, newType);
+	cast_polymorph(target, newType);
 	return(0x00);
 }
 
 function void initiate_creature_selection(obj user) {
 	list monsters = 0x20CF, "Bear, Black", 0x20DB, "Bear, Grizzly", 0x20E1, "Bear, Polar", 0x20D1, "Chicken", 0x20D3, "Daemon", 0x20D5, "Dog", 0x20D8, "Ettin", 0x20D9, "Gargoyle", 0x20F5, "Gorilla", 0x20CD, "Human, Male", 0x20CE, "Human, Female", 0x20DE, "Lizard Man", 0x20DF, "Ogre", 0x20E0, "Orc", 0x2119, "Panther", 0x20E8, "Slime", 0x20E9, "Troll", 0x20EA, "Wolf";
-	Q62D = user;
+	target = user;
 	picking = 0x01;
 	selectType(user, this, 0x1B, "Choose a Creature", monsters);
 	return();
@@ -123,15 +123,15 @@ function void prepare_polymorph_transformation(obj user, int Q4NC) {
 	obj Q69F;
 	list removed_items_list;
 	int equip_result;
-	if (hasScript(Q62D, "remincognito")) {
+	if (hasScript(target, "remincognito")) {
 		list undoincognito_args;
-		message(Q62D, "undoincognito", undoincognito_args);
+		message(target, "undoincognito", undoincognito_args);
 	}
 	for (int x = 0x01; x < 0x11; x++) {
-		equipped_item = getItemAtSlot(Q62D, x);
+		equipped_item = getItemAtSlot(target, x);
 		if (isValid(equipped_item)) {
 			debugMessage("removing items");
-			equip_result = putObjContainer(equipped_item, Q62D);
+			equip_result = putObjContainer(equipped_item, target);
 			appendToList(removed_items_list, equipped_item);
 			setObjVar(equipped_item, "objSlot", x);
 			if (!equip_result) {

@@ -1,0 +1,10 @@
+{
+  "nrgyvrtxbase.Q4E1": "summon_loc",
+  "opengate.Q4OG": "dest_loc",
+  "opengate.Q5FU": "is_active",
+  "oracle.Q4FN": "pending_text",
+  "orderchaos.Q5YH": "recruit_candidate",
+  "orderchaos.Q4YU": "is_order_faction",
+  "pet.Q54C": "hour_tick",
+  "platemail.Q4HY": "stat_modifier"
+}

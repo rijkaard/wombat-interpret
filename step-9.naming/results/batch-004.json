@@ -1,0 +1,13 @@
+{
+  "comprobe.Q56Q": "message_queue",
+  "cov1_gas_trap_daemon.Q5XX": "reset_loc",
+  "cov1_gas_trap_daemon.Q5DQ": "msg_args",
+  "cov3_spike_master.Q468": "phase",
+  "cov3_spike_slave.Q468": "phase",
+  "curseatk.Q688": "is_bow",
+  "curseatk.Q472": "skill_penalty",
+  "darttrap.Q5XS": "activated",
+  "darttrap.Q4GO": "trap_type",
+  "darttrap.Q68C": "east_target_loc",
+  "darttrap.Q5DE": "south_target_loc"
+}

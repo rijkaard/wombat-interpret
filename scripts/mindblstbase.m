@@ -1,12 +1,12 @@
 inherits spelskil;
 
-member int Q5NQ;
+member int is_reflected;
 
-member obj Q57L;
+member obj damage_source;
 
-member obj Q57M;
+member obj damage_target;
 
-member int Q57H;
+member int pending_damage;
 
 function int apply_mind_blast(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
@@ -28,12 +28,12 @@ function int apply_mind_blast(obj user, obj usedon, int Q5NM) {
 			damage_source = usedon;
 		}
 		damage = int_diff / 0x04;
-		Q57M = damage_target;
-		Q57H = damage;
-		Q57L = damage_source;
+		damage_target = damage_target;
+		pending_damage = damage;
+		damage_source = damage_source;
 		callback(this, 0x01, 0x19);
 		handle_pvp_crime_report(user, usedon, 0x02, is_reflected);
-		Q5NQ = is_reflected;
+		is_reflected = is_reflected;
 		success = 0x01;
 	} else {
 		bark(user, "This spell won't work on that!");
@@ -44,8 +44,8 @@ function int apply_mind_blast(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage_typed(this, Q57H, Q57L, Q57M, 0x08, Q5NQ);
-	scriptTrig(Q57M, 0x01, Q57L);
+	int Q527 = apply_spell_damage_typed(this, pending_damage, damage_source, damage_target, 0x08, is_reflected);
+	scriptTrig(damage_target, 0x01, damage_source);
 	trigger_mana_drain(this);
 	return(0x00);
 }

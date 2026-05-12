@@ -1,6 +1,6 @@
 inherits globals;
 
-member int Q468;
+member int phase;
 
 trigger creation {
 	setType(this, 0x01);

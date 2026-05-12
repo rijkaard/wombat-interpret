@@ -1,10 +1,10 @@
 inherits spelskil;
 
-member int Q5NQ;
+member int reflected;
 
-member obj Q57L;
+member obj caster;
 
-member obj Q57M;
+member obj target;
 
 function int cast_lightning(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
@@ -15,11 +15,11 @@ function int cast_lightning(obj user, obj usedon, int Q5NM) {
 		faceHere(user, getDirectionInternal(user_loc, there));
 		doLightning(usedon);
 		sfx(there, 0x29, 0x00);
-		Q57M = usedon;
-		Q57L = user;
+		target = usedon;
+		caster = user;
 		handle_pvp_crime_report(user, usedon, 0x02, reflected);
 		callback(this, 0x01, 0x19);
-		Q5NQ = reflected;
+		reflected = reflected;
 		success = 0x01;
 	}
 	trigger_mana_drain_if_enabled(this, success);
@@ -27,10 +27,10 @@ function int cast_lightning(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	if (!isValid(Q57M)) {
+	if (!isValid(target)) {
 		return(0x00);
 	}
-	int Q527 = apply_spell_damage(this, Q57L, Q57M, 0x02, Q5NQ);
+	int Q527 = apply_spell_damage(this, caster, target, 0x02, reflected);
 	trigger_mana_drain(this);
 	return(0x00);
 }

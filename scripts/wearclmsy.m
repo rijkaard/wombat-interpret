@@ -1,7 +1,7 @@
 inherits wearstat;
 
 trigger creation {
-	Q4HZ = 0x00 - 0x0A;
+	dex_mod = 0x00 - 0x0A;
 	return(0x01);
 }
 

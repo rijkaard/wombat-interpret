@@ -1,0 +1,34 @@
+[
+  {
+    "script": "mapmaking.m",
+    "commentary": "Q60G holds the user-targeted map object across triggers; 'map_obj' is accurate but 'target_map' is more precise given the script context.",
+    "renames": {
+      "mapmaking.Q60G": { "verdict": "suggest", "suggestion": "target_map", "reason": "The member holds the specific map item the user targeted for drawing, not just any map object, so target_map better captures its role." }
+    }
+  },
+  {
+    "script": "mastercrier.m",
+    "commentary": "",
+    "renames": {
+      "mastercrier.Q641": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "meteorbase.m",
+    "commentary": "Q57L shadows the local name 'caster' used throughout the inherited spelskil functions; as a member it is unambiguous but worth noting the overlap.",
+    "renames": {
+      "meteorbase.Q5HT": { "verdict": "suggest", "suggestion": "meteor_targets", "reason": "The list is specific to the deferred meteor swarm hit targets queued for callback damage, so a more qualified name avoids confusion with generic target lists." },
+      "meteorbase.Q57L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mindblstbase.m",
+    "commentary": "Q57H stores the computed damage value between the trigger and its callback; naming a member simply 'damage' is too generic for a persistent cross-callback slot.",
+    "renames": {
+      "mindblstbase.Q5NQ": { "verdict": "accept" },
+      "mindblstbase.Q57L": { "verdict": "accept" },
+      "mindblstbase.Q57M": { "verdict": "accept" },
+      "mindblstbase.Q57H": { "verdict": "suggest", "suggestion": "pending_damage", "reason": "As a member that carries the damage value across the callback boundary, 'pending_damage' communicates the deferred nature better than the bare 'damage'." }
+    }
+  }
+]

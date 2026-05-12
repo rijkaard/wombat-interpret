@@ -1,8 +1,8 @@
 inherits shipstuff;
 
-member obj Q49K;
+member obj pending_close_plank;
 
-member int Q49L;
+member int pending_close_plank_type;
 
 function void register_plank_to_ship(obj Q5IP) {
 	obj parent_ship = getMultiSlaveId(plank_object);
@@ -18,8 +18,8 @@ function void register_plank_to_ship(obj Q5IP) {
 trigger creation {
 	int Q5NC = set_random_lock_level(this, 0x0100, 0x0100);
 	apply_lock(this);
-	Q49K = NULL();
-	Q49L = 0x00;
+	pending_close_plank = NULL();
+	pending_close_plank_type = 0x00;
 	register_plank_to_ship(this);
 	return(0x01);
 }
@@ -136,9 +136,9 @@ function void update_plank_state(int Q5T4, obj Q5IB) {
 
 function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
 	update_plank_state(plank_type, plank);
-	if ((is_locked) && (Q49K == NULL())) {
-		Q49L = plank_type;
-		Q49K = plank;
+	if ((is_locked) && (pending_close_plank == NULL())) {
+		pending_close_plank_type = plank_type;
+		pending_close_plank = plank;
 		callback(plank, 0x03, 0x55);
 	}
 	return;
@@ -263,9 +263,9 @@ function void play_music_to_ship_occupants(obj ship) {
 }
 
 trigger callback(0x55) {
-	int Q5T4 = Q49L;
-	obj Q5IB = Q49K;
-	if (Q49K != NULL()) {
+	int Q5T4 = pending_close_plank_type;
+	obj Q5IB = pending_close_plank;
+	if (pending_close_plank != NULL()) {
 		if (is_valid_plank_combination(Q5T4, getObjType(Q5IB))) {
 			if (areObjectsOn(Q5IB)) {
 				callback(Q5IB, 0x03, 0x55);
@@ -278,8 +278,8 @@ trigger callback(0x55) {
 			}
 			int Q527 = set_plank_state_var(this, Q5T4, Q677);
 		}
-		Q49K = NULL();
-		Q49L = 0x00;
+		pending_close_plank = NULL();
+		pending_close_plank_type = 0x00;
 	}
 	return(0x01);
 }

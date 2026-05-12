@@ -1,8 +1,8 @@
 inherits sk_table;
 
-member obj Q487;
+member obj tame_target;
 
-member int Q5YI;
+member int tame_attempt_count;
 
 trigger message("canUseSkill") {
 	return(0x00);
@@ -16,7 +16,7 @@ trigger message("useSkill") {
 }
 
 trigger callback(0x5C) {
-	if (Q5YI == 0x00) {
+	if (tame_attempt_count == 0x00) {
 		detachScript(this, "tame");
 	}
 	return(0x00);
@@ -56,32 +56,32 @@ function void bark_encouragement_to_animal(obj animal) {
 }
 
 trigger callback(0x5D) {
-	if (!hasScript(Q487, "beingtamed")) {
-		ebarkTo(Q487, this, "The animal is too angry to continue taming.");
+	if (!hasScript(tame_target, "beingtamed")) {
+		ebarkTo(tame_target, this, "The animal is too angry to continue taming.");
 		detachScript(this, "tame");
 		return(0x00);
 	}
-	if (getDistanceInTiles(getLocation(this), getLocation(Q487)) > 0x07) {
-		ebarkTo(Q487, this, "You are too far away to continue taming.");
-		callback(Q487, 0x00, 0x5C);
+	if (getDistanceInTiles(getLocation(this), getLocation(tame_target)) > 0x07) {
+		ebarkTo(tame_target, this, "You are too far away to continue taming.");
+		callback(tame_target, 0x00, 0x5C);
 		detachScript(this, "tame");
 		return(0x00);
 	}
-	Q5YI++;
-	if (Q5YI < 0x05) {
+	tame_attempt_count++;
+	if (tame_attempt_count < 0x05) {
 		if (random(0x00, 0x01) == 0x00) {
-			bark_encouragement_to_animal(Q487);
+			bark_encouragement_to_animal(tame_target);
 		}
 		shortCallback(this, 0x08, 0x5D);
 		return(0x00);
 	}
-	callback(Q487, 0x00, 0x5C);
-	int success = testAndLearnSkill(this, 0x23, 0x0C * getObjVar(Q487, "petCanTame"), 0x32);
+	callback(tame_target, 0x00, 0x5C);
+	int success = testAndLearnSkill(this, 0x23, 0x0C * getObjVar(tame_target, "petCanTame"), 0x32);
 	if (success >= 0x03E8) {
-		ebarkTo(Q487, this, "That wasn't even challenging.");
+		ebarkTo(tame_target, this, "That wasn't even challenging.");
 	}
 	if (success < 0x00) {
-		ebarkTo(Q487, this, "You fail to tame the creature.");
+		ebarkTo(tame_target, this, "You fail to tame the creature.");
 		detachScript(this, "tame");
 		return(0x00);
 	}
@@ -89,13 +89,13 @@ trigger callback(0x5D) {
 		success = 0x0384;
 	}
 	list myBoss = this;
-	setObjVar(Q487, "myBoss", myBoss);
-	setObjVar(Q487, "myLoyalty", success / 0x0A + 0x0A);
-	setObjVar(Q487, "isPet", 0x01);
-	makeBeelineFailPathfind(Q487, 0x01);
-	disableBehaviors(Q487);
-	attachScript(Q487, "pet");
-	ebarkTo(Q487, this, "It seems to accept you as master.");
+	setObjVar(tame_target, "myBoss", myBoss);
+	setObjVar(tame_target, "myLoyalty", success / 0x0A + 0x0A);
+	setObjVar(tame_target, "isPet", 0x01);
+	makeBeelineFailPathfind(tame_target, 0x01);
+	disableBehaviors(tame_target);
+	attachScript(tame_target, "pet");
+	ebarkTo(tame_target, this, "It seems to accept you as master.");
 	detachScript(this, "tame");
 	return(0x00);
 }
@@ -146,10 +146,10 @@ trigger targetobj {
 		detachScript(this, "tame");
 		return(0x00);
 	}
-	Q487 = usedon;
-	actionBark(this, 0x59, "*You start to tame " + getName(Q487) + ".*", "*" + getName(this) + " starts to tame " + getName(Q487) + ".*");
-	attachScript(Q487, "beingtamed");
-	Q5YI = 0x00;
+	tame_target = usedon;
+	actionBark(this, 0x59, "*You start to tame " + getName(tame_target) + ".*", "*" + getName(this) + " starts to tame " + getName(tame_target) + ".*");
+	attachScript(tame_target, "beingtamed");
+	tame_attempt_count = 0x00;
 	shortCallback(this, 0x08, 0x5D);
 	return(0x00);
 }

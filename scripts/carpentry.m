@@ -1,16 +1,16 @@
 inherits itemmanip;
 
-member obj Q62D;
+member obj crafter;
 
-member obj Q62B;
+member obj wood_source;
 
-member int Q5C5;
+member int item_type;
 
-member int Q697;
+member int wood_cost;
 
-member int Q694;
+member int wood_qty;
 
-member int Q512;
+member int placement_ready;
 
 forward void open_chair_selection_menu();
 
@@ -37,12 +37,12 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	Q512 = 0x00;
-	Q62D = user;
-	Q62B = usedon;
+	placement_ready = 0x00;
+	crafter = user;
+	wood_source = usedon;
 	int Q4Q1;
-	Q4Q1 = getResource(Q694, Q62B, "wood", 0x03, 0x02);
-	int Q62C = getObjType(Q62B);
+	Q4Q1 = getResource(wood_qty, wood_source, "wood", 0x03, 0x02);
+	int Q62C = getObjType(wood_source);
 	switch(Q62C) {
 	case 0x1BD7
 	case 0x1BD8
@@ -60,22 +60,22 @@ trigger targetobj {
 			systemMessage(user, "You can't use that wood, it belongs to someone else.");
 			return(0x00);
 		}
-		if (hasObjVar(Q62B, "inUse")) {
-			barkTo(Q62B, Q62D, "Someone is using that wood.");
+		if (hasObjVar(wood_source, "inUse")) {
+			barkTo(wood_source, crafter, "Someone is using that wood.");
 			return(0x00);
 		} else {
-			setObjVar(Q62B, "inUse", 0x01);
-			attachscript(Q62B, "removeinuse");
-			callback(Q62B, 0x3C, 0x1B);
+			setObjVar(wood_source, "inUse", 0x01);
+			attachscript(wood_source, "removeinuse");
+			callback(wood_source, 0x3C, 0x1B);
 		}
 		int Q5TE = testSkillReal(user, 0x0B);
 		if (Q5TE > 0x00) {
 			list carpentry = 0x0B56, "chairs", 0x0B7C, "tables", 0x0E42, "miscellaneous";
-			selectType(Q62D, this, 0x04, "choose a category", carpentry);
+			selectType(crafter, this, 0x04, "choose a category", carpentry);
 		} else {
 			systemMessage(user, "Carpentry failed.");
-			if (hasObjVar(Q62B, "inUse")) {
-				removeObjVar(Q62B, "inUse")}
+			if (hasObjVar(wood_source, "inUse")) {
+				removeObjVar(wood_source, "inUse")}
 			if (hasObjVar(this, "inUse")) {
 				removeObjVar(this, "inUse");
 			}
@@ -83,7 +83,7 @@ trigger targetobj {
 		}
 		break;
 	default
-		barkTo(Q62B, Q62D, "can't make anything from that");
+		barkTo(wood_source, crafter, "can't make anything from that");
 		break;
 	}
 	return(0x00);
@@ -101,16 +101,16 @@ trigger typeselected(0x04) {
 		open_woodworking_item_menu();
 		break;
 	default
-		if (hasObjVar(Q62B, "inUse")) {
-			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(wood_source, "inUse")) {
+			removeObjVar(wood_source, "inUse")}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
 		return(0x00);
 		break;
 	}
-	if (hasObjVar(Q62B, "inUse")) {
-		removeObjVar(Q62B, "inUse")}
+	if (hasObjVar(wood_source, "inUse")) {
+		removeObjVar(wood_source, "inUse")}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
@@ -119,141 +119,141 @@ trigger typeselected(0x04) {
 
 function void open_chair_selection_menu() {
 	list chairs = 0x0B5E, "stool takes 9 wood", 0x0A2A, "stool takes 9 wood", 0x0B5A, "chair takes 13 wood", 0x0B56, "chair takes 13 wood", 0x0B4E, "chair takes 15 wood", 0x0B52, "chair takes 15 wood", 0x0B2C, "bench takes 17 wood", 0x0B2F, "chair takes 17 wood", 0x0B33, "throne takes 19 wood";
-	selectType(Q62D, this, 0x05, "choose a chair", chairs);
+	selectType(crafter, this, 0x05, "choose a chair", chairs);
 	return();
 }
 
 function void open_table_selection_menu() {
 	list tables = 0x0B34, "table takes 17 wood", 0x0B4A, "writing table takes 17 wood", 0x0B7C, "table takes 23 wood", 0x0B7D, "table takes 27 wood";
-	selectType(Q62D, this, 0x06, "choose a table", tables);
+	selectType(crafter, this, 0x06, "choose a table", tables);
 	return();
 }
 
 function void open_woodworking_item_menu() {
 	list woodworking_item_list = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
-	selectType(Q62D, this, 0x07, "choose an item", woodworking_item_list);
+	selectType(crafter, this, 0x07, "choose an item", woodworking_item_list);
 	return();
 }
 
 trigger typeselected(0x05) {
-	Q5C5 = objtype;
+	item_type = objtype;
 	switch(objtype) {
 	case 0x0B5E
 	case 0x0A2A
-		Q697 = 0x08;
+		wood_cost = 0x08;
 		break;
 	case 0x0B5A
 	case 0x0B56
-		Q697 = 0x0C;
+		wood_cost = 0x0C;
 		break;
 	case 0x0B4E
 	case 0x0B52
-		Q697 = 0x0E;
+		wood_cost = 0x0E;
 		break;
 	case 0x0B2C
 	case 0x0B2F
-		Q697 = 0x10;
+		wood_cost = 0x10;
 		break;
 	case 0x0B33
-		Q697 = 0x12;
+		wood_cost = 0x12;
 		break;
 	default
-		if (hasObjVar(Q62B, "inUse")) {
-			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(wood_source, "inUse")) {
+			removeObjVar(wood_source, "inUse")}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
 		return(0x00);
 		break;
 	}
-	if (Q697 + 0x01 > Q694) {
-		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+	if (wood_cost + 0x01 > wood_qty) {
+		barkTo(wood_source, crafter, "Not enough wood to make that.");
 		open_chair_selection_menu();
 		return(0x00);
 	}
-	Q512 = 0x01;
+	placement_ready = 0x01;
 	sfx(getLocation(this), 0x023D, 0x00);
-	systemMessage(Q62D, "Put it where?");
-	targetLoc(Q62D, this);
+	systemMessage(crafter, "Put it where?");
+	targetLoc(crafter, this);
 	return(0x00);
 }
 
 trigger typeselected(0x06) {
-	Q5C5 = objtype;
+	item_type = objtype;
 	switch(objtype) {
 	case 0x0B34
 	case 0x0B4A
-		Q697 = 0x10;
+		wood_cost = 0x10;
 		break;
 	case 0x0B7C
-		Q697 = 0x16;
+		wood_cost = 0x16;
 		break;
 	case 0x0B7D
-		Q697 = 0x1A;
+		wood_cost = 0x1A;
 		break;
 	default
-		if (hasObjVar(Q62B, "inUse")) {
-			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(wood_source, "inUse")) {
+			removeObjVar(wood_source, "inUse")}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
 		return(0x00);
 		break;
 	}
-	if (Q697 + 0x01 > Q694) {
-		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+	if (wood_cost + 0x01 > wood_qty) {
+		barkTo(wood_source, crafter, "Not enough wood to make that.");
 		open_table_selection_menu();
 		return(0x00);
 	}
-	Q512 = 0x01;
+	placement_ready = 0x01;
 	sfx(getLocation(this), 0x023D, 0x00);
-	systemMessage(Q62D, "Put it where?");
-	targetLoc(Q62D, this);
+	systemMessage(crafter, "Put it where?");
+	targetLoc(crafter, this);
 	return(0x00);
 }
 
 trigger typeselected(0x07) {
-	Q5C5 = objtype;
+	item_type = objtype;
 	switch(objtype) {
 	case 0x1B7A
 	case 0x0E7D
 	case 0x0E7E
-		Q697 = 0x08;
+		wood_cost = 0x08;
 		break;
 	case 0x0E3E
-		Q697 = 0x0A;
+		wood_cost = 0x0A;
 		break;
 	case 0x0E3C
-		Q697 = 0x0C;
+		wood_cost = 0x0C;
 		break;
 	case 0x0E42
-		Q697 = 0x0E;
+		wood_cost = 0x0E;
 		break;
 	case 0x0A9E
-		Q697 = 0x14;
+		wood_cost = 0x14;
 		break;
 	case 0x0A51
 	case 0x0A53
-		Q697 = 0x18;
+		wood_cost = 0x18;
 		break;
 	default
-		if (hasObjVar(Q62B, "inUse")) {
-			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(wood_source, "inUse")) {
+			removeObjVar(wood_source, "inUse")}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
 		return(0x00);
 		break;
 	}
-	if (Q697 + 0x01 > Q694) {
-		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+	if (wood_cost + 0x01 > wood_qty) {
+		barkTo(wood_source, crafter, "Not enough wood to make that.");
 		open_woodworking_item_menu();
 		return(0x00);
 	}
-	Q512 = 0x01;
+	placement_ready = 0x01;
 	sfx(getLocation(this), 0x023D, 0x00);
-	systemMessage(Q62D, "Put it where?");
-	targetLoc(Q62D, this);
+	systemMessage(crafter, "Put it where?");
+	targetLoc(crafter, this);
 	return(0x00);
 }
 
@@ -264,10 +264,10 @@ trigger targetloc {
 		}
 		return(0x00);
 	}
-	if (Q512) {
-		Q512 = 0x00;
+	if (placement_ready) {
+		placement_ready = 0x00;
 		debugMessage("before canExistAt");
-		if (canExistAt(place, getTileHeight(Q5C5), 0x00) != 0x07) {
+		if (canExistAt(place, getTileHeight(item_type), 0x00) != 0x07) {
 			debugMessage("inside canExistAt");
 			systemMessage(user, "You cannot create that there.");
 			return(0x00);
@@ -277,15 +277,15 @@ trigger targetloc {
 			return(0x00);
 		}
 		int Q693 = 0x00;
-		int Q4Q1 = getResource(Q693, Q62B, "wood", 0x03, 0x02);
-		if (Q693 < (Q697 + 0x01)) {
+		int Q4Q1 = getResource(Q693, wood_source, "wood", 0x03, 0x02);
+		if (Q693 < (wood_cost + 0x01)) {
 			systemMessage(user, "You don't have enough wood to make that.");
 			return(0x00);
 		}
-		obj Q4F0 = createNoResObjectAt(Q5C5, place);
-		transferResources(Q4F0, Q62B, Q697, "wood");
+		obj Q4F0 = createNoResObjectAt(item_type, place);
+		transferResources(Q4F0, wood_source, wood_cost, "wood");
 		setObjVar(Q4F0, "chopable", 0x01);
-		switch(Q5C5) {
+		switch(item_type) {
 		case 0x0E7D
 		case 0x0E7E
 			overloadWeight(Q4F0, 0x01);
@@ -318,7 +318,7 @@ trigger targetloc {
 		default
 			break;
 		}
-		switch(Q5C5) {
+		switch(item_type) {
 		case 0x0E7D
 		case 0x0E42
 			if (testSkill(user, 0x25)) {
@@ -333,15 +333,15 @@ trigger targetloc {
 			}
 		}
 		obj kindling = createNoResObjectAt(0x0DE1, place);
-		transferResources(kindling, Q62B, 0x01, "wood");
+		transferResources(kindling, wood_source, 0x01, "wood");
 		int Q695;
-		Q4Q1 = getResource(Q695, Q62B, "wood", 0x03, 0x02);
+		Q4Q1 = getResource(Q695, wood_source, "wood", 0x03, 0x02);
 		if (Q695 < 0x01) {
-			deleteObject(Q62B);
+			deleteObject(wood_source);
 		}
 	}
-	if (hasObjVar(Q62B, "inUse")) {
-		removeObjVar(Q62B, "inUse")}
+	if (hasObjVar(wood_source, "inUse")) {
+		removeObjVar(wood_source, "inUse")}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}

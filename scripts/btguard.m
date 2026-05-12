@@ -1,6 +1,6 @@
 inherits orderchaos;
 
 trigger creation {
-	Q4YU = 0x01;
+	is_order_faction = 0x01;
 	return(0x01);
 }

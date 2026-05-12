@@ -1,6 +1,6 @@
 inherits sndfx;
 
-member obj Q5Z3;
+member obj teleport_target;
 
 trigger speech("Om Om Om") {
 	list Q5HT;
@@ -9,7 +9,7 @@ trigger speech("Om Om Om") {
 	for (int i = 0x00; i < numInList(Q5HT); i++) {
 		if (hasObjVar(Q5HT[i], "spokeMantra")) {
 			removeObjVar(Q5HT[i], "spokeMantra");
-			Q5Z3 = Q5HT[i];
+			teleport_target = Q5HT[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}
@@ -26,7 +26,7 @@ trigger speech("om om om") {
 	for (int i = 0x00; i < numInList(Q5HT); i++) {
 		if (hasObjVar(Q5HT[i], "spokeMantra")) {
 			removeObjVar(Q5HT[i], "spokeMantra");
-			Q5Z3 = Q5HT[i];
+			teleport_target = Q5HT[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}
@@ -43,7 +43,7 @@ trigger speech("OM OM OM") {
 	for (int i = 0x00; i < numInList(Q5HT); i++) {
 		if (hasObjVar(Q5HT[i], "spokeMantra")) {
 			removeObjVar(Q5HT[i], "spokeMantra");
-			Q5Z3 = Q5HT[i];
+			teleport_target = Q5HT[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}
@@ -55,12 +55,12 @@ trigger speech("OM OM OM") {
 
 trigger callback(0x2F) {
 	loc destination = getObjVar(this, "dest");
-	if (teleport(Q5Z3, destination)) {
+	if (teleport(teleport_target, destination)) {
 		doLocAnimation(getLocation(this), 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 		doLocAnimation(destination, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 		sfx(destination, 0x01FE, 0x00);
 	} else {
-		bark(Q5Z3, "The spirits are not intune to your desires as of yet.");
+		bark(teleport_target, "The spirits are not intune to your desires as of yet.");
 	}
 	return(0x00);
 }

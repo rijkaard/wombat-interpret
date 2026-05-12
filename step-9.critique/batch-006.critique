@@ -1,0 +1,34 @@
+[
+  {
+    "script": "cov3_spike_master.m",
+    "commentary": "",
+    "renames": {
+      "cov3_spike_master.Q468": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cov3_spike_slave.m",
+    "commentary": "Q468 is declared as a member but never read or written in the slave's own triggers; the name is fine if kept for symmetry with the master.",
+    "renames": {
+      "cov3_spike_slave.Q468": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "curseatk.m",
+    "commentary": "",
+    "renames": {
+      "curseatk.Q688": { "verdict": "accept" },
+      "curseatk.Q472": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "darttrap.m",
+    "commentary": "Q5XS is set in the activate trigger but never subsequently read, so 'activated' names an effectively write-only flag; the name is still accurate.",
+    "renames": {
+      "darttrap.Q5XS": { "verdict": "accept" },
+      "darttrap.Q4GO": { "verdict": "accept" },
+      "darttrap.Q68C": { "verdict": "suggest", "suggestion": "east_target", "reason": "The loc type already conveys 'location'; dropping the redundant suffix keeps it concise and consistent with south_target." },
+      "darttrap.Q5DE": { "verdict": "suggest", "suggestion": "south_target", "reason": "Parallel to east_target; dropping '_loc' removes the redundancy since the member is already typed as loc." }
+    }
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "script": "multidecay.m",
+    "commentary": "Q4H2 is declared but not referenced in the visible source; 'decay_count' is an accurate name for a decay-tracking member, though it shadows same-named locals in the inherited multistuff functions — acceptable given different scope.",
+    "renames": {
+      "multidecay.Q4H2": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nrgyboltbase.m",
+    "commentary": "",
+    "renames": {
+      "nrgyboltbase.Q5NQ": { "verdict": "accept" },
+      "nrgyboltbase.Q57L": { "verdict": "accept" },
+      "nrgyboltbase.Q57M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nrgyvrtxbase.m",
+    "commentary": "",
+    "renames": {
+      "nrgyvrtxbase.Q4E1": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "opengate.m",
+    "commentary": "",
+    "renames": {
+      "opengate.Q4OG": { "verdict": "accept" },
+      "opengate.Q5FU": { "verdict": "accept" }
+    }
+  }
+]

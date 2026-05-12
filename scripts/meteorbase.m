@@ -1,8 +1,8 @@
 inherits spelskil;
 
-member list Q5HT;
+member list meteor_targets;
 
-member obj Q57L;
+member obj caster;
 
 function int apply_meteor_swarm(obj user, loc place) {
 	int hit = 0x00;
@@ -10,9 +10,9 @@ function int apply_meteor_swarm(obj user, loc place) {
 	loc caster_loc = getLocation(user);
 	faceHere(user, getDirectionInternal(caster_loc, place));
 	list nearby_mobs;
-	clearList(Q5HT);
+	clearList(meteor_targets);
 	int crime_reported = 0x00;
-	Q57L = user;
+	caster = user;
 	getMobsInRange(nearby_mobs, place, 0x02);
 	beginSequence();
 	for (int x = 0x00; x < numInList(nearby_mobs); x++) {
@@ -32,10 +32,10 @@ function int apply_meteor_swarm(obj user, loc place) {
 					delay_ticks = 0x01;
 				}
 				callback(this, delay_ticks, 0x19);
-				appendToList(Q5HT, mob);
+				appendToList(meteor_targets, mob);
 				if (!crime_reported) {
 					crime_reported = 0x01;
-					handle_pvp_crime_report(Q57L, mob, 0x02, 0x00);
+					handle_pvp_crime_report(caster, mob, 0x02, 0x00);
 				}
 			}
 		}
@@ -46,7 +46,7 @@ function int apply_meteor_swarm(obj user, loc place) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_circle_damage(0x02, this, Q57L, Q5HT, 0x04);
+	int Q527 = apply_circle_damage(0x02, this, caster, meteor_targets, 0x04);
 	trigger_mana_drain(this);
 	return(0x00);
 }

@@ -1,12 +1,12 @@
 inherits globals;
 
-member int Q66A;
+member int is_active;
 
-member int Q5U4;
+member int wave_count;
 
-member int Q63R;
+member int total_spawned;
 
-member int Q533;
+member int wave_limit;
 
 function void activate_gate(obj gate, int it) {
 	setType(gate, 0x01);
@@ -19,15 +19,15 @@ function void activate_gate(obj gate, int it) {
 function void close_black_gate__MAYBE(obj gate) {
 	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x01, 0x00);
 	setType(gate, 0x01);
-	Q66A = 0x00;
+	is_active = 0x00;
 	return();
 }
 
 trigger creation {
-	Q66A = 0x00;
-	Q5U4 = 0x00;
-	Q63R = 0x00;
-	Q533 = 0x03;
+	is_active = 0x00;
+	wave_count = 0x00;
+	total_spawned = 0x00;
+	wave_limit = 0x03;
 	callback(this, 0x01, 0x60);
 	return(0x01);
 }
@@ -40,7 +40,7 @@ trigger enterrange(0x09) {
 }
 
 trigger enterrange(0x00) {
-	if (Q66A) {
+	if (is_active) {
 		if (isMobile(target)) {
 			int Q65M = getObjType(target);
 			if (Q65M != 0x09) {
@@ -64,14 +64,14 @@ trigger callback(0x61) {
 		daemon = createGlobalNPCAt(0x07C5, there, 0x00);
 	}
 	if (daemon != NULL()) {
-		Q63R++;
-		Q5U4++;
+		total_spawned++;
+		wave_count++;
 	}
-	if (Q5U4 >= Q533) {
+	if (wave_count >= wave_limit) {
 		close_black_gate__MAYBE(this);
 		int time = random(0x0A, 0x3C);
 		callback(this, time, 0x60);
-		Q5U4 = 0x00;
+		wave_count = 0x00;
 	} else {
 		int Q5DO = random(0x01, 0x03);
 		callback(this, Q5DO, 0x61);
@@ -86,6 +86,6 @@ trigger callback(0x60) {
 
 trigger callback(0x63) {
 	setType(this, 0x1FD3);
-	Q66A = 0x01;
+	is_active = 0x01;
 	return(0x01);
 }

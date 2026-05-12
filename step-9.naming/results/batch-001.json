@@ -1,0 +1,16 @@
+{
+  "addobjvarobj.Q5F6": "pending_obj",
+  "alchemy.Q5K3": "potion_list",
+  "alchemy.Q5JY": "reagent_data",
+  "alchemy.Q5LP": "reagent_type",
+  "alchemy.Q4R3": "grind_step",
+  "alchemy.Q4FQ": "alchemist",
+  "amnesty4.Q4ID": "was_criminal",
+  "atkbonus.Q688": "is_bow",
+  "atkbonus.Q471": "skill_bonus",
+  "ballofyarn.Q66W": "weaver",
+  "blackgate.Q66A": "is_active",
+  "blackgate.Q5U4": "wave_count",
+  "blackgate.Q63R": "total_spawned",
+  "blackgate.Q533": "wave_limit"
+}

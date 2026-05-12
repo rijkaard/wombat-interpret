@@ -1,13 +1,13 @@
 inherits spelskil;
 
-member loc Q4OG;
+member loc dest_loc;
 
-member int Q5FU;
+member int is_active;
 
 trigger creation {
-	setX(Q4OG, getObjVar(this, "xPoint"));
-	setY(Q4OG, getObjVar(this, "yPoint"));
-	setZ(Q4OG, getObjVar(this, "zPoint"));
+	setX(dest_loc, getObjVar(this, "xPoint"));
+	setY(dest_loc, getObjVar(this, "yPoint"));
+	setZ(dest_loc, getObjVar(this, "zPoint"));
 	return(0x00);
 }
 
@@ -22,8 +22,8 @@ function void prompt_moongate_confirmation(obj me, obj player) {
 }
 
 function int teleport_player_to_dest(obj me, obj player) {
-	teleport_followers(player, Q4OG);
-	if (teleport(player, Q4OG)) {
+	teleport_followers(player, dest_loc);
+	if (teleport(player, dest_loc)) {
 		sfx(getLocation(player), 0x01FE, 0x00);
 		return(0x01);
 	}
@@ -31,14 +31,14 @@ function int teleport_player_to_dest(obj me, obj player) {
 }
 
 function int exits_justice_region(obj me, obj player) {
-	if ((inJusticeRegion(getLocation(me))) && (!inJusticeRegion(Q4OG))) {
+	if ((inJusticeRegion(getLocation(me))) && (!inJusticeRegion(dest_loc))) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
 function int can_player_use_gate(obj gate, obj it) {
-	if (!Q5FU) {
+	if (!is_active) {
 		return(0x00);
 	}
 	if (getDistanceInTiles(getLocation(gate), getLocation(it)) > 0x01) {
@@ -112,7 +112,7 @@ trigger callback(0x79) {
 	obj Q5UE = getObjVar(this, "sourceGate");
 	appendToList(Q5QZ, this);
 	multimessage(Q5UE, "gatestatus", Q5QZ);
-	Q5FU = okay;
+	is_active = okay;
 	if (!okay) {
 		deleteObject(this);
 	}
@@ -122,7 +122,7 @@ trigger callback(0x79) {
 trigger message("gatestatus") {
 	int i = args[0x00];
 	if (i) {
-		Q5FU = 0x01;
+		is_active = 0x01;
 	} else {
 		deleteObject(this);
 	}

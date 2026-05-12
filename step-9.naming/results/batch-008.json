@@ -1,0 +1,15 @@
+{
+  "find.Q4QN": "scan_results",
+  "find.Q5E0": "match_count",
+  "findmobile.Q4QN": "scan_results",
+  "findmobile.Q5E0": "match_count",
+  "fireballbase.Q5NQ": "reflected",
+  "fireballbase.Q57L": "caster",
+  "fireballbase.Q57M": "target",
+  "fishing.Q686": "water_tile_types",
+  "flamespurt.Q5FI": "spurt_loc",
+  "flamespurt.Q4PQ": "fire_obj",
+  "flamstrkbase.Q5NQ": "reflected",
+  "flamstrkbase.Q57L": "caster",
+  "flamstrkbase.Q57M": "target"
+}

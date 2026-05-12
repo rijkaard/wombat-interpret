@@ -2,25 +2,25 @@ inherits sndfx;
 
 member obj subject;
 
-member loc Q5JJ;
+member loc portcullis_loc_1;
 
-member loc Q5JK;
+member loc portcullis_loc_2;
 
-member loc Q5HH;
+member loc earth_loc;
 
-member loc Q5HI;
+member loc fire_loc;
 
-member loc Q5HJ;
+member loc wind_loc;
 
-member loc Q5HK;
+member loc water_loc;
 
-member obj Q4WE;
+member obj earth_marker;
 
-member obj Q4WF;
+member obj fire_marker;
 
-member obj Q4WG;
+member obj wind_marker;
 
-member obj Q4WH;
+member obj water_marker;
 
 forward int check_elements_placed();
 
@@ -95,11 +95,11 @@ function int check_elements_placed() {
 	list nearby_objects;
 	int success = 0x00;
 	int obj_type;
-	Q5HH = 0x0470, 0x08B6, 0x14;
-	Q5HI = 0x046D, 0x08B9, 0x14;
-	Q5HJ = 0x046A, 0x08B6, 0x14;
-	Q5HK = 0x046D, 0x08B3, 0x14;
-	getObjectsAt(nearby_objects, Q5HH);
+	earth_loc = 0x0470, 0x08B6, 0x14;
+	fire_loc = 0x046D, 0x08B9, 0x14;
+	wind_loc = 0x046A, 0x08B6, 0x14;
+	water_loc = 0x046D, 0x08B3, 0x14;
+	getObjectsAt(nearby_objects, earth_loc);
 	for (int i = 0x00; i < numInList(nearby_objects); i++) {
 		obj_type = getObjType(nearby_objects[i]);
 		if (obj_type == 0x0F0E) {
@@ -108,7 +108,7 @@ function int check_elements_placed() {
 		}
 	}
 	clearList(nearby_objects);
-	getObjectsAt(nearby_objects, Q5HI);
+	getObjectsAt(nearby_objects, fire_loc);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
 		obj_type = getObjType(nearby_objects[i]);
 		if (obj_type == 0x1F2B) {
@@ -116,7 +116,7 @@ function int check_elements_placed() {
 			success++;
 		}
 	}
-	getObjectsAt(nearby_objects, Q5HJ);
+	getObjectsAt(nearby_objects, wind_loc);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
 		obj_type = getObjType(nearby_objects[i]);
 		if (obj_type == 0x19B8) {
@@ -125,7 +125,7 @@ function int check_elements_placed() {
 		}
 	}
 	clearList(nearby_objects);
-	getObjectsAt(nearby_objects, Q5HK);
+	getObjectsAt(nearby_objects, water_loc);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
 		obj_type = getObjType(nearby_objects[i]);
 		if (obj_type == 0x0FFA) {
@@ -135,13 +135,13 @@ function int check_elements_placed() {
 	}
 	if (success >= 0x04) {
 		deleteObject(earth);
-		Q4WE = createGlobalObjectAt(0x1ECD, Q5HH);
+		earth_marker = createGlobalObjectAt(0x1ECD, earth_loc);
 		deleteObject(fire);
-		Q4WF = createGlobalObjectAt(0x1ECD, Q5HI);
+		fire_marker = createGlobalObjectAt(0x1ECD, fire_loc);
 		deleteObject(wind);
-		Q4WG = createGlobalObjectAt(0x1ECD, Q5HJ);
+		wind_marker = createGlobalObjectAt(0x1ECD, wind_loc);
 		deleteObject(water);
-		Q4WH = createGlobalObjectAt(0x1ECD, Q5HK);
+		water_marker = createGlobalObjectAt(0x1ECD, water_loc);
 		return(0x01);
 	}
 	return(0x00);
@@ -149,9 +149,9 @@ function int check_elements_placed() {
 
 function void open_portcullis() {
 	list portcullis;
-	Q5JJ = 0x33, 0x46, 0x00;
-	Q5JK = 0x33, 0x45, 0x00;
-	getObjectsAt(portcullis, Q5JJ);
+	portcullis_loc_1 = 0x33, 0x46, 0x00;
+	portcullis_loc_2 = 0x33, 0x45, 0x00;
+	getObjectsAt(portcullis, portcullis_loc_1);
 	for (int i = 0x00; i < numInList(portcullis); i++) {
 		int obj_type = getObjType(portcullis[i]);
 		if (obj_type == 0x06F6) {
@@ -159,7 +159,7 @@ function void open_portcullis() {
 		}
 	}
 	clearList(portcullis);
-	getObjectsAt(portcullis, Q5JK);
+	getObjectsAt(portcullis, portcullis_loc_2);
 	for (i = 0x00; i < numInList(portcullis); i++) {
 		obj_type = getObjType(portcullis[i]);
 		if (obj_type == 0x06F6) {
@@ -171,12 +171,12 @@ function void open_portcullis() {
 }
 
 trigger callback(0x1B) {
-	obj Q5JL = createGlobalObjectAt(0x06F6, Q5JJ);
-	obj Q5JM = createGlobalObjectAt(0x06F6, Q5JK);
-	deleteObject(Q4WE);
-	deleteObject(Q4WF);
-	deleteObject(Q4WG);
-	deleteObject(Q4WH);
+	obj Q5JL = createGlobalObjectAt(0x06F6, portcullis_loc_1);
+	obj Q5JM = createGlobalObjectAt(0x06F6, portcullis_loc_2);
+	deleteObject(earth_marker);
+	deleteObject(fire_marker);
+	deleteObject(wind_marker);
+	deleteObject(water_marker);
 	return(0x00);
 }
 

@@ -1,16 +1,16 @@
 inherits nrgyvrtxbase;
 
-member list Q67L;
+member list target_list;
 
-member list Q67K;
+member list target_scores;
 
-member list Q5CD;
+member list nearby_mobs;
 
-member list Q5CC;
+member list nearby_scores;
 
-member obj Q67S;
+member obj self_obj;
 
-member int Q4G9;
+member int prev_target_count;
 
 member obj trackee;
 
@@ -30,46 +30,46 @@ trigger creation {
 	if (random(0x00, 0x01F4) == 0x2A) {
 		setType(this, 0xDC);
 	}
-	Q67S = this;
-	loc Q4VS = getLocation(Q67S);
-	setMaxFatigue(Q67S, 0x03E7);
-	setCurFatigue(Q67S, 0x03E7);
-	enableBehaviors(Q67S);
-	getMobsInRange(Q67L, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
-		setItem(Q67K, 0x01, Q5GY);
+	self_obj = this;
+	loc Q4VS = getLocation(self_obj);
+	setMaxFatigue(self_obj, 0x03E7);
+	setCurFatigue(self_obj, 0x03E7);
+	enableBehaviors(self_obj);
+	getMobsInRange(target_list, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(target_list); Q5GY++) {
+		setItem(target_scores, 0x01, Q5GY);
 	}
 	remove_dual_weapons();
 	int Q68Q = 0x00;
 	remove_shields_by_type(Q68Q);
-	if (0x00 < numInList(Q67L)) {
-		callback(Q67S, 0x05, 0x2F);
+	if (0x00 < numInList(target_list)) {
+		callback(self_obj, 0x05, 0x2F);
 		select_and_pursue_target();
 	} else {
-		callback(Q67S, 0x05, 0x2F);
-		shortcallback(Q67S, 0x01, 0x35);
+		callback(self_obj, 0x05, 0x2F);
+		shortcallback(self_obj, 0x01, 0x35);
 	}
 	return(0x00);
 }
 
 function void remove_shields_by_type(int Q68Q) {
 	if (use_secondary_list == 0x00) {
-		if (0x00 < numInList(Q67L)) {
-			for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
-				int checked_item_type_id = getObjType(Q67L[item_index]);
+		if (0x00 < numInList(target_list)) {
+			for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
+				int checked_item_type_id = getObjType(target_list[item_index]);
 				if (checked_item_type_id == 0x0335) {
-					removeItem(Q67L, item_index);
-					removeItem(Q67K, item_index);
+					removeItem(target_list, item_index);
+					removeItem(target_scores, item_index);
 				}
 			}
 		}
 	} else {
-		if (0x00 < numInList(Q5CD)) {
-			for (item_index = 0x00; item_index < numInList(Q5CD); item_index++) {
-				checked_item_type_id = getObjType(Q5CD[item_index]);
+		if (0x00 < numInList(nearby_mobs)) {
+			for (item_index = 0x00; item_index < numInList(nearby_mobs); item_index++) {
+				checked_item_type_id = getObjType(nearby_mobs[item_index]);
 				if (checked_item_type_id == 0x0335) {
-					removeItem(Q5CD, item_index);
-					removeItem(Q5CC, item_index);
+					removeItem(nearby_mobs, item_index);
+					removeItem(nearby_scores, item_index);
 				}
 			}
 		}
@@ -78,27 +78,27 @@ function void remove_shields_by_type(int Q68Q) {
 }
 
 function void select_and_pursue_target() {
-	loc self_loc = getLocation(Q67S);
+	loc self_loc = getLocation(self_obj);
 	int dist;
 	loc there;
 	remove_dual_weapons();
-	if (0x00 == numInList(Q67L)) {
-		shortcallback(Q67S, 0x01, 0x35);
+	if (0x00 == numInList(target_list)) {
+		shortcallback(self_obj, 0x01, 0x35);
 	}
-	for (int i = 0x00; i < numInList(Q67L); i++) {
-		if (isValid(Q67L[i])) {
-			there = getLocation(Q67L[i]);
+	for (int i = 0x00; i < numInList(target_list); i++) {
+		if (isValid(target_list[i])) {
+			there = getLocation(target_list[i]);
 			dist = getDistanceInTiles(self_loc, there);
 			if (dist == 0x00) {
 				dist = 0x01;
 			}
-			int intelligence = getIntelligence(Q67L[i]);
-			int skill = getSkillLevel(Q67L[i], 0x19);
+			int intelligence = getIntelligence(target_list[i]);
+			int skill = getSkillLevel(target_list[i], 0x19);
 			int priority = (intelligence + skill) / dist;
-			setItem(Q67K, priority, i);
+			setItem(target_scores, priority, i);
 		} else {
-			removeItem(Q67K, i);
-			removeItem(Q67L, i);
+			removeItem(target_scores, i);
+			removeItem(target_list, i);
 		}
 	}
 	obj tmp_obj_a;
@@ -108,52 +108,52 @@ function void select_and_pursue_target() {
 	obj tmp_obj_b;
 	int tmp_score_b;
 	int unused;
-	int count = numInList(Q67K);
+	int count = numInList(target_scores);
 	string count_str = count;
-	for (int outer; outer < numInList(Q67K); outer++) {
+	for (int outer; outer < numInList(target_scores); outer++) {
 		for (int inner = 0x00; inner < count; inner++) {
 			if (outer < inner) {
-				if ((Q67K[outer]) < (Q67K[inner])) {
-					if (isValid(Q67L[outer])) {
-						tmp_score_a = Q67K[outer];
-						tmp_obj_a = Q67L[outer];
-						tmp_score_b = Q67K[inner];
-						tmp_obj_b = Q67L[inner];
-						setItem(Q67K, tmp_score_b, outer);
-						setItem(Q67L, tmp_obj_b, outer);
-						setItem(Q67K, tmp_score_a, inner);
-						setItem(Q67L, tmp_obj_a, inner);
+				if ((target_scores[outer]) < (target_scores[inner])) {
+					if (isValid(target_list[outer])) {
+						tmp_score_a = target_scores[outer];
+						tmp_obj_a = target_list[outer];
+						tmp_score_b = target_scores[inner];
+						tmp_obj_b = target_list[inner];
+						setItem(target_scores, tmp_score_b, outer);
+						setItem(target_list, tmp_obj_b, outer);
+						setItem(target_scores, tmp_score_a, inner);
+						setItem(target_list, tmp_obj_a, inner);
 					}
 				}
-				if ((Q67K[outer]) == (Q67K[inner])) {
-					if (isValid(Q67L[outer])) {
-						loc loc_a = getLocation(Q67L[outer]);
-						loc loc_b = getLocation(Q67L[inner]);
+				if ((target_scores[outer]) == (target_scores[inner])) {
+					if (isValid(target_list[outer])) {
+						loc loc_a = getLocation(target_list[outer]);
+						loc loc_b = getLocation(target_list[inner]);
 						int dist_a = getDistance(self_loc, loc_a);
 						int dist_b = getDistance(self_loc, loc_b);
 						if (dist_a > dist_b) {
-							tmp_score_a = Q67K[outer];
-							tmp_obj_a = Q67L[outer];
-							tmp_score_b = Q67K[inner];
-							tmp_obj_b = Q67L[inner];
-							setItem(Q67K, tmp_score_b, outer);
-							setItem(Q67L, tmp_obj_b, outer);
-							setItem(Q67K, tmp_score_a, inner);
-							setItem(Q67L, tmp_obj_a, inner);
+							tmp_score_a = target_scores[outer];
+							tmp_obj_a = target_list[outer];
+							tmp_score_b = target_scores[inner];
+							tmp_obj_b = target_list[inner];
+							setItem(target_scores, tmp_score_b, outer);
+							setItem(target_list, tmp_obj_b, outer);
+							setItem(target_scores, tmp_score_a, inner);
+							setItem(target_list, tmp_obj_a, inner);
 						}
 					}
 				}
 			}
 		}
 	}
-	Q4G9 = numInList(Q67L);
-	obj best_target = Q67L[0x00];
+	prev_target_count = numInList(target_list);
+	obj best_target = target_list[0x00];
 	pursue_and_strike(best_target);
 	return();
 }
 
 function void pursue_and_strike(obj victim) {
-	loc self_loc = getLocation(Q67S);
+	loc self_loc = getLocation(self_obj);
 	loc there = getLocation(victim);
 	trackee = victim;
 	int dist = getDistanceInTiles(self_loc, there);
@@ -161,19 +161,19 @@ function void pursue_and_strike(obj victim) {
 		dist = 0x01;
 		strike_target(victim, 0x1E);
 	} else {
-		walkTo(Q67S, there, 0x0E);
-		shortcallback(Q67S, dist, 0x34);
+		walkTo(self_obj, there, 0x0E);
+		shortcallback(self_obj, dist, 0x34);
 	}
 	return();
 }
 
 function void strike_target(obj victim, int damage) {
-	loc self_loc = getLocation(Q67S);
+	loc self_loc = getLocation(self_obj);
 	sfx(self_loc, 0x28, 0x00);
 	if (!is_valid_spell_target(victim)) {
 		return();
 	}
-	doDamageType(Q67S, victim, damage, 0x02);
+	doDamageType(self_obj, victim, damage, 0x02);
 	int stat_delta = 0x00 - 0x0A;
 	int duration = 0xB4;
 	for (int s = 0x00; s < 0x03; s++) {
@@ -183,55 +183,55 @@ function void strike_target(obj victim, int damage) {
 }
 
 function void remove_dual_weapons() {
-	for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
-		int item_type_id = getObjType(Q67L[item_index]);
+	for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
+		int item_type_id = getObjType(target_list[item_index]);
 		if ((item_type_id == 0x0192) || (item_type_id == 0x0193)) {
-			removeItem(Q67L, item_index);
-			removeItem(Q67K, item_index);
+			removeItem(target_list, item_index);
+			removeItem(target_scores, item_index);
 		}
 	}
 	return();
 }
 
 trigger callback(0x34) {
-	loc Q4VS = getLocation(Q67S);
+	loc Q4VS = getLocation(self_obj);
 	loc there = getLocation(trackee);
 	int Q5R6 = getDistanceInTiles(Q4VS, there);
 	if (Q5R6 <= 0x01) {
 		strike_target(trackee, 0x0C);
 		select_and_pursue_target();
 	} else {
-		getMobsInRange(Q5CD, Q4VS, 0x06);
-		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
-			setItem(Q5CC, 0x01, Q5GY);
+		getMobsInRange(nearby_mobs, Q4VS, 0x06);
+		for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
+			setItem(nearby_scores, 0x01, Q5GY);
 		}
 		int Q68Q = 0x01;
 		remove_shields_by_type(Q68Q);
-		if (0x00 < numInList(Q5CD)) {
-			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
-				int Q4XM = getObjType(Q5CD[Q5CI]);
+		if (0x00 < numInList(nearby_mobs)) {
+			for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
+				int Q4XM = getObjType(nearby_mobs[Q5CI]);
 				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-					removeItem(Q5CD, Q5CI);
-					removeItem(Q5CC, Q5CI);
+					removeItem(nearby_mobs, Q5CI);
+					removeItem(nearby_scores, Q5CI);
 					return(0x00);
 				}
-				obj Q5C9 = Q5CD[Q5CI];
-				if (isInList(Q67L, Q5C9)) {
-					removeItem(Q5CD, Q5CI);
-					removeItem(Q5CC, Q5CI);
+				obj Q5C9 = nearby_mobs[Q5CI];
+				if (isInList(target_list, Q5C9)) {
+					removeItem(nearby_mobs, Q5CI);
+					removeItem(nearby_scores, Q5CI);
 				} else {
-					appendToList(Q67L, Q5C9);
-					appendToList(Q67K, 0x01);
+					appendToList(target_list, Q5C9);
+					appendToList(target_scores, 0x01);
 				}
 			}
 		}
-		if (Q4G9 == numInList(Q67L)) {
-			walkTo(Q67S, there, 0x0E);
-			shortcallback(Q67S, Q5R6, 0x34);
+		if (prev_target_count == numInList(target_list)) {
+			walkTo(self_obj, there, 0x0E);
+			shortcallback(self_obj, Q5R6, 0x34);
 			return(0x00);
 		}
-		if (numInList(Q67L) < 0x01) {
-			shortcallback(Q67S, Q5R6, 0x35);
+		if (numInList(target_list) < 0x01) {
+			shortcallback(self_obj, Q5R6, 0x35);
 			return(0x00);
 		}
 		select_and_pursue_target();
@@ -240,41 +240,41 @@ trigger callback(0x34) {
 }
 
 trigger callback(0x35) {
-	loc Q4VS = getLocation(Q67S);
-	getMobsInRange(Q5CD, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
-		setItem(Q5CC, 0x01, Q5GY);
+	loc Q4VS = getLocation(self_obj);
+	getMobsInRange(nearby_mobs, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
+		setItem(nearby_scores, 0x01, Q5GY);
 	}
 	int Q68Q = 0x01;
 	remove_shields_by_type(Q68Q);
-	if (0x00 < numInList(Q5CD)) {
-		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
-			int Q4XM = getObjType(Q5CD[Q5CI]);
+	if (0x00 < numInList(nearby_mobs)) {
+		for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
+			int Q4XM = getObjType(nearby_mobs[Q5CI]);
 			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-				removeItem(Q5CD, Q5CI);
-				removeItem(Q5CC, Q5CI);
+				removeItem(nearby_mobs, Q5CI);
+				removeItem(nearby_scores, Q5CI);
 				return(0x00);
 			}
-			obj Q5C9 = Q5CD[Q5CI];
-			if (isInList(Q67L, Q5C9)) {
-				removeItem(Q5CD, Q5CI);
-				removeItem(Q5CC, Q5CI);
+			obj Q5C9 = nearby_mobs[Q5CI];
+			if (isInList(target_list, Q5C9)) {
+				removeItem(nearby_mobs, Q5CI);
+				removeItem(nearby_scores, Q5CI);
 			} else {
-				appendToList(Q67L, Q5C9);
-				appendToList(Q67K, 0x01);
+				appendToList(target_list, Q5C9);
+				appendToList(target_scores, 0x01);
 			}
 		}
 		select_and_pursue_target();
 	} else {
-		callback(Q67S, 0x02, 0x35);
+		callback(self_obj, 0x02, 0x35);
 	}
 	return(0x00);
 }
 
 trigger enterrange(0x04) {
-	if (!(isInList(Q67L, target))) {
-		appendToList(Q67L, target);
-		appendToList(Q67K, 0x00);
+	if (!(isInList(target_list, target))) {
+		appendToList(target_list, target);
+		appendToList(target_scores, 0x00);
 	}
 	select_and_pursue_target();
 	return(0x01);
@@ -287,8 +287,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc Q4VS = getLocation(Q67S);
+	loc Q4VS = getLocation(self_obj);
 	sfx(Q4VS, 0x15, 0x00);
-	shortcallback(Q67S, 0x03, 0x2F);
+	shortcallback(self_obj, 0x03, 0x2F);
 	return(0x00);
 }

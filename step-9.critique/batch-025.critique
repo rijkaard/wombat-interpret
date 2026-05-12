@@ -1,0 +1,31 @@
+[
+  {
+    "script": "towncrier.m",
+    "commentary": "",
+    "renames": {
+      "towncrier.Q4F4": { "verdict": "accept" },
+      "towncrier.Q63X": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tracking.m",
+    "commentary": "",
+    "renames": {
+      "tracking.Q5FB": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "trap_statue.m",
+    "commentary": "",
+    "renames": {
+      "trap_statue.Q5W8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "trap_wall_face.m",
+    "commentary": "Q64Q is assigned once in enterrange but never read back; the callback uses getMobsInRange instead, making this member vestigial.",
+    "renames": {
+      "trap_wall_face.Q64Q": { "verdict": "suggest", "suggestion": "range_intruder", "reason": "'trigger_target' borrows the language keyword 'trigger', creating visual ambiguity; 'range_intruder' names the mob that entered range and armed the trap without that clash." }
+    }
+  }
+]

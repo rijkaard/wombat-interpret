@@ -1,6 +1,6 @@
 inherits globals;
 
-member obj Q66W;
+member obj weaver;
 
 trigger use {
 	if (isAtHome(this)) {
@@ -15,7 +15,7 @@ trigger use {
 		attachscript(this, "removeinuse");
 		callback(this, 0x1E, 0x1B);
 	}
-	Q66W = user;
+	weaver = user;
 	systemMessage(user, "Select a loom to use that on.");
 	targetObj(user, this);
 	if (hasObjVar(this, "inUse")) {
@@ -107,7 +107,7 @@ trigger targetobj {
 		if (Q53W > 0x1E) {
 			Q47R = "The bolt of cloth is almost finished.";
 		}
-		barkTo(Q550, Q66W, Q47R);
+		barkTo(Q550, weaver, Q47R);
 	}
 	int Q5KY = getQuantity(this);
 	int Q55P;

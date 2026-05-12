@@ -1,0 +1,43 @@
+[
+  {
+    "script": "flourmill.m",
+    "commentary": "",
+    "renames": {
+      "flourmill.Q66W": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "gasspurt.m",
+    "commentary": "",
+    "renames": {
+      "gasspurt.Q5FI": { "verdict": "accept" },
+      "gasspurt.Q4R7": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housestuff.m",
+    "commentary": "",
+    "renames": {
+      "housestuff.Q5NG": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "inscribe.m",
+    "commentary": "",
+    "renames": {
+      "inscribe.Q62D": { "verdict": "accept" },
+      "inscribe.Q56M": { "verdict": "accept" },
+      "inscribe.Q5U9": { "verdict": "accept" },
+      "inscribe.Q43Q": { "verdict": "accept" },
+      "inscribe.Q5V0": { "verdict": "accept" },
+      "inscribe.Q4PF": { "verdict": "accept" },
+      "inscribe.Q5QM": { "verdict": "accept" },
+      "inscribe.Q61M": { "verdict": "accept" },
+      "inscribe.Q4QW": { "verdict": "accept" },
+      "inscribe.Q4P4": { "verdict": "accept" },
+      "inscribe.Q5T7": { "verdict": "accept" },
+      "inscribe.Q5RM": { "verdict": "accept" },
+      "inscribe.Q4NI": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "script": "poisoned.m",
+    "commentary": "",
+    "renames": {
+      "poisoned.Q4R0": { "verdict": "accept" },
+      "poisoned.Q5JF": { "verdict": "accept" },
+      "poisoned.Q42Y": { "verdict": "accept" },
+      "poisoned.Q4FG": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "polychec.m",
+    "commentary": "",
+    "renames": {
+      "polychec.Q4MY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "polymrph.m",
+    "commentary": "Q59T holds a creature body-type integer (the new form), not a target object type — 'target_type' reads as the type of a target, not the new polymorph form.",
+    "renames": {
+      "polymrph.Q59T": { "verdict": "suggest", "suggestion": "new_body_type", "reason": "The value is the creature body-type integer to morph into, not a description of a target; 'target_type' implies an object classification rather than a new form ID." }
+    }
+  },
+  {
+    "script": "polymrphbase.m",
+    "commentary": "",
+    "renames": {
+      "polymrphbase.Q62D": { "verdict": "accept" }
+    }
+  }
+]

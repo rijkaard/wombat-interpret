@@ -1,0 +1,21 @@
+{
+  "flourmill.Q66W": "activating_user",
+  "gasspurt.Q5FI": "spawn_loc",
+  "gasspurt.Q4R7": "gas_effect",
+  "housestuff.Q5NG": "placement_z_offset",
+  "inscribe.Q62D": "caster",
+  "inscribe.Q56M": "scroll",
+  "inscribe.Q5U9": "source_book",
+  "inscribe.Q43Q": "inscribed_scroll",
+  "inscribe.Q5V0": "spellbook_contents",
+  "inscribe.Q4PF": "circle1_spells",
+  "inscribe.Q5QM": "circle2_spells",
+  "inscribe.Q61M": "circle3_spells",
+  "inscribe.Q4QW": "circle4_spells",
+  "inscribe.Q4P4": "circle5_spells",
+  "inscribe.Q5T7": "circle6_spells",
+  "inscribe.Q5RM": "circle7_spells",
+  "inscribe.Q4NI": "circle8_spells",
+  "jailcheck.Q5M6": "was_jailed",
+  "l1floortrigger.Q5DQ": "msg_args"
+}

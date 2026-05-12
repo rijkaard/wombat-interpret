@@ -1,0 +1,34 @@
+[
+  {
+    "script": "dye.m",
+    "commentary": "",
+    "renames": {
+      "dye.Q66O": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "earthqukbase.m",
+    "commentary": "",
+    "renames": {
+      "earthqukbase.Q488": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "ef_trig.m",
+    "commentary": "Q4W8 tracks whether the caster has already intersected the field to suppress repeated crime/message propagation; caster_hit captures this well enough.",
+    "renames": {
+      "ef_trig.Q4W8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "escort.m",
+    "commentary": "check_count is too generic for what is clearly an arrival-polling counter; suggest poll_count.",
+    "renames": {
+      "escort.Q65M": { "verdict": "accept" },
+      "escort.Q4O8": { "verdict": "accept" },
+      "escort.Q48N": { "verdict": "accept" },
+      "escort.Q4O7": { "verdict": "accept" },
+      "escort.Q4DE": { "verdict": "suggest", "suggestion": "poll_count", "reason": "The member counts periodic arrival-check cycles and is reset after 6 polls; poll_count is more precise than the generic check_count." }
+    }
+  }
+]

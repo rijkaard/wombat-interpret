@@ -32,13 +32,13 @@ trigger targetloc {
 	if (hasObjVar(this, "shipobj")) {
 		Q5AO = getObjVar(this, "shipobj");
 	}
-	Q5NG = 0x00 - 0x05;
+	placement_elev = 0x00 - 0x05;
 	int Q5NC = 0x00 - 0x01;
 	if (Q5AO != NULL()) {
-		Q5NC = canMultiExistAt(Q5AO, place, Q43W);
+		Q5NC = canMultiExistAt(Q5AO, place, multi_check_flags);
 	}
 	if (Q5NC <= 0x00) {
-		string Q58D = format_placement_error_message(Q5NG, "ship", "water");
+		string Q58D = format_placement_error_message(placement_elev, "ship", "water");
 		barkTo(user, user, Q58D);
 		return(0x01);
 	}

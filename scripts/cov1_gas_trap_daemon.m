@@ -2,13 +2,13 @@ inherits globals;
 
 member loc trapLocation;
 
-member loc Q5XX;
+member loc reset_loc;
 
-member list Q5DQ;
+member list empty_args;
 
 trigger creation {
 	trapLocation = 0x1539, 0x0759, 0x00;
-	Q5XX = 0x1533, 0x0753, 0x0D;
+	reset_loc = 0x1533, 0x0753, 0x0D;
 	return(0x00);
 }
 
@@ -106,7 +106,7 @@ trigger message("flipped") {
 		}
 	}
 	if ((hasObjVar(this, "covSwitchOneDown")) && (hasObjVar(this, "covSwitchThreeDown")) && (hasObjVar(this, "covSwitchFiveDown")) && (!hasObjVar(this, "covSwitchTwoDown")) && (!hasObjVar(this, "covSwitchFourDown"))) {
-		messageToRange(trapLocation, 0x0A, "cov_disarm", Q5DQ);
+		messageToRange(trapLocation, 0x0A, "cov_disarm", empty_args);
 		callback(this, 0x1E, 0x24);
 		setObjVar(this, "working", 0x01);
 	}
@@ -131,15 +131,15 @@ trigger callback(0x24) {
 		if (hasObjVar(this, "covSwitchFiveDown")) {
 			removeObjVar(this, "covSwitchFiveDown");
 		}
-		messageToRange(trapLocation, 0x0A, "cov_reload", Q5DQ);
-		messageToRange(Q5XX, 0x0A, "cov_reset", Q5DQ);
+		messageToRange(trapLocation, 0x0A, "cov_reload", empty_args);
+		messageToRange(reset_loc, 0x0A, "cov_reset", empty_args);
 	}
 	return(0x00);
 }
 
 trigger message("unconditionalDisarm") {
 	if (!hasObjVar(this, "working")) {
-		messageToRange(trapLocation, 0x0A, "cov_disarm", Q5DQ);
+		messageToRange(trapLocation, 0x0A, "cov_disarm", empty_args);
 		callback(this, 0x1E, 0x24);
 		setObjVar(this, "working", 0x01);
 	}

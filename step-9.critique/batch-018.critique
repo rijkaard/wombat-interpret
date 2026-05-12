@@ -1,0 +1,31 @@
+[
+  {
+    "script": "oracle.m",
+    "commentary": "Q4FN is the oracle response text held between two sequential textentry triggers; 'pending_text' is acceptable but slightly generic — it is specifically the message body text being staged before its keyword is entered.",
+    "renames": {
+      "oracle.Q4FN": { "verdict": "suggest", "suggestion": "pending_message_text", "reason": "The member holds the oracle response text (not any arbitrary text) while waiting for the keyword in the next textentry trigger, so a more specific name reduces ambiguity." }
+    }
+  },
+  {
+    "script": "orderchaos.m",
+    "commentary": "",
+    "renames": {
+      "orderchaos.Q5YH": { "verdict": "accept" },
+      "orderchaos.Q4YU": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "pet.m",
+    "commentary": "Q54C is a counter that accumulates hour-trigger firings and resets after 3, throttling the low-loyalty warning to every fourth hour; 'hour_tick' sounds like an event or flag rather than a throttle counter.",
+    "renames": {
+      "pet.Q54C": { "verdict": "suggest", "suggestion": "hour_tick_count", "reason": "The member counts elapsed hour ticks (0–3) to throttle low-loyalty barks to every fourth hour, so 'count' clarifies its role as an accumulator rather than a boolean or event." }
+    }
+  },
+  {
+    "script": "platemail.m",
+    "commentary": "Q4HY is always a dexterity modifier (stat index 1); 'stat_modifier' is not wrong but is generic given it exclusively targets one stat.",
+    "renames": {
+      "platemail.Q4HY": { "verdict": "suggest", "suggestion": "dex_modifier", "reason": "The member is always applied to stat 0x01 (dexterity) and is derived from plateMailCost, so naming it after the specific stat it modifies is more precise than the generic 'stat_modifier'." }
+    }
+  }
+]

@@ -1,10 +1,10 @@
 inherits spelskil;
 
-member int Q5X6;
+member int str_mod;
 
-member int Q4HZ;
+member int dex_mod;
 
-member int Q4YI;
+member int int_mod;
 
 trigger creation {
 	shortcallback(this, 0x01, 0x2F);
@@ -39,13 +39,13 @@ function int consume_charge() {
 }
 
 function void apply_stat_modifiers(obj it, int add) {
-	int str_mod = Q5X6;
-	int da = Q4HZ;
-	int int_mod = Q4YI;
+	int str_mod = str_mod;
+	int da = dex_mod;
+	int int_mod = int_mod;
 	if (!add) {
-		str_mod = 0x00 - Q5X6;
-		da = 0x00 - Q4HZ;
-		int_mod = 0x00 - Q4YI;
+		str_mod = 0x00 - str_mod;
+		da = 0x00 - dex_mod;
+		int_mod = 0x00 - int_mod;
 	}
 	modify_character_stat(it, 0x00, str_mod);
 	modify_character_stat(it, 0x01, da);

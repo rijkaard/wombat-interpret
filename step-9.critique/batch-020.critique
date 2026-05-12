@@ -1,0 +1,22 @@
+[
+  {
+    "script": "potion.m",
+    "commentary": "Q5VX is passed as the stat_type argument to apply_stat_effect_if_absent and get_stat_effect_sfx_id; the inherited spelskil functions that receive it switch on 0/1/2 for STR/DEX/INT, making 'stat_type' the precise name already used in those bodies.",
+    "renames": {
+      "potion.Q5VX": {
+        "verdict": "suggest",
+        "suggestion": "stat_type",
+        "reason": "'effect_type' is too broad; the member selects which stat (STR/DEX/INT) is modified, matching the name 'stat_type' used throughout the inherited spelskil functions that consume it."
+      }
+    }
+  },
+  {
+    "script": "recallbase.m",
+    "commentary": "",
+    "renames": {
+      "recallbase.Q5G6": {
+        "verdict": "accept"
+      }
+    }
+  }
+]

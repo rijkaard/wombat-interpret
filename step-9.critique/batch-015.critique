@@ -1,0 +1,47 @@
+[
+  {
+    "script": "mageclue.m",
+    "commentary": "Most names are fine, but marker_first/marker_second conflict with the existing 'marker' member (the altar object); the Q46H/Q46I objects are visual beacon effects placed at the two clue locations, not markers in the same sense.",
+    "renames": {
+      "mageclue.Q4VK": { "verdict": "accept" },
+      "mageclue.Q4VL": { "verdict": "accept" },
+      "mageclue.Q453": { "verdict": "accept" },
+      "mageclue.Q5YF": { "verdict": "accept" },
+      "mageclue.Q5YG": { "verdict": "accept" },
+      "mageclue.Q46H": { "verdict": "suggest", "suggestion": "beacon_first", "reason": "The script already has a 'marker' member (the altar); these are temporary visual beacon objects (type 0x1EEC) placed at the clue locations, so a distinct name avoids confusion." },
+      "mageclue.Q46I": { "verdict": "suggest", "suggestion": "beacon_second", "reason": "Same conflict as Q46H — using 'marker' terminology alongside the existing 'marker' member is misleading." },
+      "mageclue.Q4XY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magehat.m",
+    "commentary": "",
+    "renames": {
+      "magehat.Q4N4": { "verdict": "accept" },
+      "magehat.Q66A": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magepuzzle.m",
+    "commentary": "",
+    "renames": {
+      "magepuzzle.Q5JJ": { "verdict": "accept" },
+      "magepuzzle.Q5JK": { "verdict": "accept" },
+      "magepuzzle.Q5HH": { "verdict": "accept" },
+      "magepuzzle.Q5HI": { "verdict": "accept" },
+      "magepuzzle.Q5HJ": { "verdict": "accept" },
+      "magepuzzle.Q5HK": { "verdict": "accept" },
+      "magepuzzle.Q4WE": { "verdict": "accept" },
+      "magepuzzle.Q4WF": { "verdict": "accept" },
+      "magepuzzle.Q4WG": { "verdict": "accept" },
+      "magepuzzle.Q4WH": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magicitem.m",
+    "commentary": "",
+    "renames": {
+      "magicitem.Q5HU": { "verdict": "accept" }
+    }
+  }
+]

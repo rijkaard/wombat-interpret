@@ -1,0 +1,17 @@
+{
+  "defbonus4.Q4H7": "armor_base",
+  "defbonus5.Q4H7": "armor_base",
+  "des1_ankh_user.Q5MZ": "creation_hour",
+  "des1_ankh_user.Q5MY": "creation_day",
+  "dragonai.Q494": "special_attack_active",
+  "dragonai.Q4DJ": "melee_mode",
+  "dragonai.Q49P": "special_attack_ready",
+  "dragonai.Q421": "action_delay_min",
+  "dragonai.Q420": "action_delay_max",
+  "dragonai.Q57H": "pending_damage",
+  "dragonai.Q57M": "effect_target",
+  "dramaticentrance.Q62D": "activating_user",
+  "duperfind.Q5AC": "gold_total",
+  "duperfind.Q5AM": "reagent_total",
+  "duperfind.Q5AE": "item_total"
+}

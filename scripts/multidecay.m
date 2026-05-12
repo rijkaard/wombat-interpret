@@ -1,6 +1,6 @@
 inherits multistuff;
 
-member int Q4H2;
+member int decay_count;
 
 trigger decay {
 	obj Q5AK = getMultiSlaveId(this);

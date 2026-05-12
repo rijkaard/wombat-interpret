@@ -16,10 +16,10 @@ function obj place_house_from_deed(obj Q4H5, obj user, loc place) {
 		house_type = getobjvar_int(deed, "myhousetype");
 	}
 	loc adjusted_loc = adjust_placement_loc(house_type, place);
-	Q5NG = (0x00 - 0x07);
+	placement_z_offset = (0x00 - 0x07);
 	obj house = place_house(house_type, adjusted_loc);
 	if (house == NULL()) {
-		string error_msg = format_placement_error_message(Q5NG, "house", "valid terrain");
+		string error_msg = format_placement_error_message(placement_z_offset, "house", "valid terrain");
 		barkTo(user, user, error_msg);
 		return(house);
 	}

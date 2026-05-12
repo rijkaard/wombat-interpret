@@ -1,6 +1,6 @@
 inherits spelskil;
 
-member loc Q4E1;
+member loc summon_loc;
 
 function int summon_energy_vortex(obj user, loc place) {
 	int success = 0x00;
@@ -11,17 +11,17 @@ function int summon_energy_vortex(obj user, loc place) {
 	getObjectsAt(objects_at_target, place);
 	if (numInList(objects_at_target) == 0x00) {
 		if (!getCompileFlag(0x01)) {
-			report_crime_at_location(user, Q4E1, 0x02, 0x00);
+			report_crime_at_location(user, summon_loc, 0x02, 0x00);
 		}
-		Q4E1 = place;
-		obj vortex = createGlobalNPCAt(0x023D, Q4E1, 0x00);
+		summon_loc = place;
+		obj vortex = createGlobalNPCAt(0x023D, summon_loc, 0x00);
 		if (vortex != NULL()) {
 			success = 0x01;
 			copyControllerInfo(vortex, user);
 			attachScript(vortex, "vortexai");
 			attachScript(vortex, "destcrea");
 			setObjVar(vortex, "summonDifficulty", 0x0320);
-			sfx(Q4E1, 0x0212, 0x00);
+			sfx(summon_loc, 0x0212, 0x00);
 			callback(vortex, 0x5A, 0x08);
 			int state_result = doNPCHandleStates(vortex);
 		}

@@ -1,0 +1,66 @@
+Changed renames: 29 of 271 total
+
+"addobjvarobj.Q5F6"          "pending_obj" → "item_to_add"  // The member holds the first targeted object specifically so it can be added to a second target; 'item_to_add' is more precise than the generic 'pending_obj'.
+"alchemy.Q4R3"               "grind_step" → "grind_count"  // The member is incremented each callback tick and compared to a target count (3), so 'grind_count' is more idiomatic than 'grind_step'.
+"blacksmith.Q5NZ"            "recipe_index_list" → "recipe_indices"  // The member is a list of integer indices into the recipe array, not a list of lists; dropping '_list' suffix matches the concise style used for other list locals in the file and avoids redundancy.
+"bountymasterboard.Q48J"     "board_list" → "registered_board_list"  // The list holds boards registered via the registerBoard message, so the name should reflect that it is specifically registered boards rather than a generic board collection.
+"butte.Q57G"                 "weapon_sfx" → "miss_sfx"  // This value is substituted for Q4WC only on a miss; calling it 'weapon_sfx' obscures that it is the miss-sound, not a general weapon sound effect.
+"cov1_gas_trap_daemon.Q5DQ"  "msg_args" → "empty_args"  // The list is never populated in the script and is always passed empty to messageToRange; msg_args implies substantive content that isn't there.
+"darttrap.Q68C"              "east_target_loc" → "east_target"  // The loc type already conveys 'location'; dropping the redundant suffix keeps it concise and consistent with south_target.
+"darttrap.Q5DE"              "south_target_loc" → "south_target"  // Parallel to east_target; dropping '_loc' removes the redundancy since the member is already typed as loc.
+"defbonus1.Q4H7"             "bonus_pct" → "armor_bonus_scaled"  // The value is divided by 10, not 100, so 'pct' is misleading; 'scaled' accurately signals the fixed-point encoding.
+"defbonus2.Q4H7"             "bonus_pct" → "armor_bonus_scaled"  // The value is divided by 10, not 100, so 'pct' is misleading; 'scaled' accurately signals the fixed-point encoding and is consistent with defbonus1.
+"defbonus3.Q4H7"             "bonus_pct" → "armor_bonus_scaled"  // Same fixed-point pattern as sibling scripts; 'pct' implies division by 100, but the value is divided by 10.
+"defbonus4.Q4H7"             "armor_base" → "armor_bonus_scaled"  // armor_base implies a starting AC value, but this is an additive bonus stored at 10x scale; matches the corrected name used across the defbonus series.
+"defbonus5.Q4H7"             "armor_base" → "armor_bonus_scaled"  // armor_base implies a starting AC value, but this is an additive bonus stored at 10x scale; matches the corrected name used across the defbonus series.
+"dragonai.Q57M"              "effect_target" → "melee_trig_target"  // Q57M is only used in the melee branch of callback(0x2F) as the object passed to scriptTrig, so a name that signals both its melee context and trigger role is clearer than the generic effect_target.
+"escort.Q4DE"                "check_count" → "poll_count"  // The member counts periodic arrival-check cycles and is reset after 6 polls; poll_count is more precise than the generic check_count.
+"mageclue.Q46H"              "marker_first" → "beacon_first"  // The script already has a 'marker' member (the altar); these are temporary visual beacon objects (type 0x1EEC) placed at the clue locations, so a distinct name avoids confusion.
+"mageclue.Q46I"              "marker_second" → "beacon_second"  // Same conflict as Q46H — using 'marker' terminology alongside the existing 'marker' member is misleading.
+"mapmaking.Q60G"             "map_obj" → "target_map"  // The member holds the specific map item the user targeted for drawing, not just any map object, so target_map better captures its role.
+"meteorbase.Q5HT"            "target_list" → "meteor_targets"  // The list is specific to the deferred meteor swarm hit targets queued for callback damage, so a more qualified name avoids confusion with generic target lists.
+"mindblstbase.Q57H"          "damage" → "pending_damage"  // As a member that carries the damage value across the callback boundary, 'pending_damage' communicates the deferred nature better than the bare 'damage'.
+"oracle.Q4FN"                "pending_text" → "pending_message_text"  // The member holds the oracle response text (not any arbitrary text) while waiting for the keyword in the next textentry trigger, so a more specific name reduces ambiguity.
+"pet.Q54C"                   "hour_tick" → "hour_tick_count"  // The member counts elapsed hour ticks (0–3) to throttle low-loyalty barks to every fourth hour, so 'count' clarifies its role as an accumulator rather than a boolean or event.
+"platemail.Q4HY"             "stat_modifier" → "dex_modifier"  // The member is always applied to stat 0x01 (dexterity) and is derived from plateMailCost, so naming it after the specific stat it modifies is more precise than the generic 'stat_modifier'.
+"polymrph.Q59T"              "target_type" → "new_body_type"  // The value is the creature body-type integer to morph into, not a description of a target; 'target_type' implies an object classification rather than a new form ID.
+"potion.Q5VX"                "effect_type" → "stat_type"  // 'effect_type' is too broad; the member selects which stat (STR/DEX/INT) is modified, matching the name 'stat_type' used throughout the inherited spelskil functions that consume it.
+"shipstuff.Q43W"             "move_check_flags" → "multi_check_flags"  // The value 0x03 is passed to moveMultiCheck, recycleMultiCheck, recycleMultiCheckRotate, and makeMultiInstCheck alike, so move_check_flags understates its scope.
+"shipstuff.Q5NG"             "multi_elev_result" → "placement_elev"  // The variable is the elevation out-param passed by reference to makeMultiInstCheck and pre-initialized to error sentinel values (-6, -9), not a generic multi result.
+"shipstuff.Q65T"             "did_map_switch" → "did_normal_move"  // Q65T is set to 1 in the isInMap branch (the regular move path), not in the map-switch path, so did_map_switch inverts the actual semantics.
+"trap_wall_face.Q64Q"        "trigger_target" → "range_intruder"  // 'trigger_target' borrows the language keyword 'trigger', creating visual ambiguity; 'range_intruder' names the mob that entered range and armed the trap without that clash.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bountymasterboard.m: board_list could be more precisely named registered_board_list, but is acceptable as-is.
+  butte.m: Q57G is used as the weapon-fire sound that plays on a miss, not on impact — 'weapon_sfx' is ambiguous; also note that Q46V is incremented by both the middle-ring and inner-ring cases (inner ring never increments Q46U), so the hit-count names reflect design intent rather than actual code behaviour, which is acceptable.
+  carpentry.m: All proposed names are accurate; Q694 could be slightly clearer but 'wood_qty' is concise and sufficient.
+  chainltgbase.m: Q5NQ is initialised to zero and never incremented in the visible code, so 'strike_count' reflects apparent intent rather than observed use — the name is still the best available reading.
+  cityguard.m: Q57A is declared as a member int but never referenced anywhere in the script body; guard_state is plausible for a guard NPC but cannot be verified from usage evidence.
+  cov1_gas_trap_daemon.m: Q5DQ is a member list that is never populated anywhere in the script; it is always passed empty as the args parameter to messageToRange calls.
+  cov3_spike_slave.m: Q468 is declared as a member but never read or written in the slave's own triggers; the name is fine if kept for symmetry with the master.
+  darttrap.m: Q5XS is set in the activate trigger but never subsequently read, so 'activated' names an effectively write-only flag; the name is still accurate.
+  dec_orbmaster.m: The orb accumulates spoken phrases from nearby players and barks them randomly; the list is a rolling buffer of recent speech.
+  defbonus1.m: The stored value (50) is divided by 10 before use, making it a fixed-point tenth-unit rather than a true percentage; the name bonus_pct implies division by 100.
+  defbonus2.m: bonus_pct carries the same misleading 'pct' suffix already corrected for defbonus1; all siblings in this series use the identical fixed-point scaling pattern.
+  defbonus4.m: armor_base is semantically wrong here and inconsistent with the sibling defbonus naming series.
+  dragonai.m: Q421/Q420 naming is inverted in mnemonic order relative to declaration order but correct semantically; Q57M is never assigned in the shown source, making effect_target hard to verify, but it is not wrong.
+  ef_trig.m: Q4W8 tracks whether the caster has already intersected the field to suppress repeated crime/message propagation; caster_hit captures this well enough.
+  escort.m: check_count is too generic for what is clearly an arrival-polling counter; suggest poll_count.
+  flamstrkbase.m: Same member layout as fireballbase.m; names are consistent and correct across both scripts.
+  mageclue.m: Most names are fine, but marker_first/marker_second conflict with the existing 'marker' member (the altar object); the Q46H/Q46I objects are visual beacon effects placed at the two clue locations, not markers in the same sense.
+  mapmaking.m: Q60G holds the user-targeted map object across triggers; 'map_obj' is accurate but 'target_map' is more precise given the script context.
+  meteorbase.m: Q57L shadows the local name 'caster' used throughout the inherited spelskil functions; as a member it is unambiguous but worth noting the overlap.
+  mindblstbase.m: Q57H stores the computed damage value between the trigger and its callback; naming a member simply 'damage' is too generic for a persistent cross-callback slot.
+  multidecay.m: Q4H2 is declared but not referenced in the visible source; 'decay_count' is an accurate name for a decay-tracking member, though it shadows same-named locals in the inherited multistuff functions — acceptable given different scope.
+  oracle.m: Q4FN is the oracle response text held between two sequential textentry triggers; 'pending_text' is acceptable but slightly generic — it is specifically the message body text being staged before its keyword is entered.
+  pet.m: Q54C is a counter that accumulates hour-trigger firings and resets after 3, throttling the low-loyalty warning to every fourth hour; 'hour_tick' sounds like an event or flag rather than a throttle counter.
+  platemail.m: Q4HY is always a dexterity modifier (stat index 1); 'stat_modifier' is not wrong but is generic given it exclusively targets one stat.
+  polymrph.m: Q59T holds a creature body-type integer (the new form), not a target object type — 'target_type' reads as the type of a target, not the new polymorph form.
+  potion.m: Q5VX is passed as the stat_type argument to apply_stat_effect_if_absent and get_stat_effect_sfx_id; the inherited spelskil functions that receive it switch on 0/1/2 for STR/DEX/INT, making 'stat_type' the precise name already used in those bodies.
+  sha_gas_switch_one.m: Q5DQ is also passed as the objvar sentinel value to setObjVar, not only as message args, but msg_args remains the dominant and accurate use.
+  shipstuff.m: Q43W is passed to move, recycle, rotate, and make multi-check calls — not exclusively move operations; Q5NG is the elevation out-param to makeMultiInstCheck pre-seeded with error codes, not a general result; Q65T is set in the non-map-switch branch of move_ship_or_map_switch, so did_map_switch is backwards.
+  spellai.m: The member naming is coherent and well-grounded in the code; the four HP-threshold members form a consistent set, and the mana/level/damage tracking members all match their assigned values.
+  spiketrap.m: All four members map cleanly to their assigned values; east_hit_loc and south_hit_loc correctly reflect the directional offset computed at creation.
+  trap_wall_face.m: Q64Q is assigned once in enterrange but never read back; the callback uses getMobsInRange instead, making this member vestigial.

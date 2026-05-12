@@ -1,0 +1,42 @@
+[
+  {
+    "script": "tailorbase.m",
+    "commentary": "",
+    "renames": {
+      "tailorbase.Q4H8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tame.m",
+    "commentary": "",
+    "renames": {
+      "tame.Q487": { "verdict": "accept" },
+      "tame.Q5YI": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "telecheck.m",
+    "commentary": "",
+    "renames": {
+      "telecheck.Q68D": { "verdict": "accept" },
+      "telecheck.Q4VQ": { "verdict": "accept" },
+      "telecheck.Q58C": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tinker.m",
+    "commentary": "",
+    "renames": {
+      "tinker.Q62D": { "verdict": "accept" },
+      "tinker.Q5UC": { "verdict": "accept" },
+      "tinker.Q65Q": { "verdict": "accept" },
+      "tinker.Q5C5": { "verdict": "accept" },
+      "tinker.Q55M": { "verdict": "accept" },
+      "tinker.Q55S": { "verdict": "accept" },
+      "tinker.Q55O": { "verdict": "accept" },
+      "tinker.Q512": { "verdict": "accept" },
+      "tinker.Q4YZ": { "verdict": "accept" },
+      "tinker.Q68R": { "verdict": "accept" }
+    }
+  }
+]

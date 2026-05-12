@@ -1,17 +1,17 @@
 inherits globals;
 
-member int Q5MZ;
+member int creation_hour;
 
-member int Q5MY;
+member int creation_day;
 
 trigger creation {
-	Q5MZ = getHour();
-	Q5MY = getDay();
+	creation_hour = getHour();
+	creation_day = getDay();
 	return(0x00);
 }
 
 trigger time("hour:**") {
-	if ((getDay() != Q5MY) && (getHour() == Q5MZ) && (hasObjVar(this, "usedDespiseLevelOneAnkh"))) {
+	if ((getDay() != creation_day) && (getHour() == creation_hour) && (hasObjVar(this, "usedDespiseLevelOneAnkh"))) {
 		int Q4VO = getObjVar(this, "usedDespiseLevelOneAnkh");
 		if (Q4VO == 0x04) {
 			setCurHP(this, getMaxHP(this));

@@ -1,13 +1,13 @@
 inherits spelskil;
 
-member int Q4HY;
+member int dex_modifier;
 
 function void initialize_plate_mail_cost() {
 	if (!hasObjVar(this, "plateMailCost")) {
-		Q4HY = (0x00 - 0x05);
+		dex_modifier = (0x00 - 0x05);
 	} else {
-		Q4HY = getObjVar(this, "plateMailCost");
-		Q4HY = (0x00 - Q4HY);
+		dex_modifier = getObjVar(this, "plateMailCost");
+		dex_modifier = (0x00 - dex_modifier);
 	}
 	if (hasObjVar(this, "pmf")) {
 		removeObjVar(this, "pmf");
@@ -26,12 +26,12 @@ trigger objectloaded {
 }
 
 trigger equip {
-	modify_character_stat(equippedon, 0x01, Q4HY);
+	modify_character_stat(equippedon, 0x01, dex_modifier);
 	return(0x01);
 }
 
 trigger unequip {
-	int Q463 = 0x00 - Q4HY;
+	int Q463 = 0x00 - dex_modifier;
 	modify_character_stat(unequippedfrom, 0x01, Q463);
 	return(0x01);
 }

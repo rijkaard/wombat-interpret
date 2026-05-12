@@ -1,0 +1,11 @@
+{
+  "poisoned.Q4R0": "callback_delay",
+  "poisoned.Q5JF": "ticks_remaining",
+  "poisoned.Q42Y": "damage_per_tick",
+  "poisoned.Q4FG": "current_hp",
+  "polychec.Q4MY": "restore_done",
+  "polymrph.Q59T": "target_type",
+  "polymrphbase.Q62D": "target",
+  "potion.Q5VX": "effect_type",
+  "recallbase.Q5G6": "origin_loc"
+}

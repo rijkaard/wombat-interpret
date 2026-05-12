@@ -1,40 +1,40 @@
 inherits sndfx;
 
-member int Q5XS;
+member int is_active;
 
-member int Q5OF;
+member int obj_type;
 
-member loc Q68C;
+member loc blade_east_loc;
 
-member loc Q5DE;
+member loc blade_south_loc;
 
 trigger creation {
 	setObjVar(this, "isTrapped", 0x01);
 	loc Q4VS = getLocation(this);
 	int x = getX(Q4VS);
 	int y = getY(Q4VS);
-	Q5OF = getObjType(this);
-	switch(Q5OF) {
+	obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1116
-		Q68C = Q4VS;
-		setX(Q68C, getX(Q4VS) + 0x01);
-		x = getX(Q68C);
-		y = getY(Q68C);
+		blade_east_loc = Q4VS;
+		setX(blade_east_loc, getX(Q4VS) + 0x01);
+		x = getX(blade_east_loc);
+		y = getY(blade_east_loc);
 		break;
 	case 0x1103
-		Q5DE = Q4VS;
-		setY(Q5DE, getY(Q4VS) + 0x01);
+		blade_south_loc = Q4VS;
+		setY(blade_south_loc, getY(Q4VS) + 0x01);
 		break;
 	}
 	return(0x00);
 }
 
 trigger message("activate") {
-	Q5OF = getObjType(this);
+	obj_type = getObjType(this);
 	loc Q4VS = getLocation(this);
-	Q5XS = 0x01;
+	is_active = 0x01;
 	if (hasObjVar(this, "disarmed")) {
-		switch(Q5OF) {
+		switch(obj_type) {
 		case 0x1117
 			setType(this, 0x1116);
 			break;
@@ -52,7 +52,7 @@ trigger message("activate") {
 		}
 		callback(this, 0x64, 0x2F);
 	} else {
-		switch(Q5OF) {
+		switch(obj_type) {
 		case 0x1103
 			doLocAnimation(Q4VS, 0x1104, 0x03, 0x06, 0x00, 0x00);
 			break;
@@ -75,10 +75,10 @@ trigger message("activate") {
 }
 
 trigger message("deactivate") {
-	Q5OF = getObjType(this);
+	obj_type = getObjType(this);
 	loc Q4VS = getLocation(this);
-	Q5XS = 0x00;
-	switch(Q5OF) {
+	is_active = 0x00;
+	switch(obj_type) {
 	case 0x1107
 		setType(this, 0x1103);
 		doLocAnimation(Q4VS, 0x1106, 0x03, 0x05, 0x00, 0x00);
@@ -104,14 +104,14 @@ trigger message("deactivate") {
 trigger enterrange(0x01) {
 	list Q67M;
 	int i;
-	Q5OF = getObjType(this);
+	obj_type = getObjType(this);
 	loc Q4VS = getLocation(this);
 	if (hasObjVar(this, "disarmed")) {
 		callback(this, 0x64, 0x2F);
 	} else {
-		switch(Q5OF) {
+		switch(obj_type) {
 		case 0x1116
-			getMobsAt(Q67M, Q68C);
+			getMobsAt(Q67M, blade_east_loc);
 			int Q5E1 = numInList(Q67M);
 			if (numInList(Q67M) > 0x00) {
 				setType(this, 0x1117);
@@ -123,7 +123,7 @@ trigger enterrange(0x01) {
 			}
 			break;
 		case 0x1103
-			getMobsAt(Q67M, Q5DE);
+			getMobsAt(Q67M, blade_south_loc);
 			if (numInList(Q67M) > 0x00) {
 				setType(this, 0x1102);
 				for (i = 0x00; i < numInList(Q67M); i++) {
@@ -147,7 +147,7 @@ trigger enterrange(0x01) {
 trigger enterrange(0x00) {
 	loc Q4VS = getLocation(this);
 	if (!hasObjVar(this, "disarmed")) {
-		switch(Q5OF) {
+		switch(obj_type) {
 		case 0x1116
 			break;
 		case 0x1103
@@ -174,8 +174,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x23) {
-	Q5OF = getObjType(this);
-	switch(Q5OF) {
+	obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1103
 		setType(this, 0x1107);
 		break;
@@ -198,7 +198,7 @@ trigger callback(0x23) {
 trigger callback(0x24) {
 	loc Q4VS = getLocation(this);
 	list Q67G;
-	switch(Q5OF) {
+	switch(obj_type) {
 	case 0x1117
 		getMobsAt(Q67G, Q4VS);
 		break;
@@ -223,7 +223,7 @@ trigger callback(0x24) {
 		shortcallback(this, 0x02, 0x24);
 		return(0x00);
 	}
-	if ((Q5XS == 0x00) || (numInList(Q67G) == 0x00)) {
+	if ((is_active == 0x00) || (numInList(Q67G) == 0x00)) {
 		list args;
 		message(this, "deactivate", args);
 		return(0x00);

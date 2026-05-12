@@ -1,24 +1,24 @@
 inherits sndfx;
 
-member loc Q4VK;
+member loc loc_first;
 
-member loc Q4VL;
+member loc loc_second;
 
-member int Q453;
+member int sequence_step;
 
 member obj marker;
 
 member obj subject;
 
-member obj Q5YF;
+member obj speaker_first;
 
-member obj Q5YG;
+member obj speaker_second;
 
-member obj Q46H;
+member obj beacon_first;
 
-member obj Q46I;
+member obj beacon_second;
 
-member int Q4XY;
+member int sequence_active;
 
 forward void start_sequence();
 
@@ -33,37 +33,37 @@ trigger message("activate") {
 }
 
 trigger callback(0x2F) {
-	if (isValid(Q46H)) {
-		deleteObject(Q46H);
+	if (isValid(beacon_first)) {
+		deleteObject(beacon_first);
 	}
-	switch(Q453) {
+	switch(sequence_step) {
 	case 0x01
-		Q46H = createGlobalObjectAt(0x1EEC, Q4VK);
+		beacon_first = createGlobalObjectAt(0x1EEC, loc_first);
 		shortcallback(marker, 0x02, 0x2F);
-		Q453 = 0x02;
+		sequence_step = 0x02;
 		break;
 	case 0x02
-		Q5YF = createGlobalObjectAt(0x1EF3, Q4VK);
-		barkToHued(Q5YF, subject, 0x22, "Start as the sun and move with time. Consider A FEW before the elements are placed, for a lack of order can bring Relvinian's bane.");
-		Q453 = 0x03;
+		speaker_first = createGlobalObjectAt(0x1EF3, loc_first);
+		barkToHued(speaker_first, subject, 0x22, "Start as the sun and move with time. Consider A FEW before the elements are placed, for a lack of order can bring Relvinian's bane.");
+		sequence_step = 0x03;
 		callback(marker, 0x09, 0x2F);
 		break;
 	case 0x03
-		deleteObject(Q5YF);
-		Q46I = createGlobalObjectAt(0x1EEC, Q4VL);
-		Q453 = 0x04;
+		deleteObject(speaker_first);
+		beacon_second = createGlobalObjectAt(0x1EEC, loc_second);
+		sequence_step = 0x04;
 		shortcallback(marker, 0x02, 0x2F);
 		break;
 	case 0x04
-		deleteObject(Q46I);
-		Q5YG = createGlobalObjectAt(0x1EF3, Q4VL);
-		barkToHued(Q5YG, subject, 0x22, "Once thy decision has been made, proceed to the altar and between the flames pronounce the Master's name.");
-		Q453 = 0x05;
+		deleteObject(beacon_second);
+		speaker_second = createGlobalObjectAt(0x1EF3, loc_second);
+		barkToHued(speaker_second, subject, 0x22, "Once thy decision has been made, proceed to the altar and between the flames pronounce the Master's name.");
+		sequence_step = 0x05;
 		callback(marker, 0x09, 0x2F);
 		break;
 	case 0x05
-		deleteObject(Q5YG);
-		Q4XY = 0x00;
+		deleteObject(speaker_second);
+		sequence_active = 0x00;
 		break;
 	default
 		break;
@@ -72,11 +72,11 @@ trigger callback(0x2F) {
 }
 
 function void start_sequence() {
-	Q4VK = 0x0469, 0x08B7, 0x1E;
-	Q4VL = 0x0469, 0x08B5, 0x1E;
-	Q453 = 0x01;
-	if (Q4XY == 0x00) {
-		Q4XY = 0x01;
+	loc_first = 0x0469, 0x08B7, 0x1E;
+	loc_second = 0x0469, 0x08B5, 0x1E;
+	sequence_step = 0x01;
+	if (sequence_active == 0x00) {
+		sequence_active = 0x01;
 		shortcallback(marker, 0x01, 0x2F);
 	}
 	return();

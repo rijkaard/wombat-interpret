@@ -1,10 +1,10 @@
 inherits globals;
 
-member int Q468;
+member int phase;
 
 trigger creation {
 	setType(this, 0x01);
-	Q468 = 0x01;
+	phase = 0x01;
 	callback(this, 0x01, 0x24);
 	return(0x00);
 }
@@ -28,19 +28,19 @@ trigger callback(0x24) {
 	list Q5DQ;
 	loc Q5V2 = 0x15C3, 0x0754, 0x07;
 	loc Q5V1 = 0x15BF, 0x0754, 0x07;
-	if (Q468 == 0x01) {
+	if (phase == 0x01) {
 		messageToRange(getLocation(this), 0x02, "doAnimation", Q5DQ);
 	}
-	if (Q468 == 0x02) {
+	if (phase == 0x02) {
 		messageToRange(Q5V2, 0x02, "doAnimation", Q5DQ);
 	}
-	if (Q468 == 0x03) {
+	if (phase == 0x03) {
 		messageToRange(Q5V1, 0x02, "doAnimation", Q5DQ);
 	}
-	if (Q468 == 0x04) {
-		Q468 = 0x01;
+	if (phase == 0x04) {
+		phase = 0x01;
 	} else {
-		Q468 = Q468 + 0x01;
+		phase = phase + 0x01;
 	}
 	callback(this, 0x01, 0x24);
 	return(0x00);

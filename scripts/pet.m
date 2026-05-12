@@ -78,7 +78,7 @@ forward void disable_pet_behaviors(obj );
 
 forward int has_matching_resource(obj , obj );
 
-member int Q54C;
+member int hour_tick_count;
 
 function void play_special_attack_animation() {
 	if (getObjType(this) < 0xC8) {
@@ -1161,11 +1161,11 @@ trigger give {
 
 trigger time("hour:**") {
 	string Q60K;
-	if (Q54C < 0x03) {
-		Q54C++;
+	if (hour_tick_count < 0x03) {
+		hour_tick_count++;
 		return(0x01);
 	}
-	Q54C = 0x00;
+	hour_tick_count = 0x00;
 	if (hasObjVar(this, "isInStables")) {
 		return(0x01);
 	}

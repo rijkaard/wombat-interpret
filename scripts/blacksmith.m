@@ -6,9 +6,9 @@ forward void cleanup();
 
 forward void craft_item();
 
-member obj Q62D;
+member obj crafter;
 
-member list Q5NZ;
+member list recipe_indices;
 
 function void collect_metals_from_container(list metal, obj Q57Q) {
 	clearList(metal);
@@ -32,7 +32,7 @@ function int count_metal(obj Q57Q) {
 	return(total);
 }
 
-function void transfer_metal_to_item(obj Q4F0, obj Q62D, int Q571) {
+function void transfer_metal_to_item(obj Q4F0, obj crafter, int Q571) {
 	int total;
 	list metal;
 	clearList(metal);
@@ -72,8 +72,8 @@ function int check_material_requirements(int Q5NY, int metal, int Q55Z) {
 function void open_crafting_menu(obj user, string Q636) {
 	list recipe_list;
 	clearList(recipe_list);
-	for (int i = 0x00; i < numInList(Q5NZ); i++) {
-		int recipe_index = Q5NZ[i];
+	for (int i = 0x00; i < numInList(recipe_indices); i++) {
+		int recipe_index = recipe_indices[i];
 		append(recipe_list, getArrayIntElem(0x00, 0x00, recipe_index));
 		append(recipe_list, getArrayIntElem(0x00, 0x01, recipe_index));
 		append(recipe_list, getArrayStrElem(0x00, 0x02, recipe_index));
@@ -87,12 +87,12 @@ function int Q4DY(int metal, int Q55Z, int Q5VT, int Q5VN) {
 	while (Q5NY < 0x3D) {
 		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
 		if (Q4HG > Q5VN) {
-			int Q4NT = numInList(Q5NZ);
+			int Q4NT = numInList(recipe_indices);
 			int Q4NV = Q4DY(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
-			int Q5C8 = numInList(Q5NZ) - Q4NT;
+			int Q5C8 = numInList(recipe_indices) - Q4NT;
 			if (Q5C8 > 0x01) {
-				truncateList(Q5NZ, Q4NT);
-				append(Q5NZ, Q5NY);
+				truncateList(recipe_indices, Q4NT);
+				append(recipe_indices, Q5NY);
 			}
 			Q5NY = Q4NV;
 		} else {
@@ -100,7 +100,7 @@ function int Q4DY(int metal, int Q55Z, int Q5VT, int Q5VN) {
 				break;
 			}
 			if (check_material_requirements(Q5NY, metal, Q55Z)) {
-				append(Q5NZ, Q5NY);
+				append(recipe_indices, Q5NY);
 			}
 			Q5NY++;
 		}
@@ -345,7 +345,7 @@ trigger use {
 		setObjVar(this, "inUse", 0x00);
 		callBack(this, 0x3C, 0x1B);
 	}
-	Q62D = user;
+	crafter = user;
 	systemMessage(user, "What would you like to do?");
 	loc Q66U = getLocation(user);
 	int Q4Q1;
@@ -356,7 +356,7 @@ trigger use {
 	if (check_anvil_and_forge(user)) {
 		int Q5TE = getSkillLevelReal(user, 0x07);
 		int Q56Z = count_metal(user);
-		clearList(Q5NZ);
+		clearList(recipe_indices);
 		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
 		open_crafting_menu(user, "What would you like to do?");
 	} else {
@@ -375,19 +375,19 @@ trigger typeselected(0x00) {
 		return(0x00);
 	}
 	listindex--;
-	if (listindex >= numInList(Q5NZ)) {
+	if (listindex >= numInList(recipe_indices)) {
 		cleanup();
 		return(0x00);
 	}
-	int Q5NY = Q5NZ[listindex];
+	int Q5NY = recipe_indices[listindex];
 	if (Q5NY == 0x00) {
 		systemMessage(user, "Select item to repair.");
 		targetObj(user, this);
 		return(0x00);
 	}
-	clearList(Q5NZ);
+	clearList(recipe_indices);
 	if (getArrayIntElem(0x00, 0x01, Q5NY) != 0x36) {
-		append(Q5NZ, Q5NY);
+		append(recipe_indices, Q5NY);
 		shortCallback(this, 0x01, 0x4A);
 		return(0x00);
 	}
@@ -421,43 +421,43 @@ trigger callback(0x4A) {
 
 function void craft_item() {
 	int result;
-	int metal_count = count_metal(Q62D);
-	int recipe_index = Q5NZ[0x00];
+	int metal_count = count_metal(crafter);
+	int recipe_index = recipe_indices[0x00];
 	int required_metal = getArrayIntElem(0x00, 0x04, recipe_index);
 	if (required_metal > metal_count) {
-		systemMessage(Q62D, "The amount of metal changed since you started smithing the ingots.");
+		systemMessage(crafter, "The amount of metal changed since you started smithing the ingots.");
 		cleanup();
 		return();
 	}
 	int newType = getArrayIntElem(0x00, 0x00, recipe_index);
-	int success = testAndLearnSkill(Q62D, 0x07, getArrayIntElem(0x00, 0x05, recipe_index), 0x32);
+	int success = testAndLearnSkill(crafter, 0x07, getArrayIntElem(0x00, 0x05, recipe_index), 0x32);
 	obj new_item;
 	if (success <= 0x00) {
 		int metal_lost = required_metal * (0x00 - success) / 0x03E8 + 0x01;
 		metal_count = metal_count - metal_lost;
-		new_item = createNoResObjectIn(newType, Q62D);
-		transfer_metal_to_item(new_item, Q62D, metal_lost);
+		new_item = createNoResObjectIn(newType, crafter);
+		transfer_metal_to_item(new_item, crafter, metal_lost);
 		deleteObject(new_item);
-		systemMessage(Q62D, "You lost some metal.");
+		systemMessage(crafter, "You lost some metal.");
 		cleanup();
 		return();
 	}
-	new_item = createNoResObjectAt(newType, getLocation(Q62D));
-	transfer_metal_to_item(new_item, Q62D, required_metal);
-	obj backpack = getBackpack(Q62D);
+	new_item = createNoResObjectAt(newType, getLocation(crafter));
+	transfer_metal_to_item(new_item, crafter, required_metal);
+	obj backpack = getBackpack(crafter);
 	if (canHold(backpack, new_item)) {
 		int put_result = putObjContainer(new_item, backpack);
-		systemMessage(Q62D, "You create the item and put it in your backpack.");
+		systemMessage(crafter, "You create the item and put it in your backpack.");
 	} else {
-		systemMessage(Q62D, "You create the item and put it at your feet.");
+		systemMessage(crafter, "You create the item and put it at your feet.");
 	}
 	int quality_pct = 0x64;
 	if (success >= 0x0258) {
-		systemMessage(Q62D, "Due to your exceptional skill, it's quality is higher than average.");
+		systemMessage(crafter, "Due to your exceptional skill, it's quality is higher than average.");
 		quality_pct = 0x78;
 	} else {
 		if (success < 0x012C) {
-			systemMessage(Q62D, "You were barely able to make this item.  It's quality is below average.");
+			systemMessage(crafter, "You were barely able to make this item.  It's quality is below average.");
 			quality_pct = 0x50;
 		}
 	}
@@ -472,15 +472,15 @@ function void craft_item() {
 		}
 	}
 	cleanup();
-	if (consume_item_durability(Q62D, this)) {
+	if (consume_item_durability(crafter, this)) {
 		deleteObject(this);
 	}
 	return();
 }
 
 function void cleanup() {
-	clearList(Q5NZ);
-	Q62D = NULL();
+	clearList(recipe_indices);
+	crafter = NULL();
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}

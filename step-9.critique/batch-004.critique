@@ -1,0 +1,45 @@
+[
+  {
+    "script": "butte.m",
+    "commentary": "Q57G is used as the weapon-fire sound that plays on a miss, not on impact — 'weapon_sfx' is ambiguous; also note that Q46V is incremented by both the middle-ring and inner-ring cases (inner ring never increments Q46U), so the hit-count names reflect design intent rather than actual code behaviour, which is acceptable.",
+    "renames": {
+      "butte.Q46W": { "verdict": "accept" },
+      "butte.Q46V": { "verdict": "accept" },
+      "butte.Q46U": { "verdict": "accept" },
+      "butte.Q46T": { "verdict": "accept" },
+      "butte.Q4FQ": { "verdict": "accept" },
+      "butte.Q4WC": { "verdict": "accept" },
+      "butte.Q57G": { "verdict": "suggest", "suggestion": "miss_sfx", "reason": "This value is substituted for Q4WC only on a miss; calling it 'weapon_sfx' obscures that it is the miss-sound, not a general weapon sound effect." },
+      "butte.Q5SV": { "verdict": "accept" },
+      "butte.Q5OJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "carpentry.m",
+    "commentary": "All proposed names are accurate; Q694 could be slightly clearer but 'wood_qty' is concise and sufficient.",
+    "renames": {
+      "carpentry.Q62D": { "verdict": "accept" },
+      "carpentry.Q62B": { "verdict": "accept" },
+      "carpentry.Q5C5": { "verdict": "accept" },
+      "carpentry.Q697": { "verdict": "accept" },
+      "carpentry.Q694": { "verdict": "accept" },
+      "carpentry.Q512": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "casting.m",
+    "commentary": "",
+    "renames": {
+      "casting.Q5UY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "chainltgbase.m",
+    "commentary": "Q5NQ is initialised to zero and never incremented in the visible code, so 'strike_count' reflects apparent intent rather than observed use — the name is still the best available reading.",
+    "renames": {
+      "chainltgbase.Q5HT": { "verdict": "accept" },
+      "chainltgbase.Q57L": { "verdict": "accept" },
+      "chainltgbase.Q5NQ": { "verdict": "accept" }
+    }
+  }
+]

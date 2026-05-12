@@ -1,6 +1,6 @@
 inherits spelskil;
 
-member int Q5FY;
+member int saved_light_val;
 
 trigger creation {
 	shortcallback(this, 0x01, 0x2F);
@@ -28,24 +28,24 @@ function int consume_charge() {
 
 trigger equip {
 	if (consume_charge()) {
-		Q5FY = getLightVal(equippedon);
+		saved_light_val = getLightVal(equippedon);
 		setLight(equippedon, 0x0F, 0x01);
 	} else {
-		setLight(equippedon, Q5FY, 0x01);
+		setLight(equippedon, saved_light_val, 0x01);
 		detachScript(this, "wearlight");
 	}
 	return(0x01);
 }
 
 trigger unequip {
-	setLight(unequippedfrom, Q5FY, 0x01);
+	setLight(unequippedfrom, saved_light_val, 0x01);
 	return(0x01);
 }
 
 trigger time("min:*0") {
 	if (isEquipped(this)) {
 		if (!consume_charge()) {
-			setLight(containedBy(this), Q5FY, 0x01);
+			setLight(containedBy(this), saved_light_val, 0x01);
 			detachScript(this, "wearlight");
 		}
 	}

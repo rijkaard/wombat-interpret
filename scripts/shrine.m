@@ -1,6 +1,6 @@
 inherits spelskil;
 
-member int Q5T1;
+member int is_chaos_shrine;
 
 function int try_resurrect_target(obj target, int Q5XG) {
 	loc shrine_loc = getLocation(this);
@@ -41,7 +41,7 @@ function int try_resurrect_target(obj target, int Q5XG) {
 }
 
 trigger enterrange(0x01) {
-	int Q527 = try_resurrect_target(target, Q5T1);
+	int Q527 = try_resurrect_target(target, is_chaos_shrine);
 	return(!Q527);
 }
 
@@ -52,12 +52,12 @@ trigger use {
 	}
 	return(0x00);
 	if (isDead(user)) {
-		int Q528 = try_resurrect_target(user, Q5T1);
+		int Q528 = try_resurrect_target(user, is_chaos_shrine);
 		return(0x00);
 	}
 	int Q5DG;
 	if (!getCompileFlag(0x01)) {
-		if (Q5T1) {
+		if (is_chaos_shrine) {
 			if (getNotoriety(user) < 0x00) {
 				Q5DG = 0x01;
 				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
@@ -69,7 +69,7 @@ trigger use {
 			}
 		}
 	} else {
-		if (Q5T1) {
+		if (is_chaos_shrine) {
 			if (getKarmaLevel(user) < 0x00) {
 				Q5DG = 0x01;
 				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
@@ -85,7 +85,7 @@ trigger use {
 		doMobAnimation(user, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
 		restoreHP(user);
 	} else {
-		if (Q5T1) {
+		if (is_chaos_shrine) {
 			int Q4FG = getCurHP(user);
 			barkTo(this, user, "The weak deserve their fate.");
 			doMobAnimation(user, 0x374A, 0x0A, 0x0F, 0x00, 0x00);

@@ -1,0 +1,17 @@
+{
+  "blacksmith.Q62D": "crafter",
+  "blacksmith.Q5NZ": "recipe_index_list",
+  "bldsprtsbase.Q4E1": "summon_loc",
+  "bldsprtsbase.Q57L": "caster",
+  "bountyboard.Q4GP": "bounty_list",
+  "bountyinfo.Q454": "is_active",
+  "bountyinfo.Q5XI": "killer_name",
+  "bountyinfo.Q5XH": "descriptor_list",
+  "bountymasterboard.Q490": "bounty_list",
+  "bountymasterboard.Q48J": "board_list",
+  "bspiritai.Q67L": "target_list",
+  "bspiritai.Q67K": "target_score_list",
+  "bspiritai.Q5CD": "nearby_mob_list",
+  "bspiritai.Q5CC": "nearby_score_list",
+  "bspiritai.Q4G9": "prev_target_count"
+}

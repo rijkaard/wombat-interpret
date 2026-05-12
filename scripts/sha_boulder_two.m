@@ -1,10 +1,10 @@
 inherits globals;
 
-member int Q59J;
+member int move_dir;
 
 trigger creation {
 	setType(this, 0x11B6);
-	Q59J = 0x01;
+	move_dir = 0x01;
 	callback(this, 0x01, 0x24);
 	return(0x00);
 }
@@ -21,17 +21,17 @@ trigger callback(0x24) {
 	int Q5A6 = getZ(Q59R);
 	int Q5CE;
 	loc toLocation;
-	if ((Q59J == 0x01) && (Q5A4 < 0x1597)) {
+	if ((move_dir == 0x01) && (Q5A4 < 0x1597)) {
 		Q5CE = Q5A4 + 0x01;
 	}
 	if (Q5A4 == 0x1597) {
-		Q59J = 0x00;
+		move_dir = 0x00;
 	}
-	if ((Q59J == 0x00) && (Q5A4 > 0x1592)) {
+	if ((move_dir == 0x00) && (Q5A4 > 0x1592)) {
 		Q5CE = Q5A4 - 0x01;
 	}
 	if (Q5A4 == 0x1592) {
-		Q59J = 0x01;
+		move_dir = 0x01;
 	}
 	toLocation = Q5CE, Q5A5, Q5A6;
 	int Q4Q2 = teleport(this, toLocation);

@@ -1,6 +1,6 @@
 inherits sk_table;
 
-member obj Q60G;
+member obj target_map;
 
 trigger message("canUseSkill") {
 	return(0x00);
@@ -39,13 +39,13 @@ trigger targetobj {
 		barkTo(usedon, user, "You cannot overwrite this carefully hand-drawn map!");
 		return(0x00);
 	}
-	Q60G = usedon;
+	target_map = usedon;
 	list Q55C = 0x196F, "A map of the local environs.", 0x1970, "A map suitable for cities.", 0x1971, "A moderately sized sea chart.", 0x1972, "A map of the world.";
 	selectType(user, this, 0x1A, "Attempt what scale of map?", Q55C);
 	return(0x00);
 }
 
-function void clear_map_vars(obj Q60G) {
+function void clear_map_vars(obj target_map) {
 	if (hasObjVar(map, "stockmap")) {
 		removeObjVar(map, "stockmap");
 		if (hasObjVar(map, "lookAtText")) {
@@ -56,16 +56,16 @@ function void clear_map_vars(obj Q60G) {
 }
 
 trigger typeselected(0x1A) {
-	bark(Q60G, "Making the map now.");
-	if (hasObjVar(Q60G, "valueless")) {
+	bark(target_map, "Making the map now.");
+	if (hasObjVar(target_map, "valueless")) {
 		removeObjVar(this, "valueless");
 	}
 	if (!testSkill(this, 0x0C)) {
-		clear_map_vars(Q60G);
-		setMapProperties(Q60G, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
-		barkTo(Q60G, this, "Thy trembling hand results in an unusable map.");
+		clear_map_vars(target_map);
+		setMapProperties(target_map, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
+		barkTo(target_map, this, "Thy trembling hand results in an unusable map.");
 		if (random(0x00, 0x03) == 0x01) {
-			deleteObject(Q60G);
+			deleteObject(target_map);
 		}
 		return(0x00);
 	}
@@ -128,9 +128,9 @@ trigger typeselected(0x1A) {
 	if (Q69R > 0x0FFF) {
 		Q69R = 0x0FFF;
 	}
-	clear_map_vars(Q60G);
-	setMapProperties(Q60G, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
-	setObjVar(Q60G, "wasHandMade", 0x01);
-	barkTo(Q60G, this, "With great care, thou dost make a chart of the geography.");
+	clear_map_vars(target_map);
+	setMapProperties(target_map, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
+	setObjVar(target_map, "wasHandMade", 0x01);
+	barkTo(target_map, this, "With great care, thou dost make a chart of the geography.");
 	return(0x00);
 }

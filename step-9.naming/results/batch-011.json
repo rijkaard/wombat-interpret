@@ -1,0 +1,14 @@
+{
+  "mapmaking.Q60G": "map_obj",
+  "mastercrier.Q641": "crier_list",
+  "meteorbase.Q5HT": "target_list",
+  "meteorbase.Q57L": "caster",
+  "mindblstbase.Q5NQ": "is_reflected",
+  "mindblstbase.Q57L": "damage_source",
+  "mindblstbase.Q57M": "damage_target",
+  "mindblstbase.Q57H": "damage",
+  "multidecay.Q4H2": "decay_count",
+  "nrgyboltbase.Q5NQ": "is_reflected",
+  "nrgyboltbase.Q57L": "caster",
+  "nrgyboltbase.Q57M": "target"
+}

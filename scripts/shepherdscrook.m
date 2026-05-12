@@ -1,12 +1,12 @@
 inherits sk_table;
 
-member int Q46A;
+member int animal_selected;
 
 member obj animal;
 
 trigger use {
 	systemMessage(user, "Target the animal you wish to herd.");
-	Q46A = 0x00;
+	animal_selected = 0x00;
 	targetObj(user, this);
 	return(0x00);
 }
@@ -40,15 +40,15 @@ trigger targetobj {
 			systemMessage(user, "You don't seem to be able to persuade that to move.");
 			return(0x00);
 		}
-		if (Q46A) {
+		if (animal_selected) {
 			if (usedon == user) {
 				systemMessage(user, "The animal begins to follow you.");
-				Q46A = 0x00;
+				animal_selected = 0x00;
 				followNpc(animal, usedon, 0x00);
 			}
 		} else {
 			if (!isHuman(usedon) && (hasObjVar(usedon, "petCanTame"))) {
-				Q46A = 0x01;
+				animal_selected = 0x01;
 				animal = usedon;
 				targetLoc(user, this);
 				systemMessage(user, "Click whom you wish the animal to follow, or where you wish it to go.");
@@ -69,9 +69,9 @@ trigger targetloc {
 		systemMessage(user, "Target can not be seen.");
 		return(0x00);
 	}
-	if (Q46A) {
+	if (animal_selected) {
 		stopFollowing(animal);
-		Q46A = 0x00;
+		animal_selected = 0x00;
 		systemMessage(user, "The animal walks where it was instructed to.");
 		walkTo(animal, place, 0x00);
 	}

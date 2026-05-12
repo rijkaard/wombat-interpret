@@ -1,0 +1,210 @@
+[
+  {
+    "scripts": [
+      "addobjvarobj",
+      "alchemy",
+      "amnesty4",
+      "atkbonus"
+    ]
+  },
+  {
+    "scripts": [
+      "ballofyarn",
+      "blackgate",
+      "blacksmith",
+      "bldsprtsbase"
+    ]
+  },
+  {
+    "scripts": [
+      "bountyboard",
+      "bountyinfo",
+      "bountymasterboard",
+      "bspiritai"
+    ]
+  },
+  {
+    "scripts": [
+      "butte",
+      "carpentry",
+      "casting",
+      "chainltgbase"
+    ]
+  },
+  {
+    "scripts": [
+      "cityguard",
+      "comcrystal",
+      "comprobe",
+      "cov1_gas_trap_daemon"
+    ]
+  },
+  {
+    "scripts": [
+      "cov3_spike_master",
+      "cov3_spike_slave",
+      "curseatk",
+      "darttrap"
+    ]
+  },
+  {
+    "scripts": [
+      "dec1_brazier_sum",
+      "dec_orbmaster",
+      "dec_orbslave",
+      "defbonus1"
+    ]
+  },
+  {
+    "scripts": [
+      "defbonus2",
+      "defbonus3",
+      "defbonus4",
+      "defbonus5"
+    ]
+  },
+  {
+    "scripts": [
+      "des1_ankh_user",
+      "dragonai",
+      "dramaticentrance",
+      "duperfind"
+    ]
+  },
+  {
+    "scripts": [
+      "dye",
+      "earthqukbase",
+      "ef_trig",
+      "escort"
+    ]
+  },
+  {
+    "scripts": [
+      "explosonbase",
+      "ff_trig",
+      "find",
+      "findmobile"
+    ]
+  },
+  {
+    "scripts": [
+      "fireballbase",
+      "fishing",
+      "flamespurt",
+      "flamstrkbase"
+    ]
+  },
+  {
+    "scripts": [
+      "flourmill",
+      "gasspurt",
+      "housestuff",
+      "inscribe"
+    ]
+  },
+  {
+    "scripts": [
+      "jailcheck",
+      "l1floortrigger",
+      "lightngbase",
+      "magarrowbase"
+    ]
+  },
+  {
+    "scripts": [
+      "mageclue",
+      "magehat",
+      "magepuzzle",
+      "magicitem"
+    ]
+  },
+  {
+    "scripts": [
+      "mapmaking",
+      "mastercrier",
+      "meteorbase",
+      "mindblstbase"
+    ]
+  },
+  {
+    "scripts": [
+      "multidecay",
+      "nrgyboltbase",
+      "nrgyvrtxbase",
+      "opengate"
+    ]
+  },
+  {
+    "scripts": [
+      "oracle",
+      "orderchaos",
+      "pet",
+      "platemail"
+    ]
+  },
+  {
+    "scripts": [
+      "poisoned",
+      "polychec",
+      "polymrph",
+      "polymrphbase"
+    ]
+  },
+  {
+    "scripts": [
+      "potion",
+      "recallbase",
+      "sawtrap",
+      "sha_boulder"
+    ]
+  },
+  {
+    "scripts": [
+      "sha_boulder_two",
+      "sha_door_one_switch_one",
+      "sha_gas_switch_one",
+      "shepherdscrook"
+    ]
+  },
+  {
+    "scripts": [
+      "shipplank",
+      "shipstuff",
+      "shiptillerman",
+      "shrine"
+    ]
+  },
+  {
+    "scripts": [
+      "spellai",
+      "spiketrap",
+      "spiritual",
+      "tailor"
+    ]
+  },
+  {
+    "scripts": [
+      "tailorbase",
+      "tame",
+      "telecheck",
+      "tinker"
+    ]
+  },
+  {
+    "scripts": [
+      "towncrier",
+      "tracking",
+      "trap_statue",
+      "trap_wall_face"
+    ]
+  },
+  {
+    "scripts": [
+      "vortexai",
+      "wearlight",
+      "wearstat",
+      "wpnspeed"
+    ]
+  }
+]

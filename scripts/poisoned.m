@@ -1,41 +1,41 @@
 inherits spelskil;
 
-member int Q4R0;
+member int callback_delay;
 
-member int Q5JF;
+member int ticks_remaining;
 
 member int strength;
 
-member int Q42Y;
+member int damage_per_tick;
 
-member int Q4FG;
+member int current_hp;
 
 function void apply_poison_damage_by_strength(obj victim, int strength) {
-	Q4FG = getCurHP(victim);
+	current_hp = getCurHP(victim);
 	switch(strength) {
 	case 0x01
 		actionBark(victim, 0x21, "* You feel a bit nauseous... *", "* " + getName(victim) + " looks ill. *");
-		Q42Y = Q4FG / 0x14;
+		damage_per_tick = current_hp / 0x14;
 		break;
 	case 0x02
 		actionBark(victim, 0x21, "* You feel disoriented and nauseous! *", "* " + getName(victim) + " looks extremely ill. *");
-		Q42Y = Q4FG / 0x0F;
-		Q4R0 = 0x0A;
+		damage_per_tick = current_hp / 0x0F;
+		callback_delay = 0x0A;
 		break;
 	case 0x03
 		actionBark(victim, 0x21, "* You begin to feel pain throughout your body! *", "* " + getName(victim) + " stumbles around in confusion and pain. *");
-		Q42Y = Q4FG / 0x08;
-		Q4R0 = 0x0A;
+		damage_per_tick = current_hp / 0x08;
+		callback_delay = 0x0A;
 		break;
 	case 0x04
 		actionBark(victim, 0x21, "* You feel extremely weak and are in severe pain! *", "* " + getName(victim) + " is wracked with extreme pain. *");
-		Q42Y = Q4FG / 0x04;
-		Q4R0 = 0x05;
+		damage_per_tick = current_hp / 0x04;
+		callback_delay = 0x05;
 		break;
 	case 0x05
 		actionBark(victim, 0x21, "* You are in extreme pain, and require immediate aid! *", "* " + getName(victim) + " begins to spasm uncontrollably. *");
-		Q42Y = Q4FG / 0x02;
-		Q4R0 = 0x05;
+		damage_per_tick = current_hp / 0x02;
+		callback_delay = 0x05;
 		break;
 	}
 	return();
@@ -62,10 +62,10 @@ trigger creation {
 	}
 	strength = getObjVar(this, "poison_strength");
 	setPoisoned(this, 0x01);
-	Q4R0 = 0x0F;
+	callback_delay = 0x0F;
 	apply_poison_damage_by_strength(this, strength);
-	Q5JF = (random(0x0A, 0x14) * strength);
-	callBack(this, Q4R0, 0x53);
+	ticks_remaining = (random(0x0A, 0x14) * strength);
+	callBack(this, callback_delay, 0x53);
 	return(0x01);
 }
 
@@ -74,13 +74,13 @@ trigger callback(0x53) {
 		cure_poison_effect(this);
 		return(0x00);
 	}
-	Q5JF--;
-	if (Q5JF < 0x01) {
+	ticks_remaining--;
+	if (ticks_remaining < 0x01) {
 		systemMessage(this, "The poison seems to have worn off.");
 		cure_poison_effect(this);
 		return(0x00);
 	}
-	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
+	doDamageType(NULL(), this, (damage_per_tick + 0x02), 0x08);
 	if (!is_poison_active(this)) {
 		cure_poison_effect(this);
 		return(0x00);
@@ -89,7 +89,7 @@ trigger callback(0x53) {
 			strength = getObjVar(this, "poison_strength");
 			apply_poison_damage_by_strength(this, strength);
 		}
-		callBack(this, Q4R0, 0x53);
+		callBack(this, callback_delay, 0x53);
 		return(0x00);
 	}
 	cure_poison_effect(this);

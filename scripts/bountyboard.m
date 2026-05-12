@@ -1,6 +1,6 @@
 inherits globals;
 
-member list Q4GP;
+member list bounty_list;
 
 function void register_board_with_master() {
 	list args;

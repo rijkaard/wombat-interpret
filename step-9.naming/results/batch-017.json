@@ -1,0 +1,14 @@
+{
+  "towncrier.Q4F4": "crier_obj",
+  "towncrier.Q63X": "message_list",
+  "tracking.Q5FB": "tracked_targets",
+  "trap_statue.Q5W8": "original_tile_type",
+  "trap_wall_face.Q64Q": "trigger_target",
+  "vortexai.Q67L": "target_list",
+  "vortexai.Q67K": "target_scores",
+  "vortexai.Q5CD": "nearby_mobs",
+  "vortexai.Q5CC": "nearby_scores",
+  "vortexai.Q67S": "self_obj",
+  "vortexai.Q4G9": "prev_target_count",
+  "wearlight.Q5FY": "saved_light_val"
+}

@@ -1,6 +1,6 @@
 inherits spelskil;
 
-member loc Q5G6;
+member loc origin_loc;
 
 member obj caster;
 
@@ -27,7 +27,7 @@ function int execute_recall(obj user, obj usedon) {
 	int success = 0x00;
 	if (validate_recall_target(user, usedon)) {
 		loc mark_loc = getObjVar(usedon, "markLoc");
-		Q5G6 = getLocation(user);
+		origin_loc = getLocation(user);
 		caster = user;
 		sfx(mark_loc, 0x01FC, 0x00);
 		int blocked = 0x00;
@@ -35,7 +35,7 @@ function int execute_recall(obj user, obj usedon) {
 			systemMessage(caster, "Thou art too encumbered to move.");
 			blocked = 0x01;
 		}
-		if (!blocked && (!is_teleport_source_allowed(Q5G6) || !is_teleport_destination_allowed(mark_loc))) {
+		if (!blocked && (!is_teleport_source_allowed(origin_loc) || !is_teleport_destination_allowed(mark_loc))) {
 			systemMessage(caster, "You can not teleport into that area.");
 			blocked = 0x01;
 		}

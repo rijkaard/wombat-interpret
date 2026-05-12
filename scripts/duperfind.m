@@ -1,10 +1,10 @@
 inherits sk_table;
 
-member int Q5AC;
+member int gold_total;
 
-member int Q5AM;
+member int reagent_total;
 
-member int Q5AE;
+member int item_total;
 
 forward int Q4CB(obj it, list Q514);
 
@@ -34,20 +34,20 @@ function int is_item_type_in_range_1be3_1bfa(obj Q68D) {
 
 function int Q4CA(obj Q68D) {
 	if (is_item_type_in_range_0f78_0f91(Q68D)) {
-		Q5AM = Q5AM + getQuantity(Q68D);
-		if (Q5AM > 0x00013880) {
+		reagent_total = reagent_total + getQuantity(Q68D);
+		if (reagent_total > 0x00013880) {
 			return(0x01);
 		}
 	}
 	if (is_gold_coin_type(Q68D)) {
-		Q5AC = Q5AC + getQuantity(Q68D);
-		if (Q5AC > 0x00061A80) {
+		gold_total = gold_total + getQuantity(Q68D);
+		if (gold_total > 0x00061A80) {
 			return(0x01);
 		}
 	}
 	if (is_item_type_in_range_1be3_1bfa(Q68D)) {
-		Q5AE = Q5AE + getQuantity(Q68D);
-		if (Q5AE > 0x2710) {
+		item_total = item_total + getQuantity(Q68D);
+		if (item_total > 0x2710) {
 			return(0x01);
 		}
 	}

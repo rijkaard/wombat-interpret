@@ -1,6 +1,6 @@
 inherits sk_table;
 
-member list Q5FB;
+member list tracked_targets;
 
 forward void cleanup();
 
@@ -16,7 +16,7 @@ trigger callback(0x4D) {
 }
 
 trigger message("useSkill") {
-	clearList(Q5FB);
+	clearList(tracked_targets);
 	callback(this, 0x0A, 0x4D);
 	int Q4Q1;
 	Q4Q1 = testSkill(this, 0x26);
@@ -36,7 +36,7 @@ trigger message("useSkill") {
 }
 
 trigger typeselected(0x25) {
-	trackingTypeSelected(Q5FB, this, listindex, objtype, getLocation(this));
+	trackingTypeSelected(tracked_targets, this, listindex, objtype, getLocation(this));
 	return(0x00);
 }
 
@@ -47,18 +47,18 @@ trigger typeselected(0x29) {
 		return(0x00);
 	}
 	if (0x00) {
-		printList(Q5FB);
+		printList(tracked_targets);
 		obj Q4XN;
 		string Q5WR;
-		for (int i = 0x00; i < numInList(Q5FB); i++) {
-			Q4XN = Q5FB[i];
+		for (int i = 0x00; i < numInList(tracked_targets); i++) {
+			Q4XN = tracked_targets[i];
 			Q5WR = objToStr(Q4XN);
 			debugMessage("" + Q5WR + " " + getObjType(Q4XN) + " " + getName(Q4XN));
 		}
 		debugMessage("listindex = " + (listindex - 0x01));
 		debugMessage("yes, I put it up after adding the clearlist");
 	}
-	obj trackee = Q5FB[listindex - 0x01];
+	obj trackee = tracked_targets[listindex - 0x01];
 	attachscript(this, "useristracking");
 	setObjVar(this, "trackee", trackee);
 	callback(this, 0x01, 0x50);
@@ -67,7 +67,7 @@ trigger typeselected(0x29) {
 }
 
 function void cleanup() {
-	clearList(Q5FB);
+	clearList(tracked_targets);
 	if (hasScript(this, "useristracking")) {
 		shortCallback(this, 0x01, 0x51);
 	}

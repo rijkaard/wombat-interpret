@@ -1,36 +1,36 @@
 inherits globals;
 
-member list Q5GL;
+member list phrases;
 
 trigger creation {
-	clearList(Q5GL);
-	Q5GL = "The ghostly shadows have...";
+	clearList(phrases);
+	phrases = "The ghostly shadows have...";
 	return(0x00);
 }
 
 trigger use {
-	bark(this, Q5GL[random(0x00, numInList(Q5GL) - 0x01)]);
+	bark(this, phrases[random(0x00, numInList(phrases) - 0x01)]);
 	return(0x00);
 }
 
 trigger speech("*") {
-	appendToList(Q5GL, arg);
-	if (numInList(Q5GL) > 0x0A) {
-		removeItem(Q5GL, 0x00);
+	appendToList(phrases, arg);
+	if (numInList(phrases) > 0x0A) {
+		removeItem(phrases, 0x00);
 	}
 	return(0x00);
 }
 
 trigger message("makeMeTalk") {
-	bark(sender, Q5GL[random(0x00, numInList(Q5GL) - 0x01)]);
+	bark(sender, phrases[random(0x00, numInList(phrases) - 0x01)]);
 	return(0x00);
 }
 
 trigger message("newAddition") {
 	string Q45J = args[0x00];
-	appendToList(Q5GL, Q45J);
-	if (numInList(Q5GL) > 0x00) {
-		removeItem(Q5GL, 0x00);
+	appendToList(phrases, Q45J);
+	if (numInList(phrases) > 0x00) {
+		removeItem(phrases, 0x00);
 	}
 	return(0x00);
 }

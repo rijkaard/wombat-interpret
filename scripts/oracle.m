@@ -6,7 +6,7 @@ forward void display_oracle_messages();
 
 forward int find_oracle_message_index(string );
 
-member string Q4FN;
+member string pending_message_text;
 
 trigger creation {
 	list Q58D;
@@ -59,15 +59,15 @@ function int find_oracle_message_index(string Q51K) {
 }
 
 trigger textentry(0x22) {
-	Q4FN = text;
-	bark(this, "Adding text '" + Q4FN + "'.");
+	pending_message_text = text;
+	bark(this, "Adding text '" + pending_message_text + "'.");
 	systemMessage(sender, "Enter the keyword that will trigger this response.");
 	textEntry(this, sender, 0x24, 0x00, "");
 	return(0x00);
 }
 
 trigger textentry(0x24) {
-	list u = text, Q4FN;
+	list u = text, pending_message_text;
 	addMessage(u);
 	return(0x00);
 }

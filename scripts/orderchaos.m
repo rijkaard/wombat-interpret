@@ -1,8 +1,8 @@
 inherits globals;
 
-member obj Q5YH;
+member obj recruit_candidate;
 
-member int Q4YU;
+member int is_order_faction;
 
 function int has_order_sigil(obj Q68S) {
 	if (hasObjType(target_player, 0x1BC3) || hasObjTypeInBank(target_player, 0x1BC3)) {
@@ -19,14 +19,14 @@ function int has_chaos_sigil(obj Q68S) {
 }
 
 function int has_faction_sigil(obj Q68S) {
-	if (Q4YU) {
+	if (is_order_faction) {
 		return(has_order_sigil(player));
 	}
 	return(has_chaos_sigil(player));
 }
 
 function int has_rival_sigil(obj Q68S) {
-	if (Q4YU) {
+	if (is_order_faction) {
 		return(has_chaos_sigil(player));
 	}
 	return(has_order_sigil(player));
@@ -60,7 +60,7 @@ function int handle_virtue_guard_speech(obj speaker, obj this) {
 		bark(this, response);
 		return(0x00);
 	}
-	if (Q4YU) {
+	if (is_order_faction) {
 		responses = "Thou hast the look of a likely candidate for joining Lord Blackthorn's guards.", "Wouldst thou be interested in joining Blackthorn's guard?", "Blackthorn's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord Blackthorn's guard?", "If thou art interested in joining Lord Blackthorn's guard, a place can be found for thee.";
 		response = responses[random(0x00, numInList(responses) - 0x01)];
 		response = response + " Say 'yea' if thou art interested.";
@@ -71,7 +71,7 @@ function int handle_virtue_guard_speech(obj speaker, obj this) {
 		response = response + " Say 'yea' if thou art interested.";
 		bark(this, response);
 	}
-	Q5YH = speaker;
+	recruit_candidate = speaker;
 	return(0x00);
 }
 
@@ -92,14 +92,14 @@ function int isOrderGuard(obj speaker) {
 }
 
 function int is_speaker_same_faction(obj speaker) {
-	if (Q4YU) {
+	if (is_order_faction) {
 		return(isOrderGuard(speaker));
 	}
 	return(isChaosGuard(speaker));
 }
 
 function int is_speaker_rival_faction(obj speaker) {
-	if (Q4YU) {
+	if (is_order_faction) {
 		return(isChaosGuard(speaker));
 	}
 	return(isOrderGuard(speaker));
@@ -114,7 +114,7 @@ function void handle_shield_speech(obj speaker) {
 		if (!has_faction_sigil(speaker)) {
 			response = response + "  I see you are in need of our shield.  Here you go.";
 			obj sigil;
-			if (Q4YU) {
+			if (is_order_faction) {
 				sigil = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
 			} else {
 				sigil = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
@@ -135,7 +135,7 @@ function void handle_shield_speech(obj speaker) {
 		bark(this, response);
 		return();
 	}
-	if (Q4YU) {
+	if (is_order_faction) {
 		responses = "Thou hast the look of a likely candidate for joining Lord Blackthorn's guards.", "Wouldst thou be interested in joining Blackthorn's guard?", "Blackthorn's guard hath been looking for folk like thee.", "Thou'rt a good and honest person. Care to join Lord Blackthorn's guard?", "If thou art interested in joining Lord Blackthorn's guard, a place can be found for thee.";
 		response = responses[random(0x00, numInList(responses) - 0x01)];
 		response = response + " Sign up with a guild of chaos if thou art interested.";
@@ -166,15 +166,15 @@ trigger speech("*chaos*shield*") {
 }
 
 function int handle_yea_response(obj speaker) {
-	if (speaker != Q5YH) {
+	if (speaker != recruit_candidate) {
 		return(0x01);
 	}
 	if ((getNotoriety(speaker) < 0x7F) || has_chaos_sigil(speaker) || has_order_sigil(speaker)) {
-		Q5YH = NULL();
+		recruit_candidate = NULL();
 		return(0x00);
 	}
 	obj sigil;
-	if (Q4YU) {
+	if (is_order_faction) {
 		sigil = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
 	} else {
 		sigil = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
@@ -188,16 +188,16 @@ function int handle_yea_response(obj speaker) {
 	string msg = responses[random(0x00, numInList(responses) - 0x01)];
 	msg = msg + " Thy shield is in thy backpack. Be sure that thou dost not lose thy reputation, or else thou shalt lose thy life with it.";
 	bark(this, msg);
-	Q5YH = NULL();
+	recruit_candidate = NULL();
 	return(0x00);
 }
 
 function int handle_nay_response(obj speaker) {
-	if (speaker != Q5YH) {
+	if (speaker != recruit_candidate) {
 		return(0x01);
 	}
 	bark(this, "A pity.");
-	Q5YH = NULL();
+	recruit_candidate = NULL();
 	return(0x00);
 }
 

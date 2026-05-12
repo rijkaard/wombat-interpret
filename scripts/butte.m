@@ -1,36 +1,36 @@
 inherits sndfx;
 
-member int Q46W;
+member int outer_hit_count;
 
-member int Q46V;
+member int mid_hit_count;
 
-member int Q46U;
+member int inner_hit_count;
 
-member int Q46T;
+member int bullseye_hit_count;
 
-member obj Q4FQ;
+member obj shooter;
 
-member int Q4WC;
+member int impact_sfx;
 
-member int Q57G;
+member int miss_sfx;
 
-member obj Q5SV;
+member obj ammo;
 
-member int Q5OJ;
+member int score;
 
 trigger creation {
-	Q46W = 0x00;
-	Q46V = 0x00;
-	Q46U = 0x00;
-	Q46T = 0x00;
-	Q4FQ = NULL();
-	Q5OJ = 0x00;
+	outer_hit_count = 0x00;
+	mid_hit_count = 0x00;
+	inner_hit_count = 0x00;
+	bullseye_hit_count = 0x00;
+	shooter = NULL();
+	score = 0x00;
 	return(0x01);
 }
 
 trigger lookedat {
-	if (Q5OJ) {
-		bark(this, "an archery butte (score:" + Q5OJ + ")");
+	if (score) {
+		bark(this, "an archery butte (score:" + score + ")");
 		return(0x00);
 	}
 	return(0x01);
@@ -45,7 +45,7 @@ trigger ooruse {
 	loc there = getLocation(this);
 	loc Q4VS = getLocation(user);
 	faceHere(user, getDirectionInternal(Q4VS, there));
-	if (Q4FQ != NULL()) {
+	if (shooter != NULL()) {
 		barkTo(user, user, "Wait until it's clear!");
 		return(0x01);
 	}
@@ -59,11 +59,11 @@ trigger ooruse {
 				Q5E0++;
 			}
 		}
-		Q46W = 0x00;
-		Q46V = 0x00;
-		Q46U = 0x00;
-		Q46T = 0x00;
-		Q5OJ = 0x00;
+		outer_hit_count = 0x00;
+		mid_hit_count = 0x00;
+		inner_hit_count = 0x00;
+		bullseye_hit_count = 0x00;
+		score = 0x00;
 		if (Q5E0 > 0x00) {
 			ebarkTo(user, user, "You gather the arrows and bolts.");
 			return(0x01);
@@ -80,34 +80,34 @@ trigger ooruse {
 	int Q688 = getObjType(weapon);
 	int Q57N;
 	obj Q45X = NULL();
-	Q4WC = 0x0234;
+	impact_sfx = 0x0234;
 	if (Q688 == 0x13B1) {
-		Q57G = 0x0238;
+		miss_sfx = 0x0238;
 		Q57N = 0x0F42;
 		Q45X = mobileContainsObjType(user, 0x0F3F);
 	}
 	if (Q688 == 0x13B2) {
-		Q57G = 0x0238;
+		miss_sfx = 0x0238;
 		Q57N = 0x0F42;
 		Q45X = mobileContainsObjType(user, 0x0F3F);
 	}
 	if (Q688 == 0x0F4F) {
-		Q57G = 0x0239;
+		miss_sfx = 0x0239;
 		Q57N = 0x1BFE;
 		Q45X = mobileContainsObjType(user, 0x0F3F);
 	}
 	if (Q688 == 0x0F50) {
-		Q57G = 0x0239;
+		miss_sfx = 0x0239;
 		Q57N = 0x1BFE;
 		Q45X = mobileContainsObjType(user, 0x1BFB);
 	}
 	if (Q688 == 0x13FC) {
-		Q57G = 0x023A;
+		miss_sfx = 0x023A;
 		Q57N = 0x1BFE;
 		Q45X = mobileContainsObjType(user, 0x1BFB);
 	}
 	if (Q688 == 0x13FD) {
-		Q57G = 0x023A;
+		miss_sfx = 0x023A;
 		Q57N = 0x1BFE;
 		Q45X = mobileContainsObjType(user, 0x1BFB);
 	}
@@ -172,25 +172,25 @@ trigger ooruse {
 	}
 	animateMobile(user, Q476, Q56E, 0x01, 0x00, 0x00);
 	doMissile_Mob2Loc(user, there, Q57N, 0x05, 0x00, 0x00);
-	Q4FQ = user;
+	shooter = user;
 	callback(this, 0x01, 0x19);
 	if (getQuantity(Q45X) > 0x01) {
-		Q5SV = createNoResObjectAt(getObjType(Q45X), getLocation(this));
-		transferGeneric(Q5SV, Q45X, 0x01);
+		ammo = createNoResObjectAt(getObjType(Q45X), getLocation(this));
+		transferGeneric(ammo, Q45X, 0x01);
 	} else {
 		Q4Q1 = teleport(Q45X, getLocation(this));
-		Q5SV = Q45X;
+		ammo = Q45X;
 	}
 	return(0x00);
 }
 
 trigger callback(0x19) {
-	obj user = Q4FQ;
-	Q4FQ = NULL();
-	int Q57K = Q4WC;
+	obj user = shooter;
+	shooter = NULL();
+	int Q57K = impact_sfx;
 	int Q493 = 0x00;
 	string Q57I;
-	if (getObjType(Q5SV) == 0x0F3F) {
+	if (getObjType(ammo) == 0x0F3F) {
 		Q57I = "arrow";
 	} else {
 		Q57I = "bolt";
@@ -198,31 +198,31 @@ trigger callback(0x19) {
 	int success = testAndLearnSkill(user, 0x1F, 0x00, 0x32);
 	if (success <= 0x00) {
 		ebarkTo(this, user, "You miss the target altogether.");
-		Q57K = Q57G;
+		Q57K = miss_sfx;
 	} else {
 		string Q4W9;
 		int Q68K = random(0x00, 0x09C4 - success) / 0xC8;
 		switch(Q68K) {
 		case 0x00
 			Q4W9 = "bullseye!";
-			if (random(0x00, 0x0A) < Q46T) {
+			if (random(0x00, 0x0A) < bullseye_hit_count) {
 				Q493 = 0x01;
-				Q5OJ = Q5OJ + 0x64;
+				score = score + 0x64;
 			} else {
-				Q46T++;
-				Q5OJ = Q5OJ + 0x32;
+				bullseye_hit_count++;
+				score = score + 0x32;
 			}
 			break;
 		case 0x01
 		case 0x02
 		case 0x03
 			Q4W9 = "inner ring!";
-			if (random(0x00, 0x0A) < Q46U) {
+			if (random(0x00, 0x0A) < inner_hit_count) {
 				Q493 = 0x01;
-				Q5OJ = Q5OJ + 0x1E;
+				score = score + 0x1E;
 			} else {
-				Q46V++;
-				Q5OJ = Q5OJ + 0x0A;
+				mid_hit_count++;
+				score = score + 0x0A;
 			}
 			break;
 		case 0x04
@@ -231,27 +231,27 @@ trigger callback(0x19) {
 		case 0x07
 		case 0x08
 			Q4W9 = "middle ring.";
-			if (random(0x00, 0x0A) < Q46V) {
+			if (random(0x00, 0x0A) < mid_hit_count) {
 				Q493 = 0x01;
-				Q5OJ = Q5OJ + 0x0F;
+				score = score + 0x0F;
 			} else {
-				Q46V++;
-				Q5OJ = Q5OJ + 0x05;
+				mid_hit_count++;
+				score = score + 0x05;
 			}
 			break;
 		default
 			Q4W9 = "outer ring.";
-			if (random(0x00, 0x0A) < Q46W) {
+			if (random(0x00, 0x0A) < outer_hit_count) {
 				Q493 = 0x01;
-				Q5OJ = Q5OJ + 0x05;
+				score = score + 0x05;
 			} else {
-				Q46W++;
-				Q5OJ = Q5OJ + 0x02;
+				outer_hit_count++;
+				score = score + 0x02;
 			}
 			break;
 		}
 		if (Q493) {
-			deleteObject(Q5SV);
+			deleteObject(ammo);
 			barkTo(this, user, "Your " + Q57I + " robinhoods another in the " + Q4W9);
 		} else {
 			barkTo(this, user, "You hit the " + Q4W9);

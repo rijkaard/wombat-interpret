@@ -8,34 +8,34 @@ member loc user_loc;
 
 member loc there;
 
-member int Q494;
+member int special_attack_active;
 
-member int Q4DJ;
+member int melee_mode;
 
-member int Q49P;
+member int special_attack_ready;
 
-member int Q421;
+member int action_delay_min;
 
-member int Q420;
+member int action_delay_max;
 
-member int Q57H;
+member int pending_damage;
 
-member obj Q57M;
+member obj melee_trig_target;
 
 forward void adjust_projectile_position(obj me, int Q4OS);
 
 function void schedule_dragon_action(obj me) {
-	int time = random(Q421, Q420);
+	int time = random(action_delay_min, action_delay_max);
 	callback(me, time, 0x65);
 	return();
 }
 
 trigger creation {
-	Q494 = 0x00;
-	Q4DJ = 0x00;
-	Q49P = 0x01;
-	Q421 = 0x07;
-	Q420 = 0x0E;
+	special_attack_active = 0x00;
+	melee_mode = 0x00;
+	special_attack_ready = 0x01;
+	action_delay_min = 0x07;
+	action_delay_max = 0x0E;
 	schedule_dragon_action(this);
 	return(0x01);
 }
@@ -43,13 +43,13 @@ trigger creation {
 function int dragon_special_attack(obj me, obj target) {
 	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
 	sfx(user_loc, 0x016A, 0x00);
-	Q494 = 0x01;
+	special_attack_active = 0x01;
 	shortcallback(me, 0x04, 0x2F);
 	return(0x01);
 }
 
 function int try_special_attack(obj me, obj target) {
-	if ((Q494 == 0x00) && (Q49P == 0x01)) {
+	if ((special_attack_active == 0x00) && (special_attack_ready == 0x01)) {
 		victim = target;
 		there = getLocation(victim);
 		user_loc = getLocation(me);
@@ -57,8 +57,8 @@ function int try_special_attack(obj me, obj target) {
 			disableBehaviors(me);
 			faceHere(me, getDirectionInternal(user_loc, there));
 			dragon_special_attack(me, target);
-			Q49P = 0x00;
-			int time = random(Q421, Q420);
+			special_attack_ready = 0x00;
+			int time = random(action_delay_min, action_delay_max);
 			callback(me, time, 0x64);
 			return(0x01);
 		}
@@ -70,7 +70,7 @@ trigger callback(0x2F) {
 	int damage = (getCurHP(this) / 0x0A);
 	int Q4OS = getFacing(this);
 	adjust_projectile_position(this, Q4OS);
-	if (Q4DJ == 0x00) {
+	if (melee_mode == 0x00) {
 		int Q4AY = random(0x01, 0x64);
 		if (Q4AY > 0x21) {
 			doMissile_Loc2Mob(user_loc, victim, 0x36D4, 0x05, 0x00, 0x01);
@@ -80,14 +80,14 @@ trigger callback(0x2F) {
 			setZ(there, Q5CG);
 			doMissile_Loc2Loc(user_loc, there, 0x36D4, 0x05, 0x00, 0x01);
 		}
-		Q57H = damage;
+		pending_damage = damage;
 		callback(this, 0x01, 0x19);
 	} else {
 		enableBehaviors(this);
 		doDamageType(this, victim, damage, 0x04);
-		scriptTrig(Q57M, 0x07, this);
-		Q494 = 0x00;
-		Q4DJ = 0x00;
+		scriptTrig(melee_trig_target, 0x07, this);
+		special_attack_active = 0x00;
+		melee_mode = 0x00;
 	}
 	sfx(user_loc, 0x015E, 0x00);
 	return(0x00);
@@ -95,9 +95,9 @@ trigger callback(0x2F) {
 
 trigger callback(0x19) {
 	enableBehaviors(this);
-	doDamageType(this, victim, Q57H, 0x04);
+	doDamageType(this, victim, pending_damage, 0x04);
 	scriptTrig(victim, 0x07, this);
-	Q494 = 0x00;
+	special_attack_active = 0x00;
 	return(0x00);
 }
 
@@ -148,7 +148,7 @@ trigger enterrange(0x08) {
 }
 
 trigger callback(0x64) {
-	Q49P = 0x01;
+	special_attack_ready = 0x01;
 	return(0x01);
 }
 

@@ -1,12 +1,12 @@
 inherits sndfx;
 
-member int Q5XS;
+member int activated;
 
-member int Q4GO;
+member int trap_type;
 
-member loc Q68C;
+member loc east_target;
 
-member loc Q5DE;
+member loc south_target;
 
 member loc user_loc;
 
@@ -15,15 +15,15 @@ member int poisoned;
 trigger creation {
 	setObjVar(this, "isTrapped", 0x01);
 	user_loc = getLocation(this);
-	Q4GO = getObjType(this);
-	switch(Q4GO) {
+	trap_type = getObjType(this);
+	switch(trap_type) {
 	case 0x112F
-		Q68C = user_loc;
-		setX(Q68C, getX(user_loc) + 0x01);
+		east_target = user_loc;
+		setX(east_target, getX(user_loc) + 0x01);
 		break;
 	case 0x112B
-		Q5DE = user_loc;
-		setY(Q5DE, getY(user_loc) + 0x01);
+		south_target = user_loc;
+		setY(south_target, getY(user_loc) + 0x01);
 		break;
 	}
 	int Q4B1 = random(0x01, 0x64);
@@ -34,10 +34,10 @@ trigger creation {
 }
 
 trigger message("activate") {
-	Q4GO = getObjType(this);
-	Q5XS = 0x01;
+	trap_type = getObjType(this);
+	activated = 0x01;
 	if (hasObjVar(this, "disarmed")) {
-		switch(Q4GO) {
+		switch(trap_type) {
 		case 0x1130
 			setType(this, 0x112F);
 			break;
@@ -49,7 +49,7 @@ trigger message("activate") {
 		}
 		callback(this, 0x64, 0x2F);
 	} else {
-		switch(Q4GO) {
+		switch(trap_type) {
 		case 0x112F
 			setType(this, 0x1130);
 			break;
@@ -70,13 +70,13 @@ trigger message("deactivate") {
 }
 
 trigger enterrange(0x01) {
-	Q4GO = getObjType(this);
+	trap_type = getObjType(this);
 	list Q67M;
 	int i;
 	if (!hasObjVar(this, "disarmed")) {
-		switch(Q4GO) {
+		switch(trap_type) {
 		case 0x112F
-			getMobsAt(Q67M, Q68C);
+			getMobsAt(Q67M, east_target);
 			if (numInList(Q67M) > 0x00) {
 				setType(this, 0x1130);
 				for (i = 0x00; i < numInList(Q67M); i++) {
@@ -91,7 +91,7 @@ trigger enterrange(0x01) {
 			}
 			break;
 		case 0x112B
-			getMobsAt(Q67M, Q5DE);
+			getMobsAt(Q67M, south_target);
 			if (numInList(Q67M) > 0x00) {
 				setType(this, 0x112C);
 				for (i = 0x00; i < numInList(Q67M); i++) {
@@ -116,7 +116,7 @@ trigger enterrange(0x01) {
 
 trigger enterrange(0x00) {
 	if (!hasObjVar(this, "disarmed")) {
-		switch(Q4GO) {
+		switch(trap_type) {
 		case 0x112F
 			setType(this, 0x1130);
 			sfx(user_loc, 0x0223, 0x00);
@@ -147,8 +147,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x24) {
-	Q4GO = getObjType(this);
-	switch(Q4GO) {
+	trap_type = getObjType(this);
+	switch(trap_type) {
 	case 0x1130
 		setType(this, 0x112F);
 		break;

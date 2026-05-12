@@ -1,6 +1,6 @@
 inherits atkbonus;
 
 trigger creation {
-	Q471 = 0xFA;
+	skill_bonus = 0xFA;
 	return(0x01);
 }

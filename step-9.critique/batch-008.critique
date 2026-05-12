@@ -1,0 +1,30 @@
+[
+  {
+    "script": "defbonus2.m",
+    "commentary": "bonus_pct carries the same misleading 'pct' suffix already corrected for defbonus1; all siblings in this series use the identical fixed-point scaling pattern.",
+    "renames": {
+      "defbonus2.Q4H7": { "verdict": "suggest", "suggestion": "armor_bonus_scaled", "reason": "The value is divided by 10, not 100, so 'pct' is misleading; 'scaled' accurately signals the fixed-point encoding and is consistent with defbonus1." }
+    }
+  },
+  {
+    "script": "defbonus3.m",
+    "commentary": "",
+    "renames": {
+      "defbonus3.Q4H7": { "verdict": "suggest", "suggestion": "armor_bonus_scaled", "reason": "Same fixed-point pattern as sibling scripts; 'pct' implies division by 100, but the value is divided by 10." }
+    }
+  },
+  {
+    "script": "defbonus4.m",
+    "commentary": "armor_base is semantically wrong here and inconsistent with the sibling defbonus naming series.",
+    "renames": {
+      "defbonus4.Q4H7": { "verdict": "suggest", "suggestion": "armor_bonus_scaled", "reason": "armor_base implies a starting AC value, but this is an additive bonus stored at 10x scale; matches the corrected name used across the defbonus series." }
+    }
+  },
+  {
+    "script": "defbonus5.m",
+    "commentary": "",
+    "renames": {
+      "defbonus5.Q4H7": { "verdict": "suggest", "suggestion": "armor_bonus_scaled", "reason": "armor_base implies a starting AC value, but this is an additive bonus stored at 10x scale; matches the corrected name used across the defbonus series." }
+    }
+  }
+]

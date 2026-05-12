@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-member int Q4H8;
+member int is_useless;
 
 function string get_container_resource_string(obj item) {
 	int Q4Q1;
@@ -30,7 +30,7 @@ function string get_container_resource_string(obj item) {
 		return(resource_description);
 	}
 	resource_description = "useless scraps";
-	Q4H8 = 0x01;
+	is_useless = 0x01;
 	return(resource_description);
 }
 
@@ -102,7 +102,7 @@ trigger lookedat {
 	string Q53V;
 	string Q45Z;
 	string Q55J;
-	Q4H8 = 0x00;
+	is_useless = 0x00;
 	int Q460 = getQuantity(this);
 	string Q461 = Q460;
 	Q45Z = get_container_resource_string(this);
@@ -114,9 +114,9 @@ trigger lookedat {
 		Q53V = Q55J + " (" + Q45Z + ") ";
 	}
 	barkTo(this, looker, Q53V);
-	if (Q4H8 == 0x01) {
+	if (is_useless == 0x01) {
 		systemMessage(looker, "You throw the useless pieces away.");
-		Q4H8 = 0x00;
+		is_useless = 0x00;
 		deleteObject(this);
 	}
 	return(0x00);

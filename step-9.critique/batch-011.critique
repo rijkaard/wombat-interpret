@@ -1,0 +1,34 @@
+[
+  {
+    "script": "explosonbase.m",
+    "commentary": "",
+    "renames": {
+      "explosonbase.Q5NQ": { "verdict": "accept" },
+      "explosonbase.Q57L": { "verdict": "accept" },
+      "explosonbase.Q57M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "ff_trig.m",
+    "commentary": "",
+    "renames": {
+      "ff_trig.Q4W8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "find.m",
+    "commentary": "",
+    "renames": {
+      "find.Q4QN": { "verdict": "accept" },
+      "find.Q5E0": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "findmobile.m",
+    "commentary": "",
+    "renames": {
+      "findmobile.Q4QN": { "verdict": "accept" },
+      "findmobile.Q5E0": { "verdict": "accept" }
+    }
+  }
+]

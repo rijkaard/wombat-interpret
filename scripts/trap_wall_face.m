@@ -1,12 +1,12 @@
 inherits sndfx;
 
-member obj Q64Q;
+member obj range_intruder;
 
 trigger enterrange(0x00) {
 	if (isDead(target)) {
 		return(0x01);
 	}
-	Q64Q = target;
+	range_intruder = target;
 	list args;
 	message(this, "activate", args);
 	return(0x01);

@@ -1,0 +1,35 @@
+[
+  {
+    "script": "fireballbase.m",
+    "commentary": "",
+    "renames": {
+      "fireballbase.Q5NQ": { "verdict": "accept" },
+      "fireballbase.Q57L": { "verdict": "accept" },
+      "fireballbase.Q57M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "fishing.m",
+    "commentary": "",
+    "renames": {
+      "fishing.Q686": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "flamespurt.m",
+    "commentary": "",
+    "renames": {
+      "flamespurt.Q5FI": { "verdict": "accept" },
+      "flamespurt.Q4PQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "flamstrkbase.m",
+    "commentary": "Same member layout as fireballbase.m; names are consistent and correct across both scripts.",
+    "renames": {
+      "flamstrkbase.Q5NQ": { "verdict": "accept" },
+      "flamstrkbase.Q57L": { "verdict": "accept" },
+      "flamstrkbase.Q57M": { "verdict": "accept" }
+    }
+  }
+]

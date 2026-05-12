@@ -1,16 +1,16 @@
 inherits globals;
 
-member obj Q5GO;
+member obj master;
 
-member loc Q5GM;
+member loc master_loc;
 
 trigger creation {
-	Q5GM = 0x144F, 0x0261, 0x03;
+	master_loc = 0x144F, 0x0261, 0x03;
 	list Q5GN;
-	getObjectsAt(Q5GN, Q5GM);
+	getObjectsAt(Q5GN, master_loc);
 	for (int i = 0x00; i < numInList(Q5GN); i++) {
 		if (hasScript(Q5GN[i], "dec_orbmaster")) {
-			Q5GO = Q5GN[i];
+			master = Q5GN[i];
 		}
 	}
 	return(0x00);
@@ -18,12 +18,12 @@ trigger creation {
 
 trigger use {
 	list Q5DQ;
-	message(Q5GO, "makeMeTalk", Q5DQ);
+	message(master, "makeMeTalk", Q5DQ);
 	return(0x00);
 }
 
 trigger speech("*") {
 	list args = arg;
-	message(Q5GO, "newAddition", args);
+	message(master, "newAddition", args);
 	return(0x00);
 }

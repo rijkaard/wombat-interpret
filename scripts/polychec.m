@@ -1,6 +1,6 @@
 inherits spelskil;
 
-member int Q4MY;
+member int restore_done;
 
 trigger callback(0x71) {
 	detachScript(this, "polychec");
@@ -8,7 +8,7 @@ trigger callback(0x71) {
 }
 
 function void restore_polymorphed_character(obj it) {
-	if (Q4MY) {
+	if (restore_done) {
 		return();
 	}
 	int equip_result;
@@ -35,7 +35,7 @@ function void restore_polymorphed_character(obj it) {
 		equip_result = equipObj(items_to_reequip[x], it, objSlot);
 	}
 	shortcallback(it, 0x01, 0x71);
-	Q4MY = 0x01;
+	restore_done = 0x01;
 	return();
 }
 

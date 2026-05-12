@@ -1,0 +1,31 @@
+[
+  {
+    "script": "dec1_brazier_sum.m",
+    "commentary": "",
+    "renames": {
+      "dec1_brazier_sum.Q492": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dec_orbmaster.m",
+    "commentary": "The orb accumulates spoken phrases from nearby players and barks them randomly; the list is a rolling buffer of recent speech.",
+    "renames": {
+      "dec_orbmaster.Q5GL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dec_orbslave.m",
+    "commentary": "",
+    "renames": {
+      "dec_orbslave.Q5GO": { "verdict": "accept" },
+      "dec_orbslave.Q5GM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "defbonus1.m",
+    "commentary": "The stored value (50) is divided by 10 before use, making it a fixed-point tenth-unit rather than a true percentage; the name bonus_pct implies division by 100.",
+    "renames": {
+      "defbonus1.Q4H7": { "verdict": "suggest", "suggestion": "armor_bonus_scaled", "reason": "The value is divided by 10, not 100, so 'pct' is misleading; 'scaled' accurately signals the fixed-point encoding." }
+    }
+  }
+]

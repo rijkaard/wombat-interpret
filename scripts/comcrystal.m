@@ -1,13 +1,13 @@
 member int charges;
 
-member list Q535;
+member list linked_crystals;
 
-member int Q454;
+member int is_active;
 
-member int Q55T;
+member int max_charges;
 
 function int get_link_count() {
-	return(numInList(Q535));
+	return(numInList(linked_crystals));
 }
 
 function int has_charges_available() {
@@ -74,28 +74,28 @@ function void set_crystal_state(obj it, int status) {
 }
 
 function void set_active_state(obj it, int status) {
-	Q454 = status;
-	set_crystal_state(it, Q454);
+	is_active = status;
+	set_crystal_state(it, is_active);
 	return();
 }
 
 function int toggle_active(obj user, obj Q4XN) {
-	if (Q454) {
+	if (is_active) {
 		set_active_state(crystal, 0x00);
 		systemMessage(user, "You turn the crystal off.");
 	} else {
 		set_active_state(crystal, 0x01);
 		systemMessage(user, "You turn the crystal on.");
 	}
-	return(Q454);
+	return(is_active);
 }
 
 function int link_crystal_to_target(obj user, obj Q4XN) {
-	if (isInList(Q535, crystal_obj)) {
+	if (isInList(linked_crystals, crystal_obj)) {
 		systemMessage(user, "This crystal is already linked with that crystal.");
 		return(0x00);
 	}
-	appendToList(Q535, crystal_obj);
+	appendToList(linked_crystals, crystal_obj);
 	systemMessage(user, "That crystal has been linked to this crystal.");
 	return(0x01);
 }
@@ -119,10 +119,10 @@ function int relay_speech(obj sender, obj speaker, string arg) {
 	int text_hue = getDefaultTextHue(speaker);
 	appendToList(relay_args, text_hue);
 	appendToList(relay_args, arg);
-	int num = numInList(Q535);
+	int num = numInList(linked_crystals);
 	int i;
 	for (i = 0x00; i < num; i++) {
-		obj linked_crystal = Q535[i];
+		obj linked_crystal = linked_crystals[i];
 		multimessage(linked_crystal, "comspeech", relay_args);
 		if (adjust_charges((0x00 - 0x01)) == 0x00) {
 			toggle_active(speaker, sender);
@@ -143,7 +143,7 @@ function void apply_pending_charges() {
 
 function string get_display_name() {
 	string name;
-	if (Q454) {
+	if (is_active) {
 		concat(name, "an active ");
 	} else {
 		concat(name, "an inactive ");
@@ -243,13 +243,13 @@ function int try_recharge_with_item(obj it, obj user) {
 		systemMessage(user, "This crystal can not be recharged.");
 		return(0x00);
 	}
-	if (get_current_charges() >= Q55T) {
+	if (get_current_charges() >= max_charges) {
 		systemMessage(user, "This crystal is already fully charged.");
 		return(0x00);
 	}
 	int num = charges + power;
-	if (num >= Q55T) {
-		num = Q55T;
+	if (num >= max_charges) {
+		num = max_charges;
 		systemMessage(user, "You completely recharge the crystal.");
 	} else {
 		systemMessage(user, "You recharge the crystal.");
@@ -261,7 +261,7 @@ function int try_recharge_with_item(obj it, obj user) {
 }
 
 trigger creation {
-	Q55T = 0x07D0;
+	max_charges = 0x07D0;
 	init_charges(0x01F4);
 	setObjVar(this, "isComCrystal", 0x01);
 	set_active_state(this, 0x00);
@@ -307,7 +307,7 @@ trigger targetobj {
 
 trigger message("speechrelayed") {
 	apply_pending_charges();
-	if (Q454) {
+	if (is_active) {
 		int Q527 = relay_speech(this, args[0x00], args[0x01]);
 		refresh_display_name();
 	}

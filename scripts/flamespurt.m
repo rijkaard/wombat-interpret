@@ -5,10 +5,10 @@ trigger 0x03E8 enterrange(0x03) {
 		obj player = target;
 		loc Q5IZ = getLocation(player);
 
-member loc Q5FI = getLocation(this);
+member loc spurt_loc = getLocation(this);
 
-member obj Q4PQ = requestCreateObjectAt(0x3709, Q5FI);
-		sfx(Q5FI, 0x011D, 0x011D);
+member obj fire_obj = requestCreateObjectAt(0x3709, spurt_loc);
+		sfx(spurt_loc, 0x011D, 0x011D);
 	}
 	return(0x01);
 }
@@ -16,7 +16,7 @@ member obj Q4PQ = requestCreateObjectAt(0x3709, Q5FI);
 trigger 0x03E8 enterrange(0x01) {
 	if (isPlayer(target)) {
 		int damage = random(0x01, 0x0A);
-		loc Q5FI = getLocation(this);
+		loc spurt_loc = getLocation(this);
 		obj player = target;
 		loc Q5IZ = getLocation(player);
 		doDamage(player, player, damage);
@@ -36,6 +36,6 @@ trigger 0x03E8 enterrange(0x00) {
 	return(0x00)}
 
 trigger 0x03E8 leaverange(0x03) {
-	deleteObject(Q4PQ);
+	deleteObject(fire_obj);
 	return(0x01);
 }

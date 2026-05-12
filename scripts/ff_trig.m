@@ -1,12 +1,12 @@
 inherits spelskil;
 
-member int Q4W8;
+member int caster_hit;
 
 trigger message("hitsomething") {
 	obj caster = get_spell_caster(this);
 	obj Q4U2 = args[0x00];
 	if (caster == Q4U2) {
-		Q4W8 = 0x01;
+		caster_hit = 0x01;
 	}
 	return(0x01);
 }
@@ -20,7 +20,7 @@ function void apply_fire_field_hit(obj Q4P2, obj target, int Q463) {
 	if (is_target_within_vertical_range(field, target)) {
 		sfx(getLocation(target), 0x0208, 0x00);
 		obj caster = get_spell_caster(field);
-		if ((Q4W8) || (target == caster)) {
+		if ((caster_hit) || (target == caster)) {
 			caster = NULL();
 		} else {
 			list msg_args;

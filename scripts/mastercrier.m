@@ -1,27 +1,27 @@
 inherits globals;
 
-member list Q641;
+member list crier_list;
 
 trigger message("towncrieradd") {
 	obj it = args[0x00];
-	if (!isInList(Q641, it)) {
-		appendToList(Q641, it);
+	if (!isInList(crier_list, it)) {
+		appendToList(crier_list, it);
 	}
 	return(0x01);
 }
 
 trigger message("towncrierremove") {
 	obj it = args[0x00];
-	if (isInList(Q641, it)) {
-		removeSpecificItem(Q641, it);
+	if (isInList(crier_list, it)) {
+		removeSpecificItem(crier_list, it);
 	}
 	return(0x01);
 }
 
 function void broadcast_to_criers(string Q56W, list args) {
-	int num = numInList(Q641);
+	int num = numInList(crier_list);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q641[i];
+		obj it = crier_list[i];
 		multiMessage(it, msg_key, args);
 	}
 	return();

@@ -1,6 +1,6 @@
 inherits globals;
 
-member int Q5M6;
+member int was_jailed;
 
 trigger creation {
 	callback(this, 0x0708, 0x74);
@@ -29,14 +29,14 @@ function void teleport_to_unjail_location(obj Q4XN) {
 trigger callback(0x74) {
 	shortcallback(this, 0x01, 0x75);
 	if (is_in_jail_location(this)) {
-		Q5M6 = 0x01;
+		was_jailed = 0x01;
 		teleport_to_unjail_location(this);
 	}
 	return(0x01);
 }
 
 trigger callback(0x75) {
-	if (Q5M6) {
+	if (was_jailed) {
 		systemMessage(this, "You have been released from jail");
 	}
 	if (hasObjVar(this, "UnJailLoc")) {

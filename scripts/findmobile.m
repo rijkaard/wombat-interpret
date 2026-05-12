@@ -1,6 +1,6 @@
-member list Q4QN;
+member list scan_results;
 
-member int Q5E0;
+member int match_count;
 
 function int filter_objects_by_criteria(list Q57R) {
 	int match_count = numInList(objects_to_filter_list);
@@ -34,15 +34,15 @@ function int filter_objects_by_criteria(list Q57R) {
 }
 
 function void scan() {
-	clearList(Q4QN);
+	clearList(scan_results);
 	if (hasObjVar(this, "findMobiles")) {
-		getMobsInRange(Q4QN, getLocation(this), 0x01F4);
+		getMobsInRange(scan_results, getLocation(this), 0x01F4);
 	} else {
 		if (hasObjVar(this, "findPlayers")) {
-			getPlayersInRange(Q4QN, getLocation(this), 0x01F4);
+			getPlayersInRange(scan_results, getLocation(this), 0x01F4);
 		}
 	}
-	Q5E0 = filter_objects_by_criteria(Q4QN);
+	match_count = filter_objects_by_criteria(scan_results);
 	return();
 }
 
@@ -63,14 +63,14 @@ trigger textentry(0x029A) {
 	}
 	if (text == "scan") {
 		scan();
-		systemMessage(sender, "" + Q5E0 + " matching mobiles were found.");
+		systemMessage(sender, "" + match_count + " matching mobiles were found.");
 		return(0x00);
 	}
 	int Q5FR = text;
-	if ((Q5FR < 0x00) || (Q5FR >= Q5E0)) {
+	if ((Q5FR < 0x00) || (Q5FR >= match_count)) {
 		systemMessage(sender, "Invalid mobile");
 		return(0x00);
 	}
-	int Q4Q1 = teleport(sender, getLocation(Q4QN[Q5FR]));
+	int Q4Q1 = teleport(sender, getLocation(scan_results[Q5FR]));
 	return(0x00);
 }

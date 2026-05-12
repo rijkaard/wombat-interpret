@@ -1,290 +1,290 @@
 inherits spelskil;
 
-member int Q559;
+member int cur_mana;
 
-member int Q4AP;
+member int caster_level;
 
-member int Q59M;
+member int initial_hp;
 
-member int Q59X;
+member int prev_hp;
 
-member int Q564;
+member int max_hp;
 
-member int Q63K;
+member int last_damage_taken;
 
-member int Q48D;
+member int difficulty;
 
-member int Q55A;
+member int magery_difficulty;
 
-member int Q52U;
+member int attack_difficulty;
 
-member int Q63S;
+member int difficulty_roll_min;
 
-member int Q453;
+member int selected_spell_level;
 
-member int Q42X;
+member int hp_threshold_high;
 
-member int Q42W;
+member int hp_heal_threshold;
 
-member int Q42V;
+member int hp_threshold_low;
 
-member int Q42U;
+member int hp_threshold_critical;
 
-member int Q5XJ;
+member int adjusted_spell_level;
 
-member int Q5UX;
+member int spell_scroll_type;
 
 forward void Q4O9(obj Q5DM);
 
 forward int consume_mana_if_available(obj user, int Q55B);
 
-forward int get_adjusted_spell_level(int Q453);
+forward int get_adjusted_spell_level(int selected_spell_level);
 
 forward void Q5UO(obj Q5DM);
 
-member list Q56P;
+member list spell_list;
 
 function int calculate_percentage_value(int maxValue, int Q5HW) {
 	return((maxValue * percentage) / 0x64);
 }
 
 function int calculate_magic_resistance_difficulty() {
-	Q55A = 0x00;
-	Q52U = 0x00;
-	if (Q559 < 0x4E) {
-		Q55A++;
+	magery_difficulty = 0x00;
+	attack_difficulty = 0x00;
+	if (cur_mana < 0x4E) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x1A) {
-		Q55A++;
+	if (cur_mana < 0x1A) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x10) {
-		Q55A++;
+	if (cur_mana < 0x10) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x0A) {
-		Q55A++;
+	if (cur_mana < 0x0A) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x06) {
-		Q55A++;
+	if (cur_mana < 0x06) {
+		magery_difficulty++;
 	}
-	if (Q4AP < 0x08) {
-		Q52U++;
+	if (caster_level < 0x08) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x06) {
-		Q52U++;
+	if (caster_level < 0x06) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x05) {
-		Q52U++;
+	if (caster_level < 0x05) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x04) {
-		Q52U++;
+	if (caster_level < 0x04) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x03) {
-		Q52U++;
+	if (caster_level < 0x03) {
+		attack_difficulty++;
 	}
-	if (Q55A < Q52U) {
-		Q48D = Q52U;
+	if (magery_difficulty < attack_difficulty) {
+		difficulty = attack_difficulty;
 	} else {
-		Q48D = Q55A;
+		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = Q55A;
-	string attack_difficulty_string = Q52U;
-	string b = Q48D;
-	return(Q48D);
+	string magery_difficulty_string = magery_difficulty;
+	string attack_difficulty_string = attack_difficulty;
+	string b = difficulty;
+	return(difficulty);
 }
 
 function int calculate_combat_difficulty_level() {
-	Q55A = 0x00;
-	Q52U = 0x00;
-	if (Q559 < 0x4E) {
-		Q55A++;
+	magery_difficulty = 0x00;
+	attack_difficulty = 0x00;
+	if (cur_mana < 0x4E) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x1A) {
-		Q55A++;
+	if (cur_mana < 0x1A) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x10) {
-		Q55A++;
+	if (cur_mana < 0x10) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x0A) {
-		Q55A++;
+	if (cur_mana < 0x0A) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x06) {
-		Q55A++;
+	if (cur_mana < 0x06) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x04) {
-		Q55A++;
+	if (cur_mana < 0x04) {
+		magery_difficulty++;
 	}
-	if (Q4AP < 0x07) {
-		Q52U++;
+	if (caster_level < 0x07) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x06) {
-		Q52U++;
-		Q52U++;
+	if (caster_level < 0x06) {
+		attack_difficulty++;
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x05) {
-		Q52U++;
+	if (caster_level < 0x05) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x04) {
-		Q52U++;
+	if (caster_level < 0x04) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x03) {
-		Q52U++;
+	if (caster_level < 0x03) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x02) {
-		Q52U++;
+	if (caster_level < 0x02) {
+		attack_difficulty++;
 	}
-	if (Q55A < Q52U) {
-		Q48D = Q52U;
+	if (magery_difficulty < attack_difficulty) {
+		difficulty = attack_difficulty;
 	} else {
-		Q48D = Q55A;
+		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = Q55A;
-	string attack_difficulty_string = Q52U;
-	string b = Q48D;
-	return(Q48D);
+	string magery_difficulty_string = magery_difficulty;
+	string attack_difficulty_string = attack_difficulty;
+	string b = difficulty;
+	return(difficulty);
 }
 
 function int calculate_enhanced_difficulty_level() {
-	Q55A = 0x00;
-	Q52U = 0x00;
-	if (Q559 < 0x34) {
-		Q55A++;
+	magery_difficulty = 0x00;
+	attack_difficulty = 0x00;
+	if (cur_mana < 0x34) {
+		magery_difficulty++;
 	}
-	if (Q559 < 0x10) {
-		Q55A++;
+	if (cur_mana < 0x10) {
+		magery_difficulty++;
 	}
-	if (Q4AP < 0x07) {
-		Q52U++;
+	if (caster_level < 0x07) {
+		attack_difficulty++;
 	}
-	if (Q4AP < 0x05) {
-		Q52U++;
+	if (caster_level < 0x05) {
+		attack_difficulty++;
 	}
-	if (Q55A < Q52U) {
-		Q48D = Q52U;
+	if (magery_difficulty < attack_difficulty) {
+		difficulty = attack_difficulty;
 	} else {
-		Q48D = Q55A;
+		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = Q55A;
-	string attack_difficulty_string = Q52U;
-	string b = Q48D;
-	return(Q48D);
+	string magery_difficulty_string = magery_difficulty;
+	string attack_difficulty_string = attack_difficulty;
+	string b = difficulty;
+	return(difficulty);
 }
 
 function int calculate_simple_difficulty_level() {
-	Q55A = 0x00;
-	Q52U = 0x00;
-	if (Q559 < 0x06) {
-		Q55A++;
+	magery_difficulty = 0x00;
+	attack_difficulty = 0x00;
+	if (cur_mana < 0x06) {
+		magery_difficulty++;
 	}
-	if (Q4AP < 0x04) {
-		Q52U++;
+	if (caster_level < 0x04) {
+		attack_difficulty++;
 	}
-	if (Q55A < Q52U) {
-		Q48D = Q52U;
+	if (magery_difficulty < attack_difficulty) {
+		difficulty = attack_difficulty;
 	} else {
-		Q48D = Q55A;
+		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = Q55A;
-	string attack_difficulty_string = Q52U;
-	string b = Q48D;
-	return(Q48D);
+	string magery_difficulty_string = magery_difficulty;
+	string attack_difficulty_string = attack_difficulty;
+	string b = difficulty;
+	return(difficulty);
 }
 
 function int pick_offensive_spell_level() {
-	Q453 = 0x00;
+	selected_spell_level = 0x00;
 	if (random(0x00, 0x01) == 0x01) {
-		Q63S = calculate_combat_difficulty_level();
-		Q453 = Q453 + 0x08;
+		difficulty_roll_min = calculate_combat_difficulty_level();
+		selected_spell_level = selected_spell_level + 0x08;
 	} else {
-		if (Q559 < 0x06) {
+		if (cur_mana < 0x06) {
 			if (random(0x00, 0x01) == 0x00) {
-				Q453 = Q453 + 0x08;
+				selected_spell_level = selected_spell_level + 0x08;
 			}
 		}
-		Q63S = calculate_magic_resistance_difficulty();
+		difficulty_roll_min = calculate_magic_resistance_difficulty();
 	}
-	Q453 = Q453 + random(Q63S, 0x07);
-	Q5XJ = get_adjusted_spell_level(Q453);
-	if (Q5XJ == 0x00) {
-		return(Q453);
+	selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x07);
+	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	if (adjusted_spell_level == 0x00) {
+		return(selected_spell_level);
 	}
-	return(Q5XJ);
+	return(adjusted_spell_level);
 }
 
 function int pick_combat_spell_level() {
-	Q453 = 0x08;
-	Q63S = calculate_combat_difficulty_level();
-	Q453 = Q453 + random(Q63S, 0x07);
-	Q5XJ = get_adjusted_spell_level(Q453);
-	if (Q5XJ == 0x00) {
-		return(Q453);
+	selected_spell_level = 0x08;
+	difficulty_roll_min = calculate_combat_difficulty_level();
+	selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x07);
+	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	if (adjusted_spell_level == 0x00) {
+		return(selected_spell_level);
 	}
-	return(Q5XJ);
+	return(adjusted_spell_level);
 }
 
 function int pick_neutral_spell_level() {
-	Q453 = 0x10;
-	if (Q559 < 0x0A) {
-		Q453 = 0x0F;
+	selected_spell_level = 0x10;
+	if (cur_mana < 0x0A) {
+		selected_spell_level = 0x0F;
 	} else {
-		Q63S = calculate_enhanced_difficulty_level();
-		Q453 = Q453 + random(Q63S, 0x02);
+		difficulty_roll_min = calculate_enhanced_difficulty_level();
+		selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x02);
 	}
-	if (Q4AP < 0x04) {
+	if (caster_level < 0x04) {
 		return(0x00 - 0x10);
 	}
-	Q5XJ = get_adjusted_spell_level(Q453);
-	if (Q5XJ == 0x00) {
-		return(Q453);
+	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	if (adjusted_spell_level == 0x00) {
+		return(selected_spell_level);
 	}
-	return(Q5XJ);
+	return(adjusted_spell_level);
 }
 
 function int pick_good_spell_level() {
-	Q453 = 0x13;
-	if (Q559 < 0x04) {
-		Q453 = 0x0F;
+	selected_spell_level = 0x13;
+	if (cur_mana < 0x04) {
+		selected_spell_level = 0x0F;
 	} else {
-		Q63S = calculate_simple_difficulty_level();
-		Q453 = Q453 + random(Q63S, 0x04);
+		difficulty_roll_min = calculate_simple_difficulty_level();
+		selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x04);
 	}
-	if (Q4AP < 0x02) {
+	if (caster_level < 0x02) {
 		return(0x00 - 0x13);
 	}
-	Q5XJ = get_adjusted_spell_level(Q453);
-	if (Q5XJ == 0x00) {
-		return(Q453);
+	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	if (adjusted_spell_level == 0x00) {
+		return(selected_spell_level);
 	}
-	return(Q5XJ);
+	return(adjusted_spell_level);
 }
 
 function int pick_heal_spell_level() {
-	Q453 = 0x18;
-	Q42W = calculate_percentage_value(Q564, 0x32);
-	if (Q559 < 0x0C) {
-		Q453 = 0x19;
+	selected_spell_level = 0x18;
+	hp_heal_threshold = calculate_percentage_value(max_hp, 0x32);
+	if (cur_mana < 0x0C) {
+		selected_spell_level = 0x19;
 	}
-	if (Q42W < Q59M) {
-		Q453 = 0x19;
+	if (hp_heal_threshold < initial_hp) {
+		selected_spell_level = 0x19;
 	}
-	string spell_level_str = Q453;
-	return(Q453);
+	string spell_level_str = selected_spell_level;
+	return(selected_spell_level);
 }
 
 function int get_spell_power_threshold() {
-	string spell_id_string = Q453;
-	if (Q4AP < 0x06) {
+	string spell_id_string = selected_spell_level;
+	if (caster_level < 0x06) {
 		return(0x00);
 	}
 	return(0x1A);
 }
 
 trigger creation {
-	Q59M = getCurHP(this);
-	Q564 = getMaxHP(this);
-	Q42X = calculate_percentage_value(Q564, 0x4B);
-	Q42V = calculate_percentage_value(Q564, 0x19);
-	Q42U = calculate_percentage_value(Q564, 0x0A);
-	Q59X = Q59M;
+	initial_hp = getCurHP(this);
+	max_hp = getMaxHP(this);
+	hp_threshold_high = calculate_percentage_value(max_hp, 0x4B);
+	hp_threshold_low = calculate_percentage_value(max_hp, 0x19);
+	hp_threshold_critical = calculate_percentage_value(max_hp, 0x0A);
+	prev_hp = initial_hp;
 	return(0x01);
 }
 
@@ -295,12 +295,12 @@ function void Q5UO(obj Q5DM) {
 	}
 	loc there = getLocation(target);
 	int Q4WB = getCurHP(Q5DM);
-	Q559 = getCurMana(Q5DM);
+	cur_mana = getCurMana(Q5DM);
 	int intelligence = getIntelligence(Q5DM);
 	if (!hasObjVar(this, "spellCastersLevel")) {
 		return();
 	}
-	Q4AP = getObjVar(Q5DM, "spellCastersLevel");
+	caster_level = getObjVar(Q5DM, "spellCastersLevel");
 	int Q4Y4;
 	if (!getCompileFlag(0x01)) {
 		Q4Y4 = getNotoriety(Q5DM);
@@ -317,24 +317,24 @@ function void Q5UO(obj Q5DM) {
 	int neutral;
 	int good;
 	int heal;
-	if (Q42X <= Q4WB) {
+	if (hp_threshold_high <= Q4WB) {
 		Q5X7 = 0x01;
 	}
-	if (Q42V <= Q4WB) {
-		if (Q4WB < Q42X) {
+	if (hp_threshold_low <= Q4WB) {
+		if (Q4WB < hp_threshold_high) {
 			Q5X7 = 0x02;
 		}
 	}
-	if (Q42U <= Q4WB) {
-		if (Q4WB < Q42V) {
+	if (hp_threshold_critical <= Q4WB) {
+		if (Q4WB < hp_threshold_low) {
 			Q5X7 = 0x03;
 		}
 	} else {
 		Q5X7 = 0x04;
 	}
-	string Q4XE = Q42X;
-	string Q4XD = Q42V;
-	string Q4XC = Q42U;
+	string Q4XE = hp_threshold_high;
+	string Q4XD = hp_threshold_low;
+	string Q4XC = hp_threshold_critical;
 	string Q4UO = Q4WB;
 	string Q5VH = Q5X7;
 	Q4OE = 0x00;
@@ -375,8 +375,8 @@ function void Q5UO(obj Q5DM) {
 	list Q4U0 = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
 	list Q4VN = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
 	list Q4O6 = 0x1F58, 0x01, 0x1A;
-	string Q47Q = Q559;
-	if (Q559 < 0x02) {
+	string Q47Q = cur_mana;
+	if (cur_mana < 0x02) {
 		int Q4AZ = random(0x01, 0x64);
 		if (Q4AZ < 0x23) {
 			attack(this, target);
@@ -390,18 +390,18 @@ function void Q5UO(obj Q5DM) {
 		if (Q4Y4 < 0x00) {
 			Q4OE = pick_offensive_spell_level();
 			if (Q4OE < 0x08) {
-				Q5UX = Q4OC[Q4OE * 0x03];
+				spell_scroll_type = Q4OC[Q4OE * 0x03];
 				targetType = Q4OC[(Q4OE * 0x03) + 0x01];
 				Q5MQ = Q4OC[(Q4OE * 0x03) + 0x02];
 			} else {
 				Q4OE = (Q4OE - 0x08);
-				Q5UX = Q4GL[Q4OE * 0x03];
+				spell_scroll_type = Q4GL[Q4OE * 0x03];
 				targetType = Q4GL[(Q4OE * 0x03) + 0x01];
 				Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
 			}
 		} else {
 			Q4OE = (pick_combat_spell_level() - 0x08);
-			Q5UX = Q4GL[Q4OE * 0x03];
+			spell_scroll_type = Q4GL[Q4OE * 0x03];
 			targetType = Q4GL[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
 		}
@@ -413,7 +413,7 @@ function void Q5UO(obj Q5DM) {
 				Q5UO(this);
 				return();
 			}
-			Q5UX = Q5BK[Q4OE * 0x03];
+			spell_scroll_type = Q5BK[Q4OE * 0x03];
 			targetType = Q5BK[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q5BK[(Q4OE * 0x03) + 0x02];
 		}
@@ -425,7 +425,7 @@ function void Q5UO(obj Q5DM) {
 				Q5UO(this);
 				return();
 			}
-			Q5UX = Q4U0[Q4OE * 0x03];
+			spell_scroll_type = Q4U0[Q4OE * 0x03];
 			targetType = Q4U0[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q4U0[(Q4OE * 0x03) + 0x02];
 		}
@@ -433,7 +433,7 @@ function void Q5UO(obj Q5DM) {
 	if (heal <= Q4AY) {
 		if (Q4AY < good) {
 			Q4OE = (pick_heal_spell_level() - 0x18);
-			Q5UX = Q4VN[Q4OE * 0x03];
+			spell_scroll_type = Q4VN[Q4OE * 0x03];
 			targetType = Q4VN[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
 		}
@@ -443,11 +443,11 @@ function void Q5UO(obj Q5DM) {
 			Q5UO(this);
 			return();
 		}
-		Q5UX = Q4O6[Q4OE * 0x03];
+		spell_scroll_type = Q4O6[Q4OE * 0x03];
 		targetType = Q4O6[(Q4OE * 0x03) + 0x01];
 		Q5MQ = Q4O6[(Q4OE * 0x03) + 0x02];
 	}
-	obj scroll = createGlobalObjectIn(Q5UX, Q5DM);
+	obj scroll = createGlobalObjectIn(spell_scroll_type, Q5DM);
 	if (scroll == NULL()) {
 		return();
 	}
@@ -491,8 +491,8 @@ function void Q4O9(obj Q5DM) {
 
 function int on_attacked(obj me, obj attacker) {
 	int unused;
-	Q63K = Q59X - getCurHP(me);
-	Q59X = getCurHP(me);
+	last_damage_taken = prev_hp - getCurHP(me);
+	prev_hp = getCurHP(me);
 	schedule_random_callback(this, 0x2D, 0x06, 0x0C);
 	return(0x00);
 }
@@ -514,7 +514,7 @@ function int consume_mana_if_available(obj user, int Q55B) {
 	return(0x00);
 }
 
-function int get_adjusted_spell_level(int Q453) {
+function int get_adjusted_spell_level(int selected_spell_level) {
 	obj target = getFirstVisableTargetInRange(this, 0x09);
 	if (target == NULL()) {
 		return(spell_level);

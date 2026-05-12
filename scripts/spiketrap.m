@@ -1,37 +1,37 @@
 inherits sndfx;
 
-member int Q5XS;
+member int is_active;
 
-member int Q5V3;
+member int obj_type;
 
-member loc Q68C;
+member loc east_hit_loc;
 
-member loc Q5DE;
+member loc south_hit_loc;
 
 member loc user_loc;
 
 trigger creation {
 	setObjVar(this, "isTrapped", 0x01);
 	user_loc = getLocation(this);
-	Q5V3 = getObjType(this);
-	switch(Q5V3) {
+	obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1108
-		Q68C = user_loc;
-		setX(Q68C, getX(user_loc) + 0x01);
+		east_hit_loc = user_loc;
+		setX(east_hit_loc, getX(user_loc) + 0x01);
 		break;
 	case 0x111B
-		Q5DE = user_loc;
-		setY(Q5DE, getY(user_loc) + 0x01);
+		south_hit_loc = user_loc;
+		setY(south_hit_loc, getY(user_loc) + 0x01);
 		break;
 	}
 	return(0x00);
 }
 
 trigger message("activate") {
-	Q5V3 = getObjType(this);
-	Q5XS = 0x01;
+	obj_type = getObjType(this);
+	is_active = 0x01;
 	if (hasObjVar(this, "disarmed")) {
-		switch(Q5V3) {
+		switch(obj_type) {
 		case 0x1109
 			setType(this, 0x1108);
 			break;
@@ -49,7 +49,7 @@ trigger message("activate") {
 		}
 		callback(this, 0x64, 0x2F);
 	} else {
-		switch(Q5V3) {
+		switch(obj_type) {
 		case 0x1108
 			doLocAnimation(user_loc, 0x1109, 0x06, 0x0C, 0x00, 0x00);
 			break;
@@ -79,9 +79,9 @@ trigger message("activate") {
 }
 
 trigger message("deactivate") {
-	Q5V3 = getObjType(this);
-	Q5XS = 0x00;
-	switch(Q5V3) {
+	obj_type = getObjType(this);
+	is_active = 0x00;
+	switch(obj_type) {
 	case 0x1109
 		setType(this, 0x1108);
 		break;
@@ -123,8 +123,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x23) {
-	Q5V3 = getObjType(this);
-	switch(Q5V3) {
+	obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1108
 	case 0x1109
 		setType(this, 0x110E);
@@ -150,8 +150,8 @@ trigger callback(0x23) {
 }
 
 trigger callback(0x24) {
-	Q5V3 = getObjType(this);
-	switch(Q5V3) {
+	obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x110E
 		setType(this, 0x1108);
 		doLocAnimation(user_loc, 0x110D, 0x05, 0x09, 0x01, 0x00);

@@ -1,0 +1,43 @@
+[
+  {
+    "script": "spellai.m",
+    "commentary": "The member naming is coherent and well-grounded in the code; the four HP-threshold members form a consistent set, and the mana/level/damage tracking members all match their assigned values.",
+    "renames": {
+      "spellai.Q559": { "verdict": "accept" },
+      "spellai.Q4AP": { "verdict": "accept" },
+      "spellai.Q59M": { "verdict": "accept" },
+      "spellai.Q59X": { "verdict": "accept" },
+      "spellai.Q564": { "verdict": "accept" },
+      "spellai.Q63K": { "verdict": "accept" },
+      "spellai.Q48D": { "verdict": "accept" },
+      "spellai.Q55A": { "verdict": "accept" },
+      "spellai.Q52U": { "verdict": "accept" },
+      "spellai.Q63S": { "verdict": "accept" },
+      "spellai.Q453": { "verdict": "accept" },
+      "spellai.Q42X": { "verdict": "accept" },
+      "spellai.Q42W": { "verdict": "accept" },
+      "spellai.Q42V": { "verdict": "accept" },
+      "spellai.Q42U": { "verdict": "accept" },
+      "spellai.Q5XJ": { "verdict": "accept" },
+      "spellai.Q5UX": { "verdict": "accept" },
+      "spellai.Q56P": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spiketrap.m",
+    "commentary": "All four members map cleanly to their assigned values; east_hit_loc and south_hit_loc correctly reflect the directional offset computed at creation.",
+    "renames": {
+      "spiketrap.Q5XS": { "verdict": "accept" },
+      "spiketrap.Q5V3": { "verdict": "accept" },
+      "spiketrap.Q68C": { "verdict": "accept" },
+      "spiketrap.Q5DE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spiritual.m",
+    "commentary": "",
+    "renames": {
+      "spiritual.Q5Z3": { "verdict": "accept" }
+    }
+  }
+]

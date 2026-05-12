@@ -1,6 +1,6 @@
 inherits polymrphbase;
 
-member int Q59T;
+member int new_body_type;
 
 trigger use {
 	if (!hasObjVar(user, "oldBodyType")) {
@@ -12,7 +12,7 @@ trigger use {
 }
 
 function void cast_polymorph(obj user, int newType) {
-	Q59T = newType;
+	new_body_type = newType;
 	begin_spell_cast(this, user);
 	return();
 }
@@ -30,7 +30,7 @@ trigger message("castspell") {
 		return(0x00);
 	}
 	if ((!(hasObjVar(user, "oldBodyType"))) && (try_cast_spell(user, getLocation(user), this))) {
-		apply_polymorph(user, Q59T);
+		apply_polymorph(user, new_body_type);
 	} else {
 		display_spell_fizzle_effect(user);
 	}

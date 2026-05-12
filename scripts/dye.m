@@ -1,6 +1,6 @@
 inherits globals;
 
-member obj Q66O;
+member obj dye_tub;
 
 function int is_dye_item(obj it) {
 	int item_type_id = getObjType(it);
@@ -16,7 +16,7 @@ trigger creation {
 }
 
 trigger use {
-	Q66O = NULL();
+	dye_tub = NULL();
 	systemMessage(user, "Select the dye tub to use the dyes on.");
 	targetObj(user, this);
 	return(0x00);
@@ -27,18 +27,18 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (is_dye_item(usedon)) {
-		Q66O = usedon;
+		dye_tub = usedon;
 		selectHue(user, this, 0x00, 0x0FAB);
 	} else {
-		Q66O = NULL();
+		dye_tub = NULL();
 		systemMessage(user, "Use that on a dye tub.");
 	}
 	return(0x00);
 }
 
 trigger hueselected(0x00) {
-	if (!is_dye_item(Q66O)) {
-		Q66O = NULL();
+	if (!is_dye_item(dye_tub)) {
+		dye_tub = NULL();
 		return(0x00);
 	}
 	if (objhue < 0x02) {
@@ -47,8 +47,8 @@ trigger hueselected(0x00) {
 	if (objhue > 0x03E9) {
 		objhue = 0x03E9;
 	}
-	setHue(Q66O, objhue);
-	Q66O = NULL();
+	setHue(dye_tub, objhue);
+	dye_tub = NULL();
 	int usesLeft = getObjVar(this, "usesLeft");
 	if (usesLeft == 0x01) {
 		systemMessage(user, "You used up the dye.");

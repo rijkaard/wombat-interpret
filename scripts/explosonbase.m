@@ -1,10 +1,10 @@
 inherits spelskil;
 
-member int Q5NQ;
+member int reflected;
 
-member obj Q57L;
+member obj caster;
 
-member obj Q57M;
+member obj target;
 
 function int apply_explosion(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
@@ -16,10 +16,10 @@ function int apply_explosion(obj user, obj usedon, int Q5NM) {
 		faceHere(user, getDirectionInternal(caster_loc, there));
 		doMobAnimation(usedon, 0x36BD, 0x14, 0x0A, 0x00, 0x00);
 		sfx(there, 0x0207, 0x00);
-		Q57M = usedon;
-		Q57L = user;
+		target = usedon;
+		caster = user;
 		callback(this, 0x03, 0x19);
-		Q5NQ = reflected;
+		reflected = reflected;
 		handle_pvp_crime_report(user, usedon, 0x02, reflected);
 	}
 	trigger_mana_drain_if_enabled(this, success);
@@ -27,7 +27,7 @@ function int apply_explosion(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, Q57L, Q57M, 0x04, Q5NQ);
+	int Q527 = apply_spell_damage(this, caster, target, 0x04, reflected);
 	trigger_mana_drain(this);
 	return(0x00);
 }
