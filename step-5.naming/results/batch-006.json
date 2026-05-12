@@ -1,0 +1,54 @@
+{
+  "pet.Q4C0": "handle_release_command",
+  "pet.Q4C0:Q698": "command_string",
+
+  "poisonbase.Q4LR": "apply_poison_effect",
+  "poisonbase.Q4LR:Q5NM": "reverse",
+  "poisonbase.Q4LR:Q5NC": "poisoned",
+  "poisonbase.Q4LR:Q5JD": "poison_level",
+  "poisonbase.Q4LR:Q66X": "magery_skill",
+  "poisonbase.Q4LR:Q4VS": "caster_loc",
+
+  "posnfildbase.Q4LS": "apply_poison_field",
+  "posnfildbase.Q4LS:Q5NC": "success",
+  "posnfildbase.Q4LS:Q4VS": "caster_loc",
+  "posnfildbase.Q4LS:Q4HC": "dx",
+  "posnfildbase.Q4LS:Q4HD": "dy",
+  "posnfildbase.Q4LS:Q5ID": "pos1",
+  "posnfildbase.Q4LS:Q5IE": "pos2",
+  "posnfildbase.Q4LS:Q5IF": "pos3",
+  "posnfildbase.Q4LS:Q5IG": "pos4",
+  "posnfildbase.Q4LS:Q67X": "field_tile_type",
+  "posnfildbase.Q4LS:Q44V": "abs_dx",
+  "posnfildbase.Q4LS:Q44W": "abs_dy",
+  "posnfildbase.Q4LS:Q5EC": "is_harmful",
+
+  "protectbase.Q4LV": "apply_protection_effect",
+  "protectbase.Q4LV:Q5NC": "success",
+  "protectbase.Q4LV:Q4NC": "duration",
+  "protectbase.Q4LV:Q4VS": "caster_loc",
+  "protectbase.Q4LV:Q52W": "item_modifier",
+  "protectbase.Q4LV:Q527": "notoriety_result",
+
+  "reactarmbase.Q4LX": "apply_reactive_armor",
+  "reactarmbase.Q4LX:Q5NC": "success",
+  "reactarmbase.Q4LX:Q4VS": "caster_loc",
+  "reactarmbase.Q4LX:Q4NC": "duration",
+  "reactarmbase.Q4LX:Q527": "notoriety_result",
+
+  "resurectbase.Q4M2": "apply_resurrection",
+  "resurectbase.Q4M2:Q5NC": "success",
+  "resurectbase.Q4M2:Q4VS": "caster_loc",
+  "resurectbase.Q4M2:Q527": "notoriety_result",
+
+  "shipplank.Q5RW": "handle_ghost_plank_use",
+  "shipplank.Q5RW:Q5T4": "plank_type",
+  "shipplank.Q5RW:Q5IB": "plank",
+  "shipplank.Q5RW:Q50U": "is_open",
+  "shipplank.Q5RW:Q5GC": "on_ship",
+  "shipplank.Q5RW:Q50S": "is_locked",
+
+  "spelskil.Q49R": "validate_cast_location",
+  "spelskil.Q49R:Q55B": "mana_cost",
+  "spelskil.Q49R:Q671": "caster_loc"
+}

@@ -1,7 +1,7 @@
 inherits nrgyfildbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -27,7 +27,7 @@ trigger targetloc {
 			return(0x00);
 		}
 		if (Q4LT(user, place, this)) {
-			Q4JP(user, place);
+			cast_energy_field(user, place);
 		} else {
 			display_spell_fizzle_effect(user);
 		}

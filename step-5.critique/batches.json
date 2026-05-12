@@ -1,0 +1,88 @@
+[
+  {
+    "scripts": [
+      "aprotectbase",
+      "archcurebase",
+      "bounty",
+      "bspiritai"
+    ]
+  },
+  {
+    "scripts": [
+      "build",
+      "comcrystal",
+      "curebase",
+      "dexdown"
+    ]
+  },
+  {
+    "scripts": [
+      "dexup",
+      "firefildbase",
+      "gatetrvlbase",
+      "globals"
+    ]
+  },
+  {
+    "scripts": [
+      "grthealbase",
+      "harbormaster",
+      "healbase",
+      "housekey"
+    ]
+  },
+  {
+    "scripts": [
+      "incogntobase",
+      "inscribe",
+      "intdown",
+      "intup"
+    ]
+  },
+  {
+    "scripts": [
+      "invisbase",
+      "manadranbase",
+      "manavampbase",
+      "markbase"
+    ]
+  },
+  {
+    "scripts": [
+      "mindblstbase",
+      "multistuff",
+      "nitesitebase",
+      "nrgyfildbase"
+    ]
+  },
+  {
+    "scripts": [
+      "orderchaos",
+      "parafildbase",
+      "paralyzebase",
+      "pet"
+    ]
+  },
+  {
+    "scripts": [
+      "poisonbase",
+      "posnfildbase",
+      "protectbase",
+      "reactarmbase"
+    ]
+  },
+  {
+    "scripts": [
+      "resurectbase",
+      "shipplank",
+      "spelskil",
+      "strdown"
+    ]
+  },
+  {
+    "scripts": [
+      "strup",
+      "wallstonbase"
+    ]
+  }
+]

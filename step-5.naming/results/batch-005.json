@@ -1,0 +1,58 @@
+{
+  "nitesitebase.Q4LF": "apply_night_sight",
+  "nitesitebase.Q4LF:Q5NC": "success",
+  "nitesitebase.Q4LF:Q4VS": "user_loc",
+  "nitesitebase.Q4LF:Q4YJ": "light_level",
+  "nitesitebase.Q4LF:Q527": "notoriety_result",
+
+  "nrgyfildbase.Q4JP": "cast_energy_field",
+  "nrgyfildbase.Q4JP:Q5NC": "success",
+  "nrgyfildbase.Q4JP:Q4VS": "user_loc",
+  "nrgyfildbase.Q4JP:Q4HC": "dx",
+  "nrgyfildbase.Q4JP:Q4HD": "dy",
+  "nrgyfildbase.Q4JP:Q5ID": "loc1",
+  "nrgyfildbase.Q4JP:Q5IE": "loc2",
+  "nrgyfildbase.Q4JP:Q5IF": "loc3",
+  "nrgyfildbase.Q4JP:Q5IG": "loc4",
+  "nrgyfildbase.Q4JP:Q67X": "wall_tile",
+  "nrgyfildbase.Q4JP:Q44V": "abs_dx",
+  "nrgyfildbase.Q4JP:Q44W": "abs_dy",
+  "nrgyfildbase.Q4JP:Q5EC": "field_strength",
+
+  "orderchaos.Q5YE": "handle_virtue_guard_speech",
+  "orderchaos.Q5YE:Q5H7": "responses",
+  "orderchaos.Q5YE:Q58D": "response",
+
+  "orderchaos.Q4CQ": "handle_shield_speech",
+  "orderchaos.Q4CQ:Q5H7": "responses",
+  "orderchaos.Q4CQ:Q58D": "response",
+  "orderchaos.Q4CQ:Q5RU": "sigil",
+
+  "parafildbase.Q4LH": "cast_paralyze_field",
+  "parafildbase.Q4LH:Q5NC": "success",
+  "parafildbase.Q4LH:Q4VS": "user_loc",
+  "parafildbase.Q4LH:Q4HC": "dx",
+  "parafildbase.Q4LH:Q4HD": "dy",
+  "parafildbase.Q4LH:Q5ID": "loc1",
+  "parafildbase.Q4LH:Q5IE": "loc2",
+  "parafildbase.Q4LH:Q5IF": "loc3",
+  "parafildbase.Q4LH:Q5IG": "loc4",
+  "parafildbase.Q4LH:Q67X": "wall_tile",
+  "parafildbase.Q4LH:Q44V": "abs_dx",
+  "parafildbase.Q4LH:Q44W": "abs_dy",
+  "parafildbase.Q4LH:Q5EC": "field_strength",
+
+  "paralyzebase.Q4LI": "apply_paralyze",
+  "paralyzebase.Q4LI:Q5NM": "damage_flag",
+  "paralyzebase.Q4LI:Q5NC": "success",
+  "paralyzebase.Q4LI:Q4NC": "duration",
+  "paralyzebase.Q4LI:Q4VS": "user_loc",
+  "paralyzebase.Q4LI:Q67T": "prev_wait_state",
+
+  "pet.Q4KK": "check_loyalty",
+  "pet.Q4KK:Q57Y": "difficulty",
+
+  "pet.Q4BZ": "handle_patrol_command",
+  "pet.Q4BZ:Q698": "cmd",
+  "pet.Q4BZ:Q4E3": "is_patrolling"
+}

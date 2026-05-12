@@ -1,0 +1,38 @@
+Changed renames: 19 of 274 total
+
+"aprotectbase.Q4IW:Q527"  "notoriety_result" → "not_delta"  // The variable holds the return value of apply_spell_notoriety, which is a notoriety delta, and is immediately discarded; a short name like not_delta is more appropriate for an unused intermediate.
+"archcurebase.Q4IV:Q527"  "notoriety_result" → "not_delta"  // Same pattern as aprotectbase: the return value of apply_spell_notoriety is assigned but never read, so a short discard-style name is clearer than the verbose notoriety_result.
+"bounty.Q4J1"             "handle_kill_and_bounty" → "apply_bounty_on_kill"  // The function processes a kill report and sets a bounty if the threshold is exceeded, so apply_bounty_on_kill captures the action and trigger context more precisely than handle_kill_and_bounty.
+"curebase.Q4JD:Q5NC"      "success" → "poisoned_flag"  // The variable tracks whether the target was poisoned (enabling a cure attempt), not whether the cure itself succeeded; 'success' implies a final outcome that isn't determined until the random roll inside the branch.
+"gatetrvlbase.Q4K4:Q4R9"  "gate_a" → "source_gate"  // Q4R9 is created at the casting location and stored as 'sourceGate' on the other gate, so source_gate conveys its role where gate_a does not.
+"gatetrvlbase.Q4K4:Q4R8"  "gate_b" → "dest_gate"  // Q4R8 is teleported to the runestone destination and holds a reference back to the source gate, making dest_gate more precise than gate_b.
+"harbormaster.Q440:Q52Q"  "put_result" → "ticket_put_result"  // The variable captures the result of putting the claim ticket into the ship container specifically, making the receiver clearer than the generic put_result.
+"incogntobase.Q4KA:Q4G8"  "temp" → "unused"  // The variable is declared but never assigned or read; 'unused' makes the dead slot explicit rather than implying it holds a temporary value.
+"inscribe.Q61L:Q66P"      "item_type" → "obj_type"  // The codebase consistently uses 'obj_type' or 'item_type_id' for getObjType results; 'item_type' is slightly ambiguous against those established patterns.
+"markbase.Q4KT:Q5DR"      "msg_args" → "args"  // The list is always empty and used solely as the message args parameter; 'args' is shorter and sufficient in context.
+"nitesitebase.Q4LF:Q527"  "notoriety_result" → "notoriety_delta"  // apply_spell_notoriety returns a delta value, not a generic result, and 'delta' is the term used in the underlying helpers.
+"nrgyfildbase.Q4JP:Q5EC"  "field_strength" → "harm_level"  // The parameter is passed as the 'Q5EC' harm/damage-level argument to create_field_wall, not a general field strength; 'harm_level' matches the semantic role in the wall creation call.
+"paralyzebase.Q4LI:Q5NM"  "damage_flag" → "reverse"  // The argument controls aggressor/victim swap in apply_damage_clamped and handle_pvp_crime_report, matching the 'reverse' parameter name used in those callee functions; it is not specifically about damage.
+"paralyzebase.Q4LI:Q67T"  "prev_wait_state" → "wait_state"  // The variable is assigned from waitState() after setWaitState() has already been called, so it holds the newly-set state rather than a previous one; it is also dead code never read after assignment.
+"pet.Q4C0:Q698"           "command_string" → "cmd"  // This is the same command-word parameter as Q4BZ:Q698, which was renamed to cmd; using command_string here creates an inconsistency across sibling command-handler functions.
+"poisonbase.Q4LR:Q5NC"    "poisoned" → "poison_applied"  // The name 'poisoned' creates confusion alongside the hasScript(usedon, "poisoned") and attachScript(usedon, "poisoned") calls in the same function body.
+"posnfildbase.Q4LS:Q5NC"  "success" → "field_created"  // There is already an 'int success = 0x00' local variable declared in the same function (line 3497), so renaming Q5NC to 'success' would produce a name collision.
+"spelskil.Q49R"           "validate_cast_location" → "check_cast_conditions"  // The function checks both location eligibility (areSpellsOkay) and all other cast prerequisites, not just location.
+"strup.Q65X"              "cancel_stat_effect" → "remove_str_buff"  // The function only removes the strength-up stat effect (stat_type 0, is_up 1), so the name should reflect the specific stat rather than the generic concept.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bounty.m: The proposed name for Q4J1 implies the function handles both a kill and a bounty as separate concerns, but the function only evaluates the kill count and conditionally sets a bounty; a verb_noun that makes the conditional nature clear is more accurate.
+  firefildbase.m: The field-position locals (loc_plus1 etc.) are clear and accurate; Q5EC as 'damage' is a reasonable interpretation since the parameter role in create_field_wall is damage, even though it is always 0 here.
+  gatetrvlbase.m: gate_a and gate_b lose the source/destination distinction that the code makes explicit via setObjVar(Q4R8, 'sourceGate', Q4R9); source_gate and dest_gate are more informative.
+  harbormaster.m: put_result is assigned but never read; the name is acceptable but could be more specific.
+  incogntobase.m: Q4G8 is declared but never read or assigned after declaration; 'temp' is a harmless placeholder for a dead variable.
+  multistuff.m: Q58L param Q68S is a list of mobiles, not a single mobile; the proposed name 'mobiles' is correct and consistent.
+  nitesitebase.m: Q527 receives the return of apply_spell_notoriety but is never read; 'notoriety_result' is accurate though the variable is effectively unused.
+  paralyzebase.m: Q5NM is a reverse/reflection flag, not a damage flag; Q67T is read after setWaitState so it holds the new state, not the previous one, and is unused dead code.
+  pet.m: Q4C0:Q698 is proposed as command_string while the identical parameter in Q4BZ is proposed as cmd; they should be consistent.
+  poisonbase.m: Q5NC renamed to 'poisoned' is ambiguous alongside hasScript/attachScript calls using the string "poisoned" in the same function; 'poison_applied' is clearer.
+  posnfildbase.m: Q5NC renamed to 'success' collides with the existing unrelated 'success' local already declared in the same function scope.
+  spelskil.m: Q49R validates location-based spell permission but also delegates to validate_cast_prereqs, so validate_cast_location understates its scope.
+  strup.m: Q65X removes the strength-up effect specifically (callback 0x67 maps to strup, stat_type=0 is STR, is_up=1); 'cancel_stat_effect' is too generic for a script that only ever removes a STR buff.

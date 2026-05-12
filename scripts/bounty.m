@@ -508,7 +508,7 @@ function void setBounty(obj killer) {
 	return();
 }
 
-function void Q4J1(obj killer, obj victim) {
+function void apply_bounty_on_kill(obj killer, obj victim) {
 	if (process_kill_report(killer, victim) > 0x0A) {
 		setBounty(killer);
 	}
@@ -524,13 +524,13 @@ trigger creation {
 		return(0x01);
 	}
 	obj killer = getObjVar(this, "bountyKiller");
-	Q4J1(killer, this);
+	apply_bounty_on_kill(killer, this);
 	return(0x01);
 }
 
 trigger speech("add") {
 	if (0x00) {
-		Q4J1(speaker, this);
+		apply_bounty_on_kill(speaker, this);
 	}
 	return(0x01);
 }

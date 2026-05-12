@@ -26,7 +26,7 @@ function int Q4IT(obj user, obj usedon, int Q4ID, int Q5NM) {
 		sfx(there, 0x01EA, 0x00);
 		doMobAnimation(usedon, Q5A7, 0x0A, 0x0F, 0x00, 0x00);
 		for (int s = 0x00; s < 0x03; s++) {
-			if (Q41Q(usedon, s, Q5VZ, Q4NC)) {
+			if (apply_stat_effect_if_absent(usedon, s, Q5VZ, Q4NC)) {
 				Q5NC = 0x01;
 			}
 		}

@@ -1,0 +1,66 @@
+[
+  {
+    "script": "mindblstbase.m",
+    "commentary": "",
+    "renames": {
+      "mindblstbase.Q4LB": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q5NM": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q5NC": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q4VS": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q4HB": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q5A1": { "verdict": "accept" },
+      "mindblstbase.Q4LB:Q5A0": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "multistuff.m",
+    "commentary": "Q58L param Q68S is a list of mobiles, not a single mobile; the proposed name 'mobiles' is correct and consistent.",
+    "renames": {
+      "multistuff.Q58L": { "verdict": "accept" },
+      "multistuff.Q4D1": { "verdict": "accept" },
+      "multistuff.Q4A5": { "verdict": "accept" },
+      "multistuff.Q58L:Q5AK": { "verdict": "accept" },
+      "multistuff.Q58L:Q68S": { "verdict": "accept" },
+      "multistuff.Q58L:Q68D": { "verdict": "accept" },
+      "multistuff.Q58L:Q52R": { "verdict": "accept" },
+      "multistuff.Q58L:Q5HY": { "verdict": "accept" },
+      "multistuff.Q4D1:Q68S": { "verdict": "accept" },
+      "multistuff.Q4D1:Q68D": { "verdict": "accept" },
+      "multistuff.Q4D1:Q5AK": { "verdict": "accept" },
+      "multistuff.Q4D1:Q527": { "verdict": "accept" },
+      "multistuff.Q4A5:Q68S": { "verdict": "accept" },
+      "multistuff.Q4A5:Q4H5": { "verdict": "accept" },
+      "multistuff.Q4A5:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nitesitebase.m",
+    "commentary": "Q527 receives the return of apply_spell_notoriety but is never read; 'notoriety_result' is accurate though the variable is effectively unused.",
+    "renames": {
+      "nitesitebase.Q4LF": { "verdict": "accept" },
+      "nitesitebase.Q4LF:Q5NC": { "verdict": "accept" },
+      "nitesitebase.Q4LF:Q4VS": { "verdict": "accept" },
+      "nitesitebase.Q4LF:Q4YJ": { "verdict": "accept" },
+      "nitesitebase.Q4LF:Q527": { "verdict": "suggest", "suggestion": "notoriety_delta", "reason": "apply_spell_notoriety returns a delta value, not a generic result, and 'delta' is the term used in the underlying helpers." }
+    }
+  },
+  {
+    "script": "nrgyfildbase.m",
+    "commentary": "",
+    "renames": {
+      "nrgyfildbase.Q4JP": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5NC": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q4VS": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q4HC": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q4HD": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5ID": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5IE": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5IF": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5IG": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q67X": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q44V": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q44W": { "verdict": "accept" },
+      "nrgyfildbase.Q4JP:Q5EC": { "verdict": "suggest", "suggestion": "harm_level", "reason": "The parameter is passed as the 'Q5EC' harm/damage-level argument to create_field_wall, not a general field strength; 'harm_level' matches the semantic role in the wall creation call." }
+    }
+  }
+]

@@ -277,7 +277,7 @@ trigger message("useSkill") {
 	return(0x00);
 }
 
-function int Q61L(obj user, obj usedon) {
+function int handle_inscription_target(obj user, obj usedon) {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -285,8 +285,8 @@ function int Q61L(obj user, obj usedon) {
 		systemMessage(user, "Someone else is inscribing that item.");
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	switch(Q66P) {
+	int obj_type = getObjType(usedon);
+	switch(obj_type) {
 	case 0x0EF3
 	case 0x0E34
 		Q56M = usedon;
@@ -322,7 +322,7 @@ function int Q61L(obj user, obj usedon) {
 }
 
 trigger targetobj {
-	if (!Q61L(user, usedon)) {
+	if (!handle_inscription_target(user, usedon)) {
 		clear_all_spell_lists();
 		schedule_inscription_callback(this, 0x01);
 	} else {
@@ -439,7 +439,7 @@ function void Q4YH(int Q5UT) {
 	}
 	int Q5US = calculate_spell_difficulty(Q5UT);
 	int Q55B = get_spell_mana_cost(Q5US);
-	if (Q49R(Q62D, Q66U, Q55B)) {
+	if (check_cast_conditions(Q62D, Q66U, Q55B)) {
 		loseMana(Q62D, Q55B);
 		int Q4OU = 0x00;
 		int Q4IA = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(Q5UT));

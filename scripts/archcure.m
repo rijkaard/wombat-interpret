@@ -1,7 +1,7 @@
 inherits archcurebase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -27,7 +27,7 @@ trigger targetloc {
 			return(0x00);
 		}
 		if (Q4LT(user, place, this)) {
-			Q4IV(user, place, 0x00);
+			apply_area_cure(user, place, 0x00);
 		} else {
 			display_spell_fizzle_effect(user);
 		}

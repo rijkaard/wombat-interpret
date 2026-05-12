@@ -34,7 +34,7 @@ forward void request_terrain_scan_area();
 
 forward void show_transition_type_menu();
 
-forward void Q5RR();
+forward void run_shade_mountains();
 
 forward void show_embankment_type_selector();
 
@@ -44,7 +44,7 @@ forward void prompt_elevation_and_randomization();
 
 forward void show_random_tile_type_selector();
 
-forward void Q65Z();
+forward void run_undo_terrain();
 
 forward void prompt_terrain_raise_amount();
 
@@ -650,7 +650,7 @@ trigger typeselected(0x00) {
 		show_transition_type_menu();
 		break;
 	case 0x04
-		Q5RR();
+		run_shade_mountains();
 		break;
 	case 0x05
 		show_embankment_type_selector();
@@ -671,7 +671,7 @@ trigger typeselected(0x00) {
 		prompt_terrain_lower_amount();
 		break;
 	case 0x0B
-		Q65Z();
+		run_undo_terrain();
 		break;
 	default
 		break;
@@ -835,7 +835,7 @@ trigger typeselected(0x02) {
 	return(0x00);
 }
 
-function void Q5RR() {
+function void run_shade_mountains() {
 	run_terrain_scan(0x05);
 	return();
 }
@@ -910,7 +910,7 @@ trigger typeselected(0x04) {
 	return(0x00);
 }
 
-function void Q65Z() {
+function void run_undo_terrain() {
 	run_terrain_scan(0x07);
 	return();
 }

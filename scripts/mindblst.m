@@ -1,7 +1,7 @@
 inherits mindblstbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -29,10 +29,10 @@ trigger targetobj {
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4LB(usedon, user, 0x01);
+				apply_mind_blast(usedon, user, 0x01);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4LB(user, usedon, 0x00);
+				apply_mind_blast(user, usedon, 0x00);
 			}
 		} else {
 			display_spell_fizzle_effect(user);

@@ -22,7 +22,7 @@ forward void play_confused_response(obj );
 
 forward void abandon_owner(obj );
 
-forward int Q4KK(obj , int );
+forward int check_loyalty(obj , int );
 
 forward int find_name_index_in_list(list , obj );
 
@@ -36,7 +36,7 @@ forward int handle_guard_command(obj , string , obj , int );
 
 forward int handle_friend_command(obj , string , obj );
 
-forward int Q4BZ(obj , string , obj );
+forward int handle_patrol_command(obj , string , obj );
 
 forward int Q4C2(obj , string , obj );
 
@@ -50,7 +50,7 @@ forward int handle_drop_command(obj , string , obj );
 
 forward int handle_report_command(obj , string , obj );
 
-forward int Q4C0(obj , string , obj );
+forward int handle_release_command(obj , string , obj );
 
 forward int handle_stop_command(obj , string , obj );
 
@@ -294,7 +294,7 @@ trigger lookedat {
 	return(0x01);
 }
 
-function int Q4KK(obj this, int Q57Y) {
+function int check_loyalty(obj this, int Q57Y) {
 	int myLoyalty;
 	string debug;
 	myLoyalty = get_loyalty_value();
@@ -302,7 +302,7 @@ function int Q4KK(obj this, int Q57Y) {
 		debug = myLoyalty;
 		bark(this, debug);
 	}
-	if ((random(0x00, 0x64) + Q57Y) > myLoyalty) {
+	if ((random(0x00, 0x64) + difficulty) > myLoyalty) {
 		play_refuse_response(this);
 		if (myLoyalty < 0x00) {
 			abandon_owner(this);
@@ -402,7 +402,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (handle_friend_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4BZ(this, Q698, speaker)) {
+	if (handle_patrol_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (Q4C2(this, Q698, speaker)) {
@@ -423,7 +423,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (handle_report_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	if (Q4C0(this, Q698, speaker)) {
+	if (handle_release_command(this, Q698, speaker)) {
 		return(0x01);
 	}
 	if (handle_stop_command(this, Q698, speaker)) {
@@ -495,18 +495,18 @@ function int handle_friend_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int Q4BZ(obj this, string Q698, obj speaker) {
-	int Q4E3 = 0x00;
-	if (Q698 != "patrol") {
+function int handle_patrol_command(obj this, string Q698, obj speaker) {
+	int is_patrolling = 0x00;
+	if (cmd != "patrol") {
 		return(0x00);
 	}
 	if (0x00) {
 		bark(this, "Got order to patrol.");
 	}
 	if (hasObjVar(this, "continuePatrol")) {
-		Q4E3 = getObjVar(this, "continuePatrol");
+		is_patrolling = getObjVar(this, "continuePatrol");
 	}
-	if (!Q4E3) {
+	if (!is_patrolling) {
 		setObjVar(this, "continuePatrol", 0x01);
 		if (!isPet(this)) {
 			bark(this, "Patrolling.");
@@ -531,7 +531,7 @@ function int Q4C2(obj this, string Q698, obj speaker) {
 	if (Q698 != "stay") {
 		return(0x00);
 	}
-	if (!Q4KK(this, 0x00)) {
+	if (!check_loyalty(this, 0x00)) {
 		return(0x01);
 	}
 	removeObjVar(this, "petWhoFollow");
@@ -593,7 +593,7 @@ function int Q4BP(obj this, string Q698, obj speaker) {
 	if (0x00) {
 		bark(this, "Got order to come.");
 	}
-	if ((pet_has_boss(this, speaker)) && (Q4KK(this, 0x00))) {
+	if ((pet_has_boss(this, speaker)) && (check_loyalty(this, 0x00))) {
 		walkTo(this, getLocation(speaker), 0x0A);
 	}
 	return(0x01);
@@ -634,8 +634,8 @@ function int handle_report_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int Q4C0(obj this, string Q698, obj speaker) {
-	if (Q698 != "release") {
+function int handle_release_command(obj this, string Q698, obj speaker) {
+	if (cmd != "release") {
 		return(0x00);
 	}
 	if (isPet(this)) {
@@ -735,7 +735,7 @@ trigger targetloc {
 		return(0x00);
 	}
 	if (hasObjVar(this, "petGuard")) {
-		if (Q4KK(this, 0x00)) {
+		if (check_loyalty(this, 0x00)) {
 			guard_location(place, this);
 		}
 		removeObjVar(this, "petGuard");
@@ -796,7 +796,7 @@ function void add_pet_boss(obj pet, obj Q5CJ) {
 
 function void Q4LN(obj this, obj usedon, obj user) {
 	debugMessage("I are here");
-	if (Q4KK(this, 0x00)) {
+	if (check_loyalty(this, 0x00)) {
 		string Q60K;
 		if (hasObjVar(this, "isPet")) {
 			Q60K = "I shall obey the orders given me by " + getName(usedon) + " and treat " + getHimHer(usedon) + " as a friend.";
@@ -817,7 +817,7 @@ function void Q4LN(obj this, obj usedon, obj user) {
 }
 
 function void Q4LL(obj this, obj usedon, obj user) {
-	if (Q4KK(this, 0x00)) {
+	if (check_loyalty(this, 0x00)) {
 		loc place = getLocation(usedon);
 		walkTo(this, place, 0x0B);
 
@@ -833,7 +833,7 @@ function void Q4LM(obj this, obj usedon, obj user) {
 	if (pet_has_boss(this, usedon)) {
 		play_ack_response(this);
 	} else {
-		if (!Q4KK(this, 0x00)) {
+		if (!check_loyalty(this, 0x00)) {
 			return();
 		}
 	}
@@ -853,7 +853,7 @@ function void Q4LO(obj this, obj usedon, obj user) {
 		copyControllerInfo(this, user);
 		add_guard_protection(usedon, this);
 	} else {
-		if (Q4KK(this, 0x00)) {
+		if (check_loyalty(this, 0x00)) {
 			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
 			if (!check_mobile_has_house_key(Q4UO, user)) {
 				bark(this, "Items in other people's houses or ships cannot be guarded.");
@@ -899,7 +899,7 @@ function void Q4LK(obj this, obj usedon, obj user) {
 		bark(this, "I am no murderer!");
 		return();
 	}
-	if (Q4KK(this, Q57Y)) {
+	if (check_loyalty(this, Q57Y)) {
 		if (0x00) {
 			bark(this, "Attacking!");
 		}

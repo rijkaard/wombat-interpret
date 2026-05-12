@@ -21,10 +21,10 @@ trigger ishitting {
 	obj Q68V = getTopmostContainer(this);
 	if (hasScript(victim, "reflctor")) {
 		doMobAnimation(victim, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-		Q4KQ(victim, Q68V, 0x01);
+		apply_mana_drain(victim, Q68V, 0x01);
 		detachScript(victim, "reflctor");
 	} else {
-		Q4KQ(Q68V, victim, 0x00);
+		apply_mana_drain(Q68V, victim, 0x00);
 	}
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);

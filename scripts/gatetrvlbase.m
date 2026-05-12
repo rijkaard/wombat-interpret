@@ -19,45 +19,45 @@ function loc get_travel_destination(loc Q65F) {
 	return(source_loc);
 }
 
-function int Q4K4(obj user, obj usedon) {
-	int Q5NC = 0x00;
-	int Q4EI;
-	loc Q4VS = getLocation(user);
+function int cast_gate_travel(obj user, obj usedon) {
+	int success = 0x00;
+	int tmp;
+	loc pos = getLocation(user);
 	obj caster = user;
-	loc dest = get_travel_destination(Q4VS);
-	faceHere(user, getDirectionInternal(Q4VS, dest));
-	obj Q55F = usedon;
-	Q4VS = dest;
-	loc destination = getObjVar(Q55F, "markLoc");
+	loc dest = get_travel_destination(pos);
+	faceHere(user, getDirectionInternal(pos, dest));
+	obj runestone = usedon;
+	pos = dest;
+	loc destination = getObjVar(runestone, "markLoc");
 	if (is_teleport_destination_allowed(destination) && is_teleport_source_allowed(destination) && is_teleport_destination_allowed(dest) && is_teleport_source_allowed(dest) && (!gate_exists_at(dest))) {
-		obj Q4R9 = createGlobalObjectAt(0x0F6C, dest);
-		Q4VS = getLocation(Q4R9);
-		if (isValid(Q4R9)) {
+		obj source_gate = createGlobalObjectAt(0x0F6C, dest);
+		pos = getLocation(source_gate);
+		if (isValid(source_gate)) {
 			int xPoint = getX(destination);
 			int yPoint = getY(destination);
 			int zPoint = getZ(destination);
-			setObjVar(Q4R9, "xPoint", xPoint);
-			setObjVar(Q4R9, "yPoint", yPoint);
-			setObjVar(Q4R9, "zPoint", zPoint);
-			attachScript(Q4R9, "opengate");
-			attachScript(Q4R9, "destroy");
-			callback(Q4R9, 0x1E, 0x1E);
-			obj Q4R8 = createGlobalObjectAt(0x0F6C, Q4VS);
-			if (isValid(Q4R8)) {
-				xPoint = getX(Q4VS);
-				yPoint = getY(Q4VS);
-				zPoint = getZ(Q4VS);
-				setObjVar(Q4R8, "xPoint", xPoint);
-				setObjVar(Q4R8, "yPoint", yPoint);
-				setObjVar(Q4R8, "zPoint", zPoint);
-				setObjVar(Q4R8, "sourceGate", Q4R9);
-				attachScript(Q4R8, "opengate");
-				attachScript(Q4R8, "destroy");
-				callback(Q4R8, 0x1E, 0x1E);
-				shortcallback(Q4R8, 0x00, 0x79);
-				Q5NC = 0x01;
-				sfx(Q4VS, 0x020E, 0x00);
-				int Q46Q = teleport(Q4R8, destination);
+			setObjVar(source_gate, "xPoint", xPoint);
+			setObjVar(source_gate, "yPoint", yPoint);
+			setObjVar(source_gate, "zPoint", zPoint);
+			attachScript(source_gate, "opengate");
+			attachScript(source_gate, "destroy");
+			callback(source_gate, 0x1E, 0x1E);
+			obj dest_gate = createGlobalObjectAt(0x0F6C, pos);
+			if (isValid(dest_gate)) {
+				xPoint = getX(pos);
+				yPoint = getY(pos);
+				zPoint = getZ(pos);
+				setObjVar(dest_gate, "xPoint", xPoint);
+				setObjVar(dest_gate, "yPoint", yPoint);
+				setObjVar(dest_gate, "zPoint", zPoint);
+				setObjVar(dest_gate, "sourceGate", source_gate);
+				attachScript(dest_gate, "opengate");
+				attachScript(dest_gate, "destroy");
+				callback(dest_gate, 0x1E, 0x1E);
+				shortcallback(dest_gate, 0x00, 0x79);
+				success = 0x01;
+				sfx(pos, 0x020E, 0x00);
+				int teleport_result = teleport(dest_gate, destination);
 			}
 		} else {
 			barkTo(caster, caster, "I will need more room to cast this next time!");
@@ -66,5 +66,5 @@ function int Q4K4(obj user, obj usedon) {
 		systemMessage(caster, "You can not teleport from here to the destination.");
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

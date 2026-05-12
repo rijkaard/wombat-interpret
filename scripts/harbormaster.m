@@ -40,10 +40,10 @@ function void set_claim_ticket_desc(obj Q62K, obj ship, loc where) {
 	return();
 }
 
-function obj Q440(obj ship, loc where) {
-	list Q5G9;
-	getObjectsOnMulti(Q5G9, ship);
-	if (numInList(Q5G9) > 0x00) {
+function obj dock_ship(obj ship, loc where) {
+	list objects_on_deck;
+	getObjectsOnMulti(objects_on_deck, ship);
+	if (numInList(objects_on_deck) > 0x00) {
 		return(NULL());
 	}
 	obj shiphold = NULL();
@@ -51,34 +51,34 @@ function obj Q440(obj ship, loc where) {
 		shiphold = getObjVar(ship, "myshiphold");
 	}
 	if (shiphold != NULL()) {
-		list Q4E4;
-		getContents(Q4E4, shiphold);
-		int Q5EQ = numInList(Q4E4);
-		if (Q5EQ > 0x00) {
+		list hold_contents;
+		getContents(hold_contents, shiphold);
+		int hold_count = numInList(hold_contents);
+		if (hold_count > 0x00) {
 			return(NULL());
 		}
 	}
-	obj Q62K = createGlobalObjectAt(0x0E76, where);
-	if (Q62K == NULL()) {
+	obj claim_ticket = createGlobalObjectAt(0x0E76, where);
+	if (claim_ticket == NULL()) {
 		return(NULL());
 	}
-	setType(Q62K, 0x14F2);
-	setStatus(Q62K, 0x80, 0x01);
-	int Q5SR = 0x00;
+	setType(claim_ticket, 0x14F2);
+	setStatus(claim_ticket, 0x80, 0x01);
+	int ship_type = 0x00;
 	if (hasObjVar(ship, "myshiptype")) {
-		Q5SR = getObjVar(ship, "myshiptype");
-		setObjVar(Q62K, "myshiptype", Q5SR);
+		ship_type = getObjVar(ship, "myshiptype");
+		setObjVar(claim_ticket, "myshiptype", ship_type);
 	}
 	if (hasObjVar(ship, "mymultiname")) {
-		string Q57O = getObjVar(ship, "mymultiname");
-		setObjVar(Q62K, "mymultiname", Q57O);
+		string ship_name = getObjVar(ship, "mymultiname");
+		setObjVar(claim_ticket, "mymultiname", ship_name);
 	}
-	set_claim_ticket_desc(Q62K, ship, where);
-	setObjVar(Q62K, "claimloc", where);
-	setObjVar(Q62K, "shipobj", ship);
-	attachScript(Q62K, "shipclaim");
-	int Q52Q = putObjContainer(ship, Q62K);
-	return(Q62K);
+	set_claim_ticket_desc(claim_ticket, ship, where);
+	setObjVar(claim_ticket, "claimloc", where);
+	setObjVar(claim_ticket, "shipobj", ship);
+	attachScript(claim_ticket, "shipclaim");
+	int ticket_put_result = putObjContainer(ship, claim_ticket);
+	return(claim_ticket);
 }
 
 function void request_docking_fee(obj user, obj Q4XN) {
@@ -124,7 +124,7 @@ trigger targetobj {
 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
 		obj ship = getMultiSlaveId(usedon);
 		if (can_player_unlock_house(ship, user)) {
-			obj Q62K = Q440(ship, getLocation(this));
+			obj Q62K = dock_ship(ship, getLocation(this));
 			if (Q62K == NULL()) {
 				barkTo(this, user, "I could not dock the ship.");
 				barkTo(this, user, "Make sure the deck is clear and the hold is empty.");

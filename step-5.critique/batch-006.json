@@ -1,0 +1,46 @@
+[
+  {
+    "script": "invisbase.m",
+    "commentary": "",
+    "renames": {
+      "invisbase.Q4KC": { "verdict": "accept" },
+      "invisbase.Q4KC:Q5NC": { "verdict": "accept" },
+      "invisbase.Q4KC:Q4NC": { "verdict": "accept" },
+      "invisbase.Q4KC:Q4VS": { "verdict": "accept" },
+      "invisbase.Q4KC:Q52W": { "verdict": "accept" },
+      "invisbase.Q4KC:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "manadranbase.m",
+    "commentary": "",
+    "renames": {
+      "manadranbase.Q4KQ": { "verdict": "accept" },
+      "manadranbase.Q4KQ:Q5NM": { "verdict": "accept" },
+      "manadranbase.Q4KQ:Q5NC": { "verdict": "accept" },
+      "manadranbase.Q4KQ:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "manavampbase.m",
+    "commentary": "",
+    "renames": {
+      "manavampbase.Q4KS": { "verdict": "accept" },
+      "manavampbase.Q4KS:Q5NM": { "verdict": "accept" },
+      "manavampbase.Q4KS:Q5NC": { "verdict": "accept" },
+      "manavampbase.Q4KS:Q4VS": { "verdict": "accept" },
+      "manavampbase.Q4KS:Q5YR": { "verdict": "accept" },
+      "manavampbase.Q4KS:Q4AQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "markbase.m",
+    "commentary": "",
+    "renames": {
+      "markbase.Q4KT": { "verdict": "accept" },
+      "markbase.Q4KT:Q5NC": { "verdict": "accept" },
+      "markbase.Q4KT:Q4VS": { "verdict": "accept" },
+      "markbase.Q4KT:Q5DR": { "verdict": "suggest", "suggestion": "args", "reason": "The list is always empty and used solely as the message args parameter; 'args' is shorter and sufficient in context." }
+    }
+  }
+]

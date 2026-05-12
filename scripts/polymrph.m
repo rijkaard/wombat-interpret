@@ -13,7 +13,7 @@ trigger use {
 
 function void cast_polymorph(obj user, int newType) {
 	Q59T = newType;
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return();
 }
 

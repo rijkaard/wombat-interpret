@@ -1,0 +1,44 @@
+[
+  {
+    "script": "incogntobase.m",
+    "commentary": "Q4G8 is declared but never read or assigned after declaration; 'temp' is a harmless placeholder for a dead variable.",
+    "renames": {
+      "incogntobase.Q4KA": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q5NC": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4NC": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4G8": { "verdict": "suggest", "suggestion": "unused", "reason": "The variable is declared but never assigned or read; 'unused' makes the dead slot explicit rather than implying it holds a temporary value." },
+      "incogntobase.Q4KA:Q4VS": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q527": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4US": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4OP": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4RA": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4UT": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4UU": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4EL": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4OR": { "verdict": "accept" },
+      "incogntobase.Q4KA:Q4EM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "inscribe.m",
+    "commentary": "",
+    "renames": {
+      "inscribe.Q61L": { "verdict": "accept" },
+      "inscribe.Q61L:Q66P": { "verdict": "suggest", "suggestion": "obj_type", "reason": "The codebase consistently uses 'obj_type' or 'item_type_id' for getObjType results; 'item_type' is slightly ambiguous against those established patterns." }
+    }
+  },
+  {
+    "script": "intdown.m",
+    "commentary": "",
+    "renames": {
+      "intdown.Q65X": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "intup.m",
+    "commentary": "",
+    "renames": {
+      "intup.Q65X": { "verdict": "accept" }
+    }
+  }
+]

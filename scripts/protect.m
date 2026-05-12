@@ -1,7 +1,7 @@
 inherits protectbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -33,10 +33,10 @@ trigger targetobj {
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4LV(usedon, user);
+				apply_protection_effect(usedon, user);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4LV(user, usedon);
+				apply_protection_effect(user, usedon);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -53,10 +53,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4LV(target, user);
+		apply_protection_effect(target, user);
 		remove_reflection_effect(target);
 	} else {
-		Q4LV(user, target);
+		apply_protection_effect(user, target);
 	}
 	return(0x00);
 }

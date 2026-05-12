@@ -14,7 +14,7 @@ trigger creation {
 }
 
 trigger use {
-	Q4D1(this, user, "house");
+	try_refresh_decay_on_use(this, user, "house");
 	if (hasObjVar(this, "isLocked")) {
 		obj multi = getMultiSlaveId(this);
 		int Q5GC = isOnMulti(user, multi);

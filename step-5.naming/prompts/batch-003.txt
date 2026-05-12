@@ -1,0 +1,2243 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for Q-codes in the OUTPUT — do not include already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"         → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: grthealbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  grthealbase.Q4K5  [function (returns int)]
+  grthealbase.Q4K5:Q5NC  [local variable]
+  grthealbase.Q4K5:Q5MJ  [local variable]
+  grthealbase.Q4K5:Q4VS  [local variable]
+  grthealbase.Q4K5:Q4FY  [local variable]
+  grthealbase.Q4K5:Q5CO  [local variable]
+  grthealbase.Q4K5:Q4PN  [local variable]
+  grthealbase.Q4K5:Q527  [local variable]
+
+--- FULL SOURCE: grthealbase.m ---
+inherits spelskil;
+
+function int Q4K5(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (is_valid_spell_target(usedon)) {
+		int Q5MJ;
+		loc Q4VS = getLocation(user);
+		loc there = getLocation(usedon);
+		faceHere(user, getDirectionInternal(Q4VS, there));
+		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
+		sfx(there, 0x0202, 0x00);
+		if (hasObjVar(this, "magicItemBonus")) {
+			Q5MJ = 0x19 + dice(0x01, 0x0A);
+		} else {
+			Q5MJ = (getSkillLevel(user, 0x19) / 0x0A) * 0x04 + dice(0x01, 0x0A);
+		}
+		int Q4FY = getCurHP(usedon);
+		addHP(usedon, Q5MJ);
+		int Q5CO = getCurHP(usedon);
+		Q5MJ = Q5CO - Q4FY;
+		string Q4PN = Q5MJ;
+		if (isPlayer(user)) {
+			systemMessage(user, Q4PN + " points of damage have been healed.");
+		}
+		if (Q5MJ != 0x00) {
+			int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
+			Q5NC = 0x01;
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4K5 (5 shown) ---
+[grtheal.m line 30]
+   22: 	if (usedon == NULL()) {
+   23: 		return(0x00);
+   24: 	}
+   25: 	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+   26: 		if (!check_and_consume_reagents(user, this)) {
+   27: 			return(0x00);
+   28: 		}
+   29: 		if (Q4LT(user, getLocation(usedon), this)) {
+→  30: 			Q4K5(user, usedon);
+   31: 		} else {
+   32: 			display_spell_fizzle_effect(user);
+   33: 		}
+   34: 	}
+   35: 	return(0x00);
+   36: }
+   37: 
+   38: trigger creation {
+
+[grtheal.m line 45]
+   37: 
+   38: trigger creation {
+   39: 	return(0x00);
+   40: }
+   41: 
+   42: trigger callback(0x49) {
+   43: 	obj user = getObjVar(this, "user");
+   44: 	obj target = getObjVar(this, "target");
+→  45: 	Q4K5(user, target);
+   46: 	return(0x00);
+   47: }
+   48: 
+
+[grthealbase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4K5(obj user, obj usedon) {
+    4: 	int Q5NC = 0x00;
+    5: 	if (is_valid_spell_target(usedon)) {
+    6: 		int Q5MJ;
+    7: 		loc Q4VS = getLocation(user);
+    8: 		loc there = getLocation(usedon);
+    9: 		faceHere(user, getDirectionInternal(Q4VS, there));
+   10: 		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
+   11: 		sfx(there, 0x0202, 0x00);
+
+[usegheal.m line 23]
+   15: }
+   16: 
+   17: trigger use {
+   18: 	int charges = getObjVar(this, "charges");
+   19: 	if (charges <= 0x00) {
+   20: 		systemMessage(user, "This magic item is out of charges.");
+   21: 		return(0x00);
+   22: 	}
+→  23: 	Q4K5(user, user);
+   24: 	charges = charges - 0x01;
+   25: 	setObjVar(this, "charges", charges);
+   26: 	returnResourcesToBank(this, 0x0F, "magic");
+   27: 	if (charges <= 0x00) {
+   28: 		systemMessage(user, "This magic item is out of charges.");
+   29: 	}
+   30: 	return(0x00);
+   31: }
+
+[useongheal.m line 35]
+   27: 	int charges = getObjVar(this, "charges");
+   28: 	if (charges <= 0x00) {
+   29: 		systemMessage(user, "This magic item is out of charges.");
+   30: 		return(0x00);
+   31: 	}
+   32: 	if (!validate_spell_use(this, user, usedon, 0x00)) {
+   33: 		return(0x00);
+   34: 	}
+→  35: 	Q4K5(user, usedon);
+   36: 	charges = charges - 0x01;
+   37: 	setObjVar(this, "charges", charges);
+   38: 	returnResourcesToBank(this, 0x0F, "magic");
+   39: 	if (charges <= 0x00) {
+   40: 		systemMessage(user, "This magic item is out of charges.");
+   41: 	}
+   42: 	return(0x00);
+   43: }
+
+
+=== SCRIPT: harbormaster.m ===
+Inherits: multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  harbormaster.Q440  [function (returns obj)]
+  harbormaster.Q440:Q5G9  [local variable]
+  harbormaster.Q440:Q4E4  [local variable]
+  harbormaster.Q440:Q5EQ  [local variable]
+  harbormaster.Q440:Q62K  [local variable]
+  harbormaster.Q440:Q5SR  [local variable]
+  harbormaster.Q440:Q57O  [local variable]
+  harbormaster.Q440:Q52Q  [local variable]
+
+--- FULL SOURCE: harbormaster.m ---
+inherits multistuff;
+
+function int can_player_unlock_house(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
+	if (hasObjListVar(house, "myhousedoors")) {
+		list doors;
+		getObjListVar(doors, house, "myhousedoors");
+		if (numInList(doors) > 0x00) {
+			house_door_object = doors[0x00];
+		}
+	} else {
+		if (hasObjVar(house, "myhousedoor")) {
+			house_door_object = getObjVar(house, "myhousedoor");
+		}
+	}
+	if (house_door_object == NULL()) {
+		return(0x00);
+	}
+	obj key_obj = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (key_obj == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void set_claim_ticket_desc(obj Q62K, obj ship, loc where) {
+	string desc = "a ship claim ticket";
+	loc area_loc;
+	string area_name;
+	int has_area = getLocalizedDesc(area_name, area_loc, where, where);
+	if (has_area) {
+		concat(desc, " from ");
+		concat(desc, area_name);
+	}
+	if (has_custom_multi_name(ship)) {
+		concat(desc, " for the ");
+		concat(desc, get_custom_multi_name(ship));
+	}
+	setObjVar(ticket, "lookAtText", desc);
+	return();
+}
+
+function obj Q440(obj ship, loc where) {
+	list Q5G9;
+	getObjectsOnMulti(Q5G9, ship);
+	if (numInList(Q5G9) > 0x00) {
+		return(NULL());
+	}
+	obj shiphold = NULL();
+	if (hasObjVar(ship, "myshiphold")) {
+		shiphold = getObjVar(ship, "myshiphold");
+	}
+	if (shiphold != NULL()) {
+		list Q4E4;
+		getContents(Q4E4, shiphold);
+		int Q5EQ = numInList(Q4E4);
+		if (Q5EQ > 0x00) {
+			return(NULL());
+		}
+	}
+	obj Q62K = createGlobalObjectAt(0x0E76, where);
+	if (Q62K == NULL()) {
+		return(NULL());
+	}
+	setType(Q62K, 0x14F2);
+	setStatus(Q62K, 0x80, 0x01);
+	int Q5SR = 0x00;
+	if (hasObjVar(ship, "myshiptype")) {
+		Q5SR = getObjVar(ship, "myshiptype");
+		setObjVar(Q62K, "myshiptype", Q5SR);
+	}
+	if (hasObjVar(ship, "mymultiname")) {
+		string Q57O = getObjVar(ship, "mymultiname");
+		setObjVar(Q62K, "mymultiname", Q57O);
+	}
+	set_claim_ticket_desc(Q62K, ship, where);
+	setObjVar(Q62K, "claimloc", where);
+	setObjVar(Q62K, "shipobj", ship);
+	attachScript(Q62K, "shipclaim");
+	int Q52Q = putObjContainer(ship, Q62K);
+	return(Q62K);
+}
+
+function void request_docking_fee(obj user, obj Q4XN) {
+	if (amtGoldInBank(user) < 0x19) {
+		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
+		return();
+	}
+	barkTo(crystal_obj, user, "I charge 25 gold for docking thy ship.  What ship do you want to dock?");
+	targetObj(user, crystal_obj);
+	return();
+}
+
+trigger speech("*") {
+	list Q69B;
+	split(Q69B, arg);
+	if (isInList(Q69B, "dock")) {
+		request_docking_fee(speaker, this);
+		return(0x00);
+	} else {
+		if (isInList(Q69B, "job")) {
+			bark(this, "I am a harbormaster.  I dock ships for a fee.");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (amtGoldInBank(user) < 0x19) {
+		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
+		return(0x00);
+	}
+	if (!isValid(usedon)) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(this), getLocation(usedon)) > 0x64) {
+		barkTo(this, user, "That is too far away.");
+		return(0x00);
+	}
+	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
+		obj ship = getMultiSlaveId(usedon);
+		if (can_player_unlock_house(ship, user)) {
+			obj Q62K = Q440(ship, getLocation(this));
+			if (Q62K == NULL()) {
+				barkTo(this, user, "I could not dock the ship.");
+				barkTo(this, user, "Make sure the deck is clear and the hold is empty.");
+			} else {
+				int Q527 = withdrawAndDestroy(user, 0x19);
+				int Q528 = toMobile(Q62K, user);
+				barkTo(this, user, "Here is your claim ticket.  I suggest you store it in your safety deposit box for safety.");
+			}
+		} else {
+			barkTo(this, user, "You must have the key to the ship you wish to dock.");
+		}
+	} else {
+		barkTo(this, user, "That is not a ship!");
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q440 (2 shown) ---
+[harbormaster.m line 43]
+   35: 	if (has_custom_multi_name(ship)) {
+   36: 		concat(desc, " for the ");
+   37: 		concat(desc, get_custom_multi_name(ship));
+   38: 	}
+   39: 	setObjVar(ticket, "lookAtText", desc);
+   40: 	return();
+   41: }
+   42: 
+→  43: function obj Q440(obj ship, loc where) {
+   44: 	list Q5G9;
+   45: 	getObjectsOnMulti(Q5G9, ship);
+   46: 	if (numInList(Q5G9) > 0x00) {
+   47: 		return(NULL());
+   48: 	}
+   49: 	obj shiphold = NULL();
+   50: 	if (hasObjVar(ship, "myshiphold")) {
+   51: 		shiphold = getObjVar(ship, "myshiphold");
+
+[harbormaster.m line 127]
+  119: 	}
+  120: 	if (getDistanceInTiles(getLocation(this), getLocation(usedon)) > 0x64) {
+  121: 		barkTo(this, user, "That is too far away.");
+  122: 		return(0x00);
+  123: 	}
+  124: 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
+  125: 		obj ship = getMultiSlaveId(usedon);
+  126: 		if (can_player_unlock_house(ship, user)) {
+→ 127: 			obj Q62K = Q440(ship, getLocation(this));
+  128: 			if (Q62K == NULL()) {
+  129: 				barkTo(this, user, "I could not dock the ship.");
+  130: 				barkTo(this, user, "Make sure the deck is clear and the hold is empty.");
+  131: 			} else {
+  132: 				int Q527 = withdrawAndDestroy(user, 0x19);
+  133: 				int Q528 = toMobile(Q62K, user);
+  134: 				barkTo(this, user, "Here is your claim ticket.  I suggest you store it in your safety deposit box for safety.");
+  135: 			}
+
+
+=== SCRIPT: healbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  healbase.Q4K9  [function (returns int)]
+  healbase.Q4K9:Q5NC  [local variable]
+  healbase.Q4K9:Q5MJ  [local variable]
+  healbase.Q4K9:Q4VS  [local variable]
+  healbase.Q4K9:Q4FY  [local variable]
+  healbase.Q4K9:Q5CO  [local variable]
+  healbase.Q4K9:Q4PN  [local variable]
+  healbase.Q4K9:Q527  [local variable]
+
+--- FULL SOURCE: healbase.m ---
+inherits spelskil;
+
+function int Q4K9(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (is_valid_spell_target(usedon)) {
+		int Q5MJ;
+		loc Q4VS = getLocation(user);
+		loc there = getLocation(usedon);
+		faceHere(user, getDirectionInternal(Q4VS, there));
+		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
+		sfx(there, 0x01F2, 0x00);
+		if (hasObjVar(this, "magicItemBonus")) {
+			Q5MJ = 0x05 + dice(0x01, 0x06);
+		} else {
+			Q5MJ = ((getSkillLevel(user, 0x19) / 0x0A) + dice(0x01, 0x06));
+		}
+		int Q4FY = getCurHP(usedon);
+		addHP(usedon, Q5MJ);
+		int Q5CO = getCurHP(usedon);
+		Q5MJ = Q5CO - Q4FY;
+		string Q4PN = Q5MJ;
+		if (isPlayer(user)) {
+			systemMessage(user, Q4PN + " points of damage have been healed.");
+		}
+		if (Q5MJ > 0x00) {
+			int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
+			Q5NC = 0x01;
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4K9 (5 shown) ---
+[heal.m line 30]
+   22: 	if (usedon == NULL()) {
+   23: 		return(0x00);
+   24: 	}
+   25: 	if (validate_target_in_range(user, usedon, 0x00)) {
+   26: 		if (!check_and_consume_reagents(user, this)) {
+   27: 			return(0x00);
+   28: 		}
+   29: 		if (Q4LT(user, getLocation(usedon), this)) {
+→  30: 			Q4K9(user, usedon);
+   31: 		} else {
+   32: 			display_spell_fizzle_effect(user);
+   33: 		}
+   34: 	} else {
+   35: 		systemMessage(user, "Target cannot be seen.");
+   36: 	}
+   37: 	return(0x00);
+   38: }
+
+[heal.m line 47]
+   39: 
+   40: trigger creation {
+   41: 	return(0x00);
+   42: }
+   43: 
+   44: trigger callback(0x49) {
+   45: 	obj user = getObjVar(this, "user");
+   46: 	obj target = getObjVar(this, "target");
+→  47: 	Q4K9(user, target);
+   48: 	return(0x00);
+   49: }
+   50: 
+
+[healbase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4K9(obj user, obj usedon) {
+    4: 	int Q5NC = 0x00;
+    5: 	if (is_valid_spell_target(usedon)) {
+    6: 		int Q5MJ;
+    7: 		loc Q4VS = getLocation(user);
+    8: 		loc there = getLocation(usedon);
+    9: 		faceHere(user, getDirectionInternal(Q4VS, there));
+   10: 		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
+   11: 		sfx(there, 0x01F2, 0x00);
+
+[useheal.m line 23]
+   15: }
+   16: 
+   17: trigger use {
+   18: 	int charges = getObjVar(this, "charges");
+   19: 	if (charges <= 0x00) {
+   20: 		systemMessage(user, "This magic item is out of charges.");
+   21: 		return(0x00);
+   22: 	}
+→  23: 	Q4K9(user, user);
+   24: 	charges = charges - 0x01;
+   25: 	setObjVar(this, "charges", charges);
+   26: 	returnResourcesToBank(this, 0x03, "magic");
+   27: 	if (charges <= 0x00) {
+   28: 		systemMessage(user, "This magic item is out of charges.");
+   29: 	}
+   30: 	return(0x00);
+   31: }
+
+[useonheal.m line 36]
+   28: 	int charges = getObjVar(this, "charges");
+   29: 	if (charges <= 0x00) {
+   30: 		systemMessage(user, "This magic item is out of charges.");
+   31: 		return(0x00);
+   32: 	}
+   33: 	if (!validate_spell_use(this, user, usedon, 0x00)) {
+   34: 		return(0x00);
+   35: 	}
+→  36: 	Q4K9(user, usedon);
+   37: 	charges = charges - 0x01;
+   38: 	setObjVar(this, "charges", charges);
+   39: 	returnResourcesToBank(this, 0x03, "magic");
+   40: 	if (charges <= 0x00) {
+   41: 		systemMessage(user, "This magic item is out of charges.");
+   42: 	}
+   43: 	return(0x00);
+   44: }
+
+
+=== SCRIPT: housekey.m ===
+Inherits: housestuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housekey.Q4X8  [function (returns int)]
+  housekey.Q4X8:Q68S  [param (obj)]
+
+--- FULL SOURCE: housekey.m ---
+inherits housestuff;
+
+trigger creation {
+	setObjVar(this, "predesc", "a house key");
+	setObjVar(this, "lookAtText", "a house key");
+	return(0x01);
+}
+
+function void attach_lockdown_script(obj it) {
+	attachScript(it, "lockdown");
+	return();
+}
+
+function void detach_lockdown_script(obj it) {
+	detachScript(it, "lockdown");
+	return();
+}
+
+function int check_has_lockdown_script(obj it) {
+	return(hasScript(it, "lockdown"));
+}
+
+function int key_unlocks_house(obj key, obj house) {
+	list key_unlock_list;
+	getObjListVar(key_unlock_list, key, "whatIUnlock");
+	list Q5Z5;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
+	}
+	int door_count = numInList(Q5Z5);
+	for (int door_index = 0x00; door_index < door_count; door_index++) {
+		if (isInList(key_unlock_list, Q5Z5[door_index])) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4X8(obj key, obj Q68S, obj it) {
+	loc where = getLocation(Q68S);
+	obj house = get_nearby_house_for_user(Q68S, where);
+	if (!isValid(house)) {
+		systemMessage(Q68S, "You are not around your house.");
+		return(0x00);
+	}
+	if (!key_unlocks_house(key, house)) {
+		systemMessage(Q68S, "This key is not for this house.");
+		return(0x00);
+	}
+	if (check_has_lockdown_script(it)) {
+		detach_lockdown_script(it);
+		systemMessage(Q68S, "You release that locked down object.");
+	} else {
+		attach_lockdown_script(it);
+		systemMessage(Q68S, "You lock that down.");
+	}
+	return(0x01);
+}
+
+function int check_has_locked_script(obj it) {
+	return(hasScript(it, "locked"));
+}
+
+function int key_unlocks_object(obj key, obj it) {
+	list key_unlock_list;
+	getObjListVar(key_unlock_list, key, "whatIUnlock");
+	return(isInList(key_unlock_list, it));
+}
+
+
+--- CALL SITES: Q4X8 (1 shown) ---
+[housekey.m line 39]
+   31: 	for (int door_index = 0x00; door_index < door_count; door_index++) {
+   32: 		if (isInList(key_unlock_list, Q5Z5[door_index])) {
+   33: 			return(0x01);
+   34: 		}
+   35: 	}
+   36: 	return(0x00);
+   37: }
+   38: 
+→  39: function int Q4X8(obj key, obj Q68S, obj it) {
+   40: 	loc where = getLocation(Q68S);
+   41: 	obj house = get_nearby_house_for_user(Q68S, where);
+   42: 	if (!isValid(house)) {
+   43: 		systemMessage(Q68S, "You are not around your house.");
+   44: 		return(0x00);
+   45: 	}
+   46: 	if (!key_unlocks_house(key, house)) {
+   47: 		systemMessage(Q68S, "This key is not for this house.");
+
+
+=== SCRIPT: incogntobase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  incogntobase.Q4KA  [function (returns int)]
+  incogntobase.Q4KA:Q5NC  [local variable]
+  incogntobase.Q4KA:Q4NC  [local variable]
+  incogntobase.Q4KA:Q4G8  [local variable]
+  incogntobase.Q4KA:Q4VS  [local variable]
+  incogntobase.Q4KA:Q527  [local variable]
+  incogntobase.Q4KA:Q4US  [local variable]
+  incogntobase.Q4KA:Q4OP  [local variable]
+  incogntobase.Q4KA:Q4RA  [local variable]
+  incogntobase.Q4KA:Q4UT  [local variable]
+  incogntobase.Q4KA:Q4UU  [local variable]
+  incogntobase.Q4KA:Q4EL  [local variable]
+  incogntobase.Q4KA:Q4OR  [local variable]
+  incogntobase.Q4KA:Q4EM  [local variable]
+
+--- FULL SOURCE: incogntobase.m ---
+inherits spelskil;
+
+function int is_human_mobile(obj it) {
+	if (isMobile(it)) {
+		int item_type_id = getObjType(it);
+		if ((item_type_id == 0x0190) || (item_type_id == 0x0191)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int validate_incognito_target(obj usedon) {
+	if (!is_valid_spell_target(usedon)) {
+		return(0x00);
+	}
+	if (!is_human_mobile(usedon)) {
+		return(0x00);
+	}
+	if (hasScript(usedon, "remincognito")) {
+		return(0x00);
+	}
+	if (hasScript(usedon, "polychec")) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4KA(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (validate_incognito_target(usedon)) {
+		Q5NC = 0x01;
+		int Q4NC;
+		int Q4G8;
+		loc Q4VS = getLocation(user);
+		loc there = getLocation(usedon);
+		doMobAnimation(usedon, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
+		sfx(there, 0x01EC, 0x00);
+		if (getSkillLevel(user, 0x19) < 0x0A) {
+			Q4NC = 0x06;
+		} else {
+			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05;
+		}
+		int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
+		obj Q4US = getItemAtSlot(usedon, 0x0B);
+		if (Q4US != NULL()) {
+			setObjVar(usedon, "origHairStyle", getObjType(Q4US));
+			setObjVar(usedon, "origHairColor", getHue(Q4US));
+			deleteObject(Q4US);
+		} else {
+			setObjVar(usedon, "origHairStyle", 0x00);
+		}
+		obj Q4OP = getItemAtSlot(usedon, 0x10);
+		if (Q4OP != NULL()) {
+			setObjVar(usedon, "origFacialHairStyle", getObjType(Q4OP));
+			setObjVar(usedon, "origFacialHairColor", getHue(Q4OP));
+			deleteObject(Q4OP);
+		} else {
+			setObjVar(usedon, "origFacialHairStyle", 0x00);
+		}
+		setObjVar(usedon, "origSkinColor", getHue(usedon));
+		setObjVar(usedon, "origName", getRealName(usedon));
+		int Q4RA = 0x01;
+		if (getObjType(usedon) == 0x0191) {
+			Q4RA = 0x00;
+		}
+		setRealNameFromTemplate(usedon, 0x00);
+		setPartialHue(usedon, random(0x03EA, 0x0422));
+		int Q4UT = random(0x00, 0x09);
+		if (Q4RA == 0x00 || (Q4UT != 0x00)) {
+			list Q4UU = 0x2046, 0x203B, 0x203C, 0x203D, 0x2044, 0x2045, 0x2047, 0x2048, 0x2049, 0x204A;
+			Q4UT = Q4UU[Q4UT];
+		}
+		if (Q4UT) {
+			Q4US = createNoResObjectIn(Q4UT, usedon);
+			setHue(Q4US, random(0x044E, 0x047D));
+			int Q4EL = equipObj(Q4US, usedon, 0x0B);
+		}
+		if (Q4RA == 0x01) {
+			list Q4OR = 0x00, 0x2040, 0x203E, 0x203F, 0x2041, 0x204B, 0x204C, 0x204D;
+			Q4UT = Q4OR[random(0x00, 0x07)];
+			if (Q4UT) {
+				Q4OP = createNoResObjectIn(Q4UT, usedon);
+				setHue(Q4OP, random(0x044E, 0x047D));
+				int Q4EM = equipObj(Q4OP, usedon, 0x10);
+			}
+		}
+		attachScript(usedon, "remincognito");
+		callback(usedon, Q4NC, 0x1D);
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4KA (2 shown) ---
+[incognto.m line 20]
+   12: 	}
+   13: 	obj usedon = user;
+   14: 	if (validate_target_in_range(user, usedon, 0x00)) {
+   15: 		if (validate_incognito_target(usedon)) {
+   16: 			if (!check_and_consume_reagents(user, this)) {
+   17: 				return(0x00);
+   18: 			}
+   19: 			if (Q4LT(user, getLocation(usedon), this)) {
+→  20: 				Q4KA(user, usedon);
+   21: 			} else {
+   22: 				display_spell_fizzle_effect(user);
+   23: 			}
+   24: 		} else {
+   25: 			systemMessage(user, "Incognito can not be cast on that.");
+   26: 			return(0x00);
+   27: 		}
+   28: 	}
+
+[incogntobase.m line 29]
+   21: 		return(0x00);
+   22: 	}
+   23: 	if (hasScript(usedon, "polychec")) {
+   24: 		return(0x00);
+   25: 	}
+   26: 	return(0x01);
+   27: }
+   28: 
+→  29: function int Q4KA(obj user, obj usedon) {
+   30: 	int Q5NC = 0x00;
+   31: 	if (validate_incognito_target(usedon)) {
+   32: 		Q5NC = 0x01;
+   33: 		int Q4NC;
+   34: 		int Q4G8;
+   35: 		loc Q4VS = getLocation(user);
+   36: 		loc there = getLocation(usedon);
+   37: 		doMobAnimation(usedon, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
+
+
+=== SCRIPT: inscribe.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  inscribe.Q61L  [function (returns int)]
+  inscribe.Q61L:Q66P  [local variable]
+
+--- FULL SOURCE: inscribe.m ---
+inherits spelskil;
+
+member obj Q62D;
+
+member obj Q56M;
+
+member obj Q5U9;
+
+member obj Q43Q;
+
+member list Q5V0;
+
+member list Q4PF;
+
+member list Q5QM;
+
+member list Q61M;
+
+member list Q4QW;
+
+member list Q4P4;
+
+member list Q5T7;
+
+member list Q5RM;
+
+member list Q4NI;
+
+member int finished;
+
+forward void Q4YH(int Q5UT);
+
+forward void clear_all_spell_lists();
+
+function int show_inscription_menu(obj user, obj usedon) {
+	if (isAtHome(usedon)) {
+		systemMessage(user, "That scroll belongs to someone else.");
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		return(0x00);
+	}
+	obj spellbook = mobileContainsObjType(user, 0x0EFA);
+	if (isValid(spellbook)) {
+		int i;
+		int n;
+		obj scroll;
+		int spell_index;
+		int spell_circle;
+		int mana_cost;
+		int cur_mana = getCurMana(user);
+		int flag;
+		obj obj_ref;
+		int result;
+		list reagent_list;
+		int count;
+		int val;
+		list list_buf;
+		string spell_name;
+		loc user_loc = getLocation(user);
+		getContents(Q5V0, spellbook);
+		int Q5EA;
+		Q5EA = numInList(Q5V0);
+		sortList(Q5V0, 0x04);
+		for (i = 0x00; i < Q5EA; i++) {
+			scroll = Q5V0[i];
+			spell_index = get_spell_index_from_item(scroll);
+			spell_circle = get_spell_circle(scroll);
+			mana_cost = get_spell_mana_cost(spell_circle);
+			if (!can_attempt_spell(Q62D, spell_circle)) {
+				i++;
+				continue;
+			}
+			if (cur_mana < mana_cost) {
+				i++;
+				continue;
+			}
+			spell_name = get_spell_name_by_index(spell_index);
+			switch(spell_circle) {
+			case 0x01
+				appendToList(Q4PF, spell_index + 0x2080);
+				appendToList(Q4PF, spell_name);
+				break;
+			case 0x02
+				appendToList(Q5QM, spell_index + 0x2080);
+				appendToList(Q5QM, spell_name);
+				break;
+			case 0x03
+				appendToList(Q61M, spell_index + 0x2080);
+				appendToList(Q61M, spell_name);
+				break;
+			case 0x04
+				appendToList(Q4QW, spell_index + 0x2080);
+				appendToList(Q4QW, spell_name);
+				break;
+			case 0x05
+				appendToList(Q4P4, spell_index + 0x2080);
+				appendToList(Q4P4, spell_name);
+				break;
+			case 0x06
+				appendToList(Q5T7, spell_index + 0x2080);
+				appendToList(Q5T7, spell_name);
+				break;
+			case 0x07
+				appendToList(Q5RM, spell_index + 0x2080);
+				appendToList(Q5RM, spell_name);
+				break;
+			case 0x08
+				appendToList(Q4NI, spell_index + 0x2080);
+				appendToList(Q4NI, spell_name);
+				break;
+			default
+				break;
+			}
+		}
+		list circle_options;
+		if (numInList(Q4PF) > 0x00) {
+			appendToList(circle_options, 0x20C0);
+			appendToList(circle_options, "First Circle");
+		}
+		if (numInList(Q5QM) > 0x00) {
+			appendToList(circle_options, 0x20C1);
+			appendToList(circle_options, "Second Circle");
+		}
+		if (numInList(Q61M) > 0x00) {
+			appendToList(circle_options, 0x20C2);
+			appendToList(circle_options, "Third Circle");
+		}
+		if (numInList(Q4QW) > 0x00) {
+			appendToList(circle_options, 0x20C3);
+			appendToList(circle_options, "Fourth Circle");
+		}
+		if (numInList(Q4P4) > 0x00) {
+			appendToList(circle_options, 0x20C4);
+			appendToList(circle_options, "Fifth Circle");
+		}
+		if (numInList(Q5T7) > 0x00) {
+			appendToList(circle_options, 0x20C5);
+			appendToList(circle_options, "Sixth Circle");
+		}
+		if (numInList(Q5RM) > 0x00) {
+			appendToList(circle_options, 0x20C6);
+			appendToList(circle_options, "Seventh Circle");
+		}
+		if (numInList(Q4NI) > 0x00) {
+			appendToList(circle_options, 0x20C7);
+			appendToList(circle_options, "Eighth Circle");
+		}
+	} else {
+		systemMessage(user, "You don't have a spellbook.");
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		return(0x00);
+	}
+	if (numInList(circle_options) > 0x00) {
+		selectType(Q62D, this, 0x1C, "Choose a circle.", circle_options);
+		return(0x01);
+	} else {
+		systemMessage(user, "You can't inscribe any spells.");
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int copy_book_to_target(obj user, obj usedon) {
+	int item_type_id = getObjType(usedon);
+	if (isAtHome(usedon)) {
+		systemMessage(user, "That book belongs to someone else.");
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		return(0x00);
+	}
+	int source_book_page_count = getBookPages(usedon);
+	if (Q5U9 == NULL()) {
+		if (source_book_page_count == 0x00) {
+			systemMessage(user, "Can't copy an empty book.");
+			if (hasObjVar(usedon, "inUse")) {
+				removeObjVar(usedon, "inUse");
+			}
+			return(0x00);
+		}
+		Q5U9 = usedon;
+		systemMessage(user, "Select a book to copy this to.");
+		targetObj(user, this);
+	} else {
+		if (item_type_id == 0x0FEF) {
+			systemMessage(user, "Cannot write into that book.");
+			if (hasObjVar(Q5U9, "inUse")) {
+				removeObjVar(Q5U9, "inUse");
+			}
+			if (hasObjVar(usedon, "inUse")) {
+				removeObjVar(usedon, "inUse");
+			}
+			return(0x00);
+		}
+		if (item_type_id == 0x0FF0) {
+			systemMessage(user, "Cannot write into that book.");
+			if (hasObjVar(Q5U9, "inUse")) {
+				removeObjVar(Q5U9, "inUse");
+			}
+			if (hasObjVar(usedon, "inUse")) {
+				removeObjVar(usedon, "inUse");
+			}
+			return(0x00);
+		}
+		if (usedon == Q5U9) {
+			systemMessage(user, "Cannot copy a book onto itself.");
+			if (hasObjVar(Q5U9, "inUse")) {
+				removeObjVar(Q5U9, "inUse");
+			}
+			if (hasObjVar(usedon, "inUse")) {
+				removeObjVar(usedon, "inUse");
+			}
+			return(0x00);
+		}
+		int minimum_skill_level = 0x96;
+		int copy_failed_flag = 0x00;
+		if (testAndLearnSkill(user, 0x17, minimum_skill_level, 0x32) <= 0x00) {
+			copy_failed_flag = 0x01;
+		} else {
+			int copybook_result;
+			copybook_result = copybook(usedon, Q5U9);
+			sfx(getLocation(Q62D), 0x0249, 0x00);
+			if (copybook_result == 0x00) {
+				copy_failed_flag = 0x01;
+			}
+		}
+		if (hasObjVar(Q5U9, "inUse")) {
+			removeObjVar(Q5U9, "inUse");
+		}
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		Q5U9 = NULL();
+		if (copy_failed_flag) {
+			systemMessage(user, "You fail to make a copy of the book.");
+			return(0x00);
+		} else {
+			systemMessage(user, "You make a copy of the book.");
+		}
+	}
+	return(0x01);
+}
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	if (!finished) {
+		systemMessage(this, "You have waited too long to make your inscribe selection, your inscription attempt has timed out.")}
+	detachScript(this, "inscribe");
+	clear_all_spell_lists();
+	return(0x00);
+}
+
+function void schedule_inscription_callback(obj it, int Q4MY) {
+	int callback_delay_ticks = 0x3C;
+	if (is_immediate_callback) {
+		callback_delay_ticks = 0x0A;
+		finished = 0x01;
+	}
+	callback(it, callback_delay_ticks, 0x4D);
+	return();
+}
+
+trigger message("useSkill") {
+	schedule_inscription_callback(this, 0x00);
+	systemMessage(this, "What would you like to inscribe?");
+	Q5U9 = NULL();
+	targetObj(this, this);
+	return(0x00);
+}
+
+function int Q61L(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (hasObjVar(usedon, "inUse")) {
+		systemMessage(user, "Someone else is inscribing that item.");
+		return(0x00);
+	}
+	int Q66P = getObjType(usedon);
+	switch(Q66P) {
+	case 0x0EF3
+	case 0x0E34
+		Q56M = usedon;
+		Q62D = user;
+		setObjVar(Q56M, "inUse", 0x00);
+		attachscript(Q56M, "removeinuse");
+		callback(Q56M, 0x3C, 0x1B);
+		return(show_inscription_menu(user, usedon));
+		break;
+	case 0x0FEF
+	case 0x0FF0
+	case 0x0FF1
+	case 0x0FF2
+		Q56M = usedon;
+		Q62D = user;
+		setObjVar(Q56M, "inUse", 0x00);
+		attachscript(Q56M, "removeinuse");
+		callback(Q56M, 0x3C, 0x1B);
+		return(copy_book_to_target(user, usedon));
+		break;
+	default
+		systemMessage(user, "Can't inscribe that item.");
+		if (hasObjVar(Q5U9, "inUse")) {
+			removeObjVar(Q5U9, "inUse");
+		}
+		if (hasObjVar(usedon, "inUse")) {
+			removeObjVar(usedon, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	return(0x01);
+}
+
+trigger targetobj {
+	if (!Q61L(user, usedon)) {
+		clear_all_spell_lists();
+		schedule_inscription_callback(this, 0x01);
+	} else {
+		schedule_inscription_callback(this, 0x00);
+	}
+	return(0x00);
+}
+
+function int handle_spell_selection(obj user, int listindex, int objtype) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	switch(objtype) {
+	case 0x20C0
+		selectType(Q62D, this, 0x1D, "Choose a first circle spell.", Q4PF);
+		break;
+	case 0x20C1
+		selectType(Q62D, this, 0x1E, "Choose a second circle spell.", Q5QM);
+		break;
+	case 0x20C2
+		selectType(Q62D, this, 0x1F, "Choose a third circle spell.", Q61M);
+		break;
+	case 0x20C3
+		selectType(Q62D, this, 0x20, "Choose a fourth circle spell.", Q4QW);
+		break;
+	case 0x20C4
+		selectType(Q62D, this, 0x21, "Choose a fifth circle spell.", Q4P4);
+		break;
+	case 0x20C5
+		selectType(Q62D, this, 0x22, "Choose a sixth circle spell.", Q5T7);
+		break;
+	case 0x20C6
+		selectType(Q62D, this, 0x23, "Choose a seventh circle spell.", Q5RM);
+		break;
+	case 0x20C7
+		selectType(Q62D, this, 0x24, "Choose a eighth circle spell.", Q4NI);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(Q56M, "inUse")) {
+		removeObjVar(Q56M, "inUse");
+	}
+	return(0x01);
+}
+
+trigger typeselected(0x1C) {
+	if (!handle_spell_selection(user, listindex, objtype)) {
+		clear_all_spell_lists();
+		schedule_inscription_callback(this, 0x01);
+	} else {
+		schedule_inscription_callback(this, 0x00);
+	}
+	return(0x00);
+}
+
+function void Q5UV(int listindex, int objtype) {
+	if (listindex != 0x00) {
+		Q4YH(objtype - 0x2080);
+	}
+	clear_all_spell_lists();
+	schedule_inscription_callback(this, 0x01);
+	return();
+}
+
+trigger typeselected(0x1D) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x1E) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x1F) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x20) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x21) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x22) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x23) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+trigger typeselected(0x24) {
+	Q5UV(listindex, objtype);
+	return(0x00);
+}
+
+function void Q4YH(int Q5UT) {
+	list Q5MR;
+	populate_spell_reagents(Q5MR, Q5UT);
+	loc Q66U = getLocation(Q62D);
+	if (!consume_spell_reagents(Q62D, Q5MR)) {
+		systemMessage(Q62D, "You lack the necessary reagents to inscribe this spell.");
+		return();
+	}
+	int Q5US = calculate_spell_difficulty(Q5UT);
+	int Q55B = get_spell_mana_cost(Q5US);
+	if (Q49R(Q62D, Q66U, Q55B)) {
+		loseMana(Q62D, Q55B);
+		int Q4OU = 0x00;
+		int Q4IA = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(Q5UT));
+		if (!can_attempt_spell(Q62D, calculate_spell_difficulty_variant(Q5UT))) {
+			Q4OU = 0x01;
+		}
+		if (!Q4OU) {
+			if (testAndLearnSkill(Q62D, 0x17, Q4IA, 0x32) <= 0x00) {
+				Q4OU = 0x01;
+			}
+		}
+		if (Q4OU) {
+			systemMessage(Q62D, "You fail to inscribe the scroll, and the scroll is ruined.");
+			destroyOne(Q56M);
+			return();
+		}
+		int Q5AL = get_spell_graphic_id(Q5UT);
+		Q43Q = requestCreateObjectAt(Q5AL, getLocation(Q62D));
+		destroyOne(Q56M);
+		string Q5WZ;
+		Q5WZ = Q5AL;
+		attachscript(Q43Q, Q5WZ);
+		int Q4Q1;
+		obj Q47G = getBackpack(Q62D);
+		if (canHold(Q47G, Q43Q)) {
+			Q4Q1 = putObjContainer(Q43Q, Q47G);
+			sfx(getLocation(Q62D), 0x0249, 0x00);
+			systemMessage(Q62D, "You inscribe the spell and put the scroll in your backpack.");
+		} else {
+			if (isValid(Q56M)) {
+				Q4Q1 = teleport(Q56M, getLocation(Q62D));
+			}
+			sfx(getLocation(Q62D), 0x0249, 0x00);
+			systemMessage(Q62D, "You inscribe the spell and put the scroll at your feet.");
+		}
+		if (isValid(Q56M)) {
+			if (hasObjVar(Q56M, "inUse")) {
+				removeObjVar(Q56M, "inUse");
+			}
+			if (hasScript(Q56M, "removeinuse")) {
+				detachScript(Q56M, "removeinuse");
+			}
+		}
+	} else {
+		systemMessage(Q62D, "You fail to inscribe the scroll, and the scroll is ruined.");
+		destroyOne(Q56M);
+		return();
+	}
+	return();
+}
+
+function void clear_all_spell_lists() {
+	clearList(Q5V0);
+	clearList(Q4PF);
+	clearList(Q5QM);
+	clearList(Q61M);
+	clearList(Q4QW);
+	clearList(Q4P4);
+	clearList(Q5T7);
+	clearList(Q5RM);
+	clearList(Q4NI);
+	if (hasObjVar(Q56M, "inUse")) {
+		removeObjVar(Q56M, "inUse");
+	}
+	if (hasScript(Q56M, "removeinuse")) {
+		removeObjVar(Q56M, "removeinuse");
+	}
+	return();
+}
+
+trigger callback(0x1B) {
+	if (hasObjVar(Q56M, "inUse")) {
+		removeObjVar(Q56M, "inUse");
+	}
+	if (hasObjVar(Q5U9, "inUse")) {
+		removeObjVar(Q5U9, "inUse");
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q61L (2 shown) ---
+[inscribe.m line 280]
+  272: trigger message("useSkill") {
+  273: 	schedule_inscription_callback(this, 0x00);
+  274: 	systemMessage(this, "What would you like to inscribe?");
+  275: 	Q5U9 = NULL();
+  276: 	targetObj(this, this);
+  277: 	return(0x00);
+  278: }
+  279: 
+→ 280: function int Q61L(obj user, obj usedon) {
+  281: 	if (usedon == NULL()) {
+  282: 		return(0x00);
+  283: 	}
+  284: 	if (hasObjVar(usedon, "inUse")) {
+  285: 		systemMessage(user, "Someone else is inscribing that item.");
+  286: 		return(0x00);
+  287: 	}
+  288: 	int Q66P = getObjType(usedon);
+
+[inscribe.m line 325]
+  317: 		}
+  318: 		return(0x00);
+  319: 		break;
+  320: 	}
+  321: 	return(0x01);
+  322: }
+  323: 
+  324: trigger targetobj {
+→ 325: 	if (!Q61L(user, usedon)) {
+  326: 		clear_all_spell_lists();
+  327: 		schedule_inscription_callback(this, 0x01);
+  328: 	} else {
+  329: 		schedule_inscription_callback(this, 0x00);
+  330: 	}
+  331: 	return(0x00);
+  332: }
+  333: 
+
+
+=== SCRIPT: intdown.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  intdown.Q65X  [function (returns void)]
+
+--- FULL SOURCE: intdown.m ---
+inherits spelskil;
+
+function void Q65X() {
+	setDefaultReturn(0x01);
+	remove_stat_effect(this, 0x02, 0x00);
+	handleHealthGain(this);
+	return();
+}
+
+trigger message("cancelmagic") {
+	Q65X();
+	return(0x01);
+}
+
+trigger callback(0x6C) {
+	Q65X();
+	return(0x01);
+}
+
+trigger ishealthy {
+	return(0x00);
+}
+
+
+--- CALL SITES: Q65X (5 shown) ---
+[dexdown.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x00);
+    6: 	handleHealthGain(this);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+   11: 	Q65X();
+
+[dexdown.m line 11]
+    3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x00);
+    6: 	handleHealthGain(this);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+→  11: 	Q65X();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger callback(0x6A) {
+   16: 	Q65X();
+   17: 	return(0x01);
+   18: }
+   19: 
+
+[dexdown.m line 16]
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+   11: 	Q65X();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger callback(0x6A) {
+→  16: 	Q65X();
+   17: 	return(0x01);
+   18: }
+   19: 
+   20: trigger ishealthy {
+   21: 	return(0x00);
+   22: }
+   23: 
+
+[dexup.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x01);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger message("cancelmagic") {
+   10: 	Q65X();
+   11: 	return(0x01);
+
+[dexup.m line 10]
+    2: 
+    3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x01);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger message("cancelmagic") {
+→  10: 	Q65X();
+   11: 	return(0x01);
+   12: }
+   13: 
+   14: trigger callback(0x69) {
+   15: 	Q65X();
+   16: 	return(0x01);
+   17: }
+   18: 
+
+
+=== SCRIPT: intup.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  intup.Q65X  [function (returns void)]
+
+--- FULL SOURCE: intup.m ---
+inherits spelskil;
+
+function void Q65X() {
+	setDefaultReturn(0x01);
+	remove_stat_effect(this, 0x02, 0x01);
+	return();
+}
+
+trigger message("cancelmagic") {
+	Q65X();
+	return(0x01);
+}
+
+trigger callback(0x6B) {
+	Q65X();
+	return(0x01);
+}
+
+
+--- CALL SITES: Q65X (5 shown) ---
+[dexdown.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x00);
+    6: 	handleHealthGain(this);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+   11: 	Q65X();
+
+[dexdown.m line 11]
+    3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x00);
+    6: 	handleHealthGain(this);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+→  11: 	Q65X();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger callback(0x6A) {
+   16: 	Q65X();
+   17: 	return(0x01);
+   18: }
+   19: 
+
+[dexdown.m line 16]
+    8: }
+    9: 
+   10: trigger message("cancelmagic") {
+   11: 	Q65X();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger callback(0x6A) {
+→  16: 	Q65X();
+   17: 	return(0x01);
+   18: }
+   19: 
+   20: trigger ishealthy {
+   21: 	return(0x00);
+   22: }
+   23: 
+
+[dexup.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x01);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger message("cancelmagic") {
+   10: 	Q65X();
+   11: 	return(0x01);
+
+[dexup.m line 10]
+    2: 
+    3: function void Q65X() {
+    4: 	setDefaultReturn(0x01);
+    5: 	remove_stat_effect(this, 0x01, 0x01);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger message("cancelmagic") {
+→  10: 	Q65X();
+   11: 	return(0x01);
+   12: }
+   13: 
+   14: trigger callback(0x69) {
+   15: 	Q65X();
+   16: 	return(0x01);
+   17: }
+   18: 
+

@@ -1,7 +1,7 @@
 inherits incogntobase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -17,7 +17,7 @@ trigger message("castspell") {
 				return(0x00);
 			}
 			if (Q4LT(user, getLocation(usedon), this)) {
-				Q4KA(user, usedon);
+				apply_incognito(user, usedon);
 			} else {
 				display_spell_fizzle_effect(user);
 			}

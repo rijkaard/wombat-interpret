@@ -48,7 +48,7 @@ function int Q4JK(obj user) {
 		earthquake_base_handler(Q68A);
 		handle_pvp_crime_report(user, Q68A, 0x01, 0x00);
 		if (Q45Y > 0x00) {
-			Q527 = Q428(this, Q45Y, user, Q68A, 0x08, 0x00);
+			Q527 = apply_spell_damage_typed(this, Q45Y, user, Q68A, 0x08, 0x00);
 			Q5NC = 0x01;
 		}
 	}

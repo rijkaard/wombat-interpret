@@ -1,39 +1,39 @@
 inherits spelskil;
 
-function int Q4IV(obj user, loc Q5YM, int Q4PO) {
-	list Q5HT;
-	loc Q4VS = getLocation(user);
-	int Q5KQ;
-	int Q5JC;
+function int apply_area_cure(obj user, loc Q5YM, int Q4PO) {
+	list mobs_in_range;
+	loc user_loc = getLocation(user);
+	int cure_power;
+	int poison_power;
 	int poison;
-	int Q5NC = 0x00;
-	if (Q4PO != 0x00) {
-		Q5KQ = (Q4PO * 0x4B);
+	int success = 0x00;
+	if (skill_override != 0x00) {
+		cure_power = (skill_override * 0x4B);
 	} else {
-		Q5KQ = (getSkillLevel(user, 0x19) * 0x4B);
+		cure_power = (getSkillLevel(user, 0x19) * 0x4B);
 	}
-	faceHere(user, getDirectionInternal(Q4VS, Q5YM));
-	getMobsInRange(Q5HT, Q5YM, 0x02);
-	obj Q5HY;
-	for (int x = 0x00; x < numInList(Q5HT); x++) {
-		Q5HY = Q5HT[x];
-		poison = getObjVar(Q5HY, "poison_strength");
-		Q5JC = (poison * 0x06D6);
-		doMobAnimation(Q5HY, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
-		if (is_valid_spell_target(Q5HY)) {
-			if ((hasScript(Q5HY, "poisoned")) || (hasObjVar(Q5HY, "poison_strength"))) {
-				if (((0x2710 + (Q5KQ - Q5JC)) / 0x64) > random(0x01, 0x64)) {
-					cure_poison_effect(Q5HY);
-					int Q527 = apply_spell_notoriety(user, Q5HY, 0x00, this);
-					systemMessage(Q5HY, " " + getName(user) + " has cured you of all poisons!");
+	faceHere(user, getDirectionInternal(user_loc, place));
+	getMobsInRange(mobs_in_range, place, 0x02);
+	obj mob;
+	for (int x = 0x00; x < numInList(mobs_in_range); x++) {
+		mob = mobs_in_range[x];
+		poison = getObjVar(mob, "poison_strength");
+		poison_power = (poison * 0x06D6);
+		doMobAnimation(mob, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
+		if (is_valid_spell_target(mob)) {
+			if ((hasScript(mob, "poisoned")) || (hasObjVar(mob, "poison_strength"))) {
+				if (((0x2710 + (cure_power - poison_power)) / 0x64) > random(0x01, 0x64)) {
+					cure_poison_effect(mob);
+					int not_delta = apply_spell_notoriety(user, mob, 0x00, this);
+					systemMessage(mob, " " + getName(user) + " has cured you of all poisons!");
 				} else {
-					systemMessage(Q5HY, " " + getName(user) + " has failed to cure you!");
+					systemMessage(mob, " " + getName(user) + " has failed to cure you!");
 				}
-				Q5NC = 0x01;
+				success = 0x01;
 			}
 		}
 	}
-	sfx(Q5YM, 0x01E8, 0x00);
+	sfx(place, 0x01E8, 0x00);
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

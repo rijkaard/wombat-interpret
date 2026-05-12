@@ -1,7 +1,7 @@
 inherits curebase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -27,7 +27,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
-			Q4JD(user, usedon, 0x00);
+			do_cure(user, usedon, 0x00);
 		} else {
 			display_spell_fizzle_effect(user);
 		}

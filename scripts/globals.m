@@ -392,12 +392,12 @@ function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
 	return(0x01);
 }
 
-function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
-	if (!can_mobile_cross_boundary(Q68D, Q5U8, dest)) {
-		string Q56O = "You must be a registered UO Gold user to ";
-		concat(Q56O, Q4HF);
-		concat(Q56O, ".");
-		systemMessage(Q68D, Q56O);
+function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!can_mobile_cross_boundary(mobile, origin, dest)) {
+		string msg = "You must be a registered UO Gold user to ";
+		concat(msg, action);
+		concat(msg, ".");
+		systemMessage(mobile, msg);
 		return(0x00);
 	}
 	return(0x01);
@@ -427,7 +427,7 @@ function void Q5Z2(obj boss, loc destination) {
 			}
 		}
 		if (Q642) {
-			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+			if (check_britannia_boundary_allowed(it, getLocation(it), destination, "teleport there")) {
 				int r = teleport(it, destination);
 			}
 		}

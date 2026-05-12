@@ -1,52 +1,52 @@
 inherits spelskil;
 
-function int Q4JP(obj user, loc place) {
-	int Q5NC = 0x00;
-	loc Q4VS = getLocation(user);
+function int cast_energy_field(obj user, loc place) {
+	int success = 0x00;
+	loc user_loc = getLocation(user);
 	int success = 0x00;
 	int walldur = calculate_spell_delay(user, get_spell_circle(this));
-	faceHere(user, getDirectionInternal(Q4VS, place));
-	int Q4HC = getX(place) - getX(Q4VS);
-	int Q4HD = getY(place) - getY(Q4VS);
-	loc Q5ID = place;
-	loc Q5IE = place;
-	loc Q5IF = place;
-	loc Q5IG = place;
-	int Q67X;
-	int Q44V = Q4HC;
-	if (Q44V < 0x00) {
-		Q44V = 0x00 - Q44V;
+	faceHere(user, getDirectionInternal(user_loc, place));
+	int dx = getX(place) - getX(user_loc);
+	int dy = getY(place) - getY(user_loc);
+	loc loc1 = place;
+	loc loc2 = place;
+	loc loc3 = place;
+	loc loc4 = place;
+	int wall_tile;
+	int abs_dx = dx;
+	if (abs_dx < 0x00) {
+		abs_dx = 0x00 - abs_dx;
 	}
-	int Q44W = Q4HD;
-	if (Q44W < 0x00) {
-		Q44W = 0x00 - Q44W;
+	int abs_dy = dy;
+	if (abs_dy < 0x00) {
+		abs_dy = 0x00 - abs_dy;
 	}
-	if (Q44V < Q44W) {
-		setX(Q5ID, getX(place) + 0x01);
-		setX(Q5IE, getX(place) - 0x01);
-		setX(Q5IF, getX(place) + 0x02);
-		setX(Q5IG, getX(place) - 0x02);
-		Q67X = 0x3946;
+	if (abs_dx < abs_dy) {
+		setX(loc1, getX(place) + 0x01);
+		setX(loc2, getX(place) - 0x01);
+		setX(loc3, getX(place) + 0x02);
+		setX(loc4, getX(place) - 0x02);
+		wall_tile = 0x3946;
 	} else {
-		setY(Q5ID, getY(place) + 0x01);
-		setY(Q5IE, getY(place) - 0x01);
-		setY(Q5IF, getY(place) + 0x02);
-		setY(Q5IG, getY(place) - 0x02);
-		Q67X = 0x3956;
+		setY(loc1, getY(place) + 0x01);
+		setY(loc2, getY(place) - 0x01);
+		setY(loc3, getY(place) + 0x02);
+		setY(loc4, getY(place) - 0x02);
+		wall_tile = 0x3956;
 	}
 	doLocAnimation(place, 0x376A, 0x09, 0x0A, 0x00, 0x00);
-	doLocAnimation(Q5ID, 0x376A, 0x09, 0x0A, 0x00, 0x00);
-	doLocAnimation(Q5IE, 0x376A, 0x09, 0x0A, 0x00, 0x00);
-	doLocAnimation(Q5IF, 0x376A, 0x09, 0x0A, 0x00, 0x00);
-	doLocAnimation(Q5IG, 0x376A, 0x09, 0x0A, 0x00, 0x00);
-	int Q5EC = 0x03;
-	if (create_field_wall(user, 0x37C3, place, Q67X, Q5EC, walldur, 0x01, 0x01) || create_field_wall(user, 0x37C3, Q5ID, Q67X, Q5EC, walldur, 0x01, 0x02) || create_field_wall(user, 0x37C3, Q5IE, Q67X, Q5EC, walldur, 0x01, 0x03) || create_field_wall(user, 0x37C3, Q5IF, Q67X, Q5EC, walldur, 0x01, 0x04) || create_field_wall(user, 0x37C3, Q5IG, Q67X, Q5EC, walldur, 0x01, 0x05)) {
+	doLocAnimation(loc1, 0x376A, 0x09, 0x0A, 0x00, 0x00);
+	doLocAnimation(loc2, 0x376A, 0x09, 0x0A, 0x00, 0x00);
+	doLocAnimation(loc3, 0x376A, 0x09, 0x0A, 0x00, 0x00);
+	doLocAnimation(loc4, 0x376A, 0x09, 0x0A, 0x00, 0x00);
+	int harm_level = 0x03;
+	if (create_field_wall(user, 0x37C3, place, wall_tile, harm_level, walldur, 0x01, 0x01) || create_field_wall(user, 0x37C3, loc1, wall_tile, harm_level, walldur, 0x01, 0x02) || create_field_wall(user, 0x37C3, loc2, wall_tile, harm_level, walldur, 0x01, 0x03) || create_field_wall(user, 0x37C3, loc3, wall_tile, harm_level, walldur, 0x01, 0x04) || create_field_wall(user, 0x37C3, loc4, wall_tile, harm_level, walldur, 0x01, 0x05)) {
 		sfx(place, 0x020B, 0x00);
-		Q5NC = 0x01;
+		success = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
 		mark_as_criminal(user, walldur);
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

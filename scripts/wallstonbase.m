@@ -1,42 +1,42 @@
 inherits spelskil;
 
-function int Q4MS(obj user, loc place) {
-	int Q5NC = 0x00;
+function int cast_wall_of_stone(obj user, loc place) {
+	int success = 0x00;
 	int damage;
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
+	loc user_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(user_loc, place));
 	int walldur = 0x0A;
-	int Q4HC = getX(place) - getX(Q4VS);
-	int Q4HD = getY(place) - getY(Q4VS);
-	loc Q5ID = place;
-	loc Q5IE = place;
-	int Q44V = Q4HC;
-	if (Q44V < 0x00) {
-		Q44V = 0x00 - Q44V;
+	int dx = getX(place) - getX(user_loc);
+	int dy = getY(place) - getY(user_loc);
+	loc loc_left = place;
+	loc loc_right = place;
+	int abs_dx = dx;
+	if (abs_dx < 0x00) {
+		abs_dx = 0x00 - abs_dx;
 	}
-	int Q44W = Q4HD;
-	if (Q44W < 0x00) {
-		Q44W = 0x00 - Q44W;
+	int abs_dy = dy;
+	if (abs_dy < 0x00) {
+		abs_dy = 0x00 - abs_dy;
 	}
-	if (Q44V < Q44W) {
-		setX(Q5ID, getX(Q5ID) + 0x01);
-		setX(Q5IE, getX(Q5IE) - 0x01);
+	if (abs_dx < abs_dy) {
+		setX(loc_left, getX(loc_left) + 0x01);
+		setX(loc_right, getX(loc_right) - 0x01);
 	} else {
-		setY(Q5ID, getY(Q5ID) + 0x01);
-		setY(Q5IE, getY(Q5IE) - 0x01);
+		setY(loc_left, getY(loc_left) + 0x01);
+		setY(loc_right, getY(loc_right) - 0x01);
 	}
-	int Q67X = 0x82;
-	int Q5EC = 0x04;
+	int wall_type = 0x82;
+	int wall_delay = 0x04;
 	doLocAnimation(place, 0x376A, 0x09, 0x20, 0x00, 0x00);
-	doLocAnimation(Q5ID, 0x376A, 0x09, 0x20, 0x00, 0x00);
-	doLocAnimation(Q5IE, 0x376A, 0x09, 0x20, 0x00, 0x00);
-	if (create_field_wall(user, 0x82, place, Q67X, Q5EC, walldur, 0x01, 0x01) || create_field_wall(user, 0x82, Q5ID, Q67X, Q5EC, walldur, 0x01, 0x02) || create_field_wall(user, 0x82, Q5IE, Q67X, Q5EC, walldur, 0x01, 0x03)) {
+	doLocAnimation(loc_left, 0x376A, 0x09, 0x20, 0x00, 0x00);
+	doLocAnimation(loc_right, 0x376A, 0x09, 0x20, 0x00, 0x00);
+	if (create_field_wall(user, 0x82, place, wall_type, wall_delay, walldur, 0x01, 0x01) || create_field_wall(user, 0x82, loc_left, wall_type, wall_delay, walldur, 0x01, 0x02) || create_field_wall(user, 0x82, loc_right, wall_type, wall_delay, walldur, 0x01, 0x03)) {
 		sfx(place, 0x01F6, 0x01);
-		Q5NC = 0x01;
+		success = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
 		mark_as_criminal(user, walldur);
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

@@ -1,7 +1,7 @@
 inherits healbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -27,7 +27,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
-			Q4K9(user, usedon);
+			apply_heal(user, usedon);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -44,6 +44,6 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	Q4K9(user, target);
+	apply_heal(user, target);
 	return(0x00);
 }

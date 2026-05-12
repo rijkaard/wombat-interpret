@@ -1,0 +1,53 @@
+[
+  {
+    "script": "dexup.m",
+    "commentary": "",
+    "renames": {
+      "dexup.Q65X": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "firefildbase.m",
+    "commentary": "The field-position locals (loc_plus1 etc.) are clear and accurate; Q5EC as 'damage' is a reasonable interpretation since the parameter role in create_field_wall is damage, even though it is always 0 here.",
+    "renames": {
+      "firefildbase.Q4JY": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5NC": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q4VS": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q4HC": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q4HD": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5ID": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5IE": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5IF": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5IG": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q67X": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q44V": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q44W": { "verdict": "accept" },
+      "firefildbase.Q4JY:Q5EC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "gatetrvlbase.m",
+    "commentary": "gate_a and gate_b lose the source/destination distinction that the code makes explicit via setObjVar(Q4R8, 'sourceGate', Q4R9); source_gate and dest_gate are more informative.",
+    "renames": {
+      "gatetrvlbase.Q4K4": { "verdict": "accept" },
+      "gatetrvlbase.Q4K4:Q5NC": { "verdict": "accept" },
+      "gatetrvlbase.Q4K4:Q4EI": { "verdict": "accept" },
+      "gatetrvlbase.Q4K4:Q4VS": { "verdict": "accept" },
+      "gatetrvlbase.Q4K4:Q55F": { "verdict": "accept" },
+      "gatetrvlbase.Q4K4:Q4R9": { "verdict": "suggest", "suggestion": "source_gate", "reason": "Q4R9 is created at the casting location and stored as 'sourceGate' on the other gate, so source_gate conveys its role where gate_a does not." },
+      "gatetrvlbase.Q4K4:Q4R8": { "verdict": "suggest", "suggestion": "dest_gate", "reason": "Q4R8 is teleported to the runestone destination and holds a reference back to the source gate, making dest_gate more precise than gate_b." },
+      "gatetrvlbase.Q4K4:Q46Q": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "globals.m",
+    "commentary": "",
+    "renames": {
+      "globals.Q5Z1": { "verdict": "accept" },
+      "globals.Q5Z1:Q68D": { "verdict": "accept" },
+      "globals.Q5Z1:Q5U8": { "verdict": "accept" },
+      "globals.Q5Z1:Q4HF": { "verdict": "accept" },
+      "globals.Q5Z1:Q56O": { "verdict": "accept" }
+    }
+  }
+]

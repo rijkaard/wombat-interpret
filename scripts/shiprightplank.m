@@ -11,7 +11,7 @@ trigger enterrange(0x00) {
 
 trigger ooruse {
 	if (isDead(user)) {
-		Q5RW(0x00, this, user);
+		handle_ghost_plank_use(0x00, this, user);
 		return(0x00);
 	}
 	int Q5NC = Q5SA(0x00, this, user);
@@ -23,7 +23,7 @@ trigger ooruse {
 
 trigger use {
 	if (isDead(user)) {
-		Q5RW(0x00, this, user);
+		handle_ghost_plank_use(0x00, this, user);
 		return(0x00);
 	}
 	int Q5NC = Q5SA(0x00, this, user);

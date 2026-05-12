@@ -1,17 +1,17 @@
 inherits spelskil;
 
-function void Q65X() {
+function void remove_effect() {
 	setDefaultReturn(0x01);
 	remove_stat_effect(this, 0x02, 0x01);
 	return();
 }
 
 trigger message("cancelmagic") {
-	Q65X();
+	remove_effect();
 	return(0x01);
 }
 
 trigger callback(0x6B) {
-	Q65X();
+	remove_effect();
 	return(0x01);
 }

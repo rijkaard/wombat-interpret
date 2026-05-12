@@ -32,7 +32,7 @@ trigger targetobj {
 	if (!validate_spell_use(this, user, usedon, 0x00)) {
 		return(0x00);
 	}
-	Q4K5(user, usedon);
+	apply_greater_heal(user, usedon);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x0F, "magic");

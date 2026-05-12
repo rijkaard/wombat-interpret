@@ -20,7 +20,7 @@ trigger use {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	Q4K5(user, user);
+	apply_greater_heal(user, user);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x0F, "magic");

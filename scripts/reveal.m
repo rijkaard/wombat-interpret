@@ -1,7 +1,7 @@
 inherits revealbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 

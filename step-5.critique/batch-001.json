@@ -1,0 +1,45 @@
+[
+  {
+    "script": "aprotectbase.m",
+    "commentary": "",
+    "renames": {
+      "aprotectbase.Q4IW": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q5HT": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q5NC": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q4NC": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q5HY": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q5BM": { "verdict": "accept" },
+      "aprotectbase.Q4IW:Q527": { "verdict": "suggest", "suggestion": "not_delta", "reason": "The variable holds the return value of apply_spell_notoriety, which is a notoriety delta, and is immediately discarded; a short name like not_delta is more appropriate for an unused intermediate." }
+    }
+  },
+  {
+    "script": "archcurebase.m",
+    "commentary": "",
+    "renames": {
+      "archcurebase.Q4IV": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5YM": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q4PO": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5HT": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q4VS": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5KQ": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5JC": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5NC": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q5HY": { "verdict": "accept" },
+      "archcurebase.Q4IV:Q527": { "verdict": "suggest", "suggestion": "not_delta", "reason": "Same pattern as aprotectbase: the return value of apply_spell_notoriety is assigned but never read, so a short discard-style name is clearer than the verbose notoriety_result." }
+    }
+  },
+  {
+    "script": "bounty.m",
+    "commentary": "The proposed name for Q4J1 implies the function handles both a kill and a bounty as separate concerns, but the function only evaluates the kill count and conditionally sets a bounty; a verb_noun that makes the conditional nature clear is more accurate.",
+    "renames": {
+      "bounty.Q4J1": { "verdict": "suggest", "suggestion": "apply_bounty_on_kill", "reason": "The function processes a kill report and sets a bounty if the threshold is exceeded, so apply_bounty_on_kill captures the action and trigger context more precisely than handle_kill_and_bounty." }
+    }
+  },
+  {
+    "script": "bspiritai.m",
+    "commentary": "",
+    "renames": {
+      "bspiritai.Q4GJ": { "verdict": "accept" }
+    }
+  }
+]

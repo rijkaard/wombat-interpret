@@ -177,7 +177,7 @@ function void Q4GJ(obj victim, int damage) {
 	int Q5VZ = 0x00 - 0x0A;
 	int Q4NC = 0xB4;
 	for (int s = 0x00; s < 0x03; s++) {
-		int Q5NC = Q41Q(victim, s, Q5VZ, Q4NC);
+		int Q5NC = apply_stat_effect_if_absent(victim, s, Q5VZ, Q4NC);
 	}
 	return();
 }

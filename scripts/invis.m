@@ -1,7 +1,7 @@
 inherits invisbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -24,7 +24,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
-			Q4KC(user, usedon);
+			apply_invisibility(user, usedon);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -39,6 +39,6 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	Q4KC(user, target);
+	apply_invisibility(user, target);
 	return(0x00);
 }

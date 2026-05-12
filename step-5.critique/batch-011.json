@@ -1,0 +1,26 @@
+[
+  {
+    "script": "strup.m",
+    "commentary": "Q65X removes the strength-up effect specifically (callback 0x67 maps to strup, stat_type=0 is STR, is_up=1); 'cancel_stat_effect' is too generic for a script that only ever removes a STR buff.",
+    "renames": {
+      "strup.Q65X": { "verdict": "suggest", "suggestion": "remove_str_buff", "reason": "The function only removes the strength-up stat effect (stat_type 0, is_up 1), so the name should reflect the specific stat rather than the generic concept." }
+    }
+  },
+  {
+    "script": "wallstonbase.m",
+    "commentary": "",
+    "renames": {
+      "wallstonbase.Q4MS": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q5NC": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q4VS": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q4HC": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q4HD": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q5ID": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q5IE": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q44V": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q44W": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q67X": { "verdict": "accept" },
+      "wallstonbase.Q4MS:Q5EC": { "verdict": "accept" }
+    }
+  }
+]

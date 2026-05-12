@@ -46,7 +46,7 @@ function void set_charges(int newcharges) {
 	return();
 }
 
-function void Q43Z(int newcharges) {
+function void init_charges(int newcharges) {
 	set_charges(newcharges);
 	return();
 }
@@ -108,31 +108,31 @@ function int check_usable(obj Q4XN, obj user) {
 	return(0x01);
 }
 
-function int Q5QW(obj sender, obj speaker, string arg) {
+function int relay_speech(obj sender, obj speaker, string arg) {
 	if (!has_charges_available()) {
 		return(0x00);
 	}
-	list Q5QZ;
-	appendToList(Q5QZ, speaker);
-	string Q5R1 = getName(speaker);
-	appendToList(Q5QZ, Q5R1);
-	int Q5UG = getDefaultTextHue(speaker);
-	appendToList(Q5QZ, Q5UG);
-	appendToList(Q5QZ, arg);
+	list relay_args;
+	appendToList(relay_args, speaker);
+	string speaker_name = getName(speaker);
+	appendToList(relay_args, speaker_name);
+	int text_hue = getDefaultTextHue(speaker);
+	appendToList(relay_args, text_hue);
+	appendToList(relay_args, arg);
 	int num = numInList(Q535);
-	int Q4EJ;
-	for (Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
-		obj Q5R3 = Q535[Q4EJ];
-		multimessage(Q5R3, "comspeech", Q5QZ);
+	int i;
+	for (i = 0x00; i < num; i++) {
+		obj linked_crystal = Q535[i];
+		multimessage(linked_crystal, "comspeech", relay_args);
 		if (adjust_charges((0x00 - 0x01)) == 0x00) {
 			toggle_active(speaker, sender);
 			break;
 		}
 	}
-	return(Q4EJ);
+	return(i);
 }
 
-function void Q4CR() {
+function void apply_pending_charges() {
 	if (hasObjVar(this, "newcharges")) {
 		int newcharges = getObjVar(this, "newcharges");
 		removeObjVar(this, "newcharges");
@@ -229,9 +229,9 @@ function void destroy_item(obj it) {
 	return();
 }
 
-function int Q4CL(obj it, obj user) {
-	obj Q4E2 = getTopmostContainer(it);
-	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+function int try_recharge_with_item(obj it, obj user) {
+	obj container = getTopmostContainer(it);
+	if ((container != NULL()) && (container != user)) {
 		return(0x00);
 	}
 	int power;
@@ -262,10 +262,10 @@ function int Q4CL(obj it, obj user) {
 
 trigger creation {
 	Q55T = 0x07D0;
-	Q43Z(0x01F4);
+	init_charges(0x01F4);
 	setObjVar(this, "isComCrystal", 0x01);
 	set_active_state(this, 0x00);
-	Q4CR();
+	apply_pending_charges();
 	refresh_display_name();
 	attachScript(this, "speechrelay");
 	return(0x01);
@@ -287,7 +287,7 @@ trigger targetobj {
 	if (!isValid(usedon)) {
 		return(0x00);
 	}
-	if (Q4CL(usedon, user)) {
+	if (try_recharge_with_item(usedon, user)) {
 		return(0x00);
 	}
 	if (!check_usable(this, user)) {
@@ -306,9 +306,9 @@ trigger targetobj {
 }
 
 trigger message("speechrelayed") {
-	Q4CR();
+	apply_pending_charges();
 	if (Q454) {
-		int Q527 = Q5QW(this, args[0x00], args[0x01]);
+		int Q527 = relay_speech(this, args[0x00], args[0x01]);
 		refresh_display_name();
 	}
 	return(0x00);

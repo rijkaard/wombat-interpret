@@ -1,0 +1,55 @@
+[
+  {
+    "script": "resurectbase.m",
+    "commentary": "",
+    "renames": {
+      "resurectbase.Q4M2": { "verdict": "accept" },
+      "resurectbase.Q4M2:Q5NC": { "verdict": "accept" },
+      "resurectbase.Q4M2:Q4VS": { "verdict": "accept" },
+      "resurectbase.Q4M2:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shipplank.m",
+    "commentary": "",
+    "renames": {
+      "shipplank.Q5RW": { "verdict": "accept" },
+      "shipplank.Q5RW:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5RW:Q5IB": { "verdict": "accept" },
+      "shipplank.Q5RW:Q50U": { "verdict": "accept" },
+      "shipplank.Q5RW:Q5GC": { "verdict": "accept" },
+      "shipplank.Q5RW:Q50S": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spelskil.m",
+    "commentary": "Q49R validates location-based spell permission but also delegates to validate_cast_prereqs, so validate_cast_location understates its scope.",
+    "renames": {
+      "spelskil.Q49R": { "verdict": "suggest", "suggestion": "check_cast_conditions", "reason": "The function checks both location eligibility (areSpellsOkay) and all other cast prerequisites, not just location." },
+      "spelskil.Q41Q": { "verdict": "accept" },
+      "spelskil.Q428": { "verdict": "accept" },
+      "spelskil.Q4M9": { "verdict": "accept" },
+      "spelskil.Q49R:Q55B": { "verdict": "accept" },
+      "spelskil.Q49R:Q671": { "verdict": "accept" },
+      "spelskil.Q41Q:Q5VX": { "verdict": "accept" },
+      "spelskil.Q41Q:Q463": { "verdict": "accept" },
+      "spelskil.Q41Q:Q4NC": { "verdict": "accept" },
+      "spelskil.Q428:Q5UY": { "verdict": "accept" },
+      "spelskil.Q428:Q45Y": { "verdict": "accept" },
+      "spelskil.Q428:Q5U8": { "verdict": "accept" },
+      "spelskil.Q428:Q65M": { "verdict": "accept" },
+      "spelskil.Q428:Q5NQ": { "verdict": "accept" },
+      "spelskil.Q4M9:Q5UX": { "verdict": "accept" },
+      "spelskil.Q4M9:Q5US": { "verdict": "accept" },
+      "spelskil.Q4M9:Q55B": { "verdict": "accept" },
+      "spelskil.Q4M9:Q4H9": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "strdown.m",
+    "commentary": "",
+    "renames": {
+      "strdown.Q65X": { "verdict": "accept" }
+    }
+  }
+]

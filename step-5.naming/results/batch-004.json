@@ -1,0 +1,51 @@
+{
+  "invisbase.Q4KC": "apply_invisibility",
+  "invisbase.Q4KC:Q5NC": "success",
+  "invisbase.Q4KC:Q4NC": "duration",
+  "invisbase.Q4KC:Q4VS": "user_loc",
+  "invisbase.Q4KC:Q52W": "magic_modifier",
+  "invisbase.Q4KC:Q527": "notoriety_result",
+
+  "manadranbase.Q4KQ": "apply_mana_drain",
+  "manadranbase.Q4KQ:Q5NM": "is_reflected",
+  "manadranbase.Q4KQ:Q5NC": "success",
+  "manadranbase.Q4KQ:Q4VS": "user_loc",
+
+  "manavampbase.Q4KS": "apply_mana_vampire",
+  "manavampbase.Q4KS:Q5NM": "is_reflected",
+  "manavampbase.Q4KS:Q5NC": "success",
+  "manavampbase.Q4KS:Q4VS": "user_loc",
+  "manavampbase.Q4KS:Q5YR": "target_mana",
+  "manavampbase.Q4KS:Q4AQ": "user_mana",
+
+  "markbase.Q4KT": "apply_mark",
+  "markbase.Q4KT:Q5NC": "success",
+  "markbase.Q4KT:Q4VS": "user_loc",
+  "markbase.Q4KT:Q5DR": "msg_args",
+
+  "mindblstbase.Q4LB": "apply_mind_blast",
+  "mindblstbase.Q4LB:Q5NM": "is_reflected",
+  "mindblstbase.Q4LB:Q5NC": "success",
+  "mindblstbase.Q4LB:Q4VS": "user_loc",
+  "mindblstbase.Q4LB:Q4HB": "int_diff",
+  "mindblstbase.Q4LB:Q5A1": "damage_target",
+  "mindblstbase.Q4LB:Q5A0": "damage_source",
+
+  "multistuff.Q58L": "refresh_decay_for_key_holders",
+  "multistuff.Q58L:Q5AK": "house",
+  "multistuff.Q58L:Q68S": "mobiles",
+  "multistuff.Q58L:Q68D": "type_name",
+  "multistuff.Q58L:Q52R": "count",
+  "multistuff.Q58L:Q5HY": "mobile",
+
+  "multistuff.Q4D1": "try_refresh_decay_on_use",
+  "multistuff.Q4D1:Q68S": "mobile",
+  "multistuff.Q4D1:Q68D": "type_name",
+  "multistuff.Q4D1:Q5AK": "multi",
+  "multistuff.Q4D1:Q527": "refreshed",
+
+  "multistuff.Q4A5": "check_fame_for_deed",
+  "multistuff.Q4A5:Q68S": "mobile",
+  "multistuff.Q4A5:Q4H5": "deed",
+  "multistuff.Q4A5:Q65M": "type"
+}

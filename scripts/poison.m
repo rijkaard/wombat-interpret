@@ -1,7 +1,7 @@
 inherits poisonbase;
 
 trigger use {
-	Q4M9(this, user);
+	begin_spell_cast(this, user);
 	return(0x00);
 }
 
@@ -29,10 +29,10 @@ trigger targetobj {
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4LR(usedon, user, 0x01);
+				apply_poison_effect(usedon, user, 0x01);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4LR(user, usedon, 0x00);
+				apply_poison_effect(user, usedon, 0x00);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -49,10 +49,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4LR(target, user, 0x01);
+		apply_poison_effect(target, user, 0x01);
 		remove_reflection_effect(target);
 	} else {
-		Q4LR(user, target, 0x00);
+		apply_poison_effect(user, target, 0x00);
 	}
 	return(0x00);
 }

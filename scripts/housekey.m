@@ -36,23 +36,23 @@ function int key_unlocks_house(obj key, obj house) {
 	return(0x00);
 }
 
-function int Q4X8(obj key, obj Q68S, obj it) {
-	loc where = getLocation(Q68S);
-	obj house = get_nearby_house_for_user(Q68S, where);
+function int toggle_lockdown(obj key, obj Q68S, obj it) {
+	loc where = getLocation(user);
+	obj house = get_nearby_house_for_user(user, where);
 	if (!isValid(house)) {
-		systemMessage(Q68S, "You are not around your house.");
+		systemMessage(user, "You are not around your house.");
 		return(0x00);
 	}
 	if (!key_unlocks_house(key, house)) {
-		systemMessage(Q68S, "This key is not for this house.");
+		systemMessage(user, "This key is not for this house.");
 		return(0x00);
 	}
 	if (check_has_lockdown_script(it)) {
 		detach_lockdown_script(it);
-		systemMessage(Q68S, "You release that locked down object.");
+		systemMessage(user, "You release that locked down object.");
 	} else {
 		attach_lockdown_script(it);
-		systemMessage(Q68S, "You lock that down.");
+		systemMessage(user, "You lock that down.");
 	}
 	return(0x01);
 }

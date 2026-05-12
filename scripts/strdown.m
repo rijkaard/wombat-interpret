@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function void Q65X() {
+function void cancel_stat_effect() {
 	setDefaultReturn(0x01);
 	remove_stat_effect(this, 0x00, 0x00);
 	handleHealthGain(this);
@@ -8,12 +8,12 @@ function void Q65X() {
 }
 
 trigger message("cancelmagic") {
-	Q65X();
+	cancel_stat_effect();
 	return(0x01);
 }
 
 trigger callback(0x68) {
-	Q65X();
+	cancel_stat_effect();
 	return(0x01);
 }
 

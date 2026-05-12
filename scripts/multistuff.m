@@ -148,22 +148,22 @@ function int refresh_decay_if_key_holder(obj Q5AK, obj Q68S, string Q68D) {
 	return(0x00);
 }
 
-function int Q58L(obj Q5AK, list Q68S, string Q68D) {
-	int Q52R = numInList(Q68S);
-	obj Q5HY;
-	for (int i = 0x00; i < Q52R; i++) {
-		Q5HY = Q68S[i];
-		if (refresh_decay_if_key_holder(Q5AK, Q5HY, Q68D)) {
+function int refresh_decay_for_key_holders(obj Q5AK, list Q68S, string Q68D) {
+	int count = numInList(mobiles);
+	obj mobile;
+	for (int i = 0x00; i < count; i++) {
+		mobile = mobiles[i];
+		if (refresh_decay_if_key_holder(house, mobile, type_name)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function void Q4D1(obj me, obj Q68S, string Q68D) {
-	obj Q5AK = getMultiSlaveId(me);
-	if (is_multi_decaying(Q5AK)) {
-		int Q527 = refresh_decay_if_key_holder(Q5AK, Q68S, Q68D);
+function void try_refresh_decay_on_use(obj me, obj Q68S, string Q68D) {
+	obj multi = getMultiSlaveId(me);
+	if (is_multi_decaying(multi)) {
+		int refreshed = refresh_decay_if_key_holder(multi, mobile, type_name);
 	}
 	return();
 }
@@ -405,14 +405,14 @@ function int check_ship_fame_requirement(obj Q68S, int Q5SR) {
 	return(meets_fame_requirement(mobile, required_level));
 }
 
-function int Q4A5(obj Q68S, obj Q4H5) {
-	int Q65M = get_house_type(Q4H5);
-	if (Q65M >= 0x00) {
-		return(check_house_fame_requirement(Q68S, Q65M));
+function int check_fame_for_deed(obj Q68S, obj Q4H5) {
+	int type = get_house_type(deed);
+	if (type >= 0x00) {
+		return(check_house_fame_requirement(mobile, type));
 	} else {
-		Q65M = get_ship_type(Q4H5);
-		if (Q65M >= 0x00) {
-			return(check_ship_fame_requirement(Q68S, Q65M));
+		type = get_ship_type(deed);
+		if (type >= 0x00) {
+			return(check_ship_fame_requirement(mobile, type));
 		}
 	}
 	return(0x01);
@@ -477,7 +477,7 @@ function int can_own_multi_of_type(obj Q68S, int Q65M) {
 
 function int Q590(obj user, obj Q4H5) {
 	if (getCompileFlag(0x02)) {
-		if (!Q4A5(user, Q4H5)) {
+		if (!check_fame_for_deed(user, Q4H5)) {
 			barkTo(Q4H5, user, "You are not famous enough to buy this!");
 			return(0x00);
 		}
@@ -487,7 +487,7 @@ function int Q590(obj user, obj Q4H5) {
 
 function int Q58Z(obj user, obj Q4H5) {
 	if (getCompileFlag(0x02)) {
-		if (!Q4A5(user, Q4H5)) {
+		if (!check_fame_for_deed(user, Q4H5)) {
 			barkTo(Q4H5, user, "You are not famous enough to build this!");
 			return(0x00);
 		}

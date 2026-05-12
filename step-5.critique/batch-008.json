@@ -1,0 +1,71 @@
+[
+  {
+    "script": "orderchaos.m",
+    "commentary": "",
+    "renames": {
+      "orderchaos.Q5YE": { "verdict": "accept" },
+      "orderchaos.Q4CQ": { "verdict": "accept" },
+      "orderchaos.Q5YE:Q5H7": { "verdict": "accept" },
+      "orderchaos.Q5YE:Q58D": { "verdict": "accept" },
+      "orderchaos.Q4CQ:Q5H7": { "verdict": "accept" },
+      "orderchaos.Q4CQ:Q58D": { "verdict": "accept" },
+      "orderchaos.Q4CQ:Q5RU": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "parafildbase.m",
+    "commentary": "",
+    "renames": {
+      "parafildbase.Q4LH": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5NC": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q4VS": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q4HC": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q4HD": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5ID": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5IE": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5IF": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5IG": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q67X": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q44V": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q44W": { "verdict": "accept" },
+      "parafildbase.Q4LH:Q5EC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "paralyzebase.m",
+    "commentary": "Q5NM is a reverse/reflection flag, not a damage flag; Q67T is read after setWaitState so it holds the new state, not the previous one, and is unused dead code.",
+    "renames": {
+      "paralyzebase.Q4LI": { "verdict": "accept" },
+      "paralyzebase.Q4LI:Q5NM": {
+        "verdict": "suggest",
+        "suggestion": "reverse",
+        "reason": "The argument controls aggressor/victim swap in apply_damage_clamped and handle_pvp_crime_report, matching the 'reverse' parameter name used in those callee functions; it is not specifically about damage."
+      },
+      "paralyzebase.Q4LI:Q5NC": { "verdict": "accept" },
+      "paralyzebase.Q4LI:Q4NC": { "verdict": "accept" },
+      "paralyzebase.Q4LI:Q4VS": { "verdict": "accept" },
+      "paralyzebase.Q4LI:Q67T": {
+        "verdict": "suggest",
+        "suggestion": "wait_state",
+        "reason": "The variable is assigned from waitState() after setWaitState() has already been called, so it holds the newly-set state rather than a previous one; it is also dead code never read after assignment."
+      }
+    }
+  },
+  {
+    "script": "pet.m",
+    "commentary": "Q4C0:Q698 is proposed as command_string while the identical parameter in Q4BZ is proposed as cmd; they should be consistent.",
+    "renames": {
+      "pet.Q4KK": { "verdict": "accept" },
+      "pet.Q4BZ": { "verdict": "accept" },
+      "pet.Q4C0": { "verdict": "accept" },
+      "pet.Q4KK:Q57Y": { "verdict": "accept" },
+      "pet.Q4BZ:Q698": { "verdict": "accept" },
+      "pet.Q4BZ:Q4E3": { "verdict": "accept" },
+      "pet.Q4C0:Q698": {
+        "verdict": "suggest",
+        "suggestion": "cmd",
+        "reason": "This is the same command-word parameter as Q4BZ:Q698, which was renamed to cmd; using command_string here creates an inconsistency across sibling command-handler functions."
+      }
+    }
+  }
+]

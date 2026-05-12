@@ -174,13 +174,13 @@ function int validate_cast_prereqs(obj user, int Q55B) {
 	return(0x01);
 }
 
-function int Q49R(obj user, loc usedon, int Q55B) {
-	loc Q671 = getLocation(user);
-	if ((!areSpellsOkay(usedon)) || (!areSpellsOkay(Q671))) {
+function int check_cast_conditions(obj user, loc usedon, int Q55B) {
+	loc caster_loc = getLocation(user);
+	if ((!areSpellsOkay(usedon)) || (!areSpellsOkay(caster_loc))) {
 		barkToHued(user, user, 0x22, "You can not cast spells here.");
 		return(0x00);
 	}
-	return(validate_cast_prereqs(user, Q55B));
+	return(validate_cast_prereqs(user, mana_cost));
 }
 
 function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
@@ -192,7 +192,7 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 	remove_invis_and_hidesk(user, 0x00);
 	int Q5US = calculate_spell_difficulty(Q5UX);
 	int Q55B = get_spell_mana_cost(Q5US);
-	if (!Q49R(user, usedon, Q55B)) {
+	if (!check_cast_conditions(user, usedon, Q55B)) {
 		return(0x00);
 	}
 	int Q5TG = 0x00;
@@ -1490,15 +1490,15 @@ function void modify_character_stat(obj user, int Q5VX, int Q463) {
 	return();
 }
 
-function int Q41Q(obj user, int Q5VX, int Q463, int Q4NC) {
-	if (Q463 == 0x00) {
+function int apply_stat_effect_if_absent(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (delta == 0x00) {
 		return(0x01);
 	}
 	if (!isMobile(user)) {
 		return(0x00);
 	}
-	if (!has_stat_effect(user, Q5VX, Q463)) {
-		apply_stat_effect(user, Q5VX, Q463, Q4NC);
+	if (!has_stat_effect(user, stat_type, delta)) {
+		apply_stat_effect(user, stat_type, delta, duration);
 		return(0x01);
 	}
 	return(0x00);
@@ -1717,30 +1717,30 @@ function int scale_damage_by_magery(obj Q5UY, obj Q4XN, int damage) {
 	return(apply_skill_bonus_to_damage(skill_bonus, damage));
 }
 
-function int Q428(obj Q5UY, int Q45Y, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int damage = Q45Y;
+function int apply_spell_damage_typed(obj Q5UY, int Q45Y, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int damage = base_damage;
 	if (isNPC(dest)) {
-		damage = Q45Y * 0x02;
+		damage = base_damage * 0x02;
 	}
-	obj caster = Q5U8;
-	if (Q5NQ) {
+	obj caster = caster;
+	if (reverse) {
 		caster = dest;
 	}
-	damage = scale_damage_by_magery(Q5UY, caster, damage);
+	damage = scale_damage_by_magery(spell, caster, damage);
 	if (isValid(dest)) {
 		if (inJusticeRegion(getLocation(dest))) {
-			damage = apply_magic_resist_no_learn(Q5U8, dest, damage);
+			damage = apply_magic_resist_no_learn(caster, dest, damage);
 		} else {
-			damage = apply_magic_resist_with_learn(Q5U8, dest, damage);
+			damage = apply_magic_resist_with_learn(caster, dest, damage);
 		}
 	}
-	apply_typed_damage_clamped(Q5U8, dest, damage, Q65M, Q5NQ);
+	apply_typed_damage_clamped(caster, dest, damage, damage_type, reverse);
 	return(damage);
 }
 
 function int Q427(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
 	int damage = calculate_spell_damage_by_level(Q5UW);
-	return(Q428(Q5UY, damage, Q5U8, dest, Q65M, Q5NQ));
+	return(apply_spell_damage_typed(Q5UY, damage, Q5U8, dest, Q65M, Q5NQ));
 }
 
 function int Q429(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
@@ -1769,7 +1769,7 @@ function int Q42B(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) 
 		if (isValid(Q5HY)) {
 			Q4HT = getLocation(Q5HY);
 			Q4IJ = getDistanceInTiles(Q5UF, Q4HT);
-			Q527 = Q428(Q5UY, Q5I0, Q5U8, Q5HY, Q65M, 0x00);
+			Q527 = apply_spell_damage_typed(Q5UY, Q5I0, Q5U8, Q5HY, Q65M, 0x00);
 			scriptTrig(Q5HY, 0x01, Q5U8);
 		}
 	}
@@ -1937,7 +1937,7 @@ function int has_targeting_script(obj Q68S) {
 	return(hasScript(target_player, "targeting"));
 }
 
-function void Q4M9(obj spell, obj caster) {
+function void begin_spell_cast(obj spell, obj caster) {
 	if (has_callback_flag(caster) || has_targeting_script(caster)) {
 		systemMessage(caster, "You are already casting a spell.");
 		return();
@@ -1946,16 +1946,16 @@ function void Q4M9(obj spell, obj caster) {
 		systemMessage(caster, "You can not cast a spell while frozen.");
 		return();
 	}
-	int Q5UX = get_spell_index_from_item(spell);
-	int Q5US = calculate_spell_difficulty(Q5UX);
-	int Q55B = get_spell_mana_cost(Q5US);
-	if (!validate_cast_prereqs(caster, Q55B)) {
+	int spell_index = get_spell_index_from_item(spell);
+	int circle = calculate_spell_difficulty(spell_index);
+	int mana_cost = get_spell_mana_cost(circle);
+	if (!validate_cast_prereqs(caster, mana_cost)) {
 		return();
 	}
 	setObjVar(caster, "spellObj", spell);
 	attachScript(caster, "casting");
-	int Q4H9 = calculate_spell_mana_cost(Q5US, Q5UX);
-	shortcallback(caster, Q4H9, 0x80);
+	int cast_delay_ticks = calculate_spell_mana_cost(circle, spell_index);
+	shortcallback(caster, cast_delay_ticks, 0x80);
 	shortcallback(caster, 0x00, 0x82);
 	bark(caster, get_spell_rune_words(get_spell_index_from_item(spell)));
 	return();

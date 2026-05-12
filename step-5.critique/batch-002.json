@@ -1,0 +1,39 @@
+[
+  {
+    "script": "build.m",
+    "commentary": "",
+    "renames": {
+      "build.Q5RR": { "verdict": "accept" },
+      "build.Q65Z": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "comcrystal.m",
+    "commentary": "",
+    "renames": {
+      "comcrystal.Q43Z": { "verdict": "accept" },
+      "comcrystal.Q5QW": { "verdict": "accept" },
+      "comcrystal.Q4CR": { "verdict": "accept" },
+      "comcrystal.Q4CL": { "verdict": "accept" },
+      "comcrystal.Q5QW:Q5QZ": { "verdict": "accept" },
+      "comcrystal.Q5QW:Q5R1": { "verdict": "accept" },
+      "comcrystal.Q5QW:Q5UG": { "verdict": "accept" },
+      "comcrystal.Q5QW:Q4EJ": { "verdict": "accept" },
+      "comcrystal.Q5QW:Q5R3": { "verdict": "accept" },
+      "comcrystal.Q4CL:Q4E2": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "curebase.m",
+    "commentary": "",
+    "renames": {
+      "curebase.Q4JD": { "verdict": "accept" },
+      "curebase.Q4JD:Q4PO": { "verdict": "accept" },
+      "curebase.Q4JD:Q5NC": { "verdict": "suggest", "suggestion": "poisoned_flag", "reason": "The variable tracks whether the target was poisoned (enabling a cure attempt), not whether the cure itself succeeded; 'success' implies a final outcome that isn't determined until the random roll inside the branch." },
+      "curebase.Q4JD:Q4VS": { "verdict": "accept" },
+      "curebase.Q4JD:Q5KQ": { "verdict": "accept" },
+      "curebase.Q4JD:Q5JC": { "verdict": "accept" },
+      "curebase.Q4JD:Q527": { "verdict": "accept" }
+    }
+  }
+]

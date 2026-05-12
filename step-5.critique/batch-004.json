@@ -1,0 +1,52 @@
+[
+  {
+    "script": "grthealbase.m",
+    "commentary": "",
+    "renames": {
+      "grthealbase.Q4K5": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q5NC": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q5MJ": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q4VS": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q4FY": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q5CO": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q4PN": { "verdict": "accept" },
+      "grthealbase.Q4K5:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "harbormaster.m",
+    "commentary": "put_result is assigned but never read; the name is acceptable but could be more specific.",
+    "renames": {
+      "harbormaster.Q440": { "verdict": "accept" },
+      "harbormaster.Q440:Q5G9": { "verdict": "accept" },
+      "harbormaster.Q440:Q4E4": { "verdict": "accept" },
+      "harbormaster.Q440:Q5EQ": { "verdict": "accept" },
+      "harbormaster.Q440:Q62K": { "verdict": "accept" },
+      "harbormaster.Q440:Q5SR": { "verdict": "accept" },
+      "harbormaster.Q440:Q57O": { "verdict": "accept" },
+      "harbormaster.Q440:Q52Q": { "verdict": "suggest", "suggestion": "ticket_put_result", "reason": "The variable captures the result of putting the claim ticket into the ship container specifically, making the receiver clearer than the generic put_result." }
+    }
+  },
+  {
+    "script": "healbase.m",
+    "commentary": "",
+    "renames": {
+      "healbase.Q4K9": { "verdict": "accept" },
+      "healbase.Q4K9:Q5NC": { "verdict": "accept" },
+      "healbase.Q4K9:Q5MJ": { "verdict": "accept" },
+      "healbase.Q4K9:Q4VS": { "verdict": "accept" },
+      "healbase.Q4K9:Q4FY": { "verdict": "accept" },
+      "healbase.Q4K9:Q5CO": { "verdict": "accept" },
+      "healbase.Q4K9:Q4PN": { "verdict": "accept" },
+      "healbase.Q4K9:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housekey.m",
+    "commentary": "",
+    "renames": {
+      "housekey.Q4X8": { "verdict": "accept" },
+      "housekey.Q4X8:Q68S": { "verdict": "accept" }
+    }
+  }
+]

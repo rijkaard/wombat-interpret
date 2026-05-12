@@ -16,7 +16,7 @@ forward void Q5YK();
 
 forward void Q4TV(obj victim);
 
-forward void Q4GJ(obj victim, int damage);
+forward void apply_spirit_attack(obj victim, int damage);
 
 forward void Q5GP();
 
@@ -161,7 +161,7 @@ function void Q4TV(obj victim) {
 		if (!isValid(victim)) {
 			return();
 		}
-		Q4GJ(victim, 0x14);
+		apply_spirit_attack(victim, 0x14);
 	} else {
 		walkTo(this, there, 0x0F);
 		shortcallback(this, Q5R6, 0x34);
@@ -169,7 +169,7 @@ function void Q4TV(obj victim) {
 	return();
 }
 
-function void Q4GJ(obj victim, int damage) {
+function void apply_spirit_attack(obj victim, int damage) {
 	if (!isValid(victim)) {
 		return();
 	}
@@ -203,7 +203,7 @@ trigger callback(0x34) {
 		if (!isValid(trackee)) {
 			return(0x00);
 		}
-		Q4GJ(trackee, 0x07);
+		apply_spirit_attack(trackee, 0x07);
 		Q5YK();
 	} else {
 		getMobsInRange(Q5CD, Q4VS, 0x06);
@@ -293,7 +293,7 @@ trigger enterrange(0x00) {
 	if (!isValid(target)) {
 		return(0x01);
 	}
-	Q4GJ(target, 0x14)Q5YK();
+	apply_spirit_attack(target, 0x14)Q5YK();
 	return(0x01);
 }
 

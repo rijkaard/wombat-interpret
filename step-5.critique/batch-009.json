@@ -1,0 +1,41 @@
+[
+  {
+    "script": "poisonbase.m",
+    "commentary": "Q5NC renamed to 'poisoned' is ambiguous alongside hasScript/attachScript calls using the string \"poisoned\" in the same function; 'poison_applied' is clearer.",
+    "renames": {
+      "poisonbase.Q4LR": { "verdict": "accept" },
+      "poisonbase.Q4LR:Q5NM": { "verdict": "accept" },
+      "poisonbase.Q4LR:Q5NC": {
+        "verdict": "suggest",
+        "suggestion": "poison_applied",
+        "reason": "The name 'poisoned' creates confusion alongside the hasScript(usedon, \"poisoned\") and attachScript(usedon, \"poisoned\") calls in the same function body."
+      },
+      "poisonbase.Q4LR:Q5JD": { "verdict": "accept" },
+      "poisonbase.Q4LR:Q66X": { "verdict": "accept" },
+      "poisonbase.Q4LR:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "posnfildbase.m",
+    "commentary": "Q5NC renamed to 'success' collides with the existing unrelated 'success' local already declared in the same function scope.",
+    "renames": {
+      "posnfildbase.Q4LS": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5NC": {
+        "verdict": "suggest",
+        "suggestion": "field_created",
+        "reason": "There is already an 'int success = 0x00' local variable declared in the same function (line 3497), so renaming Q5NC to 'success' would produce a name collision."
+      },
+      "posnfildbase.Q4LS:Q4VS": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q4HC": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q4HD": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5ID": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5IE": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5IF": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5IG": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q67X": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q44V": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q44W": { "verdict": "accept" },
+      "posnfildbase.Q4LS:Q5EC": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "grthealbase.Q4K5": "apply_greater_heal",
+  "grthealbase.Q4K5:Q5NC": "success",
+  "grthealbase.Q4K5:Q5MJ": "heal_amount",
+  "grthealbase.Q4K5:Q4VS": "user_loc",
+  "grthealbase.Q4K5:Q4FY": "hp_before",
+  "grthealbase.Q4K5:Q5CO": "hp_after",
+  "grthealbase.Q4K5:Q4PN": "heal_str",
+  "grthealbase.Q4K5:Q527": "notoriety_result",
+
+  "harbormaster.Q440": "dock_ship",
+  "harbormaster.Q440:Q5G9": "objects_on_deck",
+  "harbormaster.Q440:Q4E4": "hold_contents",
+  "harbormaster.Q440:Q5EQ": "hold_count",
+  "harbormaster.Q440:Q62K": "claim_ticket",
+  "harbormaster.Q440:Q5SR": "ship_type",
+  "harbormaster.Q440:Q57O": "ship_name",
+  "harbormaster.Q440:Q52Q": "put_result",
+
+  "healbase.Q4K9": "apply_heal",
+  "healbase.Q4K9:Q5NC": "success",
+  "healbase.Q4K9:Q5MJ": "heal_amount",
+  "healbase.Q4K9:Q4VS": "user_loc",
+  "healbase.Q4K9:Q4FY": "hp_before",
+  "healbase.Q4K9:Q5CO": "hp_after",
+  "healbase.Q4K9:Q4PN": "heal_str",
+  "healbase.Q4K9:Q527": "notoriety_result",
+
+  "housekey.Q4X8": "toggle_lockdown",
+  "housekey.Q4X8:Q68S": "user",
+
+  "incogntobase.Q4KA": "apply_incognito",
+  "incogntobase.Q4KA:Q5NC": "success",
+  "incogntobase.Q4KA:Q4NC": "duration",
+  "incogntobase.Q4KA:Q4G8": "temp",
+  "incogntobase.Q4KA:Q4VS": "user_loc",
+  "incogntobase.Q4KA:Q527": "notoriety_result",
+  "incogntobase.Q4KA:Q4US": "hair_obj",
+  "incogntobase.Q4KA:Q4OP": "facial_hair_obj",
+  "incogntobase.Q4KA:Q4RA": "is_male",
+  "incogntobase.Q4KA:Q4UT": "hair_type",
+  "incogntobase.Q4KA:Q4UU": "female_hair_types",
+  "incogntobase.Q4KA:Q4EL": "equip_result",
+  "incogntobase.Q4KA:Q4OR": "facial_hair_types",
+  "incogntobase.Q4KA:Q4EM": "facial_equip_result",
+
+  "inscribe.Q61L": "handle_inscription_target",
+  "inscribe.Q61L:Q66P": "item_type",
+
+  "intdown.Q65X": "remove_effect",
+
+  "intup.Q65X": "remove_effect"
+}

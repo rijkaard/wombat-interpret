@@ -145,7 +145,7 @@ function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
 }
 
 function int Q5SA(int Q5T4, obj Q5IB, obj user) {
-	Q4D1(Q5IB, user, "ship");
+	try_refresh_decay_on_use(Q5IB, user, "ship");
 	remove_invis_and_hidesk(user, 0x00);
 	int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
 	int Q50S = hasObjVar(Q5IB, "isLocked");
@@ -284,16 +284,16 @@ trigger callback(0x55) {
 	return(0x01);
 }
 
-function void Q5RW(int Q5T4, obj Q5IB, obj user) {
+function void handle_ghost_plank_use(int Q5T4, obj Q5IB, obj user) {
 	if (isDead(user) && isManifesting(user)) {
-		int Q50U = is_valid_plank_combination(Q5T4, getObjType(Q5IB));
-		if (!Q50U) {
-			int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
-			int Q50S = hasObjVar(Q5IB, "isLocked");
-			if ((!Q5GC) && (Q50S)) {
+		int is_open = is_valid_plank_combination(plank_type, getObjType(plank));
+		if (!is_open) {
+			int on_ship = isOnMulti(user, getMultiSlaveId(plank));
+			int is_locked = hasObjVar(plank, "isLocked");
+			if ((!on_ship) && (is_locked)) {
 				barkTo(user, user, "That is locked.");
 			} else {
-				toggle_plank_and_schedule_close(Q5T4, Q5IB, Q50S);
+				toggle_plank_and_schedule_close(plank_type, plank, is_locked);
 			}
 		}
 	}
