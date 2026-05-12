@@ -1,0 +1,39 @@
+[
+  {
+    "script": "inscribe.m",
+    "commentary": "",
+    "renames": {
+      "inscribe.Q5UV": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mascursebase.m",
+    "commentary": "",
+    "renames": {
+      "mascursebase.Q4KU": { "verdict": "accept" },
+      "mascursebase.Q4KU:Q5NC": { "verdict": "accept" },
+      "mascursebase.Q4KU:Q5HT": { "verdict": "accept" },
+      "mascursebase.Q4KU:Q527": { "verdict": "accept" },
+      "mascursebase.Q4KU:Q5HY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "moongate.m",
+    "commentary": "",
+    "renames": {
+      "moongate.Q4LC": { "verdict": "accept" },
+      "moongate.Q4LC:Q68S": { "verdict": "accept" },
+      "moongate.Q4LC:Q61U": { "verdict": "accept" },
+      "moongate.Q4LC:Q61P": { "verdict": "accept" },
+      "moongate.Q4LC:Q4HO": { "verdict": "accept" },
+      "moongate.Q4LC:Q4HP": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "opengate.m",
+    "commentary": "",
+    "renames": {
+      "opengate.Q4K2": { "verdict": "accept" }
+    }
+  }
+]

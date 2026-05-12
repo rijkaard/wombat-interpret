@@ -27,7 +27,7 @@ function int apply_fireball(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = Q429(this, Q57L, Q57M, 0x04, Q5NQ);
+	int Q527 = apply_spell_damage(this, Q57L, Q57M, 0x04, Q5NQ);
 	trigger_mana_drain(this);
 	return(0x00);
 }

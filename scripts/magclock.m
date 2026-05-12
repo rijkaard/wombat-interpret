@@ -27,7 +27,7 @@ trigger targetobj {
 			if (!check_and_consume_reagents(user, this)) {
 				return(0x00);
 			}
-			if (Q4LT(user, getLocation(usedon), this)) {
+			if (try_cast_spell(user, getLocation(usedon), this)) {
 				apply_magic_lock(user, usedon);
 			} else {
 				display_spell_fizzle_effect(user);

@@ -21,7 +21,7 @@ function void prompt_moongate_confirmation(obj me, obj player) {
 	return();
 }
 
-function int Q4K2(obj me, obj player) {
+function int teleport_player_to_dest(obj me, obj player) {
 	teleport_followers(player, Q4OG);
 	if (teleport(player, Q4OG)) {
 		sfx(getLocation(player), 0x01FE, 0x00);
@@ -65,7 +65,7 @@ function int Q4K3(obj gate, obj Q68S) {
 		Q527 = teleport(Q68S, getLocation(gate));
 		return(0x00);
 	} else {
-		Q527 = Q4K2(gate, Q68S);
+		Q527 = teleport_player_to_dest(gate, Q68S);
 	}
 	return(0x00);
 }
@@ -91,7 +91,7 @@ trigger typeselected(0x2C) {
 	if (!can_player_use_gate(this, user)) {
 		return(0x00);
 	}
-	int Q527 = Q4K2(this, user);
+	int Q527 = teleport_player_to_dest(this, user);
 	return(0x00);
 }
 

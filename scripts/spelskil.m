@@ -207,10 +207,10 @@ function int attempt_spell_cast(obj user, loc usedon, int Q5UX, int Q50V) {
 	return(0x01);
 }
 
-function int Q4LT(obj user, loc usedon, obj Q5UY) {
-	int Q50V = is_scroll(Q5UY);
-	int Q5UX = get_spell_index_from_item(Q5UY);
-	return(attempt_spell_cast(user, usedon, Q5UX, Q50V));
+function int try_cast_spell(obj user, loc usedon, obj Q5UY) {
+	int from_scroll = is_scroll(spell_item);
+	int spell_index = get_spell_index_from_item(spell_item);
+	return(attempt_spell_cast(user, usedon, spell_index, from_scroll));
 }
 
 function int consume_spell_reagents(obj user, list Q5BD) {
@@ -1743,9 +1743,9 @@ function int apply_spell_damage_by_circle(obj Q5UY, int Q5UW, obj Q5U8, obj dest
 	return(apply_spell_damage_typed(spell, damage, caster, dest, damage_type, reverse));
 }
 
-function int Q429(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int Q5UW = get_spell_circle(Q5UY);
-	return(apply_spell_damage_by_circle(Q5UY, Q5UW, Q5U8, dest, Q65M, Q5NQ));
+function int apply_spell_damage(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int circle = get_spell_circle(spell);
+	return(apply_spell_damage_by_circle(spell, circle, caster, dest, damage_type, reverse));
 }
 
 function int apply_typed_damage_to_targets(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) {
@@ -1776,14 +1776,14 @@ function int apply_typed_damage_to_targets(int range, obj Q5UY, int Q45Y, obj Q5
 	return(base_damage);
 }
 
-function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
-	int damage = calculate_spell_damage_by_level(Q5UW);
-	return(apply_typed_damage_to_targets(range, Q5UY, damage, Q5U8, Q5YQ, Q65M));
+function int apply_circle_damage_to_targets(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
+	int damage = calculate_spell_damage_by_level(circle);
+	return(apply_typed_damage_to_targets(range, spell, damage, caster, targets, damage_type));
 }
 
 function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
 	int Q5UW = get_spell_circle(Q5UY);
-	return(Q42A(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
+	return(apply_circle_damage_to_targets(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
 }
 
 function void schedule_random_callback(obj Q4XN, int Q4AT, int Q540, int Q4VZ) {

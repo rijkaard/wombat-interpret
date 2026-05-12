@@ -16,7 +16,7 @@ member obj trackee;
 
 forward void Q5YK();
 
-forward void Q4TV(obj victim);
+forward void pursue_and_strike(obj victim);
 
 forward void strike_target(obj victim, int damage);
 
@@ -148,21 +148,21 @@ function void Q5YK() {
 	}
 	Q4G9 = numInList(Q67L);
 	obj Q455 = Q67L[0x00];
-	Q4TV(Q455);
+	pursue_and_strike(Q455);
 	return();
 }
 
-function void Q4TV(obj victim) {
-	loc Q4VS = getLocation(Q67S);
+function void pursue_and_strike(obj victim) {
+	loc self_loc = getLocation(Q67S);
 	loc there = getLocation(victim);
 	trackee = victim;
-	int Q5R6 = getDistanceInTiles(Q4VS, there);
-	if (Q5R6 < 0x01) {
-		Q5R6 = 0x01;
+	int dist = getDistanceInTiles(self_loc, there);
+	if (dist < 0x01) {
+		dist = 0x01;
 		strike_target(victim, 0x1E);
 	} else {
 		walkTo(Q67S, there, 0x0E);
-		shortcallback(Q67S, Q5R6, 0x34);
+		shortcallback(Q67S, dist, 0x34);
 	}
 	return();
 }

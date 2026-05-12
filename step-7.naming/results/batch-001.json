@@ -1,0 +1,52 @@
+{
+  "agilitybase.Q4IS": "apply_agility_effect",
+  "agilitybase.Q4IS:Q5NM": "reflected",
+  "agilitybase.Q4IS:Q5NC": "result",
+  "agilitybase.Q4IS:Q527": "notoriety_result",
+
+  "blessbase.Q4J0": "apply_bless_effect",
+  "blessbase.Q4J0:Q5NM": "reflected",
+  "blessbase.Q4J0:Q5NC": "result",
+  "blessbase.Q4J0:Q527": "notoriety_result",
+
+  "bspiritai.Q5YK": "select_and_pursue",
+  "bspiritai.Q5YK:Q4VS": "my_loc",
+  "bspiritai.Q5YK:Q4IK": "dist",
+  "bspiritai.Q5YK:Q629": "i",
+  "bspiritai.Q5YK:Q5XO": "score",
+  "bspiritai.Q5YK:Q5KH": "swap_mob",
+  "bspiritai.Q5YK:Q5KI": "swap_score",
+  "bspiritai.Q5YK:Q5KG": "tmp_int_a",
+  "bspiritai.Q5YK:Q5KF": "tmp_int_b",
+  "bspiritai.Q5YK:Q5D6": "swap_mob_b",
+  "bspiritai.Q5YK:Q5D7": "swap_score_b",
+  "bspiritai.Q5YK:Q5D5": "tmp_int_c",
+  "bspiritai.Q5YK:Q5D1": "count",
+  "bspiritai.Q5YK:Q5BB": "count_str",
+  "bspiritai.Q5YK:Q4CW": "outer",
+  "bspiritai.Q5YK:Q5D4": "inner",
+  "bspiritai.Q5YK:Q5JP": "loc_a",
+  "bspiritai.Q5YK:Q5JQ": "loc_b",
+  "bspiritai.Q5YK:Q4IM": "dist_a",
+  "bspiritai.Q5YK:Q4IN": "dist_b",
+  "bspiritai.Q5YK:Q455": "best_target",
+
+  "clumsybase.Q4J7": "apply_clumsy_effect",
+  "clumsybase.Q4J7:Q5NM": "reflected",
+  "clumsybase.Q4J7:Q5NC": "result",
+
+  "cunningbase.Q4JC": "apply_cunning_effect",
+  "cunningbase.Q4JC:Q5NM": "reflected",
+  "cunningbase.Q4JC:Q5NC": "result",
+  "cunningbase.Q4JC:Q527": "notoriety_result",
+
+  "cursebase.Q4JE": "apply_curse_effect",
+  "cursebase.Q4JE:Q5NM": "reflected",
+  "cursebase.Q4JE:Q5NC": "result",
+
+  "ef_trig.Q41K": "apply_field_hit",
+  "ef_trig.Q41K:Q4P2": "field",
+  "ef_trig.Q41K:Q4GH": "circle",
+  "ef_trig.Q41K:Q5DT": "msg_args",
+  "ef_trig.Q41K:Q527": "damage"
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "script": "pet.m",
+    "commentary": "",
+    "renames": {
+      "pet.Q5HB": { "verdict": "accept" },
+      "pet.Q5HB:Q4QI": { "verdict": "accept" },
+      "pet.Q5HB:Q618": { "verdict": "accept" },
+      "pet.Q5HB:Q53X": { "verdict": "accept" },
+      "pet.Q5HB:Q4V9": { "verdict": "accept" },
+      "pet.Q5HB:Q698": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spelskil.m",
+    "commentary": "weakenbase Q4MT:Q5NC is named 'result' but the underlying apply_stat_spell returns 'fizzled'; the more specific name is better.",
+    "renames": {
+      "spelskil.Q4LT": { "verdict": "accept" },
+      "spelskil.Q429": { "verdict": "accept" },
+      "spelskil.Q42A": { "verdict": "accept" },
+      "spelskil.Q4LT:Q5UY": { "verdict": "accept" },
+      "spelskil.Q4LT:Q50V": { "verdict": "accept" },
+      "spelskil.Q4LT:Q5UX": { "verdict": "accept" },
+      "spelskil.Q429:Q5UY": { "verdict": "accept" },
+      "spelskil.Q429:Q5U8": { "verdict": "accept" },
+      "spelskil.Q429:Q65M": { "verdict": "accept" },
+      "spelskil.Q429:Q5NQ": { "verdict": "accept" },
+      "spelskil.Q429:Q5UW": { "verdict": "accept" },
+      "spelskil.Q42A:Q5UY": { "verdict": "accept" },
+      "spelskil.Q42A:Q5UW": { "verdict": "accept" },
+      "spelskil.Q42A:Q5U8": { "verdict": "accept" },
+      "spelskil.Q42A:Q5YQ": { "verdict": "accept" },
+      "spelskil.Q42A:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vortexai.m",
+    "commentary": "",
+    "renames": {
+      "vortexai.Q4TV": { "verdict": "accept" },
+      "vortexai.Q4TV:Q4VS": { "verdict": "accept" },
+      "vortexai.Q4TV:Q5R6": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "weakenbase.m",
+    "commentary": "",
+    "renames": {
+      "weakenbase.Q4MT": { "verdict": "accept" },
+      "weakenbase.Q4MT:Q5NM": { "verdict": "accept" },
+      "weakenbase.Q4MT:Q5NC": { "verdict": "suggest", "suggestion": "fizzled", "reason": "apply_stat_spell returns its 'fizzled' flag, so this name is more precise than the generic 'result'." }
+    }
+  }
+]

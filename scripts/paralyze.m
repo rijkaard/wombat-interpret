@@ -26,7 +26,7 @@ trigger targetobj {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
-		if (Q4LT(user, getLocation(usedon), this)) {
+		if (try_cast_spell(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
 				apply_paralyze(usedon, user, 0x01);

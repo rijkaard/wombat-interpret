@@ -1,0 +1,19 @@
+Changed renames: 6 of 90 total
+
+"blessbase.Q4J0:Q5NC"    "result" → "success"  // The variable is initialized to 0 and set to 1 only when apply_all_stat_effect succeeds, making it a success flag rather than a generic result.
+"cunningbase.Q4JC:Q5NM"  "reflected" → "reverse"  // All sibling functions in the inheritance chain use 'reverse' for this flag (apply_damage_clamped, handle_pvp_crime_report, trigger_spell_effect); 'reflected' is a narrower term that conflicts with the magic-reflection mechanic.
+"cursebase.Q4JE:Q5NM"    "reflected" → "reverse"  // Same Q5NM parameter passed as 'reverse' to apply_all_stat_effect and downstream helpers; 'reflected' is inconsistent with the established convention.
+"ff_trig.Q41M"           "apply_hit_to_target" → "apply_fire_field_hit"  // The parallel function in ef_trig is named apply_field_hit; fire-field specificity and symmetry require the fire qualifier here.
+"ff_trig.Q41M:Q4P2"      "spell_obj" → "field"  // ef_trig names the identical parameter 'field'; 'spell_obj' is misleading because the argument is the field tile object, not the spell item.
+"weakenbase.Q4MT:Q5NC"   "result" → "fizzled"  // apply_stat_spell returns its 'fizzled' flag, so this name is more precise than the generic 'result'.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  blessbase.m: Q5NC in Q4J0 is a success flag (0 then set to 1 on success), not a generic result; 'result' is misleading.
+  bspiritai.m: tmp_int_a/b/c are declared but never assigned after declaration; names are fine given they appear to be vestigial dead variables.
+  cunningbase.m: Names are accurate; Q5NM is better named 'reverse' to match the parameter convention used throughout the inherited spelskil/statbase chain.
+  cursebase.m: Same reverse-flag issue as cunningbase; otherwise names are correct.
+  ef_trig.m: Names are accurate and consistent with the script's role as the energy-field tile trigger.
+  ff_trig.m: The function name and first parameter lose the fire-field context and are inconsistent with the parallel ef_trig naming.
+  spelskil.m: weakenbase Q4MT:Q5NC is named 'result' but the underlying apply_stat_spell returns 'fizzled'; the more specific name is better.

@@ -1,0 +1,14 @@
+{
+  "spelskil.Q42A": "apply_circle_damage_to_targets",
+  "spelskil.Q42A:Q5UY": "spell",
+  "spelskil.Q42A:Q5UW": "circle",
+  "spelskil.Q42A:Q5U8": "caster",
+  "spelskil.Q42A:Q5YQ": "targets",
+  "spelskil.Q42A:Q65M": "damage_type",
+  "vortexai.Q4TV": "pursue_and_strike",
+  "vortexai.Q4TV:Q4VS": "self_loc",
+  "vortexai.Q4TV:Q5R6": "dist",
+  "weakenbase.Q4MT": "apply_weaken_spell",
+  "weakenbase.Q4MT:Q5NM": "reverse",
+  "weakenbase.Q4MT:Q5NC": "result"
+}

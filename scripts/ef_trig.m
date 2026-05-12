@@ -11,25 +11,25 @@ trigger message("hitsomething") {
 	return(0x01);
 }
 
-function void Q41K(obj Q4P2, obj target, int Q4GH) {
-	if (is_target_within_vertical_range(Q4P2, target)) {
+function void apply_field_hit(obj Q4P2, obj target, int Q4GH) {
+	if (is_target_within_vertical_range(field, target)) {
 		sfx(getLocation(target), 0x0211, 0x00);
-		obj caster = get_spell_caster(Q4P2);
+		obj caster = get_spell_caster(field);
 		if ((Q4W8) || (target == caster)) {
 			caster = NULL();
 		} else {
-			list Q5DT;
-			appendToList(Q5DT, caster);
-			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
+			list msg_args;
+			appendToList(msg_args, caster);
+			messageToRange(getLocation(this), 0x04, "hitsomething", msg_args);
 		}
 		scatter_npc(target);
-		int Q527 = apply_spell_damage_by_circle(NULL(), Q4GH, this, target, 0x02, 0x00);
+		int damage = apply_spell_damage_by_circle(NULL(), circle, this, target, 0x02, 0x00);
 	}
 	return();
 }
 
 trigger enterrange(0x00) {
-	Q41K(this, target, 0x07);
+	apply_field_hit(this, target, 0x07);
 	callback(this, 0x01, 0x2F);
 	return(0x01);
 }
@@ -40,7 +40,7 @@ trigger callback(0x2F) {
 	getMobsInRange(Q5HR, Q4VS, 0x01);
 	for (int i = 0x00; i < numInList(Q5HR); i++) {
 		obj target = Q5HR[i];
-		Q41K(this, target, 0x03);
+		apply_field_hit(this, target, 0x03);
 	}
 	if (numInList(Q5HR) > 0x00) {
 		callback(this, 0x01, 0x2F);

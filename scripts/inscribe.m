@@ -380,7 +380,7 @@ trigger typeselected(0x1C) {
 	return(0x00);
 }
 
-function void Q5UV(int listindex, int objtype) {
+function void handle_spell_type_selected(int listindex, int objtype) {
 	if (listindex != 0x00) {
 		inscribe_spell(objtype - 0x2080);
 	}
@@ -390,42 +390,42 @@ function void Q5UV(int listindex, int objtype) {
 }
 
 trigger typeselected(0x1D) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x1E) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x1F) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x20) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x21) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x22) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x23) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 
 trigger typeselected(0x24) {
-	Q5UV(listindex, objtype);
+	handle_spell_type_selected(listindex, objtype);
 	return(0x00);
 }
 

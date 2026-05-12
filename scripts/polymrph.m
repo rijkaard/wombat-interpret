@@ -29,7 +29,7 @@ trigger message("castspell") {
 	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
-	if ((!(hasObjVar(user, "oldBodyType"))) && (Q4LT(user, getLocation(user), this))) {
+	if ((!(hasObjVar(user, "oldBodyType"))) && (try_cast_spell(user, getLocation(user), this))) {
 		apply_polymorph(user, Q59T);
 	} else {
 		display_spell_fizzle_effect(user);

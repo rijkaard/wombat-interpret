@@ -20,7 +20,7 @@ trigger use {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	Q4JC(user, user, 0x00);
+	apply_cunning_effect(user, user, 0x00);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x06, "magic");

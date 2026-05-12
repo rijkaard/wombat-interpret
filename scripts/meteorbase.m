@@ -21,7 +21,7 @@ function int Q4LA(obj user, loc place) {
 			Q5NC = 0x01;
 			if (hasScript(Q5HY, "reflctor")) {
 				doMobAnimation(Q5HY, 0x36B0, 0x0A, 0x0A, 0x00, 0x00);
-				int Q527 = Q429(this, user, user, 0x04, 0x01);
+				int Q527 = apply_spell_damage(this, user, user, 0x04, 0x01);
 			} else {
 				int Q631;
 				sfx(Q4VS, 0x0160, 0x00);

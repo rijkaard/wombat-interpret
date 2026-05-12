@@ -1,0 +1,59 @@
+[
+  {
+    "script": "cunningbase.m",
+    "commentary": "Names are accurate; Q5NM is better named 'reverse' to match the parameter convention used throughout the inherited spelskil/statbase chain.",
+    "renames": {
+      "cunningbase.Q4JC": { "verdict": "accept" },
+      "cunningbase.Q4JC:Q5NM": {
+        "verdict": "suggest",
+        "suggestion": "reverse",
+        "reason": "All sibling functions in the inheritance chain use 'reverse' for this flag (apply_damage_clamped, handle_pvp_crime_report, trigger_spell_effect); 'reflected' is a narrower term that conflicts with the magic-reflection mechanic."
+      },
+      "cunningbase.Q4JC:Q5NC": { "verdict": "accept" },
+      "cunningbase.Q4JC:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cursebase.m",
+    "commentary": "Same reverse-flag issue as cunningbase; otherwise names are correct.",
+    "renames": {
+      "cursebase.Q4JE": { "verdict": "accept" },
+      "cursebase.Q4JE:Q5NM": {
+        "verdict": "suggest",
+        "suggestion": "reverse",
+        "reason": "Same Q5NM parameter passed as 'reverse' to apply_all_stat_effect and downstream helpers; 'reflected' is inconsistent with the established convention."
+      },
+      "cursebase.Q4JE:Q5NC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "ef_trig.m",
+    "commentary": "Names are accurate and consistent with the script's role as the energy-field tile trigger.",
+    "renames": {
+      "ef_trig.Q41K": { "verdict": "accept" },
+      "ef_trig.Q41K:Q4P2": { "verdict": "accept" },
+      "ef_trig.Q41K:Q4GH": { "verdict": "accept" },
+      "ef_trig.Q41K:Q5DT": { "verdict": "accept" },
+      "ef_trig.Q41K:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "ff_trig.m",
+    "commentary": "The function name and first parameter lose the fire-field context and are inconsistent with the parallel ef_trig naming.",
+    "renames": {
+      "ff_trig.Q41M": {
+        "verdict": "suggest",
+        "suggestion": "apply_fire_field_hit",
+        "reason": "The parallel function in ef_trig is named apply_field_hit; fire-field specificity and symmetry require the fire qualifier here."
+      },
+      "ff_trig.Q41M:Q4P2": {
+        "verdict": "suggest",
+        "suggestion": "field",
+        "reason": "ef_trig names the identical parameter 'field'; 'spell_obj' is misleading because the argument is the field tile object, not the spell item."
+      },
+      "ff_trig.Q41M:Q463": { "verdict": "accept" },
+      "ff_trig.Q41M:Q5DT": { "verdict": "accept" },
+      "ff_trig.Q41M:Q527": { "verdict": "accept" }
+    }
+  }
+]

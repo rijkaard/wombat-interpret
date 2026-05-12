@@ -35,10 +35,10 @@ trigger targetobj {
 	}
 	if (hasScript(usedon, "reflctor")) {
 		doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-		Q4JW(usedon, user, 0x01);
+		apply_feeblemind(usedon, user, 0x01);
 		detachScript(usedon, "reflctor");
 	} else {
-		Q4JW(user, usedon, 0x00);
+		apply_feeblemind(user, usedon, 0x00);
 	}
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);

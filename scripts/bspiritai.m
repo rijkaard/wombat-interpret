@@ -12,7 +12,7 @@ member int Q4G9;
 
 member obj trackee;
 
-forward void Q5YK();
+forward void select_and_pursue();
 
 forward void pursue_victim(obj victim);
 
@@ -39,7 +39,7 @@ trigger creation {
 	remove_artifact_by_mode(Q68Q);
 	if (0x00 < numInList(Q67L)) {
 		shortcallback(this, 0x03, 0x2F);
-		Q5YK();
+		select_and_pursue();
 	} else {
 		shortcallback(this, 0x03, 0x2F);
 		shortcallback(this, 0x01, 0x35);
@@ -76,69 +76,69 @@ function void remove_artifact_by_mode(int Q68Q) {
 	return();
 }
 
-function void Q5YK() {
-	loc Q4VS = getLocation(this);
-	int Q4IK;
+function void select_and_pursue() {
+	loc my_loc = getLocation(this);
+	int dist;
 	loc there;
 	remove_invalid_artifact_items();
 	if (0x00 == numInList(Q67L)) {
 		shortcallback(this, 0x01, 0x35);
 	}
-	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
-		if (isValid(Q67L[Q629])) {
-			there = getLocation(Q67L[Q629]);
-			Q4IK = getDistanceInTiles(Q4VS, there);
-			if (Q4IK == 0x00) {
-				Q4IK = 0x01;
+	for (int i = 0x00; i < numInList(Q67L); i++) {
+		if (isValid(Q67L[i])) {
+			there = getLocation(Q67L[i]);
+			dist = getDistanceInTiles(my_loc, there);
+			if (dist == 0x00) {
+				dist = 0x01;
 			}
-			int strength = getStrength(Q67L[Q629]);
-			int skill = (getSkillLevel(Q67L[Q629], 0x1B) + getSkillLevel(Q67L[Q629], 0x1F));
-			int Q5XO = (strength + skill) / Q4IK;
-			setItem(Q67K, Q5XO, Q629);
+			int strength = getStrength(Q67L[i]);
+			int skill = (getSkillLevel(Q67L[i], 0x1B) + getSkillLevel(Q67L[i], 0x1F));
+			int score = (strength + skill) / dist;
+			setItem(Q67K, score, i);
 		} else {
-			removeItem(Q67K, Q629);
-			removeItem(Q67L, Q629);
+			removeItem(Q67K, i);
+			removeItem(Q67L, i);
 		}
 	}
-	obj Q5KH;
-	int Q5KI;
-	int Q5KG;
-	int Q5KF;
-	obj Q5D6;
-	int Q5D7;
-	int Q5D5;
-	int Q5D1 = numInList(Q67K);
-	string Q5BB = Q5D1;
-	for (int Q4CW; Q4CW < numInList(Q67K); Q4CW++) {
-		for (int Q5D4 = 0x00; Q5D4 < Q5D1; Q5D4++) {
-			if (Q4CW < Q5D4) {
-				if ((Q67K[Q4CW]) < (Q67K[Q5D4])) {
-					if (isValid(Q67L[Q4CW])) {
-						Q5KI = Q67K[Q4CW];
-						Q5KH = Q67L[Q4CW];
-						Q5D7 = Q67K[Q5D4];
-						Q5D6 = Q67L[Q5D4];
-						setItem(Q67K, Q5D7, Q4CW);
-						setItem(Q67L, Q5D6, Q4CW);
-						setItem(Q67K, Q5KI, Q5D4);
-						setItem(Q67L, Q5KH, Q5D4);
+	obj swap_mob;
+	int swap_score;
+	int tmp_int_a;
+	int tmp_int_b;
+	obj swap_mob_b;
+	int swap_score_b;
+	int tmp_int_c;
+	int count = numInList(Q67K);
+	string count_str = count;
+	for (int outer; outer < numInList(Q67K); outer++) {
+		for (int inner = 0x00; inner < count; inner++) {
+			if (outer < inner) {
+				if ((Q67K[outer]) < (Q67K[inner])) {
+					if (isValid(Q67L[outer])) {
+						swap_score = Q67K[outer];
+						swap_mob = Q67L[outer];
+						swap_score_b = Q67K[inner];
+						swap_mob_b = Q67L[inner];
+						setItem(Q67K, swap_score_b, outer);
+						setItem(Q67L, swap_mob_b, outer);
+						setItem(Q67K, swap_score, inner);
+						setItem(Q67L, swap_mob, inner);
 					}
 				}
-				if ((Q67K[Q4CW]) == (Q67K[Q5D4])) {
-					if (isValid(Q67L[Q4CW])) {
-						loc Q5JP = getLocation(Q67L[Q4CW]);
-						loc Q5JQ = getLocation(Q67L[Q5D4]);
-						int Q4IM = getDistance(Q4VS, Q5JP);
-						int Q4IN = getDistance(Q4VS, Q5JQ);
-						if (Q4IM > Q4IN) {
-							Q5KI = Q67K[Q4CW];
-							Q5KH = Q67L[Q4CW];
-							Q5D7 = Q67K[Q5D4];
-							Q5D6 = Q67L[Q5D4];
-							setItem(Q67K, Q5D7, Q4CW);
-							setItem(Q67L, Q5D6, Q4CW);
-							setItem(Q67K, Q5KI, Q5D4);
-							setItem(Q67L, Q5KH, Q5D4);
+				if ((Q67K[outer]) == (Q67K[inner])) {
+					if (isValid(Q67L[outer])) {
+						loc loc_a = getLocation(Q67L[outer]);
+						loc loc_b = getLocation(Q67L[inner]);
+						int dist_a = getDistance(my_loc, loc_a);
+						int dist_b = getDistance(my_loc, loc_b);
+						if (dist_a > dist_b) {
+							swap_score = Q67K[outer];
+							swap_mob = Q67L[outer];
+							swap_score_b = Q67K[inner];
+							swap_mob_b = Q67L[inner];
+							setItem(Q67K, swap_score_b, outer);
+							setItem(Q67L, swap_mob_b, outer);
+							setItem(Q67K, swap_score, inner);
+							setItem(Q67L, swap_mob, inner);
 						}
 					}
 				}
@@ -146,8 +146,8 @@ function void Q5YK() {
 		}
 	}
 	Q4G9 = numInList(Q67L);
-	obj Q455 = Q67L[0x00];
-	pursue_victim(Q455);
+	obj best_target = Q67L[0x00];
+	pursue_victim(best_target);
 	return();
 }
 
@@ -204,7 +204,7 @@ trigger callback(0x34) {
 			return(0x00);
 		}
 		apply_spirit_attack(trackee, 0x07);
-		Q5YK();
+		select_and_pursue();
 	} else {
 		getMobsInRange(Q5CD, Q4VS, 0x06);
 		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
@@ -241,7 +241,7 @@ trigger callback(0x34) {
 			shortcallback(this, Q5R6, 0x35);
 			return(0x00);
 		}
-		Q5YK();
+		select_and_pursue();
 	}
 	sfx(Q4VS, 0x023A, 0x00);
 	return(0x00);
@@ -272,7 +272,7 @@ trigger callback(0x35) {
 				appendToList(Q67K, 0x01);
 			}
 		}
-		Q5YK();
+		select_and_pursue();
 	} else {
 		shortcallback(this, 0x02, 0x35);
 	}
@@ -285,7 +285,7 @@ trigger enterrange(0x04) {
 		appendToList(Q67L, target);
 		appendToList(Q67K, 0x00);
 	}
-	Q5YK();
+	select_and_pursue();
 	return(0x01);
 }
 
@@ -293,7 +293,7 @@ trigger enterrange(0x00) {
 	if (!isValid(target)) {
 		return(0x01);
 	}
-	apply_spirit_attack(target, 0x14)Q5YK();
+	apply_spirit_attack(target, 0x14)select_and_pursue();
 	return(0x01);
 }
 

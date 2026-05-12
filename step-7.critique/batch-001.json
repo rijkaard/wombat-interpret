@@ -1,0 +1,58 @@
+[
+  {
+    "script": "agilitybase.m",
+    "commentary": "",
+    "renames": {
+      "agilitybase.Q4IS": { "verdict": "accept" },
+      "agilitybase.Q4IS:Q5NM": { "verdict": "accept" },
+      "agilitybase.Q4IS:Q5NC": { "verdict": "accept" },
+      "agilitybase.Q4IS:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "blessbase.m",
+    "commentary": "Q5NC in Q4J0 is a success flag (0 then set to 1 on success), not a generic result; 'result' is misleading.",
+    "renames": {
+      "blessbase.Q4J0": { "verdict": "accept" },
+      "blessbase.Q4J0:Q5NM": { "verdict": "accept" },
+      "blessbase.Q4J0:Q5NC": { "verdict": "suggest", "suggestion": "success", "reason": "The variable is initialized to 0 and set to 1 only when apply_all_stat_effect succeeds, making it a success flag rather than a generic result." },
+      "blessbase.Q4J0:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bspiritai.m",
+    "commentary": "tmp_int_a/b/c are declared but never assigned after declaration; names are fine given they appear to be vestigial dead variables.",
+    "renames": {
+      "bspiritai.Q5YK": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q4VS": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q4IK": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q629": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5XO": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5KH": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5KI": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5KG": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5KF": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5D6": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5D7": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5D5": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5D1": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5BB": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q4CW": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5D4": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5JP": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q5JQ": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q4IM": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q4IN": { "verdict": "accept" },
+      "bspiritai.Q5YK:Q455": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "clumsybase.m",
+    "commentary": "",
+    "renames": {
+      "clumsybase.Q4J7": { "verdict": "accept" },
+      "clumsybase.Q4J7:Q5NM": { "verdict": "accept" },
+      "clumsybase.Q4J7:Q5NC": { "verdict": "accept" }
+    }
+  }
+]

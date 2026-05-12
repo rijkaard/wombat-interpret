@@ -1,10 +1,10 @@
 inherits allstatbase;
 
-function int Q4J0(obj user, obj usedon, int Q5NM) {
-	int Q5NC = 0x00;
-	if (apply_all_stat_effect(user, usedon, 0x01, Q5NM)) {
-		int Q527 = apply_spell_notoriety(user, usedon, Q5NM, this);
-		Q5NC = 0x01;
+function int apply_bless_effect(obj user, obj usedon, int Q5NM) {
+	int success = 0x00;
+	if (apply_all_stat_effect(user, usedon, 0x01, reflected)) {
+		int notoriety_result = apply_spell_notoriety(user, usedon, reflected, this);
+		success = 0x01;
 	}
-	return(Q5NC);
+	return(success);
 }

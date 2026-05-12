@@ -24,7 +24,7 @@ function int Q4J6(obj user, loc place) {
 			if (hasScript(Q5HY, "reflctor")) {
 				doLightning(user);
 				detachScript(Q5HY, "reflctor");
-				int Q527 = Q429(this, Q57L, Q57L, 0x02, 0x01);
+				int Q527 = apply_spell_damage(this, Q57L, Q57L, 0x02, 0x01);
 				if (!Q49M) {
 					Q49M = 0x01;
 					handle_pvp_crime_report(user, Q5HY, 0x02, 0x00);

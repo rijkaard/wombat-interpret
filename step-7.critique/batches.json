@@ -1,0 +1,34 @@
+[
+  {
+    "scripts": [
+      "agilitybase",
+      "blessbase",
+      "bspiritai",
+      "clumsybase"
+    ]
+  },
+  {
+    "scripts": [
+      "cunningbase",
+      "cursebase",
+      "ef_trig",
+      "ff_trig"
+    ]
+  },
+  {
+    "scripts": [
+      "inscribe",
+      "mascursebase",
+      "moongate",
+      "opengate"
+    ]
+  },
+  {
+    "scripts": [
+      "pet",
+      "spelskil",
+      "vortexai",
+      "weakenbase"
+    ]
+  }
+]

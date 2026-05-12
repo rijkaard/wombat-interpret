@@ -24,7 +24,7 @@ trigger use {
 		doMobAnimation(user, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
 		detachScript(user, "reflctor");
 	} else {
-		Q4MT(user, user, 0x00);
+		apply_weaken_spell(user, user, 0x00);
 	}
 	charges = charges - 0x03;
 	setObjVar(this, "charges", charges);

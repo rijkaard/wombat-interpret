@@ -1,6 +1,6 @@
 inherits allstatbase;
 
-function int Q4JE(obj user, obj usedon, int Q5NM) {
-	int Q5NC = apply_all_stat_effect(user, usedon, 0x00, Q5NM);
-	return(Q5NC);
+function int apply_curse_effect(obj user, obj usedon, int Q5NM) {
+	int result = apply_all_stat_effect(user, usedon, 0x00, reverse);
+	return(result);
 }

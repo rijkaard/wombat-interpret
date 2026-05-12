@@ -26,7 +26,7 @@ forward int check_loyalty(obj , int );
 
 forward int find_name_index_in_list(list , obj );
 
-forward int Q5HB(obj , obj , string );
+forward int parse_and_route_command(obj , obj , string );
 
 forward int check_next_word_is_me(int , list );
 
@@ -323,7 +323,7 @@ trigger speech("*") {
 	if (isPet(this)) {
 		play_special_attack_animation();
 	}
-	if (Q5HB(this, speaker, arg)) {
+	if (parse_and_route_command(this, speaker, arg)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -355,25 +355,25 @@ function int check_next_word_is_me(int Q618, list text) {
 	return(is_me);
 }
 
-function int Q5HB(obj this, obj speaker, string arg) {
+function int parse_and_route_command(obj this, obj speaker, string arg) {
 	list text;
-	int Q4QI = 0x00;
-	int Q618 = 0x00;
-	int Q53X;
-	int Q4V9;
-	string Q698;
+	int unused = 0x00;
+	int name_idx = 0x00;
+	int unused2;
+	int is_me;
+	string cmd;
 	if (0x00) {
 		bark(this, "Parsing a command.");
 	}
 	split(text, arg);
-	Q618 = find_name_index_in_list(text, this);
-	if (Q618 == 0xFF) {
+	name_idx = find_name_index_in_list(text, this);
+	if (name_idx == 0xFF) {
 		if (0x00) {
 			bark(this, "Name not found.");
 		}
 		return(0x00);
 	}
-	if (Q618 >= numInList(text)) {
+	if (name_idx >= numInList(text)) {
 		if (0x00) {
 			bark(this, "Name only thing found.");
 		}
@@ -385,9 +385,9 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (!getCompileFlag(0x01)) {
 		setNotoriety(this, getNotoriety(speaker));
 	}
-	Q698 = text[Q618];
-	Q4V9 = check_next_word_is_me(Q618, text);
-	if (handle_guard_command(this, Q698, speaker, Q4V9)) {
+	cmd = text[name_idx];
+	is_me = check_next_word_is_me(name_idx, text);
+	if (handle_guard_command(this, cmd, speaker, is_me)) {
 		return(0x01);
 	}
 	if (isDead(speaker)) {
@@ -396,40 +396,40 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (0x00) {
 		bark(this, "Passed the dead check.");
 	}
-	if (handle_attack_command(this, Q698, speaker)) {
+	if (handle_attack_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_friend_command(this, Q698, speaker)) {
+	if (handle_friend_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_patrol_command(this, Q698, speaker)) {
+	if (handle_patrol_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_stay_command(this, Q698, speaker)) {
+	if (handle_stay_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_follow_command(this, Q698, speaker, Q4V9)) {
+	if (handle_follow_command(this, cmd, speaker, is_me)) {
 		return(0x01);
 	}
-	if (handle_fetch_command(this, Q698, speaker)) {
+	if (handle_fetch_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_come_command(this, Q698, speaker)) {
+	if (handle_come_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_drop_command(this, Q698, speaker)) {
+	if (handle_drop_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_report_command(this, Q698, speaker)) {
+	if (handle_report_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_release_command(this, Q698, speaker)) {
+	if (handle_release_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_stop_command(this, Q698, speaker)) {
+	if (handle_stop_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_transfer_command(this, Q698, speaker)) {
+	if (handle_transfer_command(this, cmd, speaker)) {
 		return(0x01);
 	}
 	play_confused_response(this);

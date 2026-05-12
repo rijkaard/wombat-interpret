@@ -30,7 +30,7 @@ trigger callback(0x19) {
 	if (!isValid(Q57M)) {
 		return(0x00);
 	}
-	int Q527 = Q429(this, Q57L, Q57M, 0x02, Q5NQ);
+	int Q527 = apply_spell_damage(this, Q57L, Q57M, 0x02, Q5NQ);
 	trigger_mana_drain(this);
 	return(0x00);
 }

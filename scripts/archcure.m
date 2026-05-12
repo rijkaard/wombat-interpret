@@ -26,7 +26,7 @@ trigger targetloc {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
-		if (Q4LT(user, place, this)) {
+		if (try_cast_spell(user, place, this)) {
 			apply_area_cure(user, place, 0x00);
 		} else {
 			display_spell_fizzle_effect(user);

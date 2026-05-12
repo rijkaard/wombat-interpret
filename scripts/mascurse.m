@@ -26,8 +26,8 @@ trigger targetloc {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
-		if (Q4LT(user, place, this)) {
-			Q4KU(user, place);
+		if (try_cast_spell(user, place, this)) {
+			apply_mass_curse_aoe(user, place);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -45,6 +45,6 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	loc there = getLocation(target);
-	Q4KU(user, there);
+	apply_mass_curse_aoe(user, there);
 	return(0x00);
 }

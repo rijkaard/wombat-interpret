@@ -26,13 +26,13 @@ trigger targetobj {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
-		if (Q4LT(user, getLocation(usedon), this)) {
+		if (try_cast_spell(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4JE(usedon, user, 0x01);
+				apply_curse_effect(usedon, user, 0x01);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4JE(user, usedon, 0x00);
+				apply_curse_effect(user, usedon, 0x00);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -49,10 +49,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4JE(target, user, 0x01);
+		apply_curse_effect(target, user, 0x01);
 		remove_reflection_effect(target);
 	} else {
-		Q4JE(user, target, 0x00);
+		apply_curse_effect(user, target, 0x00);
 	}
 	return(0x00);
 }
