@@ -218,6 +218,18 @@ function renderEntry({ leaf, qNames }, idx) {
     </tr>`;
   }).join('\n');
 
+  const rawSrc = extractFunctionSource(leaf.script, leaf.name);
+  let srcContent;
+  if (rawSrc) {
+    const numbered = rawSrc.lines.map((line, li) => {
+      const lineNo = rawSrc.startLine + li;
+      return `<span><span class="ln">${String(lineNo).padStart(4)}</span>  ${escHtml(line)}</span>`;
+    }).join('\n');
+    srcContent = numbered;
+  } else {
+    srcContent = escHtml(leaf.source);
+  }
+
   return `<section class="entry" id="entry-${idx}"
   data-script="${escHtml(leaf.script)}"
   data-q="${escHtml(leaf.name)}"
@@ -229,6 +241,11 @@ function renderEntry({ leaf, qNames }, idx) {
     <span class="entry-arrow">→</span>
     <span class="entry-proposed"><strong>${escHtml(fnProposed)}</strong></span>
   </div>
+
+  <details class="src-block">
+    <summary>Source <span class="src-type">${escHtml(leaf.returnType || '')}</span></summary>
+    <div class="code-scroll"><pre class="src-pre">${srcContent}</pre></div>
+  </details>
 
   ${renderCallSites(leaf.name)}
 
