@@ -18,7 +18,7 @@ trigger typeselected(0x28) {
 	int Q5RS;
 	int i;
 	int Q565;
-	int given_item;
+	int Q4Q1;
 	obj Q5C5;
 	obj owner = getTopmostContainer(feathers);
 	if (isMobile(owner) && (owner != this)) {
@@ -31,8 +31,8 @@ trigger typeselected(0x28) {
 		return(0x00);
 	}
 	if ((objtype == 0x0F3F) || (objtype == 0x1BFB)) {
-		given_item = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
-		given_item = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
+		Q4Q1 = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
+		Q4Q1 = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
 		Q565 = Q5RS;
 		if (Q565 > Q4OY) {
 			Q565 = Q4OY;
@@ -40,7 +40,7 @@ trigger typeselected(0x28) {
 		Q5C5 = createNoResObjectIn(objtype, Q47G);
 		returnResourcesToBank(feathers, Q565, "feathers");
 		transferResources(Q5C5, shafts, Q565, "wood");
-		given_item = putObjContainer(Q5C5, Q47G);
+		Q4Q1 = putObjContainer(Q5C5, Q47G);
 		i = Q565;
 		if (objtype == 0x0F3F) {
 			if (i == 0x01) {
@@ -61,8 +61,8 @@ trigger typeselected(0x28) {
 			sfx(getLocation(user), 0x4F, 0x00);
 		}
 	}
-	given_item = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
-	given_item = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
+	Q4Q1 = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
+	Q4Q1 = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
 	if (Q4OY < 0x01) {
 		deleteObject(feathers);
 	}

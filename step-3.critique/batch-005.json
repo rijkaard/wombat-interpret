@@ -1,0 +1,56 @@
+[
+  {
+    "script": "explosonbase.m",
+    "commentary": "",
+    "renames": {
+      "explosonbase.Q4JR": { "verdict": "accept" },
+      "explosonbase.Q4JR:Q5NM": { "verdict": "accept" },
+      "explosonbase.Q4JR:Q5NC": { "verdict": "accept" },
+      "explosonbase.Q4JR:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "fireballbase.m",
+    "commentary": "",
+    "renames": {
+      "fireballbase.Q4JZ": { "verdict": "accept" },
+      "fireballbase.Q4JZ:Q5NM": { "verdict": "accept" },
+      "fireballbase.Q4JZ:Q5NC": { "verdict": "accept" },
+      "fireballbase.Q4JZ:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "flamstrkbase.m",
+    "commentary": "",
+    "renames": {
+      "flamstrkbase.Q4K0": { "verdict": "accept" },
+      "flamstrkbase.Q4K0:Q5NM": { "verdict": "accept" },
+      "flamstrkbase.Q4K0:Q5NC": { "verdict": "accept" },
+      "flamstrkbase.Q4K0:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "globals.m",
+    "commentary": "get_notoriety_level shadows the engine's getNotorietyLevel(obj) semantically; the function specifically uses the stored origNotoriety objvar, so the name should reflect that distinction.",
+    "renames": {
+      "globals.Q41R": { "verdict": "accept" },
+      "globals.Q4SN": {
+        "verdict": "suggest",
+        "suggestion": "get_original_notoriety_level",
+        "reason": "The function routes through get_original_notoriety (which reads the \"origNotoriety\" objvar), making it distinct from the engine's getNotorietyLevel — the name must signal that distinction."
+      },
+      "globals.Q661": { "verdict": "accept" },
+      "globals.Q48E": { "verdict": "accept" },
+      "globals.Q4YW": { "verdict": "accept" },
+      "globals.Q4YX": { "verdict": "accept" },
+      "globals.Q41R:Q4XW": { "verdict": "accept" },
+      "globals.Q41R:Q671": { "verdict": "accept" },
+      "globals.Q4SN:Q68S": { "verdict": "accept" },
+      "globals.Q661:Q61K": { "verdict": "accept" },
+      "globals.Q48E:Q61K": { "verdict": "accept" },
+      "globals.Q48E:Q5DT": { "verdict": "accept" },
+      "globals.Q4YW:Q5U8": { "verdict": "accept" },
+      "globals.Q4YX:Q5U8": { "verdict": "accept" }
+    }
+  }
+]

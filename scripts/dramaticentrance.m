@@ -12,6 +12,6 @@ trigger use {
 
 trigger callback(0x41) {
 	setInvisible(Q62D, 0x00);
-	int given_item = teleport(Q62D, getLocation(Q62D));
+	int Q4Q1 = teleport(Q62D, getLocation(Q62D));
 	return(0x00);
 }

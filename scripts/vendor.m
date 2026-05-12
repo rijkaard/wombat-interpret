@@ -70,7 +70,7 @@ trigger use {
 		update_owner_murder_count(user);
 	}
 	barkTo(this, user, "Take a look at my goods.");
-	int given_item = openContainer(user, getBackpack(this));
+	int Q4Q1 = openContainer(user, getBackpack(this));
 	return(0x00);
 }
 
@@ -94,11 +94,11 @@ trigger give {
 	}
 	setObjVar(givenobj, "vendedOwner", giver);
 	attachScript(givenobj, "vended");
-	int given_item = putObjContainer(givenobj, getBackpack(this));
+	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
 	return(0x01);
 }
 
-function void Q5VS(obj speaker) {
+function void prompt_buy_item(obj speaker) {
 	if (speaker == get_owner()) {
 		update_owner_murder_count(speaker);
 		barkTo(this, speaker, "You own this shop, just take what you want.");
@@ -122,9 +122,9 @@ function obj withdraw_gold_for_user(obj user, obj owner, int Q63R) {
 		obj current_owner = goldOwnerList[i];
 		if (owner == current_owner) {
 			int owner_gold_amount = goldQuantityList[i];
-			if (owner_gold_amount > cumulative_raw_skills) {
-				setItem(goldQuantityList, owner_gold_amount - cumulative_raw_skills, i);
-				owner_gold_amount = cumulative_raw_skills;
+			if (owner_gold_amount > amount) {
+				setItem(goldQuantityList, owner_gold_amount - amount, i);
+				owner_gold_amount = amount;
 			} else {
 				removeItem(goldOwnerList, i);
 				removeItem(goldQuantityList, i);
@@ -149,19 +149,19 @@ function obj withdraw_gold_for_user(obj user, obj owner, int Q63R) {
 	return(transferred_gold_object);
 }
 
-function void Q4DP(obj user) {
-	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
-	if (Q4TX <= 0x00) {
+function void collect_gold(obj user) {
+	int max_carry_amount = (getCanCarry(user) - getWeight(user)) * 0x32;
+	if (max_carry_amount <= 0x00) {
 		barkTo(this, user, "You are overloaded already.");
 		return();
 	}
-	obj gold = withdraw_gold_for_user(user, user, Q4TX);
+	obj gold = withdraw_gold_for_user(user, user, max_carry_amount);
 	if (gold == NULL()) {
 		barkTo(this, user, "I am holding no gold for you.");
 		return();
 	}
 	int quantity = getQuantity(gold);
-	if (quantity >= Q4TX) {
+	if (quantity >= max_carry_amount) {
 		barkTo(this, user, "Here is " + quantity + " gold, all you can carry.");
 	} else {
 		barkTo(this, user, "Here is " + quantity + " gold, all I've collected.");
@@ -236,7 +236,7 @@ trigger objaccess(0x08) {
 		return(0x01);
 	}
 	if (isRealContainer(usedon)) {
-		int given_item = openContainer(user, usedon);
+		int Q4Q1 = openContainer(user, usedon);
 	}
 	return(0x00);
 }
@@ -446,13 +446,13 @@ trigger speech("*") {
 	switch(Q453) {
 	case 0x01
 		barkTo(this, speaker, "Take a look at my wares.");
-		int given_item = openContainer(speaker, getBackpack(this));
+		int Q4Q1 = openContainer(speaker, getBackpack(this));
 		break;
 	case 0x02
-		Q5VS(speaker);
+		prompt_buy_item(speaker);
 		break;
 	case 0x03
-		Q4DP(speaker);
+		collect_gold(speaker);
 		break;
 	case 0x04
 		Q5MO(speaker);
@@ -469,7 +469,7 @@ trigger objectloaded {
 
 trigger callback(0x81) {
 	if (getCreationLoc(this) != getLocation(this)) {
-		int given_item = teleport(this, getCreationLoc(this));
+		int Q4Q1 = teleport(this, getCreationLoc(this));
 	}
 	check_status_message();
 	return(0x01);

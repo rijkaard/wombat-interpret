@@ -1,0 +1,1476 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for Q-codes in the OUTPUT — do not include already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"         → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: vendor.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  vendor.Q5VS  [function (returns void)]
+  vendor.Q4DP  [function (returns void)]
+  vendor.Q4DP:Q4TX  [local variable]
+
+--- FULL SOURCE: vendor.m ---
+forward void check_status_message();
+
+inherits globals;
+
+function void check_status_message() {
+	list args;
+	message(getBackpack(this), "checkStatus", args);
+	return();
+}
+
+function obj get_owner() {
+	return(getObjVar(this, "owner"));
+}
+
+function void update_owner_murder_count(obj owner) {
+	if (isMurderer(owner)) {
+		int ownerMurderCount = 0x00;
+		if (hasObjVar(this, "ownerMurderCount")) {
+			ownerMurderCount = getObjVar(this, "ownerMurderCount");
+		}
+		int murderCount = getMurderCount(owner);
+		if (murderCount > ownerMurderCount) {
+			setObjVar(this, "ownerMurderCount", murderCount);
+		}
+	}
+	return();
+}
+
+trigger message("armageddon") {
+	int Q52T = args[0x00];
+	if (Q52T >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	callback(this, 0x7080, 0x90);
+	makeInvulnerable(this);
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "goldOwnerList")) {
+		list Q5Z4;
+		setObjVar(this, "goldOwnerList", Q5Z4);
+		setObjVar(this, "goldQuantityList", Q5Z4);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	attachScript(getBackpack(this), "vended");
+	if (hasObjVar(this, "owner")) {
+		bark(this, "Greetings " + getName(get_owner()) + ", I am " + getName(this) + " and will be working for you.");
+		update_owner_murder_count(get_owner());
+	}
+	check_status_message();
+	return(0x00);
+}
+
+trigger use {
+	if (isDead(user)) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "owner")) {
+		setObjVar(this, "owner", user);
+		bark(this, "I am now working for " + getName(user) + ".");
+		update_owner_murder_count(user);
+	}
+	barkTo(this, user, "Take a look at my goods.");
+	int Q4Q1 = openContainer(user, getBackpack(this));
+	return(0x00);
+}
+
+trigger give {
+	if (giver != get_owner()) {
+		barkTo(this, giver, "I can only accept items from the shop owner.");
+		return(0x00);
+	}
+	update_owner_murder_count(giver);
+	if (getObjType(givenobj) == 0x0EED) {
+		int quantity = getQuantity(givenobj);
+		deleteObject(givenobj);
+		int myAccount = quantity + getObjVar(this, "myAccount");
+		setObjVar(this, "myAccount", myAccount);
+		barkTo(this, giver, "I'll take that to fund my services.");
+		return(0x01);
+	}
+	if (!canHold(this, givenobj)) {
+		barkTo(this, giver, "I can't carry anymore.");
+		return(0x00);
+	}
+	setObjVar(givenobj, "vendedOwner", giver);
+	attachScript(givenobj, "vended");
+	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
+	return(0x01);
+}
+
+function void Q5VS(obj speaker) {
+	if (speaker == get_owner()) {
+		update_owner_murder_count(speaker);
+		barkTo(this, speaker, "You own this shop, just take what you want.");
+		return();
+	}
+	systemMessage(speaker, "Select the item you wish to buy. ");
+	targetobj(speaker, this);
+	return();
+}
+
+function obj withdraw_gold_for_user(obj user, obj owner, int Q63R) {
+	list goldOwnerList;
+	list goldQuantityList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	getObjListVar(goldQuantityList, this, "goldQuantityList");
+	obj transferred_gold_object = NULL();
+	for (int i = 0x00; 0x01; i++) {
+		if (i >= numInList(goldOwnerList)) {
+			return(transferred_gold_object);
+		}
+		obj current_owner = goldOwnerList[i];
+		if (owner == current_owner) {
+			int owner_gold_amount = goldQuantityList[i];
+			if (owner_gold_amount > amount) {
+				setItem(goldQuantityList, owner_gold_amount - amount, i);
+				owner_gold_amount = amount;
+			} else {
+				removeItem(goldOwnerList, i);
+				removeItem(goldQuantityList, i);
+			}
+			obj gold = containsObjType(this, 0x0EED);
+			if (gold != NULL()) {
+				int available_gold_quantity = getQuantity(gold);
+				if (owner_gold_amount > available_gold_quantity) {
+					debugMessage("Tried to transfer " + owner_gold_amount + " gold from vendor with only " + available_gold_quantity + " gold.");
+					owner_gold_amount = available_gold_quantity;
+					clearList(goldOwnerList);
+					clearList(goldQuantityList);
+				}
+				transferred_gold_object = createNoResObjectIn(0x0EED, getBackpack(user));
+				transferGeneric(transferred_gold_object, gold, owner_gold_amount);
+				break;
+			}
+		}
+	}
+	setObjVar(this, "goldOwnerList", goldOwnerList);
+	setObjVar(this, "goldQuantityList", goldQuantityList);
+	return(transferred_gold_object);
+}
+
+function void Q4DP(obj user) {
+	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
+	if (Q4TX <= 0x00) {
+		barkTo(this, user, "You are overloaded already.");
+		return();
+	}
+	obj gold = withdraw_gold_for_user(user, user, Q4TX);
+	if (gold == NULL()) {
+		barkTo(this, user, "I am holding no gold for you.");
+		return();
+	}
+	int quantity = getQuantity(gold);
+	if (quantity >= Q4TX) {
+		barkTo(this, user, "Here is " + quantity + " gold, all you can carry.");
+	} else {
+		barkTo(this, user, "Here is " + quantity + " gold, all I've collected.");
+	}
+	return();
+}
+
+trigger oortargetobj {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	list args;
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	obj Q63O = getTopmostContainer(usedon);
+	if (Q63O == NULL()) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (Q63O != this) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (usedon == getBackpack(this)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (!hasScript(usedon, "vended")) {
+		barkTo(this, user, "This item is not for sale individually.");
+		return(0x00);
+	}
+	if (!isFreelyViewable(usedon, user)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	args = user;
+	bark(this, getName(user));
+	message(usedon, "purchase", args);
+	return(0x00);
+}
+
+trigger objaccess(0x05) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == get_owner()) {
+		update_owner_murder_count(user);
+		return(0x00);
+	}
+	barkTo(this, user, "If you'd like to purchase an item, just say so.");
+	return(0x01);
+}
+
+trigger objaccess(0x07) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == get_owner()) {
+		update_owner_murder_count(user);
+		return(0x00);
+	}
+	barkTo(this, user, "I can only accept items from the shop owner.");
+	return(0x01);
+}
+
+trigger objaccess(0x08) {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	if (this == usedon) {
+		return(0x01);
+	}
+	if (isRealContainer(usedon)) {
+		int Q4Q1 = openContainer(user, usedon);
+	}
+	return(0x00);
+}
+
+function int Q4TH(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list Q4E4;
+		getContents(Q4E4, item);
+		for (int i = numInList(Q4E4); i > 0x00; i--) {
+			val = val + Q4TH(Q4E4[0x00]);
+			removeItem(Q4E4, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int Q66Y = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		Q66Y = getObjVar(item, "vendedPrice");
+	}
+	if (Q66Y > val) {
+		val = Q66Y;
+	}
+	return(val);
+}
+
+function int Q4SP() {
+	int Q5MH = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+	if (hasObjVar(this, "ownerMurderCount")) {
+		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+	}
+	return(Q5MH);
+}
+
+function int get_gold_quantity_for_owner(obj owner) {
+	list goldOwnerList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	int quantity = 0x00;
+	for (int i = 0x00; i < numInList(goldOwnerList); i++) {
+		obj current_owner = goldOwnerList[i];
+		if (owner == current_owner) {
+			list goldQuantityList;
+			getObjListVar(goldQuantityList, this, "goldQuantityList");
+			quantity = goldQuantityList[i];
+			break;
+		}
+	}
+	return(quantity);
+}
+
+function void Q5MO(obj user) {
+	if (!isEditing(user)) {
+		if (get_owner() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	update_owner_murder_count(user);
+	int quantity = get_gold_quantity_for_owner(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int Q5MH = Q4SP();
+	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+	int Q5DZ = (quantity + myAccount) / Q5MH;
+	int Q4NF = Q5DZ / 0x0C;
+	if (Q5DZ > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	} else {
+		int Q582 = Q5MH - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+function void kill_vendor_on_death() {
+	bark(this, "I regret nothing!");
+	list args;
+	message(getBackpack(this), "cleanup", args);
+	makeVulnerable(this);
+	setCurHP(this, 0x00);
+	loseHP(this, 0x2710);
+	return();
+}
+
+function int Q5HG() {
+	int Q5SX = Q4SP();
+	int myAccount = getObjVar(this, "myAccount");
+	myAccount = myAccount - Q5SX;
+	if (myAccount < 0x00) {
+		obj gold = withdraw_gold_for_user(this, get_owner(), 0x00 - myAccount);
+		if (gold != NULL()) {
+			myAccount = myAccount + getQuantity(gold);
+			deleteObject(gold);
+		}
+		if (myAccount < 0x00) {
+			kill_vendor_on_death();
+			return(0x00);
+		}
+	}
+	setObjVar(this, "myAccount", myAccount);
+	return(0x01);
+}
+
+trigger callback(0x90) {
+	callback(this, 0x7080, 0x90);
+	return(Q5HG());
+}
+
+trigger speech("*") {
+	if (!isFreelyViewable(this, speaker)) {
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	int Q5B2 = 0x00;
+	int Q453 = 0x00;
+	for (int i = 0x00; i < numInList(Q69B); i++) {
+		string Q698 = Q69B[i];
+		if (Q698 == "vendor") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesperson") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "saleswoman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "shopkeeper") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hi") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "greetings") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hello") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "yo") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hey") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hail") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == getName(this)) {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "buy") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "purchase") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "browse") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "view") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "look") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "collect") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "gold") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "get") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "status") {
+			Q453 = 0x04;
+			break;
+		}
+		if (Q698 == "info") {
+			Q453 = 0x04;
+			break;
+		}
+	}
+	if (!Q5B2) {
+		return(0x01);
+	}
+	int Q4ID = getDirectionInternal(getLocation(this), getLocation(speaker));
+	faceHere(this, Q4ID);
+	if (Q453 == 0x00) {
+		return(0x01);
+	}
+	switch(Q453) {
+	case 0x01
+		barkTo(this, speaker, "Take a look at my wares.");
+		int Q4Q1 = openContainer(speaker, getBackpack(this));
+		break;
+	case 0x02
+		Q5VS(speaker);
+		break;
+	case 0x03
+		Q4DP(speaker);
+		break;
+	case 0x04
+		Q5MO(speaker);
+		break;
+	}
+	return(0x00);
+}
+
+trigger objectloaded {
+	callback(this, 0x7080, 0x90);
+	callback(this, 0x00, 0x81);
+	return(0x01);
+}
+
+trigger callback(0x81) {
+	if (getCreationLoc(this) != getLocation(this)) {
+		int Q4Q1 = teleport(this, getCreationLoc(this));
+	}
+	check_status_message();
+	return(0x01);
+}
+
+trigger message("housedecay") {
+	kill_vendor_on_death();
+	return(0x01);
+}
+
+trigger destroyed {
+	if (hasObjVar(this, "multi")) {
+		obj Q5AK = getObjVar(this, "multi");
+		if (isValid(Q5AK)) {
+			list args;
+			appendToList(args, this);
+			message(Q5AK, "vendordelete", args);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5VS (2 shown) ---
+[vendor.m line 101]
+   93: 		return(0x00);
+   94: 	}
+   95: 	setObjVar(givenobj, "vendedOwner", giver);
+   96: 	attachScript(givenobj, "vended");
+   97: 	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
+   98: 	return(0x01);
+   99: }
+  100: 
+→ 101: function void Q5VS(obj speaker) {
+  102: 	if (speaker == get_owner()) {
+  103: 		update_owner_murder_count(speaker);
+  104: 		barkTo(this, speaker, "You own this shop, just take what you want.");
+  105: 		return();
+  106: 	}
+  107: 	systemMessage(speaker, "Select the item you wish to buy. ");
+  108: 	targetobj(speaker, this);
+  109: 	return();
+
+[vendor.m line 452]
+  444: 		return(0x01);
+  445: 	}
+  446: 	switch(Q453) {
+  447: 	case 0x01
+  448: 		barkTo(this, speaker, "Take a look at my wares.");
+  449: 		int Q4Q1 = openContainer(speaker, getBackpack(this));
+  450: 		break;
+  451: 	case 0x02
+→ 452: 		Q5VS(speaker);
+  453: 		break;
+  454: 	case 0x03
+  455: 		Q4DP(speaker);
+  456: 		break;
+  457: 	case 0x04
+  458: 		Q5MO(speaker);
+  459: 		break;
+  460: 	}
+
+
+--- CALL SITES: Q4DP (2 shown) ---
+[vendor.m line 152]
+  144: 			}
+  145: 		}
+  146: 	}
+  147: 	setObjVar(this, "goldOwnerList", goldOwnerList);
+  148: 	setObjVar(this, "goldQuantityList", goldQuantityList);
+  149: 	return(transferred_gold_object);
+  150: }
+  151: 
+→ 152: function void Q4DP(obj user) {
+  153: 	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
+  154: 	if (Q4TX <= 0x00) {
+  155: 		barkTo(this, user, "You are overloaded already.");
+  156: 		return();
+  157: 	}
+  158: 	obj gold = withdraw_gold_for_user(user, user, Q4TX);
+  159: 	if (gold == NULL()) {
+  160: 		barkTo(this, user, "I am holding no gold for you.");
+
+[vendor.m line 455]
+  447: 	case 0x01
+  448: 		barkTo(this, speaker, "Take a look at my wares.");
+  449: 		int Q4Q1 = openContainer(speaker, getBackpack(this));
+  450: 		break;
+  451: 	case 0x02
+  452: 		Q5VS(speaker);
+  453: 		break;
+  454: 	case 0x03
+→ 455: 		Q4DP(speaker);
+  456: 		break;
+  457: 	case 0x04
+  458: 		Q5MO(speaker);
+  459: 		break;
+  460: 	}
+  461: 	return(0x00);
+  462: }
+  463: 
+
+
+=== SCRIPT: wearstat.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearstat.Q4MB  [function (returns void)]
+  wearstat.Q4MB:Q5O7  [local variable]
+  wearstat.Q4MB:Q4XL  [local variable]
+
+--- FULL SOURCE: wearstat.m ---
+inherits spelskil;
+
+member int Q5X6;
+
+member int Q4HZ;
+
+member int Q4YI;
+
+trigger creation {
+	shortcallback(this, 0x01, 0x2F);
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x03;
+	setObjVar(this, "charges", charges);
+	return(0x01);
+}
+
+function void detach_wear_enchantment_script(obj it) {
+	debugMessage("Error!  womfunc meant as pure virtual called!");
+	return();
+}
+
+function int consume_charge() {
+	int charges = 0x00;
+	if (hasObjVar(this, "charges")) {
+		charges = getObjVar(this, "charges");
+	}
+	if (charges <= 0x00) {
+		removeObjVar(this, "charges");
+	} else {
+		setObjVar(this, "charges", charges - 0x01);
+		returnResourcesToBank(this, 0x03, "magic");
+	}
+	return(charges);
+}
+
+function void Q4MB(obj it, int add) {
+	int Q5O7 = Q5X6;
+	int da = Q4HZ;
+	int Q4XL = Q4YI;
+	if (!add) {
+		Q5O7 = 0x00 - Q5X6;
+		da = 0x00 - Q4HZ;
+		Q4XL = 0x00 - Q4YI;
+	}
+	modify_character_stat(it, 0x00, Q5O7);
+	modify_character_stat(it, 0x01, da);
+	modify_character_stat(it, 0x02, Q4XL);
+	return();
+}
+
+trigger equip {
+	if (consume_charge()) {
+		Q4MB(equippedon, 0x01);
+	} else {
+		detach_wear_enchantment_script(this);
+	}
+	return(0x01);
+}
+
+trigger unequip {
+	Q4MB(unequippedfrom, 0x00);
+	return(0x01);
+}
+
+trigger time("min:*0") {
+	if (isEquipped(this)) {
+		obj it = containedBy(this);
+		if (!consume_charge()) {
+			Q4MB(it, 0x00);
+			detach_wear_enchantment_script(this);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4MB (4 shown) ---
+[wearstat.m line 41]
+   33: 		removeObjVar(this, "charges");
+   34: 	} else {
+   35: 		setObjVar(this, "charges", charges - 0x01);
+   36: 		returnResourcesToBank(this, 0x03, "magic");
+   37: 	}
+   38: 	return(charges);
+   39: }
+   40: 
+→  41: function void Q4MB(obj it, int add) {
+   42: 	int Q5O7 = Q5X6;
+   43: 	int da = Q4HZ;
+   44: 	int Q4XL = Q4YI;
+   45: 	if (!add) {
+   46: 		Q5O7 = 0x00 - Q5X6;
+   47: 		da = 0x00 - Q4HZ;
+   48: 		Q4XL = 0x00 - Q4YI;
+   49: 	}
+
+[wearstat.m line 58]
+   50: 	modify_character_stat(it, 0x00, Q5O7);
+   51: 	modify_character_stat(it, 0x01, da);
+   52: 	modify_character_stat(it, 0x02, Q4XL);
+   53: 	return();
+   54: }
+   55: 
+   56: trigger equip {
+   57: 	if (consume_charge()) {
+→  58: 		Q4MB(equippedon, 0x01);
+   59: 	} else {
+   60: 		detach_wear_enchantment_script(this);
+   61: 	}
+   62: 	return(0x01);
+   63: }
+   64: 
+   65: trigger unequip {
+   66: 	Q4MB(unequippedfrom, 0x00);
+
+[wearstat.m line 66]
+   58: 		Q4MB(equippedon, 0x01);
+   59: 	} else {
+   60: 		detach_wear_enchantment_script(this);
+   61: 	}
+   62: 	return(0x01);
+   63: }
+   64: 
+   65: trigger unequip {
+→  66: 	Q4MB(unequippedfrom, 0x00);
+   67: 	return(0x01);
+   68: }
+   69: 
+   70: trigger time("min:*0") {
+   71: 	if (isEquipped(this)) {
+   72: 		obj it = containedBy(this);
+   73: 		if (!consume_charge()) {
+   74: 			Q4MB(it, 0x00);
+
+[wearstat.m line 74]
+   66: 	Q4MB(unequippedfrom, 0x00);
+   67: 	return(0x01);
+   68: }
+   69: 
+   70: trigger time("min:*0") {
+   71: 	if (isEquipped(this)) {
+   72: 		obj it = containedBy(this);
+   73: 		if (!consume_charge()) {
+→  74: 			Q4MB(it, 0x00);
+   75: 			detach_wear_enchantment_script(this);
+   76: 		}
+   77: 	}
+   78: 	return(0x01);
+   79: }
+   80: 
+

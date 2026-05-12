@@ -109,7 +109,7 @@ trigger use {
 		}
 		list Q5U7 = 0x013A, 0x013C, 0x013F, 0x0141, 0x0144, 0x0148;
 		sfx(getLocation(this), Q5U7[random(0x00, 0x05)], 0x00);
-		int given_item;
+		int Q4Q1;
 		string debug;
 		if (numInList(Q5TL) < 0x01) {
 			return(0x01);
@@ -120,9 +120,9 @@ trigger use {
 				callback(this, 0x03, 0x42);
 				return(0x01);
 			}
-			given_item = testAndLearnSkill(user, Q5TL[i], 0x00, 0x32);
+			Q4Q1 = testAndLearnSkill(user, Q5TL[i], 0x00, 0x32);
 			if (!random(0x00, 0x09)) {
-				given_item = testAndLearnSkill(user, 0x1B, 0x00, 0x32);
+				Q4Q1 = testAndLearnSkill(user, 0x1B, 0x00, 0x32);
 			}
 		}
 	}

@@ -4,12 +4,12 @@ trigger creation {
 	int Q53S = set_random_lock_level(this, 0x0100, 0x0100);
 	obj Q5AK = getMultiSlaveId(this);
 	setObjVar(Q5AK, "myhousedoor", this);
-	list unlock_list;
+	list Q5Z5;
 	if (hasObjVar(Q5AK, "myhousedoors")) {
-		getObjListVar(unlock_list, Q5AK, "myhousedoors");
+		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
 	}
-	appendToList(unlock_list, this);
-	setObjVar(Q5AK, "myhousedoors", unlock_list);
+	appendToList(Q5Z5, this);
+	setObjVar(Q5AK, "myhousedoors", Q5Z5);
 	return(0x01);
 }
 

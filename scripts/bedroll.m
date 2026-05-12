@@ -80,7 +80,7 @@ trigger typeselected(0x39) {
 			removeObjVar(user, "timeInCamp");
 		}
 		setType(this, 0x0A58);
-		int given_item = putObjContainer(this, getBackpack(user));
+		int Q4Q1 = putObjContainer(this, getBackpack(user));
 		safeLogOut(user);
 		return(0x00);
 		break;

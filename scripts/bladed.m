@@ -36,7 +36,7 @@ function void initialize_arrow_recipes() {
 		int item_type_id = getArrayIntElem(0x01, 0x00, i);
 		obj sample_item = createNoResObjectAt(item_type_id, getLocation(this));
 		int wood = 0x00;
-		int given_item = getResource(wood, sample_item, "wood", 0x03, 0x00);
+		int Q4Q1 = getResource(wood, sample_item, "wood", 0x03, 0x00);
 		setArrayIntElem(0x01, 0x03, i, wood);
 		deleteObject(sample_item);
 	}
@@ -56,11 +56,11 @@ trigger objectloaded {
 forward int is_bladed_weapon(obj );
 
 function void animate_weapon_swing(obj Q57Q, int Q467) {
-	if (getItemAtSlot(container_obj, 0x19) != NULL()) {
+	if (getItemAtSlot(wielder, 0x19) != NULL()) {
 		return();
 	}
-	if (getObjType(container_obj) >= 0x0190) {
-		animateMobile(container_obj, animation_id, 0x14, 0x01, 0x00, 0x00);
+	if (getObjType(wielder) >= 0x0190) {
+		animateMobile(wielder, animation_id, 0x14, 0x01, 0x00, 0x00);
 	}
 	return();
 }
@@ -76,21 +76,21 @@ function obj create_named_weapon(loc Q4EC, int Q65M, string Q65P, string Q67J) {
 	obj crafted_item = createNoResObjectAt(item_type_id, spawn_location);
 	setObjVar(crafted_item, "nameVar", crafter_name);
 	setObjVar(crafted_item, "lookAtText", item_adjective + " of " + crafter_name);
-	int given_item = makeValueless(crafted_item);
+	int Q4Q1 = makeValueless(crafted_item);
 	callbackAdvanced(crafted_item, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
 	return(crafted_item);
 }
 
-function void Q4JH(obj user, obj usedon) {
-	list Q514;
-	loc Q4EC;
+function void dismember_named_body(obj user, obj usedon) {
+	list contents;
+	loc target_loc;
 	string name;
-	int Q51J;
-	obj Q48M;
-	obj Q495;
-	Q4EC = getLocation(usedon);
+	int teleport_ok;
+	obj part;
+	obj weapon;
+	target_loc = getLocation(usedon);
 	name = getObjVar(usedon, "nameVar");
-	int given_item;
+	int result;
 	switch(getObjType(usedon)) {
 	case 0x2006
 		if (!getCompileFlag(0x01)) {
@@ -105,49 +105,49 @@ function void Q4JH(obj user, obj usedon) {
 			}
 			receiveUnhealthyActionFrom(usedon, user);
 		}
-		getContents(Q514, usedon);
-		for (int x = 0x00; x < numInList(Q514); x++) {
-			obj Q4FF = Q514[x];
-			int Q5TS = getEquipSlot(Q4FF);
-			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
-				Q51J = teleport(Q4FF, Q4EC);
+		getContents(contents, usedon);
+		for (int x = 0x00; x < numInList(contents); x++) {
+			obj item = contents[x];
+			int slot = getEquipSlot(item);
+			if ((slot != 0x0B) && (slot != 0x10)) {
+				teleport_ok = teleport(item, target_loc);
 			}
 		}
-		Q495 = spawn_bladed_weapon(Q4EC);
-		Q48M = create_named_weapon(Q4EC, 0x1DA0, "head", name);
-		copyObjVar(Q48M, usedon, "controller");
+		weapon = spawn_bladed_weapon(target_loc);
+		part = create_named_weapon(target_loc, 0x1DA0, "head", name);
+		copyObjVar(part, usedon, "controller");
 		deleteObject(usedon);
-		Q48M = create_named_weapon(Q4EC, 0x1DA1, "left arm", name);
-		Q48M = create_named_weapon(Q4EC, 0x1DA2, "right arm", name);
-		Q48M = create_named_weapon(Q4EC, 0x1DA3, "left leg", name);
-		Q48M = create_named_weapon(Q4EC, 0x1DA4, "right leg", name);
-		Q48M = create_named_weapon(Q4EC, 0x1D9F, "torso", name);
+		part = create_named_weapon(target_loc, 0x1DA1, "left arm", name);
+		part = create_named_weapon(target_loc, 0x1DA2, "right arm", name);
+		part = create_named_weapon(target_loc, 0x1DA3, "left leg", name);
+		part = create_named_weapon(target_loc, 0x1DA4, "right leg", name);
+		part = create_named_weapon(target_loc, 0x1D9F, "torso", name);
 		break;
 	case 0x1DA0
 		deleteObject(usedon);
-		Q495 = spawn_bladed_weapon(Q4EC);
-		Q48M = create_named_weapon(Q4EC, 0x1CF0, "brain", name);
-		Q48M = create_named_weapon(Q4EC, 0x1AE2, "skull", name);
+		weapon = spawn_bladed_weapon(target_loc);
+		part = create_named_weapon(target_loc, 0x1CF0, "brain", name);
+		part = create_named_weapon(target_loc, 0x1AE2, "skull", name);
 		break;
 	case 0x1D9F
 		deleteObject(usedon);
-		Q495 = spawn_bladed_weapon(Q4EC);
-		Q48M = create_named_weapon(Q4EC, 0x1B17, "ribcage", name);
-		Q48M = create_named_weapon(Q4EC, 0x1CEE, "liver", name);
-		Q48M = create_named_weapon(Q4EC, 0x1CED, "heart", name);
-		Q48M = create_named_weapon(Q4EC, 0x1CEC, "entrails", name);
+		weapon = spawn_bladed_weapon(target_loc);
+		part = create_named_weapon(target_loc, 0x1B17, "ribcage", name);
+		part = create_named_weapon(target_loc, 0x1CEE, "liver", name);
+		part = create_named_weapon(target_loc, 0x1CED, "heart", name);
+		part = create_named_weapon(target_loc, 0x1CEC, "entrails", name);
 		break;
 	case 0x1DA4
 	case 0x1DA3
 		deleteObject(usedon);
-		Q495 = spawn_bladed_weapon(Q4EC);
-		Q48M = create_named_weapon(Q4EC, 0x1B11, "femur", name);
+		weapon = spawn_bladed_weapon(target_loc);
+		part = create_named_weapon(target_loc, 0x1B11, "femur", name);
 		break;
 	case 0x1DA1
 	case 0x1DA2
 		deleteObject(usedon);
-		Q495 = spawn_bladed_weapon(Q4EC);
-		Q48M = create_named_weapon(Q4EC, 0x1B12, "armbone", name);
+		weapon = spawn_bladed_weapon(target_loc);
+		part = create_named_weapon(target_loc, 0x1B12, "armbone", name);
 		break;
 	}
 	return();
@@ -168,11 +168,11 @@ trigger targetobj {
 		systemMessage(user, "That is too far away.");
 		return(0x00);
 	}
-	int given_item;
+	int Q4Q1;
 	int Q4QI;
 	Q4QI = 0x00;
 	if (hasObjVar(usedon, "nameVar")) {
-		Q4JH(user, usedon);
+		dismember_named_body(user, usedon);
 		return(0x00);
 	}
 	if (isMobile(usedon)) {
@@ -186,7 +186,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		int Q4DL;
-		given_item = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
+		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
 		if (Q4DL > 0x1D) {
 			setType(usedon, 0xDF);
 			setObjVar(usedon, "woolOnSheep", 0x01);
@@ -218,7 +218,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		int Q694;
-		given_item = getResource(Q694, usedon, "wood", 0x03, 0x02);
+		Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
 		if (Q694 <= 0x00) {
 			systemMessage(user, "There isn't enough wood here");
 			return(0x00);
@@ -295,7 +295,7 @@ trigger targetobj {
 					list Q5FF;
 					getcontents(Q5FF, usedon);
 					for (c = 0x00; c < numInList(Q5FF); c++) {
-						given_item = teleport(Q5FF[c], getLocation(usedon));
+						Q4Q1 = teleport(Q5FF[c], getLocation(usedon));
 					}
 				}
 				systemMessage(user, "You destroy the item.");
@@ -330,7 +330,7 @@ trigger targetobj {
 			Q4QI = 0x01;
 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
 				systemMessage(user, "You don't have anywhere to carry the meat.");
-				given_item = teleport(Q60X, getLocation(user));
+				Q4Q1 = teleport(Q60X, getLocation(user));
 			} else {
 				systemMessage(user, "You carve away some meat.");
 			}
@@ -345,7 +345,7 @@ trigger targetobj {
 			Q4QI = 0x01;
 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
 				systemMessage(user, "You don't have anywhere to carry the hides.");
-				given_item = teleport(Q60X, getLocation(user));
+				Q4Q1 = teleport(Q60X, getLocation(user));
 			} else {
 				systemMessage(user, "You skin the corpse and get the hide.");
 			}
@@ -360,7 +360,7 @@ trigger targetobj {
 			Q4QI = 0x01;
 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
 				systemMessage(user, "You don't have anywhere to carry the furs.");
-				given_item = teleport(Q60X, getLocation(user));
+				Q4Q1 = teleport(Q60X, getLocation(user));
 			} else {
 				systemMessage(user, "You skin the corpse and get the fur.");
 			}
@@ -375,7 +375,7 @@ trigger targetobj {
 			Q4QI = 0x01;
 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
 				systemMessage(user, "You don't have anywhere to carry the feathers.");
-				given_item = teleport(Q60X, getLocation(user));
+				Q4Q1 = teleport(Q60X, getLocation(user));
 			} else {
 				systemMessage(user, "You pluck the bird and get the feathers.");
 			}
@@ -390,7 +390,7 @@ trigger targetobj {
 			Q4QI = 0x01;
 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
 				systemMessage(user, "You don't have anywhere to carry the wool.");
-				given_item = teleport(Q60X, getLocation(user));
+				Q4Q1 = teleport(Q60X, getLocation(user));
 			} else {
 				systemMessage(user, "You shear the corpse and get the wool.");
 			}
@@ -403,7 +403,7 @@ trigger targetobj {
 	return(0x00);
 }
 
-function void Q54J(obj user) {
+function void swing_axe(obj user) {
 	animate_weapon_swing(user, 0x0D);
 	shortCallback(this, 0x03, 0x6F);
 	return();
@@ -419,7 +419,7 @@ trigger targetloc {
 	}
 	int Q62A = getObjType(this);
 	obj Q4D6;
-	int given_item;
+	int Q4Q1;
 	int Q694;
 	obj Q47F = getBackpack(user);
 	if (is_bladed_weapon(this)) {
@@ -429,11 +429,11 @@ trigger targetloc {
 				return(0x00);
 			}
 			Q4D6 = getChunkEgg(place);
-			given_item = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
 			if (Q694 > 0x09) {
 				setObjVar(this, "user", user);
 				setObjVar(this, "logLoc", place);
-				Q54J(user);
+				swing_axe(user);
 				return(0x00);
 			} else {
 				systemMessage(user, "There's not enough wood here to harvest.");
@@ -445,13 +445,13 @@ trigger targetloc {
 	} else {
 		if (is_metal_armor(objtype)) {
 			Q4D6 = getChunkEgg(place);
-			given_item = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
 			if (Q694 > 0x00) {
 				obj kindling = createNoResObjectAt(0x0DE1, getLocation(user));
 				transferResources(kindling, Q4D6, 0x01, "wood");
 				if (canHold(user, kindling)) {
 					systemMessage(user, "You were able to knock some kindling off the tree and put it in your backpack.");
-					given_item = teleport(kindling, getLocation(user));
+					Q4Q1 = teleport(kindling, getLocation(user));
 				} else {
 					systemMessage(user, "You were able to knock some kindling off the tree.");
 				}
@@ -479,7 +479,7 @@ trigger callback(0x6F) {
 trigger callback(0x6E) {
 	obj user = getObjVar(this, "user");
 	if (random(0x00, 0x02)) {
-		Q54J(user);
+		swing_axe(user);
 		return(0x00);
 	}
 	loc place = getObjVar(this, "logLoc");
@@ -487,7 +487,7 @@ trigger callback(0x6E) {
 	removeObjVar(this, "logLoc");
 	obj Q4D6 = getChunkEgg(place);
 	int Q694 = 0x00;
-	int given_item = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+	int Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
 	if (Q694 < 0x0A) {
 		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
 		return(0x00);
@@ -504,7 +504,7 @@ trigger callback(0x6E) {
 	return(0x00);
 }
 
-function void Q4PS(obj user) {
+function void swing_carve(obj user) {
 	sfx(getLocation(user), 0x55, 0x00);
 	animate_weapon_swing(user, 0x21);
 	callback(this, 0x02, 0x6D);
@@ -530,7 +530,7 @@ trigger typeselected(0x28) {
 		Q510 = getNameByType(getArrayIntElem(0x01, 0x00, listindex));
 	}
 	actionBark(user, 0x0602, "*You start carving " + Q510 + ".*", "*" + getName(user) + " starts carving " + Q510 + ".*");
-	Q4PS(user);
+	swing_carve(user);
 	return(0x00);
 }
 
@@ -549,7 +549,7 @@ trigger callback(0x6D) {
 	obj user = getObjVar(this, "user");
 	if (actionCount > 0x00) {
 		setObjVar(this, "actionCount", actionCount);
-		Q4PS(user);
+		swing_carve(user);
 		return(0x00);
 	}
 	obj usedon = getObjVar(this, "usedon");
@@ -560,7 +560,7 @@ trigger callback(0x6D) {
 		obj Q4E2 = getTopmostContainer(usedon);
 		if ((Q4E2 == NULL()) || (Q4E2 == user)) {
 			Q696 = getArrayIntElem(0x01, 0x03, arrayIndex);
-			int given_item = getResource(Q694, usedon, "wood", 0x03, 0x02);
+			int Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
 			if (Q694 < Q696) {
 				Q696 = 0x00;
 			}

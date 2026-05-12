@@ -6,7 +6,7 @@ forward string get_guild_abbreviation();
 
 forward string myGuildTitle();
 
-forward void notify_guild_removal(obj this);
+forward void verify_guild_membership(obj this);
 
 trigger lookedat {
 	if (hasObjVar(this, "displayGuildAbbr")) {
@@ -26,7 +26,7 @@ trigger lookedat {
 }
 
 trigger objectloaded {
-	notify_guild_removal(this);
+	verify_guild_membership(this);
 	return(0x01);
 }
 
@@ -34,7 +34,7 @@ trigger speech("*I resign from my guild*") {
 	if (speaker != this) {
 		return(0x01);
 	}
-	Q5MP(this);
+	resign_from_guild(this);
 	return(0x00);
 }
 
@@ -66,8 +66,8 @@ function string myGuildTitle() {
 	return(x);
 }
 
-function void notify_guild_removal(obj this) {
-	loc message_origin_location = 0x00, 0x00, (0x00 - 0x50);
+function void verify_guild_membership(obj this) {
+	loc broadcast_origin = 0x00, 0x00, (0x00 - 0x50);
 	if (!hasObjVar(this, "guildstoneId")) {
 		list args;
 		message(this, "removedFromGuild", args);
@@ -77,7 +77,7 @@ function void notify_guild_removal(obj this) {
 	list blah;
 	multimessage(guildstone_object, "updateMyGuildInfo", blah);
 	blah = guildstone_object;
-	multiMessageToLoc(message_origin_location, "doesMyGuildExist", blah);
+	multiMessageToLoc(broadcast_origin, "doesMyGuildExist", blah);
 	return();
 }
 
@@ -125,11 +125,11 @@ trigger message("updateGuildInfo") {
 		systemMessage(this, "Your guild is now " + get_guild_type_article(Q43N) + " guild.");
 	}
 	sendToNearbyPlayers(this, 0x00);
-	if (Q56L(this, Q43N)) {
+	if (check_guild_requirements(this, Q43N)) {
 		if (Q43N != get_guild_type()) {
 			message(this, "removedFromSpecialGuild", args);
 			setObjVar(this, "guildType", Q43N);
-			string Q5IV = get_guild_type_identifier(Q43N);
+			string Q5IV = get_guild_script_name(Q43N);
 			if (Q5IV != "") {
 				attachScript(this, Q5IV);
 				message(this, "addedToSpecialGuild", args);
@@ -137,7 +137,7 @@ trigger message("updateGuildInfo") {
 		}
 	} else {
 		systemMessage(this, "You are no longer qualified to be a member of your guild.");
-		Q5MP(this);
+		resign_from_guild(this);
 		return(0x01);
 	}
 	if (!Q4ZH) {
@@ -207,7 +207,7 @@ trigger textentry(0x21) {
 	getObjListVar(canReportNameList, this, "canReportNameList");
 	list canReportIdList;
 	getObjListVar(canReportIdList, this, "canReportIdList");
-	int given_item;
+	int Q4Q1;
 	list args;
 	debugMessage("button=" + button);
 	if (button == 0x01) {
@@ -222,13 +222,13 @@ trigger textentry(0x21) {
 				Q48Z = Q55W;
 			}
 			if (Q48Z > 0x00) {
-				given_item = withdrawAndDestroy(this, Q48Z);
+				Q4Q1 = withdrawAndDestroy(this, Q48Z);
 				obj bountyInfo = createNoResObjectAt(0x01, getLocation(this));
 				setObjVar(bountyInfo, "subject", player);
 				attachScript(bountyInfo, "bountyinfo");
 				args = player, Q48Z, 0x00, Q5IU;
 				message(bountyInfo, "addBounty", args);
-				given_item = teleport(bountyInfo, getRelayLoc(player));
+				Q4Q1 = teleport(bountyInfo, getRelayLoc(player));
 				if (isValid(bountyInfo)) {
 					clearList(args);
 					message(bountyInfo, "teleported", args);
@@ -237,7 +237,7 @@ trigger textentry(0x21) {
 		}
 		args = getAdjFame(this);
 		send_delayed_message(player, "murderReport", args);
-		given_item = addToObjVarListSet(this, "recentlyReported", player);
+		Q4Q1 = addToObjVarListSet(this, "recentlyReported", player);
 		callbackAdvanced(this, 0x04B0, 0x11, 0x04);
 	}
 	removeItem(canReportIdList, 0x00);
@@ -362,8 +362,8 @@ trigger message("bountyInfo") {
 	int bounty = args[0x01];
 	string Q5IU = args[0x02];
 	obj gold = createNoResObjectIn(0x0EED, this);
-	int given_item = requestAddQuantity(gold, bounty);
-	given_item = depositIntoBank(this, gold, bounty);
+	int Q4Q1 = requestAddQuantity(gold, bounty);
+	Q4Q1 = depositIntoBank(this, gold, bounty);
 	removeCallback(this, 0x8D);
 	if (hasObjVar(this, "bountyGuardId")) {
 		obj Q4UF = getObjVar(this, "bountyGuardId");

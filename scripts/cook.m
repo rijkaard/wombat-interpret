@@ -1,10 +1,10 @@
 inherits sk_table;
 
-forward void Q4E8(obj user, obj Q66M, int Q4QY, string name);
+forward void cook_item(obj user, obj Q66M, int Q4QY, string name);
 
 function void Q4E9(obj user, obj Q66M, int Q4QY) {
 	string name = "default";
-	Q4E8(user, Q66M, Q4QY, name);
+	cook_item(user, Q66M, Q4QY, name);
 	return();
 }
 
@@ -73,13 +73,13 @@ function int is_cooking_ingredient(int Q66P) {
 	return(ingredient_valid);
 }
 
-function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
+function void cook_item(obj user, obj Q66M, int Q4QY, string name) {
 	if (isAtHome(this)) {
 		systemMessage(user, "You can't use that, it belongs to someone else.");
 		return();
 	}
-	int Q66P = getObjType(Q66M);
-	if (is_cooking_ingredient(Q66P)) {
+	int ingredient_type = getObjType(ingredient);
+	if (is_cooking_ingredient(ingredient_type)) {
 		if (!testSkill(user, 0x0D)) {
 			systemMessage(user, "You burn the food to a crisp! It's ruined.");
 			destroyOne(this);
@@ -96,15 +96,15 @@ function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
 		} else {
 			barkTo(user, user, "Mmmm, smells good.");
 		}
-		obj Q47F = getBackpack(user);
-		int Q4TM;
-		obj Q5CN = createGlobalObjectOn(this, Q4QY);
+		obj backpack = getBackpack(user);
+		int placed;
+		obj cooked_item = createGlobalObjectOn(this, result_type);
 		if (!isInContainer(this)) {
-			if (canHold(Q47F, Q5CN)) {
-				Q4TM = putObjContainer(Q5CN, Q47F);
+			if (canHold(backpack, cooked_item)) {
+				placed = putObjContainer(cooked_item, backpack);
 				systemMessage(user, "You put the cooked food into your backpack.");
 			} else {
-				Q4TM = teleport(Q5CN, getLocation(user));
+				placed = teleport(cooked_item, getLocation(user));
 				systemMessage(user, "You put the cooked food on the ground.");
 			}
 		}

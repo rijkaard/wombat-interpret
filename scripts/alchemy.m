@@ -10,57 +10,57 @@ member int Q4R3;
 
 member obj Q4FQ;
 
-function int is_vowel(string character) {
-	if ((character == "a") || (character == "A") || (character == "e") || (character == "E") || (character == "i") || (character == "I") || (character == "o") || (character == "O") || (character == "u") || (character == "U")) {
+function int is_vowel(string Q4B8) {
+	if ((Q4B8 == "a") || (Q4B8 == "A") || (Q4B8 == "e") || (Q4B8 == "E") || (Q4B8 == "i") || (Q4B8 == "I") || (Q4B8 == "o") || (Q4B8 == "O") || (Q4B8 == "u") || (Q4B8 == "U")) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function void Q4P5(obj Q4NO, obj user) {
-	int given_item;
+function void fill_bottle(obj Q4NO, obj user) {
+	int result;
 	Q4R3 = 0x00;
-	obj Q47F = getBackpack(user);
-	int Q5K1 = Q5K3[0x00];
-	string Q5ZC = Q5K3[0x01];
-	string Q5JZ;
-	if (is_vowel(Q5ZC[0x00])) {
-		Q5JZ = "an ";
+	obj backpack = getBackpack(user);
+	int potion_type = Q5K3[0x00];
+	string potion_name = Q5K3[0x01];
+	string article;
+	if (is_vowel(potion_name[0x00])) {
+		article = "an ";
 	} else {
-		Q5JZ = "a ";
+		article = "a ";
 	}
-	concat(Q5JZ, Q5ZC);
-	concat(Q5JZ, " potion");
-	obj Q5C7 = createGlobalObjectOn(Q4NO, Q5K1);
-	if ((getQuantity(Q4NO) > 0x01) && (!isInContainer(Q4NO))) {
-		if (canHold(Q47F, Q4NO)) {
-			given_item = putObjContainer(Q4NO, Q47F);
+	concat(article, potion_name);
+	concat(article, " potion");
+	obj potion = createGlobalObjectOn(bottle, potion_type);
+	if ((getQuantity(bottle) > 0x01) && (!isInContainer(bottle))) {
+		if (canHold(backpack, bottle)) {
+			result = putObjContainer(bottle, backpack);
 			systemMessage(user, "You put the remaining empty bottles in to your backpack.");
 		} else {
-			given_item = teleport(Q4NO, getLocation(user));
+			result = teleport(bottle, getLocation(user));
 			systemMessage(user, "You put the remaining empty bottles at your feet.");
 		}
 	}
-	int Q5K0 = Q5JY[0x02];
-	setObjVar(Q5C7, "power", Q5K0);
-	set_look_at_text(Q5C7, Q5JZ);
-	string Q5OM = Q5JY[0x03];
-	if (Q5OM == "") {
-		Q5OM = Q5K1;
+	int power = Q5JY[0x02];
+	setObjVar(potion, "power", power);
+	set_look_at_text(potion, article);
+	string script_name = Q5JY[0x03];
+	if (script_name == "") {
+		script_name = potion_type;
 	}
-	attachScript(Q5C7, Q5OM);
-	destroyOne(Q4NO);
+	attachScript(potion, script_name);
+	destroyOne(bottle);
 	return();
 }
 
 function void consume_reagent_and_start_grinding() {
-	int required_amount = Q5JY[0x00];
-	if (required_amount > getGeneric(Q4FQ, Q5LP)) {
+	int Q5L0 = Q5JY[0x00];
+	if (Q5L0 > getGeneric(Q4FQ, Q5LP)) {
 		systemMessage(Q4FQ, "You ran out of " + getNameByType(Q5LP) + ".");
 		Q4FQ = NULL();
 		return();
 	}
-	destroyGeneric(Q4FQ, Q5LP, required_amount);
+	destroyGeneric(Q4FQ, Q5LP, Q5L0);
 	actionBark(Q4FQ, 0x22, "*You start grinding some " + getNameByType(Q5LP) + " in the mortar.*", "*" + getName(Q4FQ) + " starts grinding some " + getNameByType(Q5LP) + " in a mortar.*");
 	sfx(getLocation(Q4FQ), 0x0242, 0x00);
 	shortCallback(this, 0x0B, 0x5A);
@@ -82,7 +82,7 @@ trigger callback(0x5A) {
 			scriptTrig(this, 0x17, Q4FQ);
 		} else {
 			actionBark(Q4FQ, 0x22, "*You pour the completed potion into a bottle.*", "*" + getName(Q4FQ) + " pours the completed potion into a bottle.*");
-			Q4P5(Q4NO, Q4FQ);
+			fill_bottle(Q4NO, Q4FQ);
 			sfx(getLocation(Q4FQ), 0x0240, 0x00);
 			Q4R3 = 0x00;
 		}
@@ -102,7 +102,7 @@ trigger use {
 			targetObj(user, this);
 		} else {
 			actionBark(user, 0x22, "*You pour the mixture into an empty bottle.*", "* " + getName(user) + " pours the mixture into an empty bottle.*");
-			Q4P5(Q4NO, user);
+			fill_bottle(Q4NO, user);
 		}
 		return(0x00);
 	}
@@ -204,8 +204,8 @@ trigger targetobj {
 		int Q5DF = 0x00;
 		for (int i = 0x00; i < Q5E8;) {
 			int remove = 0x00;
-			int required_amount = Q5JY[(i * 0x04)];
-			if (required_amount > getGeneric(user, Q5LP)) {
+			int Q5L0 = Q5JY[(i * 0x04)];
+			if (Q5L0 > getGeneric(user, Q5LP)) {
 				remove = 0x01;
 				if (i == 0x00) {
 					Q5DF = 0x01;
@@ -245,7 +245,7 @@ trigger targetobj {
 	} else {
 		if (getObjType(usedon) == 0x0F0E) {
 			actionBark(user, 0x22, "*You pour the completed potion into the bottle.*", "*" + getName(user) + " pours the completed potion into a bottle.*");
-			Q4P5(usedon, user);
+			fill_bottle(usedon, user);
 		} else {
 			systemMessage(user, "That is not an empty bottle.");
 		}

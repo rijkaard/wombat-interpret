@@ -1,0 +1,39 @@
+[
+  {
+    "script": "unlockbase.m",
+    "commentary": "",
+    "renames": {
+      "unlockbase.Q4MQ": { "verdict": "accept" },
+      "unlockbase.Q4MQ:Q5NC": { "verdict": "accept" },
+      "unlockbase.Q4MQ:Q4VS": { "verdict": "accept" },
+      "unlockbase.Q4MQ:Q53N": { "verdict": "accept" },
+      "unlockbase.Q4MQ:Q54R": { "verdict": "suggest", "suggestion": "unlock_power", "reason": "The value is magery skill / 5 used specifically as an unlock threshold comparison, so unlock_power is more precise than the generic skill_power." },
+      "unlockbase.Q4MQ:Q53M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "useristracking.m",
+    "commentary": "",
+    "renames": {
+      "useristracking.Q47N": { "verdict": "accept" },
+      "useristracking.Q47N:Q4IE": { "verdict": "accept" },
+      "useristracking.Q47N:Q47R": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vended.m",
+    "commentary": "",
+    "renames": {
+      "vended.Q4SD": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vendor.m",
+    "commentary": "",
+    "renames": {
+      "vendor.Q5VS": { "verdict": "accept" },
+      "vendor.Q4DP": { "verdict": "accept" },
+      "vendor.Q4DP:Q4TX": { "verdict": "accept" }
+    }
+  }
+]

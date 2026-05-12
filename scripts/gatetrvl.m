@@ -11,13 +11,13 @@ trigger message("castspell") {
 		return(0x00);
 	}
 	barkTo(user, user, "Select Marked item.");
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	targetObj(user, this);
 	return(0x00);
 }
 
 trigger targetobj {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (usedon == NULL()) {

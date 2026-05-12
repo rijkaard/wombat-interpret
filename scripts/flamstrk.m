@@ -10,13 +10,13 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	super_target_object(user, this);
 	return(0x00);
 }
 
 trigger targetobj {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (usedon == NULL()) {
@@ -29,10 +29,10 @@ trigger targetobj {
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x06, 0x05, 0x00, 0x00);
-				Q4K0(usedon, user, 0x01);
+				apply_flame_strike(usedon, user, 0x01);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4K0(user, usedon, 0x00);
+				apply_flame_strike(user, usedon, 0x00);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -49,10 +49,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4K0(target, user, 0x01);
+		apply_flame_strike(target, user, 0x01);
 		remove_reflection_effect(target);
 	} else {
-		Q4K0(user, target, 0x00);
+		apply_flame_strike(user, target, 0x00);
 	}
 	return(0x00);
 }

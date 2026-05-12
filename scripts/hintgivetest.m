@@ -1,7 +1,7 @@
 inherits globals;
 
 function string build_hint_rumor_message(obj this) {
-	obj crystal_obj;
+	obj hint_obj;
 	int item_type_id;
 	int target_level;
 	string target_name;
@@ -10,12 +10,12 @@ function string build_hint_rumor_message(obj this) {
 	obj item_or_npc_reference;
 	string possession_description;
 	int quest_stage;
-	int has_crystal_var;
+	int hint_found;
 	int location_description_type;
 	string desc;
 	loc location_coordinate;
-	has_crystal_var = getHint(this, 0x03, item_type_id, crystal_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
-	if (has_crystal_var) {
+	hint_found = getHint(this, 0x03, item_type_id, hint_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
+	if (hint_found) {
 		string hint_message;
 		string location_area_name;
 		hint_message = "I have heard rumors that ";
@@ -56,7 +56,7 @@ function string build_hint_rumor_message(obj this) {
 }
 
 function string build_hint_debug_info(obj this) {
-	obj crystal_obj;
+	obj hint_obj;
 	int item_type_id;
 	int target_level;
 	string target_name;
@@ -65,15 +65,15 @@ function string build_hint_debug_info(obj this) {
 	obj item_or_npc_reference;
 	string possession_description;
 	int quest_stage;
-	int has_crystal_var;
+	int hint_found;
 	int location_description_type;
 	string desc;
 	loc location_coordinate;
-	has_crystal_var = getHint(this, 0x03, item_type_id, crystal_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
-	if (has_crystal_var) {
+	hint_found = getHint(this, 0x03, item_type_id, hint_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
+	if (hint_found) {
 		string hint_message;
 		string location_area_name;
-		hint_message = objToStr(crystal_obj);
+		hint_message = objToStr(hint_obj);
 		hint_message = hint_message + " ";
 		location_area_name = target_level;
 		hint_message = hint_message + location_area_name;

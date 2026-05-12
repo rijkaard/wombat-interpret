@@ -9,8 +9,8 @@ trigger creation {
 }
 
 function void make_visible(obj Q4XN) {
-	setInvisible(crystal_obj, 0x00);
-	detachScript(crystal_obj, "reminvis");
+	setInvisible(target, 0x00);
+	detachScript(target, "reminvis");
 	return();
 }
 

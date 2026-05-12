@@ -18,39 +18,39 @@ function void collect_metals_from_container(list metal, obj Q57Q) {
 	return();
 }
 
-function int Q4TF(obj Q57Q) {
-	int Q63U = 0x00;
+function int count_metal(obj Q57Q) {
+	int total = 0x00;
 	list metal;
 	clearList(metal);
-	collect_metals_from_container(metal, Q57Q);
+	collect_metals_from_container(metal, container);
 	for (int num = numInList(metal); num > 0x00; num--) {
-		int Q56Z;
-		int given_item = getResource(Q56Z, metal[0x00], "metal", 0x03, 0x02);
-		Q63U = Q63U + Q56Z;
+		int amount;
+		int result = getResource(amount, metal[0x00], "metal", 0x03, 0x02);
+		total = total + amount;
 		removeItem(metal, 0x00);
 	}
-	return(Q63U);
+	return(total);
 }
 
-function void Q64G(obj Q4F0, obj Q62D, int Q571) {
-	int Q63U;
+function void transfer_metal_to_item(obj Q4F0, obj Q62D, int Q571) {
+	int total;
 	list metal;
 	clearList(metal);
-	collect_metals_from_container(metal, Q62D);
+	collect_metals_from_container(metal, source);
 	for (int num = numInList(metal); num > 0x00; num--) {
-		int Q56Z;
-		obj Q5UD = metal[0x00];
-		int given_item = getResource(Q56Z, Q5UD, "metal", 0x03, 0x02);
-		if (Q571 >= Q56Z) {
-			transferResources(Q4F0, Q5UD, Q56Z, "metal");
-			deleteObject(Q5UD);
+		int metal_qty;
+		obj metal_obj = metal[0x00];
+		int result = getResource(metal_qty, metal_obj, "metal", 0x03, 0x02);
+		if (amount >= metal_qty) {
+			transferResources(item, metal_obj, metal_qty, "metal");
+			deleteObject(metal_obj);
 			removeItem(metal, 0x00);
-			Q571 = Q571 - Q56Z;
+			amount = amount - metal_qty;
 		} else {
-			transferResources(Q4F0, Q5UD, Q571, "metal");
-			given_item = getResource(Q56Z, Q5UD, "metal", 0x03, 0x02);
-			if (Q56Z < 0x01) {
-				deleteObject(Q5UD);
+			transferResources(item, metal_obj, amount, "metal");
+			result = getResource(metal_qty, metal_obj, "metal", 0x03, 0x02);
+			if (metal_qty < 0x01) {
+				deleteObject(metal_obj);
 			}
 			break;
 		}
@@ -115,7 +115,7 @@ function int build_item_list(int Q5NY, int Q4HG, list Q65O) {
 		setArrayIntElem(0x00, 0x03, recipe_index, skill_level);
 		obj sample_item = createNoResObjectAt(available_recipes[0x00], getLocation(this));
 		int required_resources = 0x00;
-		int given_item = getResource(required_resources, sample_item, "metal", 0x03, 0x00);
+		int Q4Q1 = getResource(required_resources, sample_item, "metal", 0x03, 0x00);
 		setArrayIntElem(0x00, 0x04, recipe_index, required_resources);
 		int val;
 		if (isReallyWeapon(sample_item)) {
@@ -139,109 +139,109 @@ function int build_item_list(int Q5NY, int Q4HG, list Q65O) {
 	return(recipe_index);
 }
 
-function void Q4Y8() {
+function void init_recipe_table() {
 	if (hasObjVar(this, "debugSkillInfo")) {
 		deleteArray(0x00);
 	}
 	if (isArrayInit(0x00)) {
 		return();
 	}
-	list Q4Y9 = 0x00, 0x01, "COL_NAME", 0x03, 0x04, 0x05;
-	initArray(0x00, 0x06, 0x3D, Q4Y9);
-	int Q5NY = 0x00;
-	Q4Y9 = 0x0FAF, 0x00, "Repair an Item", 0x00;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x13ED, 0x36, "Build Armor", 0x01;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x13EC, 0x36, "Build Ring Armor", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x13BF, 0x36, "Build Chain Armor", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x13BB, 0x13BE, 0x13BF;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x1415, 0x36, "Build Plate Armor", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x1408, 0x36, "Build Helmets", 0x03;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
-	Q5NY = build_item_list(Q5NY, 0x03, Q4Y9);
-	Q4Y9 = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x1B74, 0x36, "Build Shields", 0x01;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
-	Q5NY = build_item_list(Q5NY, 0x01, Q4Y9);
-	Q4Y9 = 0x0F45, 0x36, "Build Weapons", 0x01;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x0F61, 0x36, "Build Blades", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x0F51, 0x1441, 0x13FF, 0x1401, 0x13B6, 0x0F5E, 0x0F61, 0x13B9;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x13FB, 0x36, "Build Axes", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x0F47, 0x0F49, 0x0F45, 0x1443, 0x0F4B, 0x13FB, 0x13B0;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x0F4D, 0x36, "Build Pole Arms", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x1403, 0x0F62, 0x1405, 0x0F4D, 0x143F;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	Q4Y9 = 0x1407, 0x36, "Build Bludgeoning Weapons", 0x02;
-	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
-	Q5NY++;
-	Q4Y9 = 0x0F5C, 0x143B, 0x1407, 0x1439, 0x143D;
-	Q5NY = build_item_list(Q5NY, 0x02, Q4Y9);
-	debugMessage("BlackSmithing Loaded:  Allocated Rows= " + 0x3D + " Computed Rows:" + Q5NY);
-	int Q576 = 0x000F4240;
-	int Q55T = 0x00;
+	list row = 0x00, 0x01, "COL_NAME", 0x03, 0x04, 0x05;
+	initArray(0x00, 0x06, 0x3D, row);
+	int idx = 0x00;
+	row = 0x0FAF, 0x00, "Repair an Item", 0x00;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13ED, 0x36, "Build Armor", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13EC, 0x36, "Build Ring Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x13BF, 0x36, "Build Chain Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13BB, 0x13BE, 0x13BF;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1415, 0x36, "Build Plate Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1408, 0x36, "Build Helmets", 0x03;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+	idx = build_item_list(idx, 0x03, row);
+	row = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1B74, 0x36, "Build Shields", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
+	idx = build_item_list(idx, 0x01, row);
+	row = 0x0F45, 0x36, "Build Weapons", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F61, 0x36, "Build Blades", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F51, 0x1441, 0x13FF, 0x1401, 0x13B6, 0x0F5E, 0x0F61, 0x13B9;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x13FB, 0x36, "Build Axes", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F47, 0x0F49, 0x0F45, 0x1443, 0x0F4B, 0x13FB, 0x13B0;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x0F4D, 0x36, "Build Pole Arms", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1403, 0x0F62, 0x1405, 0x0F4D, 0x143F;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1407, 0x36, "Build Bludgeoning Weapons", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F5C, 0x143B, 0x1407, 0x1439, 0x143D;
+	idx = build_item_list(idx, 0x02, row);
+	debugMessage("BlackSmithing Loaded:  Allocated Rows= " + 0x3D + " Computed Rows:" + idx);
+	int min_val = 0x000F4240;
+	int max_val = 0x00;
 	int i;
 	int val;
-	int Q577;
-	int Q567;
-	for (i = 0x01; i < Q5NY; i++) {
+	int min_type;
+	int max_type;
+	for (i = 0x01; i < idx; i++) {
 		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
 			val = getArrayIntElem(0x00, 0x05, i);
-			if (Q55T < val) {
-				Q55T = val;
-				Q567 = getArrayIntElem(0x00, 0x00, i);
+			if (max_val < val) {
+				max_val = val;
+				max_type = getArrayIntElem(0x00, 0x00, i);
 			}
-			if (Q576 > val) {
-				Q576 = val;
-				Q577 = getArrayIntElem(0x00, 0x00, i);
+			if (min_val > val) {
+				min_val = val;
+				min_type = getArrayIntElem(0x00, 0x00, i);
 			}
 		}
 	}
-	debugMessage("Min Value=" + Q576 + " (" + Q577 + ") Max Value=" + Q55T + " (" + Q567 + ")");
-	int range = Q55T - Q576;
-	for (i = 0x01; i < Q5NY; i++) {
+	debugMessage("Min Value=" + min_val + " (" + min_type + ") Max Value=" + max_val + " (" + max_type + ")");
+	int range = max_val - min_val;
+	for (i = 0x01; i < idx; i++) {
 		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
 			val = getArrayIntElem(0x00, 0x05, i);
-			int Q4IA = (val - Q576) * 0x03E8 / range;
-			setArrayIntElem(0x00, 0x05, i, Q4IA);
+			int norm_val = (val - min_val) * 0x03E8 / range;
+			setArrayIntElem(0x00, 0x05, i, norm_val);
 		}
 	}
 	return();
 }
 
 trigger creation {
-	Q4Y8();
+	init_recipe_table();
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q4Y8();
+	init_recipe_table();
 	return(0x01);
 }
 
@@ -287,7 +287,7 @@ function int check_anvil_and_forge(obj user) {
 
 trigger targetobj {
 	cleanup();
-	if (check_disabled_feature(user, "The blacksmith skill", 0x00)) {
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
 	if (!check_anvil_and_forge(user)) {
@@ -310,7 +310,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		int Q5MK = (Q56H - Q4G6) * 0x04E2 / Q56H - 0xFA;
-		int given_item;
+		int Q4Q1;
 		int success = testAndLearnSkill(user, 0x07, Q5MK, 0x32);
 		Q56H--;
 		Q4G6--;
@@ -322,8 +322,8 @@ trigger targetobj {
 				Q4G6 = Q56H;
 				systemMessage(user, "You repair the item.");
 			}
-			given_item = setWeaponMaxHP(usedon, Q56H);
-			given_item = setWeaponCurHP(usedon, Q4G6);
+			Q4Q1 = setWeaponMaxHP(usedon, Q56H);
+			Q4Q1 = setWeaponCurHP(usedon, Q4G6);
 		}
 		if (consume_item_durability(user, this)) {
 			deleteObject(this);
@@ -335,7 +335,7 @@ trigger targetobj {
 }
 
 trigger use {
-	if (check_disabled_feature(user, "The blacksmith skill", 0x00)) {
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
 	if (hasObjVar(this, "inUse")) {
@@ -348,14 +348,14 @@ trigger use {
 	Q62D = user;
 	systemMessage(user, "What would you like to do?");
 	loc Q66U = getLocation(user);
-	int given_item;
+	int Q4Q1;
 	list Q5FD;
 	int Q5E6;
 	int Q620;
 	int i;
 	if (check_anvil_and_forge(user)) {
 		int Q5TE = getSkillLevelReal(user, 0x07);
-		int Q56Z = Q4TF(user);
+		int Q56Z = count_metal(user);
 		clearList(Q5NZ);
 		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
 		open_crafting_menu(user, "What would you like to do?");
@@ -366,7 +366,7 @@ trigger use {
 }
 
 trigger typeselected(0x00) {
-	if (check_disabled_feature(user, "The blacksmith skill", 0x00)) {
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
 	removeCallback(this, 0x4A);
@@ -392,7 +392,7 @@ trigger typeselected(0x00) {
 		return(0x00);
 	}
 	int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
-	int Q56Z = Q4TF(user);
+	int Q56Z = count_metal(user);
 	int Q5TE = getSkillLevelReal(user, 0x07);
 	int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
 	open_crafting_menu(user, getArrayStrElem(0x00, 0x02, Q5NY));
@@ -405,7 +405,7 @@ trigger callback(0x1B) {
 }
 
 trigger callback(0x4A) {
-	int given_item;
+	int Q4Q1;
 	sfx(getLocation(this), 0x2A, 0x00);
 	int Q5L6 = random(0x00, 0x05);
 	if (Q5L6) {
@@ -420,8 +420,8 @@ trigger callback(0x4A) {
 }
 
 function void Q4ER() {
-	int given_item;
-	int Q56Z = Q4TF(Q62D);
+	int Q4Q1;
+	int Q56Z = count_metal(Q62D);
 	int Q5NY = Q5NZ[0x00];
 	int Q573 = getArrayIntElem(0x00, 0x04, Q5NY);
 	if (Q573 > Q56Z) {
@@ -436,14 +436,14 @@ function void Q4ER() {
 		int Q570 = Q573 * (0x00 - success) / 0x03E8 + 0x01;
 		Q56Z = Q56Z - Q570;
 		Q4F0 = createNoResObjectIn(newType, Q62D);
-		Q64G(Q4F0, Q62D, Q570);
+		transfer_metal_to_item(Q4F0, Q62D, Q570);
 		deleteObject(Q4F0);
 		systemMessage(Q62D, "You lost some metal.");
 		cleanup();
 		return();
 	}
 	Q4F0 = createNoResObjectAt(newType, getLocation(Q62D));
-	Q64G(Q4F0, Q62D, Q573);
+	transfer_metal_to_item(Q4F0, Q62D, Q573);
 	obj Q47G = getBackpack(Q62D);
 	if (canHold(Q47G, Q4F0)) {
 		int Q4Q4 = putObjContainer(Q4F0, Q47G);
@@ -462,9 +462,9 @@ function void Q4ER() {
 		}
 	}
 	if (Q59A != 0x64) {
-		given_item = setWeaponMaxHP(Q4F0, getWeaponMaxHP(Q4F0) * Q59A / 0x64);
-		given_item = setWeaponCurHP(Q4F0, getWeaponCurHP(Q4F0) * Q59A / 0x64);
-		given_item = setMaxArmorClass(Q4F0, getMaxArmorClass(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setWeaponMaxHP(Q4F0, getWeaponMaxHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setWeaponCurHP(Q4F0, getWeaponCurHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setMaxArmorClass(Q4F0, getMaxArmorClass(Q4F0) * Q59A / 0x64);
 		int Q47C = getAverageDamage(Q4F0);
 		if (Q47C > 0x00) {
 			int Q48Q = Q47C * (Q59A - 0x64) / 0x64;

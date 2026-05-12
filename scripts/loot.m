@@ -1,6 +1,6 @@
 inherits globals;
 
-function int Q4KJ(obj looter, obj corpse) {
+function int start_loot(obj looter, obj corpse) {
 	setObjVar(looter, "looter", looter);
 	setObjVar(looter, "corpse", corpse);
 	if (0x00) {
@@ -79,7 +79,7 @@ trigger callback(0xEA) {
 	if (Q47G == NULL()) {
 		Q47G = looter;
 	}
-	int given_item = putObjContainer(Q4W2, Q47G);
+	int Q4Q1 = putObjContainer(Q4W2, Q47G);
 	if (0x00) {
 		string Q58D;
 		Q58D = "Ha ha! I grabbed " + getName(Q4W2) + " from this corpse!!";
@@ -109,7 +109,7 @@ trigger callback(0xEA) {
 		if (0x00) {
 			bark(looter, "This was so much fun, I'm going to do it again!");
 		}
-		Q4KJ(looter, corpse);
+		start_loot(looter, corpse);
 	}
 	return(0x01);
 }
@@ -123,7 +123,7 @@ trigger pathfound(0x16) {
 	if (0x00) {
 		bark(this, "I made it to the corpse, so let's loot!");
 	}
-	Q4KJ(this, corpse);
+	start_loot(this, corpse);
 	return(0x01);
 }
 
@@ -139,6 +139,6 @@ trigger sawdeath {
 			return(0x00);
 		}
 	}
-	Q4KJ(this, corpse);
+	start_loot(this, corpse);
 	return(0x00);
 }

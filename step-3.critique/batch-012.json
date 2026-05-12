@@ -1,0 +1,59 @@
+[
+  {
+    "script": "markbase.m",
+    "commentary": "",
+    "renames": {
+      "markbase.Q4A2": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "markedobject.m",
+    "commentary": "",
+    "renames": {
+      "markedobject.Q4RK": { "verdict": "accept" },
+      "markedobject.Q4RH": { "verdict": "accept" },
+      "markedobject.Q4TG": { "verdict": "accept" },
+      "markedobject.Q4RK:Q46O": { "verdict": "accept" },
+      "markedobject.Q4RK:Q46P": { "verdict": "accept" },
+      "markedobject.Q4RK:Q53A": { "verdict": "accept" },
+      "markedobject.Q4RK:Q5X8": { "verdict": "accept" },
+      "markedobject.Q4RH:Q4NJ": { "verdict": "accept" },
+      "markedobject.Q4TG:Q4NJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "marker.m",
+    "commentary": "",
+    "renames": {
+      "marker.Q42N": { "verdict": "accept" },
+      "marker.Q430": { "verdict": "accept" },
+      "marker.Q42N:Q4D0": { "verdict": "accept" },
+      "marker.Q42N:Q5K4": { "verdict": "accept" },
+      "marker.Q430:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "massdsplbase.m",
+    "commentary": "Two locals need adjustment: the outer success flag collides semantically with the inner-scoped `success` variable from testAndLearnSkill, and `check` is too generic for a numeric difficulty input.",
+    "renames": {
+      "massdsplbase.Q4KV": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q5NC": {
+        "verdict": "suggest",
+        "suggestion": "any_dispelled",
+        "reason": "Renaming to `success` collides semantically with the inner-scoped `int success = testAndLearnSkill(...)` in the same function body; `any_dispelled` accurately describes the outer flag that tracks whether at least one creature was removed."
+      },
+      "massdsplbase.Q4KV:Q4VS": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q516": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q50X": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q44S": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q47W": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q483": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q53Y": { "verdict": "accept" },
+      "massdsplbase.Q4KV:Q4IA": {
+        "verdict": "suggest",
+        "suggestion": "dispel_check",
+        "reason": "`check` is too vague for a numeric difficulty value computed as `0x012C + summonDifficulty` and passed to testAndLearnSkill; `dispel_check` makes the purpose and context explicit."
+      }
+    }
+  }
+]

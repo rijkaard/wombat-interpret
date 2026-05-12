@@ -21,7 +21,7 @@ trigger creation {
 			for (i = 0x00; i < numInList(Q47I); i++) {
 				if (is_item_fixable(Q47I[i])) {
 					bark(this, "Found: " + getName(Q47I[i]) + "(" + getObjType(Q47I[i]) + ")");
-					int given_item = putObjContainer(Q47I[i], Q47G);
+					int Q4Q1 = putObjContainer(Q47I[i], Q47G);
 				}
 			}
 		} else {

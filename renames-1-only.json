@@ -1,0 +1,19 @@
+{
+  "add_door_to_key.Q45B": "attach_lockable_to_key",
+  "add_door_to_key.Q51O": "can_unlock",
+  "add_door_to_key.Q51Q": "toggle_lock",
+  "alchemy.Q50N": "is_vowel",
+  "alchemy.Q5VP": "consume_reagent_and_start_grinding",
+  "animlore.Q557": "append_list_as_natural_sentence",
+  "badmessage.Q42L": "clear_bad_person_flag",
+  "beggingpathfind.Q4IX": "resolve_begging",
+  "potion.Q463": "gold_amount_str",
+  "wpnspeed.Q463": "gold_amount_str",
+  "birdi.Q4IY": "apply_birdeye",
+  "potion.Q4NC": "delay_ticks",
+  "darttrap.Q4VS": "user_loc",
+  "des_gas_trap.Q4VS": "user_loc",
+  "dragonai.Q4VS": "user_loc",
+  "spiketrap.Q4VS": "user_loc",
+  "blackgate.Q4DI": "close_black_gate__MAYBE"
+}

@@ -60,7 +60,7 @@ trigger callback(0x45) {
 		return(0x00);
 	}
 	int Q4ID;
-	int given_item;
+	int Q4Q1;
 	loc Q4VS = getLocation(this);
 	int Q6A0 = getZ(Q4VS);
 	if (hasObjVar(this, "isUp")) {
@@ -71,7 +71,7 @@ trigger callback(0x45) {
 		}
 		setZ(Q4VS, Q6A0 + 0x01);
 		sfx(getLocation(this), 0xEF, 0x00);
-		given_item = teleport(this, Q4VS);
+		Q4Q1 = teleport(this, Q4VS);
 		shortCallback(this, 0x01, 0x45);
 		return(0x00);
 	}
@@ -83,7 +83,7 @@ trigger callback(0x45) {
 		}
 		setZ(Q4VS, Q6A0 - 0x01);
 		sfx(getLocation(this), 0xF0, 0x00);
-		given_item = teleport(this, Q4VS);
+		Q4Q1 = teleport(this, Q4VS);
 		shortCallback(this, 0x01, 0x45);
 		return(0x00);
 	}

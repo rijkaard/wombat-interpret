@@ -1,36 +1,36 @@
 inherits spelskil;
 
-function int Q4M3(obj user, loc place) {
-	int Q5NC = 0x00;
+function int reveal_hidden_in_area(obj user, loc place) {
+	int success = 0x00;
 	if (isInMap(place)) {
-		int Q4NC;
-		loc Q4VS = getLocation(user);
-		faceHere(user, getDirectionInternal(Q4VS, place));
-		list Q4YN;
-		getMobsInRange(Q4YN, place, 0x02);
-		for (int x = 0x00; x < numInList(Q4YN); x++) {
-			obj victim = Q4YN[x];
+		int unused;
+		loc user_loc = getLocation(user);
+		faceHere(user, getDirectionInternal(user_loc, place));
+		list mobs;
+		getMobsInRange(mobs, place, 0x02);
+		for (int x = 0x00; x < numInList(mobs); x++) {
+			obj victim = mobs[x];
 			if (is_valid_spell_target(victim)) {
 				if (hasScript(victim, "reminvis")) {
 					doMobAnimation(victim, 0x375A, 0x09, 0x14, 0x00, 0x00);
 					setInvisible(victim, 0x00);
 					detachScript(victim, "reminvis");
-					Q5NC = 0x01;
+					success = 0x01;
 				}
 			}
 		}
-		list Q4YM;
-		getObjectsInRange(Q4YM, place, 0x02);
-		for (int y = 0x00; y < numInList(Q4YM); y++) {
-			if (hasScript(Q4YM[y], "reminvis")) {
-				doLocAnimation(getLocation(Q4YM[y]), 0x375A, 0x09, 0x14, 0x00, 0x00);
-				setInvisible(Q4YM[y], 0x00);
-				detachScript(Q4YM[y], "reminvis");
-				Q5NC = 0x01;
+		list objects;
+		getObjectsInRange(objects, place, 0x02);
+		for (int y = 0x00; y < numInList(objects); y++) {
+			if (hasScript(objects[y], "reminvis")) {
+				doLocAnimation(getLocation(objects[y]), 0x375A, 0x09, 0x14, 0x00, 0x00);
+				setInvisible(objects[y], 0x00);
+				detachScript(objects[y], "reminvis");
+				success = 0x01;
 			}
 		}
 		sfx(place, 0x01FD, 0x00);
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

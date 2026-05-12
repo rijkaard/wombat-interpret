@@ -27,7 +27,7 @@ trigger objectloaded {
 
 trigger use {
 	obj Q5AK = getMultiSlaveId(this);
-	if (Q4X6(Q5AK, user) || isEditing(user)) {
+	if (mobile_has_house_key(Q5AK, user) || isEditing(user)) {
 		systemMessage(user, "What dost thou wish the sign to say?");
 		textEntry(this, user, 0x17, 0x00, "");
 	}
@@ -39,7 +39,7 @@ trigger textentry(0x17) {
 		return(0x00);
 	}
 	obj Q5AK = getMultiSlaveId(this);
-	if (Q4X6(Q5AK, sender) || isEditing(sender)) {
+	if (mobile_has_house_key(Q5AK, sender) || isEditing(sender)) {
 		if (text == "") {
 			if (has_custom_multi_name(Q5AK)) {
 				remove_custom_multi_name(Q5AK);
@@ -59,10 +59,10 @@ trigger textentry(0x17) {
 trigger lookedat {
 	obj Q5AK = getMultiSlaveId(this);
 	if (has_custom_multi_name(Q5AK)) {
-		barkTo(this, looker, Q58N(Q5AK));
-		Q58J(this, looker, "house");
+		barkTo(this, looker, get_custom_multi_name(Q5AK));
+		bark_decay_status(this, looker, "house");
 		return(0x00);
 	}
-	Q58J(this, looker, "house");
+	bark_decay_status(this, looker, "house");
 	return(0x01);
 }

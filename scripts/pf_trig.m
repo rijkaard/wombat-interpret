@@ -11,12 +11,12 @@ function void Q41O(obj Q4P2, obj target) {
 		sfx(getLocation(target), 0x0205, 0x00);
 		if (!hasScript(target, "poisoned")) {
 			int resist = 0x00;
-			resist = Q4CN(NULL(), target, 0x05);
+			resist = check_magic_resist_no_learn(NULL(), target, 0x05);
 			receiveUnhealthyActionFrom(target, Q4P2);
 			if (!resist) {
 				setObjVar(target, "poison_strength", 0x02);
 				attachScript(target, "poisoned");
-				Q556(target);
+				scatter_npc(target);
 			}
 		}
 	}

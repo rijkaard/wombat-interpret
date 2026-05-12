@@ -45,11 +45,11 @@ trigger targetobj {
 	return(0x00);
 }
 
-function void Q6A4(obj Q60G) {
-	if (hasObjVar(Q60G, "stockmap")) {
-		removeObjVar(Q60G, "stockmap");
-		if (hasObjVar(Q60G, "lookAtText")) {
-			removeObjVar(Q60G, "lookAtText");
+function void clear_map_vars(obj Q60G) {
+	if (hasObjVar(map, "stockmap")) {
+		removeObjVar(map, "stockmap");
+		if (hasObjVar(map, "lookAtText")) {
+			removeObjVar(map, "lookAtText");
 		}
 	}
 	return;
@@ -61,7 +61,7 @@ trigger typeselected(0x1A) {
 		removeObjVar(this, "valueless");
 	}
 	if (!testSkill(this, 0x0C)) {
-		Q6A4(Q60G);
+		clear_map_vars(Q60G);
 		setMapProperties(Q60G, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
 		barkTo(Q60G, this, "Thy trembling hand results in an unusable map.");
 		if (random(0x00, 0x03) == 0x01) {
@@ -128,7 +128,7 @@ trigger typeselected(0x1A) {
 	if (Q69R > 0x0FFF) {
 		Q69R = 0x0FFF;
 	}
-	Q6A4(Q60G);
+	clear_map_vars(Q60G);
 	setMapProperties(Q60G, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
 	setObjVar(Q60G, "wasHandMade", 0x01);
 	barkTo(Q60G, this, "With great care, thou dost make a chart of the geography.");

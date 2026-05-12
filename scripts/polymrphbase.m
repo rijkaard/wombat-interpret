@@ -6,12 +6,12 @@ member obj Q62D;
 
 forward void prepare_polymorph_transformation(obj user, int Q4NC);
 
-function int Q43R(obj user, int newType) {
-	int Q5NC = 0x00;
+function int apply_polymorph(obj user, int newType) {
+	int success = 0x00;
 	if (is_valid_spell_target(user)) {
 		if (newType >= 0x00) {
 			if (isRiding(user)) {
-				int Q52Q = unRide(user);
+				int unride_result = unRide(user);
 			}
 			if (!(hasObjVar(Q62D, "oldBodyType"))) {
 				setObjVar(Q62D, "oldBodyType", getObjType(Q62D));
@@ -21,20 +21,20 @@ function int Q43R(obj user, int newType) {
 			}
 			setType(user, newType);
 			setHue(user, 0x00);
-			int Q4NC = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
+			int duration = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
 			if (isScroll()) {
-				Q4NC = 0x3C;
+				duration = 0x3C;
 			}
-			prepare_polymorph_transformation(user, Q4NC);
-			Q5NC = 0x01;
+			prepare_polymorph_transformation(user, duration);
+			success = 0x01;
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }
 
 function void Q43S(obj user, int newType) {
-	Q43R(user, newType);
+	apply_polymorph(user, newType);
 	return();
 }
 
@@ -124,8 +124,8 @@ function void prepare_polymorph_transformation(obj user, int Q4NC) {
 	list removed_items_list;
 	int equip_result;
 	if (hasScript(Q62D, "remincognito")) {
-		list objects_at_destination;
-		message(Q62D, "undoincognito", objects_at_destination);
+		list undoincognito_args;
+		message(Q62D, "undoincognito", undoincognito_args);
 	}
 	for (int x = 0x01; x < 0x11; x++) {
 		equipped_item = getItemAtSlot(Q62D, x);

@@ -21,8 +21,8 @@ function int Q4KC(obj user, obj usedon) {
 		doMobAnimation(usedon, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
 		sfx(there, 0x0203, 0x00);
 		if (hasObjVar(this, "magicItemModifier")) {
-			int magic_modifier = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * magic_modifier;
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
 				Q4NC = 0x06;

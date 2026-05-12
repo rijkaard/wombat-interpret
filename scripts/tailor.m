@@ -2,7 +2,7 @@ inherits itemmanip;
 
 forward void Q65D();
 
-forward void Q4ER();
+forward void create_garment();
 
 forward void handle_tailoring_failure();
 
@@ -42,7 +42,7 @@ trigger targetobj {
 	}
 	Q62D = user;
 	Q5UC = usedon;
-	int given_item;
+	int Q4Q1;
 	int Q66S = getObjType(usedon);
 	switch(Q66S) {
 	case 0x0F95
@@ -71,7 +71,7 @@ trigger targetobj {
 			attachscript(Q5UC, "removeinuse");
 			callback(Q5UC, 0x3C, 0x1B);
 		}
-		given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 		if (Q55M > 0x00) {
 			Q55N = 0x01;
 			Q5UA = getHue(Q5UC);
@@ -118,7 +118,7 @@ trigger targetobj {
 			attachscript(Q5UC, "removeinuse");
 			callback(Q5UC, 0x3C, 0x1B);
 		}
-		given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 		if (Q55M > 0x00) {
 			Q55N = 0x01;
 			Q5UA = getHue(Q5UC);
@@ -159,7 +159,7 @@ trigger targetobj {
 			attachscript(Q5UC, "removeinuse");
 			callback(Q5UC, 0x3C, 0x1B);
 		}
-		given_item = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+		Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
 		if (Q55M > 0x00) {
 			Q55N = 0x00;
 			list leather = 0x1710, "footwear", 0x13CC, "leather armor", 0x13DB, "studded armor", 0x1C02, "female armor";
@@ -245,7 +245,7 @@ trigger typeselected(0x13) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -286,7 +286,7 @@ trigger typeselected(0x14) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -333,7 +333,7 @@ trigger typeselected(0x15) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -372,7 +372,7 @@ trigger typeselected(0x3B) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -449,7 +449,7 @@ trigger typeselected(0x26) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -498,7 +498,7 @@ trigger typeselected(0x16) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -547,7 +547,7 @@ trigger typeselected(0x17) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -595,7 +595,7 @@ trigger typeselected(0x2A) {
 		return(0x00);
 		break;
 	}
-	int given_item = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
 		if (hasObjVar(Q5UC, "inUse")) {
@@ -616,14 +616,14 @@ trigger typeselected(0x2A) {
 	return(0x00);
 }
 
-function void Q4ER() {
-	obj Q4F0;
-	int Q52O = 0x32 - Q55S;
-	obj Q64V;
-	list Q5NK;
-	int Q55R = Q55M - Q55S;
-	int given_item;
-	obj Q47F = getBackpack(Q62D);
+function void create_garment() {
+	obj garment;
+	int cloth_remainder = 0x32 - Q55S;
+	obj leftover_cloth;
+	list temp_list;
+	int material_remaining = Q55M - Q55S;
+	int result;
+	obj backpack = getBackpack(Q62D);
 	loc location = getLocation(Q62D);
 	string name = getNameByType(Q5C5);
 	if (Q55N) {
@@ -637,50 +637,50 @@ function void Q4ER() {
 		case 0x0F9A
 		case 0x0F9B
 		case 0x0F9C
-			Q64V = createNoResObjectAt(0x1766, getLocation(Q62D));
-			Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			leftover_cloth = createNoResObjectAt(0x1766, getLocation(Q62D));
+			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
 			sfx(location, 0x0248, 0x00);
-			transferResources(Q64V, Q5UC, 0x32, "cloth");
-			transferResources(Q4F0, Q64V, Q55S, "cloth");
-			setHue(Q64V, Q5UA);
-			setHue(Q4F0, Q5UA);
-			if (canHold(Q47F, Q64V)) {
-				int Q4Q3 = putObjContainer(Q64V, Q47F);
+			transferResources(leftover_cloth, Q5UC, 0x32, "cloth");
+			transferResources(garment, leftover_cloth, Q55S, "cloth");
+			setHue(leftover_cloth, Q5UA);
+			setHue(garment, Q5UA);
+			if (canHold(backpack, leftover_cloth)) {
+				int put_result = putObjContainer(leftover_cloth, backpack);
 				systemMessage(Q62D, "You place the left-over cloth pieces into your backpack");
 			} else {
 				systemMessage(Q62D, "You place the left over cloth pieces at your feet.");
 			}
-			int Q5MS;
-			int Q5MU;
-			given_item = getResource(Q5MU, Q64V, "cloth", 0x03, 0x02);
-			given_item = getResource(Q5MS, Q5UC, "cloth", 0x03, 0x02);
-			if ((getQuantity(Q5UC) == 0x01) && (Q5MS < 0x32)) {
+			int src_cloth_amt;
+			int leftover_cloth_amt;
+			result = getResource(leftover_cloth_amt, leftover_cloth, "cloth", 0x03, 0x02);
+			result = getResource(src_cloth_amt, Q5UC, "cloth", 0x03, 0x02);
+			if ((getQuantity(Q5UC) == 0x01) && (src_cloth_amt < 0x32)) {
 				deleteObject(Q5UC);
 			}
-			if ((getQuantity(Q64V) == 0x01) && (Q5MU < 0x01)) {
-				deleteObject(Q64V);
+			if ((getQuantity(leftover_cloth) == 0x01) && (leftover_cloth_amt < 0x01)) {
+				deleteObject(leftover_cloth);
 			}
 			break;
 		default
-			Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
 			sfx(location, 0x0248, 0x00);
-			transferResources(Q4F0, Q5UC, Q55S, "cloth");
-			setHue(Q4F0, Q5UA);
-			if ((getQuantity(Q5UC) == 0x01) && (Q55R < 0x01)) {
+			transferResources(garment, Q5UC, Q55S, "cloth");
+			setHue(garment, Q5UA);
+			if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
 				deleteObject(Q5UC);
 			}
 			break;
 		}
 	} else {
-		Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
+		garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
 		sfx(location, 0x0248, 0x00);
-		transferResources(Q4F0, Q5UC, Q55S, "leather");
-		if ((getQuantity(Q5UC) == 0x01) && (Q55R < 0x01)) {
+		transferResources(garment, Q5UC, Q55S, "leather");
+		if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
 			deleteObject(Q5UC);
 		}
 	}
-	if (canHold(Q47F, Q4F0)) {
-		Q4Q3 = putObjContainer(Q4F0, Q47F);
+	if (canHold(backpack, garment)) {
+		put_result = putObjContainer(garment, backpack);
 		systemMessage(Q62D, "You create the " + name + " and put it in your backpack.");
 	} else {
 		systemMessage(Q62D, "You create the " + name + " and put it at your feet.");
@@ -701,11 +701,11 @@ function void handle_tailoring_failure() {
 	obj created_cloth_item;
 	int skill_tier_level;
 	int damage_multiplier;
-	int cloth_loss_amount;
+	int material_loss_amount;
 	int transfer_amount;
 	list unused_resource_list;
 	int Q55R = Q55M - Q55S;
-	int given_item;
+	int Q4Q1;
 	obj user_backpack = getBackpack(Q62D);
 	loc location = getLocation(Q62D);
 	string resource_type;
@@ -727,7 +727,7 @@ function void handle_tailoring_failure() {
 		damage_multiplier = 0x01;
 		break;
 	}
-	cloth_loss_amount = (Q55S / damage_multiplier) - (random(0x00, (Q55S / damage_multiplier)));
+	material_loss_amount = (Q55S / damage_multiplier) - (random(0x00, (Q55S / damage_multiplier)));
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
@@ -740,7 +740,7 @@ function void handle_tailoring_failure() {
 	case 0x0F9A
 	case 0x0F9B
 	case 0x0F9C
-		transfer_amount = 0x32 - cloth_loss_amount;
+		transfer_amount = 0x32 - material_loss_amount;
 		created_cloth_item = createNoResObjectAt(0x1766, getLocation(Q62D));
 		transferResources(created_cloth_item, Q5UC, transfer_amount, "cloth");
 		setHue(created_cloth_item, Q5UA);
@@ -752,7 +752,7 @@ function void handle_tailoring_failure() {
 		}
 		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
 		int extracted_resource_amount;
-		given_item = getResource(extracted_resource_amount, Q5UC, "cloth", 0x03, 0x02);
+		Q4Q1 = getResource(extracted_resource_amount, Q5UC, "cloth", 0x03, 0x02);
 		if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x32)) {
 			deleteObject(Q5UC);
 		}
@@ -770,7 +770,7 @@ function void handle_tailoring_failure() {
 	case 0x1767
 	case 0x1768
 		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
-		returnResourcesToBank(Q5UC, cloth_loss_amount, "cloth");
+		returnResourcesToBank(Q5UC, material_loss_amount, "cloth");
 		break;
 	case 0x1067
 	case 0x1068
@@ -779,10 +779,10 @@ function void handle_tailoring_failure() {
 	case 0x1078
 	case 0x1079
 		systemMessage(Q62D, "Tailoring failed. Some of the leather is ruined.");
-		returnResourcesToBank(Q5UC, cloth_loss_amount, "leather");
+		returnResourcesToBank(Q5UC, material_loss_amount, "leather");
 		break;
 	}
-	given_item = getResource(extracted_resource_amount, Q5UC, resource_type, 0x03, 0x02);
+	Q4Q1 = getResource(extracted_resource_amount, Q5UC, resource_type, 0x03, 0x02);
 	if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x01)) {
 		deleteObject(Q5UC);
 	}
@@ -794,7 +794,7 @@ function void Q65D() {
 	if (Q5TE < 0x01) {
 		handle_tailoring_failure();
 	} else {
-		Q4ER();
+		create_garment();
 	}
 	return();
 }

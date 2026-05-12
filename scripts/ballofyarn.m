@@ -38,7 +38,7 @@ trigger targetobj {
 	obj Q550;
 	loc Q5FR;
 	int Q5UA = getHue(this);
-	int given_item;
+	int Q4Q1;
 	switch(Q66P) {
 	case 0x105F
 		Q550 = usedon;
@@ -85,7 +85,7 @@ trigger targetobj {
 		removeObjVar(this, "inUse");
 	}
 	int Q53W;
-	given_item = getResource(Q53W, Q550, "cloth", 0x03, 0x02);
+	Q4Q1 = getResource(Q53W, Q550, "cloth", 0x03, 0x02);
 	if (Q53W > 0x31) {
 		int Q4QY = 0x0F95;
 		obj Q47G = getBackpack(user);
@@ -111,7 +111,7 @@ trigger targetobj {
 	}
 	int Q5KY = getQuantity(this);
 	int Q55P;
-	given_item = getResource(Q55P, this, "cloth", 0x03, 0x02);
+	Q4Q1 = getResource(Q55P, this, "cloth", 0x03, 0x02);
 	if ((Q5KY == 0x01) && (Q55P < 0x01)) {
 		deleteObject(this);
 	}

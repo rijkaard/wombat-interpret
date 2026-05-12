@@ -27,8 +27,8 @@ function void unregister_speech_relay() {
 		removeSpecificItem(transmitList, this);
 		if (numInList(transmitList) == 0x00) {
 			removeObjVar(target_container, "transmitList");
-			list empty_message_args;
-			message(target_container, "removefromparent", empty_message_args);
+			list args;
+			message(target_container, "removefromparent", args);
 			detachScript(target_container, "speechrelay");
 		} else {
 			setObjVar(target_container, "transmitList", transmitList);

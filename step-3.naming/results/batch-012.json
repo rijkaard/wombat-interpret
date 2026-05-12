@@ -1,0 +1,18 @@
+{
+  "mastercrier.Q55I": "broadcast_to_criers",
+  "mastercrier.Q55I:Q56W": "msg_key",
+  "masterguildstone.Q66E": "notify_guilds_updated",
+  "masterguildstone.Q66E:Q4B6": "guild_record",
+  "masterguildstone.Q4II": "notify_guilds_disbanded",
+  "masterguildstone.Q4II:Q4GS": "guild",
+  "masterguildstone.Q4II:Q4I1": "disbanded_args",
+  "mguntrapbase.Q4KP": "do_untrap",
+  "mguntrapbase.Q4KP:Q5NC": "success",
+  "mguntrapbase.Q4KP:Q4VS": "user_loc",
+  "mining.Q579": "start_mine_animation",
+  "multistuff.Q4X6": "has_house_key",
+  "multistuff.Q4X6:Q5HY": "mobile",
+  "multistuff.Q4TL": "reset_decay_if_active",
+  "multistuff.Q4TL:Q4FW": "decay_count",
+  "multistuff.Q58N": "get_custom_multi_name"
+}

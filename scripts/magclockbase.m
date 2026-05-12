@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int Q4A0(obj user, obj usedon) {
+function int is_lockable(obj user, obj usedon) {
 	int item = getObjType(usedon);
 	if ((0x0E40 <= item) && (item <= 0x0E43)) {
 		if (!hasObjVar(usedon, "isLocked")) {
@@ -16,7 +16,7 @@ function int Q4KM(obj user, obj usedon) {
 		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(Q4VS, there));
-		if (Q4A0(user, usedon)) {
+		if (is_lockable(user, usedon)) {
 			doLocAnimation(getLocation(usedon), 0x376A, 0x09, 0x20, 0x00, 0x00);
 			sfx(there, 0x01F4, 0x00);
 			if (!hasScript(usedon, "locked")) {

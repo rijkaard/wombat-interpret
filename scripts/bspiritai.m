@@ -20,7 +20,7 @@ forward void Q4GJ(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void remove_artifact_by_type(int Q68Q);
+forward void remove_artifact_by_mode(int Q68Q);
 
 forward void remove_invalid_artifact_items();
 
@@ -36,7 +36,7 @@ trigger creation {
 	}
 	remove_invalid_artifact_items();
 	int Q68Q = 0x00;
-	remove_artifact_by_type(Q68Q);
+	remove_artifact_by_mode(Q68Q);
 	if (0x00 < numInList(Q67L)) {
 		shortcallback(this, 0x03, 0x2F);
 		Q5YK();
@@ -47,7 +47,7 @@ trigger creation {
 	return(0x00);
 }
 
-function void remove_artifact_by_type(int Q68Q) {
+function void remove_artifact_by_mode(int Q68Q) {
 	if (artifact_mode_flag == 0x00) {
 		if (0x00 < numInList(Q67L)) {
 			for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
@@ -211,7 +211,7 @@ trigger callback(0x34) {
 			setItem(Q5CC, 0x01, Q5GY);
 		}
 		int Q68Q = 0x01;
-		remove_artifact_by_type(Q68Q);
+		remove_artifact_by_mode(Q68Q);
 		if (0x00 < numInList(Q5CD)) {
 			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
 				int Q4XM = getObjType(Q5CD[Q5CI]);
@@ -254,7 +254,7 @@ trigger callback(0x35) {
 		setItem(Q5CC, 0x01, Q5GY);
 	}
 	int Q68Q = 0x01;
-	remove_artifact_by_type(Q68Q);
+	remove_artifact_by_mode(Q68Q);
 	if (0x00 < numInList(Q5CD)) {
 		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
 			int Q4XM = getObjType(Q5CD[Q5CI]);

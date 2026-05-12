@@ -8,7 +8,7 @@ trigger creation {
 
 trigger callback(0x2F) {
 	int Q54U;
-	int given_item = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
 	int charges = Q54U / 0x0F;
 	setObjVar(this, "charges", charges);
 	return(0x01);
@@ -23,10 +23,10 @@ trigger ishitting {
 	if (charges > 0x00) {
 		if (hasScript(victim, "reflctor")) {
 			doMobAnimation(victim, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-			Q4KG(victim, Q68V, 0x01);
+			cast_lightning(victim, Q68V, 0x01);
 			detachScript(victim, "reflctor");
 		} else {
-			Q4KG(Q68V, victim, 0x00);
+			cast_lightning(Q68V, victim, 0x00);
 		}
 		charges = charges - 0x01;
 		setObjVar(this, "charges", charges);

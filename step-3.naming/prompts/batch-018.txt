@@ -1,0 +1,2741 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for Q-codes in the OUTPUT — do not include already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"         → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: shipplank.m ===
+Inherits: shipstuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  shipplank.Q5S7  [function (returns int)]
+  shipplank.Q5S7:Q5IP  [param (obj)]
+  shipplank.Q5S7:Q5T4  [param (int)]
+  shipplank.Q5S7:Q677  [param (string)]
+
+--- FULL SOURCE: shipplank.m ---
+inherits shipstuff;
+
+member obj Q49K;
+
+member int Q49L;
+
+function void register_plank_to_ship(obj Q5IP) {
+	obj parent_ship = getMultiSlaveId(plank_object);
+	list Q5Z5;
+	if (hasObjVar(parent_ship, "myhousedoors")) {
+		getObjListVar(Q5Z5, parent_ship, "myhousedoors");
+	}
+	appendToList(Q5Z5, plank_object);
+	setObjVar(parent_ship, "myhousedoors", Q5Z5);
+	return;
+}
+
+trigger creation {
+	int Q5NC = set_random_lock_level(this, 0x0100, 0x0100);
+	Q53P(this);
+	Q49K = NULL();
+	Q49L = 0x00;
+	register_plank_to_ship(this);
+	return(0x01);
+}
+
+function int validate_plank_graphic_match(int Q5T4, int Q65M) {
+	switch(plank_type) {
+	case 0x00
+		switch(item_type_id) {
+		case 0x3EB2
+		case 0x3E85
+		case 0x3EB1
+		case 0x3E8A
+			return(0x01);
+		}
+		break;
+	case 0x01
+		switch(item_type_id) {
+		case 0x3EB1
+		case 0x3E8A
+		case 0x3EB2
+		case 0x3E85
+			return(0x01);
+		}
+		break;
+	case 0x01
+		break;
+	}
+	return(0x00);
+}
+
+function int is_valid_plank_combination(int Q5T4, int Q65M) {
+	switch(plank_type) {
+	case 0x00
+		switch(item_type_id) {
+		case 0x3ED4
+		case 0x3E84
+		case 0x3ED5
+		case 0x3E89
+			return(0x01);
+		}
+		break;
+	case 0x01
+		switch(item_type_id) {
+		case 0x3ED5
+		case 0x3E89
+		case 0x3ED4
+		case 0x3E84
+			return(0x01);
+		}
+		break;
+	}
+	return(0x00);
+}
+
+function int rotate_plank_graphic(int Q5T4, int Q65M) {
+	switch(plank_type) {
+	case 0x00
+		switch(item_type_id) {
+		case 0x3ED4
+			return(0x3EB2);
+		case 0x3E84
+			return(0x3E85);
+		case 0x3ED5
+			return(0x3EB1);
+		case 0x3E89
+			return(0x3E8A);
+		case 0x3EB2
+			return(0x3ED4);
+		case 0x3E85
+			return(0x3E84);
+		case 0x3EB1
+			return(0x3ED5);
+		case 0x3E8A
+			return(0x3E89);
+		}
+		break;
+	case 0x01
+		switch(item_type_id) {
+		case 0x3ED5
+			return(0x3EB1);
+		case 0x3E89
+			return(0x3E8A);
+		case 0x3ED4
+			return(0x3EB2);
+		case 0x3E84
+			return(0x3E85);
+		case 0x3EB1
+			return(0x3ED5);
+		case 0x3E8A
+			return(0x3E89);
+		case 0x3EB2
+			return(0x3ED4);
+		case 0x3E85
+			return(0x3E84);
+		}
+		break;
+	}
+	return(item_type_id);
+}
+
+function void Q5S9(int Q5T4, obj Q5IB) {
+	setType(Q5IB, rotate_plank_graphic(Q5T4, getObjType(Q5IB)));
+	int Q4VF = hasObjVar(Q5IB, "notLockable");
+	int Q50U = is_valid_plank_combination(Q5T4, getObjType(Q5IB));
+	if ((Q50U) && (!Q4VF)) {
+		int Q527 = 0x01;
+		setObjVar(Q5IB, "notLockable", Q527);
+	}
+	if ((!Q50U) && (Q4VF)) {
+		removeObjVar(Q5IB, "notLockable");
+	}
+	return;
+}
+
+function void Q5RZ(int Q5T4, obj Q5IB, int Q50S) {
+	Q5S9(Q5T4, Q5IB);
+	if ((Q50S) && (Q49K == NULL())) {
+		Q49L = Q5T4;
+		Q49K = Q5IB;
+		callback(Q5IB, 0x03, 0x55);
+	}
+	return;
+}
+
+function int Q5SA(int Q5T4, obj Q5IB, obj user) {
+	Q4D1(Q5IB, user, "ship");
+	remove_invis_and_hidesk(user, 0x00);
+	int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
+	int Q50S = hasObjVar(Q5IB, "isLocked");
+	int Q50Q = isEditing(user);
+	if (Q50Q && Q50S && !Q5GC) {
+		barkTo(user, user, "That is locked, but you open it with your godly powers.");
+	} else {
+		if (Q50S && !Q5GC) {
+			barkTo(user, user, "That is locked.");
+			return(0x00);
+		}
+	}
+	if (is_valid_plank_combination(Q5T4, getObjType(Q5IB))) {
+		loc Q5J4 = getLocation(Q5IB);
+		if (getDistanceInTiles(Q5J4, getLocation(user)) > 0x09) {
+			return(0x00);
+		}
+		loc Q5CP = getLocation(Q5IB);
+		setZ(Q5CP, getZ(Q5CP) + getSurfaceHeight(Q5IB));
+		if ((!Q5GC) && (getDistanceInTiles(Q5J4, getLocation(user)) > 0x01) && canSeeLoc(user, Q5CP)) {
+			int Q5NC = teleport(user, Q5CP);
+			return(0x00 - 0x01);
+		}
+		if (areObjectsOn(Q5IB)) {
+			return(0x00);
+		}
+	}
+	Q5RZ(Q5T4, Q5IB, Q50S);
+	return(0x01);
+}
+
+function void Q5RX(int Q5T4, obj Q5IB, int oldtype) {
+	if (is_valid_plank_combination(Q5T4, oldtype)) {
+		Q5S9(Q5T4, Q5IB);
+	}
+	return;
+}
+
+function int Q5S8(obj Q4XN, loc place, int Q4ID, int num) {
+	int Q5NC;
+	loc Q4G3 = place;
+	setZ(Q4G3, getZ(Q4G3) + 0x0F);
+	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		if (canSeeLoc(Q4XN, Q4G3)) {
+			obj multi = get_multi_at_location(Q4G3);
+			if ((multi == NULL()) && (dropCheck(Q4G3, Q4XN, getHeight(Q4XN)))) {
+				if (Q4EJ == 0x00) {
+					int Q4IA = getZ(Q4G3) - getZ(place);
+					if (Q4IA < 0x00) {
+						Q4IA = Q4IA * (0x00 - 0x01);
+					}
+					if (Q4IA <= 0x03) {
+						return(0x00);
+					}
+				}
+				return(teleport(Q4XN, Q4G3));
+			}
+		}
+		moveDir(Q4G3, Q4ID);
+	}
+	return(0x00);
+}
+
+function int Q5S5(int Q5T4, obj Q5IP, obj Q5HY) {
+	obj ship = getMultiSlaveId(Q5IP);
+	int Q5SH = getObjVar(ship, "myshipdir");
+	Q5SH = Q5SH * 0x02;
+	int Q5I1 = getFacing(Q5HY);
+	int Q4IA = Q5SH - Q5I1;
+	if (Q4IA < 0x00) {
+		Q4IA = 0x08 + Q4IA;
+	}
+	int Q4DX = 0x06;
+	if (Q5T4 == 0x01) {
+		Q4DX = 0x02;
+	}
+	if (Q4IA == Q4DX) {
+		loc Q4D0 = getLocation(Q5HY);
+		moveDir(Q4D0, Q5I1);
+		moveDir(Q4D0, Q5I1);
+		return(!Q5S8(Q5HY, Q4D0, Q5I1, 0x09));
+	} else {
+		if (isNPC(Q5HY)) {
+			if (!isOwnedPet(Q5HY)) {
+				return(0x00);
+			}
+		}
+	}
+	return(0x01);
+}
+
+function int Q5S7(obj Q5IP, int Q5T4, string Q677) {
+	obj ship = getMultiSlaveId(Q5IP);
+	if (is_valid_plank_combination(Q5T4, getObjType(Q5IP))) {
+		setObjVar(ship, Q677, 0x01);
+		return(0x01);
+	} else {
+		setObjVar(ship, Q677, 0x00);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void play_music_to_ship_occupants(obj ship) {
+	loc ship_location = getLocation(ship);
+	list nearby_mobs;
+	getPlayersInRange(nearby_mobs, ship_location, 0x07);
+	for (int i = 0x00; i < numInList(nearby_mobs); i++) {
+		obj current_player = nearby_mobs[i];
+		if (isOnMulti(current_player, ship)) {
+			musicTo(current_player, 0x20);
+		}
+	}
+	return;
+}
+
+trigger callback(0x55) {
+	int Q5T4 = Q49L;
+	obj Q5IB = Q49K;
+	if (Q49K != NULL()) {
+		if (is_valid_plank_combination(Q5T4, getObjType(Q5IB))) {
+			if (areObjectsOn(Q5IB)) {
+				callback(Q5IB, 0x03, 0x55);
+				return(0x01);
+			}
+			Q5S9(Q5T4, Q5IB);
+			string Q677 = "shiprightplank";
+			if (Q5T4) {
+				Q677 = "shipleftplank";
+			}
+			int Q527 = Q5S7(this, Q5T4, Q677);
+		}
+		Q49K = NULL();
+		Q49L = 0x00;
+	}
+	return(0x01);
+}
+
+function void Q5RW(int Q5T4, obj Q5IB, obj user) {
+	if (isDead(user) && isManifesting(user)) {
+		int Q50U = is_valid_plank_combination(Q5T4, getObjType(Q5IB));
+		if (!Q50U) {
+			int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
+			int Q50S = hasObjVar(Q5IB, "isLocked");
+			if ((!Q5GC) && (Q50S)) {
+				barkTo(user, user, "That is locked.");
+			} else {
+				Q5RZ(Q5T4, Q5IB, Q50S);
+			}
+		}
+	}
+	return();
+}
+
+
+--- CALL SITES: Q5S7 (5 shown) ---
+[shipleftplank.m line 4]
+    1: inherits shipplank;
+    2: 
+    3: trigger creation {
+→   4: 	int Q5NC = Q5S7(this, 0x01, "shipleftplank");
+    5: 	return(0x01);
+    6: }
+    7: 
+    8: trigger enterrange(0x00) {
+    9: 	return(Q5S5(0x01, this, target));
+   10: }
+   11: 
+   12: trigger ooruse {
+
+[shipleftplank.m line 18]
+   10: }
+   11: 
+   12: trigger ooruse {
+   13: 	if (isDead(user)) {
+   14: 		Q5RW(0x00, this, user);
+   15: 		return(0x00);
+   16: 	}
+   17: 	int Q5NC = Q5SA(0x01, this, user);
+→  18: 	if (!Q5S7(this, 0x01, "shipleftplank")) {
+   19: 		play_music_to_ship_occupants(getMultiSlaveId(this));
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+
+[shipleftplank.m line 30]
+   22: }
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+   27: 		return(0x00);
+   28: 	}
+   29: 	int Q5NC = Q5SA(0x01, this, user);
+→  30: 	if (!Q5S7(this, 0x01, "shipleftplank")) {
+   31: 		play_music_to_ship_occupants(getMultiSlaveId(this));
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger multirecycle {
+   37: 	Q5RX(0x01, this, oldtype);
+   38: 	return(0x01);
+
+[shipplank.m line 240]
+  232: 			if (!isOwnedPet(Q5HY)) {
+  233: 				return(0x00);
+  234: 			}
+  235: 		}
+  236: 	}
+  237: 	return(0x01);
+  238: }
+  239: 
+→ 240: function int Q5S7(obj Q5IP, int Q5T4, string Q677) {
+  241: 	obj ship = getMultiSlaveId(Q5IP);
+  242: 	if (is_valid_plank_combination(Q5T4, getObjType(Q5IP))) {
+  243: 		setObjVar(ship, Q677, 0x01);
+  244: 		return(0x01);
+  245: 	} else {
+  246: 		setObjVar(ship, Q677, 0x00);
+  247: 		return(0x00);
+  248: 	}
+
+[shipplank.m line 279]
+  271: 				callback(Q5IB, 0x03, 0x55);
+  272: 				return(0x01);
+  273: 			}
+  274: 			Q5S9(Q5T4, Q5IB);
+  275: 			string Q677 = "shiprightplank";
+  276: 			if (Q5T4) {
+  277: 				Q677 = "shipleftplank";
+  278: 			}
+→ 279: 			int Q527 = Q5S7(this, Q5T4, Q677);
+  280: 		}
+  281: 		Q49K = NULL();
+  282: 		Q49L = 0x00;
+  283: 	}
+  284: 	return(0x01);
+  285: }
+  286: 
+  287: function void Q5RW(int Q5T4, obj Q5IB, obj user) {
+
+
+=== SCRIPT: shipstuff.m ===
+Inherits: multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  shipstuff.Q5SP  [function (returns int)]
+  shipstuff.Q5SP:Q5AK  [param (obj)]
+  shipstuff.Q5SP:Q4IE  [param (int)]
+  shipstuff.Q5SP:Q58B  [param (int)]
+  shipstuff.Q5SD  [function (returns obj)]
+  shipstuff.Q5SD:Q5SR  [param (int)]
+  shipstuff.Q5SD:Q4IE  [local variable]
+  shipstuff.Q5SD:Q5AS  [local variable]
+  shipstuff.Q5SJ  [function (returns int)]
+  shipstuff.Q5SJ:Q62O  [local variable]
+  shipstuff.Q5S4  [function (returns int)]
+  shipstuff.Q5S4:Q5M5  [param (int)]
+  shipstuff.Q5S4:Q62O  [param (obj)]
+  shipstuff.Q5S4:Q4ID  [local variable]
+  shipstuff.Q5S4:Q58G  [local variable]
+  shipstuff.Q5S4:Q4OI  [local variable]
+  shipstuff.Q5S4:Q4OJ  [local variable]
+  shipstuff.Q5S4:Q5NC  [local variable]
+  shipstuff.Q5S4:Q44G  [local variable]
+  shipstuff.Q5S4:Q44I  [local variable]
+  shipstuff.Q5S4:Q5CP  [local variable]
+  shipstuff.Q5S4:Q5EE  [local variable]
+  shipstuff.Q5S4:Q5EF  [local variable]
+  shipstuff.Q5S4:Q44F  [local variable]
+  shipstuff.Q5S4:Q44H  [local variable]
+  shipstuff.Q5S4:Q5ND  [local variable]
+
+--- FULL SOURCE: shipstuff.m ---
+inherits multistuff;
+
+member int Q43W;
+
+member int Q58A;
+
+member int Q5NG;
+
+member int Q65T;
+
+trigger creation {
+	if (!Q58A) {
+		Q43W = 0x03;
+		Q58A = 0x01;
+	}
+	return(0x01);
+}
+
+function void attach_ship_hack_to_occupants(obj ship) {
+	list nearby_players;
+	getPlayersOnMulti(nearby_players, ship);
+	int num = numInList(nearby_players);
+	for (int door_index = 0x00; door_index < num; door_index++) {
+		obj player = nearby_players[door_index];
+		attachScript(player, "shipnakedhack");
+	}
+	return();
+}
+
+function int try_move_direction_with_fallback(obj Q5AK, int Q4IE, int Q58B) {
+	loc location;
+	int has_crystal_var;
+	location = getLocation(parent_ship);
+	for (int remaining_moves = move_distance; remaining_moves > 0x00; remaining_moves--) {
+		moveDir(location, primary_direction);
+	}
+	has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
+	if (has_crystal_var <= 0x00) {
+		int fallback_direction = (primary_direction + 0x04) % 0x08;
+		while ((has_crystal_var <= 0x00) && (move_distance > 0x01)) {
+			move_distance--;
+			moveDir(location, fallback_direction);
+			has_crystal_var = moveMultiCheck(parent_ship, location, Q43W);
+		}
+	}
+	return(has_crystal_var);
+}
+
+function int calculate_relative_plank_direction(obj ship, int Q5M5) {
+	int ship_direction = getObjVar(ship, "myshipdir");
+	return((((ship_direction * 0x02) + direction_offset) % 0x08));
+}
+
+function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+	return(try_move_direction_with_fallback(Q5AK, calculate_relative_plank_direction(Q5AK, Q4IE), Q58B));
+}
+
+function int calculate_multi_index(int myshiptype, int Q4IE) {
+	return(0x00 + (myshiptype * 0x04) + (primary_direction * 0x01));
+}
+
+function int rotate_ship_multi(obj Q5AK, int Q4IE, int Q4AG) {
+	string threat_message;
+	int myshiptype = getObjVar(parent_ship, "myshiptype");
+	int multi_check_index = 0x00 + (myshiptype * 0x04) + (primary_direction * 0x01);
+	int has_crystal_var = recycleMultiCheckRotate(parent_ship, multi_check_index, Q43W, rotation_angle);
+	if (has_crystal_var > 0x00) {
+		setObjVar(parent_ship, "myshipdir", primary_direction);
+	}
+	return(has_crystal_var);
+}
+
+function obj create_multi_with_collision_check(int Q5SR, int Q4ID, loc place) {
+	Q5NG = (0x00 - 0x06);
+	int z_coordinate = 0x00;
+	z_coordinate--;
+	int multi_type_offset = 0x00 + (ship_size * 0x04) + (compass_direction * 0x01);
+	obj parent_ship = NULL();
+	if (areMobilesInMultiArea(multi_type_offset, place)) {
+		Q5NG = (0x00 - 0x09);
+		return(NULL());
+	}
+	parent_ship = makeMultiInstCheck(place, multi_type_offset, Q43W, 0x00, Q5NG, 0x00, z_coordinate, z_coordinate);
+	return(parent_ship);
+}
+
+function obj Q5SD(int Q5SR, loc place) {
+	obj ship;
+	int Q4IE = 0x05;
+	ship = create_multi_with_collision_check(Q5SR, 0x00, place);
+	if (ship != NULL()) {
+		Q4IE = 0x00;
+	}
+	if (Q4IE != 0x05) {
+		setObjVar(ship, "myshipdir", Q4IE);
+		setObjVar(ship, "myshiptype", Q5SR);
+		string Q5AS;
+		getCurrentTimeStr(Q5AS);
+		setObjVar(ship, "creationtime", Q5AS);
+	}
+	return(ship);
+}
+
+function int has_ship_command(obj Q62O) {
+	return(hasObjVar(target_object, "shipcommand"));
+}
+
+function int Q5SJ(obj ship) {
+	obj Q62O = getObjVar(ship, "myshiptillerman");
+	if (Q62O == NULL()) {
+		return(0x00);
+	}
+	return(has_ship_command(Q62O));
+}
+
+function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+	int Q4ID = calculate_relative_plank_direction(ship, Q5M5);
+	int Q58G = getMultiType(ship);
+	loc Q4OI;
+	loc Q4OJ;
+	int Q5NC = getMultiExtents(Q58G, Q4OI, Q4OJ);
+	int Q44G = getX(Q4OJ) - getX(Q4OI) + 0x01;
+	int Q44I = getY(Q4OJ) - getY(Q4OI) + 0x01;
+	loc Q5CP = getLocation(ship);
+	int Q5EE = 0x00;
+	int Q5EF = 0x00;
+	switch(Q4ID) {
+	case 0x00
+	case 0x04
+		Q5EF = Q44I;
+		break;
+	case 0x01
+	case 0x03
+	case 0x05
+	case 0x07
+		Q5EE = Q44G;
+		Q5EF = Q44I;
+		break;
+	case 0x02
+	case 0x06
+		Q5EE = Q44G;
+		break;
+	default
+		Q5EE = Q44G;
+		Q5EF = Q44I;
+		break;
+	}
+	int Q44F = 0x00;
+	int Q44H = 0x00;
+	switch(Q4ID) {
+	case 0x00
+		Q44H = 0x00;
+		break;
+	case 0x01
+		Q44F = 0x02;
+		Q44H = 0x00;
+		break;
+	case 0x02
+		Q44F = 0x02;
+		break;
+	case 0x03
+		Q44F = 0x02;
+		Q44H = 0x04;
+		break;
+	case 0x04
+		Q44H = 0x04;
+		break;
+	case 0x05
+		Q44F = 0x06;
+		Q44H = 0x04;
+		break;
+	case 0x06
+		Q44F = 0x06;
+		break;
+	case 0x07
+		Q44F = 0x06;
+		Q44H = 0x00;
+		break;
+	default
+		break;
+	}
+	for (; Q5EE > 0x00; Q5EE--) {
+		moveDir(Q5CP, Q44F);
+	}
+	for (; Q5EF > 0x00; Q5EF--) {
+		moveDir(Q5CP, Q44H);
+	}
+	if (isInMap(Q5CP)) {
+		if (hasObjVar(Q62O, "oldshipcommand")) {
+			removeObjVar(Q62O, "oldshipcommand");
+		}
+		int Q5ND = moveMultiCheck(ship, Q5CP, Q43W);
+		Q65T = 0x01;
+		return(Q5ND);
+	}
+	attach_ship_hack_to_occupants(ship);
+	return(moveMultiMapSwitch(ship, Q5CP, Q43W));
+}
+
+function int calculate_component_cost(int Q65M) {
+	int multi_type_offset = 0x00 + (item_type_id * 0x04);
+	return(getNumInMultiType(multi_type_offset) * 0xDC);
+}
+
+
+--- CALL SITES: Q5SP (2 shown) ---
+[shipstuff.m line 54]
+   46: 	return(has_crystal_var);
+   47: }
+   48: 
+   49: function int calculate_relative_plank_direction(obj ship, int Q5M5) {
+   50: 	int ship_direction = getObjVar(ship, "myshipdir");
+   51: 	return((((ship_direction * 0x02) + direction_offset) % 0x08));
+   52: }
+   53: 
+→  54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+   55: 	return(try_move_direction_with_fallback(Q5AK, calculate_relative_plank_direction(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+   58: function int calculate_multi_index(int myshiptype, int Q4IE) {
+   59: 	return(0x00 + (myshiptype * 0x04) + (primary_direction * 0x01));
+   60: }
+   61: 
+   62: function int rotate_ship_multi(obj Q5AK, int Q4IE, int Q4AG) {
+
+[shiptillerman.m line 306]
+  298: 			Q5CK = Q4DW - 0x13;
+  299: 			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
+  300: 				Q58B = 0x03;
+  301: 			}
+  302: 		}
+  303: 		if ((Q4DW >= 0x1D) && (Q4DW <= 0x24)) {
+  304: 			Q5CK = Q4DW - 0x1D;
+  305: 		}
+→ 306: 		Q5NC = Q5SP(ship, Q5CK, Q58B);
+  307: 		if (Q5NC == 0x00) {
+  308: 			bark(Q62O, "Ar, we've stopped sir.")Q5FV = get_and_clear_ship_command(Q62O);
+  309: 			clear_queued_ship_command(Q62O);
+  310: 			return(0x00);
+  311: 		} else {
+  312: 			if (Q5NC < 0x00) {
+  313: 				bark(Q62O, "Ar, turbulent water!")save_current_ship_command(Q62O);
+  314: 				Q5NC = Q5S4(ship, Q5CK, Q62O);
+
+
+--- CALL SITES: Q5SD (3 shown) ---
+[5362.m line 17]
+    9: 		bark(user, "That location is too far away.");
+   10: 		return(0x01);
+   11: 	}
+   12: 	if (!hasObjVar(this, "myshiptype")) {
+   13: 		Q5SR = 0x00;
+   14: 	} else {
+   15: 		Q5SR = getObjVar(this, "myshiptype");
+   16: 	}
+→  17: 	obj Q5AO = Q5SD(Q5SR, place);
+   18: 	if (Q5AO != NULL()) {
+   19: 		deleteObject(this);
+   20: 		return(0x01);
+   21: 	} else {
+   22: 		bark(user, "A ship can not be created here.");
+   23: 	}
+   24: 	return(0x01);
+   25: }
+
+[shipdeed.m line 68]
+   60: 		return(0x01);
+   61: 	}
+   62: 	if (!hasObjVar(this, "myshiptype")) {
+   63: 		Q5SR = 0x00;
+   64: 	} else {
+   65: 		Q5SR = getObjVar(this, "myshiptype");
+   66: 	}
+   67: 	Q5NG = 0x00 - 0x05;
+→  68: 	obj Q5AO = Q5SD(Q5SR, place);
+   69: 	if (Q5AO == NULL()) {
+   70: 		string Q58D = format_placement_error_message(Q5NG, "ship", "water");
+   71: 		barkTo(user, user, Q58D);
+   72: 		return(0x01);
+   73: 	}
+   74: 	transferAllResources(Q5AO, this);
+   75: 	obj Q62O = NULL();
+   76: 	if (hasObjVar(Q5AO, "myshiptillerman")) {
+
+[shipstuff.m line 87]
+   79: 	if (areMobilesInMultiArea(multi_type_offset, place)) {
+   80: 		Q5NG = (0x00 - 0x09);
+   81: 		return(NULL());
+   82: 	}
+   83: 	parent_ship = makeMultiInstCheck(place, multi_type_offset, Q43W, 0x00, Q5NG, 0x00, z_coordinate, z_coordinate);
+   84: 	return(parent_ship);
+   85: }
+   86: 
+→  87: function obj Q5SD(int Q5SR, loc place) {
+   88: 	obj ship;
+   89: 	int Q4IE = 0x05;
+   90: 	ship = create_multi_with_collision_check(Q5SR, 0x00, place);
+   91: 	if (ship != NULL()) {
+   92: 		Q4IE = 0x00;
+   93: 	}
+   94: 	if (Q4IE != 0x05) {
+   95: 		setObjVar(ship, "myshipdir", Q4IE);
+
+
+--- CALL SITES: Q5SJ (2 shown) ---
+[shiphold.m line 36]
+   28: 	obj ship = getMultiSlaveId(this);
+   29: 	if (ship == NULL()) {
+   30: 		return(0x01);
+   31: 	}
+   32: 	if (!is_obj_on_multi(user, ship)) {
+   33: 		barkTo(user, user, "You must be on the ship to open the hold.");
+   34: 		return(0x00);
+   35: 	}
+→  36: 	if (Q5SJ(ship)) {
+   37: 		barkTo(user, user, "I can not open the hold while the ship is moving.");
+   38: 		return(0x00);
+   39: 	}
+   40: 	return(0x01);
+   41: }
+   42: 
+
+[shipstuff.m line 108]
+  100: 	}
+  101: 	return(ship);
+  102: }
+  103: 
+  104: function int has_ship_command(obj Q62O) {
+  105: 	return(hasObjVar(target_object, "shipcommand"));
+  106: }
+  107: 
+→ 108: function int Q5SJ(obj ship) {
+  109: 	obj Q62O = getObjVar(ship, "myshiptillerman");
+  110: 	if (Q62O == NULL()) {
+  111: 		return(0x00);
+  112: 	}
+  113: 	return(has_ship_command(Q62O));
+  114: }
+  115: 
+  116: function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+
+
+--- CALL SITES: Q5S4 (2 shown) ---
+[shipstuff.m line 116]
+  108: function int Q5SJ(obj ship) {
+  109: 	obj Q62O = getObjVar(ship, "myshiptillerman");
+  110: 	if (Q62O == NULL()) {
+  111: 		return(0x00);
+  112: 	}
+  113: 	return(has_ship_command(Q62O));
+  114: }
+  115: 
+→ 116: function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+  117: 	int Q4ID = calculate_relative_plank_direction(ship, Q5M5);
+  118: 	int Q58G = getMultiType(ship);
+  119: 	loc Q4OI;
+  120: 	loc Q4OJ;
+  121: 	int Q5NC = getMultiExtents(Q58G, Q4OI, Q4OJ);
+  122: 	int Q44G = getX(Q4OJ) - getX(Q4OI) + 0x01;
+  123: 	int Q44I = getY(Q4OJ) - getY(Q4OI) + 0x01;
+  124: 	loc Q5CP = getLocation(ship);
+
+[shiptillerman.m line 314]
+  306: 		Q5NC = Q5SP(ship, Q5CK, Q58B);
+  307: 		if (Q5NC == 0x00) {
+  308: 			bark(Q62O, "Ar, we've stopped sir.")Q5FV = get_and_clear_ship_command(Q62O);
+  309: 			clear_queued_ship_command(Q62O);
+  310: 			return(0x00);
+  311: 		} else {
+  312: 			if (Q5NC < 0x00) {
+  313: 				bark(Q62O, "Ar, turbulent water!")save_current_ship_command(Q62O);
+→ 314: 				Q5NC = Q5S4(ship, Q5CK, Q62O);
+  315: 				if (!Q478) {
+  316: 					if (!Q65T) {
+  317: 						Q5FV = get_and_clear_ship_command(Q62O);
+  318: 					} else {
+  319: 						Q65T = 0x00;
+  320: 					}
+  321: 				}
+  322: 				return(0x00);
+
+
+=== SCRIPT: shiptillerman.m ===
+Inherits: shipstuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  shiptillerman.Q62Y  [function (returns void)]
+  shiptillerman.Q62Y:Q62O  [param (obj)]
+  shiptillerman.Q62Y:Q4DW  [param (int)]
+  shiptillerman.Q62Y:Q5G5  [local variable]
+  shiptillerman.Q62Y:Q5FV  [local variable]
+  shiptillerman.Q62Z  [function (returns int)]
+  shiptillerman.Q62Z:Q4ID  [param (int)]
+  shiptillerman.Q62Z:Q5SG  [local variable]
+  shiptillerman.Q62Z:Q4AG  [local variable]
+  shiptillerman.Q62Z:Q5NC  [local variable]
+
+--- FULL SOURCE: shiptillerman.m ---
+inherits shipstuff;
+
+member int Q5BA;
+
+member obj Q55D;
+
+member int Q5ST;
+
+member int Q5SI;
+
+member int Q5SC;
+
+member int Q4V5;
+
+member int Q464;
+
+forward int Q62Q(obj Q62O, int Q4DW, int Q478);
+
+forward void set_global_ship_id(int Q5J7);
+
+forward int get_nav_point_index();
+
+function int can_player_unlock_ship(obj house, obj Q5HY) {
+	if (!hasObjVar(house, "myhousedoors")) {
+		return(0x00);
+	}
+	list doors;
+	getObjListVar(doors, house, "myhousedoors");
+	if (numInList(doors) < 0x01) {
+		return(0x00);
+	}
+	obj house_door_object = doors[0x00];
+	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (has_crystal_var == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int check_ship_plank_deployed(obj ship) {
+	int has_crystal_var = getObjVar(ship, "shiprightplank");
+	if (has_crystal_var == 0x01) {
+		return(0x01);
+	}
+	has_crystal_var = getObjVar(ship, "shipleftplank");
+	if (has_crystal_var == 0x01) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function void clear_queued_ship_command(obj Q62O) {
+	if (hasObjVar(target_object, "shipqueuedcommand")) {
+		removeObjVar(target_object, "shipqueuedcommand");
+	}
+	return;
+}
+
+function int normalize_direction_difference(int Q5B7, int Q5SG) {
+	int has_crystal_var = current_direction - target_direction;
+	if (has_crystal_var > 0x04) {
+		has_crystal_var = has_crystal_var + (0x00 - 0x08);
+	} else {
+		if (has_crystal_var < (0x00 - 0x04)) {
+			has_crystal_var = has_crystal_var + 0x08;
+		}
+	}
+	return(has_crystal_var);
+}
+
+function void initialize_ship_dimensions(obj ship) {
+	int ship_multi_type = getMultiType(ship);
+	loc multi_min_bounds;
+	loc multi_max_bounds;
+	int has_crystal_var = getMultiExtents(ship_multi_type, multi_min_bounds, multi_max_bounds);
+	Q5ST = getX(multi_max_bounds) - getX(multi_min_bounds) + 0x01;
+	Q5SI = getY(multi_max_bounds) - getY(multi_min_bounds) + 0x01;
+	Q5SC = Q5ST;
+	if (Q5SI > Q5SC) {
+		Q5SC = Q5SI;
+	}
+	return;
+}
+
+trigger creation {
+	Q464 = 0x01;
+	Q4V5 = 0x00;
+	obj ship = getMultiSlaveId(this);
+	if (ship == NULL()) {
+		bark(this, "Ar, I have no ship!");
+		return(0x01);
+	}
+	setObjVar(ship, "myshiptillerman", this);
+	set_global_ship_id((0x00 - 0x01));
+	Q55D = NULL();
+	initialize_ship_dimensions(ship);
+	return(0x01);
+}
+
+function int get_and_clear_ship_command(obj Q62O) {
+	if (hasObjVar(target_object, "shipcommand")) {
+		int current_ship_command = getObjVar(target_object, "shipcommand");
+		removeObjVar(target_object, "shipcommand");
+		return(current_ship_command);
+	}
+	return((0x00 - 0x01));
+}
+
+function void save_current_ship_command(obj Q62O) {
+	if (hasObjVar(target_object, "shipcommand")) {
+		setObjVar(target_object, "oldshipcommand", getobjvar_int(target_object, "shipcommand"));
+	}
+	return;
+}
+
+function void Q62Y(obj Q62O, int Q4DW) {
+	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
+		if (hasObjVar(Q62O, "shipcommand")) {
+			int Q5G5 = getObjVar(Q62O, "shipcommand");
+			if (((Q5G5 <= 0x07) || (Q5G5 >= 0x0B)) && (Q5G5 != 0x1B) && (Q5G5 != 0x1C)) {
+				setObjVar(Q62O, "shipqueuedcommand", Q5G5);
+			}
+		}
+	}
+	int Q5FV = get_and_clear_ship_command(Q62O);
+	setObjVar(Q62O, "shipcommand", Q4DW);
+	if (Q4V5 == 0x00) {
+		Q4V5 = 0x01;
+		shortCallback(this, 0x02, 0x31);
+	}
+	return;
+}
+
+trigger serverswitch {
+	if (containedBy(this) != NULL()) {
+		return(0x01);
+	}
+	if (hasObjVar(this, "oldshipcommand")) {
+		int Q4DW = getobjvar_int(this, "oldshipcommand");
+		removeObjVar(this, "oldshipcommand");
+		Q62Y(this, Q4DW);
+	}
+	return(0x01);
+}
+
+function int Q62Z(obj ship, int Q4ID) {
+	int Q5SG = getObjVar(ship, "myshipdir");
+	int Q4AG = 0x00;
+	Q5SG = Q5SG + 0x04;
+	if (Q4ID == 0x01) {
+		Q5SG = Q5SG + 0x01;
+		Q4AG = 0x02;
+	}
+	if (Q4ID == 0x02) {
+		Q5SG = Q5SG - 0x01;
+		Q4AG = 0x06;
+	}
+	if (Q4ID == 0x03) {
+		Q5SG = Q5SG - 0x02;
+		Q4AG = 0x04;
+	}
+	if (Q5SG > 0x03) {
+		Q5SG = Q5SG - 0x04;
+	}
+	if (Q5SG > 0x03) {
+		Q5SG = Q5SG - 0x04;
+	}
+	int Q5NC = rotate_ship_multi(ship, Q5SG, Q4AG);
+	initialize_ship_dimensions(ship);
+	return(Q5NC);
+}
+
+function int Q62R(obj Q62O, int Q5WD) {
+	string Q5N7;
+	string Q63B;
+	obj ship = getMultiSlaveId(Q62O);
+	if (ship == NULL()) {
+		bark(Q62O, "Blimey, I have no ship!");
+		return(0x00);
+	}
+	if ((!isValid(Q55D)) || (!isMap(Q55D))) {
+		bark(Q62O, "I have seen no map, sir.");
+		Q55D = NULL();
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(Q55D), getLocation(Q62O)) > 0x0F) {
+		bark(Q62O, "The map is too far away from me, sir.");
+		Q55D = NULL();
+		return(0x00);
+	}
+	loc Q5B8;
+	if (!getMapPoint(Q5B8, Q55D, Q5BA)) {
+		Q5N7 = "Nav point ";
+		Q63B = Q5BA + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, " is invalid, sir.");
+		bark(Q62O, Q5N7);
+		Q5BA = (0x00 - 0x01);
+		return(0x00);
+	}
+	loc Q5SL = getLocation(ship);
+	if (getDistanceInTiles(Q5SL, Q5B8) <= Q5SC) {
+		if (Q5WD) {
+			Q5N7 = "We have arrived at nav ";
+			Q63B = Q5BA + 0x01;
+			concat(Q5N7, Q63B);
+			concat(Q5N7, ", sir.");
+			bark(Q62O, Q5N7);
+			Q5BA++;
+			int Q5FV = get_and_clear_ship_command(Q62O);
+			return(0x00);
+		}
+		Q5BA++;
+		if (!getMapPoint(Q5B8, Q55D, Q5BA)) {
+			Q5BA = (0x00 - 0x01);
+			bark(Q62O, "The course is completed, sir.");
+			Q5FV = get_and_clear_ship_command(Q62O);
+			return(0x00);
+		}
+		Q5N7 = "Heading to nav point ";
+		Q63B = Q5BA + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, ", sir.");
+		bark(Q62O, Q5N7);
+	}
+	int Q5B7 = getDirectionInternal(Q5SL, Q5B8);
+	int Q5SG = getObjVar(ship, "myshipdir");
+	Q5SG = Q5SG * 0x02;
+	int Q4IA = normalize_direction_difference(Q5B7, Q5SG);
+	int Q4DW = 0x00;
+	if ((Q4IA > 0x01) || (Q4IA < (0x00 - 0x01))) {
+		if (Q4IA < 0x00) {
+			Q4DW = 0x09;
+		} else {
+			Q4DW = 0x08;
+		}
+	} else {
+		if (Q4IA == 0x01) {
+			Q4DW = 0x01;
+		} else {
+			if (Q4IA == (0x00 - 0x01)) {
+				Q4DW = 0x07;
+			} else {
+				Q4DW = 0x00;
+			}
+		}
+	}
+	return(Q62Q(Q62O, Q4DW, 0x01));
+}
+
+function int Q62Q(obj Q62O, int Q4DW, int Q478) {
+	int Q5NC;
+	obj ship = getMultiSlaveId(this);
+	if (ship == NULL()) {
+		int Q5FV = get_and_clear_ship_command(Q62O);
+		bark(this, "Ar, I have no ship!");
+		return(0x00);
+	}
+	if (Q464 == 0x01) {
+		bark(this, "Ar, the anchor is down sir!");
+		return(0x00);
+	}
+	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
+		int Q4ID = Q4DW - 0x07;
+		Q5NC = Q62Z(ship, Q4ID);
+		if (Q5NC > 0x00) {
+			if (!Q478) {
+				bark(Q62O, "Yes, sir.");
+			}
+		} else {
+			if (Q5NC < 0x00) {
+				bark(Q62O, "Arr, the water is too turbulent to turn sir!");
+			} else {
+				bark(Q62O, "Ar, can't turn sir.");
+			}
+			Q5FV = get_and_clear_ship_command(Q62O);
+			return(0x00);
+		}
+		if (!Q478) {
+			Q5FV = get_and_clear_ship_command(Q62O);
+			return(0x00);
+		}
+		return(0x01);
+	}
+	if (((Q4DW >= 0x00) && (Q4DW <= 0x07)) || ((Q4DW >= 0x0B) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
+		int Q58B = 0x01;
+		int Q5CK = 0x00;
+		if ((Q4DW >= 0x00) && (Q4DW <= 0x07)) {
+			Q5CK = Q4DW;
+			if ((Q4DW == 0x00) || (Q4DW == 0x01) || (Q4DW == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((Q4DW >= 0x0B) && (Q4DW <= 0x12)) {
+			Q5CK = Q4DW - 0x0B;
+		}
+		if ((Q4DW >= 0x13) && (Q4DW <= 0x1A)) {
+			Q5CK = Q4DW - 0x13;
+			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((Q4DW >= 0x1D) && (Q4DW <= 0x24)) {
+			Q5CK = Q4DW - 0x1D;
+		}
+		Q5NC = Q5SP(ship, Q5CK, Q58B);
+		if (Q5NC == 0x00) {
+			bark(Q62O, "Ar, we've stopped sir.")Q5FV = get_and_clear_ship_command(Q62O);
+			clear_queued_ship_command(Q62O);
+			return(0x00);
+		} else {
+			if (Q5NC < 0x00) {
+				bark(Q62O, "Ar, turbulent water!")save_current_ship_command(Q62O);
+				Q5NC = Q5S4(ship, Q5CK, Q62O);
+				if (!Q478) {
+					if (!Q65T) {
+						Q5FV = get_and_clear_ship_command(Q62O);
+					} else {
+						Q65T = 0x00;
+					}
+				}
+				return(0x00);
+			} else {
+				if (((Q4DW >= 0x13) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
+					if (!Q478) {
+						Q5FV = get_and_clear_ship_command(Q62O);
+					}
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (Q4DW == 0x1B) {
+		return(Q62R(Q62O, 0x00));
+	}
+	if (Q4DW == 0x1C) {
+		return(Q62R(Q62O, 0x01));
+	}
+	if (Q4DW >= 0x25) {
+		bark(this, "Ar, I don't know how to do that, sir.");
+		Q5FV = get_and_clear_ship_command(Q62O);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+trigger callback(0x31) {
+	Q4V5 = 0x00;
+	if (containedBy(this) != NULL()) {
+		return(0x01);
+	}
+	if (hasObjVar(this, "shipcommand")) {
+		int Q4DW = getObjVar(this, "shipcommand");
+		if (Q62Q(this, Q4DW, 0x00)) {
+			shortCallback(this, 0x02, 0x31);
+			Q4V5 = 0x01;
+			return(0x01);
+		}
+		if (hasObjVar(this, "shipqueuedcommand")) {
+			int Q5CK = getObjVar(this, "shipqueuedcommand");
+			removeObjVar(this, "shipqueuedcommand");
+			Q62Y(this, Q5CK);
+		}
+	}
+	return(0x01);
+}
+
+trigger speech("*") {
+	if (containedBy(this) != NULL()) {
+		return(0x01);
+	}
+	obj Q5AK = getMultiSlaveId(this);
+	if (isDead(speaker) && (!isManifesting(speaker))) {
+		return(0x01);
+	}
+	if (!isOnMulti(speaker, Q5AK)) {
+		return(0x01);
+	}
+	if ((!can_player_unlock_ship(Q5AK, speaker)) && (!isEditing(speaker))) {
+		obj Q4DK = getClosestVisibleOnlinePlayer(getLocation(this), 0x0F);
+		if ((Q4DK == NULL()) || ((Q4DK != speaker))) {
+			return(0x01);
+		}
+		list Q5J1;
+		getPlayersOnMulti(Q5J1, Q5AK);
+		int Q5EW = numInList(Q5J1);
+		int Q5J3;
+		for (Q5J3 = 0x00; Q5J3 < Q5EW; Q5J3++) {
+			obj Q5J2 = Q5J1[Q5J3];
+			if (can_player_unlock_ship(Q5AK, Q5J2)) {
+				return(0x01);
+			}
+		}
+	}
+	list args;
+	split(args, arg);
+	string Q5N7;
+	string Q44J;
+	string Q44K;
+	string Q44L;
+	int num = numInList(args);
+	if (num > 0x02) {
+		Q44J = args[0x00];
+		Q44K = args[0x01];
+		if ((Q44J == "set") && (Q44K == "name")) {
+			string Q5B6;
+			string Q4G2;
+			for (int Q4EJ = 0x02; Q4EJ < num; Q4EJ++) {
+				if (Q4EJ != 0x02) {
+					concat(Q5B6, " ");
+				}
+				Q4G2 = args[Q4EJ];
+				concat(Q5B6, Q4G2);
+			}
+			Q5N7 = "This ship is now called the ";
+			concat(Q5N7, Q5B6);
+			concat(Q5N7, ".");
+			set_custom_multi_name(Q5AK, Q5B6);
+			barkTo(this, speaker, Q5N7);
+			return(0x01);
+		}
+	}
+	if (num == 0x01) {
+		Q44J = args[0x00];
+		if (Q44J == "name") {
+			if (has_custom_multi_name(Q5AK)) {
+				Q5N7 = "This is the ";
+				concat(Q5N7, Q58N(Q5AK));
+				concat(Q5N7, ".");
+				bark(this, Q5N7);
+			} else {
+				bark(this, "Ar, this ship has no name.");
+			}
+			return(0x01);
+		}
+		if (Q44J == "forward") {
+			Q62Y(this, 0x00);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if ((Q44J == "backwards") || (Q44J == "backward") || (Q44J == "back")) {
+			Q62Y(this, 0x04);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "left") {
+			Q62Y(this, 0x06);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "right") {
+			Q62Y(this, 0x02);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "stop") {
+			int Q5FV = get_and_clear_ship_command(this);
+			bark(this, "Yes, sir.");
+			return(0x01);
+		}
+		if (Q44J == "starboard") {
+			Q62Y(this, 0x08);
+			return(0x01);
+		}
+		if (Q44J == "port") {
+			Q62Y(this, 0x09);
+			return(0x01);
+		}
+		if (Q44J == "nav") {
+			int Q5B9 = get_nav_point_index();
+			string Q5AI;
+			if (Q5B9 < 0x00) {
+				concat(Q5AI, "I have no current nav point.");
+			} else {
+				concat(Q5AI, "My current destination navpoint is nav ");
+				Q5AI = Q5AI + (Q5B9 + 0x01);
+				concat(Q5AI, ".");
+			}
+			bark(this, Q5AI);
+			return(0x01);
+		}
+		if (Q44J == "start") {
+			set_global_ship_id(0x00);
+			Q62Y(this, 0x1B);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "continue") {
+			Q62Y(this, 0x1B);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		return(0x01);
+	}
+	if (num == 0x02) {
+		Q44J = args[0x00];
+		Q44K = args[0x01];
+		if ((Q44J == "remove") && (Q44K == "name")) {
+			if (has_custom_multi_name(Q5AK)) {
+				remove_custom_multi_name(Q5AK);
+				bark(this, "This ship now has no name.");
+			} else {
+				bark(this, "This ship has no name.");
+			}
+			return(0x01);
+		}
+		if ((Q44J == "unfurl") && (Q44K == "sail")) {
+			Q62Y(this, 0x00);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if ((Q44J == "furl") && (Q44K == "sail")) {
+			Q5FV = get_and_clear_ship_command(this);
+			if (Q5FV >= 0x00) {
+				bark(this, "Yes sir.");
+			} else {
+				bark(this, "Er, the ship is not moving sir.");
+			}
+			return(0x01);
+		}
+		if (((Q44J == "drop") && (Q44K == "anchor")) || ((Q44J == "lower") && (Q44K == "anchor"))) {
+			if (Q464 != 0x01) {
+				Q464 = 0x01;
+				bark(this, "Ar, anchor dropped sir.");
+				Q5FV = get_and_clear_ship_command(this);
+			} else {
+				bark(this, "Ar, the anchor was already dropped sir.");
+			}
+			return(0x01);
+		}
+		if (((Q44J == "raise") && (Q44K == "anchor")) || ((Q44J == "lift") && (Q44K == "anchor")) || ((Q44J == "hoist") && (Q44K == "anchor"))) {
+			if (Q464 != 0x00) {
+				Q464 = 0x00;
+				bark(this, "Ar, anchor raised sir.");
+			} else {
+				bark(this, "Ar, the anchor has not been dropped sir.");
+			}
+			return(0x01);
+		}
+		if ((Q44J == "forward") && (Q44K == "left")) {
+			Q62Y(this, 0x07);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if ((Q44J == "forward") && (Q44K == "right")) {
+			Q62Y(this, 0x01);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (((Q44J == "backward") && (Q44K == "left")) || ((Q44J == "backwards") && (Q44K == "left")) || ((Q44J == "back") && (Q44K == "left"))) {
+			Q62Y(this, 0x05);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (((Q44J == "backward") && (Q44K == "right")) || ((Q44J == "backwards") && (Q44K == "right")) || ((Q44J == "back") && (Q44K == "right"))) {
+			Q62Y(this, 0x03);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if ((Q44J == "turn") && (Q44K == "right")) {
+			Q62Y(this, 0x08);
+			return(0x01);
+		}
+		if ((Q44J == "turn") && (Q44K == "left")) {
+			Q62Y(this, 0x09);
+			return(0x01);
+		}
+		if ((Q44J == "turn") && (Q44K == "around")) {
+			Q62Y(this, 0x0A);
+			return(0x01);
+		}
+		if ((Q44J == "come") && (Q44K == "about")) {
+			Q62Y(this, 0x0A);
+			return(0x01);
+		}
+		if ((Q44J == "drift") && (Q44K == "left")) {
+			Q62Y(this, 0x06);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if ((Q44J == "drift") && (Q44K == "right")) {
+			Q62Y(this, 0x02);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "slow") {
+			if (Q44K == "left") {
+				Q62Y(this, 0x11);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44K == "right") {
+				Q62Y(this, 0x0D);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44K == "forward") {
+				Q62Y(this, 0x0B);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+				Q62Y(this, 0x0F);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+		}
+		if (Q44J == "one") {
+			if (Q44K == "left") {
+				Q62Y(this, 0x23);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44K == "right") {
+				Q62Y(this, 0x1F);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44K == "forward") {
+				Q62Y(this, 0x1D);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+				Q62Y(this, 0x21);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+		}
+		if (Q44K == "one") {
+			if (Q44J == "left") {
+				Q62Y(this, 0x23);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44J == "right") {
+				Q62Y(this, 0x1F);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if (Q44J == "forward") {
+				Q62Y(this, 0x1D);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+			if ((Q44J == "back") || (Q44J == "backward") || (Q44J == "backwards")) {
+				Q62Y(this, 0x21);
+				bark(this, "Aye aye sir.");
+				return(0x01);
+			}
+		}
+		if (Q44J == "goto") {
+			set_global_ship_id(strtoi(Q44K) - 0x01);
+			Q62Y(this, 0x1B);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		if (Q44J == "single") {
+			set_global_ship_id(strtoi(Q44K) - 0x01);
+			Q62Y(this, 0x1C);
+			bark(this, "Aye aye sir.");
+			return(0x01);
+		}
+		return(0x01);
+	}
+	if (num == 0x03) {
+		Q44J = args[0x00];
+		Q44K = args[0x01];
+		Q44L = args[0x02];
+		if (Q44J == "slow") {
+			if (Q44K == "forward") {
+				if (Q44L == "left") {
+					Q62Y(this, 0x12);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44L == "right") {
+					Q62Y(this, 0x0C);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+				if (Q44L == "left") {
+					Q62Y(this, 0x10);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44L == "right") {
+					Q62Y(this, 0x0E);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+		}
+		if (Q44J == "one") {
+			if (Q44K == "forward") {
+				if (Q44L == "left") {
+					Q62Y(this, 0x24);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44L == "right") {
+					Q62Y(this, 0x1E);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+				if (Q44L == "left") {
+					Q62Y(this, 0x22);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44L == "right") {
+					Q62Y(this, 0x20);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+		}
+		if (Q44L == "one") {
+			if (Q44J == "forward") {
+				if (Q44K == "left") {
+					Q62Y(this, 0x24);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44K == "right") {
+					Q62Y(this, 0x1E);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+			if ((Q44J == "back") || (Q44J == "backward") || (Q44J == "backwards")) {
+				if (Q44K == "left") {
+					Q62Y(this, 0x22);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+				if (Q44K == "right") {
+					Q62Y(this, 0x20);
+					bark(this, "Aye aye sir.");
+					return(0x01);
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+
+trigger give {
+	int Q5NC;
+	if (isMap(givenobj)) {
+		if (!isValidMap(givenobj)) {
+			bark(this, "Ar, that is not a map, tis but a blank piece of paper!");
+		} else {
+			loc Q5AH;
+			if (!getMapPoint(Q5AH, givenobj, 0x00)) {
+				bark(this, "Arrrr, this map has no course on it!");
+			} else {
+				bark(this, "A map!");
+				Q55D = givenobj;
+			}
+		}
+	} else {
+		bark(this, "Rrrrr, I don't want that!  Show me a map!");
+	}
+	return(0x00);
+}
+
+function void set_global_ship_id(int Q5J7) {
+	Q5BA = ship_id;
+	return;
+}
+
+function int get_nav_point_index() {
+	return(Q5BA);
+}
+
+trigger objectloaded {
+	if (containedBy(this) == NULL()) {
+		int Q5FV = get_and_clear_ship_command(this);
+	}
+	return(0x01);
+}
+
+trigger lookedat {
+	obj Q5AK = getMultiSlaveId(this);
+	if (has_custom_multi_name(Q5AK)) {
+		string Q5CQ = "the tillerman of the ";
+		concat(Q5CQ, Q58N(Q5AK));
+		barkTo(this, looker, Q5CQ);
+		Q58J(this, looker, "ship");
+		return(0x00);
+	}
+	Q58J(this, looker, "ship");
+	return(0x01);
+}
+
+trigger use {
+	obj Q5AK = getMultiSlaveId(this);
+	if (Q4X6(Q5AK, user)) {
+		systemMessage(user, "What dost thou wish to name thy ship?");
+		textEntry(this, user, 0x18, 0x00, "");
+	} else {
+		string Q4R5;
+		int num = random(0x00, 0x0F);
+		switch(num) {
+		case 0x00
+		case 0x01
+		case 0x02
+			Q4R5 = "Arr, don't do that!";
+			break;
+		case 0x03
+		case 0x04
+		case 0x05
+			Q4R5 = "Arr, leave me alone!";
+			break;
+		case 0x06
+		case 0x07
+		case 0x08
+			Q4R5 = "Arr, watch what thou'rt doing, matey!";
+			break;
+		case 0x09
+		case 0x0A
+			Q4R5 = "Arr!  Do that again and I'll throw ye overboard!";
+			break;
+		case 0x0B
+		case 0x0C
+		case 0x0D
+		case 0x0E
+		case 0x0F
+			default
+			Q4R5 = "Arr!  Only the owner of the ship may change its name!";
+			break;
+		}
+		bark(this, Q4R5);
+	}
+	return(0x00);
+}
+
+trigger textentry(0x18) {
+	if (button == 0x00) {
+		return(0x00);
+	}
+	obj Q5AK = getMultiSlaveId(this);
+	if (Q4X6(Q5AK, sender)) {
+		if (text == "") {
+			if (has_custom_multi_name(Q5AK)) {
+				remove_custom_multi_name(Q5AK);
+				barkTo(this, sender, "This ship now has no name.");
+			}
+		} else {
+			string Q5N7 = "This ship is now called the ";
+			concat(Q5N7, text);
+			concat(Q5N7, ".");
+			barkTo(this, sender, Q5N7);
+			set_custom_multi_name(Q5AK, text);
+		}
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q62Y (5 shown) ---
+[shiptillerman.m line 116]
+  108: 
+  109: function void save_current_ship_command(obj Q62O) {
+  110: 	if (hasObjVar(target_object, "shipcommand")) {
+  111: 		setObjVar(target_object, "oldshipcommand", getobjvar_int(target_object, "shipcommand"));
+  112: 	}
+  113: 	return;
+  114: }
+  115: 
+→ 116: function void Q62Y(obj Q62O, int Q4DW) {
+  117: 	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
+  118: 		if (hasObjVar(Q62O, "shipcommand")) {
+  119: 			int Q5G5 = getObjVar(Q62O, "shipcommand");
+  120: 			if (((Q5G5 <= 0x07) || (Q5G5 >= 0x0B)) && (Q5G5 != 0x1B) && (Q5G5 != 0x1C)) {
+  121: 				setObjVar(Q62O, "shipqueuedcommand", Q5G5);
+  122: 			}
+  123: 		}
+  124: 	}
+
+[shiptillerman.m line 141]
+  133: 
+  134: trigger serverswitch {
+  135: 	if (containedBy(this) != NULL()) {
+  136: 		return(0x01);
+  137: 	}
+  138: 	if (hasObjVar(this, "oldshipcommand")) {
+  139: 		int Q4DW = getobjvar_int(this, "oldshipcommand");
+  140: 		removeObjVar(this, "oldshipcommand");
+→ 141: 		Q62Y(this, Q4DW);
+  142: 	}
+  143: 	return(0x01);
+  144: }
+  145: 
+  146: function int Q62Z(obj ship, int Q4ID) {
+  147: 	int Q5SG = getObjVar(ship, "myshipdir");
+  148: 	int Q4AG = 0x00;
+  149: 	Q5SG = Q5SG + 0x04;
+
+[shiptillerman.m line 362]
+  354: 		if (Q62Q(this, Q4DW, 0x00)) {
+  355: 			shortCallback(this, 0x02, 0x31);
+  356: 			Q4V5 = 0x01;
+  357: 			return(0x01);
+  358: 		}
+  359: 		if (hasObjVar(this, "shipqueuedcommand")) {
+  360: 			int Q5CK = getObjVar(this, "shipqueuedcommand");
+  361: 			removeObjVar(this, "shipqueuedcommand");
+→ 362: 			Q62Y(this, Q5CK);
+  363: 		}
+  364: 	}
+  365: 	return(0x01);
+  366: }
+  367: 
+  368: trigger speech("*") {
+  369: 	if (containedBy(this) != NULL()) {
+  370: 		return(0x01);
+
+[shiptillerman.m line 437]
+  429: 				concat(Q5N7, ".");
+  430: 				bark(this, Q5N7);
+  431: 			} else {
+  432: 				bark(this, "Ar, this ship has no name.");
+  433: 			}
+  434: 			return(0x01);
+  435: 		}
+  436: 		if (Q44J == "forward") {
+→ 437: 			Q62Y(this, 0x00);
+  438: 			bark(this, "Aye aye sir.");
+  439: 			return(0x01);
+  440: 		}
+  441: 		if ((Q44J == "backwards") || (Q44J == "backward") || (Q44J == "back")) {
+  442: 			Q62Y(this, 0x04);
+  443: 			bark(this, "Aye aye sir.");
+  444: 			return(0x01);
+  445: 		}
+
+[shiptillerman.m line 442]
+  434: 			return(0x01);
+  435: 		}
+  436: 		if (Q44J == "forward") {
+  437: 			Q62Y(this, 0x00);
+  438: 			bark(this, "Aye aye sir.");
+  439: 			return(0x01);
+  440: 		}
+  441: 		if ((Q44J == "backwards") || (Q44J == "backward") || (Q44J == "back")) {
+→ 442: 			Q62Y(this, 0x04);
+  443: 			bark(this, "Aye aye sir.");
+  444: 			return(0x01);
+  445: 		}
+  446: 		if (Q44J == "left") {
+  447: 			Q62Y(this, 0x06);
+  448: 			bark(this, "Aye aye sir.");
+  449: 			return(0x01);
+  450: 		}
+
+
+--- CALL SITES: Q62Z (2 shown) ---
+[shiptillerman.m line 146]
+  138: 	if (hasObjVar(this, "oldshipcommand")) {
+  139: 		int Q4DW = getobjvar_int(this, "oldshipcommand");
+  140: 		removeObjVar(this, "oldshipcommand");
+  141: 		Q62Y(this, Q4DW);
+  142: 	}
+  143: 	return(0x01);
+  144: }
+  145: 
+→ 146: function int Q62Z(obj ship, int Q4ID) {
+  147: 	int Q5SG = getObjVar(ship, "myshipdir");
+  148: 	int Q4AG = 0x00;
+  149: 	Q5SG = Q5SG + 0x04;
+  150: 	if (Q4ID == 0x01) {
+  151: 		Q5SG = Q5SG + 0x01;
+  152: 		Q4AG = 0x02;
+  153: 	}
+  154: 	if (Q4ID == 0x02) {
+
+[shiptillerman.m line 265]
+  257: 		return(0x00);
+  258: 	}
+  259: 	if (Q464 == 0x01) {
+  260: 		bark(this, "Ar, the anchor is down sir!");
+  261: 		return(0x00);
+  262: 	}
+  263: 	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
+  264: 		int Q4ID = Q4DW - 0x07;
+→ 265: 		Q5NC = Q62Z(ship, Q4ID);
+  266: 		if (Q5NC > 0x00) {
+  267: 			if (!Q478) {
+  268: 				bark(Q62O, "Yes, sir.");
+  269: 			}
+  270: 		} else {
+  271: 			if (Q5NC < 0x00) {
+  272: 				bark(Q62O, "Arr, the water is too turbulent to turn sir!");
+  273: 			} else {
+
+
+=== SCRIPT: shrine.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  shrine.Q447  [function (returns int)]
+  shrine.Q447:Q5XG  [param (int)]
+  shrine.Q447:Q61U  [local variable]
+  shrine.Q447:Q62G  [local variable]
+  shrine.Q447:Q5YL  [local variable]
+  shrine.Q447:Q5YP  [local variable]
+  shrine.Q447:Q4HE  [local variable]
+  shrine.Q447:Q5WL  [local variable]
+  shrine.Q447:Q5N1  [local variable]
+
+--- FULL SOURCE: shrine.m ---
+inherits spelskil;
+
+member int Q5T1;
+
+function int Q447(obj target, int Q5XG) {
+	loc Q61U = getLocation(this);
+	int Q62G = getZ(Q61U);
+	loc Q5YL = getLocation(target);
+	int Q5YP = getZ(Q5YL);
+	int Q4HE = Q62G - Q5YP;
+	string Q5WL = Q4HE;
+	if ((Q4HE > 0x0A) || (Q4HE < (0x00 - 0x0A))) {
+		return(0x00);
+	}
+	if (isDead(target)) {
+		if (findGoodZ(Q5YL, getZ(Q5YL), getZ(Q5YL), getHeight(target), 0x01) == (0x00 - 0x80)) {
+			return(0x00);
+		}
+		if (!Q5XG) {
+			if (!getCompileFlag(0x01)) {
+				if (getNotorietyLevel(target) < (0x00 - 0x02)) {
+					bark(this, "Thy deeds are those of a scoundrel; thou shalt not be resurrected here.");
+					return(0x00);
+				}
+			} else {
+				if (isMurderer(target)) {
+					bark(this, "Thy deeds are those of a scoundrel; thou shalt not be resurrected here.");
+					return(0x00);
+				}
+			}
+		}
+		string Q5N1;
+		if (Q5XG) {
+			Q5N1 = "It is possible for you to be resurrected here at the Chaos Shrine. Do you wish to try?";
+		} else {
+			Q5N1 = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
+		}
+		setup_resurrection(this, target, 0x01, Q5N1)return(0x01);
+	}
+	return(0x00);
+}
+
+trigger enterrange(0x01) {
+	int Q527 = Q447(target, Q5T1);
+	return(!Q527);
+}
+
+trigger use {
+	if (hasScript(user, "poisoned")) {
+		cure_poison_effect(user);
+		barkTo(this, user, "Thy poison has been cured.");
+	}
+	return(0x00);
+	if (isDead(user)) {
+		int Q528 = Q447(user, Q5T1);
+		return(0x00);
+	}
+	int Q5DG;
+	if (!getCompileFlag(0x01)) {
+		if (Q5T1) {
+			if (getNotoriety(user) < 0x00) {
+				Q5DG = 0x01;
+				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
+			}
+		} else {
+			if (getNotoriety(user) >= 0x00) {
+				Q5DG = 0x01;
+				barkTo(this, user, "Strive to continue on the path of benevolence.");
+			}
+		}
+	} else {
+		if (Q5T1) {
+			if (getKarmaLevel(user) < 0x00) {
+				Q5DG = 0x01;
+				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
+			}
+		} else {
+			if (getKarmaLevel(user) >= 0x00) {
+				Q5DG = 0x01;
+				barkTo(this, user, "Strive to continue on the path of benevolence.");
+			}
+		}
+	}
+	if (Q5DG) {
+		doMobAnimation(user, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
+		restoreHP(user);
+	} else {
+		if (Q5T1) {
+			int Q4FG = getCurHP(user);
+			barkTo(this, user, "The weak deserve their fate.");
+			doMobAnimation(user, 0x374A, 0x0A, 0x0F, 0x00, 0x00);
+			setCurHP(user, Q4FG / 0x02 + 0x01);
+		} else {
+			int Q562 = getMaxHP(user);
+			int Q4WA = getHPLevel(user);
+			if (Q4WA < 0x32) {
+				setCurHP(user, Q562 / 0x02);
+				doMobAnimation(user, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
+				barkTo(this, user, "Do more to help others.");
+			} else {
+				barkTo(this, user, "I can not help thee.");
+			}
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q447 (3 shown) ---
+[shrine.m line 5]
+    1: inherits spelskil;
+    2: 
+    3: member int Q5T1;
+    4: 
+→   5: function int Q447(obj target, int Q5XG) {
+    6: 	loc Q61U = getLocation(this);
+    7: 	int Q62G = getZ(Q61U);
+    8: 	loc Q5YL = getLocation(target);
+    9: 	int Q5YP = getZ(Q5YL);
+   10: 	int Q4HE = Q62G - Q5YP;
+   11: 	string Q5WL = Q4HE;
+   12: 	if ((Q4HE > 0x0A) || (Q4HE < (0x00 - 0x0A))) {
+   13: 		return(0x00);
+
+[shrine.m line 44]
+   36: 			Q5N1 = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
+   37: 		}
+   38: 		setup_resurrection(this, target, 0x01, Q5N1)return(0x01);
+   39: 	}
+   40: 	return(0x00);
+   41: }
+   42: 
+   43: trigger enterrange(0x01) {
+→  44: 	int Q527 = Q447(target, Q5T1);
+   45: 	return(!Q527);
+   46: }
+   47: 
+   48: trigger use {
+   49: 	if (hasScript(user, "poisoned")) {
+   50: 		cure_poison_effect(user);
+   51: 		barkTo(this, user, "Thy poison has been cured.");
+   52: 	}
+
+[shrine.m line 55]
+   47: 
+   48: trigger use {
+   49: 	if (hasScript(user, "poisoned")) {
+   50: 		cure_poison_effect(user);
+   51: 		barkTo(this, user, "Thy poison has been cured.");
+   52: 	}
+   53: 	return(0x00);
+   54: 	if (isDead(user)) {
+→  55: 		int Q528 = Q447(user, Q5T1);
+   56: 		return(0x00);
+   57: 	}
+   58: 	int Q5DG;
+   59: 	if (!getCompileFlag(0x01)) {
+   60: 		if (Q5T1) {
+   61: 			if (getNotoriety(user) < 0x00) {
+   62: 				Q5DG = 0x01;
+   63: 				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
+

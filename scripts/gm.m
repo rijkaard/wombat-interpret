@@ -84,7 +84,7 @@ trigger pathnotfound(0x06) {
 		return(0x00);
 	}
 	loc place = getObjVar(this, "myGuildLocation");
-	int given_item = teleport(this, place);
+	int Q4Q1 = teleport(this, place);
 	return(0x00);
 }
 
@@ -93,7 +93,7 @@ trigger speech("*") {
 	list args;
 	int Q608;
 	string Q58D;
-	if (!Q4J8(this, speaker, arg)) {
+	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
 	split(args, arg);
@@ -142,15 +142,15 @@ trigger give {
 			return(0x01);
 		}
 		int value;
-		int given_item;
-		given_item = getResource(value, givenobj, "gold", 0x03, 0x02);
-		if (!given_item) {
+		int Q4Q1;
+		Q4Q1 = getResource(value, givenobj, "gold", 0x03, 0x02);
+		if (!Q4Q1) {
 			return(0x01);
 		}
 		if (value != 0x01F4) {
 			return(0x01);
 		}
-		given_item = putObjContainer(givenobj, this);
+		Q4Q1 = putObjContainer(givenobj, this);
 		deleteObject(givenobj);
 		string Q58D = "Welcome to the " + guildName + "!";
 		Q608 = getObjVar(this, "guildMember");

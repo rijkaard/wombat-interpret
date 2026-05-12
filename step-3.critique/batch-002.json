@@ -1,0 +1,72 @@
+[
+  {
+    "script": "bounty.m",
+    "commentary": "",
+    "renames": {
+      "bounty.Q4BG": { "verdict": "accept" },
+      "bounty.Q4BG:Q51M": { "verdict": "accept" },
+      "bounty.Q4BG:Q67R": { "verdict": "accept" },
+      "bounty.Q4BG:Q52F": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountyinfo.m",
+    "commentary": "",
+    "renames": {
+      "bountyinfo.Q5QV": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "build.m",
+    "commentary": "All function and local names are accurate; the directional tile locals in Q4MO and Q4JN are consistent with how the sample location is walked around the compass.",
+    "renames": {
+      "build.Q4MO": { "verdict": "accept" },
+      "build.Q4M6": { "verdict": "accept" },
+      "build.Q4JN": { "verdict": "accept" },
+      "build.Q4MO:Q66J": { "verdict": "accept" },
+      "build.Q4MO:Q66I": { "verdict": "accept" },
+      "build.Q4MO:Q66K": { "verdict": "accept" },
+      "build.Q4MO:Q546": { "verdict": "accept" },
+      "build.Q4MO:Q547": { "verdict": "accept" },
+      "build.Q4MO:Q4AU": { "verdict": "accept" },
+      "build.Q4MO:Q5DL": { "verdict": "accept" },
+      "build.Q4MO:Q62L": { "verdict": "accept" },
+      "build.Q4M6:Q63M": { "verdict": "accept" },
+      "build.Q4M6:Q52M": { "verdict": "accept" },
+      "build.Q4M6:Q5NS": { "verdict": "accept" },
+      "build.Q4M6:Q48W": { "verdict": "accept" },
+      "build.Q4M6:Q52P": { "verdict": "accept" },
+      "build.Q4M6:Q5NU": { "verdict": "accept" },
+      "build.Q4M6:Q48X": { "verdict": "accept" },
+      "build.Q4JN:Q66J": { "verdict": "accept" },
+      "build.Q4JN:Q66I": { "verdict": "accept" },
+      "build.Q4JN:Q66K": { "verdict": "accept" },
+      "build.Q4JN:Q546": { "verdict": "accept" },
+      "build.Q4JN:Q547": { "verdict": "accept" },
+      "build.Q4JN:Q4AU": { "verdict": "accept" },
+      "build.Q4JN:Q5DL": { "verdict": "accept" },
+      "build.Q4JN:Q4FA": { "verdict": "accept" },
+      "build.Q4JN:Q62L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "comcrystal.m",
+    "commentary": "Q41H's proposed name 'update_value' is too generic — the function specifically updates the 'mybasevalue' objvar (the sell/trade value) derived from charge count.",
+    "renames": {
+      "comcrystal.Q41H": {
+        "verdict": "suggest",
+        "suggestion": "update_base_value",
+        "reason": "The function updates the 'mybasevalue' objvar from current charges, not a generic value; the extra word removes ambiguity with other value-related operations on the crystal."
+      },
+      "comcrystal.Q5R8": { "verdict": "accept" },
+      "comcrystal.Q4BE": { "verdict": "accept" },
+      "comcrystal.Q4S3": { "verdict": "accept" },
+      "comcrystal.Q41H:Q4XN": { "verdict": "accept" },
+      "comcrystal.Q41H:Q4AX": { "verdict": "accept" },
+      "comcrystal.Q41H:Q5BE": { "verdict": "accept" },
+      "comcrystal.Q4BE:Q4XN": { "verdict": "accept" },
+      "comcrystal.Q4S3:Q4AX": { "verdict": "accept" },
+      "comcrystal.Q4S3:Q5EU": { "verdict": "accept" }
+    }
+  }
+]

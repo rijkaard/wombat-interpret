@@ -9,9 +9,9 @@ function int Q4MD(obj user, obj usedon) {
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(Q4VS, there));
 		if (hasObjVar(this, "magicItemModifier")) {
-			int magic_modifier = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * magic_modifier;
-			Q5WQ = magic_modifier;
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
+			Q5WQ = Q52W;
 		} else {
 			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05 + 0x01;
 			Q5WQ = getSkillLevel(user, 0x19) / 0x0A + 0x01;

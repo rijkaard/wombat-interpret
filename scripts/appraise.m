@@ -17,7 +17,7 @@ trigger message("useSkill") {
 }
 
 trigger oortargetobj {
-	string bark_message;
+	string Q496;
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -45,22 +45,22 @@ trigger oortargetobj {
 			name = get_item_description(usedon);
 		}
 	}
-	bark_message = "It appears to be " + name + ". ";
+	Q496 = "It appears to be " + name + ". ";
 	if (!skillTest(user, 0x03)) {
-		concat(bark_message, "You have no idea how much it might be worth.");
-		barkTo(user, user, bark_message);
+		concat(Q496, "You have no idea how much it might be worth.");
+		barkTo(user, user, Q496);
 		return(0x00);
 	}
 	int Q4EF = getValue(usedon) * Q5TF / 0x64);
-	concat(bark_message, "You guess the value of that item at ");
+	concat(Q496, "You guess the value of that item at ");
 	string Q497 = Q4EF;
-	concat(bark_message, Q497);
-	concat(bark_message, " gold coin");
+	concat(Q496, Q497);
+	concat(Q496, " gold coin");
 	if (Q4EF > 0x01) {
-		concat(bark_message, "s.");
+		concat(Q496, "s.");
 	} else {
-		concat(bark_message, ".");
+		concat(Q496, ".");
 	}
-	barkTo(user, user, bark_message);
+	barkTo(user, user, Q496);
 	return(0x00);
 }

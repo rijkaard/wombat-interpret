@@ -16,7 +16,7 @@ trigger creation {
 trigger use {
 	Q66W = user;
 	int Q62A = getObjType(this);
-	int given_item;
+	int Q4Q1;
 	loc Q61U = getLocation(this);
 	loc Q54X = Q61U;
 	obj Q54Y;
@@ -52,7 +52,7 @@ trigger use {
 	default
 		break;
 	}
-	given_item = getResource(Q4PW, Q54Y, "flour", 0x03, 0x02);
+	Q4Q1 = getResource(Q4PW, Q54Y, "flour", 0x03, 0x02);
 	if (Q4PW > 0x13) {
 		Q54Z = getObjType(Q54Y);
 		loc Q5BZ = Q54X;
@@ -209,8 +209,8 @@ trigger targetobj {
 		break;
 	}
 	int Q4PX;
-	int given_item;
-	given_item = getResource(Q4PX, this, "flour", 0x03, 0x02);
+	int Q4Q1;
+	Q4Q1 = getResource(Q4PX, this, "flour", 0x03, 0x02);
 	if (Q4PX == 0x00) {
 		deleteObject(this);
 	}

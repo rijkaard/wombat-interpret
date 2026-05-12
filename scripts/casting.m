@@ -30,7 +30,7 @@ trigger callback(0x82) {
 }
 
 trigger washit {
-	int Q4IB = (Q42S(Q5UY) - 0x01) * 0x03E8 / 0x07;
+	int Q4IB = (get_spell_circle(Q5UY) - 0x01) * 0x03E8 / 0x07;
 	Q4IB = Q4IB + damamt * 0x14;
 	int Q5NC = getSkillSuccessChance(this, 0x19, Q4IB, 0x28) - random(0x00, 0x03E7);
 	if (Q5NC <= 0x00) {

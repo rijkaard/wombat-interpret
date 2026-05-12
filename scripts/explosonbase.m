@@ -6,24 +6,24 @@ member obj Q57L;
 
 member obj Q57M;
 
-function int Q4JR(obj user, obj usedon, int Q5NM) {
-	int Q5NC = 0x00;
+function int apply_explosion(obj user, obj usedon, int Q5NM) {
+	int success = 0x00;
 	if (is_valid_spell_target(usedon)) {
-		Q5NC = 0x01;
+		success = 0x01;
 		int damage;
-		loc Q4VS = getLocation(user);
+		loc caster_loc = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(Q4VS, there));
+		faceHere(user, getDirectionInternal(caster_loc, there));
 		doMobAnimation(usedon, 0x36BD, 0x14, 0x0A, 0x00, 0x00);
 		sfx(there, 0x0207, 0x00);
 		Q57M = usedon;
 		Q57L = user;
 		callback(this, 0x03, 0x19);
-		Q5NQ = Q5NM;
-		handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
+		Q5NQ = reflected;
+		handle_pvp_crime_report(user, usedon, 0x02, reflected);
 	}
-	trigger_mana_drain_if_enabled(this, Q5NC);
-	return(Q5NC);
+	trigger_mana_drain_if_enabled(this, success);
+	return(success);
 }
 
 trigger callback(0x19) {

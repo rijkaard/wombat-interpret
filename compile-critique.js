@@ -41,7 +41,7 @@ const critiqueMap = {}; // key → { verdict, suggestion?, reason? }
 const commentaries = []; // [ { script, commentary } ] — for reporting
 
 const critiqueFiles = fs.readdirSync(critiqueDir)
-  .filter(f => f.endsWith('.critique'))
+  .filter(f => (f.endsWith('.critique') || (f.endsWith('.json') && f !== 'batches.json' && f !== 'diff.json')))
   .map(f => path.join(critiqueDir, f));
 
 let nFiles = 0, nScripts = 0;

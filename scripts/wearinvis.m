@@ -7,13 +7,13 @@ trigger creation {
 
 trigger callback(0x2F) {
 	int Q54U;
-	int given_item = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
 	int charges = Q54U / 0x03;
 	setObjVar(this, "charges", charges);
 	return(0x01);
 }
 
-function int consume_charge_and_return_remaining() {
+function int consume_charge() {
 	int charges = getObjVar(this, "charges");
 	returnResourcesToBank(this, 0x03, "magic");
 	if (charges <= 0x00) {
@@ -25,7 +25,7 @@ function int consume_charge_and_return_remaining() {
 }
 
 trigger equip {
-	if (consume_charge_and_return_remaining()) {
+	if (consume_charge()) {
 		setInvisible(equippedon, 0x01);
 	} else {
 		detachScript(this, "wearinvis");
@@ -40,7 +40,7 @@ trigger unequip {
 
 trigger time("min:*0") {
 	if (isEquipped(this)) {
-		if (!consume_charge_and_return_remaining()) {
+		if (!consume_charge()) {
 			setInvisible(containedBy(this), 0x00);
 			detachScript(this, "wearinvis");
 		}

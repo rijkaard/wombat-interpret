@@ -12,13 +12,13 @@ forward int get_loyalty_value();
 
 forward string format_boss_names_string();
 
-forward int Q4DZ();
+forward int init_pet_sounds();
 
-forward void Q4LJ(obj );
+forward void play_ack_response(obj );
 
-forward void Q4LP(obj );
+forward void play_refuse_response(obj );
 
-forward void Q4JT(obj );
+forward void play_confused_response(obj );
 
 forward void Q4IH(obj );
 
@@ -56,7 +56,7 @@ forward int Q4C3(obj , string , obj );
 
 forward int handle_transfer_command(obj , string , obj );
 
-forward string Q4S4();
+forward string get_loyalty_description();
 
 forward void add_pet_boss(obj , obj );
 
@@ -126,19 +126,19 @@ function int get_loyalty_value() {
 function string format_boss_names_string() {
 	string formatted_names_string;
 	list myBoss;
-	int total_bounty_count;
+	int total_boss_count;
 	if (!hasObjListVar(this, "myBoss")) {
 		return("myself");
 	}
 	getObjListVar(myBoss, this, "myBoss");
-	total_bounty_count = numInList(myBoss);
-	for (int i = 0x00; i < total_bounty_count; i++) {
+	total_boss_count = numInList(myBoss);
+	for (int i = 0x00; i < total_boss_count; i++) {
 		concat(formatted_names_string, getName(myBoss[i]));
-		if (i < (total_bounty_count - 0x02)) {
+		if (i < (total_boss_count - 0x02)) {
 			concat(formatted_names_string, ", ");
 		} else {
-			if (i == (total_bounty_count - 0x02)) {
-				if (total_bounty_count == 0x02) {
+			if (i == (total_boss_count - 0x02)) {
+				if (total_boss_count == 0x02) {
 					concat(formatted_names_string, " and ");
 				} else {
 					concat(formatted_names_string, " and ");
@@ -149,7 +149,7 @@ function string format_boss_names_string() {
 	return(formatted_names_string);
 }
 
-function int Q4DZ() {
+function int init_pet_sounds() {
 
 member int petAckSfx = 0x00;
 
@@ -189,7 +189,7 @@ trigger creation {
 	if (0x00) {
 		bark(this, "Debug mode activated on pet/hireling script.");
 	}
-	if (!Q4DZ()) {
+	if (!init_pet_sounds()) {
 		Q498 = "Failed to attach sounds to a pet/hireling named: " + getName(this);
 		debugMessage(Q498);
 		return(0x01);
@@ -215,7 +215,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q4LJ(obj pet) {
+function void play_ack_response(obj pet) {
 	if (isPet(pet)) {
 		play_heavy_attack_animation();
 		sfx(getLocation(pet), petAckSfx, 0x00);
@@ -225,7 +225,7 @@ function void Q4LJ(obj pet) {
 	return;
 }
 
-function void Q4LP(obj pet) {
+function void play_refuse_response(obj pet) {
 	if (isPet(pet)) {
 		play_special_attack_animation();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
@@ -235,7 +235,7 @@ function void Q4LP(obj pet) {
 	return;
 }
 
-function void Q4JT(obj pet) {
+function void play_confused_response(obj pet) {
 	if (isPet(pet)) {
 		play_special_attack_animation();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
@@ -249,7 +249,7 @@ function void Q4IH(obj this) {
 	string Q58D;
 	obj Q5ZW = getTopmostContainer(this);
 	if (Q5ZW != NULL()) {
-		int given_item = teleport(this, getLocation(Q5ZW));
+		int Q4Q1 = teleport(this, getLocation(Q5ZW));
 		obj Q4WM = getItemAtSlot(Q5ZW, 0x19);
 		if (Q4WM != NULL()) {
 			deleteObject(Q4WM);
@@ -261,7 +261,7 @@ function void Q4IH(obj this) {
 	if (!isPet(this)) {
 		bark(this, "I quit.");
 	} else {
-		Q4LP(this);
+		play_refuse_response(this);
 		Q58D = getName(this) + " appears to have decided that it is better off without a master!";
 		toUpper(Q58D, 0x00, 0x01);
 		bark(this, Q58D);
@@ -276,7 +276,7 @@ function void Q4IH(obj this) {
 		removeObjVar(this, "petWhoFollow");
 	}
 	stopFollowing(this);
-	Q4DG(this);
+	clear_all_guard_protections(this);
 	enableBehaviors(this);
 	if (!getCompileFlag(0x01)) {
 		setNotoriety(this, 0x00);
@@ -303,7 +303,7 @@ function int Q4KK(obj this, int Q57Y) {
 		bark(this, debug);
 	}
 	if ((random(0x00, 0x64) + Q57Y) > myLoyalty) {
-		Q4LP(this);
+		play_refuse_response(this);
 		if (myLoyalty < 0x00) {
 			Q4IH(this);
 		}
@@ -311,12 +311,12 @@ function int Q4KK(obj this, int Q57Y) {
 	}
 	myLoyalty = myLoyalty + 0x01;
 	setObjVar(this, "myLoyalty", myLoyalty);
-	Q4LJ(this);
+	play_ack_response(this);
 	return(0x01);
 }
 
 trigger speech("*") {
-	if (!is_pet_has_boss(this, speaker)) {
+	if (!pet_has_boss(this, speaker)) {
 		return(0x01);
 	}
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
@@ -330,10 +330,10 @@ trigger speech("*") {
 }
 
 function int find_name_index_in_list(list text, obj this) {
-	string command_string;
+	string current_word;
 	for (int i = 0x00; i < numInList(text); i++) {
-		command_string = text[i];
-		if (command_string == getName(this)) {
+		current_word = text[i];
+		if (current_word == getName(this)) {
 			return(i + 0x01);
 		}
 	}
@@ -343,16 +343,16 @@ function int find_name_index_in_list(list text, obj this) {
 function int check_next_word_is_me(int Q618, list text) {
 	int next_index;
 	string next_word;
-	int unused_variable;
-	unused_variable = 0x00;
-	next_index = word_separator + 0x01;
+	int is_me;
+	is_me = 0x00;
+	next_index = name_index + 0x01;
 	if (next_index < numInList(text)) {
 		next_word = text[next_index];
 		if (next_word == "me") {
-			unused_variable = 0x01;
+			is_me = 0x01;
 		}
 	}
-	return(unused_variable);
+	return(is_me);
 }
 
 function int Q5HB(obj this, obj speaker, string arg) {
@@ -432,7 +432,7 @@ function int Q5HB(obj this, obj speaker, string arg) {
 	if (handle_transfer_command(this, Q698, speaker)) {
 		return(0x01);
 	}
-	Q4JT(this);
+	play_confused_response(this);
 	return(0x00);
 }
 
@@ -464,7 +464,7 @@ function int Q4BV(obj this, string Q698, obj speaker, int Q4V9) {
 		if (get_loyalty_value() > 0x00) {
 			copyControllerInfo(this, speaker);
 			add_guard_protection(speaker, this);
-			Q4LJ(this);
+			play_ack_response(this);
 			return(0x01);
 		}
 	}
@@ -511,7 +511,7 @@ function int Q4BZ(obj this, string Q698, obj speaker) {
 		if (!isPet(this)) {
 			bark(this, "Patrolling.");
 		} else {
-			Q4LJ(this);
+			play_ack_response(this);
 			barkTo(this, speaker, "Your pet begins to patrol.");
 		}
 		Q5HF(this);
@@ -520,7 +520,7 @@ function int Q4BZ(obj this, string Q698, obj speaker) {
 		if (!isPet(this)) {
 			bark(this, "Stopping patrol.");
 		} else {
-			Q4LJ(this);
+			play_ack_response(this);
 			barkTo(this, speaker, "Your pet stops patrolling.");
 		}
 	}
@@ -545,9 +545,9 @@ function int Q4BT(obj this, string Q698, obj speaker, int Q4V9) {
 		return(0x00);
 	}
 	if (Q4V9) {
-		if (is_pet_has_boss(this, speaker)) {
+		if (pet_has_boss(this, speaker)) {
 			if (get_loyalty_value() > 0x00) {
-				Q4LJ(this);
+				play_ack_response(this);
 			}
 			setObjVar(this, "petWhoFollow", speaker);
 			followNpc(this, speaker, 0x00);
@@ -593,7 +593,7 @@ function int Q4BP(obj this, string Q698, obj speaker) {
 	if (0x00) {
 		bark(this, "Got order to come.");
 	}
-	if ((is_pet_has_boss(this, speaker)) && (Q4KK(this, 0x00))) {
+	if ((pet_has_boss(this, speaker)) && (Q4KK(this, 0x00))) {
 		walkTo(this, getLocation(speaker), 0x0A);
 	}
 	return(0x01);
@@ -609,7 +609,7 @@ function int Q4BR(obj this, string Q698, obj speaker) {
 	list Q4E4;
 	obj Q5ZX;
 	getContents(Q4E4, this);
-	Q4LJ(this);
+	play_ack_response(this);
 	for (int Q53X = 0x00; Q53X < numInList(Q4E4); Q53X++) {
 		Q5ZX = Q4E4[Q53X];
 		int Q68N = teleport(Q5ZX, getLocation(this));
@@ -626,7 +626,7 @@ function int Q4C1(obj this, string Q698, obj speaker) {
 	}
 	callBack(this, 0x01, 0x1A);
 	bark(this, "I currently accept orders from " + format_boss_names_string() + ".");
-	bark(this, "I am " + Q4S4() + " about my job.");
+	bark(this, "I am " + get_loyalty_description() + " about my job.");
 	if (hasObjVar(this, "petWhoFollow")) {
 		obj Q609 = getObjVar(this, "petWhoFollow");
 		bark(this, "I am following " + getName(Q609) + ".");
@@ -639,7 +639,7 @@ function int Q4C0(obj this, string Q698, obj speaker) {
 		return(0x00);
 	}
 	if (isPet(this)) {
-		Q4LJ(this);
+		play_ack_response(this);
 	} else {
 		bark(this, "I thank thee for thy kindness!");
 	}
@@ -656,11 +656,11 @@ function int Q4C3(obj this, string Q698, obj speaker) {
 		return(0x00);
 	}
 	if (isPet(this)) {
-		Q4LJ(this);
+		play_ack_response(this);
 	} else {
 		bark(this, "Very well, I am no longer guarding or following.");
 	}
-	Q4DG(this);
+	clear_all_guard_protections(this);
 	stopFollowing(this);
 	return(0x01);
 }
@@ -679,45 +679,45 @@ function int handle_transfer_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function string Q4S4() {
-	string Q4V4;
-	int Q54A = get_loyalty_value() / 0x0A;
-	switch(Q54A) {
+function string get_loyalty_description() {
+	string mood_str;
+	int loyalty_tier = get_loyalty_value() / 0x0A;
+	switch(loyalty_tier) {
 	default
-		Q4V4 = "confused";
+		mood_str = "confused";
 		break;
 	case 0x01
-		Q4V4 = "extremely unhappy";
+		mood_str = "extremely unhappy";
 		break;
 	case 0x02
-		Q4V4 = "rather unhappy";
+		mood_str = "rather unhappy";
 		break;
 	case 0x03
-		Q4V4 = "unhappy";
+		mood_str = "unhappy";
 		break;
 	case 0x04
-		Q4V4 = "content, I suppose,";
+		mood_str = "content, I suppose,";
 		break;
 	case 0x05
-		Q4V4 = "content";
+		mood_str = "content";
 		break;
 	case 0x06
-		Q4V4 = "happy";
+		mood_str = "happy";
 		break;
 	case 0x07
-		Q4V4 = "rather happy";
+		mood_str = "rather happy";
 		break;
 	case 0x08
-		Q4V4 = "very happy";
+		mood_str = "very happy";
 		break;
 	case 0x09
-		Q4V4 = "extremely happy";
+		mood_str = "extremely happy";
 		break;
 	case 0x0A
-		Q4V4 = "wonderfully happy";
+		mood_str = "wonderfully happy";
 		break;
 	}
-	return(Q4V4);
+	return(mood_str);
 }
 
 trigger callback(0x43) {
@@ -726,7 +726,7 @@ trigger callback(0x43) {
 	}
 	obj Q46Z = getObjVar(this, "askedMyLoyalty");
 	removeObjVar(this, "askedMyLoyalty");
-	barkTo(Q46Z, Q46Z, "Your pet looks " + Q4S4() + ".");
+	barkTo(Q46Z, Q46Z, "Your pet looks " + get_loyalty_description() + ".");
 	return(0x01);
 }
 
@@ -736,7 +736,7 @@ trigger targetloc {
 	}
 	if (hasObjVar(this, "petGuard")) {
 		if (Q4KK(this, 0x00)) {
-			Q4UG(place, this);
+			guard_location(place, this);
 		}
 		removeObjVar(this, "petGuard");
 		return(0x00);
@@ -830,8 +830,8 @@ member obj Q5HZ = user;
 }
 
 function void Q4LM(obj this, obj usedon, obj user) {
-	if (is_pet_has_boss(this, usedon)) {
-		Q4LJ(this);
+	if (pet_has_boss(this, usedon)) {
+		play_ack_response(this);
 	} else {
 		if (!Q4KK(this, 0x00)) {
 			return();
@@ -849,7 +849,7 @@ function void Q4LM(obj this, obj usedon, obj user) {
 }
 
 function void Q4LO(obj this, obj usedon, obj user) {
-	if (is_pet_has_boss(this, usedon)) {
+	if (pet_has_boss(this, usedon)) {
 		copyControllerInfo(this, user);
 		add_guard_protection(usedon, this);
 	} else {
@@ -857,24 +857,24 @@ function void Q4LO(obj this, obj usedon, obj user) {
 			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
 			if (!check_mobile_has_house_key(Q4UO, user)) {
 				bark(this, "Items in other people's houses or ships cannot be guarded.");
-				Q4LP(this);
+				play_refuse_response(this);
 				return();
 			}
 			if (isInContainer(usedon)) {
 				bark(this, "Items in containers cannot be guarded.");
-				Q4LP(this);
+				play_refuse_response(this);
 				return();
 			}
 			if (thinksItsAtHome(usedon)) {
 				bark(this, "Other people's items cannot be guarded.");
-				Q4LP(this);
+				play_refuse_response(this);
 				return();
 			}
 			if (isMobile(usedon)) {
 				if (!isPlayer(usedon)) {
-					if (!is_pet_has_boss(usedon, user)) {
+					if (!pet_has_boss(usedon, user)) {
 						bark(this, "Living things other than pets cannot be guarded.");
-						Q4LP(this);
+						play_refuse_response(this);
 						return();
 					}
 				}
@@ -904,7 +904,7 @@ function void Q4LK(obj this, obj usedon, obj user) {
 			bark(this, "Attacking!");
 		}
 		copyControllerInfo(this, user);
-		Q4DG(this);
+		clear_all_guard_protections(this);
 		setObjVar(this, "controllerTimeout", 0x02 * 0x3C * 0x04);
 		callbackAdvanced(this, 0x02 * 0x3C * 0x04, 0x14, 0x00);
 		setObjVar(this, "victim", usedon);
@@ -923,7 +923,7 @@ function void Q4LK(obj this, obj usedon, obj user) {
 function void Q4LQ(obj this, obj usedon, obj user) {
 	if (!isPlayer(usedon)) {
 		if (isPet(this)) {
-			Q4LP(this);
+			play_refuse_response(this);
 		} else {
 			bark(this, "Uhh... Sure. If you say so. Uh-huh. No problem. Soon as it gives an order, I'll obey...");
 		}
@@ -935,7 +935,7 @@ function void Q4LQ(obj this, obj usedon, obj user) {
 	receiveHelpfulActionFrom(usedon, user);
 	removeObjVar(this, "petTransfer");
 	if (isPet(this)) {
-		Q4LJ(this);
+		play_ack_response(this);
 	} else {
 		bark(this, "Very well, I transfer my allegiance.");
 	}
@@ -943,13 +943,13 @@ function void Q4LQ(obj this, obj usedon, obj user) {
 		removeObjVar(this, "petWhoFollow");
 	}
 	stopFollowing(this);
-	Q4DG(this);
+	clear_all_guard_protections(this);
 	return();
 }
 
 trigger pathnotfound(0x0A) {
 	if (isPet(this)) {
-		Q4JT(this);
+		play_confused_response(this);
 		return(0x00);
 	}
 	bark(this, "I see no way to reach thee!");
@@ -958,23 +958,23 @@ trigger pathnotfound(0x0A) {
 
 trigger pathfound(0x0B) {
 	if (!isMoveable(Q5F7, this)) {
-		Q4LP(this);
+		play_refuse_response(this);
 		return(0x00);
 	}
 	if (containedBy(Q5F7) != NULL()) {
-		Q4LP(this);
+		play_refuse_response(this);
 		return(0x00);
 	}
 	if (isAtHome(Q5F7)) {
-		Q4LP(this);
+		play_refuse_response(this);
 		return(0x00);
 	}
 	if (getWeight(Q5F7) > (getStrength(this) / 0x02)) {
-		Q4LP(this);
+		play_refuse_response(this);
 		return(0x00);
 	}
 	if (!putObjContainer(Q5F7, this)) {
-		Q4LP(this);
+		play_refuse_response(this);
 		return(0x00);
 	}
 	loc place = getLocation(Q5HZ);
@@ -987,7 +987,7 @@ trigger pathfound(0x0C) {
 		if (!isPet(this)) {
 			bark(this, "I can't give you " + getName(Q5F7));
 		} else {
-			Q4LP(this);
+			play_refuse_response(this);
 		}
 		return(0x00);
 	}
@@ -995,16 +995,16 @@ trigger pathfound(0x0C) {
 		if (!isPet(this)) {
 			bark(this, "I can't give you " + getName(Q5F7));
 		} else {
-			Q4LP(this);
+			play_refuse_response(this);
 		}
 	}
-	Q4LJ(this);
+	play_ack_response(this);
 	return(0x00);
 }
 
 trigger pathnotfound(0x0C) {
 	if (isPet(this)) {
-		Q4JT(this);
+		play_confused_response(this);
 		return(0x00);
 	}
 	bark(this, "I see no way to reach you!");
@@ -1101,13 +1101,13 @@ function int has_matching_resource(obj this, obj givenobj) {
 
 trigger give {
 	int Q4QI;
-	int gold_amount;
+	int Q45Y;
 	int Q57Y;
 	int myLoyalty;
 	string Q47P;
 	string Q58D;
 	string Q5J5 = "s";
-	if (!is_pet_has_boss(this, giver)) {
+	if (!pet_has_boss(this, giver)) {
 		return(0x01);
 	}
 	if (isPet(this)) {
@@ -1125,7 +1125,7 @@ trigger give {
 	if (getObjType(givenobj) != 0x0EED) {
 		return(0x01);
 	}
-	Q4QI = getResource(gold_amount, givenobj, "gold", 0x03, 0x02);
+	Q4QI = getResource(Q45Y, givenobj, "gold", 0x03, 0x02);
 	if (!Q4QI) {
 		bark(this, "This is counterfeit gold!");
 		return(0x00);
@@ -1133,17 +1133,17 @@ trigger give {
 	if (hasObjVar(this, "hirelingWages")) {
 		Q57Y = getObjVar(this, "hirelingWages");
 		Q57Y = Q57Y * 0x0A;
-		gold_amount = gold_amount / Q57Y;
+		Q45Y = Q45Y / Q57Y;
 	}
-	if (gold_amount < 0x01) {
+	if (Q45Y < 0x01) {
 		bark(this, "Thou must pay me more than this!");
 		return(0x00);
 	}
 	int Q4G0 = get_loyalty_value();
 	if (Q4G0 < 0x4B) {
-		Q4G0 = 0x4B + gold_amount;
+		Q4G0 = 0x4B + Q45Y;
 	} else {
-		Q4G0 = Q4G0 + gold_amount;
+		Q4G0 = Q4G0 + Q45Y;
 	}
 	myLoyalty = Q4G0;
 	setObjVar(this, "myLoyalty", myLoyalty);
@@ -1182,9 +1182,9 @@ trigger time("hour:**") {
 	getPlayersInRange(Q4Q0, getLocation(this), 0x10);
 	for (int Q53X = 0x00; Q53X < numInList(Q4Q0); Q53X++) {
 		obj Q46F = Q4Q0[Q53X];
-		if (is_pet_has_boss(this, Q46F)) {
+		if (pet_has_boss(this, Q46F)) {
 			barkTo(this, Q46F, "Your pet looks rather unhappy.");
-			Q4LP(this);
+			play_refuse_response(this);
 		}
 	}
 	return(0x01);

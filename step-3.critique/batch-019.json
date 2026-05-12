@@ -1,0 +1,43 @@
+[
+  {
+    "script": "telknsisbase.m",
+    "commentary": "",
+    "renames": {
+      "telknsisbase.Q4ML": { "verdict": "accept" },
+      "telknsisbase.Q4ML:Q5NC": { "verdict": "accept" },
+      "telknsisbase.Q4ML:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tinker.m",
+    "commentary": "Q5NK and Q55Q are declared but unused in the function body; their proposed names are plausible given context but are speculative.",
+    "renames": {
+      "tinker.Q4ER": { "verdict": "accept" },
+      "tinker.Q4ER:Q4F0": { "verdict": "accept" },
+      "tinker.Q4ER:Q5NK": { "verdict": "accept" },
+      "tinker.Q4ER:Q55R": { "verdict": "accept" },
+      "tinker.Q4ER:Q55Q": { "verdict": "accept" },
+      "tinker.Q4ER:Q4Q1": { "verdict": "accept" },
+      "tinker.Q4ER:Q47G": { "verdict": "accept" },
+      "tinker.Q4ER:Q5M0": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "torch.m",
+    "commentary": "",
+    "renames": {
+      "torch.Q63J": { "verdict": "accept" },
+      "torch.Q63J:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "towncrier.m",
+    "commentary": "",
+    "renames": {
+      "towncrier.Q63Y": { "verdict": "accept" },
+      "towncrier.Q640": { "verdict": "accept" },
+      "towncrier.Q63Y:Q638": { "verdict": "accept" },
+      "towncrier.Q640:Q638": { "verdict": "accept" }
+    }
+  }
+]

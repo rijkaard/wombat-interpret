@@ -13,7 +13,7 @@ member int Q4DE;
 forward string get_destination_display_name(string );
 
 function void select_escort_dialogue(int Q65M) {
-	switch(item_type_id) {
+	switch(escort_type) {
 	default
 	case 0x00
 		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
@@ -43,29 +43,29 @@ function void select_escort_dialogue(int Q65M) {
 	return();
 }
 
-function void Q5JV(obj this) {
-	list Q5ZN;
-	obj Q48I = findClosestBBoard(getLocation(this));
-	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
-	loc Q5M7;
-	string bark_message;
-	string Q636;
-	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
-	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
-	list postText = Q636;
+function void post_bulletin_board_notice(obj this) {
+	list scratch;
+	obj board = findClosestBBoard(getLocation(this));
+	obj post = createNoResObjectIn(0x0EB0, board);
+	loc unused_loc;
+	string unused_str;
+	string title;
+	list title_options = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
+	title = title_options[random(0x00, numInList(title_options) - 0x01)];
+	list postText = title;
 	select_escort_dialogue(Q65M);
-	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", get_destination_display_name(Q4O8) + ".", "    " + getName(this);
+	list location_lines = "  I can be found", getDistance(getLocation(board), getLocation(this)), getDirection(getLocation(board), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", get_destination_display_name(Q4O8) + ".", "    " + getName(this);
 	string blah;
-	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
-		blah = Q48N[Q53X];
+	for (int i = 0x00; i < numInList(Q48N); i++) {
+		blah = Q48N[i];
 		appendToList(postText, blah);
 	}
-	for (Q53X = 0x00; Q53X < numInList(Q5Y7); Q53X++) {
-		blah = Q5Y7[Q53X];
+	for (i = 0x00; i < numInList(location_lines); i++) {
+		blah = location_lines[i];
 		appendToList(postText, blah);
 	}
-	setObjVar(Q58D, "postText", postText);
-	setObjVar(this, "myBoardPost", Q58D);
+	setObjVar(post, "postText", postText);
+	setObjVar(this, "myBoardPost", post);
 	return();
 }
 
@@ -161,7 +161,7 @@ trigger creation {
 		Q4O8 = Q5I6(this);
 		break;
 	}
-	Q5JV(this);
+	post_bulletin_board_notice(this);
 	return(0x01);
 }
 

@@ -35,7 +35,7 @@ function int is_pet_loyal_to_owner(obj Q5HY, obj pet) {
 }
 
 trigger use {
-	int given_item;
+	int Q4Q1;
 	obj Q491 = get_or_create_backpack(this);
 	if (Q491 == NULL()) {
 		return(0x00);
@@ -44,10 +44,10 @@ trigger use {
 		return(0x00);
 	}
 	if (isEditing(user) || is_pet_loyal_to_owner(user, this)) {
-		given_item = openContainer(user, Q491);
+		Q4Q1 = openContainer(user, Q491);
 	} else {
 		if (testSkill(user, 0x1C)) {
-			given_item = openContainer(user, Q491);
+			Q4Q1 = openContainer(user, Q491);
 		} else {
 			ebarkTo(user, user, "You fail to peek into the animal's pack.");
 		}
@@ -76,7 +76,7 @@ trigger objaccess(0x08) {
 		return(0x01);
 	}
 	if (isContainer(usedon) && Q4V0(user)) {
-		int given_item = openContainer(user, usedon);
+		int Q4Q1 = openContainer(user, usedon);
 	}
 	return(0x00);
 }

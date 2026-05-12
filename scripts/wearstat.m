@@ -13,7 +13,7 @@ trigger creation {
 
 trigger callback(0x2F) {
 	int Q54U;
-	int given_item = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
 	int charges = Q54U / 0x03;
 	setObjVar(this, "charges", charges);
 	return(0x01);
@@ -38,24 +38,24 @@ function int consume_charge() {
 	return(charges);
 }
 
-function void Q4MB(obj it, int add) {
-	int Q5O7 = Q5X6;
+function void apply_stat_modifiers(obj it, int add) {
+	int str_mod = Q5X6;
 	int da = Q4HZ;
-	int Q4XL = Q4YI;
+	int int_mod = Q4YI;
 	if (!add) {
-		Q5O7 = 0x00 - Q5X6;
+		str_mod = 0x00 - Q5X6;
 		da = 0x00 - Q4HZ;
-		Q4XL = 0x00 - Q4YI;
+		int_mod = 0x00 - Q4YI;
 	}
-	modify_character_stat(it, 0x00, Q5O7);
+	modify_character_stat(it, 0x00, str_mod);
 	modify_character_stat(it, 0x01, da);
-	modify_character_stat(it, 0x02, Q4XL);
+	modify_character_stat(it, 0x02, int_mod);
 	return();
 }
 
 trigger equip {
 	if (consume_charge()) {
-		Q4MB(equippedon, 0x01);
+		apply_stat_modifiers(equippedon, 0x01);
 	} else {
 		detach_wear_enchantment_script(this);
 	}
@@ -63,7 +63,7 @@ trigger equip {
 }
 
 trigger unequip {
-	Q4MB(unequippedfrom, 0x00);
+	apply_stat_modifiers(unequippedfrom, 0x00);
 	return(0x01);
 }
 
@@ -71,7 +71,7 @@ trigger time("min:*0") {
 	if (isEquipped(this)) {
 		obj it = containedBy(this);
 		if (!consume_charge()) {
-			Q4MB(it, 0x00);
+			apply_stat_modifiers(it, 0x00);
 			detach_wear_enchantment_script(this);
 		}
 	}

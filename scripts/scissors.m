@@ -1,21 +1,21 @@
 inherits sndfx;
 
 function void update_resource_description(obj item) {
-	int given_item;
-	string resource_count_string;
-	string resource_display_text;
+	int Q4Q1;
+	string amount_str;
+	string display_text;
 	int resource_amount;
-	given_item = getResource(resource_amount, item, "cloth", 0x03, 0x02);
-	if (given_item) {
-		resource_count_string = resource_amount;
-		resource_display_text = resource_count_string + " yards of cloth";
-		setObjVar(item, "lookAtText", resource_display_text);
+	Q4Q1 = getResource(resource_amount, item, "cloth", 0x03, 0x02);
+	if (Q4Q1) {
+		amount_str = resource_amount;
+		display_text = amount_str + " yards of cloth";
+		setObjVar(item, "lookAtText", display_text);
 	} else {
-		given_item = getResource(resource_amount, item, "leather", 0x03, 0x02);
-		if (given_item) {
-			resource_count_string = resource_amount;
-			resource_display_text = resource_count_string + " yards of leather";
-			setObjVar(item, "lookAtText", resource_display_text);
+		Q4Q1 = getResource(resource_amount, item, "leather", 0x03, 0x02);
+		if (Q4Q1) {
+			amount_str = resource_amount;
+			display_text = amount_str + " yards of leather";
+			setObjVar(item, "lookAtText", display_text);
 		}
 	}
 	return();
@@ -36,7 +36,7 @@ trigger targetobj {
 	obj Q47L;
 	obj Q47G;
 	int Q5UA = getHue(usedon);
-	int given_item;
+	int Q4Q1;
 	int Q4DL;
 	switch(Q66P) {
 	case 0x0F95
@@ -64,7 +64,7 @@ trigger targetobj {
 			systemMessage(user, "That cloth belongs to someone else.");
 			return(0x00);
 		}
-		given_item = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
+		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
 		if (Q4DL > 0x00) {
 			Q47G = getBackpack(user);
 			int Q5L6 = random(0x01, 0x02);

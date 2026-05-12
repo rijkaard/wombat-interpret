@@ -14,7 +14,7 @@ function int Q4LR(obj user, obj usedon, int Q5NM) {
 			Q422(user, usedon, 0x00, Q5NM);
 			receiveUnhealthyActionFrom(usedon, user);
 			handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
-			if (isValid(usedon) && (!Q4CN(user, usedon, 0x03))) {
+			if (isValid(usedon) && (!check_magic_resist_no_learn(user, usedon, 0x03))) {
 				Q66X = getSkillLevel(user, 0x19);
 				if (random(0x01, 0x64) < Q66X) {
 					Q5JD = 0x02;

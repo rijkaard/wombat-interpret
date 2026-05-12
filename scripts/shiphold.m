@@ -1,12 +1,12 @@
 inherits shipstuff;
 
 function void register_ship_hold(obj Q4XN) {
-	obj ship = getMultiSlaveId(crystal_obj);
+	obj ship = getMultiSlaveId(hold_obj);
 	if (ship == NULL()) {
 		return();
 	}
 	if (!hasObjVar(ship, "myshiphold")) {
-		setObjVar(ship, "myshiphold", crystal_obj);
+		setObjVar(ship, "myshiphold", hold_obj);
 	}
 	return();
 }
@@ -29,11 +29,11 @@ trigger use {
 	if (ship == NULL()) {
 		return(0x01);
 	}
-	if (!check_multi_at_location(user, ship)) {
+	if (!is_obj_on_multi(user, ship)) {
 		barkTo(user, user, "You must be on the ship to open the hold.");
 		return(0x00);
 	}
-	if (Q5SJ(ship)) {
+	if (is_ship_moving(ship)) {
 		barkTo(user, user, "I can not open the hold while the ship is moving.");
 		return(0x00);
 	}

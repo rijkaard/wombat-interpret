@@ -1,7 +1,7 @@
 inherits shipplank;
 
 trigger creation {
-	int Q5NC = Q5S7(this, 0x01, "shipleftplank");
+	int Q5NC = set_plank_state_var(this, 0x01, "shipleftplank");
 	return(0x01);
 }
 
@@ -15,7 +15,7 @@ trigger ooruse {
 		return(0x00);
 	}
 	int Q5NC = Q5SA(0x01, this, user);
-	if (!Q5S7(this, 0x01, "shipleftplank")) {
+	if (!set_plank_state_var(this, 0x01, "shipleftplank")) {
 		play_music_to_ship_occupants(getMultiSlaveId(this));
 	}
 	return(0x00);
@@ -27,7 +27,7 @@ trigger use {
 		return(0x00);
 	}
 	int Q5NC = Q5SA(0x01, this, user);
-	if (!Q5S7(this, 0x01, "shipleftplank")) {
+	if (!set_plank_state_var(this, 0x01, "shipleftplank")) {
 		play_music_to_ship_occupants(getMultiSlaveId(this));
 	}
 	return(0x01);

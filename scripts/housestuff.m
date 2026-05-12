@@ -6,54 +6,54 @@ function int calculate_door_gump_id(int Q65M, int state) {
 	return(0x64 + (item_type_id * 0x02) + state);
 }
 
-function int Q4X3(obj Q5AK, int state) {
-	string Q5N7;
-	int myhousetype = getObjVar(Q5AK, "myhousetype");
-	int Q5CT = calculate_door_gump_id(myhousetype, state);
-	int Q5NC = recycleMulti(Q5AK, Q5CT);
-	if (Q5NC > 0x00) {
-		setObjVar(Q5AK, "myhousestate", state);
+function int set_house_state(obj Q5AK, int state) {
+	string unused_str;
+	int myhousetype = getObjVar(house, "myhousetype");
+	int gump_id = calculate_door_gump_id(myhousetype, state);
+	int result = recycleMulti(house, gump_id);
+	if (result > 0x00) {
+		setObjVar(house, "myhousestate", state);
 	}
-	return(Q5NC);
+	return(result);
 }
 
-function obj Q4X5(int Q65M, loc place) {
+function obj place_house(int Q65M, loc place) {
 	Q5NG = (0x00 - 0x06);
-	int Q59C = calculate_door_gump_id(Q65M, 0x00);
-	if (areMobilesInMultiArea(Q59C, place)) {
+	int gump_id = calculate_door_gump_id(house_type, 0x00);
+	if (areMobilesInMultiArea(gump_id, place)) {
 		Q5NG = (0x00 - 0x09);
 		return(NULL());
 	}
-	obj Q5AK = makeMultiInstCheck(place, Q59C, 0x08, (0x00 - 0x03), Q5NG, 0x00, 0x00, 0x00);
-	if (Q5AK != NULL()) {
-		setObjVar(Q5AK, "myhousetype", Q65M);
-		setObjVar(Q5AK, "myhousestate", 0x00);
-		string Q5AS;
-		getCurrentTimeStr(Q5AS);
-		setObjVar(Q5AK, "creationtime", Q5AS);
+	obj house = makeMultiInstCheck(place, gump_id, 0x08, (0x00 - 0x03), Q5NG, 0x00, 0x00, 0x00);
+	if (house != NULL()) {
+		setObjVar(house, "myhousetype", house_type);
+		setObjVar(house, "myhousestate", 0x00);
+		string time_str;
+		getCurrentTimeStr(time_str);
+		setObjVar(house, "creationtime", time_str);
 	}
-	return(Q5AK);
+	return(house);
 }
 
 function int Q4X4(obj Q5AK, int Q5CX) {
 	int Q5AR = getObjVar(Q5AK, "myhousestate");
 	if (Q5CX != Q5AR) {
-		return(Q4X3(Q5AK, Q5CX));
+		return(set_house_state(Q5AK, Q5CX));
 	}
 	return(0x00);
 }
 
-function int Q4WX(int Q65M) {
-	int Q59C = calculate_door_gump_id(Q65M, 0x00);
-	return(getNumInMultiType(Q59C) * 0xC8);
+function int get_house_base_value(int Q65M) {
+	int gump_id = calculate_door_gump_id(house_type, 0x00);
+	return(getNumInMultiType(gump_id) * 0xC8);
 }
 
-function loc Q4X1(int Q65M, loc place) {
-	loc Q63N;
-	loc Q48Y;
-	int Q4XN = calculate_door_gump_id(Q65M, 0x00);
-	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
-		setY(place, getY(place) - getY(Q48Y));
+function loc adjust_placement_loc(int Q65M, loc place) {
+	loc min_extent;
+	loc max_extent;
+	int gump_id = calculate_door_gump_id(house_type, 0x00);
+	if (getMultiExtents(gump_id, min_extent, max_extent)) {
+		setY(place, getY(place) - getY(max_extent));
 	}
 	return(place);
 }

@@ -12,7 +12,7 @@ member int Q694;
 
 member int Q512;
 
-forward void show_chair_selection_menu();
+forward void open_chair_selection_menu();
 
 forward void open_table_selection_menu();
 
@@ -40,8 +40,8 @@ trigger targetobj {
 	Q512 = 0x00;
 	Q62D = user;
 	Q62B = usedon;
-	int given_item;
-	given_item = getResource(Q694, Q62B, "wood", 0x03, 0x02);
+	int Q4Q1;
+	Q4Q1 = getResource(Q694, Q62B, "wood", 0x03, 0x02);
 	int Q62C = getObjType(Q62B);
 	switch(Q62C) {
 	case 0x1BD7
@@ -92,7 +92,7 @@ trigger targetobj {
 trigger typeselected(0x04) {
 	switch(listindex) {
 	case 0x01
-		show_chair_selection_menu();
+		open_chair_selection_menu();
 		break;
 	case 0x02
 		open_table_selection_menu();
@@ -117,7 +117,7 @@ trigger typeselected(0x04) {
 	return(0x00);
 }
 
-function void show_chair_selection_menu() {
+function void open_chair_selection_menu() {
 	list chairs = 0x0B5E, "stool takes 9 wood", 0x0A2A, "stool takes 9 wood", 0x0B5A, "chair takes 13 wood", 0x0B56, "chair takes 13 wood", 0x0B4E, "chair takes 15 wood", 0x0B52, "chair takes 15 wood", 0x0B2C, "bench takes 17 wood", 0x0B2F, "chair takes 17 wood", 0x0B33, "throne takes 19 wood";
 	selectType(Q62D, this, 0x05, "choose a chair", chairs);
 	return();
@@ -168,7 +168,7 @@ trigger typeselected(0x05) {
 	}
 	if (Q697 + 0x01 > Q694) {
 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
-		show_chair_selection_menu();
+		open_chair_selection_menu();
 		return(0x00);
 	}
 	Q512 = 0x01;
@@ -277,7 +277,7 @@ trigger targetloc {
 			return(0x00);
 		}
 		int Q693 = 0x00;
-		int given_item = getResource(Q693, Q62B, "wood", 0x03, 0x02);
+		int Q4Q1 = getResource(Q693, Q62B, "wood", 0x03, 0x02);
 		if (Q693 < (Q697 + 0x01)) {
 			systemMessage(user, "You don't have enough wood to make that.");
 			return(0x00);
@@ -328,14 +328,14 @@ trigger targetloc {
 				setObjVar(Q4F0, "lockLevel", (Q634 * 0x02));
 				setObjVar(Q4F0, "playerMade", 0x01);
 				obj key = createNoResObjectIn(0x100E, Q4F0);
-				list attached_lockables = Q4F0;
-				setObjVar(key, "whatIUnlock", attached_lockables);
+				list Q665 = Q4F0;
+				setObjVar(key, "whatIUnlock", Q665);
 			}
 		}
 		obj kindling = createNoResObjectAt(0x0DE1, place);
 		transferResources(kindling, Q62B, 0x01, "wood");
 		int Q695;
-		given_item = getResource(Q695, Q62B, "wood", 0x03, 0x02);
+		Q4Q1 = getResource(Q695, Q62B, "wood", 0x03, 0x02);
 		if (Q695 < 0x01) {
 			deleteObject(Q62B);
 		}

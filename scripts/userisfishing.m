@@ -55,7 +55,7 @@ trigger callback(0x4B) {
 	obj rightHand;
 	obj leftHand;
 	obj pole;
-	int given_item;
+	int Q4Q1;
 	loc there;
 	if (hasObjVar(this, "there")) {
 		there = getObjVar(this, "there");
@@ -123,7 +123,7 @@ trigger callback(0x4B) {
 			Q61Z = Q5FG[i];
 			Q621 = getObjType(Q61Z);
 			if (isInList(Q686, Q621)) {
-				given_item = getResource(Q4PG, Q61Z, "fish", 0x03, 0x02);
+				Q4Q1 = getResource(Q4PG, Q61Z, "fish", 0x03, 0x02);
 				if (Q4PG > 0x00) {
 					appendToList(Q4PH, Q61Z);
 					Q4PI++;
@@ -154,7 +154,7 @@ trigger callback(0x4B) {
 		obj Q4D6 = getChunkEgg(there);
 		string Q5WN = objToStr(Q4D6);
 		debugMessage("chunk egg = " + Q5WN);
-		given_item = getResource(Q4PG, Q4D6, "fish", 0x03, 0x02);
+		Q4Q1 = getResource(Q4PG, Q4D6, "fish", 0x03, 0x02);
 		debugMessage("FishAvailable = " + Q4PG);
 		if (Q4PG > 0x04) {
 			Q4PJ = random(0x09CC, 0x09CF);
@@ -207,13 +207,13 @@ function void restore_pole_to_original_location() {
 	obj pole = getObjVar(this, "poleID");
 	obj container;
 	loc location;
-	int given_item;
+	int Q4Q1;
 	if (hasObjVar(pole, "container")) {
 		container = getObjVar(pole, "container");
-		given_item = putObjContainer(pole, container);
+		Q4Q1 = putObjContainer(pole, container);
 	} else {
 		location = getObjVar(pole, "location");
-		given_item = teleport(pole, location);
+		Q4Q1 = teleport(pole, location);
 	}
 	return();
 }

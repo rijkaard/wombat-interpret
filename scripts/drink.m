@@ -1,11 +1,11 @@
 inherits itemmanip;
 
-forward void update_empty_container_appearance();
+forward void update_container_appearance();
 
 trigger use {
-	int given_item;
+	int Q4Q1;
 	int Q4N5;
-	given_item = getResource(Q4N5, this, "water", 0x03, 0x02);
+	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
 	if (Q4N5 > 0x00) {
 		string drinkType = "water";
 		if (hasObjVar(this, "drinkType")) {
@@ -57,9 +57,9 @@ trigger targetobj {
 	list Q5NJ;
 	list Q4E4;
 	int Q4N9 = 0x00;
-	int given_item;
+	int Q4Q1;
 	int Q4N5;
-	given_item = getResource(Q4N5, this, "water", 0x03, 0x02);
+	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
 	if (Q4N5 > 0x00) {
 		if (usedon == user) {
 			returnResourcesToBank(this, 0x01, "water");
@@ -279,7 +279,7 @@ trigger targetobj {
 				obj Q47F = getBackpack(user);
 				if (drinkType == "water") {
 					int flour;
-					given_item = getResource(flour, usedon, "flour", 0x03, 0x02);
+					Q4Q1 = getResource(flour, usedon, "flour", 0x03, 0x02);
 					if (flour > 0x00) {
 						loc location = getLocation(user);
 						returnResourcesToBank(this, 0x01, "water");
@@ -313,14 +313,14 @@ trigger targetobj {
 				return(0x00);
 				break;
 			}
-			given_item = getResource(Q4N6, this, "water", 0x03, 0x02);
+			Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
 			if (Q4N6 == Q4N5) {
 				systemMessage(user, "Couldn't pour it there.  It was already full.");
 			} else {
 				sfx(Q66N, 0x4E, 0x00);
 			}
 		}
-		given_item = getResource(Q4N6, this, "water", 0x03, 0x02);
+		Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
 		if (Q4N6 < 0x01) {
 			if (hasObjVar(this, "emptyVersion")) {
 				removeObjVar(this, "drinkType");
@@ -426,12 +426,12 @@ trigger targetobj {
 			}
 			break;
 		}
-		update_empty_container_appearance();
+		update_container_appearance();
 	}
 	return(0x00);
 }
 
-function void update_empty_container_appearance() {
+function void update_container_appearance() {
 	string drinkType = "water";
 	if (hasObjVar(this, "drinkType")) {
 		drinkType = getObjVar(this, "drinkType");
@@ -568,13 +568,13 @@ trigger targetloc {
 		addGlobalQuantity(this, 0x01);
 		systemMessage(user, "You fill " + getName(this) + " with water.");
 		setObjVar(this, "drinkType", "water");
-		update_empty_container_appearance();
+		update_container_appearance();
 	}
 	return(0x00);
 }
 
 trigger lookedat {
-	int given_item;
+	int Q4Q1;
 	int Q62A = getObjType(this);
 	string Q5DK;
 	string name;
@@ -632,8 +632,8 @@ trigger lookedat {
 	int Q560;
 	int Q4FE;
 	string Q45L;
-	given_item = getResource(Q560, this, "water", 0x03, 0x00);
-	given_item = getResource(Q4FE, this, "water", 0x03, 0x02);
+	Q4Q1 = getResource(Q560, this, "water", 0x03, 0x00);
+	Q4Q1 = getResource(Q4FE, this, "water", 0x03, 0x02);
 	if ((0x05 * Q4FE) / Q560 < 0x03) {
 		Q45L = "A nearly empty";
 	}

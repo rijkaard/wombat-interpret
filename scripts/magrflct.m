@@ -19,7 +19,7 @@ trigger message("castspell") {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
-			Q4KN(user, usedon);
+			apply_magic_reflect(user, usedon);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -34,6 +34,6 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	Q4KN(user, target);
+	apply_magic_reflect(user, target);
 	return(0x00);
 }

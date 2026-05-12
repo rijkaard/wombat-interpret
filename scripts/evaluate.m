@@ -37,51 +37,51 @@ trigger targetobj {
 	skill = 0x64 - skill;
 	skill = skill / 0x05;
 	Q5TU = random(Q5TU - skill, Q5TU + skill);
-	string bark_message;
+	string Q496;
 	if (!skillTest(user, 0x10)) {
-		bark_message = "You cannot quite judge ");
-		concat(bark_message, getHisHer(usedon));
-		concat(bark_message, " mental abilities.");
-		barkTo(user, user, bark_message);
+		Q496 = "You cannot quite judge ");
+		concat(Q496, getHisHer(usedon));
+		concat(Q496, " mental abilities.");
+		barkTo(user, user, Q496);
 		return(0x00);
 	}
 	handleWatchingSkill(user, 0x10);
 	Q5TU = Q5TU / 0x0A;
-	bark_message = "slightly less intelligent than a rock";
+	Q496 = "slightly less intelligent than a rock";
 	if (Q5TU == 0x01) {
-		bark_message = "fairly stupid";
+		Q496 = "fairly stupid";
 	}
 	if (Q5TU == 0x02) {
-		bark_message = "not the brightest";
+		Q496 = "not the brightest";
 	}
 	if (Q5TU == 0x03) {
-		bark_message = "about average";
+		Q496 = "about average";
 	}
 	if (Q5TU == 0x04) {
-		bark_message = "moderately intelligent";
+		Q496 = "moderately intelligent";
 	}
 	if (Q5TU == 0x05) {
-		bark_message = "very intelligent";
+		Q496 = "very intelligent";
 	}
 	if (Q5TU == 0x06) {
-		bark_message = "extremely intelligent";
+		Q496 = "extremely intelligent";
 	}
 	if (Q5TU == 0x07) {
-		bark_message = "extraordinarily intelligent";
+		Q496 = "extraordinarily intelligent";
 	}
 	if (Q5TU == 0x08) {
-		bark_message = "like a formidable intellect, well beyond even the extraordinary";
+		Q496 = "like a formidable intellect, well beyond even the extraordinary";
 	}
 	if (Q5TU == 0x09) {
-		bark_message = "like a definite genius";
+		Q496 = "like a definite genius";
 	}
 	if (Q5TU > 0x09) {
-		bark_message = "superhumanly intelligent in a manner you cannot comprehend";
+		Q496 = "superhumanly intelligent in a manner you cannot comprehend";
 	}
 	string Q497 = getHeShe(usedon);
 	toUpper(Q497, 0x00, 0x01);
 	concat(Q497, " looks ");
-	concat(Q497, bark_message);
+	concat(Q497, Q496);
 	concat(Q497, ".");
 	barkTo(usedon, user, Q497);
 	return(0x00);

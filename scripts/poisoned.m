@@ -41,7 +41,7 @@ function void apply_poison_damage_by_strength(obj victim, int strength) {
 	return();
 }
 
-function int check_poison_readiness(obj victim) {
+function int is_poison_active(obj victim) {
 	if (isDead(this)) {
 		return(0x00);
 	}
@@ -56,7 +56,7 @@ function int check_poison_readiness(obj victim) {
 }
 
 trigger creation {
-	if (!check_poison_readiness(this)) {
+	if (!is_poison_active(this)) {
 		cure_poison_effect(this);
 		return(0x00);
 	}
@@ -70,7 +70,7 @@ trigger creation {
 }
 
 trigger callback(0x53) {
-	if (!check_poison_readiness(this)) {
+	if (!is_poison_active(this)) {
 		cure_poison_effect(this);
 		return(0x00);
 	}
@@ -81,7 +81,7 @@ trigger callback(0x53) {
 		return(0x00);
 	}
 	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
-	if (!check_poison_readiness(this)) {
+	if (!is_poison_active(this)) {
 		cure_poison_effect(this);
 		return(0x00);
 	} else {

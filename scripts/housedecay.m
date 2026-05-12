@@ -7,6 +7,6 @@ trigger destroyed {
 
 trigger message("vendordelete") {
 	obj vendor = args[0x00];
-	Q4X2(this, vendor);
+	remove_vendor_from_house(this, vendor);
 	return(0x01);
 }

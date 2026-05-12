@@ -1,7 +1,7 @@
 inherits sndfx;
 
 function int calculate_spell_cast_time_ms(int Q52T) {
-	return((quest_difficulty_level - 0x01) * 0x03E8 / 0x07);
+	return((circle_level - 0x01) * 0x03E8 / 0x07);
 }
 
 function void animate_spell_casting(obj user, int Q68O) {
@@ -43,8 +43,8 @@ function void animate_spell_casting(obj user, int Q68O) {
 }
 
 function int is_weapon_type(obj it) {
-	int switch_state_id = getObjType(it);
-	if ((switch_state_id < 0x1F2D) || (switch_state_id > 0x1F6C)) {
+	int obj_type = getObjType(it);
+	if ((obj_type < 0x1F2D) || (obj_type > 0x1F6C)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -59,7 +59,7 @@ function int is_specific_object(obj it) {
 	return(0x00);
 }
 
-function int Q4ZN(obj it) {
+function int is_scroll(obj it) {
 	if (is_weapon_type(it)) {
 		obj container = containedBy(it);
 		if (container == NULL()) {
@@ -73,7 +73,7 @@ function int Q4ZN(obj it) {
 }
 
 function int isScroll() {
-	return(Q4ZN(this));
+	return(is_scroll(this));
 }
 
 function int check_sufficient_mana(obj user, int Q4EF) {
@@ -89,16 +89,16 @@ function int get_spell_index_from_item(obj it) {
 	return(num);
 }
 
-function int increment_value(int Q5UX) {
+function int increment_spell_circle(int Q5UX) {
 	return(spell_circle_id + 0x01);
 }
 
-function int Q42S(obj Q4XN) {
-	int Q5US = 0x02;
-	if (is_weapon_type(Q4XN)) {
-		Q5US = (get_spell_index_from_item(Q4XN) / 0x08) + 0x01;
+function int get_spell_circle(obj Q4XN) {
+	int circle = 0x02;
+	if (is_weapon_type(spell_item)) {
+		circle = (get_spell_index_from_item(spell_item) / 0x08) + 0x01;
 	}
-	return(Q5US);
+	return(circle);
 }
 
 function int calculate_spell_difficulty(int num) {
@@ -107,7 +107,7 @@ function int calculate_spell_difficulty(int num) {
 
 function int get_spell_mana_cost(int Q52T) {
 	int required_mana = 0x00;
-	switch(quest_difficulty_level) {
+	switch(circle_level) {
 	case 0x01
 		required_mana = 0x04;
 		break;
@@ -136,7 +136,7 @@ function int get_spell_mana_cost(int Q52T) {
 	return(required_mana);
 }
 
-function int Q4ZA(obj it) {
+function int is_hand_free(obj it) {
 	if (it == NULL()) {
 		return(0x01);
 	}
@@ -149,17 +149,17 @@ function int Q4ZA(obj it) {
 function int Q49Q(obj user, int Q55B) {
 	obj rightHand = getItemAtSlot(user, 0x01);
 	obj leftHand = getItemAtSlot(user, 0x02);
-	if (!Q4ZA(rightHand)) {
+	if (!is_hand_free(rightHand)) {
 		barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
 		return(0x00);
 	}
 	if (getCompileFlag(0x01)) {
-		if (!Q4ZA(leftHand)) {
+		if (!is_hand_free(leftHand)) {
 			barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
 			return(0x00);
 		}
 	} else {
-		if ((!isUsingVirtueShield(user)) && (!Q4ZA(leftHand))) {
+		if ((!isUsingVirtueShield(user)) && (!is_hand_free(leftHand))) {
 			barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
 			return(0x00);
 		}
@@ -189,7 +189,7 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 			removeObjVar(user, "spellCastersLevel");
 		}
 	}
-	remove_invisibility_and_hide_script(user, 0x00);
+	remove_invis_and_hidesk(user, 0x00);
 	int Q5US = calculate_spell_difficulty(Q5UX);
 	int Q55B = get_spell_mana_cost(Q5US);
 	if (!Q49R(user, usedon, Q55B)) {
@@ -208,7 +208,7 @@ function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
 }
 
 function int Q4LT(obj user, loc usedon, obj Q5UY) {
-	int Q50V = Q4ZN(Q5UY);
+	int Q50V = is_scroll(Q5UY);
 	int Q5UX = get_spell_index_from_item(Q5UY);
 	return(Q4LU(user, usedon, Q5UX, Q50V));
 }
@@ -251,12 +251,12 @@ function void display_spell_fizzle_effect(obj user) {
 }
 
 function obj create_object_at_good_z(int Q5F8, loc place) {
-	int object_height = getTileHeight(switch_state_id);
+	int object_height = getTileHeight(obj_type);
 	int upper_z_bound = getZ(place) + 0x10;
 	int lower_z_bound = getZ(place) - 0x10;
 	setZ(place, findGoodZ(place, lower_z_bound, upper_z_bound, object_height, 0x01));
 	if (getZ(place) != (0x00 - 0x80)) {
-		return(createGlobalObjectAt(switch_state_id, place));
+		return(createGlobalObjectAt(obj_type, place));
 	}
 	return(NULL());
 }
@@ -277,14 +277,14 @@ function int check_wall_in_z_range(loc where, int Q4VQ) {
 	return(0x00);
 }
 
-function obj Q4EQ(int Q5F8, loc place) {
-	int Q4XW = getTileHeight(Q5F8);
-	int Q5JN = getZ(place) + 0x10;
-	int Q5BH = getZ(place) - 0x10;
-	setZ(place, findGoodZ(place, Q5BH, Q5JN, Q4XW, 0x01));
+function obj create_object_if_no_wall(int Q5F8, loc place) {
+	int tile_height = getTileHeight(obj_type);
+	int upper_z = getZ(place) + 0x10;
+	int lower_z = getZ(place) - 0x10;
+	setZ(place, findGoodZ(place, lower_z, upper_z, tile_height, 0x01));
 	if (getZ(place) != (0x00 - 0x80)) {
-		if (!check_wall_in_z_range(place, Q4XW)) {
-			return(createGlobalObjectAt(Q5F8, place));
+		if (!check_wall_in_z_range(place, tile_height)) {
+			return(createGlobalObjectAt(obj_type, place));
 		}
 	}
 	return(NULL());
@@ -1093,29 +1093,29 @@ function int get_spell_graphic_id(int num) {
 	if ((num < 0x00) || (num > 0x3F)) {
 		return(0x00 - 0x01);
 	}
-	int has_crystal_var;
+	int graphic_id;
 	if (num == 0x06) {
-		has_crystal_var = 0x1F2D;
+		graphic_id = 0x1F2D;
 	} else {
 		if ((num >= 0x00) && (num <= 0x05)) {
-			has_crystal_var = 0x1F2E + num;
+			graphic_id = 0x1F2E + num;
 		} else {
-			has_crystal_var = 0x1F34 + num - 0x07;
+			graphic_id = 0x1F34 + num - 0x07;
 		}
 	}
-	return(has_crystal_var);
+	return(graphic_id);
 }
 
-function int Q4T4(int num) {
+function int get_spell_obj_type(int num) {
 	return(get_spell_graphic_id(num - 0x01));
 }
 
-function string Q4SR(int Q5UT) {
-	return(get_spell_name(Q5UT - 0x01));
+function string get_spell_name_by_misc(int Q5UT) {
+	return(get_spell_name(spell_num - 0x01));
 }
 
 function int Q5YC(obj user, obj Q5UY) {
-	if (Q4ZN(Q5UY)) {
+	if (is_scroll(Q5UY)) {
 		return(0x01);
 	}
 	list Q5LQ;
@@ -1153,22 +1153,22 @@ function int initialize_pet_with_boss(obj Q487, obj boss, int Q54B, int Q5DC) {
 }
 
 function int calculate_damage_with_scaling_25(int damage) {
-	int container_result = damage * 0x19;
-	if (container_result > 0x03E8) {
-		container_result = 0x03E8;
+	int scaled_damage = damage * 0x19;
+	if (scaled_damage > 0x03E8) {
+		scaled_damage = 0x03E8;
 	}
-	return(container_result);
+	return(scaled_damage);
 }
 
 function int calculate_damage_with_scaling_50(int Q52T) {
-	int container_result = quest_difficulty_level * 0x32;
-	if (container_result > 0x03E8) {
-		container_result = 0x03E8;
+	int scaled_damage = circle_level * 0x32;
+	if (scaled_damage > 0x03E8) {
+		scaled_damage = 0x03E8;
 	}
-	return(container_result);
+	return(scaled_damage);
 }
 
-function int Q4BH(obj user, obj usedon, int damage) {
+function int apply_magic_resist_with_learn(obj user, obj usedon, int damage) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
@@ -1179,7 +1179,7 @@ function int Q4BH(obj user, obj usedon, int damage) {
 	return(damage);
 }
 
-function int Q4BI(obj user, obj usedon, int damage) {
+function int apply_magic_resist_no_learn(obj user, obj usedon, int damage) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
@@ -1190,22 +1190,22 @@ function int Q4BI(obj user, obj usedon, int damage) {
 	return(damage);
 }
 
-function int Q4CM(obj user, obj usedon, int Q52T) {
+function int check_magic_resist_with_learn(obj user, obj usedon, int Q52T) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_50(Q52T), 0x32) > 0x00) {
+	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_50(circle_level), 0x32) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4CN(obj user, obj usedon, int Q52T) {
+function int check_magic_resist_no_learn(obj user, obj usedon, int Q52T) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_50(Q52T), 0x28) > 0x00) {
+	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_50(circle_level), 0x28) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return(0x01);
 	}
@@ -1242,48 +1242,48 @@ function void report_crime_at_location(obj user, loc where, int num, int Q5NO) {
 }
 
 function int has_magic_reflection(obj user, obj target) {
-	int has_crystal_var = 0x00;
+	int has_reflection = 0x00;
 	if (hasScript(target, "reflctor")) {
-		has_crystal_var = 0x01;
+		has_reflection = 0x01;
 	}
-	return(has_crystal_var);
+	return(has_reflection);
 }
 
 function int is_human(obj it) {
 	return(isHuman(it));
 }
 
-function int Q43E(obj Q5U8, obj target, int damage) {
-	int Q5NH = damage;
-	int Q5DD = 0x01;
-	int Q5T9 = 0x00;
-	if (Q5U8 != NULL()) {
-		loc Q5TR = getLocation(Q5U8);
-		Q5T9 = inJusticeRegion(Q5TR);
-		if (isNPC(Q5U8)) {
-			if (!is_human(Q5U8)) {
-				Q5DD = 0x00;
+function int clamp_damage_in_justice_region(obj Q5U8, obj target, int damage) {
+	int adjusted_damage = damage;
+	int human_flag = 0x01;
+	int caster_in_justice = 0x00;
+	if (caster != NULL()) {
+		loc caster_loc = getLocation(caster);
+		caster_in_justice = inJusticeRegion(caster_loc);
+		if (isNPC(caster)) {
+			if (!is_human(caster)) {
+				human_flag = 0x00;
 			}
 		}
 	}
-	int Q637 = 0x00;
+	int target_in_justice = 0x00;
 	if (target != NULL()) {
-		loc Q639 = getLocation(target);
-		Q637 = inJusticeRegion(Q639);
+		loc target_loc = getLocation(target);
+		target_in_justice = inJusticeRegion(target_loc);
 		if (isNPC(target)) {
 			if (!is_human(target)) {
-				Q5DD = 0x00;
+				human_flag = 0x00;
 			}
 		}
 	}
-	if (Q5DD && (Q5T9 || Q637)) {
-		Q5NH = 0x00;
+	if (human_flag && (caster_in_justice || target_in_justice)) {
+		adjusted_damage = 0x00;
 	}
-	return(Q5NH);
+	return(adjusted_damage);
 }
 
 function void Q422(obj Q5U8, obj target, int damage, int Q5NM) {
-	int Q5CL = Q43E(Q5U8, target, damage);
+	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
 	if (Q5NM) {
 		doDamage(target, Q5U8, 0x00);
 	}
@@ -1292,7 +1292,7 @@ function void Q422(obj Q5U8, obj target, int damage, int Q5NM) {
 }
 
 function void Q423(obj Q5U8, obj target, int damage, int Q65M, int Q5NM) {
-	int Q5CL = Q43E(Q5U8, target, damage);
+	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
 	if (Q5NM) {
 		doDamage(target, Q5U8, 0x00);
 	}
@@ -1304,7 +1304,7 @@ function int is_target_within_vertical_range(obj Q4P2, obj target) {
 	if (isCounselor(target)) {
 		return(0x00);
 	}
-	int has_crystal_var = 0x00;
+	int in_range = 0x00;
 	loc caster_location = getLocation(spell_effect_object);
 	int caster_z_coordinate = getZ(caster_location);
 	loc target_location = getLocation(target);
@@ -1313,10 +1313,10 @@ function int is_target_within_vertical_range(obj Q4P2, obj target) {
 	if (target_z_coordinate >= caster_z_coordinate) {
 		int maximum_acceptable_z = caster_z_coordinate + vertical_range_tolerance;
 		if (target_z_coordinate <= maximum_acceptable_z) {
-			has_crystal_var = 0x01;
+			in_range = 0x01;
 		}
 	}
-	return(has_crystal_var);
+	return(in_range);
 }
 
 function void configure_scroll_scripts(obj scroll, string Q5OL) {
@@ -1368,11 +1368,11 @@ function void configure_scroll_scripts(obj scroll, string Q5OL) {
 function void Q41U(obj scroll) {
 	int Q57F = getMiscData(scroll);
 	int objtype = getObjType(scroll);
-	if (objtype != Q4T4(Q57F)) {
+	if (objtype != get_spell_obj_type(Q57F)) {
 		deleteObject(scroll);
 		return();
 	}
-	configure_scroll_scripts(scroll, Q4SR(Q57F));
+	configure_scroll_scripts(scroll, get_spell_name_by_misc(Q57F));
 	return();
 }
 
@@ -1404,63 +1404,63 @@ function int get_spell_animation_frame(int Q5VX, int Q463) {
 	return(num);
 }
 
-function string Q4T9(int Q5VX, int Q463) {
-	string Q5OK;
-	int num = get_spell_animation_frame(Q5VX, Q463);
+function string get_stat_effect_script_name(int Q5VX, int Q463) {
+	string script_name;
+	int num = get_spell_animation_frame(stat_type, delta);
 	switch(num) {
 	case 0x01
-		Q5OK = "strup";
+		script_name = "strup";
 		break;
 	case 0x02
-		Q5OK = "strdown";
+		script_name = "strdown";
 		break;
 	case 0x03
-		Q5OK = "dexup";
+		script_name = "dexup";
 		break;
 	case 0x04
-		Q5OK = "dexdown";
+		script_name = "dexdown";
 		break;
 	case 0x05
-		Q5OK = "intup";
+		script_name = "intup";
 		break;
 	case 0x06
-		Q5OK = "intdown";
+		script_name = "intdown";
 		break;
 	}
-	return(Q5OK);
+	return(script_name);
 }
 
-function int Q4T8(int Q5VX, int Q463) {
-	int num = get_spell_animation_frame(Q5VX, Q463);
-	int Q5NC = 0x00;
+function int get_stat_effect_callback_type(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(stat_type, delta);
+	int callback_type = 0x00;
 	switch(num) {
 	case 0x01
-		Q5NC = 0x67;
+		callback_type = 0x67;
 		break;
 	case 0x02
-		Q5NC = 0x68;
+		callback_type = 0x68;
 		break;
 	case 0x03
-		Q5NC = 0x69;
+		callback_type = 0x69;
 		break;
 	case 0x04
-		Q5NC = 0x6A;
+		callback_type = 0x6A;
 		break;
 	case 0x05
-		Q5NC = 0x6B;
+		callback_type = 0x6B;
 		break;
 	case 0x06
-		Q5NC = 0x6C;
+		callback_type = 0x6C;
 		break;
 	}
-	return(Q5NC);
+	return(callback_type);
 }
 
 function int Q432(obj user, int Q5VX, int Q463) {
 	if (Q463 == 0x00) {
 		return(0x00);
 	}
-	return(hasScript(user, Q4T9(Q5VX, Q463)));
+	return(hasScript(user, get_stat_effect_script_name(Q5VX, Q463)));
 }
 
 function void Q43I(obj user, int Q5VX, int Q463, int Q4NC) {
@@ -1470,8 +1470,8 @@ function void Q43I(obj user, int Q5VX, int Q463, int Q4NC) {
 	if (!isMobile(user)) {
 		return();
 	}
-	string Q5OK = Q4T9(Q5VX, Q463);
-	int Q4AT = Q4T8(Q5VX, Q463);
+	string Q5OK = get_stat_effect_script_name(Q5VX, Q463);
+	int Q4AT = get_stat_effect_callback_type(Q5VX, Q463);
 	setObjVar(user, Q5OK, Q463);
 	int Q4I5 = modifyStat(user, Q5VX, Q463);
 	attachScript(user, Q5OK);
@@ -1486,7 +1486,7 @@ function void modify_character_stat(obj user, int Q5VX, int Q463) {
 	if (Q463 == 0x00) {
 		return();
 	}
-	int has_crystal_var = modifyStat(user, stat_type, Q463);
+	int result = modifyStat(user, stat_type, Q463);
 	return();
 }
 
@@ -1504,8 +1504,8 @@ function int Q41Q(obj user, int Q5VX, int Q463, int Q4NC) {
 	return(0x00);
 }
 
-function int Q4TA(int Q5VX, int Q463) {
-	int num = get_spell_animation_frame(Q5VX, Q463);
+function int get_stat_effect_sfx_id(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(stat_type, delta);
 	switch(num) {
 	case 0x01
 		return(0x01EE);
@@ -1523,8 +1523,8 @@ function int Q4TA(int Q5VX, int Q463) {
 	return(0x00);
 }
 
-function int get_skill_icon_id(int Q5VX, int Q4ID) {
-	if (compass_direction) {
+function int get_stat_gump_icon_id(int Q5VX, int Q4ID) {
+	if (is_up) {
 		return(0x375A);
 	} else {
 		return(0x3779);
@@ -1544,7 +1544,7 @@ function void Q42D(obj it, int Q5VX, int Q4ID) {
 	if (!isMobile(it)) {
 		return();
 	}
-	string name = Q4T9(Q5VX, Q463);
+	string name = get_stat_effect_script_name(Q5VX, Q463);
 	if (hasObjVar(it, name)) {
 		Q463 = getObjVar(it, name);
 		modify_character_stat(it, Q5VX, 0x00 - Q463);
@@ -1615,17 +1615,17 @@ function int is_spell_component(obj Q4XN) {
 	return(0x00);
 }
 
-function int Q49W(obj Q4XN, obj Q5KD, obj Q5KC, int Q5NM) {
-	if (Q5KC == NULL()) {
+function int validate_spell_use(obj Q4XN, obj Q5KD, obj Q5KC, int Q5NM) {
+	if (target == NULL()) {
 		return(0x00);
 	}
-	if (is_spell_component(Q4XN)) {
-		if ((!isEquipped(Q4XN)) || (containedBy(Q4XN) != Q5KD)) {
-			systemMessage(Q5KD, "You must equip this item to use it.");
+	if (is_spell_component(item)) {
+		if ((!isEquipped(item)) || (containedBy(item) != user)) {
+			systemMessage(user, "You must equip this item to use it.");
 			return(0x00);
 		}
 	}
-	return(validate_target_in_range(Q5KD, Q5KC, Q5NM));
+	return(validate_target_in_range(user, target, reverse));
 }
 
 function void remove_reflection_effect(obj it) {
@@ -1640,7 +1640,7 @@ function int calculate_spell_damage_by_level(int Q52T) {
 	int num;
 	int die;
 	int damage_bonus;
-	switch(quest_difficulty_level) {
+	switch(circle_level) {
 	case 0x01
 		num = 0x01;
 		die = 0x03;
@@ -1694,44 +1694,44 @@ function int apply_skill_bonus_to_damage(int Q5TQ, int damage) {
 	return(skill_adjusted_damage);
 }
 
-function int Q43G(obj Q5UY, obj Q4XN, int damage) {
-	int Q5TQ = 0x00;
-	if (isValid(Q5UY)) {
-		if (hasObjVar(Q5UY, "magicItemDamage")) {
-			int Q54V = getObjVar(Q5UY, "magicItemDamage");
-			Q5TQ = Q54V * 0x0A;
+function int scale_damage_by_magery(obj Q5UY, obj Q4XN, int damage) {
+	int skill_bonus = 0x00;
+	if (isValid(spell_obj)) {
+		if (hasObjVar(spell_obj, "magicItemDamage")) {
+			int item_damage_mod = getObjVar(spell_obj, "magicItemDamage");
+			skill_bonus = item_damage_mod * 0x0A;
 		} else {
-			if (isValid(Q4XN)) {
-				if (isMobile(Q4XN)) {
-					Q5TQ = getSkillLevel(Q4XN, 0x19);
+			if (isValid(caster)) {
+				if (isMobile(caster)) {
+					skill_bonus = getSkillLevel(caster, 0x19);
 				}
 			}
 		}
 	} else {
-		if (isValid(Q4XN)) {
-			if (isMobile(Q4XN)) {
-				Q5TQ = getSkillLevel(Q4XN, 0x19);
+		if (isValid(caster)) {
+			if (isMobile(caster)) {
+				skill_bonus = getSkillLevel(caster, 0x19);
 			}
 		}
 	}
-	return(apply_skill_bonus_to_damage(Q5TQ, damage));
+	return(apply_skill_bonus_to_damage(skill_bonus, damage));
 }
 
-function int Q428(obj Q5UY, int gold_amount, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int damage = gold_amount;
+function int Q428(obj Q5UY, int Q45Y, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int damage = Q45Y;
 	if (isNPC(dest)) {
-		damage = gold_amount * 0x02;
+		damage = Q45Y * 0x02;
 	}
 	obj caster = Q5U8;
 	if (Q5NQ) {
 		caster = dest;
 	}
-	damage = Q43G(Q5UY, caster, damage);
+	damage = scale_damage_by_magery(Q5UY, caster, damage);
 	if (isValid(dest)) {
 		if (inJusticeRegion(getLocation(dest))) {
-			damage = Q4BI(Q5U8, dest, damage);
+			damage = apply_magic_resist_no_learn(Q5U8, dest, damage);
 		} else {
-			damage = Q4BH(Q5U8, dest, damage);
+			damage = apply_magic_resist_with_learn(Q5U8, dest, damage);
 		}
 	}
 	Q423(Q5U8, dest, damage, Q65M, Q5NQ);
@@ -1744,18 +1744,18 @@ function int Q427(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
 }
 
 function int Q429(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
-	int Q5UW = Q42S(Q5UY);
+	int Q5UW = get_spell_circle(Q5UY);
 	return(Q427(Q5UY, Q5UW, Q5U8, dest, Q65M, Q5NQ));
 }
 
-function int Q42B(int range, obj Q5UY, int gold_amount, obj Q5U8, list Q5YQ, int Q65M) {
+function int Q42B(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) {
 	int num = numInList(Q5YQ);
-	int damage = gold_amount;
+	int damage = Q45Y;
 	if (num > 0x01) {
 		damage = damage * 0x02;
 	}
 	int Q5I0 = damage / num;
-	if ((gold_amount > 0x00) && (Q5I0 <= 0x00)) {
+	if ((Q45Y > 0x00) && (Q5I0 <= 0x00)) {
 		Q5I0 = 0x01;
 	}
 	obj Q5HY;
@@ -1773,7 +1773,7 @@ function int Q42B(int range, obj Q5UY, int gold_amount, obj Q5U8, list Q5YQ, int
 			scriptTrig(Q5HY, 0x01, Q5U8);
 		}
 	}
-	return(gold_amount);
+	return(Q45Y);
 }
 
 function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
@@ -1782,7 +1782,7 @@ function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) 
 }
 
 function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
-	int Q5UW = Q42S(Q5UY);
+	int Q5UW = get_spell_circle(Q5UY);
 	return(Q42A(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
 }
 
@@ -1825,39 +1825,39 @@ function int adjust_notoriety_with_bounds(obj it, int Q463, int Q5JO, int Q5BI) 
 	return(0x00);
 }
 
-function int Q41W(obj Q5U8, obj dest, int Q5NM, int Q524, int Q54K) {
-	obj Q5AQ = Q5U8;
-	obj Q5A9 = dest;
-	if (Q5AQ == Q5A9) {
+function int apply_helpful_spell_notoriety(obj Q5U8, obj dest, int Q5NM, int Q524, int Q54K) {
+	obj aggressor = caster;
+	obj recipient = dest;
+	if (aggressor == recipient) {
 		return(0x00);
 	}
-	if (Q5NM) {
-		Q5AQ = dest;
-		Q5A9 = Q5U8;
+	if (reverse) {
+		aggressor = dest;
+		recipient = caster;
 	}
 	if (getCompileFlag(0x01)) {
-		if (Q524 == 0x01) {
-			receiveHelpfulActionFrom(Q5A9, Q5AQ);
-			int value = getKarma(Q5A9) / 0x05;
-			changeKarma(Q5AQ, value);
+		if (action_type == 0x01) {
+			receiveHelpfulActionFrom(recipient, aggressor);
+			int value = getKarma(recipient) / 0x05;
+			changeKarma(aggressor, value);
 		}
 	}
 	if (!getCompileFlag(0x01)) {
-		int Q4IA = NotorietyCompare(Q5AQ, Q5A9);
-		if ((Q524 == 0x01) && (Q4IA == 0x01) && (!is_pet_has_boss(Q5A9, Q5AQ))) {
-			int Q463 = 0x00 - ((Q54K + 0x01) / 0x02);
-			int Q5BI = (0x00 - (((Q54K + 0x01) / 0x02) * 0x18));
-			if (adjust_notoriety_with_bounds(Q5AQ, Q463, 0x00, Q5BI)) {
-				systemMessage(Q5AQ, "That action is frowned upon.");
+		int notoriety_cmp = NotorietyCompare(aggressor, recipient);
+		if ((action_type == 0x01) && (notoriety_cmp == 0x01) && (!pet_has_boss(recipient, aggressor))) {
+			int delta = 0x00 - ((circle_level + 0x01) / 0x02);
+			int min_bound = (0x00 - (((circle_level + 0x01) / 0x02) * 0x18));
+			if (adjust_notoriety_with_bounds(aggressor, delta, 0x00, min_bound)) {
+				systemMessage(aggressor, "That action is frowned upon.");
 			}
-			return(Q463);
+			return(delta);
 		}
 	}
 	return(0x00);
 }
 
 function int Q41J(obj Q5U8, obj dest, int Q5NM, obj Q5UY) {
-	return(Q41W(Q5U8, dest, Q5NM, 0x01, Q42S(Q5UY)));
+	return(apply_helpful_spell_notoriety(Q5U8, dest, Q5NM, 0x01, get_spell_circle(Q5UY)));
 }
 
 function void super_target_object(obj Q68S, obj Q68D) {
@@ -1885,18 +1885,18 @@ function void mark_as_criminal(obj Q68S, int Q4NC) {
 	return();
 }
 
-function loc Q5I9(obj Q68S) {
-	loc Q4G3 = getLocation(Q68S);
-	loc Q4BA = Q4G3;
-	int find = findGoodSpotNearMin(Q4BA, 0x01, 0x01, 0x10, 0x01);
-	if ((!find) || (!check_multi_at_locations_equal(Q68S, Q4BA)) || (!canSeeLoc(Q68S, Q4BA))) {
-		Q4BA = (0x00 - 0x01), (0x00 - 0x01), (0x00 - 0x01);
+function loc find_summon_location(obj Q68S) {
+	loc origin = getLocation(user);
+	loc spot = origin;
+	int find = findGoodSpotNearMin(spot, 0x01, 0x01, 0x10, 0x01);
+	if ((!find) || (!is_obj_on_same_multi_as_loc(user, spot)) || (!canSeeLoc(user, spot))) {
+		spot = (0x00 - 0x01), (0x00 - 0x01), (0x00 - 0x01);
 	}
-	return(Q4BA);
+	return(spot);
 }
 
 function int calculate_spell_delay(obj caster, int Q52T) {
-	return(0x0F + ((getSkillLevel(caster, 0x19) * 0x02) / quest_difficulty_level));
+	return(0x0F + ((getSkillLevel(caster, 0x19) * 0x02) / circle_level));
 }
 
 function int has_callback_flag(obj Q68S) {
@@ -1963,8 +1963,8 @@ function void Q4M9(obj spell, obj caster) {
 
 function obj extract_user_from_container(obj this, list args) {
 	obj user = args[0x00];
-	obj hint_subject_object = getTopmostContainer(this);
-	if ((hint_subject_object != NULL()) && (hint_subject_object != user)) {
+	obj container = getTopmostContainer(this);
+	if ((container != NULL()) && (container != user)) {
 		user = NULL();
 	}
 	return(user);
@@ -2040,12 +2040,12 @@ function int is_teleporter(obj it) {
 	return(0x00);
 }
 
-function int Q509(loc where, int range) {
-	list Q5FJ;
-	getObjectsInRange(Q5FJ, where, range);
-	int num = numInList(Q5FJ);
+function int has_teleporter_in_range(loc where, int range) {
+	list objects;
+	getObjectsInRange(objects, where, range);
+	int num = numInList(objects);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q5FJ[i];
+		obj it = objects[i];
 		if (is_teleporter(it)) {
 			return(0x01);
 		}
@@ -2057,10 +2057,10 @@ function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int wall
 	if (!canSeeLoc(user, place)) {
 		return(0x00);
 	}
-	if (Q509(place, 0x03)) {
+	if (has_teleporter_in_range(place, 0x03)) {
 		return(0x00);
 	}
-	obj Q4EZ = Q4EQ(objtype, place);
+	obj Q4EZ = create_object_if_no_wall(objtype, place);
 	if (Q4EZ != NULL()) {
 		set_spell_caster(Q4EZ, user);
 		copyControllerInfo(Q4EZ, user);
@@ -2079,37 +2079,37 @@ function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int wall
 	return(0x00);
 }
 
-function void Q5RD(obj Q68S, obj Q5UY) {
-	if (!has_targeting_script(Q68S)) {
-		attachScript(Q68S, "targeting");
+function void begin_targeting(obj Q68S, obj Q5UY) {
+	if (!has_targeting_script(user)) {
+		attachScript(user, "targeting");
 	}
-	setObjVar(Q68S, "targetingForObj", Q5UY);
+	setObjVar(user, "targetingForObj", spell);
 	return();
 }
 
-function int Q4C8(obj Q68S, obj Q5UY) {
-	if (!has_targeting_script(Q68S)) {
+function int confirm_and_clear_targeting(obj Q68S, obj Q5UY) {
+	if (!has_targeting_script(user)) {
 		return(0x00);
 	}
-	obj Q4D2;
-	Q4D2 = getObjVar(Q68S, "targetingForObj");
-	if (Q5UY != Q4D2) {
+	obj targeting_obj;
+	targeting_obj = getObjVar(user, "targetingForObj");
+	if (spell != targeting_obj) {
 		return(0x00);
 	}
-	detachScript(Q68S, "targeting");
-	removeObjVar(Q68S, "targetingForObj");
+	detachScript(user, "targeting");
+	removeObjVar(user, "targetingForObj");
 	return(0x01);
 }
 
-function int Q504(obj caster, int Q5US) {
-	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(Q5US), 0x28) >= 0x01F4) {
+function int is_spell_guaranteed_success(obj caster, int Q5US) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(circle), 0x28) >= 0x01F4) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int Q4A8(obj caster, int Q5US) {
-	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(Q5US), 0x28) > 0x00) {
+function int can_attempt_spell(obj caster, int Q5US) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(circle), 0x28) > 0x00) {
 		return(0x01);
 	}
 	return(0x00);
@@ -2128,7 +2128,7 @@ function int is_valid_harm_target(obj caster, obj victim) {
 	return(0x01);
 }
 
-function void Q556(obj it) {
+function void scatter_npc(obj it) {
 	if (isNPC(it)) {
 		if (is_valid_harm_target(NULL(), it)) {
 			loc where = getLocation(it);
@@ -2179,13 +2179,13 @@ function int is_specific_type(obj it) {
 	return(0x00);
 }
 
-function int Q46M(loc where, obj Q68S) {
-	list Q5FJ;
-	getObjectsAt(Q5FJ, where);
-	int num = numInList(Q5FJ);
+function int has_gate_at_loc(loc where, obj Q68S) {
+	list objects;
+	getObjectsAt(objects, where);
+	int num = numInList(objects);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q5FJ[i];
-		if (it != Q68S) {
+		obj it = objects[i];
+		if (it != exclude) {
 			if (is_specific_type(it)) {
 				return(0x01);
 			}
@@ -2195,7 +2195,7 @@ function int Q46M(loc where, obj Q68S) {
 }
 
 function int Q46L(loc where) {
-	return(Q46M(where, NULL()));
+	return(has_gate_at_loc(where, NULL()));
 }
 
 function int is_valid_spell_target(obj usedon) {
@@ -2225,7 +2225,7 @@ function void trigger_mana_drain(obj it) {
 }
 
 function void trigger_mana_drain_if_enabled(obj it, int Q5NC) {
-	if (!has_crystal_var) {
+	if (!disabled) {
 		shortcallback(it, 0x01, 0x48);
 	}
 	return();

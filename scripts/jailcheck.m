@@ -16,13 +16,13 @@ function int is_in_jail_location(obj Q4XN) {
 	return(0x00);
 }
 
-function void teleport_jailed_player_to_unjail_location(obj Q4XN) {
+function void teleport_to_unjail_location(obj Q4XN) {
 	loc unjail_location = 0x05E0, 0x05F9, 0x28;
 	if (hasObjVar(crystal_obj, "UnJailLoc")) {
 		unjail_location = getObjVar(crystal_obj, "UnJailLoc");
 		removeObjVar(crystal_obj, "UnJailLoc");
 	}
-	int container_result = teleport(crystal_obj, unjail_location);
+	int teleport_result = teleport(crystal_obj, unjail_location);
 	return();
 }
 
@@ -30,7 +30,7 @@ trigger callback(0x74) {
 	shortcallback(this, 0x01, 0x75);
 	if (is_in_jail_location(this)) {
 		Q5M6 = 0x01;
-		teleport_jailed_player_to_unjail_location(this);
+		teleport_to_unjail_location(this);
 	}
 	return(0x01);
 }

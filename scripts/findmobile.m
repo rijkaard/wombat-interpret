@@ -3,34 +3,34 @@ member list Q4QN;
 member int Q5E0;
 
 function int filter_objects_by_criteria(list Q57R) {
-	int message_queue_count = numInList(objects_to_filter_list);
+	int match_count = numInList(objects_to_filter_list);
 	if (hasObjVar(this, "findScript")) {
-		int previous_list_count = message_queue_count;
-		message_queue_count = 0x00;
+		int previous_list_count = match_count;
+		match_count = 0x00;
 		string find_script_name = getObjVar(this, "findScript");
 		for (int i = 0x00; i < previous_list_count; i++) {
-			obj container_obj = objects_to_filter_list[0x00];
+			obj candidate = objects_to_filter_list[0x00];
 			removeItem(objects_to_filter_list, 0x00);
-			if (hasScript(container_obj, find_script_name)) {
-				message_queue_count++;
-				append(objects_to_filter_list, container_obj);
+			if (hasScript(candidate, find_script_name)) {
+				match_count++;
+				append(objects_to_filter_list, candidate);
 			}
 		}
 	}
 	if (hasObjVar(this, "findTemplate")) {
-		previous_list_count = message_queue_count;
-		message_queue_count = 0x00;
+		previous_list_count = match_count;
+		match_count = 0x00;
 		int find_template_id = getObjVar(this, "findTemplate");
 		for (i = 0x00; i < previous_list_count; i++) {
-			container_obj = objects_to_filter_list[0x00];
+			candidate = objects_to_filter_list[0x00];
 			removeItem(objects_to_filter_list, 0x00);
-			if (getTemplate(container_obj) == find_template_id) {
-				message_queue_count++;
-				append(objects_to_filter_list, container_obj);
+			if (getTemplate(candidate) == find_template_id) {
+				match_count++;
+				append(objects_to_filter_list, candidate);
 			}
 		}
 	}
-	return(message_queue_count);
+	return(match_count);
 }
 
 function void scan() {
@@ -71,6 +71,6 @@ trigger textentry(0x029A) {
 		systemMessage(sender, "Invalid mobile");
 		return(0x00);
 	}
-	int given_item = teleport(sender, getLocation(Q4QN[Q5FR]));
+	int Q4Q1 = teleport(sender, getLocation(Q4QN[Q5FR]));
 	return(0x00);
 }

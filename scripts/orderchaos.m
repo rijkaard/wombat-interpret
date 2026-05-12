@@ -79,7 +79,7 @@ trigger speech("virtue*guard") {
 	if (getCompileFlag(0x01)) {
 		return(0x01);
 	}
-	int given_item = Q5YE(speaker, this);
+	int Q4Q1 = Q5YE(speaker, this);
 	return(0x00);
 }
 
@@ -91,14 +91,14 @@ function int isOrderGuard(obj speaker) {
 	return(hasScript(speaker, "orderguild"));
 }
 
-function int get_appropriate_guard_check_order_mode(obj speaker) {
+function int is_speaker_same_faction(obj speaker) {
 	if (Q4YU) {
 		return(isOrderGuard(speaker));
 	}
 	return(isChaosGuard(speaker));
 }
 
-function int get_appropriate_guard_check_chaos_mode(obj speaker) {
+function int is_speaker_rival_faction(obj speaker) {
 	if (Q4YU) {
 		return(isChaosGuard(speaker));
 	}
@@ -108,7 +108,7 @@ function int get_appropriate_guard_check_chaos_mode(obj speaker) {
 function void Q4CQ(obj speaker) {
 	list Q5H7;
 	string Q58D;
-	if (get_appropriate_guard_check_chaos_mode(speaker)) {
+	if (is_speaker_rival_faction(speaker)) {
 		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		if (!Q4VD(speaker)) {
@@ -123,7 +123,7 @@ function void Q4CQ(obj speaker) {
 		bark(this, Q58D);
 		return();
 	}
-	if (get_appropriate_guard_check_order_mode(speaker)) {
+	if (is_speaker_same_faction(speaker)) {
 		Q5H7 = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		bark(this, Q58D);
@@ -192,7 +192,7 @@ function int Q4V2(obj speaker) {
 	return(0x00);
 }
 
-function int check_speaker_is_dialogue_partner(obj speaker) {
+function int handle_nay_response(obj speaker) {
 	if (speaker != Q5YH) {
 		return(0x01);
 	}
@@ -210,9 +210,9 @@ trigger speech("yea") {
 }
 
 trigger speech("no") {
-	return(check_speaker_is_dialogue_partner(speaker));
+	return(handle_nay_response(speaker));
 }
 
 trigger speech("nay") {
-	return(check_speaker_is_dialogue_partner(speaker));
+	return(handle_nay_response(speaker));
 }

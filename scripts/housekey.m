@@ -23,13 +23,13 @@ function int check_has_lockdown_script(obj it) {
 function int key_unlocks_house(obj key, obj house) {
 	list key_unlock_list;
 	getObjListVar(key_unlock_list, key, "whatIUnlock");
-	list unlock_list;
+	list Q5Z5;
 	if (hasObjVar(house, "myhousedoors")) {
-		getObjListVar(unlock_list, house, "myhousedoors");
+		getObjListVar(Q5Z5, house, "myhousedoors");
 	}
-	int contents_item_count = numInList(unlock_list);
-	for (int door_index = 0x00; door_index < contents_item_count; door_index++) {
-		if (isInList(key_unlock_list, unlock_list[door_index])) {
+	int door_count = numInList(Q5Z5);
+	for (int door_index = 0x00; door_index < door_count; door_index++) {
+		if (isInList(key_unlock_list, Q5Z5[door_index])) {
 			return(0x01);
 		}
 	}

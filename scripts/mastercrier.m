@@ -18,22 +18,22 @@ trigger message("towncrierremove") {
 	return(0x01);
 }
 
-function void Q55I(string Q56W, list args) {
+function void broadcast_to_criers(string Q56W, list args) {
 	int num = numInList(Q641);
 	for (int i = 0x00; i < num; i++) {
 		obj it = Q641[i];
-		multiMessage(it, Q56W, args);
+		multiMessage(it, msg_key, args);
 	}
 	return();
 }
 
 trigger message("towncrieraddmessage") {
-	Q55I("towncrieraddmessage", args);
+	broadcast_to_criers("towncrieraddmessage", args);
 	return(0x01);
 }
 
 trigger message("towncrierremovemessage") {
-	Q55I("towncrierremovemessage", args);
+	broadcast_to_criers("towncrierremovemessage", args);
 	return(0x01);
 }
 

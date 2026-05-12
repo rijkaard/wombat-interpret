@@ -1,0 +1,1589 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for Q-codes in the OUTPUT — do not include already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"         → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: mapmaking.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  mapmaking.Q6A4  [function (returns void)]
+  mapmaking.Q6A4:Q60G  [param (obj)]
+
+--- FULL SOURCE: mapmaking.m ---
+inherits sk_table;
+
+member obj Q60G;
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	detachScript(this, "mapmaking");
+	return(0x00);
+}
+
+trigger message("useSkill") {
+	callback(this, 0x0A, 0x4D);
+	systemMessage(this, "Select the map upon which to draw.");
+	targetObj(this, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	list Q60H = 0x14EB, 0x14EC, 0x14ED, 0x14EE;
+	int Q4QI = 0x00;
+	for (int i = 0x00; i < 0x04; i++) {
+		int Q615 = getObjType(usedon);
+		int Q60Q = Q60H[i];
+		if (Q615 == Q60Q) {
+			Q4QI = 0x01;
+		}
+	}
+	if (!Q4QI) {
+		barkTo(usedon, user, "This is not a map.");
+		return(0x00);
+	}
+	if (hasObjVar(usedon, "wasHandMade")) {
+		barkTo(usedon, user, "You cannot overwrite this carefully hand-drawn map!");
+		return(0x00);
+	}
+	Q60G = usedon;
+	list Q55C = 0x196F, "A map of the local environs.", 0x1970, "A map suitable for cities.", 0x1971, "A moderately sized sea chart.", 0x1972, "A map of the world.";
+	selectType(user, this, 0x1A, "Attempt what scale of map?", Q55C);
+	return(0x00);
+}
+
+function void Q6A4(obj Q60G) {
+	if (hasObjVar(Q60G, "stockmap")) {
+		removeObjVar(Q60G, "stockmap");
+		if (hasObjVar(Q60G, "lookAtText")) {
+			removeObjVar(Q60G, "lookAtText");
+		}
+	}
+	return;
+}
+
+trigger typeselected(0x1A) {
+	bark(Q60G, "Making the map now.");
+	if (hasObjVar(Q60G, "valueless")) {
+		removeObjVar(this, "valueless");
+	}
+	if (!testSkill(this, 0x0C)) {
+		Q6A4(Q60G);
+		setMapProperties(Q60G, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
+		barkTo(Q60G, this, "Thy trembling hand results in an unusable map.");
+		if (random(0x00, 0x03) == 0x01) {
+			deleteObject(Q60G);
+		}
+		return(0x00);
+	}
+	int Q4OH;
+	int Q5OG;
+	int skill = getSkillLevel(this, 0x0C);
+	loc Q5ZU = getLocation(this);
+	switch(objtype) {
+	case 0x196F
+		Q5OG = 0x04;
+		break;
+	case 0x1970
+		Q5OG = 0x08;
+		break;
+	case 0x1971
+		Q5OG = 0x14;
+		break;
+	case 0x1972
+		Q5OG = 0x28;
+		Q5ZU = 0x0580, 0x0680, 0x00;
+		break;
+	default
+		Q5OG = 0x01;
+		break;
+	}
+	if (skill < 0x0A) {
+		skill = 0x0A;
+	}
+	Q4OH = ((skill * Q5OG) / 0x02) + 0x40;
+	int Q5T8 = Q4OH / 0x02;
+	if (Q5OG > 0x0A) {
+		Q5T8 = Q5T8 - (Q5T8 / 0x03);
+	}
+	if (Q5T8 < 0xC8) {
+		Q5T8 = 0xC8;
+	}
+	if (Q5T8 > 0x0190) {
+		Q5T8 = 0x0190;
+	}
+	if (Q5T8 > Q4OH) {
+		Q4OH = Q5T8;
+	}
+	int Q69M = Q5T8;
+	int Q69X = Q5T8;
+	int Q4AV = getX(Q5ZU);
+	int Q4AW = getY(Q5ZU);
+	int Q69G = Q4AV - Q4OH;
+	int Q69P = Q4AW - Q4OH;
+	int Q69I = Q4AV + Q4OH;
+	int Q69R = Q4AW + Q4OH;
+	if (Q69G < 0x00) {
+		Q69G = 0x00;
+	}
+	if (Q69I > 0x13FF) {
+		Q69I = 0x144F;
+	}
+	if (Q69P < 0x00) {
+		Q69P = 0x00;
+	}
+	if (Q69R > 0x0FFF) {
+		Q69R = 0x0FFF;
+	}
+	Q6A4(Q60G);
+	setMapProperties(Q60G, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
+	setObjVar(Q60G, "wasHandMade", 0x01);
+	barkTo(Q60G, this, "With great care, thou dost make a chart of the geography.");
+	return(0x00);
+}
+
+
+--- CALL SITES: Q6A4 (3 shown) ---
+[mapmaking.m line 48]
+   40: 		return(0x00);
+   41: 	}
+   42: 	Q60G = usedon;
+   43: 	list Q55C = 0x196F, "A map of the local environs.", 0x1970, "A map suitable for cities.", 0x1971, "A moderately sized sea chart.", 0x1972, "A map of the world.";
+   44: 	selectType(user, this, 0x1A, "Attempt what scale of map?", Q55C);
+   45: 	return(0x00);
+   46: }
+   47: 
+→  48: function void Q6A4(obj Q60G) {
+   49: 	if (hasObjVar(Q60G, "stockmap")) {
+   50: 		removeObjVar(Q60G, "stockmap");
+   51: 		if (hasObjVar(Q60G, "lookAtText")) {
+   52: 			removeObjVar(Q60G, "lookAtText");
+   53: 		}
+   54: 	}
+   55: 	return;
+   56: }
+
+[mapmaking.m line 64]
+   56: }
+   57: 
+   58: trigger typeselected(0x1A) {
+   59: 	bark(Q60G, "Making the map now.");
+   60: 	if (hasObjVar(Q60G, "valueless")) {
+   61: 		removeObjVar(this, "valueless");
+   62: 	}
+   63: 	if (!testSkill(this, 0x0C)) {
+→  64: 		Q6A4(Q60G);
+   65: 		setMapProperties(Q60G, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
+   66: 		barkTo(Q60G, this, "Thy trembling hand results in an unusable map.");
+   67: 		if (random(0x00, 0x03) == 0x01) {
+   68: 			deleteObject(Q60G);
+   69: 		}
+   70: 		return(0x00);
+   71: 	}
+   72: 	int Q4OH;
+
+[mapmaking.m line 131]
+  123: 		Q69I = 0x144F;
+  124: 	}
+  125: 	if (Q69P < 0x00) {
+  126: 		Q69P = 0x00;
+  127: 	}
+  128: 	if (Q69R > 0x0FFF) {
+  129: 		Q69R = 0x0FFF;
+  130: 	}
+→ 131: 	Q6A4(Q60G);
+  132: 	setMapProperties(Q60G, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
+  133: 	setObjVar(Q60G, "wasHandMade", 0x01);
+  134: 	barkTo(Q60G, this, "With great care, thou dost make a chart of the geography.");
+  135: 	return(0x00);
+  136: }
+  137: 
+
+
+=== SCRIPT: markbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  markbase.Q4A2  [function (returns int)]
+
+--- FULL SOURCE: markbase.m ---
+inherits spelskil;
+
+function int Q4A2(obj it) {
+	int objtype = getObjType(it);
+	switch(objtype) {
+	case 0x1F14
+	case 0x1F15
+	case 0x1F16
+	case 0x1F17
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int Q43D(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (!isValid(usedon)) {
+		bark(user, "I cannot mark that object.");
+		return(0x00);
+	}
+	if ((containedBy(usedon) == NULL()) && (canSeeObj(user, usedon) != 0x01)) {
+		bark(user, "I cannot see that object.");
+		return(0x00);
+	}
+	if (isMobile(usedon) || (!Q4A2(usedon))) {
+		bark(user, "I cannot mark that object.");
+		return(0x00);
+	}
+	if (isOnAnyMulti(user)) {
+		bark(user, "You can not mark an object at that location.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4KT(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (Q43D(user, usedon)) {
+		loc Q4VS = getLocation(user);
+		if (is_teleport_destination_allowed(Q4VS)) {
+			Q5NC = 0x01;
+			setObjVar(usedon, "markLoc", Q4VS);
+			list Q5DR;
+			message(usedon, "marked", Q5DR);
+			doLocAnimation(getLocation(usedon), 0x3779, 0x0A, 0x0F, 0x00, 0x00);
+			sfx(Q4VS, 0x01FA, 0x00);
+		} else {
+			systemMessage(user, "Thy spell doth not appear to work...");
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4A2 (2 shown) ---
+[markbase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4A2(obj it) {
+    4: 	int objtype = getObjType(it);
+    5: 	switch(objtype) {
+    6: 	case 0x1F14
+    7: 	case 0x1F15
+    8: 	case 0x1F16
+    9: 	case 0x1F17
+   10: 		return(0x01);
+   11: 		break;
+
+[markbase.m line 31]
+   23: 	if (!isValid(usedon)) {
+   24: 		bark(user, "I cannot mark that object.");
+   25: 		return(0x00);
+   26: 	}
+   27: 	if ((containedBy(usedon) == NULL()) && (canSeeObj(user, usedon) != 0x01)) {
+   28: 		bark(user, "I cannot see that object.");
+   29: 		return(0x00);
+   30: 	}
+→  31: 	if (isMobile(usedon) || (!Q4A2(usedon))) {
+   32: 		bark(user, "I cannot mark that object.");
+   33: 		return(0x00);
+   34: 	}
+   35: 	if (isOnAnyMulti(user)) {
+   36: 		bark(user, "You can not mark an object at that location.");
+   37: 		return(0x00);
+   38: 	}
+   39: 	return(0x01);
+
+
+=== SCRIPT: markedobject.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  markedobject.Q4RK  [function (returns int)]
+  markedobject.Q4RK:Q46O  [param (string)]
+  markedobject.Q4RK:Q46P  [local variable]
+  markedobject.Q4RK:Q53A  [local variable]
+  markedobject.Q4RK:Q5X8  [local variable]
+  markedobject.Q4RH  [function (returns loc)]
+  markedobject.Q4RH:Q4NJ  [param (int)]
+  markedobject.Q4TG  [function (returns string)]
+  markedobject.Q4TG:Q4NJ  [param (int)]
+
+--- FULL SOURCE: markedobject.m ---
+inherits globals;
+
+forward int Q4RK(string );
+
+forward loc Q4RH(int );
+
+forward string Q4TG(int );
+
+trigger creation {
+	string Q46O;
+	string Q4HR;
+	loc Q61V = getLocation(this);
+	loc Q64W;
+	loc Q4HQ;
+	int Q4NJ;
+	int Q4HH;
+	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
+	string Q5WM = Q4HH;
+	Q4NJ = Q4RK(Q46O);
+	if (Q4NJ == 0x029A) {
+		return(0x00);
+	}
+	Q4HQ = Q4RH(Q4NJ);
+	Q4HR = Q4TG(Q4NJ);
+	setObjVar(this, "markLoc", Q4HQ);
+	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+	return(0x00);
+}
+
+function int Q4RK(string Q46O) {
+	list Q46P = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
+	string name;
+	int Q53A = numInList(Q46P);
+	for (int i = 0x00; i < Q53A; i++) {
+		name = Q46P[i];
+		if (Q46O == name) {
+			string Q5X8 = i;
+			return(i);
+		}
+	}
+	return(0x029A);
+}
+
+function loc Q4RH(int Q4NJ) {
+	loc city_location = 0x0615, 0x0652, 0x0A;
+	switch(city_index) {
+	case 0x00
+		city_location = 0x0615, 0x0652, 0x0A;
+		break;
+	case 0x01
+		city_location = 0x0A9A, 0x0875, 0x00;
+		break;
+	case 0x02
+		city_location = 0x0586, 0x0EF7, 0x00;
+		break;
+	case 0x03
+		city_location = 0x0E9C, 0x08BB, 0x14;
+		break;
+	case 0x04
+		city_location = 0x099D, 0x01B9, 0x0F;
+		break;
+	case 0x05
+		city_location = 0x116B, 0x0478, 0x00;
+		break;
+	case 0x06
+		city_location = 0x0E44, 0x09EE, 0x00;
+		break;
+	case 0x07
+		city_location = 0x0BA4, 0x0D71, 0x0F;
+		break;
+	case 0x08
+		city_location = 0x027B, 0x085E, 0x00;
+		break;
+	case 0x09
+		city_location = 0x0764, 0x0B21, 0x14;
+		break;
+	case 0x0A
+		city_location = 0x0B27, 0x037C, 0x00;
+		break;
+	case 0x0B
+		city_location = 0x0232, 0x03DC, 0x00;
+		break;
+	}
+	return(city_location);
+}
+
+function string Q4TG(int Q4NJ) {
+	string name = "Britain";
+	switch(city_index) {
+	case 0x00
+		name = "Britain";
+		break;
+	case 0x01
+		name = "Buccaneer's Den";
+		break;
+	case 0x02
+		name = "Jhelom";
+		break;
+	case 0x03
+		name = "Magincia";
+		break;
+	case 0x04
+		name = "Minoc";
+		break;
+	case 0x05
+		name = "Moonglow";
+		break;
+	case 0x06
+		name = "Ocllo";
+		break;
+	case 0x07
+		name = "Serpent's Hold";
+		break;
+	case 0x08
+		name = "Skara Brae";
+		break;
+	case 0x09
+		name = "Trinsic";
+		break;
+	case 0x0A
+		name = "Vesper";
+		break;
+	case 0x0B
+		name = "Yew";
+		break;
+	}
+	return(name);
+}
+
+
+--- CALL SITES: Q4RK (3 shown) ---
+[markedobject.m line 3]
+    1: inherits globals;
+    2: 
+→   3: forward int Q4RK(string );
+    4: 
+    5: forward loc Q4RH(int );
+    6: 
+    7: forward string Q4TG(int );
+    8: 
+    9: trigger creation {
+   10: 	string Q46O;
+   11: 	string Q4HR;
+
+[markedobject.m line 19]
+   11: 	string Q4HR;
+   12: 	loc Q61V = getLocation(this);
+   13: 	loc Q64W;
+   14: 	loc Q4HQ;
+   15: 	int Q4NJ;
+   16: 	int Q4HH;
+   17: 	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
+   18: 	string Q5WM = Q4HH;
+→  19: 	Q4NJ = Q4RK(Q46O);
+   20: 	if (Q4NJ == 0x029A) {
+   21: 		return(0x00);
+   22: 	}
+   23: 	Q4HQ = Q4RH(Q4NJ);
+   24: 	Q4HR = Q4TG(Q4NJ);
+   25: 	setObjVar(this, "markLoc", Q4HQ);
+   26: 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+   27: 	return(0x00);
+
+[markedobject.m line 30]
+   22: 	}
+   23: 	Q4HQ = Q4RH(Q4NJ);
+   24: 	Q4HR = Q4TG(Q4NJ);
+   25: 	setObjVar(this, "markLoc", Q4HQ);
+   26: 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+   27: 	return(0x00);
+   28: }
+   29: 
+→  30: function int Q4RK(string Q46O) {
+   31: 	list Q46P = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
+   32: 	string name;
+   33: 	int Q53A = numInList(Q46P);
+   34: 	for (int i = 0x00; i < Q53A; i++) {
+   35: 		name = Q46P[i];
+   36: 		if (Q46O == name) {
+   37: 			string Q5X8 = i;
+   38: 			return(i);
+
+
+--- CALL SITES: Q4RH (3 shown) ---
+[markedobject.m line 5]
+    1: inherits globals;
+    2: 
+    3: forward int Q4RK(string );
+    4: 
+→   5: forward loc Q4RH(int );
+    6: 
+    7: forward string Q4TG(int );
+    8: 
+    9: trigger creation {
+   10: 	string Q46O;
+   11: 	string Q4HR;
+   12: 	loc Q61V = getLocation(this);
+   13: 	loc Q64W;
+
+[markedobject.m line 23]
+   15: 	int Q4NJ;
+   16: 	int Q4HH;
+   17: 	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
+   18: 	string Q5WM = Q4HH;
+   19: 	Q4NJ = Q4RK(Q46O);
+   20: 	if (Q4NJ == 0x029A) {
+   21: 		return(0x00);
+   22: 	}
+→  23: 	Q4HQ = Q4RH(Q4NJ);
+   24: 	Q4HR = Q4TG(Q4NJ);
+   25: 	setObjVar(this, "markLoc", Q4HQ);
+   26: 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+   27: 	return(0x00);
+   28: }
+   29: 
+   30: function int Q4RK(string Q46O) {
+   31: 	list Q46P = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
+
+[markedobject.m line 44]
+   36: 		if (Q46O == name) {
+   37: 			string Q5X8 = i;
+   38: 			return(i);
+   39: 		}
+   40: 	}
+   41: 	return(0x029A);
+   42: }
+   43: 
+→  44: function loc Q4RH(int Q4NJ) {
+   45: 	loc city_location = 0x0615, 0x0652, 0x0A;
+   46: 	switch(city_index) {
+   47: 	case 0x00
+   48: 		city_location = 0x0615, 0x0652, 0x0A;
+   49: 		break;
+   50: 	case 0x01
+   51: 		city_location = 0x0A9A, 0x0875, 0x00;
+   52: 		break;
+
+
+--- CALL SITES: Q4TG (3 shown) ---
+[markedobject.m line 7]
+    1: inherits globals;
+    2: 
+    3: forward int Q4RK(string );
+    4: 
+    5: forward loc Q4RH(int );
+    6: 
+→   7: forward string Q4TG(int );
+    8: 
+    9: trigger creation {
+   10: 	string Q46O;
+   11: 	string Q4HR;
+   12: 	loc Q61V = getLocation(this);
+   13: 	loc Q64W;
+   14: 	loc Q4HQ;
+   15: 	int Q4NJ;
+
+[markedobject.m line 24]
+   16: 	int Q4HH;
+   17: 	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
+   18: 	string Q5WM = Q4HH;
+   19: 	Q4NJ = Q4RK(Q46O);
+   20: 	if (Q4NJ == 0x029A) {
+   21: 		return(0x00);
+   22: 	}
+   23: 	Q4HQ = Q4RH(Q4NJ);
+→  24: 	Q4HR = Q4TG(Q4NJ);
+   25: 	setObjVar(this, "markLoc", Q4HQ);
+   26: 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+   27: 	return(0x00);
+   28: }
+   29: 
+   30: function int Q4RK(string Q46O) {
+   31: 	list Q46P = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
+   32: 	string name;
+
+[markedobject.m line 87]
+   79: 		break;
+   80: 	case 0x0B
+   81: 		city_location = 0x0232, 0x03DC, 0x00;
+   82: 		break;
+   83: 	}
+   84: 	return(city_location);
+   85: }
+   86: 
+→  87: function string Q4TG(int Q4NJ) {
+   88: 	string name = "Britain";
+   89: 	switch(city_index) {
+   90: 	case 0x00
+   91: 		name = "Britain";
+   92: 		break;
+   93: 	case 0x01
+   94: 		name = "Buccaneer's Den";
+   95: 		break;
+
+
+=== SCRIPT: marker.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  marker.Q42N  [function (returns string)]
+  marker.Q42N:Q4D0  [param (loc)]
+  marker.Q42N:Q5K4  [param (loc)]
+  marker.Q430  [function (returns void)]
+  marker.Q430:Q4XN  [param (obj)]
+
+--- FULL SOURCE: marker.m ---
+inherits globals;
+
+function string Q42N(loc Q4D0, loc Q5K4) {
+	string desc;
+	loc location_coordinate;
+	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, mark_loc, Q5K4);
+	if (!has_crystal_var) {
+		desc = "an unknown location";
+	}
+	return(desc);
+}
+
+function void Q42Z(obj Q4XN) {
+	string text = "an unmarked recall rune";
+	if (hasObjVar(Q4XN, "markLoc")) {
+		loc Q55G = getObjVar(Q4XN, "markLoc");
+		loc Q5AH = getLocation(Q4XN);
+		string Q4HI = Q42N(Q55G, Q5AH);
+		text = "a recall rune for " + Q4HI;
+	}
+	setObjVar(Q4XN, "lookAtText", text);
+	return();
+}
+
+trigger creation {
+	Q42Z(this);
+	return(0x01);
+}
+
+trigger message("marked") {
+	Q42Z(this);
+	return(0x01);
+}
+
+function void Q430(obj Q4XN, obj user) {
+	if (!hasObjVar(crystal_obj, "markLoc")) {
+		systemMessage(user, "That rune is not yet marked.");
+		return();
+	}
+	systemMessage(user, "Please enter a description for this marked object:");
+	textEntry(crystal_obj, user, 0x15, 0x00, "");
+	return();
+}
+
+trigger textentry(0x15) {
+	if (!hasObjVar(this, "markLoc")) {
+		systemMessage(sender, "That rune is not yet marked.");
+		return(0x00);
+	}
+	if (button == 0x00) {
+		systemMessage(sender, "Request cancelled.");
+		return(0x00);
+	}
+	string Q4HJ = "a recall rune for ";
+	concat(Q4HJ, text);
+	setObjVar(this, "lookAtText", Q4HJ);
+	systemMessage(sender, "Rune now described as: " + Q4HJ);
+	return(0x00);
+}
+
+trigger use {
+	Q430(this, user);
+	return(0x00);
+}
+
+trigger isstackableon {
+	if ((hasObjVar(this, "markLoc")) || (hasObjVar(stackon, "markLoc"))) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q42N (2 shown) ---
+[marker.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function string Q42N(loc Q4D0, loc Q5K4) {
+    4: 	string desc;
+    5: 	loc location_coordinate;
+    6: 	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, mark_loc, Q5K4);
+    7: 	if (!has_crystal_var) {
+    8: 		desc = "an unknown location";
+    9: 	}
+   10: 	return(desc);
+   11: }
+
+[marker.m line 18]
+   10: 	return(desc);
+   11: }
+   12: 
+   13: function void Q42Z(obj Q4XN) {
+   14: 	string text = "an unmarked recall rune";
+   15: 	if (hasObjVar(Q4XN, "markLoc")) {
+   16: 		loc Q55G = getObjVar(Q4XN, "markLoc");
+   17: 		loc Q5AH = getLocation(Q4XN);
+→  18: 		string Q4HI = Q42N(Q55G, Q5AH);
+   19: 		text = "a recall rune for " + Q4HI;
+   20: 	}
+   21: 	setObjVar(Q4XN, "lookAtText", text);
+   22: 	return();
+   23: }
+   24: 
+   25: trigger creation {
+   26: 	Q42Z(this);
+
+
+--- CALL SITES: Q430 (2 shown) ---
+[marker.m line 35]
+   27: 	return(0x01);
+   28: }
+   29: 
+   30: trigger message("marked") {
+   31: 	Q42Z(this);
+   32: 	return(0x01);
+   33: }
+   34: 
+→  35: function void Q430(obj Q4XN, obj user) {
+   36: 	if (!hasObjVar(crystal_obj, "markLoc")) {
+   37: 		systemMessage(user, "That rune is not yet marked.");
+   38: 		return();
+   39: 	}
+   40: 	systemMessage(user, "Please enter a description for this marked object:");
+   41: 	textEntry(crystal_obj, user, 0x15, 0x00, "");
+   42: 	return();
+   43: }
+
+[marker.m line 62]
+   54: 	string Q4HJ = "a recall rune for ";
+   55: 	concat(Q4HJ, text);
+   56: 	setObjVar(this, "lookAtText", Q4HJ);
+   57: 	systemMessage(sender, "Rune now described as: " + Q4HJ);
+   58: 	return(0x00);
+   59: }
+   60: 
+   61: trigger use {
+→  62: 	Q430(this, user);
+   63: 	return(0x00);
+   64: }
+   65: 
+   66: trigger isstackableon {
+   67: 	if ((hasObjVar(this, "markLoc")) || (hasObjVar(stackon, "markLoc"))) {
+   68: 		return(0x00);
+   69: 	}
+   70: 	return(0x01);
+
+
+=== SCRIPT: massdsplbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  massdsplbase.Q4KV  [function (returns int)]
+  massdsplbase.Q4KV:Q5NC  [local variable]
+  massdsplbase.Q4KV:Q4VS  [local variable]
+  massdsplbase.Q4KV:Q516  [local variable]
+  massdsplbase.Q4KV:Q50X  [local variable]
+  massdsplbase.Q4KV:Q44S  [local variable]
+  massdsplbase.Q4KV:Q47W  [local variable]
+  massdsplbase.Q4KV:Q483  [local variable]
+  massdsplbase.Q4KV:Q53Y  [local variable]
+  massdsplbase.Q4KV:Q4IA  [local variable]
+
+--- FULL SOURCE: massdsplbase.m ---
+inherits spelskil;
+
+function int Q4KV(obj user, loc place) {
+	int Q5NC = 0x00;
+	if (is_location_in_map(place)) {
+		loc Q4VS = getLocation(user);
+		loc Q516;
+		obj Q50X;
+		int Q44S = getSkillLevelReal(user, 0x19);
+		int Q47W = 0x00;
+		faceHere(user, getDirectionInternal(Q4VS, place));
+		list Q483;
+		getMobsInRange(Q483, place, 0x08);
+		int Q53Y;
+		Q53Y = numInList(Q483);
+		for (int x = 0x00; x < numInList(Q483); x++) {
+			int Q4IA = 0x00;
+			Q50X = Q483[x];
+			Q516 = getLocation(Q483[x]);
+			if (hasScript(Q50X, "destcrea")) {
+				Q47W = getObjVar(Q50X, "summonDifficulty");
+				Q4IA = (0x012C + Q47W);
+				int success = testAndLearnSkill(user, 0x19, Q4IA, 0x28);
+				if (success > 0x00) {
+					doLocAnimation(Q516, 0x3728, 0x08, 0x14, 0x00, 0x00);
+					sfx(Q516, 0x0201, 0x00);
+					deleteObject(Q50X);
+					Q5NC = 0x01;
+				} else {
+					doMobAnimation(Q50X, 0x3779, 0x0A, 0x14, 0x00, 0x00);
+					systemMessage(user, "The " + getName(Q50X) + " resisted the attempt to dispel it!");
+				}
+			}
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4KV (2 shown) ---
+[massdspl.m line 30]
+   22: 	if (!isInMap(place)) {
+   23: 		return(0x00);
+   24: 	}
+   25: 	if (canSeeLoc(user, place) == 0x01) {
+   26: 		if (!Q5YC(user, this)) {
+   27: 			return(0x00);
+   28: 		}
+   29: 		if (Q4LT(user, place, this)) {
+→  30: 			Q4KV(user, place);
+   31: 		} else {
+   32: 			display_spell_fizzle_effect(user);
+   33: 		}
+   34: 	} else {
+   35: 		systemMessage(user, "Target cannot be seen.");
+   36: 	}
+   37: 	return(0x00);
+   38: }
+
+[massdsplbase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4KV(obj user, loc place) {
+    4: 	int Q5NC = 0x00;
+    5: 	if (is_location_in_map(place)) {
+    6: 		loc Q4VS = getLocation(user);
+    7: 		loc Q516;
+    8: 		obj Q50X;
+    9: 		int Q44S = getSkillLevelReal(user, 0x19);
+   10: 		int Q47W = 0x00;
+   11: 		faceHere(user, getDirectionInternal(Q4VS, place));
+

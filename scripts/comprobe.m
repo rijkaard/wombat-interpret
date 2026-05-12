@@ -81,7 +81,7 @@ trigger message("collect") {
 	}
 	loc Q5XM = args[0x00];
 	if (!isInMap(Q5XM)) {
-		int given_item = teleportNoFall(this, Q5XM);
+		int Q4Q1 = teleportNoFall(this, Q5XM);
 	}
 	return(0x01);
 }
@@ -98,7 +98,7 @@ function void teleported() {
 		if (isValid(recipient)) {
 			process_message_queue();
 		} else {
-			int given_item = teleportNoFall(this, Q4WK);
+			int Q4Q1 = teleportNoFall(this, Q4WK);
 		}
 	}
 	return();

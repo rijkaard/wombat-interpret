@@ -16,7 +16,7 @@ function int validate_gate_travel_use(obj user, obj usedon) {
 }
 
 function loc get_travel_destination(loc Q65F) {
-	return(travel_location);
+	return(source_loc);
 }
 
 function int Q4K4(obj user, obj usedon) {

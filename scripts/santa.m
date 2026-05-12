@@ -11,10 +11,10 @@ trigger 0x01F4 enterrange(0x05) {
 
 trigger give {
 	list Q50W;
-	int gold_amount;
+	int Q45Y;
 	int i;
 	int Q518;
-	int given_item;
+	int Q4Q1;
 	int Q4QI;
 	list Q68E;
 	list Q68F;
@@ -70,9 +70,9 @@ trigger give {
 				}
 				bark(this, Q44P);
 			}
-			given_item = putObjContainer(givenobj, this);
-			if (!given_item) {
-				given_item = teleport(givenobj, getLocation(this));
+			Q4Q1 = putObjContainer(givenobj, this);
+			if (!Q4Q1) {
+				Q4Q1 = teleport(givenobj, getLocation(this));
 				bark(this, "Oops, I dropped it.");
 			}
 			if (Q4Z4) {

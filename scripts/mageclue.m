@@ -20,7 +20,7 @@ member obj Q46I;
 
 member int Q4XY;
 
-forward void Q4JS();
+forward void start_sequence();
 
 trigger message("activate") {
 	list Q5Y2;
@@ -28,7 +28,7 @@ trigger message("activate") {
 	marker = this;
 	getMobsAt(Q5Y2, getLocation(this));
 	subject = Q5Y2[i];
-	Q4JS();
+	start_sequence();
 	return(0x00);
 }
 
@@ -71,7 +71,7 @@ trigger callback(0x2F) {
 	return(0x00);
 }
 
-function void Q4JS() {
+function void start_sequence() {
 	Q4VK = 0x0469, 0x08B7, 0x1E;
 	Q4VL = 0x0469, 0x08B5, 0x1E;
 	Q453 = 0x01;

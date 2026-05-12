@@ -22,11 +22,11 @@ member obj Q4WG;
 
 member obj Q4WH;
 
-forward int Q4KD();
+forward int check_elements_placed();
 
-forward void Q5GF();
+forward void open_portcullis();
 
-forward void Q4EP();
+forward void spawn_daemon();
 
 trigger speech("Relvinian") {
 	list Q5HT;
@@ -83,62 +83,62 @@ trigger speech("RELVINIAN") {
 }
 
 trigger callback(0x2F) {
-	if (Q4KD() == 0x01) {
-		Q5GF();
+	if (check_elements_placed() == 0x01) {
+		open_portcullis();
 	} else {
-		Q4EP();
+		spawn_daemon();
 	}
 	return(0x00);
 }
 
-function int Q4KD() {
+function int check_elements_placed() {
 	list nearby_objects;
 	int success = 0x00;
-	int Q61T;
+	int obj_type;
 	Q5HH = 0x0470, 0x08B6, 0x14;
 	Q5HI = 0x046D, 0x08B9, 0x14;
 	Q5HJ = 0x046A, 0x08B6, 0x14;
 	Q5HK = 0x046D, 0x08B3, 0x14;
 	getObjectsAt(nearby_objects, Q5HH);
 	for (int i = 0x00; i < numInList(nearby_objects); i++) {
-		Q61T = getObjType(nearby_objects[i]);
-		if (Q61T == 0x0F0E) {
-			obj Q45Q = nearby_objects[i];
+		obj_type = getObjType(nearby_objects[i]);
+		if (obj_type == 0x0F0E) {
+			obj earth = nearby_objects[i];
 			success++;
 		}
 	}
 	clearList(nearby_objects);
 	getObjectsAt(nearby_objects, Q5HI);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		Q61T = getObjType(nearby_objects[i]);
-		if (Q61T == 0x1F2B) {
+		obj_type = getObjType(nearby_objects[i]);
+		if (obj_type == 0x1F2B) {
 			obj fire = nearby_objects[i];
 			success++;
 		}
 	}
 	getObjectsAt(nearby_objects, Q5HJ);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		Q61T = getObjType(nearby_objects[i]);
-		if (Q61T == 0x19B8) {
-			obj Q4NE = nearby_objects[i];
+		obj_type = getObjType(nearby_objects[i]);
+		if (obj_type == 0x19B8) {
+			obj wind = nearby_objects[i];
 			success++;
 		}
 	}
 	clearList(nearby_objects);
 	getObjectsAt(nearby_objects, Q5HK);
 	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		Q61T = getObjType(nearby_objects[i]);
-		if (Q61T == 0x0FFA) {
+		obj_type = getObjType(nearby_objects[i]);
+		if (obj_type == 0x0FFA) {
 			obj water = nearby_objects[i];
 			success++;
 		}
 	}
 	if (success >= 0x04) {
-		deleteObject(Q45Q);
+		deleteObject(earth);
 		Q4WE = createGlobalObjectAt(0x1ECD, Q5HH);
 		deleteObject(fire);
 		Q4WF = createGlobalObjectAt(0x1ECD, Q5HI);
-		deleteObject(Q4NE);
+		deleteObject(wind);
 		Q4WG = createGlobalObjectAt(0x1ECD, Q5HJ);
 		deleteObject(water);
 		Q4WH = createGlobalObjectAt(0x1ECD, Q5HK);
@@ -147,22 +147,22 @@ function int Q4KD() {
 	return(0x00);
 }
 
-function void Q5GF() {
+function void open_portcullis() {
 	list portcullis;
 	Q5JJ = 0x33, 0x46, 0x00;
 	Q5JK = 0x33, 0x45, 0x00;
 	getObjectsAt(portcullis, Q5JJ);
 	for (int i = 0x00; i < numInList(portcullis); i++) {
-		int Q61T = getObjType(portcullis[i]);
-		if (Q61T == 0x06F6) {
+		int obj_type = getObjType(portcullis[i]);
+		if (obj_type == 0x06F6) {
 			deleteObject(portcullis[i]);
 		}
 	}
 	clearList(portcullis);
 	getObjectsAt(portcullis, Q5JK);
 	for (i = 0x00; i < numInList(portcullis); i++) {
-		Q61T = getObjType(portcullis[i]);
-		if (Q61T == 0x06F6) {
+		obj_type = getObjType(portcullis[i]);
+		if (obj_type == 0x06F6) {
 			deleteObject(portcullis[i]);
 		}
 	}
@@ -180,16 +180,16 @@ trigger callback(0x1B) {
 	return(0x00);
 }
 
-function void Q4EP() {
-	int Q4NC;
-	loc Q5XN = 0x2E, 0x4D, 0x00;
-	doLocAnimation(Q5XN, 0x3728, 0x08, 0x14, 0x00, 0x00);
-	obj daemon = createGlobalNPCAt(0x022F, Q5XN, 0x00);
-	sfx(Q5XN, 0x0216, 0x00);
+function void spawn_daemon() {
+	int delay;
+	loc spawn_loc = 0x2E, 0x4D, 0x00;
+	doLocAnimation(spawn_loc, 0x3728, 0x08, 0x14, 0x00, 0x00);
+	obj daemon = createGlobalNPCAt(0x022F, spawn_loc, 0x00);
+	sfx(spawn_loc, 0x0216, 0x00);
 	setType(daemon, 0x0A);
 	attachScript(daemon, "destcrea");
-	Q4NC = 0x0384;
-	callback(daemon, Q4NC, 0x08);
+	delay = 0x0384;
+	callback(daemon, delay, 0x08);
 	doDamage(subject, daemon, 0x00);
 	return();
 }

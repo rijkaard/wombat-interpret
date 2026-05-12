@@ -10,20 +10,20 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	targetObj(user, this);
 	return(0x00);
 }
 
 trigger targetobj {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (usedon == NULL()) {
 		return(0x00);
 	}
 	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
-		if (Q4A0(user, usedon)) {
+		if (is_lockable(user, usedon)) {
 			if (!Q5YC(user, this)) {
 				return(0x00);
 			}

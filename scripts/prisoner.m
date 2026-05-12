@@ -2,20 +2,20 @@ inherits globals;
 
 function string get_kidnapping_plea() {
 	list kidnapping_plea_options = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
-	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
-	return(callback_name);
+	string chosen_plea = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
+	return(chosen_plea);
 }
 
 function string get_danger_exclamation() {
-	list kidnapping_plea_options = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
-	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
-	return(callback_name);
+	list exclamation_options = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+	string chosen_exclamation = exclamation_options[random(0x00, numInList(exclamation_options) - 0x01)];
+	return(chosen_exclamation);
 }
 
 function string get_random_negative_adjective() {
-	list kidnapping_plea_options = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
-	string callback_name = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
-	return(callback_name);
+	list adjective_options = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+	string chosen_adjective = adjective_options[random(0x00, numInList(adjective_options) - 0x01)];
+	return(chosen_adjective);
 }
 
 function string get_location_description(string Q5NW) {
@@ -95,12 +95,12 @@ member string Q67O;
 	obj Q48I = findClosestBBoard(getLocation(this));
 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
 	loc Q5M7;
-	string bark_message;
-	int Q4QX = getLocalizedDesc(bark_message, Q5M7, getLocation(this), getLocation(Q48I));
+	string Q496;
+	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
 	if (!Q4QX) {
-		bark_message = "the woods";
+		Q496 = "the woods";
 	}
-	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", bark_message, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
+	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
 	setObjVar(Q58D, "postText", postText);
 	setObjVar(this, "myBoardPost", Q58D);
 	return(0x01);

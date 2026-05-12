@@ -1,10 +1,10 @@
 inherits globals;
 
-forward int Q4RK(string );
+forward int get_city_index(string );
 
-forward loc Q4RH(int );
+forward loc get_city_loc(int );
 
-forward string Q4TG(int );
+forward string get_city_name(int );
 
 trigger creation {
 	string Q46O;
@@ -16,77 +16,77 @@ trigger creation {
 	int Q4HH;
 	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
 	string Q5WM = Q4HH;
-	Q4NJ = Q4RK(Q46O);
+	Q4NJ = get_city_index(Q46O);
 	if (Q4NJ == 0x029A) {
 		return(0x00);
 	}
-	Q4HQ = Q4RH(Q4NJ);
-	Q4HR = Q4TG(Q4NJ);
+	Q4HQ = get_city_loc(Q4NJ);
+	Q4HR = get_city_name(Q4NJ);
 	setObjVar(this, "markLoc", Q4HQ);
 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
 	return(0x00);
 }
 
-function int Q4RK(string Q46O) {
-	list Q46P = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
+function int get_city_index(string Q46O) {
+	list cities = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
 	string name;
-	int Q53A = numInList(Q46P);
-	for (int i = 0x00; i < Q53A; i++) {
-		name = Q46P[i];
-		if (Q46O == name) {
-			string Q5X8 = i;
+	int count = numInList(cities);
+	for (int i = 0x00; i < count; i++) {
+		name = cities[i];
+		if (area_name == name) {
+			string index_str = i;
 			return(i);
 		}
 	}
 	return(0x029A);
 }
 
-function loc Q4RH(int Q4NJ) {
-	loc character_location = 0x0615, 0x0652, 0x0A;
-	switch(item_object) {
+function loc get_city_loc(int Q4NJ) {
+	loc city_location = 0x0615, 0x0652, 0x0A;
+	switch(city_index) {
 	case 0x00
-		character_location = 0x0615, 0x0652, 0x0A;
+		city_location = 0x0615, 0x0652, 0x0A;
 		break;
 	case 0x01
-		character_location = 0x0A9A, 0x0875, 0x00;
+		city_location = 0x0A9A, 0x0875, 0x00;
 		break;
 	case 0x02
-		character_location = 0x0586, 0x0EF7, 0x00;
+		city_location = 0x0586, 0x0EF7, 0x00;
 		break;
 	case 0x03
-		character_location = 0x0E9C, 0x08BB, 0x14;
+		city_location = 0x0E9C, 0x08BB, 0x14;
 		break;
 	case 0x04
-		character_location = 0x099D, 0x01B9, 0x0F;
+		city_location = 0x099D, 0x01B9, 0x0F;
 		break;
 	case 0x05
-		character_location = 0x116B, 0x0478, 0x00;
+		city_location = 0x116B, 0x0478, 0x00;
 		break;
 	case 0x06
-		character_location = 0x0E44, 0x09EE, 0x00;
+		city_location = 0x0E44, 0x09EE, 0x00;
 		break;
 	case 0x07
-		character_location = 0x0BA4, 0x0D71, 0x0F;
+		city_location = 0x0BA4, 0x0D71, 0x0F;
 		break;
 	case 0x08
-		character_location = 0x027B, 0x085E, 0x00;
+		city_location = 0x027B, 0x085E, 0x00;
 		break;
 	case 0x09
-		character_location = 0x0764, 0x0B21, 0x14;
+		city_location = 0x0764, 0x0B21, 0x14;
 		break;
 	case 0x0A
-		character_location = 0x0B27, 0x037C, 0x00;
+		city_location = 0x0B27, 0x037C, 0x00;
 		break;
 	case 0x0B
-		character_location = 0x0232, 0x03DC, 0x00;
+		city_location = 0x0232, 0x03DC, 0x00;
 		break;
 	}
-	return(character_location);
+	return(city_location);
 }
 
-function string Q4TG(int Q4NJ) {
+function string get_city_name(int Q4NJ) {
 	string name = "Britain";
-	switch(item_object) {
+	switch(city_index) {
 	case 0x00
 		name = "Britain";
 		break;

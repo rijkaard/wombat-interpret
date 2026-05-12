@@ -23,27 +23,27 @@ function int validate_recall_target(obj user, obj usedon) {
 	return(0x01);
 }
 
-function int Q4LY(obj user, obj usedon) {
-	int Q5NC = 0x00;
+function int execute_recall(obj user, obj usedon) {
+	int success = 0x00;
 	if (validate_recall_target(user, usedon)) {
-		loc Q55E = getObjVar(usedon, "markLoc");
+		loc mark_loc = getObjVar(usedon, "markLoc");
 		Q5G6 = getLocation(user);
 		caster = user;
-		sfx(Q55E, 0x01FC, 0x00);
-		int Q4OU = 0x00;
+		sfx(mark_loc, 0x01FC, 0x00);
+		int blocked = 0x00;
 		if (getEncumbrance(caster) > 0x64) {
 			systemMessage(caster, "Thou art too encumbered to move.");
-			Q4OU = 0x01;
+			blocked = 0x01;
 		}
-		if (!Q4OU && (!is_teleport_source_allowed(Q5G6) || !is_teleport_destination_allowed(Q55E))) {
+		if (!blocked && (!is_teleport_source_allowed(Q5G6) || !is_teleport_destination_allowed(mark_loc))) {
 			systemMessage(caster, "You can not teleport into that area.");
-			Q4OU = 0x01;
+			blocked = 0x01;
 		}
-		if (!Q4OU) {
-			trigger_teleport_object(user, Q55E);
-			Q5NC = 0x01;
+		if (!blocked) {
+			trigger_teleport_object(user, mark_loc);
+			success = 0x01;
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

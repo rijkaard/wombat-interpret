@@ -1,0 +1,11 @@
+[
+  {
+    "script": "wearstat.m",
+    "commentary": "",
+    "renames": {
+      "wearstat.Q4MB": { "verdict": "accept" },
+      "wearstat.Q4MB:Q5O7": { "verdict": "accept" },
+      "wearstat.Q4MB:Q4XL": { "verdict": "accept" }
+    }
+  }
+]

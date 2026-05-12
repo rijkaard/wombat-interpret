@@ -39,7 +39,7 @@ function int ignite_kindling_campfire(obj user) {
 	destroyOne(this);
 	if (!isInContainer(this)) {
 		if (canHold(user_backpack, this)) {
-			int given_item = putObjContainer(this, user_backpack);
+			int Q4Q1 = putObjContainer(this, user_backpack);
 		} else {
 			deleteObject(this);
 		}

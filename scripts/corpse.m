@@ -9,7 +9,7 @@ function obj get_corpse_controller() {
 }
 
 trigger use {
-	int given_item = addToObjVarListSet(this, "users", getName(user));
+	int Q4Q1 = addToObjVarListSet(this, "users", getName(user));
 	return(0x01);
 }
 
@@ -41,7 +41,7 @@ trigger death {
 	return(0x01);
 }
 
-function void check_corpse_decay_health(obj user) {
+function void flag_human_corpse_access(obj user) {
 	int corpse_body_type = getCorpseBodyType(this);
 	if ((corpse_body_type == 0x0190) || (corpse_body_type == 0x0191)) {
 		receiveUnhealthyActionFrom(this, user);
@@ -53,7 +53,7 @@ trigger objaccess(0x04) {
 	if (this == usedon) {
 		return(0x01);
 	}
-	check_corpse_decay_health(user);
+	flag_human_corpse_access(user);
 	return(0x01);
 }
 
@@ -61,6 +61,6 @@ trigger objaccess(0x08) {
 	if (this == usedon) {
 		return(0x01);
 	}
-	check_corpse_decay_health(user);
+	flag_human_corpse_access(user);
 	return(0x01);
 }

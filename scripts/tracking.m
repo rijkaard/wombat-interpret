@@ -18,8 +18,8 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	clearList(Q5FB);
 	callback(this, 0x0A, 0x4D);
-	int given_item;
-	given_item = testSkill(this, 0x26);
+	int Q4Q1;
+	Q4Q1 = testSkill(this, 0x26);
 	int Q5TE = getSkillLevel(this, 0x26);
 	if (Q5TE == 0x00) {
 		systemMessage(this, "Tracking failed.");
@@ -75,8 +75,8 @@ function void cleanup() {
 }
 
 function void append_direction_to_description(string description, loc Q4VS, loc there) {
-	int primary_direction = getDirectionInternal(Q4VS, there);
-	switch(primary_direction) {
+	int dir = getDirectionInternal(Q4VS, there);
+	switch(dir) {
 	case 0x00
 		description = description + "to the North.";
 		break;

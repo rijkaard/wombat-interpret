@@ -157,57 +157,57 @@ function string get_hair_color_description(int Q4XG) {
 }
 
 function string get_hair_description_from_type(int Q65M) {
-	string selected_bounty_text;
-	switch(item_type_id) {
+	string hair_desc;
+	switch(hair_type_id) {
 	case 0x2049
-		selected_bounty_text = "hair in two pigtails";
+		hair_desc = "hair in two pigtails";
 		break;
 	case 0x2047
-		selected_bounty_text = "curly hair";
+		hair_desc = "curly hair";
 		break;
 	case 0x2046
-		selected_bounty_text = "hair tied in buns";
+		hair_desc = "hair tied in buns";
 		break;
 	case 0x204A
-		selected_bounty_text = "shaved head and topknot";
+		hair_desc = "shaved head and topknot";
 		break;
 	case 0x203C
-		selected_bounty_text = "hair worn long";
+		hair_desc = "hair worn long";
 		break;
 	case 0x2044
-		selected_bounty_text = "a mohawk hairstyle";
+		hair_desc = "a mohawk hairstyle";
 		break;
 	case 0x203D
-		selected_bounty_text = "hair tied back";
+		hair_desc = "hair tied back";
 		break;
 	case 0x2045
-		selected_bounty_text = "pageboy hair";
+		hair_desc = "pageboy hair";
 		break;
 	case 0x2048
-		selected_bounty_text = "receding hairline";
+		hair_desc = "receding hairline";
 		break;
 	case 0x203B
-		selected_bounty_text = "hair worn short";
+		hair_desc = "hair worn short";
 		break;
 	default
-		selected_bounty_text = "bald";
+		hair_desc = "bald";
 		break;
 	}
-	return(selected_bounty_text);
+	return(hair_desc);
 }
 
 function string get_skin_color_description(int Q4XG) {
-	string selected_bounty_text;
-	hair_hue_offset = hair_hue_offset - 0x03E8;
-	hair_hue_offset = hair_hue_offset - 0x8000;
-	switch(hair_hue_offset) {
+	string skin_desc;
+	skin_hue_offset = skin_hue_offset - 0x03E8;
+	skin_hue_offset = skin_hue_offset - 0x8000;
+	switch(skin_hue_offset) {
 	case 0x0F
 	case 0x16
 	case 0x1D
 	case 0x1E
 	case 0x24
 	case 0x25
-		selected_bounty_text = "pale";
+		skin_desc = "pale";
 		break;
 	case 0x08
 	case 0x09
@@ -221,7 +221,7 @@ function string get_skin_color_description(int Q4XG) {
 	case 0x11
 	case 0x12
 	case 0x2E
-		selected_bounty_text = "fair";
+		skin_desc = "fair";
 		break;
 	case 0x0A
 	case 0x0B
@@ -233,7 +233,7 @@ function string get_skin_color_description(int Q4XG) {
 	case 0x27
 	case 0x28
 	case 0x2F
-		selected_bounty_text = "tanned";
+		skin_desc = "tanned";
 		break;
 	case 0x03
 	case 0x04
@@ -244,7 +244,7 @@ function string get_skin_color_description(int Q4XG) {
 	case 0x2A
 	case 0x30
 	case 0x38
-		selected_bounty_text = "copper";
+		skin_desc = "copper";
 		break;
 	case 0x06
 	case 0x07
@@ -261,30 +261,30 @@ function string get_skin_color_description(int Q4XG) {
 	case 0x31
 	case 0x32
 	case 0x39
-		selected_bounty_text = "dark";
+		skin_desc = "dark";
 		break;
 	case 0x33
 	case 0x34
 	case 0x35
-		selected_bounty_text = "yellow";
+		skin_desc = "yellow";
 		break;
 	default
-		selected_bounty_text = "deathly";
+		skin_desc = "deathly";
 		break;
 	}
-	return(selected_bounty_text);
+	return(skin_desc);
 }
 
-function string get_murder_threat_description(int murderCount) {
-	list bounty_announcement_list = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
-	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
-	return(selected_bounty_text);
+function string get_random_murder_threat_phrase(int murderCount) {
+	list threat_phrase_list = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+	string threat_phrase = threat_phrase_list[random(0x00, numInList(threat_phrase_list) - 0x01)];
+	return(threat_phrase);
 }
 
 function string get_random_bounty_header_phrase(int bounty) {
-	list bounty_announcement_list = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
-	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
-	return(selected_bounty_text);
+	list header_phrase_list = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+	string header_phrase = header_phrase_list[random(0x00, numInList(header_phrase_list) - 0x01)];
+	return(header_phrase);
 }
 
 function obj find_bounty_for_killer(obj Q47Z, obj Q521) {
@@ -369,7 +369,7 @@ function void postKillerToBB(list args) {
 			Q4W6 = "his";
 			Q4VJ = "he";
 		}
-		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + get_murder_threat_description(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + get_random_bounty_header_phrase(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + get_random_murder_threat_phrase(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + get_random_bounty_header_phrase(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
 		appendToList(postText, "  A description:");
 		if (Q4UR) {
 			appendToList(postText, "    - " + get_hair_color_description(Q4UR) + " hair");

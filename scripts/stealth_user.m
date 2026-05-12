@@ -5,7 +5,7 @@ trigger message("stealthStep") {
 	steps = steps - 0x01;
 	if (steps <= 0x00) {
 		removeObjVar(this, "stealthSteps");
-		Q661(this);
+		reveal(this);
 		barkToHued(this, this, 0x22, "You are no longer hidden.");
 		detachScript(this, "stealth_user");
 	} else {

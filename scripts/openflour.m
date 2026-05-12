@@ -24,7 +24,7 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	int given_item;
+	int Q4Q1;
 	int Q685;
 	int Q66P = getObjType(usedon);
 	loc location = getLocation(usedon);
@@ -39,7 +39,7 @@ trigger targetobj {
 			Q4N3 = createNoResObjectIn(0x103D, Q47F);
 			systemMessage(user, "You make some dough and put it in your backpack");
 		}
-		given_item = getResource(Q685, usedon, "water", 0x03, 0x02);
+		Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
 		if (Q685 < 0x01) {
 			if (hasObjVar(usedon, "emptyVersion")) {
 				removeObjVar(usedon, "drinkType");
@@ -65,11 +65,11 @@ trigger targetobj {
 		case 0x0FFA
 		case 0x154D
 		case 0x0E7B
-			given_item = getResource(Q685, usedon, "water", 0x03, 0x02);
+			Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
 			if (Q685 > 0x00) {
 				returnResourcesToBank(usedon, 0x01, "water");
 			}
-			given_item = getResource(Q685, usedon, "water", 0x03, 0x02);
+			Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
 			if (Q685 < 0x01) {
 				if (Q66P == 0x0FFA) {
 					change_object_type_and_script(usedon, 0x14E0);
@@ -96,7 +96,7 @@ trigger targetobj {
 		}
 	}
 	int Q4PX;
-	given_item = getResource(Q4PX, this, "flour", 0x03, 0x02);
+	Q4Q1 = getResource(Q4PX, this, "flour", 0x03, 0x02);
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}

@@ -13,9 +13,9 @@ member obj Q59S = getObjVar(this, "questMyMurderer");
 
 function string build_murder_victim_claim() {
 	list justification_phrases = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
-	string current_item_in_contents;
-	current_item_in_contents = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
-	return(getName(Q59S) + current_item_in_contents);
+	string selected_phrase;
+	selected_phrase = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
+	return(getName(Q59S) + selected_phrase);
 }
 
 trigger 0xC8 enterrange(0x05) {

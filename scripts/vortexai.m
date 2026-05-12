@@ -53,7 +53,7 @@ trigger creation {
 }
 
 function void remove_shields_by_type(int Q68Q) {
-	if (artifact_mode_flag == 0x00) {
+	if (use_secondary_list == 0x00) {
 		if (0x00 < numInList(Q67L)) {
 			for (int item_index = 0x00; item_index < numInList(Q67L); item_index++) {
 				int checked_item_type_id = getObjType(Q67L[item_index]);

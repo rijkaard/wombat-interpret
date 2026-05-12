@@ -1,0 +1,167 @@
+[
+  {
+    "scripts": [
+      "alchemy",
+      "blacksmith",
+      "bladed",
+      "bldsprtsbase"
+    ]
+  },
+  {
+    "scripts": [
+      "bounty",
+      "bountyinfo",
+      "build",
+      "comcrystal"
+    ]
+  },
+  {
+    "scripts": [
+      "cook",
+      "creatfodbase",
+      "dispelbase",
+      "dragonai"
+    ]
+  },
+  {
+    "scripts": [
+      "dsplfildbase",
+      "dummyuse",
+      "earthqukbase",
+      "escort"
+    ]
+  },
+  {
+    "scripts": [
+      "explosonbase",
+      "fireballbase",
+      "flamstrkbase",
+      "globals"
+    ]
+  },
+  {
+    "scripts": [
+      "guard",
+      "guarded",
+      "guildbase",
+      "harbormastertest"
+    ]
+  },
+  {
+    "scripts": [
+      "help",
+      "hidesk",
+      "housedeed",
+      "housestuff"
+    ]
+  },
+  {
+    "scripts": [
+      "human",
+      "human_funcs",
+      "itemmanip",
+      "keyring"
+    ]
+  },
+  {
+    "scripts": [
+      "lightngbase",
+      "lock_it",
+      "loot",
+      "magarrowbase"
+    ]
+  },
+  {
+    "scripts": [
+      "magclockbase",
+      "magctrapbase",
+      "mageclue",
+      "magepuzzle"
+    ]
+  },
+  {
+    "scripts": [
+      "magicitem",
+      "magrflctbase",
+      "manaup",
+      "mapmaking"
+    ]
+  },
+  {
+    "scripts": [
+      "markbase",
+      "markedobject",
+      "marker",
+      "massdsplbase"
+    ]
+  },
+  {
+    "scripts": [
+      "mastercrier",
+      "masterguildstone",
+      "mguntrapbase",
+      "mining"
+    ]
+  },
+  {
+    "scripts": [
+      "multistuff",
+      "old_human",
+      "pet",
+      "polymrphbase"
+    ]
+  },
+  {
+    "scripts": [
+      "quest_general_funcs",
+      "recallbase",
+      "resmenu",
+      "revealbase"
+    ]
+  },
+  {
+    "scripts": [
+      "shipplank",
+      "shipstuff",
+      "shiptillerman",
+      "shrine"
+    ]
+  },
+  {
+    "scripts": [
+      "spellai",
+      "spellwand",
+      "spelskil",
+      "stables"
+    ]
+  },
+  {
+    "scripts": [
+      "statfix",
+      "sumdeadtemp",
+      "tailor",
+      "teleportbase"
+    ]
+  },
+  {
+    "scripts": [
+      "telknsisbase",
+      "tinker",
+      "torch",
+      "towncrier"
+    ]
+  },
+  {
+    "scripts": [
+      "unlockbase",
+      "useristracking",
+      "vended",
+      "vendor"
+    ]
+  },
+  {
+    "scripts": [
+      "wearstat"
+    ]
+  }
+]

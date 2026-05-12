@@ -7,7 +7,7 @@ trigger creation {
 	return(0x01);
 }
 
-function int get_killer_kill_count(obj killer) {
+function int get_kill_count(obj killer) {
 	if (!hasObjListVar(killer, "killcount")) {
 		return(0x00);
 	}
@@ -40,9 +40,9 @@ function void penalize_player_stats(obj Q5HY) {
 	for (int i = 0x00; i < 0x2E; i++) {
 		loseSkillLevel(target_player, i, (getSkillLevel(target_player, i) / 0x0A));
 	}
-	int given_item;
+	int Q4Q1;
 	for (i = 0x00; i < 0x03; i++) {
-		given_item = modifyRealStat(target_player, i, (0x00 - getRealStat(target_player, i) / 0x0A));
+		Q4Q1 = modifyRealStat(target_player, i, (0x00 - getRealStat(target_player, i) / 0x0A));
 	}
 	removeObjVar(target_player, "killcount");
 	return();
@@ -58,7 +58,7 @@ trigger death {
 		}
 		return(0x01);
 	}
-	if (get_killer_kill_count(attacker) >= get_killer_kill_count(this)) {
+	if (get_kill_count(attacker) >= get_kill_count(this)) {
 		if (0x00) {
 			bark(this, "You have a higher killcount than the victim and cannot claim the bounty.");
 		}

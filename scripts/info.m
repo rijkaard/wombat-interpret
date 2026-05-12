@@ -11,7 +11,7 @@ function void display_object_info(obj usedon, obj user) {
 	int mod;
 	int weapon_damage_bonus;
 	if (isContainer(usedon)) {
-		int given_item = openContainer(user, usedon);
+		int Q4Q1 = openContainer(user, usedon);
 		list container_contents_list;
 		getContents(container_contents_list, usedon);
 		systemMessage(user, "# Items contained=" + numInList(container_contents_list));
@@ -45,9 +45,9 @@ function void display_object_info(obj usedon, obj user) {
 		systemMessage(user, "Total skill mods=" + total_skill_mods);
 	} else {
 		systemMessage(user, "Type=" + getObjType(usedon));
-		int hair_hue_offset = getHue(usedon);
-		if (hair_hue_offset != 0x00) {
-			systemMessage(user, "Hue=" + hair_hue_offset);
+		int obj_hue = getHue(usedon);
+		if (obj_hue != 0x00) {
+			systemMessage(user, "Hue=" + obj_hue);
 		}
 	}
 	systemMessage(user, "Value=" + getValue(usedon));

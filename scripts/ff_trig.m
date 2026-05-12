@@ -27,7 +27,7 @@ function void Q41M(obj Q4P2, obj target, int Q463) {
 			appendToList(Q5DT, caster);
 			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
 		}
-		Q556(target);
+		scatter_npc(target);
 		int Q527 = Q427(NULL(), Q463, this, target, 0x04, 0x00);
 	}
 	return();

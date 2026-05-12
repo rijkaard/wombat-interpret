@@ -1,16 +1,16 @@
 function int can_character_start_casting(obj Q68S) {
 	list callback_args;
-	int has_crystal_var = messageret(this, target_player, "spellcanstartcast", callback_args);
-	return(has_crystal_var);
+	int can_cast = messageret(this, target_player, "spellcanstartcast", callback_args);
+	return(can_cast);
 }
 
 function int is_object_equipped(obj Q68S, obj Q67Y) {
 	return(hasObjEquipped(target_player, item_object));
 }
 
-function int Q49S(obj Q68S, obj Q67Y) {
-	if (hasObjEquipped(Q68S, Q67Y)) {
-		if (can_character_start_casting(Q68S)) {
+function int can_use_wand(obj Q68S, obj Q67Y) {
+	if (hasObjEquipped(user, item)) {
+		if (can_character_start_casting(user)) {
 			return(0x01);
 		}
 	}
@@ -25,7 +25,7 @@ function void initiate_spell_casting(obj user) {
 }
 
 trigger use {
-	if (Q49S(user, this)) {
+	if (can_use_wand(user, this)) {
 		initiate_spell_casting(user);
 	}
 	return(0x01);

@@ -2,14 +2,14 @@ inherits globals;
 
 member list guilds;
 
-forward void Q66E(list Q5CZ);
+forward void notify_guilds_updated(list Q5CZ);
 
-forward void Q4II(obj Q4GS);
+forward void notify_guilds_disbanded(obj Q4GS);
 
 trigger message("sendOtherGuilds") {
-	list given_item;
-	appendToList(given_item, guilds);
-	multimessage(sender, "otherGuildsUpdate", given_item);
+	list Q4Q1;
+	appendToList(Q4Q1, guilds);
+	multimessage(sender, "otherGuildsUpdate", Q4Q1);
 	return(0x01);
 }
 
@@ -37,7 +37,7 @@ trigger message("IAmHere") {
 		int Q65M = args[0x03];
 		Q663 = guild, name, Q44R, Q65M;
 		appendToList(guilds, Q663);
-		Q66E(Q663);
+		notify_guilds_updated(Q663);
 	}
 	return(0x01);
 }
@@ -68,7 +68,7 @@ trigger message("newGuild") {
 	int Q65M = args[0x03];
 	Q663 = guild, name, Q44R, Q65M;
 	appendToList(guilds, Q663);
-	Q66E(Q663);
+	notify_guilds_updated(Q663);
 	return(0x01);
 }
 
@@ -87,7 +87,7 @@ trigger message("deadGuild") {
 	}
 	if (Q4QI) {
 		removeItem(guilds, Q4Y2);
-		Q4II(Q4GS);
+		notify_guilds_disbanded(Q4GS);
 	}
 	return(0x00);
 }
@@ -120,7 +120,7 @@ trigger message("requestChangeName") {
 	list Q5CZ = sender, Q5CU, Q55K;
 	removeItem(guilds, Q4Y2);
 	appendToList(guilds, Q5CZ);
-	Q66E(Q5CZ);
+	notify_guilds_updated(Q5CZ);
 	return(0x01);
 }
 
@@ -163,31 +163,31 @@ trigger message("requestChangeAbbr") {
 	list Q5CZ = sender, Q55K, Q5CH, 0x00;
 	removeItem(guilds, Q4Y2);
 	appendToList(guilds, Q5CZ);
-	Q66E(Q5CZ);
+	notify_guilds_updated(Q5CZ);
 	list Q5DA = Q5CH;
 	multimessage(sender, "canChangeAbbr", Q5DA);
 	return(0x01);
 }
 
-function void Q66E(list Q4B6) {
+function void notify_guilds_updated(list Q4B6) {
 	list current_message_record;
 	obj guild;
 	int i;
 	for (i = 0x00; i < numInList(guilds); i++) {
 		guild = oprlist(guilds[i], 0x00);
-		multimessage(guild, "updatedGuildList", Q4B6);
+		multimessage(guild, "updatedGuildList", guild_record);
 	}
 	return();
 }
 
-function void Q4II(obj Q4GS) {
+function void notify_guilds_disbanded(obj Q4GS) {
 	list current_message_record;
 	obj guild;
 	int i;
-	list Q4I1 = Q4GS;
+	list disbanded_args = guild;
 	for (i = 0x00; i < numInList(guilds); i++) {
 		guild = oprlist(guilds[i], 0x00);
-		multimessage(guild, "disbanded", Q4I1);
+		multimessage(guild, "disbanded", disbanded_args);
 	}
 	return();
 }

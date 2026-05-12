@@ -2,7 +2,7 @@ inherits sndfx;
 
 function obj find_bounty_claim_for_killer(obj guard, obj killer) {
 	obj current_item_in_contents;
-	obj unused_variable;
+	obj stored_killer;
 	obj container_object = findClosestBBoard(getLocation(guard));
 	list container_contents_list;
 	int found_index = 0x00;
@@ -20,8 +20,8 @@ function obj find_bounty_claim_for_killer(obj guard, obj killer) {
 				bark(guard, "Message has " + gold_amount_string + " gold reward.");
 			}
 			if (hasObjVar(current_item_in_contents, "killer")) {
-				unused_variable = getObjVar(current_item_in_contents, "killer");
-				if (killer == unused_variable) {
+				stored_killer = getObjVar(current_item_in_contents, "killer");
+				if (killer == stored_killer) {
 					if (0x00) {
 						bark(guard, "Posting for " + getName(killer) + " found!");
 						blah = getResource(Q463, current_item_in_contents, "gold", 0x03, 0x02);

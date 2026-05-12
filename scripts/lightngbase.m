@@ -6,24 +6,24 @@ member obj Q57L;
 
 member obj Q57M;
 
-function int Q4KG(obj user, obj usedon, int Q5NM) {
-	int Q5NC = 0x00;
+function int cast_lightning(obj user, obj usedon, int Q5NM) {
+	int success = 0x00;
 	if (is_valid_spell_target(usedon)) {
 		int damage;
-		loc Q4VS = getLocation(user);
+		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(Q4VS, there));
+		faceHere(user, getDirectionInternal(user_loc, there));
 		doLightning(usedon);
 		sfx(there, 0x29, 0x00);
 		Q57M = usedon;
 		Q57L = user;
-		handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
+		handle_pvp_crime_report(user, usedon, 0x02, reflected);
 		callback(this, 0x01, 0x19);
-		Q5NQ = Q5NM;
-		Q5NC = 0x01;
+		Q5NQ = reflected;
+		success = 0x01;
 	}
-	trigger_mana_drain_if_enabled(this, Q5NC);
-	return(Q5NC);
+	trigger_mana_drain_if_enabled(this, success);
+	return(success);
 }
 
 trigger callback(0x19) {

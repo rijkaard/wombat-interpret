@@ -34,7 +34,7 @@ function void clear_resurrect_data(obj usedon) {
 	return();
 }
 
-function void Q43U(obj usedon) {
+function void cancel_resurrection_menu(obj usedon) {
 	setMobFlag(usedon, 0x02, 0x00);
 	clear_resurrect_data(usedon);
 	detachScript(usedon, "resmenu");
@@ -43,12 +43,12 @@ function void Q43U(obj usedon) {
 
 function void prompt_resurrection_choice(obj usedon) {
 	string desc = getObjVar(usedon, "resurrectDesc");
-	list report_menu_options;
-	appendToList(report_menu_options, 0x00);
-	appendToList(report_menu_options, "YES - You choose to try to come back to life now.");
-	appendToList(report_menu_options, 0x01);
-	appendToList(report_menu_options, "NO - You prefer to remain a ghost for now.");
-	selectType(usedon, this, 0x2D, desc, report_menu_options);
+	list menu_options;
+	appendToList(menu_options, 0x00);
+	appendToList(menu_options, "YES - You choose to try to come back to life now.");
+	appendToList(menu_options, 0x01);
+	appendToList(menu_options, "NO - You prefer to remain a ghost for now.");
+	selectType(usedon, this, 0x2D, desc, menu_options);
 	return();
 }
 
@@ -60,28 +60,28 @@ trigger creation {
 }
 
 trigger logout {
-	Q43U(this);
+	cancel_resurrection_menu(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q43U(this);
+	cancel_resurrection_menu(this);
 	return(0x01);
 }
 
 trigger online {
-	Q43U(this);
+	cancel_resurrection_menu(this);
 	return(0x01);
 }
 
 trigger callback(0x7E) {
-	Q43U(this);
+	cancel_resurrection_menu(this);
 	return(0x01);
 }
 
 trigger typeselected(0x2D) {
 	if (!check_resurrection_validity(listindex, user)) {
-		Q43U(this);
+		cancel_resurrection_menu(this);
 		return(0x01);
 	}
 	int Q65M = getObjVar(this, "resurrectType");
@@ -104,6 +104,6 @@ trigger typeselected(0x2D) {
 		default
 		break;
 	}
-	Q43U(this);
+	cancel_resurrection_menu(this);
 	return(0x01);
 }

@@ -1,0 +1,23 @@
+{
+  "spelskil.Q5I9": "find_summon_location",
+  "spelskil.Q5I9:Q68S": "user",
+  "spelskil.Q5I9:Q4G3": "origin",
+  "spelskil.Q5I9:Q4BA": "spot",
+  "spelskil.Q509": "has_teleporter_in_range",
+  "spelskil.Q509:Q5FJ": "objects",
+  "spelskil.Q5RD": "begin_targeting",
+  "spelskil.Q5RD:Q68S": "user",
+  "spelskil.Q5RD:Q5UY": "spell",
+  "spelskil.Q4C8": "confirm_and_clear_targeting",
+  "spelskil.Q4C8:Q68S": "user",
+  "spelskil.Q4C8:Q5UY": "spell",
+  "spelskil.Q4C8:Q4D2": "targeting_obj",
+  "spelskil.Q504": "is_spell_guaranteed_success",
+  "spelskil.Q504:Q5US": "circle",
+  "spelskil.Q4A8": "can_attempt_spell",
+  "spelskil.Q4A8:Q5US": "circle",
+  "spelskil.Q556": "scatter_npc",
+  "spelskil.Q46M": "has_gate_at_loc",
+  "spelskil.Q46M:Q68S": "exclude",
+  "spelskil.Q46M:Q5FJ": "objects"
+}

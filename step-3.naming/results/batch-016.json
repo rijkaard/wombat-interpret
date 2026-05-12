@@ -1,0 +1,23 @@
+{
+  "pet.Q4DZ": "init_pet_sounds",
+  "pet.Q4LJ": "play_ack_response",
+  "pet.Q4LP": "play_refuse_response",
+  "pet.Q4JT": "play_confused_response",
+  "pet.Q4S4": "get_loyalty_description",
+  "pet.Q4S4:Q4V4": "mood_str",
+  "pet.Q4S4:Q54A": "loyalty_tier",
+  "polymrphbase.Q43R": "apply_polymorph",
+  "polymrphbase.Q43R:Q5NC": "success",
+  "polymrphbase.Q43R:Q52Q": "unride_result",
+  "polymrphbase.Q43R:Q4NC": "duration",
+  "quest_general_funcs.Q4CO": "build_reward_response",
+  "quest_general_funcs.Q4CO:Q58D": "response",
+  "quest_general_funcs.Q4CO:Q4QI": "keyword_found",
+  "quest_general_funcs.Q4CO:Q4CV": "reward_keywords",
+  "quest_general_funcs.Q4CI": "build_fetch_item_response",
+  "quest_general_funcs.Q4CI:Q65M": "fetch_obj_type",
+  "quest_general_funcs.Q4CI:Q4QI": "keyword_found",
+  "quest_general_funcs.Q4CI:Q5B5": "item_name_words",
+  "quest_general_funcs.Q4CI:Q4WD": "holder",
+  "quest_general_funcs.Q4CI:Q58D": "response"
+}

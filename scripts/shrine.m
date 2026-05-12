@@ -2,21 +2,21 @@ inherits spelskil;
 
 member int Q5T1;
 
-function int Q447(obj target, int Q5XG) {
-	loc Q61U = getLocation(this);
-	int Q62G = getZ(Q61U);
-	loc Q5YL = getLocation(target);
-	int Q5YP = getZ(Q5YL);
-	int Q4HE = Q62G - Q5YP;
-	string Q5WL = Q4HE;
-	if ((Q4HE > 0x0A) || (Q4HE < (0x00 - 0x0A))) {
+function int try_resurrect_target(obj target, int Q5XG) {
+	loc shrine_loc = getLocation(this);
+	int shrine_z = getZ(shrine_loc);
+	loc target_loc = getLocation(target);
+	int target_z = getZ(target_loc);
+	int z_diff = shrine_z - target_z;
+	string z_diff_str = z_diff;
+	if ((z_diff > 0x0A) || (z_diff < (0x00 - 0x0A))) {
 		return(0x00);
 	}
 	if (isDead(target)) {
-		if (findGoodZ(Q5YL, getZ(Q5YL), getZ(Q5YL), getHeight(target), 0x01) == (0x00 - 0x80)) {
+		if (findGoodZ(target_loc, getZ(target_loc), getZ(target_loc), getHeight(target), 0x01) == (0x00 - 0x80)) {
 			return(0x00);
 		}
-		if (!Q5XG) {
+		if (!is_chaos) {
 			if (!getCompileFlag(0x01)) {
 				if (getNotorietyLevel(target) < (0x00 - 0x02)) {
 					bark(this, "Thy deeds are those of a scoundrel; thou shalt not be resurrected here.");
@@ -29,19 +29,19 @@ function int Q447(obj target, int Q5XG) {
 				}
 			}
 		}
-		string Q5N1;
-		if (Q5XG) {
-			Q5N1 = "It is possible for you to be resurrected here at the Chaos Shrine. Do you wish to try?";
+		string prompt;
+		if (is_chaos) {
+			prompt = "It is possible for you to be resurrected here at the Chaos Shrine. Do you wish to try?";
 		} else {
-			Q5N1 = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
+			prompt = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
 		}
-		setup_resurrection(this, target, 0x01, Q5N1)return(0x01);
+		setup_resurrection(this, target, 0x01, prompt)return(0x01);
 	}
 	return(0x00);
 }
 
 trigger enterrange(0x01) {
-	int Q527 = Q447(target, Q5T1);
+	int Q527 = try_resurrect_target(target, Q5T1);
 	return(!Q527);
 }
 
@@ -52,7 +52,7 @@ trigger use {
 	}
 	return(0x00);
 	if (isDead(user)) {
-		int Q528 = Q447(user, Q5T1);
+		int Q528 = try_resurrect_target(user, Q5T1);
 		return(0x00);
 	}
 	int Q5DG;

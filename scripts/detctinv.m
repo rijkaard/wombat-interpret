@@ -13,11 +13,11 @@ function void detect_invisible(obj user, loc place) {
 				doMobAnimation(nearby_mobs[x], 0x376A, 0x09, 0x28, 0x00, 0x00);
 			}
 		}
-		list nearby_objects_list;
-		getObjectsInRange(nearby_objects_list, place, 0x02);
-		for (int y = 0x00; y < numInList(nearby_objects_list); y++) {
-			if (hasScript(nearby_objects_list[y], "reminvis")) {
-				doLocAnimation(getLocation(nearby_objects_list[y]), 0x376A, 0x09, 0x14, 0x00, 0x00);
+		list nearby_objects;
+		getObjectsInRange(nearby_objects, place, 0x02);
+		for (int y = 0x00; y < numInList(nearby_objects); y++) {
+			if (hasScript(nearby_objects[y], "reminvis")) {
+				doLocAnimation(getLocation(nearby_objects[y]), 0x376A, 0x09, 0x14, 0x00, 0x00);
 			}
 		}
 	}

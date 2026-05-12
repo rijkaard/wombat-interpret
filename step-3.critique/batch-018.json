@@ -1,0 +1,60 @@
+[
+  {
+    "script": "statfix.m",
+    "commentary": "",
+    "renames": {
+      "statfix.Q4PM": { "verdict": "accept" },
+      "statfix.Q5OP": { "verdict": "accept" },
+      "statfix.Q5OP:Q5OO": { "verdict": "accept" },
+      "statfix.Q5OP:Q5OQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sumdeadtemp.m",
+    "commentary": "Q5DR is declared but never read in Q4MH; temp_list is acceptable for a dead variable.",
+    "renames": {
+      "sumdeadtemp.Q4CT": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH": { "verdict": "accept" },
+      "sumdeadtemp.Q4CT:Q4AO": { "verdict": "accept" },
+      "sumdeadtemp.Q4CT:Q4EE": { "verdict": "accept" },
+      "sumdeadtemp.Q4CT:Q4IJ": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q4VS": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q5DR": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q5UZ": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q4NC": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q68G": { "verdict": "accept" },
+      "sumdeadtemp.Q4MH:Q5NC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tailor.m",
+    "commentary": "Q52O (cloth_remainder) is initialized but never actually read in Q4ER; both Q5NK (temp_list) and Q52O are effectively dead locals — names are acceptable.",
+    "renames": {
+      "tailor.Q4ER": { "verdict": "accept" },
+      "tailor.Q4ER:Q4F0": { "verdict": "accept" },
+      "tailor.Q4ER:Q52O": { "verdict": "accept" },
+      "tailor.Q4ER:Q64V": { "verdict": "accept" },
+      "tailor.Q4ER:Q5NK": { "verdict": "accept" },
+      "tailor.Q4ER:Q55R": { "verdict": "accept" },
+      "tailor.Q4ER:Q4Q1": { "verdict": "accept" },
+      "tailor.Q4ER:Q47F": { "verdict": "accept" },
+      "tailor.Q4ER:Q4Q3": { "verdict": "accept" },
+      "tailor.Q4ER:Q5MS": { "verdict": "accept" },
+      "tailor.Q4ER:Q5MU": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "teleportbase.m",
+    "commentary": "",
+    "renames": {
+      "teleportbase.Q4TC": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q4OT": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q4OU": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q5HS": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q4XW": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q48V": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q63L": { "verdict": "accept" },
+      "teleportbase.Q4TC:Q4U1": { "verdict": "accept" }
+    }
+  }
+]

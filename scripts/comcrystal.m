@@ -6,7 +6,7 @@ member int Q454;
 
 member int Q55T;
 
-function int get_connected_users_count() {
+function int get_link_count() {
 	return(numInList(Q535));
 }
 
@@ -21,28 +21,28 @@ function int get_current_charges() {
 	return(charges);
 }
 
-function void Q41H(obj Q4XN) {
+function void update_base_value(obj Q4XN) {
 	int value = 0x00;
-	if (hasObjVar(Q4XN, "mybasevalue")) {
-		value = getObjVar(Q4XN, "mybasevalue");
+	if (hasObjVar(crystal, "mybasevalue")) {
+		value = getObjVar(crystal, "mybasevalue");
 	}
-	int Q4AX = get_current_charges();
-	int Q5BE = 0x00;
-	if (Q4AX < 0x00) {
-		Q5BE = 0x03E7;
+	int cur_charges = get_current_charges();
+	int new_value = 0x00;
+	if (cur_charges < 0x00) {
+		new_value = 0x03E7;
 	} else {
-		Q5BE = 0x01 * Q4AX / 0x0A;
+		new_value = 0x01 * cur_charges / 0x0A;
 	}
-	Q5BE = Q5BE + 0x05;
-	if (Q5BE != value) {
-		setObjVar(Q4XN, "mybasevalue", Q5BE);
+	new_value = new_value + 0x05;
+	if (new_value != value) {
+		setObjVar(crystal, "mybasevalue", new_value);
 	}
 	return();
 }
 
 function void Q43X(int newcharges) {
 	charges = newcharges;
-	Q41H(this);
+	update_base_value(this);
 	return();
 }
 
@@ -53,13 +53,13 @@ function void Q43Z(int newcharges) {
 
 function int Q580(int Q463) {
 	charges = charges + Q463;
-	Q41H(this);
+	update_base_value(this);
 	return(charges);
 }
 
 function int is_com_crystal(obj Q4XN) {
-	int has_crystal_var = hasObjVar(crystal_obj, "isComCrystal");
-	return(has_crystal_var);
+	int result = hasObjVar(crystal_obj, "isComCrystal");
+	return(result);
 }
 
 function void set_crystal_state(obj it, int status) {
@@ -73,7 +73,7 @@ function void set_crystal_state(obj it, int status) {
 	return();
 }
 
-function void Q5R8(obj it, int status) {
+function void set_active_state(obj it, int status) {
 	Q454 = status;
 	set_crystal_state(it, Q454);
 	return();
@@ -81,10 +81,10 @@ function void Q5R8(obj it, int status) {
 
 function int Q63I(obj user, obj Q4XN) {
 	if (Q454) {
-		Q5R8(Q4XN, 0x00);
+		set_active_state(Q4XN, 0x00);
 		systemMessage(user, "You turn the crystal off.");
 	} else {
-		Q5R8(Q4XN, 0x01);
+		set_active_state(Q4XN, 0x01);
 		systemMessage(user, "You turn the crystal on.");
 	}
 	return(Q454);
@@ -100,7 +100,7 @@ function int link_crystal_to_target(obj user, obj Q4XN) {
 	return(0x01);
 }
 
-function int Q4BE(obj Q4XN, obj user) {
+function int check_usable(obj Q4XN, obj user) {
 	if (!has_charges_available()) {
 		systemMessage(user, "This crystal is out of charges.");
 		return(0x00);
@@ -141,7 +141,7 @@ function void Q4CR() {
 	return();
 }
 
-function string Q4S3() {
+function string get_display_name() {
 	string name;
 	if (Q454) {
 		concat(name, "an active ");
@@ -150,24 +150,24 @@ function string Q4S3() {
 	}
 	concat(name, "crystal of communication");
 	concat(name, " with ");
-	int Q4AX = get_current_charges();
-	if (Q4AX < 0x00) {
+	int charges = get_current_charges();
+	if (charges < 0x00) {
 		concat(name, "infinite");
 	} else {
-		name = name + Q4AX;
+		name = name + charges;
 	}
 	concat(name, " charges");
-	int Q5EU = get_connected_users_count();
-	if (Q5EU > 0x00) {
+	int link_count = get_link_count();
+	if (link_count > 0x00) {
 		concat(name, " and ");
-		name = name + Q5EU;
+		name = name + link_count;
 		concat(name, " links");
 	}
 	return(name);
 }
 
 function void Q5RE() {
-	string name = Q4S3();
+	string name = get_display_name();
 	setObjVar(this, "lookAtText", name);
 	return();
 }
@@ -264,7 +264,7 @@ trigger creation {
 	Q55T = 0x07D0;
 	Q43Z(0x01F4);
 	setObjVar(this, "isComCrystal", 0x01);
-	Q5R8(this, 0x00);
+	set_active_state(this, 0x00);
 	Q4CR();
 	Q5RE();
 	attachScript(this, "speechrelay");
@@ -273,7 +273,7 @@ trigger creation {
 
 trigger lookedat {
 	Q5RE();
-	string name = Q4S3();
+	string name = get_display_name();
 	barkTo(this, looker, name);
 	return(0x00);
 }
@@ -290,7 +290,7 @@ trigger targetobj {
 	if (Q4CL(usedon, user)) {
 		return(0x00);
 	}
-	if (!Q4BE(this, user)) {
+	if (!check_usable(this, user)) {
 		return(0x00);
 	}
 	if (usedon == this) {

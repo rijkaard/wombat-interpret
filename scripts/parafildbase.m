@@ -4,7 +4,7 @@ function int Q4LH(obj user, loc place) {
 	int Q5NC = 0x00;
 	loc Q4VS = getLocation(user);
 	int success = 0x00;
-	int walldur = calculate_spell_delay(user, Q42S(this));
+	int walldur = calculate_spell_delay(user, get_spell_circle(this));
 	faceHere(user, getDirectionInternal(Q4VS, place));
 	int Q4HC = getX(place) - getX(Q4VS);
 	int Q4HD = getY(place) - getY(Q4VS);

@@ -7,7 +7,7 @@ trigger use {
 	obj Q552;
 	obj Q67P;
 	int Q67Q;
-	int given_item;
+	int Q4Q1;
 	int Q4R1;
 	loc location = getLocation(this);
 	switch(Q62A) {
@@ -15,7 +15,7 @@ trigger use {
 	case 0x0D1F
 	case 0x0D23
 	case 0x0D24
-		given_item = getResource(Q4R1, this, "fruit", 0x03, 0x02);
+		Q4Q1 = getResource(Q4R1, this, "fruit", 0x03, 0x02);
 		if (Q4R1 > 0x00) {
 			Q4U4 = createNoResObjectIn(0x0D1A, Q47F);
 			returnResourcesToBank(this, 0x01, "fruit");
@@ -64,7 +64,7 @@ trigger use {
 	if (Q67P == NULL()) {
 		return(0x00);
 	}
-	given_item = getResource(Q4R1, Q67P, "fruit", 0x03, 0x02);
+	Q4Q1 = getResource(Q4R1, Q67P, "fruit", 0x03, 0x02);
 	if (Q4R1 > 0x00) {
 		Q4U4 = createNoResObjectIn(0x0D1A, Q47F);
 		returnResourcesToBank(Q67P, 0x01, "fruit");

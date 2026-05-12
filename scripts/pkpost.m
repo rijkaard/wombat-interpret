@@ -1,6 +1,6 @@
 function obj find_pk_message_in_contents(obj Q47Z) {
 	list container_contents_list;
-	getContents(container_contents_list, container_object);
+	getContents(container_contents_list, bulletin_board);
 	int contents_item_count = numInList(container_contents_list);
 	for (int i = 0x00; i < contents_item_count; i++) {
 		obj item = container_contents_list[i];

@@ -1,0 +1,71 @@
+[
+  {
+    "script": "alchemy.m",
+    "commentary": "",
+    "renames": {
+      "alchemy.Q4P5": { "verdict": "accept" },
+      "alchemy.Q4P5:Q4NO": { "verdict": "accept" },
+      "alchemy.Q4P5:Q4Q1": { "verdict": "accept" },
+      "alchemy.Q4P5:Q47F": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5K1": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5ZC": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5JZ": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5C7": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5K0": { "verdict": "accept" },
+      "alchemy.Q4P5:Q5OM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "blacksmith.m",
+    "commentary": "",
+    "renames": {
+      "blacksmith.Q4TF": { "verdict": "accept" },
+      "blacksmith.Q64G": { "verdict": "accept" },
+      "blacksmith.Q4Y8": { "verdict": "accept" },
+      "blacksmith.Q4TF:Q57Q": { "verdict": "accept" },
+      "blacksmith.Q4TF:Q63U": { "verdict": "accept" },
+      "blacksmith.Q4TF:Q56Z": { "verdict": "accept" },
+      "blacksmith.Q4TF:Q4Q1": { "verdict": "accept" },
+      "blacksmith.Q64G:Q4F0": { "verdict": "accept" },
+      "blacksmith.Q64G:Q62D": { "verdict": "accept" },
+      "blacksmith.Q64G:Q571": { "verdict": "accept" },
+      "blacksmith.Q64G:Q63U": { "verdict": "accept" },
+      "blacksmith.Q64G:Q56Z": { "verdict": "accept" },
+      "blacksmith.Q64G:Q5UD": { "verdict": "accept" },
+      "blacksmith.Q64G:Q4Q1": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q4Y9": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q5NY": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q576": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q55T": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q577": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q567": { "verdict": "accept" },
+      "blacksmith.Q4Y8:Q4IA": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bladed.m",
+    "commentary": "Q4JH handles not only whole corpses but also previously carved body parts (head, torso, limbs), making 'carve_named_corpse' misleading; Q4JH has two locals both proposed as 'result' (Q51J and Q4Q1) which would collide in the same scope.",
+    "renames": {
+      "bladed.Q4JH": { "verdict": "suggest", "suggestion": "dismember_named_body", "reason": "The function handles whole corpses and all previously-carved named body-part types, so 'corpse' undersells its scope." },
+      "bladed.Q54J": { "verdict": "accept" },
+      "bladed.Q4PS": { "verdict": "accept" },
+      "bladed.Q4JH:Q514": { "verdict": "accept" },
+      "bladed.Q4JH:Q4EC": { "verdict": "accept" },
+      "bladed.Q4JH:Q51J": { "verdict": "suggest", "suggestion": "teleport_ok", "reason": "Q51J and Q4Q1 are both proposed as 'result' in the same function scope, causing a name collision; Q51J specifically holds the return of teleport()." },
+      "bladed.Q4JH:Q48M": { "verdict": "accept" },
+      "bladed.Q4JH:Q495": { "verdict": "accept" },
+      "bladed.Q4JH:Q4Q1": { "verdict": "accept" },
+      "bladed.Q4JH:Q4FF": { "verdict": "accept" },
+      "bladed.Q4JH:Q5TS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bldsprtsbase.m",
+    "commentary": "",
+    "renames": {
+      "bldsprtsbase.Q553": { "verdict": "accept" },
+      "bldsprtsbase.Q553:Q5UY": { "verdict": "accept" },
+      "bldsprtsbase.Q553:Q4XF": { "verdict": "accept" }
+    }
+  }
+]

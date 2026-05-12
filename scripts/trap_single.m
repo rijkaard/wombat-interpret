@@ -6,8 +6,8 @@ function int apply_trap_effect(int Q443, obj victim, int Q673, int Q674, int Q67
 	if ((effect_type == 0x01) || (effect_type == 0x02) || (effect_type == 0x03)) {
 		int dice_count = damage_dice_count;
 		int dice_sides = damage_dice_sides;
-		int damage_mult_local = damage_multiplier;
-		damage = damage_mult_local * (dice(dice_count, dice_sides));
+		int damage_mult = damage_multiplier;
+		damage = damage_mult * (dice(dice_count, dice_sides));
 	}
 	if (effect_type == 0x01) {
 		loseHP(victim_obj, damage);

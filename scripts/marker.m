@@ -1,9 +1,9 @@
 inherits globals;
 
-function string Q42N(loc Q4D0, loc Q5K4) {
+function string get_mark_desc(loc Q4D0, loc Q5K4) {
 	string desc;
 	loc location_coordinate;
-	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, actual_target_location, Q5K4);
+	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, mark_loc, rune_loc);
 	if (!has_crystal_var) {
 		desc = "an unknown location";
 	}
@@ -15,7 +15,7 @@ function void Q42Z(obj Q4XN) {
 	if (hasObjVar(Q4XN, "markLoc")) {
 		loc Q55G = getObjVar(Q4XN, "markLoc");
 		loc Q5AH = getLocation(Q4XN);
-		string Q4HI = Q42N(Q55G, Q5AH);
+		string Q4HI = get_mark_desc(Q55G, Q5AH);
 		text = "a recall rune for " + Q4HI;
 	}
 	setObjVar(Q4XN, "lookAtText", text);
@@ -32,7 +32,7 @@ trigger message("marked") {
 	return(0x01);
 }
 
-function void Q430(obj Q4XN, obj user) {
+function void prompt_rune_desc(obj Q4XN, obj user) {
 	if (!hasObjVar(crystal_obj, "markLoc")) {
 		systemMessage(user, "That rune is not yet marked.");
 		return();
@@ -59,7 +59,7 @@ trigger textentry(0x15) {
 }
 
 trigger use {
-	Q430(this, user);
+	prompt_rune_desc(this, user);
 	return(0x00);
 }
 

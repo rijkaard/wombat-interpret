@@ -1,0 +1,8 @@
+{
+  "vendor.Q5VS": "prompt_buy_item",
+  "vendor.Q4DP": "collect_gold",
+  "vendor.Q4DP:Q4TX": "max_carry_amount",
+  "wearstat.Q4MB": "apply_stat_modifiers",
+  "wearstat.Q4MB:Q5O7": "str_mod",
+  "wearstat.Q4MB:Q4XL": "int_mod"
+}

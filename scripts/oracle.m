@@ -30,14 +30,14 @@ function void display_oracle_messages() {
 		bark(this, "No messages are set.");
 		return();
 	}
-	string target_message_keyword;
+	string message_keyword;
 	string t;
 	list current_message_record;
 	for (int i = 0x00; i < numInList(oracle_messages); i++) {
 		copyList(current_message_record, oracle_messages[i]);
-		target_message_keyword = current_message_record[0x00];
+		message_keyword = current_message_record[0x00];
 		t = current_message_record[0x01];
-		bark(this, "'" + t + "', Keyword: '" + target_message_keyword + "'.'");
+		bark(this, "'" + t + "', Keyword: '" + message_keyword + "'.'");
 	}
 	return();
 }
@@ -47,11 +47,11 @@ function int find_oracle_message_index(string Q51K) {
 	list a;
 	getObjListVar(a, this, "oracleMessages");
 	list current_message_record;
-	string found_index;
+	string record_keyword;
 	for (int i = 0x00; i < numInList(a); i++) {
 		copyList(current_message_record, a[i]);
-		found_index = current_message_record[0x00];
-		if (target_message_keyword == found_index) {
+		record_keyword = current_message_record[0x00];
+		if (target_message_keyword == record_keyword) {
 			return(message_index);
 		}
 	}
@@ -142,14 +142,14 @@ function int find_first_matching_message_index(list w) {
 	list a;
 	getObjListVar(a, this, "oracleMessages");
 	string target_message_keyword;
-	string found_index;
+	string input_keyword;
 	list current_message_record;
 	for (int i = 0x00; i < numInList(w); i++) {
-		found_index = w[i];
+		input_keyword = w[i];
 		for (int board_index = 0x00; board_index < numInList(a); board_index++) {
 			copyList(current_message_record, a[board_index]);
 			target_message_keyword = current_message_record[0x00];
-			if (target_message_keyword == found_index) {
+			if (target_message_keyword == input_keyword) {
 				return(board_index);
 			}
 		}

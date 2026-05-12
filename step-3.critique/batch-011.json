@@ -1,0 +1,36 @@
+[
+  {
+    "script": "magicitem.m",
+    "commentary": "",
+    "renames": {
+      "magicitem.Q45W": { "verdict": "accept" },
+      "magicitem.Q4ZD": { "verdict": "accept" },
+      "magicitem.Q45W:Q4GA": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magrflctbase.m",
+    "commentary": "",
+    "renames": {
+      "magrflctbase.Q4KN": { "verdict": "accept" },
+      "magrflctbase.Q4KN:Q5NC": { "verdict": "accept" },
+      "magrflctbase.Q4KN:Q4NC": { "verdict": "accept" },
+      "magrflctbase.Q4KN:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "manaup.m",
+    "commentary": "Function also hard-sets mana to 90 after restoring, but the name is close enough.",
+    "renames": {
+      "manaup.Q4KR": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mapmaking.m",
+    "commentary": "Q60G is both a member and a parameter name; the param rename to 'map' is correct and distinct from the member.",
+    "renames": {
+      "mapmaking.Q6A4": { "verdict": "accept" },
+      "mapmaking.Q6A4:Q60G": { "verdict": "accept" }
+    }
+  }
+]

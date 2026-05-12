@@ -130,7 +130,7 @@ trigger speech("*") {
 trigger give {
 	int Q5F8;
 	Q5F8 = getObjType(givenobj);
-	int given_item;
+	int Q4Q1;
 	int Q527;
 	obj where;
 	list args;
@@ -143,9 +143,9 @@ trigger give {
 			if (Q6A9) {
 				Q6A6 = 0x00;
 			}
-			given_item = putObjContainer(givenobj, this);
-			if (!given_item) {
-				given_item = teleport(givenobj, getLocation(this));
+			Q4Q1 = putObjContainer(givenobj, this);
+			if (!Q4Q1) {
+				Q4Q1 = teleport(givenobj, getLocation(this));
 				ebark(this, "Oops, I dropped it.");
 			}
 			if (Q6A7) {
@@ -173,9 +173,9 @@ trigger give {
 			if (Q6A9) {
 				Q6A7 = 0x00;
 			}
-			given_item = putObjContainer(givenobj, this);
-			if (!given_item) {
-				given_item = teleport(givenobj, getLocation(this));
+			Q4Q1 = putObjContainer(givenobj, this);
+			if (!Q4Q1) {
+				Q4Q1 = teleport(givenobj, getLocation(this));
 				ebark(this, "Oops, I dropped it.");
 			}
 			sword = givenobj;

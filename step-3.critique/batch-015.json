@@ -1,0 +1,44 @@
+[
+  {
+    "script": "quest_general_funcs.m",
+    "commentary": "",
+    "renames": {
+      "quest_general_funcs.Q4CO": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI": { "verdict": "accept" },
+      "quest_general_funcs.Q4CF": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ": { "verdict": "accept" },
+      "quest_general_funcs.Q4MC": { "verdict": "accept" },
+      "quest_general_funcs.Q4CO:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4CO:Q4QI": { "verdict": "accept" },
+      "quest_general_funcs.Q4CO:Q4CV": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI:Q65M": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI:Q4QI": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI:Q5B5": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI:Q4WD": { "verdict": "accept" },
+      "quest_general_funcs.Q4CI:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4CF:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q69A": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q5B5": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q61K": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q59W": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q59I": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q65M": { "verdict": "accept" },
+      "quest_general_funcs.Q4BJ:Q4QI": { "verdict": "accept" },
+      "quest_general_funcs.Q4MC:Q4TZ": { "verdict": "suggest", "suggestion": "grant_notoriety", "reason": "The parameter controls whether notoriety is added or removed; 'add_notoriety' reads as a verb-action rather than a boolean flag, making the else-branch (removeNotoriety) unintuitive." },
+      "quest_general_funcs.Q4MC:Q5N5": { "verdict": "accept" },
+      "quest_general_funcs.Q4MC:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4MC:Q4TR": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "recallbase.m",
+    "commentary": "",
+    "renames": {
+      "recallbase.Q4LY": { "verdict": "accept" },
+      "recallbase.Q4LY:Q5NC": { "verdict": "accept" },
+      "recallbase.Q4LY:Q55E": { "verdict": "accept" },
+      "recallbase.Q4LY:Q4OU": { "verdict": "accept" }
+    }
+  }
+]

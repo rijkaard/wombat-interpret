@@ -30,7 +30,7 @@ trigger message("castspell") {
 		return(0x00);
 	}
 	if ((!(hasObjVar(user, "oldBodyType"))) && (Q4LT(user, getLocation(user), this))) {
-		Q43R(user, Q59T);
+		apply_polymorph(user, Q59T);
 	} else {
 		display_spell_fizzle_effect(user);
 	}

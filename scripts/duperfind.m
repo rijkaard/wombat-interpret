@@ -8,7 +8,7 @@ member int Q5AE;
 
 forward int Q4CB(obj it, list Q514);
 
-function int is_specific_item_type(obj Q68D) {
+function int is_gold_coin_type(obj Q68D) {
 	int item_type_id = getObjType(item_obj);
 	if (item_type_id == 0x0EED) {
 		return(0x01);
@@ -39,7 +39,7 @@ function int Q4CA(obj Q68D) {
 			return(0x01);
 		}
 	}
-	if (is_specific_item_type(Q68D)) {
+	if (is_gold_coin_type(Q68D)) {
 		Q5AC = Q5AC + getQuantity(Q68D);
 		if (Q5AC > 0x00061A80) {
 			return(0x01);

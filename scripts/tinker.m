@@ -20,7 +20,7 @@ member int Q4YZ;
 
 member int Q68R;
 
-forward void Q4ER();
+forward void craft_item();
 
 function int decrement_item_durability(obj user, obj Q66L) {
 	if (hasObjVar(target_item, "lifeRemaining")) {
@@ -43,7 +43,7 @@ function void place_item_with_message(obj Q68S, obj item, string Q56O) {
 	string delivery_message = item_message_text;
 	if (isValid(player_backpack) && canHold(player_backpack, item)) {
 		concat(delivery_message, " in your backpack.");
-		int container_result = putObjContainer(item, player_backpack);
+		int put_result = putObjContainer(item, player_backpack);
 	} else {
 		concat(delivery_message, " at your feet.");
 	}
@@ -231,7 +231,7 @@ trigger targetobj {
 	Q5UC = usedon;
 	Q65Q = getObjType(usedon);
 	int Q62A = getObjType(this);
-	int given_item;
+	int Q4Q1;
 	int Q5L6 = 0x00;
 	loc Q66N = getLocation(usedon);
 	obj Q5NB;
@@ -327,7 +327,7 @@ trigger targetobj {
 			}
 			if (testSkill(user, 0x25)) {
 				Q55O = 0x01;
-				given_item = getResource(Q55M, usedon, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q55M, usedon, "metal", 0x03, 0x02);
 				list Q574 = 0x112D, "Dart Trap", 0x10F8, "Explosion Trap", 0x1148, "Poison Trap", 0x0F9D, 0x1053, 0x105D, 0x1055, 0x10E4, 0x10E5, 0x10E6, 0x10E7, 0x13F6, 0x0F9E, 0x0FBC, 0x1028, 0x1034, 0x102A, 0x13E4, 0x0FB5, 0x0F3A;
 				selectType(Q62D, this, 0x18, "Choose an item.", Q574);
 			} else {
@@ -358,7 +358,7 @@ trigger targetobj {
 				return(0x00);
 			}
 			if (testSkill(user, 0x25)) {
-				given_item = getResource(Q55M, usedon, "wood", 0x03, 0x02);
+				Q4Q1 = getResource(Q55M, usedon, "wood", 0x03, 0x02);
 				list wood = 0x105B, 0x102C, 0x1032, 0x1030, 0x104D;
 				selectType(Q62D, this, 0x19, "Choose an item.", wood);
 			} else {
@@ -440,7 +440,7 @@ trigger typeselected(0x18) {
 		}
 		return(0x00);
 	}
-	int given_item = getResource(Q55M, Q5UC, "metal", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "metal", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough metal to make this.");
 		if (hasObjVar(this, "inUse")) {
@@ -450,7 +450,7 @@ trigger typeselected(0x18) {
 	}
 	Q512 = 0x01;
 	if (objtype != 0x00) {
-		Q4ER();
+		craft_item();
 	}
 	return(0x00);
 }
@@ -483,7 +483,7 @@ trigger typeselected(0x19) {
 		}
 		return(0x00);
 	}
-	int given_item = getResource(Q55M, Q5UC, "wood", 0x03, 0x02);
+	int Q4Q1 = getResource(Q55M, Q5UC, "wood", 0x03, 0x02);
 	if (Q55S > Q55M) {
 		barkTo(Q5UC, Q62D, "There's not enough wood to make this.");
 		if (hasObjVar(this, "inUse")) {
@@ -493,49 +493,49 @@ trigger typeselected(0x19) {
 	}
 	Q512 = 0x01;
 	if (objtype != 0x00) {
-		Q4ER();
+		craft_item();
 	}
 	return(0x00);
 }
 
-function void Q4ER() {
+function void craft_item() {
 	Q512 = 0x00;
-	obj Q4F0;
-	list Q5NK;
-	int Q55R;
-	int Q55Q;
-	int given_item;
-	obj Q47G = getBackpack(Q62D);
+	obj new_item;
+	list resource_list;
+	int remaining;
+	int count;
+	int resource_result;
+	obj backpack = getBackpack(Q62D);
 	string name;
-	string Q5M0 = "it";
+	string item_pronoun = "it";
 	if (Q55O) {
 		Q55O = 0x00;
-		Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
-		transferResources(Q4F0, Q5UC, Q55S, "metal");
-		name = getName(Q4F0);
+		new_item = createNoResObjectAt(Q5C5, getLocation(Q62D));
+		transferResources(new_item, Q5UC, Q55S, "metal");
+		name = getName(new_item);
 		switch(Q5C5) {
 		case 0x1053
 		case 0x105D
 		case 0x0F9E
 		case 0x0FBC
-			Q5M0 = "them";
+			item_pronoun = "them";
 			break;
 		default
 			break;
 		}
-		place_item_with_message(Q62D, Q4F0, "You create " + name + " and put " + Q5M0);
-		given_item = getResource(Q55R, Q5UC, "metal", 0x03, 0x02);
+		place_item_with_message(Q62D, new_item, "You create " + name + " and put " + item_pronoun);
+		resource_result = getResource(remaining, Q5UC, "metal", 0x03, 0x02);
 	} else {
-		Q4F0 = createNoResObjectAt(Q5C5, getLocation(Q62D));
-		transferResources(Q4F0, Q5UC, Q55S, "wood");
-		name = getName(Q4F0);
-		place_item_with_message(Q62D, Q4F0, "You create " + name + " and put it");
-		given_item = getResource(Q55R, Q5UC, "wood", 0x03, 0x02);
+		new_item = createNoResObjectAt(Q5C5, getLocation(Q62D));
+		transferResources(new_item, Q5UC, Q55S, "wood");
+		name = getName(new_item);
+		place_item_with_message(Q62D, new_item, "You create " + name + " and put it");
+		resource_result = getResource(remaining, Q5UC, "wood", 0x03, 0x02);
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	if (Q55R < 0x01) {
+	if (remaining < 0x01) {
 		deleteObject(Q5UC);
 	}
 	if (decrement_item_durability(Q62D, this)) {

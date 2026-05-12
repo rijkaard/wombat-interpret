@@ -12,6 +12,8 @@ const path = require('path');
 const argv = process.argv.slice(2);
 function getArg(flag, def) { const i = argv.indexOf(flag); return i >= 0 ? argv[i+1] : def; }
 const proposalsFile = getArg('--proposals', '/tmp/prev_proposals.json');
+const roundLabel    = getArg('--round', '2');
+const outOverride   = getArg('--out', '');
 
 function escHtml(s) {
   return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -278,7 +280,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wombat — Round 2 Preview (${entries.length} functions)</title>
+<title>Wombat — Round ${roundLabel} Preview (${entries.length} functions)</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: system-ui, sans-serif; font-size: 14px; background: #f0f2f5; color: #222; }
@@ -365,7 +367,7 @@ tr.excluded .custom-input { text-decoration: none; }
 </head>
 <body>
 <header>
-  <h1>Wombat Interpret — Round 2 Preview</h1>
+  <h1>Wombat Interpret — Round ${roundLabel} Preview</h1>
   <div class="hdr-sub">${entries.length} leaf functions · ${missingCount > 0 ? missingCount + ' missing proposals' : 'all proposed'}</div>
   <div class="hdr-search"><input id="search" type="search" placeholder="Filter by script, Q-name, or proposed…" oninput="filterEntries(this.value)"></div>
   <div class="hdr-count" id="hdr-count">${entries.length} shown</div>
@@ -485,7 +487,7 @@ function showToast(msg) {
 </body>
 </html>`;
 
-const outFile = path.join(__dirname, 'preview-round-2.html');
+const outFile = outOverride || path.join(__dirname, `preview-round-${roundLabel}.html`);
 fs.writeFileSync(outFile, html);
 const size = (fs.statSync(outFile).size / 1024 / 1024).toFixed(1);
 console.log(`\nWrote ${outFile} (${size} MB)`);

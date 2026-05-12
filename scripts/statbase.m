@@ -9,9 +9,9 @@ function int Q4MA(obj user, obj usedon, int Q5VX, int Q4ID, int Q5NM) {
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(Q4VS, there));
 		if (hasObjVar(this, "magicItemModifier")) {
-			int magic_modifier = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * magic_modifier;
-			Q463 = magic_modifier;
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
+			Q463 = Q52W;
 		} else {
 			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05 + 0x01;
 			Q463 = getSkillLevel(user, 0x19) / 0x0A + 0x01;
@@ -23,8 +23,8 @@ function int Q4MA(obj user, obj usedon, int Q5VX, int Q4ID, int Q5NM) {
 			Q5NC = 0x01;
 			display_spell_fizzle_effect(user);
 		} else {
-			doMobAnimation(usedon, get_skill_icon_id(Q5VX, Q4ID), 0x0A, 0x0F, 0x00, 0x00);
-			sfx(there, Q4TA(Q5VX, Q4ID), 0x00);
+			doMobAnimation(usedon, get_stat_gump_icon_id(Q5VX, Q4ID), 0x0A, 0x0F, 0x00, 0x00);
+			sfx(there, get_stat_effect_sfx_id(Q5VX, Q4ID), 0x00);
 		}
 		if (!Q4ID) {
 			Q422(user, usedon, 0x00, Q5NM);

@@ -1,0 +1,10 @@
+{
+  "multistuff.Q4S1": "get_house_type",
+  "multistuff.Q4S1:Q4H5": "deed",
+  "multistuff.Q4A4": "meets_fame_requirement",
+  "multistuff.Q4A4:Q68S": "user",
+  "multistuff.Q4A4:Q4OX": "required_level",
+  "multistuff.Q596": "get_owned_multi_by_type",
+  "multistuff.Q596:Q68S": "user",
+  "multistuff.Q596:Q65M": "type"
+}

@@ -1,0 +1,20 @@
+{
+  "mageclue.Q4JS": "start_sequence",
+  "magepuzzle.Q4KD": "check_elements_placed",
+  "magepuzzle.Q4KD:Q61T": "obj_type",
+  "magepuzzle.Q4KD:Q45Q": "earth",
+  "magepuzzle.Q4KD:Q4NE": "wind",
+  "magepuzzle.Q5GF": "open_portcullis",
+  "magepuzzle.Q5GF:Q61T": "obj_type",
+  "magepuzzle.Q4EP": "spawn_daemon",
+  "magepuzzle.Q4EP:Q4NC": "delay",
+  "magepuzzle.Q4EP:Q5XN": "spawn_loc",
+  "magicitem.Q45W": "track_looker",
+  "magicitem.Q45W:Q4GA": "player",
+  "magicitem.Q4ZD": "has_seen_item",
+  "magrflctbase.Q4KN": "apply_magic_reflect",
+  "magrflctbase.Q4KN:Q5NC": "success",
+  "magrflctbase.Q4KN:Q4NC": "duration",
+  "magrflctbase.Q4KN:Q4VS": "user_loc",
+  "manaup.Q4KR": "restore_mana"
+}

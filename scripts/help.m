@@ -18,9 +18,9 @@ function void send_help_request(obj Q4XN) {
 
 forward void close_help_menu(obj Q4XN, int Q44T);
 
-forward void Q457(obj Q4XN, int Q5L3, string Q65M, string text);
+forward void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text);
 
-forward void Q4CY(obj Q4XN, int num, int Q65M);
+forward void close_if_done_or_invalid(obj Q4XN, int num, int Q65M);
 
 forward void queue_help_request(obj Q4XN);
 
@@ -58,7 +58,7 @@ function void close_help_menu(obj Q4XN, int Q44T) {
 	return();
 }
 
-function int Q42K(obj it) {
+function int check_gm_available(obj it) {
 	if (!getGMCallStatus()) {
 		systemMessageHued(this, 0x35, "We are sorry, but currently a GM is unavailable to answer your call.  Our in-game support hours are 2:00pm-12:00am CST, although we are monitoring the servers for problems during these off peak times.  Please try again during these times.");
 		close_help_menu(this, 0x00);
@@ -79,28 +79,28 @@ function void track_help_system_calls(obj Q4XN, int Q5L3) {
 	return();
 }
 
-function void Q457(obj Q4XN, int Q5L3, string Q65M, string text) {
-	string Q5LV = Q65M;
-	concat(Q5LV, ": ");
-	string Q4EA;
-	loc Q4XS = getLocation(Q4XN);
-	Q4EA = "(";
-	Q4EA = Q4EA + getX(Q4XS);
-	concat(Q4EA, " ");
-	Q4EA = Q4EA + getY(Q4XS);
-	concat(Q4EA, " ");
-	Q4EA = Q4EA + getZ(Q4XS);
-	concat(Q4EA, ") ");
-	concat(Q5LV, Q4EA);
-	concat(Q5LV, text);
-	addHelpRequestToQueue(Q4XN, Q5L3, 0x00, Q5LV);
-	track_help_system_calls(Q4XN, Q5L3);
+function void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text) {
+	string message = category;
+	concat(message, ": ");
+	string loc_str;
+	loc loc = getLocation(player);
+	loc_str = "(";
+	loc_str = loc_str + getX(loc);
+	concat(loc_str, " ");
+	loc_str = loc_str + getY(loc);
+	concat(loc_str, " ");
+	loc_str = loc_str + getZ(loc);
+	concat(loc_str, ") ");
+	concat(message, loc_str);
+	concat(message, text);
+	addHelpRequestToQueue(player, call_type, 0x00, message);
+	track_help_system_calls(player, call_type);
 	return();
 }
 
-function void Q4CY(obj Q4XN, int num, int Q65M) {
-	if ((num == 0x00) || (!isValid(Q4XN))) {
-		close_help_menu(this, Q65M);
+function void close_if_done_or_invalid(obj Q4XN, int num, int Q65M) {
+	if ((num == 0x00) || (!isValid(player))) {
+		close_help_menu(this, cancelled);
 	}
 	return();
 }
@@ -116,7 +116,7 @@ trigger callback(0x70) {
 }
 
 trigger creation {
-	Q4CY(this, 0x01, 0x00);
+	close_if_done_or_invalid(this, 0x01, 0x00);
 	queue_help_request(this);
 	open_gameplay_issues_menu(this);
 	return(0x01);
@@ -297,17 +297,17 @@ function void show_help_skill_loss(obj Q4XN) {
 }
 
 trigger typeselected(0x64) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
-		if (Q42K(this)) {
+		if (check_gm_available(this)) {
 			show_problem_description_prompt(this);
 			textEntry(this, this, 0x01, 0x00, "");
 		}
 		break;
 	case 0x01
-		if (Q42K(this)) {
+		if (check_gm_available(this)) {
 			show_problem_description_prompt(this);
 			textEntry(this, this, 0x02, 0x00, "");
 		}
@@ -327,7 +327,7 @@ trigger typeselected(0x64) {
 }
 
 trigger typeselected(0x65) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -351,7 +351,7 @@ trigger typeselected(0x65) {
 }
 
 trigger typeselected(0x66) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -379,7 +379,7 @@ trigger typeselected(0x66) {
 }
 
 trigger typeselected(0x67) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -405,7 +405,7 @@ trigger typeselected(0x67) {
 }
 
 trigger typeselected(0x68) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -423,7 +423,7 @@ trigger typeselected(0x68) {
 }
 
 trigger typeselected(0x69) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -441,7 +441,7 @@ trigger typeselected(0x69) {
 }
 
 trigger typeselected(0x6A) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x01
@@ -462,7 +462,7 @@ trigger typeselected(0x6A) {
 }
 
 trigger typeselected(0x6B) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -489,7 +489,7 @@ trigger typeselected(0x6B) {
 }
 
 trigger typeselected(0x6C) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -507,7 +507,7 @@ trigger typeselected(0x6C) {
 }
 
 trigger typeselected(0x6D) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -530,11 +530,11 @@ trigger typeselected(0x6D) {
 }
 
 trigger typeselected(0x6E) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
-		if (Q42K(this)) {
+		if (check_gm_available(this)) {
 			show_problem_description_prompt(this);
 			textEntry(this, this, 0x04, 0x00, "");
 		}
@@ -548,11 +548,11 @@ trigger typeselected(0x6E) {
 }
 
 trigger typeselected(0x6F) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
-		if (Q42K(this)) {
+		if (check_gm_available(this)) {
 			show_problem_description_prompt(this);
 			textEntry(this, this, 0x05, 0x00, "");
 		}
@@ -566,7 +566,7 @@ trigger typeselected(0x6F) {
 }
 
 trigger typeselected(0x70) {
-	Q4CY(this, listindex, 0x01);
+	close_if_done_or_invalid(this, listindex, 0x01);
 	queue_help_request(this);
 	switch(objtype) {
 	case 0x00
@@ -575,7 +575,7 @@ trigger typeselected(0x70) {
 		close_help_menu(this, 0x00);
 		break;
 	case 0x01
-		if (Q42K(this)) {
+		if (check_gm_available(this)) {
 			show_problem_description_prompt(this);
 			textEntry(this, this, 0x06, 0x00, "");
 		}
@@ -589,43 +589,43 @@ trigger typeselected(0x70) {
 }
 
 trigger textentry(0x01) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x01, "Stuck", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x01, "Stuck", text)close_help_menu(this, 0x00);
 	return(0x00);
 }
 
 trigger textentry(0x02) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x01, "Harassment", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x01, "Harassment", text)close_help_menu(this, 0x00);
 	return(0x00);
 }
 
 trigger textentry(0x03) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x00, "", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x00, "", text)close_help_menu(this, 0x00);
 	return(0x00);
 }
 
 trigger textentry(0x04) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x01, "Unusable item", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x01, "Unusable item", text)close_help_menu(this, 0x00);
 	return(0x00);
 }
 
 trigger textentry(0x05) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x01, "Invisible item", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x01, "Invisible item", text)close_help_menu(this, 0x00);
 	return(0x00);
 }
 
 trigger textentry(0x06) {
-	Q4CY(this, button, 0x01);
+	close_if_done_or_invalid(this, button, 0x01);
 	send_help_request(this);
-	Q457(this, 0x01, "Stat/Skill Problem", text)close_help_menu(this, 0x00);
+	submit_help_request(this, 0x01, "Stat/Skill Problem", text)close_help_menu(this, 0x00);
 	return(0x00);
 }

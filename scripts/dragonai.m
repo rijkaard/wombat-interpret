@@ -48,7 +48,7 @@ function int dragon_special_attack(obj me, obj target) {
 	return(0x01);
 }
 
-function int Q41F(obj me, obj target) {
+function int try_special_attack(obj me, obj target) {
 	if ((Q494 == 0x00) && (Q49P == 0x01)) {
 		victim = target;
 		there = getLocation(victim);
@@ -103,7 +103,7 @@ trigger callback(0x19) {
 
 function void adjust_projectile_position(obj me, int Q4OS) {
 	user_loc = getLocation(me);
-	switch(direction_offset) {
+	switch(facing_dir) {
 	case 0x00
 		setY(user_loc, getY(user_loc) - 0x03)setZ(user_loc, getZ(user_loc) + 0x0C)break;
 	case 0x01
@@ -158,7 +158,7 @@ trigger callback(0x65) {
 		if (getNumTargets(this) > 0x00) {
 			obj target = getFirstVisableTargetInRange(this, 0x09);
 			if (target != NULL()) {
-				Q41F(this, target);
+				try_special_attack(this, target);
 			}
 		}
 	}

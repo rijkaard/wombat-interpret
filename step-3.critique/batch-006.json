@@ -1,0 +1,59 @@
+[
+  {
+    "script": "guard.m",
+    "commentary": "",
+    "renames": {
+      "guard.Q4UG": { "verdict": "accept" },
+      "guard.Q5WB": { "verdict": "accept" },
+      "guard.Q66D": { "verdict": "accept" },
+      "guard.Q66H": { "verdict": "accept" },
+      "guard.Q4DG": { "verdict": "accept" },
+      "guard.Q4UG:Q5IM": { "verdict": "accept" },
+      "guard.Q4UG:Q5BR": { "verdict": "accept" },
+      "guard.Q5WB:Q5IM": { "verdict": "accept" },
+      "guard.Q5WB:Q4QI": { "verdict": "accept" },
+      "guard.Q5WB:Q4Z9": { "verdict": "accept" },
+      "guard.Q5WB:Q5FX": { "verdict": "accept" },
+      "guard.Q5WB:Q62H": { "verdict": "accept" },
+      "guard.Q66D:Q4BA": { "verdict": "accept" },
+      "guard.Q66H:Q5C6": { "verdict": "accept" },
+      "guard.Q66H:Q45I": { "verdict": "accept" },
+      "guard.Q66H:Q4BA": { "verdict": "accept" },
+      "guard.Q66H:Q4UJ": { "verdict": "accept" },
+      "guard.Q66H:Q5VD": { "verdict": "accept" },
+      "guard.Q66H:Q4IL": { "verdict": "accept" },
+      "guard.Q4DG:Q612": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "guarded.m",
+    "commentary": "",
+    "renames": {
+      "guarded.Q672": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "guildbase.m",
+    "commentary": "",
+    "renames": {
+      "guildbase.Q56L": { "verdict": "accept" },
+      "guildbase.Q5MP": { "verdict": "accept" },
+      "guildbase.Q56L:Q65M": { "verdict": "accept" },
+      "guildbase.Q56L:Q5OM": { "verdict": "accept" },
+      "guildbase.Q56L:Q56Y": { "verdict": "accept" },
+      "guildbase.Q5MP:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "harbormastertest.m",
+    "commentary": "",
+    "renames": {
+      "harbormastertest.Q440": { "verdict": "accept" },
+      "harbormastertest.Q440:Q5G9": { "verdict": "accept" },
+      "harbormastertest.Q440:Q62K": { "verdict": "accept" },
+      "harbormastertest.Q440:Q5SR": { "verdict": "accept" },
+      "harbormastertest.Q440:Q57O": { "verdict": "accept" },
+      "harbormastertest.Q440:Q52Q": { "verdict": "accept" }
+    }
+  }
+]

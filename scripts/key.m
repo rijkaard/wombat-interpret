@@ -23,8 +23,8 @@ function int assign_key_to_container(obj user, obj key, obj usedon) {
 	string container_info_message;
 	barkTo(this, user, "This key now unlocks:");
 	int unlocked_container_count = numInList(unlocked_container_list);
-	for (int elevation_value = 0x00; elevation_value < unlocked_container_count; elevation_value++) {
-		obj current_container = unlocked_container_list[elevation_value];
+	for (int i = 0x00; i < unlocked_container_count; i++) {
+		obj current_container = unlocked_container_list[i];
 		container_info_message = objToStr(current_container);
 		if (isValid(current_container)) {
 			concat(container_info_message, " ");
@@ -36,8 +36,8 @@ function int assign_key_to_container(obj user, obj key, obj usedon) {
 }
 
 function int is_key_in_user_inventory(obj it, obj user) {
-	obj hint_subject_object = getTopmostContainer(it);
-	if (hint_subject_object != user) {
+	obj topmost_container = getTopmostContainer(it);
+	if (topmost_container != user) {
 		systemMessage(user, "That key is unreachable.");
 		return(0x00);
 	}
@@ -68,18 +68,18 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	list attached_lockables;
+	list Q665;
 	int lockLevel;
 	int Q66P = getObjType(usedon);
 	if (hasObjVar(this, "whatIUnlock")) {
-		getObjListVar(attached_lockables, this, "whatIUnlock");
+		getObjListVar(Q665, this, "whatIUnlock");
 	}
 	if (isEditing(user) && (usedon == this)) {
 		string Q65V;
 		barkTo(this, user, "This key unlocks:");
-		int Q669 = numInList(attached_lockables);
+		int Q669 = numInList(Q665);
 		for (int Q6A0 = 0x00; Q6A0 < Q669; Q6A0++) {
-			obj Q65U = attached_lockables[Q6A0];
+			obj Q65U = Q665[Q6A0];
 			Q65V = objToStr(Q65U);
 			if (isValid(Q65U)) {
 				concat(Q65V, " ");
@@ -106,7 +106,7 @@ trigger targetobj {
 			barkTo(usedon, user, "This doesn't appear to have a lock.");
 			return(0x00);
 		}
-		if (!isInList(attached_lockables, usedon)) {
+		if (!isInList(Q665, usedon)) {
 			barkTo(usedon, user, "This key doesn't seem to unlock that.");
 			return(0x00);
 		}
@@ -163,8 +163,8 @@ trigger targetobj {
 					barkTo(usedon, user, "This key is also a blank.");
 					return(0x00);
 				}
-				getObjListVar(attached_lockables, usedon, "whatIUnlock");
-				setObjVar(this, "whatIUnlock", attached_lockables);
+				getObjListVar(Q665, usedon, "whatIUnlock");
+				setObjVar(this, "whatIUnlock", Q665);
 				systemMessage(user, "You make a copy of the key.");
 				return(0x00);
 			} else {

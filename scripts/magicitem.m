@@ -2,19 +2,19 @@ inherits identify;
 
 member list Q5HU;
 
-forward void Q45W(obj Q4GA);
+forward void track_looker(obj Q4GA);
 
-forward int Q4ZD(obj looker);
+forward int has_seen_item(obj looker);
 
 trigger lookedat {
 	if (hasObjVar(this, "owner")) {
 		obj Q4GA = getObjVar(this, "owner");
-		Q45W(Q4GA);
+		track_looker(Q4GA);
 	}
 	string name;
 	name = get_item_description(this);
 	if (hasObjVar(this, "beenIdentified")) {
-		if (Q4ZD(looker) > 0x00) {
+		if (has_seen_item(looker) > 0x00) {
 			string Q54S = getObjVar(this, "MagicItemName");
 			name = Q54S;
 			if (hasObjVar(this, "charges")) {
@@ -34,16 +34,16 @@ trigger creation {
 	return(0x00);
 }
 
-function void Q45W(obj Q4GA) {
-	if (isInList(Q5HU, Q4GA)) {
+function void track_looker(obj Q4GA) {
+	if (isInList(Q5HU, player)) {
 		for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
 			obj current_player = Q5HU[list_index];
-			if (Q4GA == current_player) {
+			if (player == current_player) {
 				return();
 			}
 		}
 	} else {
-		appendToList(Q5HU, Q4GA);
+		appendToList(Q5HU, player);
 	}
 	if (numInList(Q5HU) > 0x04) {
 		removeItem(Q5HU, 0x05);
@@ -51,7 +51,7 @@ function void Q45W(obj Q4GA) {
 	return();
 }
 
-function int Q4ZD(obj looker) {
+function int has_seen_item(obj looker) {
 	for (int list_index = 0x00; list_index < numInList(Q5HU); list_index++) {
 		obj current_player = Q5HU[list_index];
 		if (looker == current_player) {

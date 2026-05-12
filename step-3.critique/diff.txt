@@ -1,0 +1,64 @@
+Changed renames: 32 of 763 total
+
+"bladed.Q4JH"                    "carve_named_corpse" → "dismember_named_body"  // The function handles whole corpses and all previously-carved named body-part types, so 'corpse' undersells its scope.
+"bladed.Q4JH:Q51J"               "result" → "teleport_ok"  // Q51J and Q4Q1 are both proposed as 'result' in the same function scope, causing a name collision; Q51J specifically holds the return of teleport().
+"comcrystal.Q41H"                "update_value" → "update_base_value"  // The function updates the 'mybasevalue' objvar from current charges, not a generic value; the extra word removes ambiguity with other value-related operations on the crystal.
+"cook.Q4E8:Q66P"                 "item_type" → "ingredient_type"  // This is specifically the type ID of the ingredient, not a generic item type; ingredient_type is more precise in context.
+"cook.Q4E8:Q4TM"                 "place_result" → "placed"  // It is an int flag set to the return value of putObjContainer or teleport indicating whether placement succeeded; placed is shorter and captures the boolean intent.
+"dispelbase.Q4JI:Q4IA"           "difficulty" → "dispel_difficulty"  // Q4IA is a copy of summon_difficulty used specifically as the skill-test difficulty for dispelling; dispel_difficulty disambiguates it from the intermediate summon_difficulty variable.
+"dummyuse.Q4M8"                  "handle_use" → "on_use"  // The function is a do-nothing stub invoked directly from the use trigger, making on_use clearer about its role as a trigger handler rather than an active operation.
+"globals.Q4SN"                   "get_notoriety_level" → "get_original_notoriety_level"  // The function routes through get_original_notoriety (which reads the "origNotoriety" objvar), making it distinct from the engine's getNotorietyLevel — the name must signal that distinction.
+"help.Q4CY"                      "close_if_invalid" → "close_if_done_or_invalid"  // The function closes on num==0 (menu done/cancelled) as well as on invalid player, so 'close_if_invalid' only describes half the condition.
+"housestuff.Q4X3:Q5N7"           "msg" → "unused_str"  // The variable is declared but never assigned or read; 'msg' implies it holds a message but no code evidence supports that.
+"human.Q4M5"                     "scavenge_nearby_item" → "scavenge_item"  // The function picks and walks to one item, not multiple; verb_noun form is cleaner than scavenge_nearby_item.
+"human.Q4M5:Q5XE"                "nearby_objects" → "objects_in_range"  // nearby_objects is imprecise; the list is filled by getObjectsInRange, not filtered, so objects_in_range matches the API call name.
+"human.Q4M5:Q5OI"                "scavenge_target" → "scavenge_item"  // scavenge_target is vague; this member holds the specific item being scavenged toward, matching the function's renamed purpose.
+"human.Q5VF:Q4Q1"                "resource_level" → "resource_amount"  // Q4Q1 is used as the out-int for getResource, which fills it with a quantity, not a level.
+"human.Q5VF:Q5Z4"                "resources" → "resource_temp"  // This list is used as a scratch buffer passed to getResourcesOnObj then copied into resource_list; resources shadows the function name concept poorly.
+"human.Q4C4:Q45A"                "on_hour" → "exact_hour"  // on_hour implies a trigger context; this flag marks when the time is exactly on the hour for constructing the time string, so exact_hour is more precise.
+"human.Q4TP:Q5II"                "args_copy" → "args"  // args_copy is never used — the variable Q5II is declared but not referenced in the code shown; a plain args label is conventional if ever needed, but this appears unused.
+"human.Q4M7:Q51Y"                "str_arg" → "arg_word"  // str_arg is generic; in context this is a single word extracted from the argument list, so arg_word is more descriptive.
+"human.Q4M7:Q4LG"                "loop_idx" → "i"  // loop_idx is redundant as a name; it is only used as a simple loop counter and i is idiomatic.
+"human_funcs.Q4M1:Q61Q"          "entry" → "memory_entry"  // entry is too generic in context; memory_entry clarifies this is a copied list from the notoriety memory.
+"human_funcs.Q4M1:Q5H0"          "new_target" → "existing_target"  // new_target is confusing because Q5H0 holds the target from the existing entry being compared, not from the new entry being added.
+"human_funcs.Q4M0"               "is_notable_target" → "is_famous_target"  // Q4M0 returns true only when target is in the fame/notoriety memory but not recent memory, so is_famous_target is more accurate than is_notable_target.
+"massdsplbase.Q4KV:Q5NC"         "success" → "any_dispelled"  // Renaming to `success` collides semantically with the inner-scoped `int success = testAndLearnSkill(...)` in the same function body; `any_dispelled` accurately describes the outer flag that tracks whether at least one creature was removed.
+"massdsplbase.Q4KV:Q4IA"         "check" → "dispel_check"  // `check` is too vague for a numeric difficulty value computed as `0x012C + summonDifficulty` and passed to testAndLearnSkill; `dispel_check` makes the purpose and context explicit.
+"mining.Q579"                    "start_mine_animation" → "begin_mining"  // The function validates that the user can mine, plays the animation, and schedules the callback chain, making it the full mining-attempt entry point rather than just an animation helper.
+"multistuff.Q4X6"                "has_house_key" → "mobile_has_house_key"  // Q4X6 is a thin wrapper around check_mobile_has_house_key(house, Q5HY). Keeping 'mobile' in the wrapper name is consistent with the wrapped function and with the local rename of Q5HY to 'mobile'; 'has_house_key' is ambiguous about which argument is the subject of 'has'.
+"quest_general_funcs.Q4MC:Q4TZ"  "add_notoriety" → "grant_notoriety"  // The parameter controls whether notoriety is added or removed; 'add_notoriety' reads as a verb-action rather than a boolean flag, making the else-branch (removeNotoriety) unintuitive.
+"shipplank.Q5S9:Q527"            "val" → "lock_value"  // The variable holds the literal 1 passed to setObjVar for the 'notLockable' flag; 'val' gives no indication of its purpose.
+"shipstuff.Q5SD:Q5SR"            "ship_size" → "ship_type"  // The value is immediately stored as the 'myshiptype' objvar and passed to create_multi_with_collision_check as a type index, not a physical size.
+"spelskil.Q4SR"                  "get_spell_name_by_num" → "get_spell_name_by_misc"  // get_spell_name_by_num is ambiguous alongside the existing get_spell_name (also takes a num); this name clarifies the input is a 1-indexed misc-data value.
+"spelskil.Q4CN"                  "test_magic_resist" → "check_magic_resist_no_learn"  // Mirrors Q4CM's check_magic_resist_with_learn pattern; test_ vs check_ prefix is inconsistent with the sibling function.
+"unlockbase.Q4MQ:Q54R"           "skill_power" → "unlock_power"  // The value is magery skill / 5 used specifically as an unlock threshold comparison, so unlock_power is more precise than the generic skill_power.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bladed.m: Q4JH handles not only whole corpses but also previously carved body parts (head, torso, limbs), making 'carve_named_corpse' misleading; Q4JH has two locals both proposed as 'result' (Q51J and Q4Q1) which would collide in the same scope.
+  build.m: All function and local names are accurate; the directional tile locals in Q4MO and Q4JN are consistent with how the sample location is walked around the compass.
+  comcrystal.m: Q41H's proposed name 'update_value' is too generic — the function specifically updates the 'mybasevalue' objvar (the sell/trade value) derived from charge count.
+  creatfodbase.m: food_types and die_roll are dead locals — both are initialized but never read; names are accurate but readers should be aware these are unused.
+  dispelbase.m: skill_level (Q44S) is dead code — it is assigned but never read; difficulty (Q4IA) is a redundant copy of summon_difficulty, both names are accurate.
+  dummyuse.m: The function is a no-op stub; the name is acceptable but could be simpler.
+  globals.m: get_notoriety_level shadows the engine's getNotorietyLevel(obj) semantically; the function specifically uses the stored origNotoriety objvar, so the name should reflect that distinction.
+  help.m: Q4CY's proposed name omits the num==0 (done/cancelled) guard that is the primary trigger in most call sites.
+  housestuff.m: Q4X3's local Q5N7 is declared but never assigned or read; 'msg' is speculative.
+  human.m: Most names are solid; a few locals could be tighter or better reflect what the variable actually holds.
+  human_funcs.m: Function-level names are all strong; a few locals have minor precision issues.
+  manaup.m: Function also hard-sets mana to 90 after restoring, but the name is close enough.
+  mapmaking.m: Q60G is both a member and a parameter name; the param rename to 'map' is correct and distinct from the member.
+  massdsplbase.m: Two locals need adjustment: the outer success flag collides semantically with the inner-scoped `success` variable from testAndLearnSkill, and `check` is too generic for a numeric difficulty input.
+  mining.m: The proposed name focuses on the animation call but the function also validates preconditions (riding, polymorph) and schedules the mining callback chain; a name reflecting its role as the entry point for a mining attempt is more accurate.
+  multistuff.m: Most renames are accurate and well-chosen. One suggestion: Q4X6 is a direct wrapper around the already-renamed check_mobile_has_house_key; dropping 'mobile' from the wrapper name introduces a naming inconsistency given that the local param Q5HY is itself renamed to 'mobile'. All other function and local names correctly reflect the source behaviour.
+  old_human.m: All four function renames accurately describe the trigger conditions and behaviour: time-of-day speech, directional/location queries, shopkeeper opening, and murder-witness gossip. All local renames are well-matched to their roles in the source. No issues found.
+  pet.m: All five function renames are accurate. init_pet_sounds correctly names the member-var initialisation for petAckSfx/petRefuseSfx. The three play_*_response names match the sound-playback helpers for ack, refuse, and confused states. get_loyalty_description correctly names the function that maps loyalty tiers to mood strings. The two locals in Q4S4 are also well-named.
+  polymrphbase.m: All four renames are accurate. apply_polymorph correctly describes Q43R: it validates the target, unrides the user if mounted, saves the old body type and hue, changes body type, computes duration from magic skill level, then schedules the transformation callback. The three locals — success (int result flag), unride_result (return of unRide), and duration (skill-scaled tick count) — all match their source usage exactly.
+  shipplank.m: Most names are accurate; Q527 ('val') is too generic for its specific role as a boolean flag value.
+  shipstuff.m: Q5SD's Q5SR is proposed as 'ship_size' but the engine stores it as 'myshiptype'; 'ship_type' matches the objvar and the established naming pattern.
+  spellai.m: All renames are accurate and consistent; Q4UY trigger name matches the gotattacked/washit trigger semantics cleanly.
+  spelskil.m: Two issues: Q4SR collides conceptually with the existing get_spell_name (both are 'get spell name by number' — only the indexing differs); Q4CN should mirror Q4CM's naming pattern for symmetry.
+  sumdeadtemp.m: Q5DR is declared but never read in Q4MH; temp_list is acceptable for a dead variable.
+  tailor.m: Q52O (cloth_remainder) is initialized but never actually read in Q4ER; both Q5NK (temp_list) and Q52O are effectively dead locals — names are acceptable.
+  tinker.m: Q5NK and Q55Q are declared but unused in the function body; their proposed names are plausible given context but are speculative.

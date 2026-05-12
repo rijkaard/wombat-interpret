@@ -1,0 +1,38 @@
+[
+  {
+    "script": "lightngbase.m",
+    "commentary": "",
+    "renames": {
+      "lightngbase.Q4KG": { "verdict": "accept" },
+      "lightngbase.Q4KG:Q5NM": { "verdict": "accept" },
+      "lightngbase.Q4KG:Q5NC": { "verdict": "accept" },
+      "lightngbase.Q4KG:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "lock_it.m",
+    "commentary": "",
+    "renames": {
+      "lock_it.Q53P": { "verdict": "accept" },
+      "lock_it.Q53P:Q4XN": { "verdict": "accept" },
+      "lock_it.Q53P:Q53R": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "loot.m",
+    "commentary": "",
+    "renames": {
+      "loot.Q4KJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magarrowbase.m",
+    "commentary": "",
+    "renames": {
+      "magarrowbase.Q4KL": { "verdict": "accept" },
+      "magarrowbase.Q4KL:Q5NM": { "verdict": "accept" },
+      "magarrowbase.Q4KL:Q5NC": { "verdict": "accept" },
+      "magarrowbase.Q4KL:Q4VS": { "verdict": "accept" }
+    }
+  }
+]

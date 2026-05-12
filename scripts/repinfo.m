@@ -10,21 +10,21 @@ trigger use {
 }
 
 function void display_object_list_var(obj user, obj target, string Q539) {
-	if (!hasObjVar(target, var_name_list)) {
+	if (!hasObjVar(target, var_name)) {
 		return();
 	}
-	string current_item_in_contents = var_name_list + ": ";
+	string msg = var_name + ": ";
 	list object_list;
-	getObjListVar(object_list, target, var_name_list);
+	getObjListVar(object_list, target, var_name);
 	for (int i = 0x00; i < numInList(object_list); i++) {
-		obj location_coordinate = object_list[i];
+		obj list_item = object_list[i];
 		if (!isValid(object_list[i])) {
-			concat(current_item_in_contents, "(" + objtoint(location_coordinate) + "), ");
+			concat(msg, "(" + objtoint(list_item) + "), ");
 		} else {
-			concat(current_item_in_contents, getName(location_coordinate) + ", ");
+			concat(msg, getName(list_item) + ", ");
 		}
 	}
-	systemMessage(user, current_item_in_contents);
+	systemMessage(user, msg);
 	return();
 }
 
@@ -32,9 +32,9 @@ function void display_integer_var(obj user, obj target, string Q676) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
-	string current_item_in_contents = var_name + ": ";
+	string msg = var_name + ": ";
 	int val = getObjVar(target, var_name);
-	systemMessage(user, current_item_in_contents + val);
+	systemMessage(user, msg + val);
 	return();
 }
 
@@ -42,14 +42,14 @@ function void display_object_var(obj user, obj target, string Q676) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
-	string current_item_in_contents = var_name + ": ";
-	obj location_coordinate = getObjVar(target, var_name);
-	if (!isValid(location_coordinate)) {
-		concat(current_item_in_contents, "(" + objtoint(location_coordinate) + "), ");
+	string msg = var_name + ": ";
+	obj list_item = getObjVar(target, var_name);
+	if (!isValid(list_item)) {
+		concat(msg, "(" + objtoint(list_item) + "), ");
 	} else {
-		concat(current_item_in_contents, getName(location_coordinate) + ", ");
+		concat(msg, getName(list_item) + ", ");
 	}
-	systemMessage(user, current_item_in_contents);
+	systemMessage(user, msg);
 	return();
 }
 

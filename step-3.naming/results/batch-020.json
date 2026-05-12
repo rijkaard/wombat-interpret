@@ -1,0 +1,18 @@
+{
+  "spelskil.Q42S": "get_spell_circle",
+  "spelskil.Q42S:Q4XN": "spell_item",
+  "spelskil.Q42S:Q5US": "circle",
+  "spelskil.Q4ZA": "is_hand_free",
+  "spelskil.Q4EQ": "create_object_if_no_wall",
+  "spelskil.Q4EQ:Q5F8": "obj_type",
+  "spelskil.Q4EQ:Q4XW": "tile_height",
+  "spelskil.Q4EQ:Q5JN": "upper_z",
+  "spelskil.Q4EQ:Q5BH": "lower_z",
+  "spelskil.Q4T4": "get_spell_obj_type",
+  "spelskil.Q4SR": "get_spell_name_by_num",
+  "spelskil.Q4SR:Q5UT": "spell_num",
+  "spelskil.Q4BH": "apply_magic_resist_with_learn",
+  "spelskil.Q4BI": "apply_magic_resist_no_learn",
+  "spelskil.Q4CM": "check_magic_resist_with_learn",
+  "spelskil.Q4CM:Q52T": "circle_level"
+}

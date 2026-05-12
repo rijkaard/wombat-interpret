@@ -10,25 +10,25 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	targetObj(user, this);
 	return(0x00);
 }
 
 trigger targetobj {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (!validate_recall_target(user, usedon)) {
 		return(0x00);
 	}
-	Q48E(user);
+	reveal_and_notify(user);
 	if (hasObjVar(usedon, "markLoc")) {
 		if (!Q5YC(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
-			Q4LY(user, usedon);
+			execute_recall(user, usedon);
 		} else {
 			display_spell_fizzle_effect(user);
 		}

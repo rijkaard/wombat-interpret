@@ -1,23 +1,23 @@
 inherits spelskil;
 
 function string get_magic_item_name(obj Q5F3) {
-	string magic_item_name_value;
+	string name;
 	if (hasObjVar(magic_item_object, "MagicItemName")) {
-		magic_item_name_value = getObjVar(magic_item_object, "MagicItemName");
+		name = getObjVar(magic_item_object, "MagicItemName");
 	} else {
-		magic_item_name_value = "";
+		name = "";
 	}
-	return(magic_item_name_value);
+	return(name);
 }
 
 function string get_item_description(obj item) {
 	string description_article = "";
-	string full_item_description = "";
-	int has_crystal_var = 0x00;
+	string description = "";
+	int has_magic = 0x00;
 	int val = 0x00;
 	description_article = getArticle(getObjType(item));
-	has_crystal_var = getResource(val, item, "magic", 0x03, 0x02);
-	if (has_crystal_var) {
+	has_magic = getResource(val, item, "magic", 0x03, 0x02);
+	if (has_magic) {
 		if (val > 0x00) {
 			if (description_article != "") {
 				description_article = description_article + " ";
@@ -28,8 +28,8 @@ function string get_item_description(obj item) {
 	if (description_article != "") {
 		description_article = description_article + " ";
 	}
-	full_item_description = description_article + getNameByType(getObjType(item));
-	return(full_item_description);
+	description = description_article + getNameByType(getObjType(item));
+	return(description);
 }
 
 function obj find_item_owner_mobile(obj item) {

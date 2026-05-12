@@ -1,6 +1,6 @@
 inherits globals;
 
-forward void Q672();
+forward void detach_if_unguarded();
 
 trigger objectloaded {
 	if (!hasObjVar(this, "myGuards")) {
@@ -13,11 +13,11 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function void validate_corpse(obj item_type, obj corpse) {
+function void validate_corpse(obj Q47S, obj corpse) {
 	if (corpse == NULL()) {
-		bark(item_type, "CORPSE BAD (flobbitz)");
+		bark(Q47S, "CORPSE BAD (flobbitz)");
 	} else {
-		bark(item_type, "CORPSE OK (flobbitz)");
+		bark(Q47S, "CORPSE OK (flobbitz)");
 	}
 	return();
 }
@@ -44,7 +44,7 @@ function void notify_guards_of_offense(int Q65M, obj user, obj Q5QN) {
 	for (i = 0x00; i < numInList(valid_guards_list); i++) {
 		current_guard = valid_guards_list[i];
 		setObjVar(current_guard, "guardedObjectOffender", user);
-		setObjVar(current_guard, "guardedObjectComplaint", item_type_id);
+		setObjVar(current_guard, "guardedObjectComplaint", offense_type);
 		setObjVar(current_guard, "guardedObjectSecond", secondary_victim);
 		setObjVar(current_guard, "guardedObjectSender", this);
 		shortCallback(current_guard, 0x01, 0x52);
@@ -53,7 +53,7 @@ function void notify_guards_of_offense(int Q65M, obj user, obj Q5QN) {
 }
 
 trigger ooruse {
-	Q672();
+	detach_if_unguarded();
 	if (isMobile(this)) {
 		return(0x01);
 	}
@@ -79,7 +79,7 @@ function int has_guards_in_range() {
 }
 
 trigger enterrange(0x05) {
-	Q672();
+	detach_if_unguarded();
 	if (!inJusticeRegion(getLocation(this))) {
 		if (isMobile(this)) {
 			if (has_guards_in_range()) {
@@ -102,31 +102,31 @@ trigger enterrange(0x05) {
 }
 
 trigger gotattacked {
-	Q672();
+	detach_if_unguarded();
 	notify_guards_of_offense(0x02, attacker, NULL());
 	return(0x01);
 }
 
 trigger washit {
-	Q672();
+	detach_if_unguarded();
 	notify_guards_of_offense(0x02, attacker, NULL());
 	return(0x01);
 }
 
 trigger wasgotten {
-	Q672();
+	detach_if_unguarded();
 	notify_guards_of_offense(0x02, getter, NULL());
 	return(0x01);
 }
 
 trigger death {
-	Q672();
+	detach_if_unguarded();
 	notify_guards_of_offense(0x03, attacker, corpse);
 	return(0x01);
 }
 
 trigger lookedat {
-	Q672();
+	detach_if_unguarded();
 	if (!inJusticeRegion(getLocation(this))) {
 		if (!isHidden(this)) {
 			ebarkTo(this, looker, "[guarded]");
@@ -135,7 +135,7 @@ trigger lookedat {
 	return(0x01);
 }
 
-function void Q672() {
+function void detach_if_unguarded() {
 	setDefaultReturn(0x01);
 	if (has_guards_in_range()) {
 		return();

@@ -30,13 +30,13 @@ trigger speech("news") {
 }
 
 function void display_crier_messages() {
-	string current_item_in_contents;
+	string crier_msg;
 	string message_index;
 	systemMessage(gm, "TOWN CRIER MESSAGES");
 	for (int i = 0x00; i < numInList(Q63X); i++) {
 		message_index = i;
-		current_item_in_contents = Q63X[i];
-		systemMessage(gm, message_index + ": " + current_item_in_contents);
+		crier_msg = Q63X[i];
+		systemMessage(gm, message_index + ": " + crier_msg);
 	}
 	return;
 }
@@ -160,31 +160,31 @@ trigger typeselected(0x3C) {
 	return(0x01);
 }
 
-function void Q63Y(obj it) {
-	list Q638;
-	appendToList(Q638, it);
-	multiMessageToLoc(get_town_center_location(), "towncrieradd", Q638);
+function void broadcast_crier_add(obj it) {
+	list msg_args;
+	appendToList(msg_args, it);
+	multiMessageToLoc(get_town_center_location(), "towncrieradd", msg_args);
 	return();
 }
 
-function void Q640(obj it) {
-	list Q638;
-	appendToList(Q638, it);
-	multiMessageToLoc(get_town_center_location(), "towncrierremove", Q638);
+function void broadcast_crier_remove(obj it) {
+	list msg_args;
+	appendToList(msg_args, it);
+	multiMessageToLoc(get_town_center_location(), "towncrierremove", msg_args);
 	return();
 }
 
 trigger creation {
-	Q63Y(this);
+	broadcast_crier_add(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	Q63Y(this);
+	broadcast_crier_add(this);
 	return(0x01);
 }
 
 trigger destroyed {
-	Q640(this);
+	broadcast_crier_remove(this);
 	return(0x01);
 }

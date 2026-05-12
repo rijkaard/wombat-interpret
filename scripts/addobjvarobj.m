@@ -19,7 +19,7 @@ trigger targetobj {
 		string Q5FA;
 		if (hasObjVar(this, "objVarListSetName")) {
 			Q5FA = getObjVar(this, "objVarListSetName");
-			int given_item = addToObjVarListSet(usedon, Q5FA, Q5F6);
+			int Q4Q1 = addToObjVarListSet(usedon, Q5FA, Q5F6);
 		}
 		if (hasObjVar(this, "objVarObjName")) {
 			Q5FA = getObjVar(this, "objVarObjName");

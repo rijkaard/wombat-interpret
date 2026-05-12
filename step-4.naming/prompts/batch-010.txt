@@ -1,0 +1,2099 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for Q-codes in the OUTPUT — do not include already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"         → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: sumfirebase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  sumfirebase.Q4MJ  [function (returns int)]
+  sumfirebase.Q4MJ:Q5NC  [local variable]
+  sumfirebase.Q4MJ:Q4NC  [local variable]
+  sumfirebase.Q4MJ:Q4VS  [local variable]
+  sumfirebase.Q4MJ:Q52W  [local variable]
+  sumfirebase.Q4MJ:Q4PE  [local variable]
+  sumfirebase.Q4MJ:Q5ND  [local variable]
+
+--- FULL SOURCE: sumfirebase.m ---
+inherits spelskil;
+
+function int Q4MJ(obj user) {
+	int Q5NC = 0x00;
+	int Q4NC;
+	loc Q4VS = getLocation(user);
+	loc there = find_summon_location(user);
+	if (!isInMap(there)) {
+		display_spell_fizzle_effect(user);
+		systemMessage(user, "There is no room to summon that here.");
+	} else {
+		faceHere(user, getDirectionInternal(Q4VS, there));
+		if (hasObjVar(this, "magicItemModifier")) {
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
+		} else {
+			if (getSkillLevel(user, 0x19) < 0x0A) {
+				Q4NC = 0x14;
+			} else {
+				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+			}
+		}
+		obj Q4PE = createGlobalNPCAt(0x0259, there, 0x00);
+		if (Q4PE != NULL()) {
+			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			sfx(there, 0x0217, 0x00);
+			setType(Q4PE, 0x0F);
+			animateMobile(Q4PE, 0x0C, 0x0F, 0x01, 0x00, 0x00);
+			attachScript(Q4PE, "destcrea");
+			setObjVar(Q4PE, "summonDifficulty", 0x02EE);
+			int Q5ND = initialize_pet_with_boss(Q4PE, user, 0x64, 0x01);
+			callback(Q4PE, Q4NC, 0x08);
+			Q5NC = 0x01;
+		} else {
+			bark(user, "Whoops...something got in the way.");
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4MJ (3 shown) ---
+[sumfire.m line 17]
+    9: 	obj user = extract_user_from_container(this, args);
+   10: 	if (!isValid(user)) {
+   11: 		return(0x00);
+   12: 	}
+   13: 	if (!Q5YC(user, this)) {
+   14: 		return(0x00);
+   15: 	}
+   16: 	if (Q4LT(user, getLocation(user), this)) {
+→  17: 		Q4MJ(user);
+   18: 	} else {
+   19: 		display_spell_fizzle_effect(user);
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger creation {
+   25: 	return(0x00);
+
+[sumfirebase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4MJ(obj user) {
+    4: 	int Q5NC = 0x00;
+    5: 	int Q4NC;
+    6: 	loc Q4VS = getLocation(user);
+    7: 	loc there = find_summon_location(user);
+    8: 	if (!isInMap(there)) {
+    9: 		display_spell_fizzle_effect(user);
+   10: 		systemMessage(user, "There is no room to summon that here.");
+   11: 	} else {
+
+[usesfire.m line 23]
+   15: }
+   16: 
+   17: trigger use {
+   18: 	int charges = getObjVar(this, "charges");
+   19: 	if (charges <= 0x00) {
+   20: 		systemMessage(user, "This magic item is out of charges.");
+   21: 		return(0x00);
+   22: 	}
+→  23: 	Q4MJ(user);
+   24: 	charges = charges - 0x01;
+   25: 	setObjVar(this, "charges", charges);
+   26: 	returnResourcesToBank(this, 0x66, "magic");
+   27: 	if (charges <= 0x00) {
+   28: 		systemMessage(user, "This magic item is out of charges.");
+   29: 	}
+   30: 	return(0x00);
+   31: }
+
+
+=== SCRIPT: sumh2obase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  sumh2obase.Q4MK  [function (returns int)]
+  sumh2obase.Q4MK:Q5NC  [local variable]
+  sumh2obase.Q4MK:Q4NC  [local variable]
+  sumh2obase.Q4MK:Q4VS  [local variable]
+  sumh2obase.Q4MK:Q5FG  [local variable]
+  sumh2obase.Q4MK:Q52W  [local variable]
+  sumh2obase.Q4MK:Q5ND  [local variable]
+
+--- FULL SOURCE: sumh2obase.m ---
+inherits spelskil;
+
+function int Q4MK(obj user) {
+	int Q5NC = 0x00;
+	int Q4NC;
+	loc Q4VS = getLocation(user);
+	loc there = find_summon_location(user);
+	if (!isInMap(there)) {
+		display_spell_fizzle_effect(user);
+		systemMessage(user, "There is no room to summon that here.");
+	} else {
+		faceHere(user, getDirectionInternal(Q4VS, there));
+		list Q5FG;
+		getObjectsAt(Q5FG, there);
+		if (hasObjVar(this, "magicItemModifier")) {
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
+		} else {
+			if (getSkillLevel(user, 0x19) < 0x0A) {
+				Q4NC = 0x14;
+			} else {
+				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+			}
+		}
+		obj water = createGlobalNPCAt(0x0257, there, 0x00);
+		if (water != NULL()) {
+			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			sfx(there, 0x0217, 0x00);
+			setType(water, 0x10);
+			animateMobile(water, 0x0C, 0x0F, 0x01, 0x00, 0x00);
+			attachScript(water, "destcrea");
+			setObjVar(water, "summonDifficulty", 0x02EE);
+			int Q5ND = initialize_pet_with_boss(water, user, 0x64, 0x01);
+			callback(water, Q4NC, 0x08);
+			Q5NC = 0x01;
+		} else {
+			bark(user, "Whoops...something got in the way.");
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4MK (2 shown) ---
+[sumh2o.m line 17]
+    9: 	obj user = extract_user_from_container(this, args);
+   10: 	if (!isValid(user)) {
+   11: 		return(0x00);
+   12: 	}
+   13: 	if (!Q5YC(user, this)) {
+   14: 		return(0x00);
+   15: 	}
+   16: 	if (Q4LT(user, getLocation(user), this)) {
+→  17: 		Q4MK(user);
+   18: 	} else {
+   19: 		display_spell_fizzle_effect(user);
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger creation {
+   25: 	return(0x00);
+
+[sumh2obase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4MK(obj user) {
+    4: 	int Q5NC = 0x00;
+    5: 	int Q4NC;
+    6: 	loc Q4VS = getLocation(user);
+    7: 	loc there = find_summon_location(user);
+    8: 	if (!isInMap(there)) {
+    9: 		display_spell_fizzle_effect(user);
+   10: 		systemMessage(user, "There is no room to summon that here.");
+   11: 	} else {
+
+
+=== SCRIPT: summoncrbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  summoncrbase.Q4MF  [function (returns int)]
+  summoncrbase.Q4MF:Q5NC  [local variable]
+  summoncrbase.Q4MF:Q4NC  [local variable]
+  summoncrbase.Q4MF:Q4VS  [local variable]
+  summoncrbase.Q4MF:Q4F6  [local variable]
+  summoncrbase.Q4MF:Q52W  [local variable]
+  summoncrbase.Q4MF:Q4D5  [local variable]
+  summoncrbase.Q4MF:Q4F3  [local variable]
+  summoncrbase.Q4MF:Q5ND  [local variable]
+
+--- FULL SOURCE: summoncrbase.m ---
+inherits spelskil;
+
+function int Q4MF(obj user) {
+	int Q5NC = 0x00;
+	int Q4NC;
+	loc Q4VS = getLocation(user);
+	list Q4F6 = 0x029E, 0x028C, 0x028D, 0x028E, 0x028F, 0x0290, 0x0291, 0x0292, 0x0293, 0x0294, 0x0295, 0x0296, 0x0297, 0x0298, 0x0299, 0x029B, 0x029C, 0x029D;
+	loc there = find_summon_location(user);
+	if (!isInMap(there)) {
+		display_spell_fizzle_effect(user);
+		systemMessage(user, "There is no room to summon that here.");
+	} else {
+		faceHere(user, getDirectionInternal(Q4VS, there));
+		if (hasObjVar(this, "magicItemModifier")) {
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
+		} else {
+			if (getSkillLevel(user, 0x19) < 0x0A) {
+				Q4NC = 0x14;
+			} else {
+				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+			}
+		}
+		int Q4D5 = random(0x00, 0x11);
+		obj Q4F3 = createGlobalNPCAt(Q4F6[Q4D5], there, 0x00);
+		if (Q4F3 != NULL()) {
+			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			sfx(there, 0x0215, 0x00);
+			attachScript(Q4F3, "destcrea");
+			setObjVar(Q4F3, "summonDifficulty", 0x00);
+			int Q5ND = initialize_pet_with_boss(Q4F3, user, 0x64, 0x01);
+			callback(Q4F3, Q4NC, 0x08);
+			Q5NC = 0x01;
+		} else {
+			barkTo(user, user, "Whoops...something got in the way.");
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4MF (3 shown) ---
+[summoncr.m line 17]
+    9: 	obj user = extract_user_from_container(this, args);
+   10: 	if (!isValid(user)) {
+   11: 		return(0x00);
+   12: 	}
+   13: 	if (!Q5YC(user, this)) {
+   14: 		return(0x00);
+   15: 	}
+   16: 	if (Q4LT(user, getLocation(user), this)) {
+→  17: 		Q4MF(user);
+   18: 	} else {
+   19: 		display_spell_fizzle_effect(user);
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger creation {
+   25: 	return(0x00);
+
+[summoncrbase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4MF(obj user) {
+    4: 	int Q5NC = 0x00;
+    5: 	int Q4NC;
+    6: 	loc Q4VS = getLocation(user);
+    7: 	list Q4F6 = 0x029E, 0x028C, 0x028D, 0x028E, 0x028F, 0x0290, 0x0291, 0x0292, 0x0293, 0x0294, 0x0295, 0x0296, 0x0297, 0x0298, 0x0299, 0x029B, 0x029C, 0x029D;
+    8: 	loc there = find_summon_location(user);
+    9: 	if (!isInMap(there)) {
+   10: 		display_spell_fizzle_effect(user);
+   11: 		systemMessage(user, "There is no room to summon that here.");
+
+[usescrtr.m line 21]
+   13: }
+   14: 
+   15: trigger use {
+   16: 	int charges = getObjVar(this, "charges");
+   17: 	if (charges <= 0x00) {
+   18: 		systemMessage(user, "This magic item is out of charges.");
+   19: 		return(0x00);
+   20: 	}
+→  21: 	Q4MF(user);
+   22: 	charges = charges - 0x01;
+   23: 	setObjVar(this, "charges", charges);
+   24: 	returnResourcesToBank(this, 0x18, "magic");
+   25: 	if (charges <= 0x00) {
+   26: 		systemMessage(user, "This magic item is out of charges.");
+   27: 	}
+   28: 	return(0x00);
+   29: }
+
+
+=== SCRIPT: tailor.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  tailor.Q65D  [function (returns void)]
+  tailor.Q65D:Q5TE  [local variable]
+
+--- FULL SOURCE: tailor.m ---
+inherits itemmanip;
+
+forward void Q65D();
+
+forward void create_garment();
+
+forward void handle_tailoring_failure();
+
+member obj Q62D;
+
+member obj Q5UC;
+
+member int Q5C5;
+
+member int Q55M;
+
+member int Q55S;
+
+member int Q55N;
+
+member int Q5UA;
+
+trigger use {
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "Someone else is using that.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x00);
+		callback(this, 0x3C, 0x1B);
+	}
+	systemMessage(user, "What cloth shall I use this sewing kit on?");
+	targetObj(user, this);
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q62D = user;
+	Q5UC = usedon;
+	int Q4Q1;
+	int Q66S = getObjType(usedon);
+	switch(Q66S) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+	case 0x0F98
+	case 0x0F99
+	case 0x0F9A
+	case 0x0F9B
+	case 0x0F9C
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That cloth belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(Q5UC, "inUse")) {
+			systemMessage(user, "Someone else is using that cloth.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(Q5UC, "inUse", 0x01);
+			attachscript(Q5UC, "removeinuse");
+			callback(Q5UC, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+		if (Q55M > 0x00) {
+			Q55N = 0x01;
+			Q5UA = getHue(Q5UC);
+			list Q4DM = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc";
+			selectType(Q62D, this, 0x11, "Choose a category.", Q4DM);
+		} else {
+			bark(user, "There's no cloth on that");
+			if (hasObjVar(Q5UC, "inUse")) {
+				removeObjVar(Q5UC, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	case 0x175D
+	case 0x175E
+	case 0x175F
+	case 0x1760
+	case 0x1761
+	case 0x1762
+	case 0x1763
+	case 0x1764
+	case 0x1765
+	case 0x1766
+	case 0x1767
+	case 0x1768
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That cloth belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(Q5UC, "inUse")) {
+			systemMessage(user, "Someone else is using that cloth.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(Q5UC, "inUse", 0x01);
+			attachscript(Q5UC, "removeinuse");
+			callback(Q5UC, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+		if (Q55M > 0x00) {
+			Q55N = 0x01;
+			Q5UA = getHue(Q5UC);
+			list cloth = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc", 0x0F95, "bolt of cloth";
+			selectType(Q62D, this, 0x11, "Choose a category.", cloth);
+		} else {
+			bark(user, "There's no cloth on that");
+			if (hasObjVar(Q5UC, "inUse")) {
+				removeObjVar(Q5UC, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	case 0x1067
+	case 0x1068
+	case 0x1081
+	case 0x1082
+	case 0x1078
+	case 0x1079
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That leather belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(Q5UC, "inUse")) {
+			systemMessage(user, "Someone else is using that leather.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(Q5UC, "inUse", 0x01);
+			attachscript(Q5UC, "removeinuse");
+			callback(Q5UC, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+		if (Q55M > 0x00) {
+			Q55N = 0x00;
+			list leather = 0x1710, "footwear", 0x13CC, "leather armor", 0x13DB, "studded armor", 0x1C02, "female armor";
+			selectType(Q62D, this, 0x12, "Choose a category.", leather);
+		} else {
+			bark(user, "There's no leather on that");
+			if (hasObjVar(Q5UC, "inUse")) {
+				removeObjVar(Q5UC, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	default
+		systemMessage(user, "Can't use a sewing kit on that.");
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x11) {
+	switch(listindex) {
+	case 0x01
+		list shirts = 0x1517, "Shirt - takes 8 cloth.", 0x1515, "Cloak - takes 14 cloth.", 0x1EFD, "Fancy shirt - takes 8 cloth.", 0x1EFF, "Fancy dress - takes 12 cloth.", 0x1F01, "Plain dress - takes 10 cloth.", 0x1F03, "Robe - takes 16 cloth.";
+		selectType(Q62D, this, 0x13, "What kind of shirt?", shirts);
+		break;
+	case 0x02
+		list pants = 0x1539, "Fancy pants - takes 8 cloth.", 0x1537, "Kilt - takes 8 cloth.", 0x1516, "Skirt - takes 10 cloth.";
+		selectType(Q62D, this, 0x14, "What kind of pants?", pants);
+		break;
+	case 0x03
+		list misc = 0x1544, "Skullcap - takes 2 cloth.", 0x1540, "Bandana - takes 2 cloth.", 0x1541, "Body sash - takes 4 cloth.", 0x153B, "Half apron - takes 6 cloth.", 0x153D, "Full apron - takes 10 cloth.";
+		selectType(Q62D, this, 0x15, "What do you want to make?", misc);
+		break;
+	case 0x04
+		list bolt = 0x0F95, "Bolt of cloth - takes 50 cloth.", 0x0F96, "Bolt of cloth - takes 50 cloth.", 0x0F97, "Bolt of cloth - takes 50 cloth.";
+		selectType(Q62D, this, 0x3B, "What do you want to make?", bolt);
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x13) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x1517
+	case 0x1EFD
+		Q55S = 0x08;
+		break;
+	case 0x1F01
+		Q55S = 0x0A;
+		break;
+	case 0x1EFF
+		Q55S = 0x0C;
+		break;
+	case 0x1515
+		Q55S = 0x0E;
+		break;
+	case 0x1F03
+		Q55S = 0x10;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x14) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x1539
+	case 0x1537
+		Q55S = 0x08;
+		break;
+	case 0x1516
+		Q55S = 0x0A;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x15) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x1544
+	case 0x1540
+		Q55S = 0x02;
+		break;
+	case 0x1541
+		Q55S = 0x04;
+		break;
+	case 0x153B
+		Q55S = 0x06;
+		break;
+	case 0x153D
+		Q55S = 0x0A;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x3B) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+		Q55S = 0x32;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "cloth", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x12) {
+	switch(listindex) {
+	case 0x01
+		list Q5SU = 0x170B, "Boots - take 8 leather.", 0x170D, "Sandals - take 4 leather.", 0x1710, "Shoes - take 6 leather.", 0x1712, "Thigh boots - take 10 leather.";
+		selectType(Q62D, this, 0x26, "What kind of shoes?", Q5SU);
+		break;
+	case 0x02
+		list Q52K = 0x13C7, "Leather gorget - takes 4 leather.", 0x13C6, "Leather gloves - takes 6 leather.", 0x13C5, "Leather sleeves - takes 8 leather.", 0x13CB, "Leather leggings - takes 10 leather.", 0x13CC, "Leather tunic - takes 12 leather.";
+		selectType(Q62D, this, 0x16, "What kind of leather armor?", Q52K);
+		break;
+	case 0x03
+		list Q5XD = 0x13D6, "Studded gorget - takes 6 leather.", 0x13D5, "Studded gloves - takes 8 leather.", 0x13D4, "Studded sleeves - takes 10 leather.", 0x13DA, "Studded leggings - takes 12 leather.", 0x13DB, "Studded tunic - takes 14 leather.";
+		selectType(Q62D, this, 0x17, "What kind of studded armor?", Q5XD);
+		break;
+	case 0x04
+		list Q4P0 = 0x1C00, "Shorts - take 4 leather.", 0x1C02, "One piece - takes 10 leather.", 0x1C06, "One Piece - takes 8 leather.", 0x1C08, "Skirt - takes 6 leather.", 0x1C0A, "Top - takes 4 leather.", 0x1C0C, "Top - takes 4 leather.";
+		selectType(Q62D, this, 0x2A, "What kind of female armor?", Q4P0);
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x26) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x170D
+		Q55S = 0x04;
+		break;
+	case 0x1710
+		Q55S = 0x06;
+		break;
+	case 0x170B
+		Q55S = 0x08;
+		break;
+	case 0x1712
+		Q55S = 0x0A;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x16) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x13C7
+		Q55S = 0x04;
+		break;
+	case 0x13C6
+		Q55S = 0x06;
+		break;
+	case 0x13C5
+		Q55S = 0x08;
+		break;
+	case 0x13CB
+		Q55S = 0x0A;
+		break;
+	case 0x13CC
+		Q55S = 0x0C;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x17) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x13D6
+		Q55S = 0x06;
+		break;
+	case 0x13D5
+		Q55S = 0x08;
+		break;
+	case 0x13D4
+		Q55S = 0x0A;
+		break;
+	case 0x13DA
+		Q55S = 0x0C;
+		break;
+	case 0x13DB
+		Q55S = 0x0E;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x2A) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x1C00
+	case 0x1C0A
+	case 0x1C0C
+		Q55S = 0x04;
+		break;
+	case 0x1C08
+		Q55S = 0x06;
+		break;
+	case 0x1C06
+		Q55S = 0x08;
+		break;
+	case 0x1C02
+		Q55S = 0x0A;
+		break;
+	default
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(Q55M, Q5UC, "leather", 0x03, 0x02);
+	if (Q55S > Q55M) {
+		barkTo(Q5UC, Q62D, "There's not enough material to make this.");
+		if (hasObjVar(Q5UC, "inUse")) {
+			removeObjVar(Q5UC, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q65D();
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+function void create_garment() {
+	obj garment;
+	int cloth_remainder = 0x32 - Q55S;
+	obj leftover_cloth;
+	list temp_list;
+	int material_remaining = Q55M - Q55S;
+	int result;
+	obj backpack = getBackpack(Q62D);
+	loc location = getLocation(Q62D);
+	string name = getNameByType(Q5C5);
+	if (Q55N) {
+		Q55N = 0x00;
+		switch(getObjType(Q5UC)) {
+		case 0x0F95
+		case 0x0F96
+		case 0x0F97
+		case 0x0F98
+		case 0x0F99
+		case 0x0F9A
+		case 0x0F9B
+		case 0x0F9C
+			leftover_cloth = createNoResObjectAt(0x1766, getLocation(Q62D));
+			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			sfx(location, 0x0248, 0x00);
+			transferResources(leftover_cloth, Q5UC, 0x32, "cloth");
+			transferResources(garment, leftover_cloth, Q55S, "cloth");
+			setHue(leftover_cloth, Q5UA);
+			setHue(garment, Q5UA);
+			if (canHold(backpack, leftover_cloth)) {
+				int put_result = putObjContainer(leftover_cloth, backpack);
+				systemMessage(Q62D, "You place the left-over cloth pieces into your backpack");
+			} else {
+				systemMessage(Q62D, "You place the left over cloth pieces at your feet.");
+			}
+			int src_cloth_amt;
+			int leftover_cloth_amt;
+			result = getResource(leftover_cloth_amt, leftover_cloth, "cloth", 0x03, 0x02);
+			result = getResource(src_cloth_amt, Q5UC, "cloth", 0x03, 0x02);
+			if ((getQuantity(Q5UC) == 0x01) && (src_cloth_amt < 0x32)) {
+				deleteObject(Q5UC);
+			}
+			if ((getQuantity(leftover_cloth) == 0x01) && (leftover_cloth_amt < 0x01)) {
+				deleteObject(leftover_cloth);
+			}
+			break;
+		default
+			garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+			sfx(location, 0x0248, 0x00);
+			transferResources(garment, Q5UC, Q55S, "cloth");
+			setHue(garment, Q5UA);
+			if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
+				deleteObject(Q5UC);
+			}
+			break;
+		}
+	} else {
+		garment = createNoResObjectAt(Q5C5, getLocation(Q62D));
+		sfx(location, 0x0248, 0x00);
+		transferResources(garment, Q5UC, Q55S, "leather");
+		if ((getQuantity(Q5UC) == 0x01) && (material_remaining < 0x01)) {
+			deleteObject(Q5UC);
+		}
+	}
+	if (canHold(backpack, garment)) {
+		put_result = putObjContainer(garment, backpack);
+		systemMessage(Q62D, "You create the " + name + " and put it in your backpack.");
+	} else {
+		systemMessage(Q62D, "You create the " + name + " and put it at your feet.");
+	}
+	if (hasObjVar(Q5UC, "inUse")) {
+		removeObjVar(Q5UC, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	if (consume_item_durability(Q62D, this)) {
+		deleteObject(this);
+	}
+	return();
+}
+
+function void handle_tailoring_failure() {
+	obj created_cloth_item;
+	int skill_tier_level;
+	int damage_multiplier;
+	int material_loss_amount;
+	int transfer_amount;
+	list unused_resource_list;
+	int Q55R = Q55M - Q55S;
+	int Q4Q1;
+	obj user_backpack = getBackpack(Q62D);
+	loc location = getLocation(Q62D);
+	string resource_type;
+	resource_type = "cloth";
+	skill_tier_level = (getSkillLevelReal(Q62D, 0x22) / 0x64);
+	switch(skill_tier_level) {
+	case 0x0A
+	case 0x09
+	case 0x08
+		damage_multiplier = 0x04;
+		break;
+	case 0x07
+	case 0x06
+	case 0x05
+	case 0x04
+		damage_multiplier = 0x02;
+		break;
+	default
+		damage_multiplier = 0x01;
+		break;
+	}
+	material_loss_amount = (Q55S / damage_multiplier) - (random(0x00, (Q55S / damage_multiplier)));
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	switch(getObjType(Q5UC)) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+	case 0x0F98
+	case 0x0F99
+	case 0x0F9A
+	case 0x0F9B
+	case 0x0F9C
+		transfer_amount = 0x32 - material_loss_amount;
+		created_cloth_item = createNoResObjectAt(0x1766, getLocation(Q62D));
+		transferResources(created_cloth_item, Q5UC, transfer_amount, "cloth");
+		setHue(created_cloth_item, Q5UA);
+		if (canHold(user_backpack, created_cloth_item)) {
+			int container_insert_result = putObjContainer(created_cloth_item, user_backpack);
+			systemMessage(Q62D, "You place the left-over cloth pieces into your backpack");
+		} else {
+			systemMessage(Q62D, "You place the left over cloth pieces at your feet.");
+		}
+		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
+		int extracted_resource_amount;
+		Q4Q1 = getResource(extracted_resource_amount, Q5UC, "cloth", 0x03, 0x02);
+		if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x32)) {
+			deleteObject(Q5UC);
+		}
+		break;
+	case 0x175D
+	case 0x175E
+	case 0x175F
+	case 0x1760
+	case 0x1761
+	case 0x1762
+	case 0x1763
+	case 0x1764
+	case 0x1765
+	case 0x1766
+	case 0x1767
+	case 0x1768
+		systemMessage(Q62D, "Tailoring failed. Some of the cloth is ruined.");
+		returnResourcesToBank(Q5UC, material_loss_amount, "cloth");
+		break;
+	case 0x1067
+	case 0x1068
+	case 0x1081
+	case 0x1082
+	case 0x1078
+	case 0x1079
+		systemMessage(Q62D, "Tailoring failed. Some of the leather is ruined.");
+		returnResourcesToBank(Q5UC, material_loss_amount, "leather");
+		break;
+	}
+	Q4Q1 = getResource(extracted_resource_amount, Q5UC, resource_type, 0x03, 0x02);
+	if ((getQuantity(Q5UC) == 0x01) && (extracted_resource_amount < 0x01)) {
+		deleteObject(Q5UC);
+	}
+	return();
+}
+
+function void Q65D() {
+	int Q5TE = testSkillReal(Q62D, 0x22);
+	if (Q5TE < 0x01) {
+		handle_tailoring_failure();
+	} else {
+		create_garment();
+	}
+	return();
+}
+
+trigger callback(0x1B) {
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q65D (5 shown) ---
+[tailor.m line 3]
+    1: inherits itemmanip;
+    2: 
+→   3: forward void Q65D();
+    4: 
+    5: forward void create_garment();
+    6: 
+    7: forward void handle_tailoring_failure();
+    8: 
+    9: member obj Q62D;
+   10: 
+   11: member obj Q5UC;
+
+[tailor.m line 259]
+  251: 		if (hasObjVar(Q5UC, "inUse")) {
+  252: 			removeObjVar(Q5UC, "inUse");
+  253: 		}
+  254: 		if (hasObjVar(this, "inUse")) {
+  255: 			removeObjVar(this, "inUse");
+  256: 		}
+  257: 		return(0x00);
+  258: 	}
+→ 259: 	Q65D();
+  260: 	if (hasObjVar(Q5UC, "inUse")) {
+  261: 		removeObjVar(Q5UC, "inUse");
+  262: 	}
+  263: 	if (hasObjVar(this, "inUse")) {
+  264: 		removeObjVar(this, "inUse");
+  265: 	}
+  266: 	return(0x00);
+  267: }
+
+[tailor.m line 300]
+  292: 		if (hasObjVar(Q5UC, "inUse")) {
+  293: 			removeObjVar(Q5UC, "inUse");
+  294: 		}
+  295: 		if (hasObjVar(this, "inUse")) {
+  296: 			removeObjVar(this, "inUse");
+  297: 		}
+  298: 		return(0x00);
+  299: 	}
+→ 300: 	Q65D();
+  301: 	if (hasObjVar(Q5UC, "inUse")) {
+  302: 		removeObjVar(Q5UC, "inUse");
+  303: 	}
+  304: 	if (hasObjVar(this, "inUse")) {
+  305: 		removeObjVar(this, "inUse");
+  306: 	}
+  307: 	return(0x00);
+  308: }
+
+[tailor.m line 347]
+  339: 		if (hasObjVar(Q5UC, "inUse")) {
+  340: 			removeObjVar(Q5UC, "inUse");
+  341: 		}
+  342: 		if (hasObjVar(this, "inUse")) {
+  343: 			removeObjVar(this, "inUse");
+  344: 		}
+  345: 		return(0x00);
+  346: 	}
+→ 347: 	Q65D();
+  348: 	if (hasObjVar(Q5UC, "inUse")) {
+  349: 		removeObjVar(Q5UC, "inUse");
+  350: 	}
+  351: 	if (hasObjVar(this, "inUse")) {
+  352: 		removeObjVar(this, "inUse");
+  353: 	}
+  354: 	return(0x00);
+  355: }
+
+[tailor.m line 386]
+  378: 		if (hasObjVar(Q5UC, "inUse")) {
+  379: 			removeObjVar(Q5UC, "inUse");
+  380: 		}
+  381: 		if (hasObjVar(this, "inUse")) {
+  382: 			removeObjVar(this, "inUse");
+  383: 		}
+  384: 		return(0x00);
+  385: 	}
+→ 386: 	Q65D();
+  387: 	if (hasObjVar(Q5UC, "inUse")) {
+  388: 		removeObjVar(Q5UC, "inUse");
+  389: 	}
+  390: 	if (hasObjVar(this, "inUse")) {
+  391: 		removeObjVar(this, "inUse");
+  392: 	}
+  393: 	return(0x00);
+  394: }
+
+
+=== SCRIPT: teleportbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  teleportbase.Q4MM  [function (returns int)]
+  teleportbase.Q4MM:Q5NC  [local variable]
+  teleportbase.Q4MM:Q4NA  [local variable]
+  teleportbase.Q4MM:Q4VS  [local variable]
+  teleportbase.Q4MM:Q5ZL  [local variable]
+
+--- FULL SOURCE: teleportbase.m ---
+inherits spelskil;
+
+function int check_for_multi_component_in_range(loc place, int range) {
+	list objects_in_range;
+	getObjectsInRange(objects_in_range, place, range);
+	int num = numInList(objects_in_range);
+	for (int i = 0x00; i < num; i++) {
+		obj it = objects_in_range[i];
+		if (isMultiComp(it)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function loc find_teleport_loc(obj user, loc place) {
+	loc invalid_loc = 0x00, 0x00, (0x00 - 0x80);
+	if (!isInMap(place)) {
+		return(invalid_loc);
+	}
+	int error = 0x00;
+	if (getDistanceInTiles(getLocation(user), place) > 0x0B) {
+		systemMessage(user, "That location is too far away");
+		error = 0x01;
+	}
+	if (!error && (getEncumbrance(user) > 0x64)) {
+		systemMessage(user, "Thou art too encumbered to move.");
+		error = 0x01;
+	}
+	if (!error && (canSeeLoc(user, place) != 0x01)) {
+		systemMessage(user, "Target cannot be seen.");
+		error = 0x01;
+	}
+	if (!error) {
+		loc target = place;
+		list mobs_at_target;
+		getMobsAt(mobs_at_target, target);
+		int user_height = getHeight(user);
+		int base_z = getZ(target);
+		int max_z = base_z + 0x08;
+		int good_z = findGoodZ(target, base_z, max_z, user_height, 0x01);
+		setZ(target, good_z);
+		if (good_z == (0x00 - 0x80)) {
+			systemMessage(user, "Cannot teleport to that spot.");
+			return(invalid_loc);
+		}
+		if ((0x07 == canExistAt(target, user_height, 0x01)) && (!is_location_in_multi(target))) {
+			if (0x00 == numInList(mobs_at_target)) {
+				if (check_for_multi_component_in_range(target, 0x05)) {
+					systemMessage(user, "Cannot teleport to that spot.");
+					return(invalid_loc);
+				}
+				return(target);
+			} else {
+				systemMessage(user, "Someone is standing there!");
+				return(invalid_loc);
+			}
+		} else {
+			systemMessage(user, "Cannot teleport to that spot.");
+			return(invalid_loc);
+		}
+	}
+	return(invalid_loc);
+}
+
+function int Q4MM(obj user, loc there) {
+	int Q5NC = 0x00;
+	there = find_teleport_loc(user, there);
+	if (getZ(there) != (0x00 - 0x80)) {
+		int Q4NA;
+		loc Q4VS = getLocation(user);
+		int Q5ZL = teleport(user, there);
+		if (Q5ZL) {
+			doLocAnimation(Q4VS, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+			sfx(there, 0x01FE, 0x00);
+			Q5NC = 0x01;
+		} else {
+			bark(user, "I can't teleport there!");
+		}
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4MM (3 shown) ---
+[teleport.m line 30]
+   22: 	place = find_teleport_loc(user, place);
+   23: 	if (getZ(place) == (0x00 - 0x80)) {
+   24: 		return(0x00);
+   25: 	}
+   26: 	if (!Q5YC(user, this)) {
+   27: 		return(0x00);
+   28: 	}
+   29: 	if (Q4LT(user, place, this)) {
+→  30: 		Q4MM(user, place);
+   31: 	} else {
+   32: 		display_spell_fizzle_effect(user);
+   33: 	}
+   34: 	return(0x00);
+   35: }
+   36: 
+   37: trigger creation {
+   38: 	return(0x00);
+
+[teleportbase.m line 66]
+   58: 		} else {
+   59: 			systemMessage(user, "Cannot teleport to that spot.");
+   60: 			return(invalid_loc);
+   61: 		}
+   62: 	}
+   63: 	return(invalid_loc);
+   64: }
+   65: 
+→  66: function int Q4MM(obj user, loc there) {
+   67: 	int Q5NC = 0x00;
+   68: 	there = find_teleport_loc(user, there);
+   69: 	if (getZ(there) != (0x00 - 0x80)) {
+   70: 		int Q4NA;
+   71: 		loc Q4VS = getLocation(user);
+   72: 		int Q5ZL = teleport(user, there);
+   73: 		if (Q5ZL) {
+   74: 			doLocAnimation(Q4VS, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+
+[usetport.m line 32]
+   24: }
+   25: 
+   26: trigger targetloc {
+   27: 	int charges = getObjVar(this, "charges");
+   28: 	if (charges <= 0x00) {
+   29: 		systemMessage(user, "This magic item is out of charges.");
+   30: 		return(0x00);
+   31: 	}
+→  32: 	Q4MM(user, place);
+   33: 	charges = charges - 0x01;
+   34: 	setObjVar(this, "charges", charges);
+   35: 	returnResourcesToBank(this, 0x09, "magic");
+   36: 	if (charges <= 0x00) {
+   37: 		systemMessage(user, "This magic item is out of charges.");
+   38: 	}
+   39: 	return(0x00);
+   40: }
+

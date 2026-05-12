@@ -4,7 +4,7 @@ function int Q4MK(obj user) {
 	int Q5NC = 0x00;
 	int Q4NC;
 	loc Q4VS = getLocation(user);
-	loc there = Q5I9(user);
+	loc there = find_summon_location(user);
 	if (!isInMap(there)) {
 		display_spell_fizzle_effect(user);
 		systemMessage(user, "There is no room to summon that here.");
@@ -13,8 +13,8 @@ function int Q4MK(obj user) {
 		list Q5FG;
 		getObjectsAt(Q5FG, there);
 		if (hasObjVar(this, "magicItemModifier")) {
-			int magic_modifier = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * magic_modifier;
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
 				Q4NC = 0x14;

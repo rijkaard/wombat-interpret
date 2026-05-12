@@ -34,15 +34,15 @@ function int create_ship_key(obj Q4H5, obj user, obj Q5AO, int bank) {
 	}
 	attachScript(key, "key");
 	attachScript(key, "shipkey");
-	list unlock_list;
-	if (hasObjVar(deed_object, "myhousedoors")) {
-		getObjListVar(unlock_list, deed_object, "myhousedoors");
+	list Q5Z5;
+	if (hasObjVar(ship_obj, "myhousedoors")) {
+		getObjListVar(Q5Z5, ship_obj, "myhousedoors");
 	}
-	obj house_door_object;
-	int contents_item_count = numInList(unlock_list);
-	for (int door_index = 0x00; door_index < contents_item_count; door_index++) {
-		house_door_object = unlock_list[door_index];
-		attach_lockable_to_key(house_door_object, key);
+	obj ship_door;
+	int door_count = numInList(Q5Z5);
+	for (int door_index = 0x00; door_index < door_count; door_index++) {
+		ship_door = Q5Z5[door_index];
+		attach_lockable_to_key(ship_door, key);
 	}
 	return(0x01);
 }
@@ -65,7 +65,7 @@ trigger targetloc {
 		Q5SR = getObjVar(this, "myshiptype");
 	}
 	Q5NG = 0x00 - 0x05;
-	obj Q5AO = Q5SD(Q5SR, place);
+	obj Q5AO = create_ship_at(Q5SR, place);
 	if (Q5AO == NULL()) {
 		string Q58D = format_placement_error_message(Q5NG, "ship", "water");
 		barkTo(user, user, Q58D);

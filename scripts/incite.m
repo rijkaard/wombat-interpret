@@ -1,14 +1,14 @@
 inherits sk_table;
 
 function int is_creature_loyal(obj Q5H7) {
-	if (!hasObjVar(location_to_check, "myBoss")) {
+	if (!hasObjVar(creature, "myBoss")) {
 		return(0x00);
 	}
-	if (!hasObjVar(location_to_check, "myLoyalty")) {
+	if (!hasObjVar(creature, "myLoyalty")) {
 		return(0x00);
 	}
-	int skill_index = getObjVar(location_to_check, "myLoyalty");
-	if (skill_index < 0x01) {
+	int loyalty = getObjVar(creature, "myLoyalty");
+	if (loyalty < 0x01) {
 		return(0x00);
 	}
 	return(0x01);
@@ -116,12 +116,12 @@ trigger targetobj {
 		Q5VJ = 0x03;
 		sfx(getLocation(user), goodSound, 0x00);
 		barkTo(attacker, attacker, "You hear the music and are strangely angered...");
-		string bark_message = "You play your music, inciting anger, and ";
-		concat(bark_message, getHeShe(attacker));
-		concat(bark_message, " begins to look furious. Whom do you wish ");
-		concat(bark_message, getHimHer(attacker));
-		concat(bark_message, " to attack?");
-		barkTo(attacker, user, bark_message);
+		string Q496 = "You play your music, inciting anger, and ";
+		concat(Q496, getHeShe(attacker));
+		concat(Q496, " begins to look furious. Whom do you wish ");
+		concat(Q496, getHimHer(attacker));
+		concat(Q496, " to attack?");
+		barkTo(attacker, user, Q496);
 		targetObj(user, this);
 		return(0x00);
 	}

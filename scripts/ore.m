@@ -13,9 +13,9 @@ trigger use {
 		attachscript(this, "removeinuse");
 		callback(this, 0x1E, 0x1B);
 	}
-	int given_item;
+	int Q4Q1;
 	int Q4YO;
-	given_item = getResource(Q4YO, this, "metal", 0x03, 0x02);
+	Q4Q1 = getResource(Q4YO, this, "metal", 0x03, 0x02);
 	if (Q4YO > 0x04) {
 		systemMessage(user, "Select the forge on which to smelt the ore, or another pile of ore with which to combine it.");
 	} else {
@@ -42,9 +42,9 @@ trigger targetobj {
 		systemMessage(user, "You can't see that.");
 		return(0x00);
 	}
-	int given_item;
+	int Q4Q1;
 	int Q4YO;
-	given_item = getResource(Q4YO, this, "metal", 0x03, 0x02);
+	Q4Q1 = getResource(Q4YO, this, "metal", 0x03, 0x02);
 	int Q4Z5 = 0x00;
 	int Q4ZU = 0x00;
 	obj ore = this;
@@ -78,19 +78,19 @@ trigger targetobj {
 	if (Q4ZU) {
 		ore = this;
 		if (Q62A == 0x19B9) {
-			given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+			Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 			transferResources(usedon, ore, Q4YO, "metal");
 		}
 		if (Q62A == 0x19B8) {
 			switch(Q66P) {
 			case 0x19B9
 			case 0x19B8
-				given_item = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
 				transferResources(ore, usedon, Q4YO, "metal");
 				break;
 			case 0x19B7
 			case 0x19BA
-				given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 				transferResources(usedon, ore, Q4YO, "metal");
 				break;
 			default
@@ -102,12 +102,12 @@ trigger targetobj {
 			switch(Q66P) {
 			case 0x19B9
 			case 0x19B8
-				given_item = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
 				transferResources(ore, usedon, Q4YO, "metal");
 				break;
 			case 0x19B7
 			case 0x19BA
-				given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 				transferResources(usedon, ore, Q4YO, "metal");
 				break;
 			default
@@ -120,11 +120,11 @@ trigger targetobj {
 			case 0x19B9
 			case 0x19B8
 			case 0x19BA
-				given_item = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
 				transferResources(ore, usedon, Q4YO, "metal");
 				break;
 			case 0x19B7
-				given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+				Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 				transferResources(usedon, ore, Q4YO, "metal");
 				break;
 			default
@@ -132,11 +132,11 @@ trigger targetobj {
 				break;
 			}
 		}
-		given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+		Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 		if (Q4YO < 0x01) {
 			deleteObject(ore);
 		}
-		given_item = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
+		Q4Q1 = getResource(Q4YO, usedon, "metal", 0x03, 0x02);
 		if (Q4YO < 0x01) {
 			deleteObject(usedon);
 		}
@@ -150,7 +150,7 @@ trigger targetobj {
 		ore = this;
 		int Q5GQ = getObjType(ore);
 		int Q4Y6 = 0x1BF2;
-		given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+		Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 		int count = Q4YO / 0x02;
 		if (count < 0x01) {
 			systemMessage(user, "There is not enough metal-bearing ore in this pile to make an ingot.");
@@ -163,8 +163,8 @@ trigger targetobj {
 			obj Q5BW = createNoResObjectIn(Q4Y6, Q47G);
 			transferResources(Q5BW, ore, count, "metal");
 			returnResourcesToBank(ore, count, "metal");
-			given_item = putObjContainer(Q5BW, Q47G);
-			given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+			Q4Q1 = putObjContainer(Q5BW, Q47G);
+			Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 			if (Q4YO < 0x01) {
 				deleteObject(ore);
 			}
@@ -177,7 +177,7 @@ trigger targetobj {
 			}
 			returnResourcesToBank(ore, count, "metal");
 			systemMessage(user, "You burn away the impurities but are left with less useable metal.");
-			given_item = getResource(Q4YO, ore, "metal", 0x03, 0x02);
+			Q4Q1 = getResource(Q4YO, ore, "metal", 0x03, 0x02);
 			if (Q4YO < 0x01) {
 				deleteObject(ore);
 			}

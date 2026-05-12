@@ -1,0 +1,14 @@
+{
+  "spellai.Q4AK": "pick_offensive_spell_level",
+  "spellai.Q4AI": "pick_combat_spell_level",
+  "spellai.Q4AN": "pick_neutral_spell_level",
+  "spellai.Q4AL": "pick_good_spell_level",
+  "spellai.Q4AM": "pick_heal_spell_level",
+  "spellai.Q4AM:Q44Z": "spell_level_str",
+  "spellai.Q4UY": "on_attacked",
+  "spellai.Q4UY:Q5HD": "unused",
+  "spellwand.Q49S": "can_use_wand",
+  "spellwand.Q49S:Q68S": "user",
+  "spellwand.Q49S:Q67Y": "item",
+  "spelskil.Q4ZN": "is_scroll"
+}

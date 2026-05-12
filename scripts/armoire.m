@@ -9,7 +9,7 @@ trigger use {
 		bark(user, "I am too far away to do that.");
 		return(0x00);
 	}
-	int given_item;
+	int Q4Q1;
 	switch(Q5A2) {
 	case 0x0A53
 		setType(this, 0x0A52);
@@ -29,19 +29,19 @@ trigger use {
 		break;
 	case 0x0A52
 		setType(this, 0x0A53);
-		given_item = teleport(this, getLocation(this));
+		Q4Q1 = teleport(this, getLocation(this));
 		break;
 	case 0x0A4E
 		setType(this, 0x0A4F);
-		given_item = teleport(this, getLocation(this));
+		Q4Q1 = teleport(this, getLocation(this));
 		break;
 	case 0x0A50
 		setType(this, 0x0A51);
-		given_item = teleport(this, getLocation(this));
+		Q4Q1 = teleport(this, getLocation(this));
 		break;
 	case 0x0A4C
 		setType(this, 0x0A4D);
-		given_item = teleport(this, getLocation(this));
+		Q4Q1 = teleport(this, getLocation(this));
 		break;
 	default
 		break;
@@ -74,28 +74,28 @@ trigger wasdropped {
 	int Q62A = getObjType(this);
 	switch(Q62A) {
 	case 0x0A4C
-		Q5J8(0x0A4C, 0x0A50, 0x0A4C, 0x0A50);
+		update_facing_type(0x0A4C, 0x0A50, 0x0A4C, 0x0A50);
 		break;
 	case 0x0A4D
-		Q5J8(0x0A4D, 0x0A51, 0x0A4D, 0x0A51);
+		update_facing_type(0x0A4D, 0x0A51, 0x0A4D, 0x0A51);
 		break;
 	case 0x0A4E
-		Q5J8(0x0A4E, 0x0A52, 0x0A4E, 0x0A52);
+		update_facing_type(0x0A4E, 0x0A52, 0x0A4E, 0x0A52);
 		break;
 	case 0x0A4F
-		Q5J8(0x0A4F, 0x0A53, 0x0A4F, 0x0A53);
+		update_facing_type(0x0A4F, 0x0A53, 0x0A4F, 0x0A53);
 		break;
 	case 0x0A50
-		Q5J8(0x0A4C, 0x0A50, 0x0A4C, 0x0A50);
+		update_facing_type(0x0A4C, 0x0A50, 0x0A4C, 0x0A50);
 		break;
 	case 0x0A51
-		Q5J8(0x0A4D, 0x0A51, 0x0A4D, 0x0A51);
+		update_facing_type(0x0A4D, 0x0A51, 0x0A4D, 0x0A51);
 		break;
 	case 0x0A52
-		Q5J8(0x0A4E, 0x0A52, 0x0A4E, 0x0A52);
+		update_facing_type(0x0A4E, 0x0A52, 0x0A4E, 0x0A52);
 		break;
 	case 0x0A53
-		Q5J8(0x0A4F, 0x0A53, 0x0A4F, 0x0A53);
+		update_facing_type(0x0A4F, 0x0A53, 0x0A4F, 0x0A53);
 		break;
 	}
 	return(0x01);

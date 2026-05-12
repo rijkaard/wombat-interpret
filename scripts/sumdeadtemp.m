@@ -17,7 +17,7 @@ function void disperse_corpse_contents(obj corpse) {
 }
 
 function int is_player_corpse(obj Q68D) {
-	if (getObjType(item_obj) == 0x2006) {
+	if (getObjType(corpse) == 0x2006) {
 		return(0x01);
 	}
 	return(0x00);
@@ -28,11 +28,11 @@ function int get_summon_delay_ticks(obj it, obj caster, int Q5UZ, obj target) {
 	return(Q4NC);
 }
 
-function int Q4CT(obj caster, obj corpse) {
-	loc Q4AO = getLocation(caster);
-	loc Q4EE = getLocation(corpse);
-	int Q4IJ = getDistanceInTiles(getLocation(caster), getLocation(corpse));
-	if (Q4IJ > 0x05) {
+function int validate_summon_target(obj caster, obj corpse) {
+	loc caster_loc = getLocation(caster);
+	loc corpse_loc = getLocation(corpse);
+	int dist = getDistanceInTiles(getLocation(caster), getLocation(corpse));
+	if (dist > 0x05) {
 		return(0x00);
 	}
 	if (!is_player_corpse(corpse)) {
@@ -42,16 +42,16 @@ function int Q4CT(obj caster, obj corpse) {
 	return(0x01);
 }
 
-function int Q4MH(obj user, obj corpse) {
-	loc Q4VS = getLocation(user);
-	loc there = Q4VS;
-	list Q5DR;
+function int summon_undead(obj user, obj corpse) {
+	loc user_loc = getLocation(user);
+	loc there = user_loc;
+	list temp_list;
 	there = getLocation(corpse);
-	faceHere(user, getDirectionInternal(Q4VS, there));
-	int Q5UZ = 0x00;
-	int Q4NC = get_summon_delay_ticks(this, user, Q5UZ, corpse);
-	int Q68G = 0x021D;
-	obj daemon = createGlobalNPCAt(Q68G, there, 0x00);
+	faceHere(user, getDirectionInternal(user_loc, there));
+	int delay = 0x00;
+	int delay_ticks = get_summon_delay_ticks(this, user, delay, corpse);
+	int daemon_template = 0x021D;
+	obj daemon = createGlobalNPCAt(daemon_template, there, 0x00);
 	if (daemon == NULL()) {
 		barkTo(user, user, "Something is in the way.");
 		return(0x00);
@@ -59,10 +59,10 @@ function int Q4MH(obj user, obj corpse) {
 	doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 	doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
 	attachScript(daemon, "destcrea");
-	int Q5NC = initialize_pet_with_boss(daemon, user, 0x64, 0x01);
+	int result = initialize_pet_with_boss(daemon, user, 0x64, 0x01);
 	disperse_corpse_contents(corpse);
-	faceHere(daemon, getDirectionInternal(there, Q4VS));
-	callback(daemon, Q4NC, 0x08);
+	faceHere(daemon, getDirectionInternal(there, user_loc));
+	callback(daemon, delay_ticks, 0x08);
 	return(0x01);
 }
 
@@ -95,8 +95,8 @@ trigger targetobj {
 	if (getTopmostContainer(this) != user) {
 		return(0x00);
 	}
-	if (Q4CT(user, usedon)) {
-		int Q527 = Q4MH(user, usedon);
+	if (validate_summon_target(user, usedon)) {
+		int Q527 = summon_undead(user, usedon);
 	}
 	return(0x00);
 }

@@ -2,7 +2,7 @@ inherits globals;
 
 forward void open_stable_conversation(obj , obj );
 
-forward void Q668(obj , obj );
+forward void claim_pets(obj , obj );
 
 function void duplicate_stable_npc() {
 	obj new_npc_copy = createGlobalNPCAtSpecificLoc(getTemplate(this), getLocation(this));
@@ -15,20 +15,20 @@ function void duplicate_stable_npc() {
 	debugMessage("Items found:" + numInList(container_contents_list));
 	for (int i = numInList(container_contents_list) - 0x01; i >= 0x00; i--) {
 		debugMessage(getName(container_contents_list[0x00]) + "(" + i + ")");
-		int given_item;
+		int Q4Q1;
 		if (isMobile(container_contents_list[0x00])) {
-			given_item = putMobContainer(container_contents_list[0x00], new_npc_copy);
+			Q4Q1 = putMobContainer(container_contents_list[0x00], new_npc_copy);
 		} else {
-			given_item = putObjContainer(container_contents_list[0x00], new_npc_copy);
+			Q4Q1 = putObjContainer(container_contents_list[0x00], new_npc_copy);
 		}
 		removeItem(container_contents_list, 0x00);
 	}
 	return();
 }
 
-function int Q4UX(int Q52T) {
+function int handle_armageddon(int Q52T) {
 	debugMessage("Armageddon! (Stables)");
-	if (Q52T < 0x02) {
+	if (stage < 0x02) {
 		return(0x01);
 	}
 	duplicate_stable_npc();
@@ -36,7 +36,7 @@ function int Q4UX(int Q52T) {
 }
 
 trigger message("armageddon") {
-	return(Q4UX(args[0x00]));
+	return(handle_armageddon(args[0x00]));
 }
 
 trigger message("stablescleanup") {
@@ -44,13 +44,13 @@ trigger message("stablescleanup") {
 	return(0x01);
 }
 
-function int item_in_container_list(obj Q61K, string Q5FM, obj Q4NJ) {
-	if (!hasObjListVar(item_from_corpse, list_var_name)) {
+function int obj_list_var_contains(obj Q61K, string Q5FM, obj Q4NJ) {
+	if (!hasObjListVar(list_owner, list_var_name)) {
 		return(0x00);
 	}
-	list given_item;
-	getObjListVar(given_item, item_from_corpse, list_var_name);
-	return(isInList(given_item, item_object));
+	list Q4Q1;
+	getObjListVar(Q4Q1, list_owner, list_var_name);
+	return(isInList(Q4Q1, item_object));
 }
 
 trigger speech("*") {
@@ -64,7 +64,7 @@ trigger speech("*") {
 		return(0x00);
 	}
 	if (isInList(Q69B, "claim")) {
-		Q668(this, speaker);
+		claim_pets(this, speaker);
 		return(0x00);
 	}
 	return(0x01);
@@ -89,32 +89,32 @@ function void open_stable_conversation(obj this, obj speaker) {
 	return();
 }
 
-function void Q668(obj this, obj speaker) {
-	int given_item;
-	list Q5I2;
-	getContents(Q5I2, this);
-	if (numInList(Q5I2) < 0x01) {
+function void claim_pets(obj this, obj speaker) {
+	int result;
+	list contents;
+	getContents(contents, this);
+	if (numInList(contents) < 0x01) {
 		bark(this, "But I have no animals stabled with me at the moment!");
 		return();
 	}
-	obj Q5H7;
-	list Q48U;
-	obj Q59H;
-	string Q58D;
-	for (int i = 0x00; i < numInList(Q5I2); i++) {
-		Q59H = Q5I2[i];
-		if (item_in_container_list(Q59H, "myBoss", speaker)) {
-			Q58D = Q58D + "I have thy pet, " + getName(Q59H) + "... let me fetch it. ";
-			given_item = teleport(Q59H, getLocation(speaker));
-			removeObjVar(Q59H, "isInStables");
-			detachScript(Q59H, "petzap");
-			if (!given_item) {
-				Q58D = Q58D + "I am sorry to inform thee that... well... it died. ";
-				deleteObject(Q59H);
+	obj pet;
+	list pet_list;
+	obj current_pet;
+	string response;
+	for (int i = 0x00; i < numInList(contents); i++) {
+		current_pet = contents[i];
+		if (obj_list_var_contains(current_pet, "myBoss", speaker)) {
+			response = response + "I have thy pet, " + getName(current_pet) + "... let me fetch it. ";
+			result = teleport(current_pet, getLocation(speaker));
+			removeObjVar(current_pet, "isInStables");
+			detachScript(current_pet, "petzap");
+			if (!result) {
+				response = response + "I am sorry to inform thee that... well... it died. ";
+				deleteObject(current_pet);
 			}
 		}
 	}
-	bark(this, Q58D);
+	bark(this, response);
 	return();
 }
 
@@ -138,7 +138,7 @@ trigger targetobj {
 		bark(this, "That's not tame to anyone!");
 		return(0x00);
 	}
-	if (!item_in_container_list(usedon, "myBoss", user)) {
+	if (!obj_list_var_contains(usedon, "myBoss", user)) {
 		bark(this, "That's not your pet!");
 		return(0x00);
 	}
@@ -150,8 +150,8 @@ trigger targetobj {
 	} else {
 		destroyGeneric(user, 0x0EED, 0x1E);
 	}
-	int given_item = putMobContainer(usedon, this);
-	if (!given_item) {
+	int Q4Q1 = putMobContainer(usedon, this);
+	if (!Q4Q1) {
 		bark(this, "I am sorry, but my stables are full.");
 		return(0x00);
 	}

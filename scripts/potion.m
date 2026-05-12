@@ -43,7 +43,7 @@ trigger use {
 		systemMessage(user, "You are already under a similar effect.");
 	} else {
 		doMobAnimation(user, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
-		sfx(getLocation(user), Q4TA(Q5VX, Q53K), 0x00);
+		sfx(getLocation(user), get_stat_effect_sfx_id(Q5VX, Q53K), 0x00);
 		obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
 		deleteObject(this);
 	}

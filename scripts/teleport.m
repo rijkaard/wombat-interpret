@@ -10,16 +10,16 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	targetLoc(user, this);
 	return(0x00);
 }
 
 trigger targetloc {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
-	place = Q4TC(user, place);
+	place = find_teleport_loc(user, place);
 	if (getZ(place) == (0x00 - 0x80)) {
 		return(0x00);
 	}

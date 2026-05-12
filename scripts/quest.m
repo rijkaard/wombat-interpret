@@ -57,16 +57,16 @@ trigger callback(0x4F) {
 
 function void gather_eligible_quest_actors() {
 	list npcs_in_range;
-	obj selected_message_index;
+	obj candidate_npc;
 	clearList(Q5DN);
 	getNPCsInRange(npcs_in_range, getLocation(this), 0x32);
 	for (int i = 0x00; i < numInList(npcs_in_range); i++) {
-		selected_message_index = npcs_in_range[i];
-		if (!hasObjVar(selected_message_index, "isActor")) {
-			if (isHuman(selected_message_index)) {
-				if (!isGuard(selected_message_index)) {
-					if (!hasScript(selected_message_index, "pet")) {
-						appendToList(Q5DN, selected_message_index);
+		candidate_npc = npcs_in_range[i];
+		if (!hasObjVar(candidate_npc, "isActor")) {
+			if (isHuman(candidate_npc)) {
+				if (!isGuard(candidate_npc)) {
+					if (!hasScript(candidate_npc, "pet")) {
+						appendToList(Q5DN, candidate_npc);
 					}
 				}
 			}

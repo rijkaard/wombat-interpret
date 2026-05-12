@@ -36,13 +36,13 @@ trigger pathnotfound(0x15) {
 		return(0x00);
 	}
 	loc place = getObjVar(this, "myGuardPost");
-	int given_item = teleport(this, place);
+	int Q4Q1 = teleport(this, place);
 	return(0x00);
 }
 
 function void warn_suspicious_target(obj this, obj target) {
-	string threat_message;
-	list threat_message_list;
+	string warning_message;
+	list warning_message_list;
 	string guard_speech_line;
 	int direction_to_target;
 	string notoriety_or_karma_value;
@@ -59,10 +59,10 @@ function void warn_suspicious_target(obj this, obj target) {
 	} else {
 		karma_level_value = getKarmaLevel(target);
 	}
-	threat_message_list = "Don't do anything foolish.", "We'll be keeping an eye on thee.", "I know thy type. Break not the laws, or else suffer punishment!", "Thou hast a suspicious look about thee.", "I trust thee not, nor should anyone. Thou art a ruffian.", "Faugh, another scoundrel to keep an eye on!", "I have heard of thee--keep thee to the straight and narrow whilst here!", "If I catch thee breaking laws, thy neck will be on the line.", "Thou hast an unsavory reputation--best that thou dost not prove that thou earnst it.", "Thou art known as a criminal. Do not draw the attention of the guards with thy deeds, or risk death!", "Mine eye is on thee, scoundrel. Break not the law.", "Thou art a scofflaw, but while here thou SHALT obey the laws, or suffer.", "Look thee who crawled out from under a rock! Well, thou shalt not do anything illegal whilst I am watching thee!", "The guards well know thee and thy nefarious ways! Be sure to behave thyself!", "Scum! Stay not overlong here, for thou art not welcome!", "I hope that thou art merely visiting, for we mislike knaves mingling with our citizens.", "Thou shouldst leave this city before any decide to lynch thee.", "I should arrest thee now, before thou dost something terrible. Thou art well known as a rogue of the worst kind.";
+	warning_message_list = "Don't do anything foolish.", "We'll be keeping an eye on thee.", "I know thy type. Break not the laws, or else suffer punishment!", "Thou hast a suspicious look about thee.", "I trust thee not, nor should anyone. Thou art a ruffian.", "Faugh, another scoundrel to keep an eye on!", "I have heard of thee--keep thee to the straight and narrow whilst here!", "If I catch thee breaking laws, thy neck will be on the line.", "Thou hast an unsavory reputation--best that thou dost not prove that thou earnst it.", "Thou art known as a criminal. Do not draw the attention of the guards with thy deeds, or risk death!", "Mine eye is on thee, scoundrel. Break not the law.", "Thou art a scofflaw, but while here thou SHALT obey the laws, or suffer.", "Look thee who crawled out from under a rock! Well, thou shalt not do anything illegal whilst I am watching thee!", "The guards well know thee and thy nefarious ways! Be sure to behave thyself!", "Scum! Stay not overlong here, for thou art not welcome!", "I hope that thou art merely visiting, for we mislike knaves mingling with our citizens.", "Thou shouldst leave this city before any decide to lynch thee.", "I should arrest thee now, before thou dost something terrible. Thou art well known as a rogue of the worst kind.";
 	int selected_message_index = random(0x00, 0x0C) + (karma_level_value / 0x02);
-	threat_message = threat_message_list[selected_message_index];
-	guard_speech_line = getName(target) + "! " + threat_message;
+	warning_message = warning_message_list[selected_message_index];
+	guard_speech_line = getName(target) + "! " + warning_message;
 	direction_to_target = getDirectionInternal(getLocation(this), getLocation(target));
 	faceHere(this, direction_to_target);
 	bark(this, guard_speech_line);

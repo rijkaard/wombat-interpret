@@ -10,24 +10,24 @@ function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
 	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
 }
 
-function int check_multi_at_locations_equal(obj Q44K, loc Q4G3) {
-	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(location_coordinate));
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
 }
 
-function int check_multi_at_location(obj Q68S, obj multi) {
-	return(isAnyMultiBelow(getLocation(target_player)) == multi);
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
 }
 
 function obj get_multi_at_location(loc Q4G3) {
-	return(isAnyMultiBelow(location_coordinate));
+	return(isAnyMultiBelow(where));
 }
 
 function obj get_multi_at_item_location(obj it) {
 	return(isAnyMultiBelow(getLocation(it)));
 }
 
-function int check_disabled_feature(obj user, string Q5H3, int Q480) {
-	if (is_disabled_flag) {
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
 		string disable_message;
 		disable_message = feature_name;
 		concat(disable_message, " has been temporarily disabled.");
@@ -37,7 +37,7 @@ function int check_disabled_feature(obj user, string Q5H3, int Q480) {
 	return(0x00);
 }
 
-function int is_pet_has_boss(obj pet, obj boss) {
+function int pet_has_boss(obj pet, obj boss) {
 	list boss_list;
 	if (!hasObjListVar(pet, "myBoss")) {
 		return(0x00);
@@ -46,7 +46,7 @@ function int is_pet_has_boss(obj pet, obj boss) {
 	return(isInList(boss_list, boss));
 }
 
-function int Q41R(obj user, obj usedon) {
+function int can_resurrect_target(obj user, obj usedon) {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -65,13 +65,13 @@ function int Q41R(obj user, obj usedon) {
 				return(0x00);
 			}
 			loc target = getLocation(usedon);
-			int Q4XW = getHeight(usedon);
-			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
 				systemMessage(user, "Target can not be resurrected at that location.");
 				return(0x00);
 			}
-			loc Q671 = getLocation(user);
-			if ((getDistanceInTiles(Q671, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
 				systemMessage(user, "Target is not close enough.");
 				return(0x00);
 			}
@@ -90,24 +90,24 @@ function int Q41R(obj user, obj usedon) {
 function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
 	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
 	setObjVar(usedon, "resurrectCaster", user);
-	setObjVar(usedon, "resurrectType", item_type_id);
+	setObjVar(usedon, "resurrectType", resurrect_type);
 	setObjVar(usedon, "resurrectDesc", desc);
 	attachScript(usedon, "resmenu");
 	return();
 }
 
 function int get_original_notoriety(obj Q68S) {
-	int has_crystal_var;
+	int orig_notoriety;
 	if (hasObjVar(target_player, "origNotoriety")) {
-		has_crystal_var = getObjVar(target_player, "origNotoriety");
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
 	} else {
-		has_crystal_var = getNotoriety(target_player);
+		orig_notoriety = getNotoriety(target_player);
 	}
-	return(has_crystal_var);
+	return(orig_notoriety);
 }
 
-function int Q4SN(obj Q68S) {
-	return(getNotorietyLevelByNot(get_original_notoriety(Q68S)));
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
 }
 
 function int deduplicate_list(list Q5AG) {
@@ -128,20 +128,20 @@ function int deduplicate_list(list Q5AG) {
 	return(duplicate_count);
 }
 
-function void remove_invisibility_and_hide_script(obj Q61K, int Q5MG) {
-	if (isInvisible(item_from_corpse)) {
-		setInvisible(item_from_corpse, 0x00);
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
 	}
-	if (remove_hide_skill_script) {
-		if (hasScript(item_from_corpse, "hidesk")) {
-			detachScript(item_from_corpse, "hidesk");
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
 		}
 	}
 	return();
 }
 
-function void Q661(obj Q61K) {
-	remove_invisibility_and_hide_script(Q61K, 0x01);
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
 	return();
 }
 
@@ -158,11 +158,11 @@ function void set_spell_caster(obj Q4P2, obj caster) {
 }
 
 function obj get_spell_caster(obj Q4P2) {
-	obj target_player = NULL();
+	obj caster = NULL();
 	if (hasObjVar(spell_effect_object, "caster")) {
-		target_player = getObjVar(spell_effect_object, "caster");
+		caster = getObjVar(spell_effect_object, "caster");
 	}
-	return(target_player);
+	return(caster);
 }
 
 function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
@@ -201,7 +201,7 @@ function void send_delayed_message(obj recipient, string Q56R, list args) {
 	attachScript(relay_object, "comprobe");
 	prependToList(args, message_text);
 	message(relay_object, "addMessage", args);
-	int given_item = teleport(relay_object, getRelayLoc(recipient));
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
 	clearList(args);
 	if (isValid(relay_object)) {
 		message(relay_object, "teleported", args);
@@ -252,7 +252,7 @@ function void cleanup_corpse_contents(obj corpse) {
 		if (isHair(item_from_corpse)) {
 			deleteObject(item_from_corpse);
 		} else {
-			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
 		}
 	}
 	deleteObject(corpse);
@@ -284,8 +284,8 @@ function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
 	int valid_types_count = numInList(valid_item_types);
 	for (int i = 0x00; i < objects_count; i++) {
 		int object_type_id = getObjType(nearby_objects[i]);
-		for (int board_index = 0x00; board_index < valid_types_count; board_index++) {
-			if (object_type_id == (valid_item_types[board_index])) {
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
 				count++;
 				if (use_items_flag) {
 					useItem(user, nearby_objects[i]);
@@ -296,10 +296,10 @@ function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
 	return(count);
 }
 
-function void Q48E(obj Q61K) {
-	remove_invisibility_and_hide_script(Q61K, 0x00);
-	list Q5DT;
-	message(Q61K, "uninvis", Q5DT);
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
 	return();
 }
 
@@ -324,16 +324,16 @@ function int is_britannia_area(loc where) {
 	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
 }
 
-function int Q4YW(loc Q5U8, loc dest) {
-	return(is_britannia_area(Q5U8) && (!is_britannia_area(dest)));
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
 }
 
-function int Q4YX(loc Q5U8, loc dest) {
-	return((!is_britannia_area(Q5U8)) && is_britannia_area(dest));
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
 }
 
 function int Q4YV(loc Q5U8, loc dest) {
-	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
 }
 
 function int is_undead_npc(obj it) {
@@ -365,14 +365,14 @@ function int is_undead_npc(obj it) {
 
 function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
 	if (isPlayer(Q68D)) {
-		if (Q4YX(Q5U8, dest)) {
+		if (is_entering_britannia(Q5U8, dest)) {
 			if (isGoldAccount(Q68D)) {
 				return(0x01);
 			} else {
 				return(0x00);
 			}
 		} else {
-			if (Q4YW(Q5U8, dest)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
 				if (isRiding(Q68D)) {
 				}
 			}
@@ -381,7 +381,7 @@ function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
 	}
 	if (isNPC(Q68D)) {
 		if (is_undead_npc(Q68D)) {
-			if (Q4YW(Q5U8, dest)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
 				return(0x00);
 			} else {
 				return(0x01);

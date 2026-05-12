@@ -65,9 +65,9 @@ function int Q65B(obj user, obj usedon) {
 		for (Q5UP = 0x00; Q5UP < Q5EA; Q5UP++) {
 			Q626 = Q5V0[Q5UP];
 			Q5UU = get_spell_index_from_item(Q626);
-			Q5US = Q42S(Q626);
+			Q5US = get_spell_circle(Q626);
 			Q627 = get_spell_mana_cost(Q5US);
-			if (!Q4A8(Q62D, Q5US)) {
+			if (!can_attempt_spell(Q62D, Q5US)) {
 				Q5UP++;
 				continue;
 			}
@@ -443,7 +443,7 @@ function void Q4YH(int Q5UT) {
 		loseMana(Q62D, Q55B);
 		int Q4OU = 0x00;
 		int Q4IA = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(Q5UT));
-		if (!Q4A8(Q62D, calculate_spell_difficulty_variant(Q5UT))) {
+		if (!can_attempt_spell(Q62D, calculate_spell_difficulty_variant(Q5UT))) {
 			Q4OU = 0x01;
 		}
 		if (!Q4OU) {
@@ -462,15 +462,15 @@ function void Q4YH(int Q5UT) {
 		string Q5WZ;
 		Q5WZ = Q5AL;
 		attachscript(Q43Q, Q5WZ);
-		int given_item;
+		int Q4Q1;
 		obj Q47G = getBackpack(Q62D);
 		if (canHold(Q47G, Q43Q)) {
-			given_item = putObjContainer(Q43Q, Q47G);
+			Q4Q1 = putObjContainer(Q43Q, Q47G);
 			sfx(getLocation(Q62D), 0x0249, 0x00);
 			systemMessage(Q62D, "You inscribe the spell and put the scroll in your backpack.");
 		} else {
 			if (isValid(Q56M)) {
-				given_item = teleport(Q56M, getLocation(Q62D));
+				Q4Q1 = teleport(Q56M, getLocation(Q62D));
 			}
 			sfx(getLocation(Q62D), 0x0249, 0x00);
 			systemMessage(Q62D, "You inscribe the spell and put the scroll at your feet.");

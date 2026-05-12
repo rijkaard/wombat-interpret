@@ -10,14 +10,14 @@ member int badSound;
 
 function void perform_calm_ability(obj user) {
 	list nearby_players;
-	list nearby_creatures_and_players;
-	getNPCsInRange(nearby_creatures_and_players, getLocation(user), 0x0C);
+	list entities_in_range;
+	getNPCsInRange(entities_in_range, getLocation(user), 0x0C);
 	getPlayersInRange(nearby_players, getLocation(user), 0x0C);
 	int i;
-	obj current_target_entity;
+	obj entity;
 	for (i = 0x00; i < numInList(nearby_players); i++) {
-		current_target_entity = nearby_players[i];
-		appendToList(nearby_creatures_and_players, current_target_entity);
+		entity = nearby_players[i];
+		appendToList(entities_in_range, entity);
 	}
 	if (!testSkill(user, 0x1D)) {
 		sfx(getLocation(user), badSound, 0x3C);
@@ -26,14 +26,14 @@ function void perform_calm_ability(obj user) {
 	}
 	if (!testSkill(user, 0x09)) {
 		sfx(getLocation(user), badSound, 0x3C);
-		for (i = 0x00; i < numInList(nearby_creatures_and_players); i++) {
-			current_target_entity = nearby_creatures_and_players[i];
-			if (current_target_entity == user) {
+		for (i = 0x00; i < numInList(entities_in_range); i++) {
+			entity = entities_in_range[i];
+			if (entity == user) {
 				barkTo(user, user, "You attempt to calm everyone, but fail.");
 			} else {
-				if (isPlayer(current_target_entity)) {
-					if (getCombatMode(current_target_entity)) {
-						barkTo(current_target_entity, current_target_entity, "You hear music, and for a moment are distracted.");
+				if (isPlayer(entity)) {
+					if (getCombatMode(entity)) {
+						barkTo(entity, entity, "You hear music, and for a moment are distracted.");
 					}
 				}
 			}
@@ -41,18 +41,18 @@ function void perform_calm_ability(obj user) {
 		return();
 	}
 	sfx(getLocation(user), goodSound, 0x3C);
-	for (i = 0x00; i < numInList(nearby_creatures_and_players); i++) {
-		current_target_entity = nearby_creatures_and_players[i];
-		if (current_target_entity == user) {
+	for (i = 0x00; i < numInList(entities_in_range); i++) {
+		entity = entities_in_range[i];
+		if (entity == user) {
 			systemMessage(user, "You play your hypnotic music, stopping the battle.");
 		} else {
-			if (isPlayer(current_target_entity)) {
-				if (getCombatMode(current_target_entity)) {
-					barkTo(current_target_entity, current_target_entity, "You hear lovely music, and forget to continue battling!");
+			if (isPlayer(entity)) {
+				if (getCombatMode(entity)) {
+					barkTo(entity, entity, "You hear lovely music, and forget to continue battling!");
 				}
 			}
 		}
-		stopAttack(nearby_creatures_and_players[i]);
+		stopAttack(entities_in_range[i]);
 	}
 	return();
 }

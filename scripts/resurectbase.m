@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int Q4M2(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q41R(user, usedon)) {
+	if (can_resurrect_target(user, usedon)) {
 		loc Q4VS = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(Q4VS, there));

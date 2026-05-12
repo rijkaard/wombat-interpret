@@ -6,8 +6,8 @@ function void apply_birdeye(obj user, obj usedon) {
 	loc there = getLocation(usedon);
 	faceHere(user, getDirectionInternal(Q4VS, there));
 	if (hasObjVar(this, "magicItemModifier")) {
-		int magic_modifier = getObjVar(this, "magicItemModifier");
-		Q4NC = 0x06 * magic_modifier;
+		int Q52W = getObjVar(this, "magicItemModifier");
+		Q4NC = 0x06 * Q52W;
 	} else {
 		Q4NC = 0x01 + (0x05 * (getSkillLevel(user, 0x19)));
 	}
@@ -15,7 +15,7 @@ function void apply_birdeye(obj user, obj usedon) {
 	openGump(usedon, 0x1392);
 	attachScript(usedon, "rembirdi");
 	callback(usedon, Q4NC, 0x2B);
-	int item_type = getObjType(this);
+	int Q47S = getObjType(this);
 	callback(this, 0x00, 0x48);
 	return();
 }

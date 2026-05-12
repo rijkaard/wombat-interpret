@@ -43,7 +43,7 @@ trigger use {
 	attachScript(bountyInfo, "bountyinfo");
 	list args = player, 0x029A, 0x00, Q5IU;
 	message(bountyInfo, "addBounty", args);
-	int given_item = teleport(bountyInfo, getRelayLoc(player));
+	int Q4Q1 = teleport(bountyInfo, getRelayLoc(player));
 	if (isValid(bountyInfo)) {
 		clearList(args);
 		message(bountyInfo, "teleported", args);

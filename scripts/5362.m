@@ -14,7 +14,7 @@ trigger targetloc {
 	} else {
 		Q5SR = getObjVar(this, "myshiptype");
 	}
-	obj Q5AO = Q5SD(Q5SR, place);
+	obj Q5AO = create_ship_at(Q5SR, place);
 	if (Q5AO != NULL()) {
 		deleteObject(this);
 		return(0x01);

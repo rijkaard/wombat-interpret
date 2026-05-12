@@ -3,13 +3,13 @@ inherits itemmanip;
 member int Q4H8;
 
 function string get_container_resource_string(obj item) {
-	int given_item;
+	int Q4Q1;
 	int bar;
 	string resource_count_string;
 	int cloth_amount;
 	int leather_amount;
 	string resource_description;
-	given_item = getResource(cloth_amount, item, "cloth", 0x03, 0x02);
+	Q4Q1 = getResource(cloth_amount, item, "cloth", 0x03, 0x02);
 	bar = getResource(leather_amount, item, "leather", 0x03, 0x02);
 	if (cloth_amount > 0x00) {
 		resource_count_string = cloth_amount;
@@ -46,7 +46,7 @@ function string get_resource_description(obj item, int Q5KY) {
 	case 0x0F9A
 	case 0x0F9B
 	case 0x0F9C
-		if (item_quantity == 0x01) {
+		if (use_plural == 0x01) {
 			item_description = "bolts of cloth";
 		} else {
 			item_description = "a bolt of cloth";
@@ -60,7 +60,7 @@ function string get_resource_description(obj item, int Q5KY) {
 	case 0x1762
 	case 0x1763
 	case 0x1764
-		if (item_quantity == 0x01) {
+		if (use_plural == 0x01) {
 			item_description = "piles of folded cloth";
 		} else {
 			item_description = "a pile of folded cloth";
@@ -70,7 +70,7 @@ function string get_resource_description(obj item, int Q5KY) {
 	case 0x1766
 	case 0x1767
 	case 0x1768
-		if (item_quantity == 0x01) {
+		if (use_plural == 0x01) {
 			item_description = "pieces of cloth";
 		} else {
 			item_description = "a piece of cloth";
@@ -80,7 +80,7 @@ function string get_resource_description(obj item, int Q5KY) {
 	case 0x1068
 	case 0x1081
 	case 0x1082
-		if (item_quantity == 0x01) {
+		if (use_plural == 0x01) {
 			item_description = "pieces of leather";
 		} else {
 			item_description = "a piece of leather";
@@ -88,7 +88,7 @@ function string get_resource_description(obj item, int Q5KY) {
 		break;
 	case 0x1078
 	case 0x1079
-		if (item_quantity == 0x01) {
+		if (use_plural == 0x01) {
 			item_description = "piles of hides";
 		} else {
 			item_description = "a pile of hides";

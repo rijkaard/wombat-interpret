@@ -13,47 +13,47 @@ member obj beggar = getObjVar(this, "beggingBeggar");
 function void resolve_begging(obj beggar, obj victim) {
 	removeObjVar(this, "beggingVictim");
 	removeObjVar(this, "beggingBeggar");
-	int gold_amount = getMoney(victim) / 0x0A;
-	if (gold_amount > 0x0A) {
-		gold_amount = 0x0A;
+	int Q45Y = getMoney(victim) / 0x0A;
+	if (Q45Y > 0x0A) {
+		Q45Y = 0x0A;
 	}
 	if (!getCompileFlag(0x01)) {
-		gold_amount = gold_amount + (getNotoriety(beggar) / 0x0A);
+		Q45Y = Q45Y + (getNotoriety(beggar) / 0x0A);
 	} else {
-		int mod = gold_amount + getAdjKarma(beggar) / 0x07D0;
-		gold_amount = gold_amount + mod;
+		int mod = Q45Y + getAdjKarma(beggar) / 0x07D0;
+		Q45Y = Q45Y + mod;
 	}
-	if (gold_amount < 0x01) {
+	if (Q45Y < 0x01) {
 		bark(victim, "Thou dost not look trustworthy... no gold for thee today!");
 		return();
 	}
-	if (gold_amount > getMoney(victim)) {
+	if (Q45Y > getMoney(victim)) {
 		bark(victim, "I have not enough money to give thee any!");
 		return();
 	}
-	obj transferred_gold_item = transferGenericToContainer(this, victim, 0x0EED, gold_amount);
-	if (transferred_gold_item == NULL()) {
+	obj Q606 = transferGenericToContainer(this, victim, 0x0EED, Q45Y);
+	if (Q606 == NULL()) {
 		bark(victim, "I have not enough money to give thee any!");
 		return();
 	}
-	obj given_item = giveItem(beggar, transferred_gold_item);
-	if (given_item == NULL()) {
+	obj Q4Q1 = giveItem(beggar, Q606);
+	if (Q4Q1 == NULL()) {
 		bark(victim, "I have not enough money to give thee any!");
 		return();
 	}
-	string bark_message = "Here, have ");
-	string Q463 = gold_amount;
-	concat(bark_message, Q463);
-	concat(bark_message, " gold coin");
-	if (gold_amount > 0x01) {
-		concat(bark_message, "s.");
+	string Q496 = "Here, have ");
+	string Q463 = Q45Y;
+	concat(Q496, Q463);
+	concat(Q496, " gold coin");
+	if (Q45Y > 0x01) {
+		concat(Q496, "s.");
 	} else {
-		concat(bark_message, ".");
+		concat(Q496, ".");
 	}
-	toUpper(bark_message, 0x00, 0x01);
-	bark(beggar, bark_message);
-	if (given_item == NULL()) {
-		int bar = teleport(transferred_gold_item, getLocation(beggar));
+	toUpper(Q496, 0x00, 0x01);
+	bark(beggar, Q496);
+	if (Q4Q1 == NULL()) {
+		int bar = teleport(Q606, getLocation(beggar));
 	}
 	detachScript(this, "beggingpathfind");
 	return();

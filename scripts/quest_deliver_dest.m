@@ -21,7 +21,7 @@ trigger give {
 	if (!Q4QI) {
 		return(0x01);
 	}
-	Q4MC(this, giver, 0x01);
+	complete_quest_and_reward(this, giver, 0x01);
 	deleteObject(givenobj);
 	removeObjVar(this, "isActor");
 	removeObjVar(this, "questDeliverObjectRec");

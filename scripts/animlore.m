@@ -1,18 +1,18 @@
 inherits sk_table;
 
-function void append_list_as_natural_sentence(string output, list items) {
+function void append_list_as_natural_sentence(string Q4Y5, list Q4YF) {
 	int count;
-	int item_count = numInList(items);
-	for (count = 0x00; count < item_count; count++) {
-		string current_item = items[count];
-		if (count == (item_count - 0x01)) {
-			output = output + current_item;
+	int Q5EJ = numInList(Q4YF);
+	for (count = 0x00; count < Q5EJ; count++) {
+		string Q5ZE = Q4YF[count];
+		if (count == (Q5EJ - 0x01)) {
+			Q4Y5 = Q4Y5 + Q5ZE;
 		}
-		if (count == (item_count - 0x02)) {
-			output = output + current_item + " and ";
+		if (count == (Q5EJ - 0x02)) {
+			Q4Y5 = Q4Y5 + Q5ZE + " and ";
 		}
-		if (count < (item_count - 0x02)) {
-			output = output + current_item + ", ";
+		if (count < (Q5EJ - 0x02)) {
+			Q4Y5 = Q4Y5 + Q5ZE + ", ";
 		}
 	}
 	return();
@@ -60,7 +60,7 @@ trigger targetobj {
 	int Q48L = getObjType(usedon);
 	string name;
 	name = getName(usedon);
-	int given_item;
+	int Q4Q1;
 	int count;
 	list Q4Q7;
 	list Q5RT;
@@ -68,10 +68,10 @@ trigger targetobj {
 	list Q4HM;
 	string Q4YK;
 	string Q5UH;
-	string bark_message;
-	string output;
-	string current_item;
-	given_item = getResourcesOnObj(usedon, 0x01, Q5RT);
+	string Q496;
+	string Q4Y5;
+	string Q5ZE;
+	Q4Q1 = getResourcesOnObj(usedon, 0x01, Q5RT);
 	removeSpecificItem(Q5RT, "spookiness");
 	int Q5EP = numInList(Q5RT);
 	for (count = 0x00; count < Q5EP; count++) {
@@ -80,9 +80,9 @@ trigger targetobj {
 		setItem(Q5RT, Q5UH, count);
 	}
 	toUpper(name, 0x00, 0x01);
-	output = name + " lives in ";
-	append_list_as_natural_sentence(output, Q5RT);
-	given_item = getResourcesOnObj(usedon, 0x00, Q4Q7);
+	Q4Y5 = name + " lives in ";
+	append_list_as_natural_sentence(Q4Y5, Q5RT);
+	Q4Q1 = getResourcesOnObj(usedon, 0x00, Q4Q7);
 	removeSpecificItem(Q4Q7, "spookiness");
 	removeSpecificItem(Q4Q7, "jungle");
 	int Q5EK = numInList(Q4Q7);
@@ -91,10 +91,10 @@ trigger targetobj {
 		Q5UH = getResourceName(Q4YK, 0x00);
 		setItem(Q4Q7, Q5UH, count);
 	}
-	output = output + " and eats ";
-	append_list_as_natural_sentence(output, Q4Q7);
-	output = output + ".  ";
-	given_item = getResourcesOnObj(usedon, 0x03, Q5KP);
+	Q4Y5 = Q4Y5 + " and eats ";
+	append_list_as_natural_sentence(Q4Y5, Q4Q7);
+	Q4Y5 = Q4Y5 + ".  ";
+	Q4Q1 = getResourcesOnObj(usedon, 0x03, Q5KP);
 	removeSpecificItem(Q5KP, "carnivoremeat");
 	removeSpecificItem(Q5KP, "meat");
 	removeSpecificItem(Q5KP, "spookiness");
@@ -119,11 +119,11 @@ trigger targetobj {
 		setItem(Q5KP, Q5UH, count);
 	}
 	if (Q5EM > 0x00) {
-		output = output + "They are sometimes used for their ";
-		append_list_as_natural_sentence(output, Q5KP);
-		output = output + ".  ";
+		Q4Y5 = Q4Y5 + "They are sometimes used for their ";
+		append_list_as_natural_sentence(Q4Y5, Q5KP);
+		Q4Y5 = Q4Y5 + ".  ";
 	}
-	given_item = getResourcesOnObj(usedon, 0x02, Q4HM);
+	Q4Q1 = getResourcesOnObj(usedon, 0x02, Q4HM);
 	int Q5EI = numInList(Q4HM);
 	for (count = 0x00; count < Q5EI; count++) {
 		Q4YK = Q4HM[count];
@@ -135,7 +135,7 @@ trigger targetobj {
 		list Q47D;
 		string Q5N3 = Q4HM[count];
 		int Q4HK;
-		given_item = getResource(Q4HK, usedon, Q5N3, 0x02, 0x01);
+		Q4Q1 = getResource(Q4HK, usedon, Q5N3, 0x02, 0x01);
 		if (Q4HK < 0x00) {
 			if (!(Q5N3 == "danger")) {
 				if (Q5N3 == "meat") {
@@ -155,31 +155,31 @@ trigger targetobj {
 	}
 	int Q5EO = numInList(Q5LT);
 	if (Q5EO > 0x00) {
-		output = output + "They are usually found near ";
-		append_list_as_natural_sentence(output, Q5LT);
+		Q4Y5 = Q4Y5 + "They are usually found near ";
+		append_list_as_natural_sentence(Q4Y5, Q5LT);
 	}
 	int Q5EH = numInList(Q47D);
 	if (Q5EH > 0x00) {
 		if (Q5EO > 0x00) {
-			output = output + " but they will tend to avoid ";
+			Q4Y5 = Q4Y5 + " but they will tend to avoid ";
 		} else {
-			output = output + "They will avoid ";
+			Q4Y5 = Q4Y5 + "They will avoid ";
 		}
-		append_list_as_natural_sentence(output, Q47D);
+		append_list_as_natural_sentence(Q4Y5, Q47D);
 	}
 	string Q4XH;
 	int Q614 = getHungerLevel(usedon);
 	if (!hasHome(usedon)) {
-		output = output + "This one has the worn-down look of a creature that lacks a lair or home to call its own. ";
+		Q4Y5 = Q4Y5 + "This one has the worn-down look of a creature that lacks a lair or home to call its own. ";
 	} else {
 		int Q4IJ = getDistanceInTiles(getHome(usedon), getLocation(usedon));
 		if (Q4IJ < 0x10) {
-			output = output + "This appears to be its home. ";
+			Q4Y5 = Q4Y5 + "This appears to be its home. ";
 		} else {
 			if (Q4IJ > 0x46) {
-				output = output + "It seems to be far from its normal home. ";
+				Q4Y5 = Q4Y5 + "It seems to be far from its normal home. ";
 			} else {
-				output = output + "Its home is probably nearby. ";
+				Q4Y5 = Q4Y5 + "Its home is probably nearby. ";
 			}
 		}
 	}
@@ -219,9 +219,9 @@ trigger targetobj {
 		break;
 	}
 	if (!hasObjListVar(usedon, "myBoss")) {
-		output = output + "It looks " + Q4XH;
+		Q4Y5 = Q4Y5 + "It looks " + Q4XH;
 	}
-	barkTo(this, this, output);
+	barkTo(this, this, Q4Y5);
 	setObjVar(usedon, "askedMyLoyalty", this);
 	shortCallback(usedon, 0x01, 0x43);
 	return(0x00);

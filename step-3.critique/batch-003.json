@@ -1,0 +1,45 @@
+[
+  {
+    "script": "cook.m",
+    "commentary": "",
+    "renames": {
+      "cook.Q4E8": { "verdict": "accept" },
+      "cook.Q4E8:Q66M": { "verdict": "accept" },
+      "cook.Q4E8:Q4QY": { "verdict": "accept" },
+      "cook.Q4E8:Q66P": { "verdict": "suggest", "suggestion": "ingredient_type", "reason": "This is specifically the type ID of the ingredient, not a generic item type; ingredient_type is more precise in context." },
+      "cook.Q4E8:Q47F": { "verdict": "accept" },
+      "cook.Q4E8:Q4TM": { "verdict": "suggest", "suggestion": "placed", "reason": "It is an int flag set to the return value of putObjContainer or teleport indicating whether placement succeeded; placed is shorter and captures the boolean intent." },
+      "cook.Q4E8:Q5CN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "creatfodbase.m",
+    "commentary": "food_types and die_roll are dead locals — both are initialized but never read; names are accurate but readers should be aware these are unused.",
+    "renames": {
+      "creatfodbase.Q4JB": { "verdict": "accept" },
+      "creatfodbase.Q4JB:Q5NC": { "verdict": "accept" },
+      "creatfodbase.Q4JB:Q4VS": { "verdict": "accept" },
+      "creatfodbase.Q4JB:Q56N": { "verdict": "accept" },
+      "creatfodbase.Q4JB:Q4Q5": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dispelbase.m",
+    "commentary": "skill_level (Q44S) is dead code — it is assigned but never read; difficulty (Q4IA) is a redundant copy of summon_difficulty, both names are accurate.",
+    "renames": {
+      "dispelbase.Q4JI": { "verdict": "accept" },
+      "dispelbase.Q4JI:Q5NC": { "verdict": "accept" },
+      "dispelbase.Q4JI:Q4VS": { "verdict": "accept" },
+      "dispelbase.Q4JI:Q47W": { "verdict": "accept" },
+      "dispelbase.Q4JI:Q44S": { "verdict": "accept" },
+      "dispelbase.Q4JI:Q4IA": { "verdict": "suggest", "suggestion": "dispel_difficulty", "reason": "Q4IA is a copy of summon_difficulty used specifically as the skill-test difficulty for dispelling; dispel_difficulty disambiguates it from the intermediate summon_difficulty variable." }
+    }
+  },
+  {
+    "script": "dragonai.m",
+    "commentary": "",
+    "renames": {
+      "dragonai.Q41F": { "verdict": "accept" }
+    }
+  }
+]

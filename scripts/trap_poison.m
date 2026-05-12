@@ -14,7 +14,7 @@ trigger message("removeTrap") {
 
 trigger message("triggerTrap") {
 	obj user = args[0x00];
-	if (get_is_locked(user, this) > 0x00) {
+	if (is_locked(user, this) > 0x00) {
 		return(0x01);
 	}
 	barkTo(this, user, "A cloud of green gas engulfs your body!");

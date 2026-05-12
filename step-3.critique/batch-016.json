@@ -1,0 +1,81 @@
+[
+  {
+    "script": "shipplank.m",
+    "commentary": "Most names are accurate; Q527 ('val') is too generic for its specific role as a boolean flag value.",
+    "renames": {
+      "shipplank.Q5S9": { "verdict": "accept" },
+      "shipplank.Q5S8": { "verdict": "accept" },
+      "shipplank.Q5S7": { "verdict": "accept" },
+      "shipplank.Q5S9:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5S9:Q5IB": { "verdict": "accept" },
+      "shipplank.Q5S9:Q4VF": { "verdict": "accept" },
+      "shipplank.Q5S9:Q50U": { "verdict": "accept" },
+      "shipplank.Q5S9:Q527": {
+        "verdict": "suggest",
+        "suggestion": "lock_value",
+        "reason": "The variable holds the literal 1 passed to setObjVar for the 'notLockable' flag; 'val' gives no indication of its purpose."
+      },
+      "shipplank.Q5S8:Q4XN": { "verdict": "accept" },
+      "shipplank.Q5S8:Q4ID": { "verdict": "accept" },
+      "shipplank.Q5S8:Q5NC": { "verdict": "accept" },
+      "shipplank.Q5S8:Q4G3": { "verdict": "accept" },
+      "shipplank.Q5S8:Q4EJ": { "verdict": "accept" },
+      "shipplank.Q5S8:Q4IA": { "verdict": "accept" },
+      "shipplank.Q5S7:Q5IP": { "verdict": "accept" },
+      "shipplank.Q5S7:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5S7:Q677": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shipstuff.m",
+    "commentary": "Q5SD's Q5SR is proposed as 'ship_size' but the engine stores it as 'myshiptype'; 'ship_type' matches the objvar and the established naming pattern.",
+    "renames": {
+      "shipstuff.Q5SP": { "verdict": "accept" },
+      "shipstuff.Q5SD": { "verdict": "accept" },
+      "shipstuff.Q5SJ": { "verdict": "accept" },
+      "shipstuff.Q5S4": { "verdict": "accept" },
+      "shipstuff.Q5SP:Q5AK": { "verdict": "accept" },
+      "shipstuff.Q5SP:Q4IE": { "verdict": "accept" },
+      "shipstuff.Q5SP:Q58B": { "verdict": "accept" },
+      "shipstuff.Q5SD:Q5SR": {
+        "verdict": "suggest",
+        "suggestion": "ship_type",
+        "reason": "The value is immediately stored as the 'myshiptype' objvar and passed to create_multi_with_collision_check as a type index, not a physical size."
+      },
+      "shipstuff.Q5SD:Q4IE": { "verdict": "accept" },
+      "shipstuff.Q5SD:Q5AS": { "verdict": "accept" },
+      "shipstuff.Q5SJ:Q62O": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5M5": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q62O": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q4ID": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q58G": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q4OI": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q4OJ": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5NC": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q44G": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q44I": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5CP": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5EE": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5EF": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q44F": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q44H": { "verdict": "accept" },
+      "shipstuff.Q5S4:Q5ND": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shiptillerman.m",
+    "commentary": "",
+    "renames": {
+      "shiptillerman.Q62Y": { "verdict": "accept" },
+      "shiptillerman.Q62Z": { "verdict": "accept" },
+      "shiptillerman.Q62Y:Q62O": { "verdict": "accept" },
+      "shiptillerman.Q62Y:Q4DW": { "verdict": "accept" },
+      "shiptillerman.Q62Y:Q5G5": { "verdict": "accept" },
+      "shiptillerman.Q62Y:Q5FV": { "verdict": "accept" },
+      "shiptillerman.Q62Z:Q4ID": { "verdict": "accept" },
+      "shiptillerman.Q62Z:Q5SG": { "verdict": "accept" },
+      "shiptillerman.Q62Z:Q4AG": { "verdict": "accept" },
+      "shiptillerman.Q62Z:Q5NC": { "verdict": "accept" }
+    }
+  }
+]

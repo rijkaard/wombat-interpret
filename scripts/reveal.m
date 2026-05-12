@@ -10,13 +10,13 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	targetLoc(user, this);
 	return(0x00);
 }
 
 trigger targetloc {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (!isInMap(place)) {
@@ -27,7 +27,7 @@ trigger targetloc {
 			return(0x00);
 		}
 		if (Q4LT(user, place, this)) {
-			Q4M3(user, place);
+			reveal_hidden_in_area(user, place);
 		} else {
 			display_spell_fizzle_effect(user);
 		}

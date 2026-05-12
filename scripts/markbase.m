@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int Q4A2(obj it) {
+function int is_rune(obj it) {
 	int objtype = getObjType(it);
 	switch(objtype) {
 	case 0x1F14
@@ -28,7 +28,7 @@ function int Q43D(obj user, obj usedon) {
 		bark(user, "I cannot see that object.");
 		return(0x00);
 	}
-	if (isMobile(usedon) || (!Q4A2(usedon))) {
+	if (isMobile(usedon) || (!is_rune(usedon))) {
 		bark(user, "I cannot mark that object.");
 		return(0x00);
 	}

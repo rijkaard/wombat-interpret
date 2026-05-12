@@ -24,7 +24,7 @@ trigger online {
 	loc Q53U = 0x0D6D, 0x0A56, 0x27;
 	obj Q5GE = getBackpack(this);
 	obj Q5FS = createGlobalNPCAt(0x05E0, Q53U, 0x05);
-	int given_item = putObjContainer(Q5FS, Q5GE);
+	int Q4Q1 = putObjContainer(Q5FS, Q5GE);
 	state = 0x01;
 	callback(this, 0x09, 0x0001046C);
 	return(0x01);
@@ -32,7 +32,7 @@ trigger online {
 
 trigger creation {
 	loc Q536 = 0x0E56, 0x0A3A, 0x00;
-	int given_item = teleport(this, Q536);
+	int Q4Q1 = teleport(this, Q536);
 	faceHere(this, 0x04);
 	state = 0x01;
 
@@ -581,7 +581,7 @@ function void Q5QY(string Q58D) {
 }
 
 function void create_dragon_slaying_notice() {
-	obj current_item_in_contents = createNoResObjectIn(0x0EB0, Q5FN);
+	obj notice_obj = createNoResObjectIn(0x0EB0, Q5FN);
 	list postText;
 	list lineTimes;
 	string hero_gender_term;
@@ -614,7 +614,7 @@ function void create_dragon_slaying_notice() {
 	appendToList(postText, "of need...");
 	appendToList(postText, "");
 	appendToList(postText, "-the citizens of Ocllo");
-	setObjVar(current_item_in_contents, "postText", postText);
+	setObjVar(notice_obj, "postText", postText);
 	return();
 }
 

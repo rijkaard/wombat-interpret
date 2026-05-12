@@ -43,7 +43,7 @@ trigger use {
 	return(0x00);
 }
 
-function int Q51T(obj Q5NV, obj user) {
+function int open_keyring(obj Q5NV, obj user) {
 	obj container = getItemAtSlot(user, 0x15);
 	if (container == NULL()) {
 		return(0x01);
@@ -51,14 +51,14 @@ function int Q51T(obj Q5NV, obj user) {
 	if (!isContainer(container)) {
 		return(0x01);
 	}
-	list Q51V;
-	getContents(Q51V, Q5NV);
-	int num = numInList(Q51V);
-	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
-		obj Q51R = Q51V[Q4EJ];
-		int Q5NC = putObjContainer(Q51R, container);
+	list keys;
+	getContents(keys, keyring);
+	int num = numInList(keys);
+	for (int i = 0x00; i < num; i++) {
+		obj key = keys[i];
+		int result = putObjContainer(key, container);
 	}
-	update_keyring_appearance(Q5NV, 0x00);
+	update_keyring_appearance(keyring, 0x00);
 	systemMessage(user, "You open the keyring.");
 	return(0x01);
 }
@@ -67,8 +67,8 @@ function int attempt_unlock_with_keys(obj Q5NV, obj user, obj usedon) {
 	list keys_in_keyring;
 	getContents(keys_in_keyring, keyring_object);
 	int num = numInList(keys_in_keyring);
-	for (int door_index = 0x00; door_index < num; door_index++) {
-		obj current_key_item = keys_in_keyring[door_index];
+	for (int key_index = 0x00; key_index < num; key_index++) {
+		obj current_key_item = keys_in_keyring[key_index];
 		if (can_unlock(current_key_item, usedon)) {
 			if (toggle_lock(current_key_item, usedon)) {
 				barkTo(usedon, user, "You lock " + getName(usedon) + ".");
@@ -87,7 +87,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (usedon == this) {
-		return(Q51T(this, user));
+		return(open_keyring(this, user));
 	}
 	return(attempt_unlock_with_keys(this, user, usedon));
 }

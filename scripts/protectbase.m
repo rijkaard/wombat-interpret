@@ -12,8 +12,8 @@ function int Q4LV(obj user, obj usedon) {
 			doMobAnimation(usedon, 0x375A, 0x09, 0x14, 0x00, 0x00);
 			sfx(there, 0x01ED, 0x00);
 			if (hasObjVar(this, "magicItemModifier")) {
-				int magic_modifier = getObjVar(this, "magicItemModifier");
-				Q4NC = 0x06 * magic_modifier;
+				int Q52W = getObjVar(this, "magicItemModifier");
+				Q4NC = 0x06 * Q52W;
 				defenseBonus = 0x07;
 			} else {
 				defenseBonus = (getSkillLevel(user, 0x19) / 0x0A);

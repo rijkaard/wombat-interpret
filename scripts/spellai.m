@@ -189,7 +189,7 @@ function int calculate_simple_difficulty_level() {
 	return(Q48D);
 }
 
-function int Q4AK() {
+function int pick_offensive_spell_level() {
 	Q453 = 0x00;
 	if (random(0x00, 0x01) == 0x01) {
 		Q63S = calculate_combat_difficulty_level();
@@ -210,7 +210,7 @@ function int Q4AK() {
 	return(Q5XJ);
 }
 
-function int Q4AI() {
+function int pick_combat_spell_level() {
 	Q453 = 0x08;
 	Q63S = calculate_combat_difficulty_level();
 	Q453 = Q453 + random(Q63S, 0x07);
@@ -221,7 +221,7 @@ function int Q4AI() {
 	return(Q5XJ);
 }
 
-function int Q4AN() {
+function int pick_neutral_spell_level() {
 	Q453 = 0x10;
 	if (Q559 < 0x0A) {
 		Q453 = 0x0F;
@@ -239,7 +239,7 @@ function int Q4AN() {
 	return(Q5XJ);
 }
 
-function int Q4AL() {
+function int pick_good_spell_level() {
 	Q453 = 0x13;
 	if (Q559 < 0x04) {
 		Q453 = 0x0F;
@@ -257,7 +257,7 @@ function int Q4AL() {
 	return(Q5XJ);
 }
 
-function int Q4AM() {
+function int pick_heal_spell_level() {
 	Q453 = 0x18;
 	Q42W = calculate_percentage_value(Q564, 0x32);
 	if (Q559 < 0x0C) {
@@ -266,7 +266,7 @@ function int Q4AM() {
 	if (Q42W < Q59M) {
 		Q453 = 0x19;
 	}
-	string Q44Z = Q453;
+	string spell_level_str = Q453;
 	return(Q453);
 }
 
@@ -388,7 +388,7 @@ function void Q5UO(obj Q5DM) {
 	Q4AY = random(0x00, 0x64);
 	if (Q4GM <= Q4AY) {
 		if (Q4Y4 < 0x00) {
-			Q4OE = Q4AK();
+			Q4OE = pick_offensive_spell_level();
 			if (Q4OE < 0x08) {
 				Q5UX = Q4OC[Q4OE * 0x03];
 				targetType = Q4OC[(Q4OE * 0x03) + 0x01];
@@ -400,7 +400,7 @@ function void Q5UO(obj Q5DM) {
 				Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
 			}
 		} else {
-			Q4OE = (Q4AI() - 0x08);
+			Q4OE = (pick_combat_spell_level() - 0x08);
 			Q5UX = Q4GL[Q4OE * 0x03];
 			targetType = Q4GL[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
@@ -408,7 +408,7 @@ function void Q5UO(obj Q5DM) {
 	}
 	if (neutral <= Q4AY) {
 		if (Q4AY < Q4GM) {
-			Q4OE = (Q4AN() - 0x10);
+			Q4OE = (pick_neutral_spell_level() - 0x10);
 			if (Q4OE == (0x00 - 0x10)) {
 				Q5UO(this);
 				return();
@@ -420,7 +420,7 @@ function void Q5UO(obj Q5DM) {
 	}
 	if (good <= Q4AY) {
 		if (Q4AY < neutral) {
-			Q4OE = (Q4AL() - 0x13);
+			Q4OE = (pick_good_spell_level() - 0x13);
 			if (Q4OE == (0x00 - 0x13)) {
 				Q5UO(this);
 				return();
@@ -432,7 +432,7 @@ function void Q5UO(obj Q5DM) {
 	}
 	if (heal <= Q4AY) {
 		if (Q4AY < good) {
-			Q4OE = (Q4AM() - 0x18);
+			Q4OE = (pick_heal_spell_level() - 0x18);
 			Q5UX = Q4VN[Q4OE * 0x03];
 			targetType = Q4VN[(Q4OE * 0x03) + 0x01];
 			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
@@ -489,8 +489,8 @@ function void Q4O9(obj Q5DM) {
 	return();
 }
 
-function int Q4UY(obj me, obj attacker) {
-	int Q5HD;
+function int on_attacked(obj me, obj attacker) {
+	int unused;
 	Q63K = Q59X - getCurHP(me);
 	Q59X = getCurHP(me);
 	schedule_random_callback(this, 0x2D, 0x06, 0x0C);
@@ -498,11 +498,11 @@ function int Q4UY(obj me, obj attacker) {
 }
 
 trigger gotattacked {
-	return(Q4UY(this, attacker));
+	return(on_attacked(this, attacker));
 }
 
 trigger washit {
-	return(Q4UY(this, attacker));
+	return(on_attacked(this, attacker));
 }
 
 function int consume_mana_if_available(obj user, int Q55B) {

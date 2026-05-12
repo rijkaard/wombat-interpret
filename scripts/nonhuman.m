@@ -62,7 +62,7 @@ function void generate_nonhuman_speech(obj this, int Q52S) {
 		if (hasObjVar(this, "nonHuman")) {
 			nonhuman_type = getObjVar(this, "nonHuman");
 		}
-		for (int board_index = 0x00; board_index < syllables_per_word; board_index++) {
+		for (int syllable_index = 0x00; syllable_index < syllables_per_word; syllable_index++) {
 			if (nonhuman_type == 0x00) {
 				current_syllable = getOrcishSyllable(random(0x00, 0x7FFF));
 			} else {
@@ -76,7 +76,7 @@ function void generate_nonhuman_speech(obj this, int Q52S) {
 					}
 				}
 			}
-			if ((board_index == 0x00) && (capitalize_next_word == 0x01)) {
+			if ((syllable_index == 0x00) && (capitalize_next_word == 0x01)) {
 				toUpper(current_syllable, 0x00, 0x01);
 			}
 			concat(word_separator, current_syllable);

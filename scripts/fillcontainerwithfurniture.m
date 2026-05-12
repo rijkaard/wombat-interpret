@@ -14,7 +14,7 @@ function int fill_container_with_items(obj Q4E2) {
 	int myObjType = getObjType(target_container);
 	list container_contents_list;
 	list area_item_types_list;
-	obj given_item;
+	obj Q4Q1;
 	loc Q4VS = getLocation(target_container);
 	int current_item_type_or_npc_id;
 	loc there;
@@ -145,12 +145,12 @@ function int fill_container_with_items(obj Q4E2) {
 			if (current_item_type_or_npc_id > 0x000186A0) {
 				current_item_type_or_npc_id = current_item_type_or_npc_id - 0x000186A0;
 				there = getLocation(target_container);
-				given_item = requestCreateNPCAt(current_item_type_or_npc_id, there, 0x32);
-				if (given_item != NULL()) {
-					current_item_type_or_npc_id = putObjContainer(given_item, target_container);
+				Q4Q1 = requestCreateNPCAt(current_item_type_or_npc_id, there, 0x32);
+				if (Q4Q1 != NULL()) {
+					current_item_type_or_npc_id = putObjContainer(Q4Q1, target_container);
 				}
 			} else {
-				given_item = requestCreateObjectIn(area_item_types_list[random_item_index], target_container);
+				Q4Q1 = requestCreateObjectIn(area_item_types_list[random_item_index], target_container);
 			}
 		}
 	}

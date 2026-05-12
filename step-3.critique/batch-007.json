@@ -1,0 +1,66 @@
+[
+  {
+    "script": "help.m",
+    "commentary": "Q4CY's proposed name omits the num==0 (done/cancelled) guard that is the primary trigger in most call sites.",
+    "renames": {
+      "help.Q42K": { "verdict": "accept" },
+      "help.Q457": { "verdict": "accept" },
+      "help.Q457:Q4XN": { "verdict": "accept" },
+      "help.Q457:Q5L3": { "verdict": "accept" },
+      "help.Q457:Q65M": { "verdict": "accept" },
+      "help.Q457:Q5LV": { "verdict": "accept" },
+      "help.Q457:Q4EA": { "verdict": "accept" },
+      "help.Q457:Q4XS": { "verdict": "accept" },
+      "help.Q4CY": { "verdict": "suggest", "suggestion": "close_if_done_or_invalid", "reason": "The function closes on num==0 (menu done/cancelled) as well as on invalid player, so 'close_if_invalid' only describes half the condition." },
+      "help.Q4CY:Q4XN": { "verdict": "accept" },
+      "help.Q4CY:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "hidesk.m",
+    "commentary": "",
+    "renames": {
+      "hidesk.Q49Y": { "verdict": "accept" },
+      "hidesk.Q49Y:Q5ES": { "verdict": "accept" },
+      "hidesk.Q49Y:Q475": { "verdict": "accept" },
+      "hidesk.Q49Y:Q473": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housedeed.m",
+    "commentary": "",
+    "renames": {
+      "housedeed.Q4WZ": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q5AO": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q4H5": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q5AB": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q5AP": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q4F8": { "verdict": "accept" },
+      "housedeed.Q4WZ:Q5NC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housestuff.m",
+    "commentary": "Q4X3's local Q5N7 is declared but never assigned or read; 'msg' is speculative.",
+    "renames": {
+      "housestuff.Q4X3": { "verdict": "accept" },
+      "housestuff.Q4X5": { "verdict": "accept" },
+      "housestuff.Q4WX": { "verdict": "accept" },
+      "housestuff.Q4X1": { "verdict": "accept" },
+      "housestuff.Q4X3:Q5AK": { "verdict": "accept" },
+      "housestuff.Q4X3:Q5N7": { "verdict": "suggest", "suggestion": "unused_str", "reason": "The variable is declared but never assigned or read; 'msg' implies it holds a message but no code evidence supports that." },
+      "housestuff.Q4X3:Q5CT": { "verdict": "accept" },
+      "housestuff.Q4X3:Q5NC": { "verdict": "accept" },
+      "housestuff.Q4X5:Q65M": { "verdict": "accept" },
+      "housestuff.Q4X5:Q59C": { "verdict": "accept" },
+      "housestuff.Q4X5:Q5AK": { "verdict": "accept" },
+      "housestuff.Q4X5:Q5AS": { "verdict": "accept" },
+      "housestuff.Q4WX:Q65M": { "verdict": "accept" },
+      "housestuff.Q4WX:Q59C": { "verdict": "accept" },
+      "housestuff.Q4X1:Q65M": { "verdict": "accept" },
+      "housestuff.Q4X1:Q63N": { "verdict": "accept" },
+      "housestuff.Q4X1:Q48Y": { "verdict": "accept" },
+      "housestuff.Q4X1:Q4XN": { "verdict": "accept" }
+    }
+  }
+]

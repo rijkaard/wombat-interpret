@@ -9,22 +9,22 @@ trigger callback(0x1E) {
 	return(0x01);
 }
 
-function void trigger_callback() {
+function void schedule_destroy() {
 	shortcallback(this, 0x01, 0x1E);
 	return();
 }
 
 trigger message("destroyVirtueShield") {
-	trigger_callback();
+	schedule_destroy();
 	return(0x01);
 }
 
 trigger creation {
-	int given_item = makeValueless(this);
+	int Q4Q1 = makeValueless(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	int given_item = makeValueless(this);
+	int Q4Q1 = makeValueless(this);
 	return(0x01);
 }

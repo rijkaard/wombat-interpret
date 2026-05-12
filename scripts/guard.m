@@ -262,10 +262,10 @@ trigger pathnotfound(0x02) {
 	return(0x00);
 }
 
-function void Q4UG(loc Q5IM, obj this) {
-	walkTo(this, Q5IM, 0x03);
-	obj Q5BR = createNoResObjectAt(0x01, Q5IM);
-	add_guard_protection(Q5BR, this);
+function void guard_location(loc Q5IM, obj this) {
+	walkTo(this, target_loc, 0x03);
+	obj placeholder = createNoResObjectAt(0x01, target_loc);
+	add_guard_protection(placeholder, this);
 	return;
 }
 
@@ -283,55 +283,55 @@ trigger pathnotfound(0x03) {
 	return(0x00);
 }
 
-function void Q5WB(loc Q5IM) {
-	int Q4QI = 0x00;
-	for (int Q4Z9 = 0x00; Q4Z9 < numInList(guardList); Q4Z9 = Q4Z9 + 0x01) {
-		obj Q5FX;
-		Q5FX = guardList[Q4Z9];
-		loc Q62H = getLocation(Q5FX);
-		if (Q62H == Q5IM) {
-			Q4QI = 0x01;
+function void remove_guard_at_location(loc Q5IM) {
+	int found = 0x00;
+	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
+		obj guarded_obj;
+		guarded_obj = guardList[i];
+		loc obj_loc = getLocation(guarded_obj);
+		if (obj_loc == target_loc) {
+			found = 0x01;
 			break;
 		}
 	}
-	if (!Q4QI) {
+	if (!found) {
 		return;
 	}
-	remove_guard_protection(Q5FX);
-	deleteObject(Q5FX);
+	remove_guard_protection(guarded_obj);
+	deleteObject(guarded_obj);
 	return;
 }
 
-function void Q66D() {
-	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
-		if (!isValid(guardList[Q4BA])) {
-			remove_guard_protection(guardList[Q4BA]);
+function void purge_invalid_guards() {
+	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
+		if (!isValid(guardList[i])) {
+			remove_guard_protection(guardList[i]);
 		}
 	}
 	return;
 }
 
-function void Q66H(obj this) {
+function void update_patrol_list(obj this) {
 	debugMessage("starting update of patrol path");
-	list Q5C6;
-	int Q45I = 0x01;
-	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
-		obj Q4UJ;
-		loc Q5VD = getLocation(Q4UJ);
-		Q4UJ = guardList[Q4BA];
-		Q45I = 0x01;
-		int Q4IL = getDistanceInTiles(getLocation(this), Q5VD);
-		if (Q4IL > myPatrolDistance) {
-			if (!isMobile(Q4UJ)) {
-				remove_guard_protection(Q4UJ);
+	list new_patrol_list;
+	int in_range = 0x01;
+	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
+		obj guarded_obj;
+		loc obj_loc = getLocation(guarded_obj);
+		guarded_obj = guardList[i];
+		in_range = 0x01;
+		int dist = getDistanceInTiles(getLocation(this), obj_loc);
+		if (dist > myPatrolDistance) {
+			if (!isMobile(guarded_obj)) {
+				remove_guard_protection(guarded_obj);
 			}
-			Q45I = 0x00;
+			in_range = 0x00;
 		}
-		if (Q45I) {
-			appendToList(Q5C6, Q4UJ);
+		if (in_range) {
+			appendToList(new_patrol_list, guarded_obj);
 		}
 	}
-	copyList(Q5HE, Q5C6);
+	copyList(Q5HE, new_patrol_list);
 	return;
 }
 
@@ -340,7 +340,7 @@ function void Q5HF(obj this) {
 	if (hasObjVar(this, "myPatrolDelay")) {
 		myPatrolDelay = getObjVar(this, "myPatrolDelay");
 	}
-	Q66H(this);
+	update_patrol_list(this);
 	if (Q68M == numInList(Q5HE)) {
 		Q68M = 0x00;
 	}
@@ -370,7 +370,7 @@ trigger callback(0x17) {
 }
 
 function int should_continue_patrol(obj Q5HY) {
-	int patrol_continue_flag = getObjVar(target_player, "continuePatrol");
+	int patrol_continue_flag = getObjVar(patrol_obj, "continuePatrol");
 	if (patrol_continue_flag == 0x01) {
 		return(0x01);
 	}
@@ -419,11 +419,11 @@ trigger callback(0x1A) {
 	return(0x00);
 }
 
-function void Q4DG(obj this) {
-	obj Q612;
+function void clear_all_guard_protections(obj this) {
+	obj guarded_obj;
 	for (int i = 0x00; i < numInList(guardList); i++) {
-		Q612 = guardList[i];
-		remove_guard_protection(Q612);
+		guarded_obj = guardList[i];
+		remove_guard_protection(guarded_obj);
 	}
 	return();
 }

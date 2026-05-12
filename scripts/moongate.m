@@ -42,7 +42,7 @@ function int Q4LC(obj it, obj Q68S) {
 		break;
 		return(0x01);
 	}
-	Q48E(Q68S);
+	reveal_and_notify(Q68S);
 	moveDir(Q4HP, getFacing(Q68S));
 	Q5Z2(Q68S, Q4HP);
 	setLastValidTerrainLoc(Q68S, Q4HP);

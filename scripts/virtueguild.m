@@ -20,7 +20,7 @@ function void removedFromSpecialGuild() {
 		message(Q5RU, "destroyVirtueShield", args);
 	}
 	setDefaultReturn(0x01);
-	detachScript(this, get_guild_type_identifier(get_guild_type()));
+	detachScript(this, get_guild_script_name(get_guild_type()));
 	return();
 }
 
@@ -42,7 +42,7 @@ trigger message("addedToSpecialGuild") {
 trigger famechanged {
 	if (getFameLevel(this) < 0x03) {
 		systemMessage(this, "You are no longer famous enough to remain in your guild.");
-		Q5MP(this);
+		resign_from_guild(this);
 	}
 	return(0x01);
 }
@@ -50,7 +50,7 @@ trigger famechanged {
 trigger murdercountchanged {
 	if (isMurderer(this)) {
 		systemMessage(this, "Murderers aren't allowed in your guild.");
-		Q5MP(this);
+		resign_from_guild(this);
 	}
 	return(0x01);
 }

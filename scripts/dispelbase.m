@@ -1,27 +1,27 @@
 inherits spelskil;
 
-function int Q4JI(obj user, obj usedon) {
-	int Q5NC = 0x00;
+function int cast_dispel(obj user, obj usedon) {
+	int success = 0x00;
 	if ((is_valid_spell_target(usedon)) && (hasScript(usedon, "destcrea"))) {
-		loc Q4VS = getLocation(user);
+		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
-		int Q47W;
-		int Q44S = getSkillLevelReal(user, 0x19);
-		faceHere(user, getDirectionInternal(Q4VS, there));
-		Q47W = 0x00;
-		Q47W = getObjVar(usedon, "summonDifficulty");
-		int Q4IA = Q47W;
-		int success = testAndLearnSkill(user, 0x19, Q4IA, 0x28);
+		int summon_difficulty;
+		int skill_level = getSkillLevelReal(user, 0x19);
+		faceHere(user, getDirectionInternal(user_loc, there));
+		summon_difficulty = 0x00;
+		summon_difficulty = getObjVar(usedon, "summonDifficulty");
+		int dispel_difficulty = summon_difficulty;
+		int success = testAndLearnSkill(user, 0x19, dispel_difficulty, 0x28);
 		if (success > 0x00) {
 			doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
 			sfx(there, 0x0201, 0x00);
 			deleteObject(usedon);
-			Q5NC = 0x01;
+			success = 0x01;
 		} else {
 			doMobAnimation(usedon, 0x3779, 0x0A, 0x14, 0x00, 0x00);
 			systemMessage(user, "The " + getName(usedon) + " resisted the attempt to dispel it!");
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

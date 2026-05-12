@@ -13,7 +13,7 @@ function int Q4LI(obj user, obj usedon, int Q5NM) {
 			} else {
 				Q4NC = (getSkillLevel(user, 0x19) / 0x0A + 0x01) * 0x02 + 0x05;
 			}
-			if (Q4CN(NULL(), usedon, 0x05)) {
+			if (check_magic_resist_no_learn(NULL(), usedon, 0x05)) {
 				Q4NC = Q4NC / 0x02;
 			}
 			doMobAnimation(usedon, 0x376A, 0x06, Q4NC, 0x00, 0x00);

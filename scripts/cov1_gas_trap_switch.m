@@ -15,7 +15,7 @@ trigger message("cov_reset") {
 }
 
 trigger message("switchChange") {
-	list unlock_list;
+	list Q5Z5;
 	loc Q5XY = 0x1531, 0x0753, 0x0D;
 	loc Q5Y0 = 0x1532, 0x0753, 0x0D;
 	loc Q5XZ = 0x1533, 0x0753, 0x0D;
@@ -44,9 +44,9 @@ trigger message("switchChange") {
 				setType(this, 0x1092);
 			}
 			if (getLocation(sender) == Q5XU) {
-				getObjectsAt(unlock_list, Q5XV);
-				for (int i = 0x00; i < numInList(unlock_list); i++) {
-					if ((hasScript(unlock_list[i], "cov1_gas_trap_switch")) && (getObjType(unlock_list[i]) != 0x1092)) {
+				getObjectsAt(Q5Z5, Q5XV);
+				for (int i = 0x00; i < numInList(Q5Z5); i++) {
+					if ((hasScript(Q5Z5[i], "cov1_gas_trap_switch")) && (getObjType(Q5Z5[i]) != 0x1092)) {
 						setType(this, 0x1092);
 					}
 				}

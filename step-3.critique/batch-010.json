@@ -1,0 +1,44 @@
+[
+  {
+    "script": "magclockbase.m",
+    "commentary": "",
+    "renames": {
+      "magclockbase.Q4A0": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magctrapbase.m",
+    "commentary": "",
+    "renames": {
+      "magctrapbase.Q4KO": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q5NC": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q4VS": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q61G": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q61H": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q61I": { "verdict": "accept" },
+      "magctrapbase.Q4KO:Q61J": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mageclue.m",
+    "commentary": "",
+    "renames": {
+      "mageclue.Q4JS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magepuzzle.m",
+    "commentary": "",
+    "renames": {
+      "magepuzzle.Q4KD": { "verdict": "accept" },
+      "magepuzzle.Q5GF": { "verdict": "accept" },
+      "magepuzzle.Q4EP": { "verdict": "accept" },
+      "magepuzzle.Q4KD:Q61T": { "verdict": "accept" },
+      "magepuzzle.Q4KD:Q45Q": { "verdict": "accept" },
+      "magepuzzle.Q4KD:Q4NE": { "verdict": "accept" },
+      "magepuzzle.Q5GF:Q61T": { "verdict": "accept" },
+      "magepuzzle.Q4EP:Q4NC": { "verdict": "accept" },
+      "magepuzzle.Q4EP:Q5XN": { "verdict": "accept" }
+    }
+  }
+]

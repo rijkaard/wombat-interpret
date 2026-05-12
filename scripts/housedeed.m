@@ -15,9 +15,9 @@ function obj Q4WU(obj Q4H5, obj user, loc place) {
 	} else {
 		Q65M = getobjvar_int(Q4H5, "myhousetype");
 	}
-	loc Q5CV = Q4X1(Q65M, place);
+	loc Q5CV = adjust_placement_loc(Q65M, place);
 	Q5NG = (0x00 - 0x07);
-	obj Q5AO = Q4X5(Q65M, Q5CV);
+	obj Q5AO = place_house(Q65M, Q5CV);
 	if (Q5AO == NULL()) {
 		string Q58D = format_placement_error_message(Q5NG, "house", "valid terrain");
 		barkTo(user, user, Q58D);
@@ -60,49 +60,49 @@ function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int b
 	}
 	if (key == NULL()) {
 		bark(user, "Ack, a key could not be created!");
-		deleteObject(deed_object);
+		deleteObject(house_object);
 		return(0x00);
 	}
 	attachScript(key, "key");
-	list unlock_list;
-	if (hasObjVar(deed_object, "myhousedoors")) {
-		getObjListVar(unlock_list, deed_object, "myhousedoors");
+	list Q5Z5;
+	if (hasObjVar(house_object, "myhousedoors")) {
+		getObjListVar(Q5Z5, house_object, "myhousedoors");
 	}
-	int contents_item_count = numInList(unlock_list);
-	for (int door_index = 0x00; door_index < contents_item_count; door_index++) {
-		house_door_object = unlock_list[door_index];
+	int door_count = numInList(Q5Z5);
+	for (int door_index = 0x00; door_index < door_count; door_index++) {
+		house_door_object = Q5Z5[door_index];
 		attach_lockable_to_key(house_door_object, key);
 	}
-	if (optional_extra_door != NULL()) {
-		attach_lockable_to_key(optional_extra_door, key);
+	if (house_sign_object != NULL()) {
+		attach_lockable_to_key(house_sign_object, key);
 	}
 	attachScript(key, "housekey");
 	return(0x01);
 }
 
-function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {
-	transferAllResources(Q5AO, Q4H5);
-	reset_multi_decay(Q5AO);
-	obj Q5AB = NULL();
-	if (hasObjVar(Q5AO, "myhousedoor")) {
-		Q5AB = getobjvar_obj(Q5AO, "myhousedoor");
+function int initialize_placed_house(obj Q5AO, obj Q4H5, obj user) {
+	transferAllResources(house, deed);
+	reset_multi_decay(house);
+	obj door = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		door = getobjvar_obj(house, "myhousedoor");
 	}
-	obj Q5AP = NULL();
-	if (hasObjVar(Q5AO, "myhousesign")) {
-		Q5AP = getobjvar_obj(Q5AO, "myhousesign");
+	obj sign = NULL();
+	if (hasObjVar(house, "myhousesign")) {
+		sign = getobjvar_obj(house, "myhousesign");
 	}
-	string Q4F8 = getName(user);
-	if (Q5AP != NULL()) {
-		setObjVar(Q5AP, "creatorId", user);
-		setObjVar(Q5AP, "creatorName", Q4F8);
+	string creator_name = getName(user);
+	if (sign != NULL()) {
+		setObjVar(sign, "creatorId", user);
+		setObjVar(sign, "creatorName", creator_name);
 	} else {
-		setObjVar(Q5AO, "creatorId", user);
-		setObjVar(Q5AO, "creatorName", Q4F8);
+		setObjVar(house, "creatorId", user);
+		setObjVar(house, "creatorName", creator_name);
 	}
-	int Q5NC = create_house_deed_key(user, Q5AO, Q5AB, Q5AP, 0x00);
-	Q5NC = create_house_deed_key(user, Q5AO, Q5AB, Q5AP, 0x01);
-	if (Q5AO != NULL()) {
-		deleteObject(Q4H5);
+	int key_result = create_house_deed_key(user, house, door, sign, 0x00);
+	key_result = create_house_deed_key(user, house, door, sign, 0x01);
+	if (house != NULL()) {
+		deleteObject(deed);
 	}
 	return(0x01);
 }
@@ -116,7 +116,7 @@ trigger targetloc {
 	}
 	obj Q5AO = Q4WU(this, user, place);
 	if (Q5AO != NULL()) {
-		int Q5ND = Q4WZ(Q5AO, this, user);
+		int Q5ND = initialize_placed_house(Q5AO, this, user);
 	}
 	return(0x01);
 }
@@ -150,7 +150,7 @@ trigger creation {
 	} else {
 		Q5AU = getobjvar_int(this, "myhousetype");
 	}
-	setObjVar(this, "mybasevalue", Q4WX(Q5AU));
+	setObjVar(this, "mybasevalue", get_house_base_value(Q5AU));
 	return(0x01);
 }
 

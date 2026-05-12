@@ -12,7 +12,7 @@ trigger use {
 		systemMessage(user, "Shops can only be set up near your house.");
 		return(0x00);
 	}
-	if (!Q4WR(house)) {
+	if (!house_can_add_vendor(house)) {
 		systemMessage(user, "This house can not support any more vendors.");
 		return(0x00);
 	}
@@ -27,7 +27,7 @@ trigger use {
 	setObjVar(vendor, "multi", house);
 	attachScript(vendor, "vendor");
 	disableBehaviors(vendor);
-	Q4WQ(house, vendor);
+	add_vendor_to_house(house, vendor);
 	deleteObject(this);
 	return(0x00);
 }

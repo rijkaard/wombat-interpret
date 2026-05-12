@@ -1,6 +1,6 @@
 inherits human_funcs;
 
-forward int Q4CE(string );
+forward int check_murder_witness(string );
 
 forward int check_nearby_scavenge_targets(obj );
 
@@ -12,11 +12,11 @@ forward int Q5LX(obj , obj , string );
 
 forward int Q5VF(obj , obj , string );
 
-forward int Q4C4(obj , obj , string );
+forward int handle_time_query(obj , obj , string );
 
-forward int Q4TP(obj , obj , string );
+forward int handle_location_query(obj , obj , string );
 
-forward int Q4M7(obj , obj , string );
+forward int handle_shop_query(obj , obj , string );
 
 trigger message("getPriceModifier") {
 	int Q60J = 0x64;
@@ -46,10 +46,10 @@ trigger speech("*") {
 	if (isDead(speaker)) {
 		return(0x01);
 	}
-	Q5B3 = Q4ZL(arg, this);
+	Q5B3 = is_direct_address(arg, this);
 	int Q4QI;
 	int i;
-	if (!Q4J8(this, speaker, arg)) {
+	if (!check_convo_eligibility(this, speaker, arg)) {
 		if (0x00) {
 			bark(this, "Failed convo facing check");
 		}
@@ -60,20 +60,20 @@ trigger speech("*") {
 		return(0x00);
 	}
 	debugMessage("Doing recognition of speaker.");
-	if (Q4M0(this, speaker)) {
+	if (is_famous_target(this, speaker)) {
 		if (0x00) {
 			debugMessage("Internal recognition keyword called.");
 		}
 		replyTo(this, speaker, "@InternalRecognition");
 		start_conversation_pause(this);
 	}
-	if (!Q4M7(this, speaker, arg)) {
+	if (!handle_shop_query(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q4TP(this, speaker, arg)) {
+	if (!handle_location_query(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q4C4(this, speaker, arg)) {
+	if (!handle_time_query(this, speaker, arg)) {
 		return(0x00);
 	}
 	if (!Q5VF(this, speaker, arg)) {
@@ -162,9 +162,9 @@ trigger creation {
 }
 
 function int check_nearby_scavenge_targets(obj this) {
-	list static_objects_list;
-	getObjectsInRange(static_objects_list, getLocation(this), 0x0A);
-	if (numInList(static_objects_list) == 0x00) {
+	list nearby_objects;
+	getObjectsInRange(nearby_objects, getLocation(this), 0x0A);
+	if (numInList(nearby_objects) == 0x00) {
 		if (0x00) {
 			debugMessage("Nothing nearby to scavenge.");
 		}
@@ -217,9 +217,9 @@ member obj Q5OI = Q61K;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string given_item = getName(Q5OI);
+		string Q4Q1 = getName(Q5OI);
 		bark(this, "I found something to scavenge...");
-		bark(this, given_item);
+		bark(this, Q4Q1);
 	}
 	loc there = getLocation(Q5OI);
 	int Q4ON = getDirectionInternal(getLocation(this), there);
@@ -245,7 +245,7 @@ trigger enterrange(0x0A) {
 	if (0x00) {
 		debugMessage("Someone is approaching.");
 	}
-	Q4M1(this, target, 0x00);
+	update_fame_memory(this, target, 0x00);
 	return(0x01);
 }
 
@@ -256,7 +256,7 @@ trigger 0x012C enterrange(0x05) {
 	if (!isFacingPerson(this, target)) {
 		return(0x01);
 	}
-	if (Q4M0(this, target)) {
+	if (is_famous_target(this, target)) {
 		if (0x00) {
 			debugMessage("Issuing greeting message.");
 			bark(this, "Hello, I recognize you.");
@@ -337,7 +337,7 @@ trigger callback(0x0C) {
 }
 
 function int Q5TJ(obj this, obj speaker, string arg) {
-	if (!Q4J8(this, speaker, arg)) {
+	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
 	list Q619;
@@ -1048,7 +1048,7 @@ function int Q5LX(obj this, obj speaker, string arg) {
 	list args;
 	int i;
 	int Q4QI;
-	if (!Q4J8(this, speaker, arg)) {
+	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
 	split(args, arg);
@@ -1091,7 +1091,7 @@ function int Q5LX(obj this, obj speaker, string arg) {
 		}
 	}
 	if (!Q4QI) {
-		Q4QI = Q4CE(arg);
+		Q4QI = check_murder_witness(arg);
 	}
 	if (Q4QI) {
 		if (0x00) {
@@ -1133,7 +1133,7 @@ function int Q5VF(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
 	int Q4QI = 0x00;
-	int given_item;
+	int Q4Q1;
 	string bar;
 	list Q4BC;
 	list Q5Z4;
@@ -1164,10 +1164,10 @@ function int Q5VF(obj this, obj speaker, string arg) {
 			bark(this, Q4QS);
 		}
 		bar = Q4QS;
-		if (getResource(given_item, this, Q4QS, 0x00, 0x02)) {
+		if (getResource(Q4Q1, this, Q4QS, 0x00, 0x02)) {
 			bar = getResourceName(Q4QS, 0x00);
 		} else {
-			if (getResource(given_item, this, Q4QS, 0x02, 0x02)) {
+			if (getResource(Q4Q1, this, Q4QS, 0x02, 0x02)) {
 				bar = getResourceName(Q4QS, 0x02);
 			}
 		}
@@ -1179,627 +1179,627 @@ function int Q5VF(obj this, obj speaker, string arg) {
 	return(0x01);
 }
 
-function int Q4C4(obj this, obj speaker, string arg) {
+function int handle_time_query(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
 	if (isInList(args, "time")) {
-		string Q613;
-		int Q60B;
-		string Q4WP;
-		int Q60I;
-		string Q57B;
-		int Q45A = 0x00;
-		Q60I = getMinute();
-		Q60B = getHour();
-		Q60I = Q60I / 0x05;
-		switch(Q60I) {
+		string time_str;
+		int hour;
+		string hour_name;
+		int minute_interval;
+		string minute_phrase;
+		int on_the_hour = 0x00;
+		minute_interval = getMinute();
+		hour = getHour();
+		minute_interval = minute_interval / 0x05;
+		switch(minute_interval) {
 		case 0x00
-			Q57B = "";
-			Q45A = 0x01;
+			minute_phrase = "";
+			on_the_hour = 0x01;
 			break;
 		case 0x01
-			Q57B = "a few minutes past";
+			minute_phrase = "a few minutes past";
 			break;
 		case 0x02
-			Q57B = "ten past";
+			minute_phrase = "ten past";
 			break;
 		case 0x03
-			Q57B = "quarter past";
+			minute_phrase = "quarter past";
 			break;
 		case 0x04
-			Q57B = "twenty minutes past";
+			minute_phrase = "twenty minutes past";
 			break;
 		case 0x05
-			Q57B = "a few minutes shy of half-past";
+			minute_phrase = "a few minutes shy of half-past";
 			break;
 		case 0x06
-			Q57B = "half-past";
+			minute_phrase = "half-past";
 			break;
 		case 0x07
-			Q57B = "just over half-past";
+			minute_phrase = "just over half-past";
 			break;
 		case 0x08
-			Q57B = "lacking twenty minutes until";
-			Q60B = Q60B + 0x01;
+			minute_phrase = "lacking twenty minutes until";
+			hour = hour + 0x01;
 			break;
 		case 0x09
-			Q57B = "quarter of";
-			Q60B = Q60B + 0x01;
+			minute_phrase = "quarter of";
+			hour = hour + 0x01;
 			break;
 		case 0x0A
-			Q57B = "ten of";
-			Q60B = Q60B + 0x01;
+			minute_phrase = "ten of";
+			hour = hour + 0x01;
 			break;
 		case 0x0B
-			Q57B = "almost";
-			Q60B = Q60B + 0x01;
-			Q45A = 0x01;
+			minute_phrase = "almost";
+			hour = hour + 0x01;
+			on_the_hour = 0x01;
 			break;
 		case 0x0C
-			Q57B = "";
-			Q45A = 0x01;
+			minute_phrase = "";
+			on_the_hour = 0x01;
 			break;
 		default
-			Q57B = "no known minutes!";
+			minute_phrase = "no known minutes!";
 			break;
 		}
-		if (Q60B > 0x17) {
-			Q60B = 0x00;
+		if (hour > 0x17) {
+			hour = 0x00;
 		}
-		switch(Q60B) {
+		switch(hour) {
 		default
-			Q4WP = "no known hour!";
+			hour_name = "no known hour!";
 			break;
 		case 0x00
-			Q4WP = "midnight";
-			Q45A = 0x00;
+			hour_name = "midnight";
+			on_the_hour = 0x00;
 			break;
 		case 0x0C
-			Q4WP = "noon";
-			Q45A = 0x00;
+			hour_name = "noon";
+			on_the_hour = 0x00;
 			break;
 		case 0x01
 		case 0x0D
-			Q4WP = "one";
+			hour_name = "one";
 			break;
 		case 0x02
 		case 0x0E
-			Q4WP = "two";
+			hour_name = "two";
 			break;
 		case 0x03
 		case 0x0F
-			Q4WP = "three";
+			hour_name = "three";
 			break;
 		case 0x04
 		case 0x10
-			Q4WP = "four";
+			hour_name = "four";
 			break;
 		case 0x05
 		case 0x11
-			Q4WP = "five";
+			hour_name = "five";
 			break;
 		case 0x06
 		case 0x12
-			Q4WP = "six";
+			hour_name = "six";
 			break;
 		case 0x07
 		case 0x13
-			Q4WP = "seven";
+			hour_name = "seven";
 			break;
 		case 0x08
 		case 0x14
-			Q4WP = "eight";
+			hour_name = "eight";
 			break;
 		case 0x09
 		case 0x15
-			Q4WP = "nine";
+			hour_name = "nine";
 			break;
 		case 0x0A
 		case 0x16
-			Q4WP = "ten";
+			hour_name = "ten";
 			break;
 		case 0x0B
 		case 0x17
-			Q4WP = "eleven";
+			hour_name = "eleven";
 			break;
 		}
-		if (Q45A) {
-			Q4WP = Q4WP + " o'clock";
+		if (on_the_hour) {
+			hour_name = hour_name + " o'clock";
 		}
-		if ((Q60B > 0x00) && (Q60B < 0x0B)) {
-			Q4WP = Q4WP + " in the morning";
+		if ((hour > 0x00) && (hour < 0x0B)) {
+			hour_name = hour_name + " in the morning";
 		}
-		if ((Q60B > 0x0C) && (Q60B < 0x15)) {
-			Q4WP = Q4WP + " in the afternoon";
+		if ((hour > 0x0C) && (hour < 0x15)) {
+			hour_name = hour_name + " in the afternoon";
 		}
-		if (Q60B > 0x14) {
-			Q4WP = Q4WP + " at night";
+		if (hour > 0x14) {
+			hour_name = hour_name + " at night";
 		}
-		Q613 = "It is " + Q57B + " " + Q4WP + ".";
-		bark(this, Q613);
+		time_str = "It is " + minute_phrase + " " + hour_name + ".";
+		bark(this, time_str);
 		start_conversation_pause(this);
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int Q4TP(obj this, obj speaker, string arg) {
+function int handle_location_query(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
-	int Q4QI = 0x00;
-	string Q618;
-	list Q5II;
-	int Q699;
+	int found = 0x00;
+	string word;
+	list tmp_list;
+	int where_idx;
 	for (int i = 0x00; i < numInList(args); i++) {
-		Q618 = args[i];
-		if (Q618 == "where") {
-			Q4QI = 0x01;
+		word = args[i];
+		if (word == "where") {
+			found = 0x01;
 			if (0x00) {
 				bark(this, "Being asked where something is.");
 			}
-			Q699 = i;
+			where_idx = i;
 		}
 	}
-	if (!Q4QI) {
+	if (!found) {
 		return(0x01);
 	}
 	;
-	string Q5QL = "nothing";
-	int Q4TS = 0x00;
-	Q4QI = 0x00;
-	int Q5J5 = 0x01;
-	for (i = Q699; i < numInList(args); i++) {
-		Q618 = args[i];
-		if (Q618 == "shrine") {
-			Q5QL = "shrine";
-			Q4TS = 0x01;
-			Q5J5 = 0x00;
-			Q4QI = 0x01;
+	string area_key = "nothing";
+	int is_landmark = 0x00;
+	found = 0x00;
+	int is_singular = 0x01;
+	for (i = where_idx; i < numInList(args); i++) {
+		word = args[i];
+		if (word == "shrine") {
+			area_key = "shrine";
+			is_landmark = 0x01;
+			is_singular = 0x00;
+			found = 0x01;
 		}
-		if (Q618 == "britain") {
-			Q5QL = "city_britain";
-			Q618 = "city of Britain";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "britain") {
+			area_key = "city_britain";
+			word = "city of Britain";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "buccaneer") {
-			Q5QL = "city_bucden";
-			Q618 = "island known as Buccaneer's Den";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "buccaneer") {
+			area_key = "city_bucden";
+			word = "island known as Buccaneer's Den";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "jhelom") {
-			Q5QL = "city_jhelom";
-			Q618 = "city of Jhelom";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "jhelom") {
+			area_key = "city_jhelom";
+			word = "city of Jhelom";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "magincia") {
-			Q5QL = "city_magincia";
-			Q618 = "city of Magincia";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "magincia") {
+			area_key = "city_magincia";
+			word = "city of Magincia";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "vesper") {
-			Q5QL = "city_vesper";
-			Q618 = "lovely city of Vesper";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "vesper") {
+			area_key = "city_vesper";
+			word = "lovely city of Vesper";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "minoc") {
-			Q5QL = "city_minoc";
-			Q618 = "rustic town of Minoc";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "minoc") {
+			area_key = "city_minoc";
+			word = "rustic town of Minoc";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "moonglow") {
-			Q5QL = "city_moonglow";
-			Q618 = "magical city of Moonglow";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "moonglow") {
+			area_key = "city_moonglow";
+			word = "magical city of Moonglow";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "nujel") {
-			Q5QL = "city_nujelm";
-			Q618 = "city of Nujel'm";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "nujel") {
+			area_key = "city_nujelm";
+			word = "city of Nujel'm";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "ocllo") {
-			Q5QL = "city_ocllo";
-			Q618 = "strange land called Ocllo";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "ocllo") {
+			area_key = "city_ocllo";
+			word = "strange land called Ocllo";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "serpent") {
-			Q5QL = "city_serphold";
-			Q618 = "fortress called Serpent's Hold";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "serpent") {
+			area_key = "city_serphold";
+			word = "fortress called Serpent's Hold";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "skara") {
-			Q5QL = "city_skara";
-			Q618 = "town of Skara Brae";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "skara") {
+			area_key = "city_skara";
+			word = "town of Skara Brae";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "trinsic") {
-			Q5QL = "city_trinsic";
-			Q618 = "walled city of Trinsic";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "trinsic") {
+			area_key = "city_trinsic";
+			word = "walled city of Trinsic";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "yew") {
-			Q5QL = "city_yew";
-			Q618 = "city of Yew";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "yew") {
+			area_key = "city_yew";
+			word = "city of Yew";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "cove") {
-			Q5QL = "city_cove";
-			Q618 = "township of Cove";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "cove") {
+			area_key = "city_cove";
+			word = "township of Cove";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "abbey") {
-			Q5QL = "abbey";
-			Q618 = "Empath Abbey";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "abbey") {
+			area_key = "abbey";
+			word = "Empath Abbey";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "alchemist") {
-			Q5QL = "alchemist";
-			Q4QI = 0x01;
+		if (word == "alchemist") {
+			area_key = "alchemist";
+			found = 0x01;
 		}
-		if (Q618 == "animal") {
-			Q5QL = "animaltrainer";
-			Q618 = "animal trainer";
-			Q4QI = 0x01;
+		if (word == "animal") {
+			area_key = "animaltrainer";
+			word = "animal trainer";
+			found = 0x01;
 		}
-		if ((Q618 == "armorer") || (Q618 == "armourer")) {
-			Q5QL = "armorer";
-			Q4QI = 0x01;
+		if ((word == "armorer") || (word == "armourer")) {
+			area_key = "armorer";
+			found = 0x01;
 		}
-		if ((Q618 == "artisans") || (Q618 == "artisan")) {
-			Q5QL = "artisansguild";
-			Q618 = "artisans guild";
-			Q4TS = 0x01;
-			if (Q618 == "artisans") {
-				Q5J5 = 0x00;
+		if ((word == "artisans") || (word == "artisan")) {
+			area_key = "artisansguild";
+			word = "artisans guild";
+			is_landmark = 0x01;
+			if (word == "artisans") {
+				is_singular = 0x00;
 			}
-			Q4QI = 0x01;
+			found = 0x01;
 		}
-		if ((Q618 == "baker") || (Q618 == "bakery")) {
-			Q5QL = "baker";
-			if (Q618 == "bakery") {
-				Q5J5 = 0x00;
+		if ((word == "baker") || (word == "bakery")) {
+			area_key = "baker";
+			if (word == "bakery") {
+				is_singular = 0x00;
 			}
-			Q4QI = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "bank") {
-			Q5QL = "bank";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "bank") {
+			area_key = "bank";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if ((Q618 == "bard") || (Q618 == "bards")) {
-			Q5QL = "bard";
-			if (Q618 == "bards") {
-				Q5J5 = 0x00;
+		if ((word == "bard") || (word == "bards")) {
+			area_key = "bard";
+			if (word == "bards") {
+				is_singular = 0x00;
 			}
-			Q4QI = 0x01;
+			found = 0x01;
 		}
-		if ((Q618 == "bath") || (Q618 == "baths")) {
-			Q5QL = "bath";
-			if (Q618 == "baths") {
-				Q5J5 = 0x00;
+		if ((word == "bath") || (word == "baths")) {
+			area_key = "bath";
+			if (word == "baths") {
+				is_singular = 0x00;
 			}
-			Q4QI = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "beekeeper") {
-			Q5QL = "beekeeper";
-			Q4QI = 0x01;
+		if (word == "beekeeper") {
+			area_key = "beekeeper";
+			found = 0x01;
 		}
-		if ((Q618 == "smith") || (Q618 == "blacksmith")) {
-			Q5QL = "blacksmith";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if ((word == "smith") || (word == "blacksmith")) {
+			area_key = "blacksmith";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "blackthorn") {
-			Q5QL = "blackthornkeep";
-			Q618 == "Blackthorn's keep";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "blackthorn") {
+			area_key = "blackthornkeep";
+			word == "Blackthorn's keep";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if ((Q618 == "bowyer") || (Q618 == "fletcher")) {
-			Q5QL = "bowyer";
-			Q4QI = 0x01;
+		if ((word == "bowyer") || (word == "fletcher")) {
+			area_key = "bowyer";
+			found = 0x01;
 		}
-		if (Q618 == "butcher") {
-			Q5QL = "butcher";
-			Q4QI = 0x01;
+		if (word == "butcher") {
+			area_key = "butcher";
+			found = 0x01;
 		}
-		if (Q618 == "carpenter") {
-			Q5QL = "carpenter";
-			Q4QI = 0x01;
+		if (word == "carpenter") {
+			area_key = "carpenter";
+			found = 0x01;
 		}
-		if (Q618 == "casino") {
-			Q5QL = "casino";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "casino") {
+			area_key = "casino";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "cemetery") {
-			Q5QL = "cemetery";
-			Q5J5 = 0x00;
-			Q4QI = 0x01;
+		if (word == "cemetery") {
+			area_key = "cemetery";
+			is_singular = 0x00;
+			found = 0x01;
 		}
-		if (Q618 == "clothier") {
-			Q5QL = "clothier";
-			Q4QI = 0x01;
+		if (word == "clothier") {
+			area_key = "clothier";
+			found = 0x01;
 		}
-		if (Q618 == "cobbler") {
-			Q5QL = "cobbler";
-			Q4QI = 0x01;
+		if (word == "cobbler") {
+			area_key = "cobbler";
+			found = 0x01;
 		}
-		if (Q618 == "court") {
-			Q5QL = "court";
-			Q4QI = 0x01;
-			Q4TS = 0x01;
+		if (word == "court") {
+			area_key = "court";
+			found = 0x01;
+			is_landmark = 0x01;
 		}
-		if (Q618 == "customs") {
-			Q5QL == "customs";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "customs") {
+			area_key == "customs";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if ((Q618 == "docks") || (Q618 == "dock")) {
-			Q5QL = "docks";
-			Q4QI = 0x01;
-			if (Q618 == "docks") {
-				Q5J5 = 0x00;
+		if ((word == "docks") || (word == "dock")) {
+			area_key = "docks";
+			found = 0x01;
+			if (word == "docks") {
+				is_singular = 0x00;
 			}
-			Q4TS = 0x01;
+			is_landmark = 0x01;
 		}
-		if ((Q618 == "duel") || (Q618 == "pit")) {
-			Q5QL = "duelpit";
-			Q618 == "dueling pit";
-			Q4QI = 0x01;
+		if ((word == "duel") || (word == "pit")) {
+			area_key = "duelpit";
+			word == "dueling pit";
+			found = 0x01;
 		}
-		if (Q618 == "farm") {
-			Q5QL = "farm";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "farm") {
+			area_key = "farm";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "fish") {
-			Q5QL = "fishery";
-			Q4QI = 0x01;
+		if (word == "fish") {
+			area_key = "fishery";
+			found = 0x01;
 		}
-		if (Q618 == "glassblower") {
-			Q5QL = "glassblower";
-			Q4QI = 0x01;
+		if (word == "glassblower") {
+			area_key = "glassblower";
+			found = 0x01;
 		}
-		if ((Q618 == "gypsy") || (Q618 == "gypsies")) {
-			Q5QL = "gypsy";
-			if (Q618 == "gypsies") {
-				Q5J5 = 0x00;
+		if ((word == "gypsy") || (word == "gypsies")) {
+			area_key = "gypsy";
+			if (word == "gypsies") {
+				is_singular = 0x00;
 			}
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "healer") {
-			Q5QL = "healer";
-			Q4QI = 0x01;
+		if (word == "healer") {
+			area_key = "healer";
+			found = 0x01;
 		}
-		if (Q618 == "herbalist") {
-			Q5QL = "herbalist";
-			Q4QI = 0x01;
+		if (word == "herbalist") {
+			area_key = "herbalist";
+			found = 0x01;
 		}
-		if ((Q618 == "inn") || (Q618 == "hostel")) {
-			Q5QL = "inn";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if ((word == "inn") || (word == "hostel")) {
+			area_key = "inn";
+			is_landmark = 0x01;
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "jail") {
-			Q5QL = "jail";
-			Q4QI = 0x01;
+		if (word == "jail") {
+			area_key = "jail";
+			found = 0x01;
 		}
-		if (Q618 == "jeweler") {
-			Q5QL = "jeweler";
-			Q4QI = 0x01;
+		if (word == "jeweler") {
+			area_key = "jeweler";
+			found = 0x01;
 		}
-		if (Q618 == "castle") {
-			Q5QL = "lbcastle";
-			Q4TS = 0x01;
-			Q5J5 = 0x00;
-			Q4QI = 0x01;
+		if (word == "castle") {
+			area_key = "lbcastle";
+			is_landmark = 0x01;
+			is_singular = 0x00;
+			found = 0x01;
 		}
-		if (Q618 == "library") {
-			Q5QL = "library";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "library") {
+			area_key = "library";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "lighthouse") {
-			Q5QL = "lighthouse";
-			Q4TS = 0x01;
-			Q5J5 = 0x00;
-			Q4QI = 0x01;
+		if (word == "lighthouse") {
+			area_key = "lighthouse";
+			is_landmark = 0x01;
+			is_singular = 0x00;
+			found = 0x01;
 		}
-		if ((Q618 == "magic") || (Q618 == "mage")) {
-			Q5QL = "magic";
-			Q4QI = 0x01;
-			Q618 = "mage";
+		if ((word == "magic") || (word == "mage")) {
+			area_key = "magic";
+			found = 0x01;
+			word = "mage";
 		}
-		if (Q618 == "merchant") {
-			Q5QL = "merchant";
-			Q4QI = 0x01;
+		if (word == "merchant") {
+			area_key = "merchant";
+			found = 0x01;
 		}
-		if (Q618 == "mill") {
-			Q5QL = "mill";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "mill") {
+			area_key = "mill";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "observatory") {
-			Q5QL = "observatory";
-			Q5J5 = 0x00;
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "observatory") {
+			area_key = "observatory";
+			is_singular = 0x00;
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "painter") {
-			Q5QL = "painter";
-			Q4QI = 0x01;
+		if (word == "painter") {
+			area_key = "painter";
+			found = 0x01;
 		}
-		if (Q618 == "paladin") {
-			Q5QL = "paladin";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "paladin") {
+			area_key = "paladin";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "provisioner") {
-			Q5QL = "provisioner";
-			Q4QI = 0x01;
+		if (word == "provisioner") {
+			area_key = "provisioner";
+			found = 0x01;
 		}
-		if (Q618 == "shipwright") {
-			Q5QL = "shipwright";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "shipwright") {
+			area_key = "shipwright";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if ((Q618 == "stable") || (Q618 == "stables")) {
-			Q5QL = "stable";
-			if (Q618 == "stables") {
-				Q5J5 = 0x00;
+		if ((word == "stable") || (word == "stables")) {
+			area_key = "stable";
+			if (word == "stables") {
+				is_singular = 0x00;
 			}
-			Q4QI = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "tanner") {
-			Q5QL = "tanner";
-			Q4QI = 0x01;
+		if (word == "tanner") {
+			area_key = "tanner";
+			found = 0x01;
 		}
-		if ((Q618 == "tavern") || ((Q618 == "pub") || (Q618 == "bar"))) {
-			Q5QL = "tavern";
-			Q4QI = 0x01;
+		if ((word == "tavern") || ((word == "pub") || (word == "bar"))) {
+			area_key = "tavern";
+			found = 0x01;
 		}
-		if (Q618 == "temple") {
-			Q5QL = "temple";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "temple") {
+			area_key = "temple";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "theater") {
-			Q5QL = "theater";
-			Q4QI = 0x01;
-			Q5J5 = 0x00;
+		if (word == "theater") {
+			area_key = "theater";
+			found = 0x01;
+			is_singular = 0x00;
 		}
-		if (Q618 == "tinker") {
-			Q5QL = "tinker";
-			Q4QI = 0x01;
+		if (word == "tinker") {
+			area_key = "tinker";
+			found = 0x01;
 		}
-		if ((Q618 == "vet") || (Q618 == "veterinarian")) {
-			Q5QL = "vet";
-			Q4QI = 0x01;
+		if ((word == "vet") || (word == "veterinarian")) {
+			area_key = "vet";
+			found = 0x01;
 		}
-		if ((Q618 == "weapons") || (Q618 == "weaponeer")) {
-			Q5QL = "weaponry";
-			Q4QI = 0x01;
-			if (Q618 == "weapons") {
-				Q5J5 = 0x00;
+		if ((word == "weapons") || (word == "weaponeer")) {
+			area_key = "weaponry";
+			found = 0x01;
+			if (word == "weapons") {
+				is_singular = 0x00;
 			}
 		}
-		if (Q618 == "trainer") {
-			Q5QL = "weapontrainer";
-			Q4QI = 0x01;
+		if (word == "trainer") {
+			area_key = "weapontrainer";
+			found = 0x01;
 		}
-		if (Q618 == "woodworker") {
-			Q5QL = "woodworker";
-			Q4TS = 0x01;
-			Q4QI = 0x01;
+		if (word == "woodworker") {
+			area_key = "woodworker";
+			is_landmark = 0x01;
+			found = 0x01;
 		}
-		if (Q618 == "guild") {
-			string Q5QO;
-			string Q4QT;
-			Q4TS = 0x01;
-			for (int Q518 = 0x00; Q518 < numInList(args); Q518++) {
-				Q5QO = args[Q518];
-				if (Q5QO == "bard") {
-					Q4QT = "bardic guild";
-					Q5QL = "bardguild";
-					Q4QI = 0x01;
+		if (word == "guild") {
+			string first_word;
+			string guild_name;
+			is_landmark = 0x01;
+			for (int j = 0x00; j < numInList(args); j++) {
+				first_word = args[j];
+				if (first_word == "bard") {
+					guild_name = "bardic guild";
+					area_key = "bardguild";
+					found = 0x01;
 				}
-				if ((Q5QO == "fighter") || (Q5QO == "warrior")) {
-					Q4QT = "warrior's guild";
-					Q5QL = "fighterguild";
-					Q4QI = 0x01;
+				if ((first_word == "fighter") || (first_word == "warrior")) {
+					guild_name = "warrior's guild";
+					area_key = "fighterguild";
+					found = 0x01;
 				}
-				if (Q5QO == "healer") {
-					Q4QT = "healer's guild";
-					Q5QL = "healer";
-					Q4QI = 0x01;
+				if (first_word == "healer") {
+					guild_name = "healer's guild";
+					area_key = "healer";
+					found = 0x01;
 				}
-				if (Q5QO == "merchant") {
-					Q4QT = "merchant's guild";
-					Q5QL = "merchantguild";
-					Q4QI = 0x01;
+				if (first_word == "merchant") {
+					guild_name = "merchant's guild";
+					area_key = "merchantguild";
+					found = 0x01;
 				}
-				if (Q5QO == "miner") {
-					Q4QT = "miner's guild";
-					Q5QL = "minerguild";
-					Q4QI = 0x01;
+				if (first_word == "miner") {
+					guild_name = "miner's guild";
+					area_key = "minerguild";
+					found = 0x01;
 				}
-				if (Q5QO == "ranger") {
-					Q4QT = "ranger's guild";
-					Q5QL = "rangerguild";
-					Q4QI = 0x01;
+				if (first_word == "ranger") {
+					guild_name = "ranger's guild";
+					area_key = "rangerguild";
+					found = 0x01;
 				}
-				if (Q5QO == "tailor") {
-					Q4QT = "tailor's guild";
-					Q5QL = "tailorguild";
-					Q4QI = 0x01;
+				if (first_word == "tailor") {
+					guild_name = "tailor's guild";
+					area_key = "tailorguild";
+					found = 0x01;
 				}
-				if (Q5QO == "tinker") {
-					Q4QT = "tinker's guild";
-					Q5QL = "tinkerguild";
-					Q4QI = 0x01;
+				if (first_word == "tinker") {
+					guild_name = "tinker's guild";
+					area_key = "tinkerguild";
+					found = 0x01;
 				}
 			}
 		}
 	}
-	if (!Q4QI) {
+	if (!found) {
 		if (0x00) {
 			bark(this, "Asked direction to nowhere I recognize.");
 		}
 		return(0x01);
 	}
-	string Q601;
-	loc Q5ZU;
-	loc Q4VS = getLocation(this);
-	Q4QI = findClosestArea(Q601, Q5ZU, Q5QL, Q4VS, Q4TS);
-	if (Q601 == "") {
-		if (Q4QT == "") {
-			if (Q5J5 == 0x00) {
-				Q601 = Q618 + "s";
+	string area_name;
+	loc area_loc;
+	loc my_loc = getLocation(this);
+	found = findClosestArea(area_name, area_loc, area_key, my_loc, is_landmark);
+	if (area_name == "") {
+		if (guild_name == "") {
+			if (is_singular == 0x00) {
+				area_name = word + "s";
 			} else {
-				Q601 = Q618;
+				area_name = word;
 			}
 		} else {
-			Q601 = Q4QT;
+			area_name = guild_name;
 		}
 	}
-	split(args, Q601);
-	Q5QO = args[0x00];
-	if (Q5QO == "the") {
-		Q618 = "";
+	split(args, area_name);
+	first_word = args[0x00];
+	if (first_word == "the") {
+		word = "";
 	} else {
-		Q618 = "the ";
+		word = "the ";
 	}
-	string Q5N7 = "Thou seekest " + Q618 + Q601 + "?";
-	bark(this, Q5N7);
+	string response = "Thou seekest " + word + area_name + "?";
+	bark(this, response);
 	start_conversation_pause(this);
-	if (!Q4QI) {
+	if (!found) {
 		bark(this, "I know not where to find that.");
 		return(0x00);
 	}
-	string Q602 = getDirection(Q4VS, Q5ZU);
-	string Q603 = getDistance(Q4VS, Q5ZU);
-	Q5N7 = "'Tis " + Q603 + " " + Q602 + " from here.";
-	if (Q603 == "right here") {
-		Q5N7 = "But 'tis " + Q603 + "! Look thee " + Q602 + ".";
+	string direction = getDirection(my_loc, area_loc);
+	string distance = getDistance(my_loc, area_loc);
+	response = "'Tis " + distance + " " + direction + " from here.";
+	if (distance == "right here") {
+		response = "But 'tis " + distance + "! Look thee " + direction + ".";
 	}
-	bark(this, Q5N7);
+	bark(this, response);
 	return(0x00);
 }
 
@@ -1817,14 +1817,14 @@ trigger convofunc("GetNeed") {
 	list Q4Q6;
 	list Q4HN;
 	list Q5XL;
-	int given_item;
-	given_item = getResourcesOnObj(this, 0x00, Q4Q6);
-	if (given_item) {
+	int Q4Q1;
+	Q4Q1 = getResourcesOnObj(this, 0x00, Q4Q6);
+	if (Q4Q1) {
 		copyList(Q4Q6, Q5XL);
 	}
-	given_item = getResourcesOnObj(this, 0x02, Q4HN);
+	Q4Q1 = getResourcesOnObj(this, 0x02, Q4HN);
 	string Q60N;
-	if (given_item) {
+	if (Q4Q1) {
 		if (numInList(Q5XL) > 0x00) {
 			for (int i = 0x00; i < numInList(Q4HN); i++) {
 				Q60N = Q4HN[i];
@@ -1840,7 +1840,7 @@ trigger convofunc("GetNeed") {
 	Q60R = (random(0x01, numInList(Q5XL)));
 	Q60R--;
 	Q60N = Q5XL[Q60R];
-	int bar = getResource(given_item, this, Q60N, 0x00, 0x00);
+	int bar = getResource(Q4Q1, this, Q60N, 0x00, 0x00);
 	if (bar) {
 		Q60N = getResourceName(Q60N, 0x00);
 	} else {
@@ -1877,67 +1877,67 @@ trigger convofunc("getHint") {
 	return(0x00);
 }
 
-function int Q4M7(obj this, obj speaker, string arg) {
+function int handle_shop_query(obj this, obj speaker, string arg) {
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc Q4VS = getLocation(this);
+	loc my_loc = getLocation(this);
 	loc there = getLocation(speaker);
-	if (getDistanceInTiles(Q4VS, there) > 0x03) {
+	if (getDistanceInTiles(my_loc, there) > 0x03) {
 		return(0x01);
 	}
-	list Q51Z;
-	list Q5N8;
-	list Q619;
-	string Q618;
-	string Q51Y;
-	string Q60W;
-	int Q4LG;
+	list buy_keywords;
+	list tmp_list;
+	list words;
+	string word;
+	string keyword;
+	string tmp_str;
+	int tmp_int;
 	int i;
-	int Q518;
-	int Q4QI;
-	Q4QI = 0x00;
-	Q51Z = "buy", "trade", "commerce", "merchant", "shop", "purchase", "business", "open", "shopkeeper", "trader", "tradesman", "shopkeep";
-	split(Q619, arg);
-	for (i = 0x00; i < numInList(Q619); i++) {
-		for (Q518 = 0x00; Q518 < numInList(Q51Z); Q518++) {
-			Q51Y = Q51Z[Q518];
-			Q618 = Q619[i];
-			if (Q618 == Q51Y) {
-				Q4QI == 0x01;
+	int j;
+	int found;
+	found = 0x00;
+	buy_keywords = "buy", "trade", "commerce", "merchant", "shop", "purchase", "business", "open", "shopkeeper", "trader", "tradesman", "shopkeep";
+	split(words, arg);
+	for (i = 0x00; i < numInList(words); i++) {
+		for (j = 0x00; j < numInList(buy_keywords); j++) {
+			keyword = buy_keywords[j];
+			word = words[i];
+			if (word == keyword) {
+				found == 0x01;
 			}
 		}
 	}
-	if (!Q4QI) {
+	if (!found) {
 		return(0x01);
 	}
-	Q4QI = 0x00;
+	found = 0x00;
 	if (hasObjVar(this, "myJobLocation")) {
 		loc myJobLocation = getObjVar(this, "myJobLocation");
 		if (hasObjVar(this, "myHomeShop")) {
 			string myHomeShop = getObjVar(this, "myHomeShop");
 			scoreToSpace(myHomeShop);
-			list Q5GR;
-			split(Q5GR, myHomeShop);
-			myHomeShop = Q5GR[0x00];
+			list home_shop_words;
+			split(home_shop_words, myHomeShop);
+			myHomeShop = home_shop_words[0x00];
 			if (0x00) {
 				bark(this, myHomeShop);
 			}
-			string Q4GC = "";
-			list Q4FM;
-			if (getSmallestArea(Q4GC, getLocation(this))) {
-				scoreToSpace(Q4GC);
-				split(Q4FM, Q4GC);
-				Q4GC = Q4FM[0x00];
+			string current_area = "";
+			list current_area_words;
+			if (getSmallestArea(current_area, getLocation(this))) {
+				scoreToSpace(current_area);
+				split(current_area_words, current_area);
+				current_area = current_area_words[0x00];
 				if (0x00) {
-					bark(this, Q4GC);
+					bark(this, current_area);
 				}
 			}
-			if (Q4GC == myHomeShop) {
-				Q4QI = 0x01;
+			if (current_area == myHomeShop) {
+				found = 0x01;
 			}
 		}
-		if (!Q4QI) {
+		if (!found) {
 			bark(this, "I am sorry, I do not have my wares here with me. Mayhap if thou didst catch me in my shop.");
 			start_conversation_pause(this);
 			return(0x00);
@@ -1948,14 +1948,14 @@ function int Q4M7(obj this, obj speaker, string arg) {
 		return(0x00);
 	}
 	int guildMember = 0xFF;
-	int Q5SW = 0xFE;
+	int my_guild = 0xFE;
 	if (hasObjVar(this, "guildMember")) {
-		Q5SW = getObjVar(this, "guildMember");
+		my_guild = getObjVar(this, "guildMember");
 	}
 	if (hasObjVar(speaker, "guildMember")) {
 		guildMember = getObjVar(speaker, "guildMember");
 	}
-	if (Q5SW == guildMember) {
+	if (my_guild == guildMember) {
 		bark(this, "As thou'rt of my same guild, I shall discount my wares to thee.");
 		start_conversation_pause(this);
 	}
@@ -1991,41 +1991,41 @@ trigger sawdeath {
 	return(0x00);
 }
 
-function int Q4CE(string Q46R) {
+function int check_murder_witness(string Q46R) {
 	int i;
-	list Q59E;
-	int Q4QM = 0x00;
+	list witness_list;
+	int match_found = 0x00;
 	if (!hasObjVar(this, "myMurderWitnessList")) {
 		debugMessage("No murder list.");
 		return(0x00);
 	}
-	getObjListVar(Q59E, this, "myMurderWitnessList");
-	list Q61X;
-	string Q5ZM;
-	for (i = 0x00; i < numInList(Q59E); i++) {
-		copyList(Q61X, Q59E[i]);
-		if (Q46R == getName(Q61X[0x00])) {
-			Q5ZM = getName(Q61X[0x00]) + " is a bloody murderer! I saw " + getHimHer(Q61X[0x00]) + " kill " + getName(Q61X[0x01]) + " with my own eyes!";
-			Q4QM = 0x01;
+	getObjListVar(witness_list, this, "myMurderWitnessList");
+	list entry;
+	string gossip_msg;
+	for (i = 0x00; i < numInList(witness_list); i++) {
+		copyList(entry, witness_list[i]);
+		if (name == getName(entry[0x00])) {
+			gossip_msg = getName(entry[0x00]) + " is a bloody murderer! I saw " + getHimHer(entry[0x00]) + " kill " + getName(entry[0x01]) + " with my own eyes!";
+			match_found = 0x01;
 			break;
 		}
-		if (Q46R == getName(Q61X[0x01])) {
-			Q5ZM = getName(Q61X[0x01]) + " was brutally slain by " + getName(Q61X[0x00]) + "!" + " I saw it with my own eyes!";
-			Q4QM = 0x01;
+		if (name == getName(entry[0x01])) {
+			gossip_msg = getName(entry[0x01]) + " was brutally slain by " + getName(entry[0x00]) + "!" + " I saw it with my own eyes!";
+			match_found = 0x01;
 			break;
 		}
 	}
-	if (Q4QM) {
+	if (match_found) {
 		start_conversation_pause(this);
-		obj Q611 = Q61X[0x00];
-		string Q58D = getHeShe(Q611) + " is " + getDirection(getLocation(this), getLocation(Q611)) + ".";
-		bark(this, Q58D);
-		if (getDirection(getLocation(this), getLocation(Q611)) != "right here") {
-			Q58D = "It is " + getDistance(getLocation(this), getLocation(Q611)) + " from here.";
-			if (getDistance(getLocation(this), getLocation(Q611)) == "right here") {
-				Q58D = "Just turn around and look.";
+		obj murderer = entry[0x00];
+		string direction_msg = getHeShe(murderer) + " is " + getDirection(getLocation(this), getLocation(murderer)) + ".";
+		bark(this, direction_msg);
+		if (getDirection(getLocation(this), getLocation(murderer)) != "right here") {
+			direction_msg = "It is " + getDistance(getLocation(this), getLocation(murderer)) + " from here.";
+			if (getDistance(getLocation(this), getLocation(murderer)) == "right here") {
+				direction_msg = "Just turn around and look.";
 			}
-			bark(this, Q58D);
+			bark(this, direction_msg);
 			return(0x01);
 		}
 	}
@@ -2104,10 +2104,10 @@ trigger give {
 		}
 	}
 	list Q50W;
-	int gold_amount;
+	int Q45Y;
 	int i;
 	int Q518;
-	int given_item;
+	int Q4Q1;
 	int Q4QI;
 	list Q68E;
 	list Q68F;
@@ -2181,16 +2181,16 @@ trigger give {
 					intRet(0x01);
 					return(0x01);
 				} else {
-					given_item = putObjContainer(givenobj, this);
-					if (!given_item) {
-						given_item = teleport(givenobj, getLocation(this));
+					Q4Q1 = putObjContainer(givenobj, this);
+					if (!Q4Q1) {
+						Q4Q1 = teleport(givenobj, getLocation(this));
 						bark(this, "Oops, I dropped it.");
 					}
 				}
 			} else {
-				given_item = putObjContainer(givenobj, this);
-				if (!given_item) {
-					given_item = teleport(givenobj, getLocation(this));
+				Q4Q1 = putObjContainer(givenobj, this);
+				if (!Q4Q1) {
+					Q4Q1 = teleport(givenobj, getLocation(this));
 					bark(this, "Oops, I dropped it.");
 				}
 			}
@@ -2208,10 +2208,10 @@ trigger give {
 			for (i = 0x00; i < numInList(Q4XZ); i++) {
 				Q4CW = Q4XZ[i];
 				if (getResourcesOnObj(Q4CW, 0x03, Q67C)) {
-					gold_amount = 0x00;
-					given_item = getResource(gold_amount, Q4CW, "magic", 0x03, 0x02);
-					if (gold_amount > Q4W3) {
-						Q4W3 = gold_amount;
+					Q45Y = 0x00;
+					Q4Q1 = getResource(Q45Y, Q4CW, "magic", 0x03, 0x02);
+					if (Q45Y > Q4W3) {
+						Q4W3 = Q45Y;
 						Q4W2 = Q4CW;
 					}
 				}
@@ -2224,10 +2224,10 @@ trigger give {
 				for (Q518 = 0x00; Q518 < numInList(Q4XZ); Q518++) {
 					Q4CW = Q4XZ[Q518];
 					if (getResourcesOnObj(Q4CW, 0x03, Q67C)) {
-						gold_amount = 0x00;
-						given_item = getResource(gold_amount, Q4CW, "magic", 0x03, 0x02);
-						if (gold_amount > Q4W3) {
-							Q4W3 = gold_amount;
+						Q45Y = 0x00;
+						Q4Q1 = getResource(Q45Y, Q4CW, "magic", 0x03, 0x02);
+						if (Q45Y > Q4W3) {
+							Q4W3 = Q45Y;
 							Q4W2 = Q4CW;
 						}
 					}
@@ -2265,7 +2265,7 @@ trigger give {
 			} else {
 				removeNotoriety(giver, 0x05);
 			}
-			Q4M1(this, giver, 0x32);
+			update_fame_memory(this, giver, 0x32);
 			if (hasObjVar(this, "myBoss")) {
 				list Q59Q;
 				getObjListVar(Q59Q, this, "myBoss");
@@ -2322,6 +2322,6 @@ trigger convofunc("GetItem") {
 }
 
 trigger gotattacked {
-	Q4M1(this, attacker, 0x4B);
+	update_fame_memory(this, attacker, 0x4B);
 	return(0x01);
 }

@@ -14,7 +14,7 @@ trigger callback(0x61) {
 		if ((item != NULL())) {
 			if (isWeapon(item)) {
 				if (!canWield(this, item)) {
-					int given_item = putObjContainer(item, getBackpack(this));
+					int Q4Q1 = putObjContainer(item, getBackpack(this));
 					Q64J = 0x01;
 				}
 			}

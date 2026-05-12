@@ -29,14 +29,14 @@ trigger leaverange(0x03) {
 }
 
 function void apply_range_changes(obj this) {
-	int range_change_result;
+	int result;
 	if (hasObjVar(this, "act")) {
 		int act = getobjvar_int(this, "act");
-		range_change_result = changeRange(this, 0x00, 0x03, act);
+		result = changeRange(this, 0x00, 0x03, act);
 	}
 	if (hasObjVar(this, "deact")) {
 		int deact = getobjvar_int(this, "deact");
-		range_change_result = changeRange(this, 0x01, 0x03, deact);
+		result = changeRange(this, 0x01, 0x03, deact);
 	}
 	return;
 }

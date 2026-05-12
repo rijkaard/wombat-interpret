@@ -5,15 +5,15 @@ function int Q4MF(obj user) {
 	int Q4NC;
 	loc Q4VS = getLocation(user);
 	list Q4F6 = 0x029E, 0x028C, 0x028D, 0x028E, 0x028F, 0x0290, 0x0291, 0x0292, 0x0293, 0x0294, 0x0295, 0x0296, 0x0297, 0x0298, 0x0299, 0x029B, 0x029C, 0x029D;
-	loc there = Q5I9(user);
+	loc there = find_summon_location(user);
 	if (!isInMap(there)) {
 		display_spell_fizzle_effect(user);
 		systemMessage(user, "There is no room to summon that here.");
 	} else {
 		faceHere(user, getDirectionInternal(Q4VS, there));
 		if (hasObjVar(this, "magicItemModifier")) {
-			int magic_modifier = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * magic_modifier;
+			int Q52W = getObjVar(this, "magicItemModifier");
+			Q4NC = 0x06 * Q52W;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
 				Q4NC = 0x14;

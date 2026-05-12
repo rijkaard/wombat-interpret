@@ -54,24 +54,24 @@ trigger enterrange(0x00) {
 			break;
 		}
 	}
-	int given_item;
+	int Q4Q1;
 	if (hasObjVar(this, "setInt")) {
-		given_item = setRealStat(target, 0x02, getObjVar(this, "setInt"));
+		Q4Q1 = setRealStat(target, 0x02, getObjVar(this, "setInt"));
 	}
 	if (hasObjVar(this, "setIntMod")) {
-		given_item = setStatMod(target, 0x02, getObjVar(this, "setIntMod"));
+		Q4Q1 = setStatMod(target, 0x02, getObjVar(this, "setIntMod"));
 	}
 	if (hasObjVar(this, "setStr")) {
-		given_item = setRealStat(target, 0x00, getObjVar(this, "setStr"));
+		Q4Q1 = setRealStat(target, 0x00, getObjVar(this, "setStr"));
 	}
 	if (hasObjVar(this, "setStrMod")) {
-		given_item = setStatMod(target, 0x00, getObjVar(this, "setStrMod"));
+		Q4Q1 = setStatMod(target, 0x00, getObjVar(this, "setStrMod"));
 	}
 	if (hasObjVar(this, "setDex")) {
-		given_item = setRealStat(target, 0x01, getObjVar(this, "setDex"));
+		Q4Q1 = setRealStat(target, 0x01, getObjVar(this, "setDex"));
 	}
 	if (hasObjVar(this, "setDexMod")) {
-		given_item = setStatMod(target, 0x01, getObjVar(this, "setDexMod"));
+		Q4Q1 = setStatMod(target, 0x01, getObjVar(this, "setDexMod"));
 	}
 	if (hasObjVar(this, "setCurHP")) {
 		setCurHP(target, getObjVar(this, "setCurHP"));

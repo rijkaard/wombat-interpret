@@ -1,8 +1,8 @@
-function void Q4M8(obj usedon) {
+function void on_use(obj usedon) {
 	return;
 }
 
 trigger use {
-	Q4M8(this);
+	on_use(this);
 	return(0x01);
 }

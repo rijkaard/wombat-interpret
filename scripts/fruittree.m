@@ -23,9 +23,9 @@ trigger creation {
 }
 
 trigger callback(0x40) {
-	int given_item;
+	int Q4Q1;
 	int Q4R1;
-	given_item = getResource(Q4R1, this, "fruit", 0x03, 0x02);
+	Q4Q1 = getResource(Q4R1, this, "fruit", 0x03, 0x02);
 	if (Q4R1 > 0x01) {
 		loc Q61U = getLocation(this);
 		int Q62A = getObjType(this);
@@ -166,7 +166,7 @@ trigger use {
 		return(0x00);
 	}
 	int Q4R1;
-	int given_item = getResource(Q4R1, Q551, "fruit", 0x03, 0x02);
+	int Q4Q1 = getResource(Q4R1, Q551, "fruit", 0x03, 0x02);
 	if (Q4R1 > 0x01) {
 		obj Q47F = getBackpack(user);
 		obj Q4EY = createNoResObjectIn(fruit, Q47F);

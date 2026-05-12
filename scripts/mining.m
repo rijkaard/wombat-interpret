@@ -33,7 +33,7 @@ trigger targetloc {
 	return(0x00);
 }
 
-function void Q579(obj user) {
+function void begin_mining(obj user) {
 	if (getItemAtSlot(user, 0x19) != NULL()) {
 		systemMessage(user, "You can't mine while riding.");
 		return();
@@ -50,7 +50,7 @@ function void Q579(obj user) {
 function void Q4S7(obj user, loc place) {
 	obj Q4D6 = getChunkEgg(place);
 	int Q56Z = 0x00;
-	int given_item = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
+	int Q4Q1 = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
 	if (Q56Z <= 0x00) {
 		systemMessage(user, "There is no metal here to mine.");
 		return();
@@ -59,7 +59,7 @@ function void Q4S7(obj user, loc place) {
 	setObjVar(this, "mineLoc", place);
 	removeCallback(this, 0x72);
 	removeCallback(this, 0x73);
-	Q579(user);
+	begin_mining(user);
 	return();
 }
 
@@ -78,7 +78,7 @@ trigger callback(0x72) {
 	obj user = getObjVar(this, "user");
 	obj Q4D6 = getChunkEgg(getObjVar(this, "mineLoc"));
 	int Q56Z = 0x00;
-	int given_item = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
+	int Q4Q1 = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
 	removeObjVar(this, "user");
 	removeObjVar(this, "mineLoc");
 	if (Q56Z <= 0x00) {
@@ -108,7 +108,7 @@ trigger callback(0x72) {
 	obj Q47G = getBackpack(user);
 	if (canHold(Q47G, ore)) {
 		systemMessage(user, "You dig some ore and put it in your backpack.");
-		given_item = putObjContainer(ore, Q47G);
+		Q4Q1 = putObjContainer(ore, Q47G);
 	} else {
 		systemMessage(user, "You dig some ore and put it at your feet.");
 	}

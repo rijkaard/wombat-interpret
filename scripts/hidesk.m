@@ -12,13 +12,13 @@ trigger callback(0x4D) {
 }
 
 trigger callback(0x54) {
-	Q661(this);
+	reveal(this);
 	return(0x00);
 }
 
 trigger callback(0x94) {
 	if (getLocation(this) != where) {
-		remove_invisibility_and_hide_script(this, 0x00);
+		remove_invis_and_hidesk(this, 0x00);
 	} else {
 		callback(this, 0x01, 0x94);
 	}
@@ -28,24 +28,24 @@ trigger callback(0x94) {
 function int can_observe_any_target(list them, obj it) {
 	int num = numInList(them);
 	for (int i = 0x00; i < num; i++) {
-		obj target_in_list = them[i];
-		if (canSeeObj(it, target_in_list)) {
+		obj candidate = them[i];
+		if (canSeeObj(it, candidate)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q49Y(obj it) {
-	int Q5ES = getNumTargets(it) + getNumAttackers(it);
-	list Q475;
-	list Q473;
-	getTargets(Q475, it);
-	getAttackers(Q473, it);
-	if (can_observe_any_target(Q475, it)) {
+function int can_hide(obj it) {
+	int combat_count = getNumTargets(it) + getNumAttackers(it);
+	list targets;
+	list attackers;
+	getTargets(targets, it);
+	getAttackers(attackers, it);
+	if (can_observe_any_target(targets, it)) {
 		return(0x00);
 	}
-	if (can_observe_any_target(Q473, it)) {
+	if (can_observe_any_target(attackers, it)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -53,7 +53,7 @@ function int Q49Y(obj it) {
 
 trigger message("useSkill") {
 	callback(this, 0x0A, 0x4D);
-	if (!Q49Y(this)) {
+	if (!can_hide(this)) {
 		barkToHued(this, this, 0x22, "You can't seem to hide right now.");
 		return(0x00);
 	}
@@ -78,6 +78,6 @@ trigger message("useSkill") {
 }
 
 trigger message("uninvis") {
-	remove_invisibility_and_hide_script(this, 0x00);
+	remove_invis_and_hidesk(this, 0x00);
 	return(0x01);
 }

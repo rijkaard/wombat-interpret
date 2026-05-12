@@ -1,0 +1,22 @@
+{
+  "multistuff.Q58J": "bark_decay_status",
+  "multistuff.Q58J:Q68S": "looker",
+  "multistuff.Q58J:Q68D": "type_name",
+  "multistuff.Q58J:Q5XK": "condition_str",
+  "multistuff.Q58J:Q4H3": "decay_max",
+  "multistuff.Q58J:Q5CQ": "msg",
+  "multistuff.Q4WQ": "add_vendor_to_house",
+  "multistuff.Q4WQ:Q5AV": "vendors",
+  "multistuff.Q4WR": "house_can_add_vendor",
+  "multistuff.Q4WR:Q5AV": "vendors",
+  "multistuff.Q4WY": "get_house_vendors",
+  "multistuff.Q4WY:Q5AV": "vendors",
+  "multistuff.Q4X2": "remove_vendor_from_house",
+  "multistuff.Q4X2:Q5AV": "vendors",
+  "multistuff.Q58I": "set_guildstone",
+  "multistuff.Q58I:Q5WA": "guildstone",
+  "multistuff.Q58M": "get_guildstone",
+  "multistuff.Q58M:Q5WA": "guildstone",
+  "multistuff.Q4ST": "get_ship_type",
+  "multistuff.Q4ST:Q4H5": "deed"
+}

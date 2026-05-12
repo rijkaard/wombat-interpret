@@ -37,7 +37,7 @@ trigger speech("*") {
 	int Q68Z = 0x00;
 	int balance = 0x02;
 	int Q5GG = 0x03;
-	obj transferred_gold_item;
+	obj Q606;
 	string Q58D;
 	obj Q5ZW;
 	if (speaker == this) {
@@ -109,8 +109,8 @@ trigger give {
 	string Q58D;
 	string Q5ZP;
 	int Q4QI = 0x00;
-	int gold_amount = 0x00;
-	Q4QI = getResource(gold_amount, givenobj, "gold", 0x03, 0x02);
+	int Q45Y = 0x00;
+	Q4QI = getResource(Q45Y, givenobj, "gold", 0x03, 0x02);
 	if (!Q4QI) {
 		bark(this, "This is not gold!");
 		return(0x00);
@@ -121,9 +121,9 @@ trigger give {
 		return(0x00);
 	}
 	int Q47K = amtGoldInBank(giver);
-	Q4QI = depositIntoBank(giver, givenobj, gold_amount);
+	Q4QI = depositIntoBank(giver, givenobj, Q45Y);
 	if (Q4QI == (0x00 - 0x01)) {
-		Q5ZP = gold_amount;
+		Q5ZP = Q45Y;
 		Q58D = "Thou hast deposited " + Q5ZP + " gold.");
 		bark(this, Q58D);
 		return(0x00);

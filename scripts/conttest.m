@@ -1,8 +1,8 @@
 function int create_objects_in_container(obj Q4E2, int Q65M) {
 	int num = 0x00;
-	obj crystal_obj;
+	obj created_obj;
 	for (; num < item_type_id; num++) {
-		crystal_obj = createGlobalObjectIn(item_type_id, target_container);
+		created_obj = createGlobalObjectIn(item_type_id, target_container);
 	}
 	return(0x01);
 }

@@ -30,10 +30,10 @@ function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4
 	int dest_max_capacity;
 	int overflow_remainder;
 	int final_destination_amount;
-	int given_item;
-	given_item = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
-	given_item = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
-	given_item = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
+	int Q4Q1;
+	Q4Q1 = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
 	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
 		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
 		final_destination_amount = dest_max_capacity;
@@ -48,60 +48,60 @@ function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4
 	return();
 }
 
-function void Q5J8(int north, int east, int south, int west) {
-	loc Q5C0 = getLocation(this);
-	loc Q5FZ;
+function void update_facing_type(int north, int east, int south, int west) {
+	loc cur_loc = getLocation(this);
+	loc ref_loc;
 	if (hasObjVar(this, "LOCATION")) {
-		Q5FZ = getObjVar(this, "LOCATION");
+		ref_loc = getObjVar(this, "LOCATION");
 	} else {
-		Q5FZ = Q5C0;
+		ref_loc = cur_loc;
 	}
-	int Q5G3 = getX(Q5FZ);
-	int Q5G4 = getY(Q5FZ);
-	int Q5CE = getX(Q5C0);
-	int Q5CF = getY(Q5C0);
-	int Q4HC = Q5G3 - Q5CE;
-	int Q4HD = Q5G4 - Q5CF;
-	int Q44V;
-	int Q44W;
-	int Q5BG = 0x00 - 0x01;
-	if (Q4HC < 0x00) {
-		Q44V = Q4HC * Q5BG;
+	int ref_x = getX(ref_loc);
+	int ref_y = getY(ref_loc);
+	int cur_x = getX(cur_loc);
+	int cur_y = getY(cur_loc);
+	int dx = ref_x - cur_x;
+	int dy = ref_y - cur_y;
+	int abs_dx;
+	int abs_dy;
+	int neg_one = 0x00 - 0x01;
+	if (dx < 0x00) {
+		abs_dx = dx * neg_one;
 	} else {
-		Q44V = Q4HC;
+		abs_dx = dx;
 	}
-	if (Q4HD < 0x00) {
-		Q44W = Q4HD * Q5BG;
+	if (dy < 0x00) {
+		abs_dy = dy * neg_one;
 	} else {
-		Q44W = Q4HD;
+		abs_dy = dy;
 	}
-	if (Q44V == Q44W) {
-		if ((Q44V == 0x00) && (Q44W == 0x00)) {
+	if (abs_dx == abs_dy) {
+		if ((abs_dx == 0x00) && (abs_dy == 0x00)) {
 			return();
 		}
-		int Q5L6 = random(0x00, 0x01);
-		if (Q5L6) {
-			if (Q4HC > 0x00) {
+		int rand_tie = random(0x00, 0x01);
+		if (rand_tie) {
+			if (dx > 0x00) {
 				change_object_type_and_script(this, west);
 			} else {
 				change_object_type_and_script(this, east);
 			}
 		} else {
-			if (Q4HD > 0x00) {
+			if (dy > 0x00) {
 				change_object_type_and_script(this, north);
 			} else {
 				change_object_type_and_script(this, south);
 			}
 		}
 	} else {
-		if (Q44V > Q44W) {
-			if (Q4HC > 0x00) {
+		if (abs_dx > abs_dy) {
+			if (dx > 0x00) {
 				change_object_type_and_script(this, west);
 			} else {
 				change_object_type_and_script(this, east);
 			}
 		} else {
-			if (Q4HD > 0x00) {
+			if (dy > 0x00) {
 				change_object_type_and_script(this, north);
 			} else {
 				change_object_type_and_script(this, south);

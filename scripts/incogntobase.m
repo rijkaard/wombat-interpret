@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int is_player_human_type(obj it) {
+function int is_human_mobile(obj it) {
 	if (isMobile(it)) {
 		int item_type_id = getObjType(it);
 		if ((item_type_id == 0x0190) || (item_type_id == 0x0191)) {
@@ -14,7 +14,7 @@ function int Q49Z(obj usedon) {
 	if (!is_valid_spell_target(usedon)) {
 		return(0x00);
 	}
-	if (!is_player_human_type(usedon)) {
+	if (!is_human_mobile(usedon)) {
 		return(0x00);
 	}
 	if (hasScript(usedon, "remincognito")) {

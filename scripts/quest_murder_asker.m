@@ -38,7 +38,7 @@ trigger give {
 		bark(this, Q58D);
 		return(0x00);
 	}
-	Q4MC(this, giver, 0x00);
+	complete_quest_and_reward(this, giver, 0x00);
 	removeObjVar(this, "questMurderVictim");
 	removeObjVar(this, "questMurderReason");
 	deleteObject(givenobj);

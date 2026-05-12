@@ -1,6 +1,6 @@
 trigger use {
 	list Q4PV = 0x07C9, 0x07CA, 0x07CB, 0x07CC;
-	list unlock_list;
+	list Q5Z5;
 	loc Q4OM;
 	int Q5VV = 0x1498;
 	int Q5VW = 0x029B;
@@ -20,10 +20,10 @@ trigger use {
 			for (int i = Q5VV; i < (Q4NW + 0x01); i++) {
 				Q4OM = i, Q5ZA, Q5W1;
 				Q5IJ = 0x01;
-				clearList(unlock_list);
-				getObjectsAt(unlock_list, Q4OM);
-				for (int Q518 = 0x00; Q518 < numInList(unlock_list); Q518++) {
-					Q5Z8 = getObjType(unlock_list[Q518]);
+				clearList(Q5Z5);
+				getObjectsAt(Q5Z5, Q4OM);
+				for (int Q518 = 0x00; Q518 < numInList(Q5Z5); Q518++) {
+					Q5Z8 = getObjType(Q5Z5[Q518]);
 					if ((Q5Z8 == 0x07C9) || (Q5Z8 == 0x07CA) || (Q5Z8 == 0x07CB) || (Q5Z8 == 0x07CC)) {
 						Q5IJ = 0x00;
 					}

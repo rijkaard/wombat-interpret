@@ -1,7 +1,7 @@
 inherits drink;
 
 trigger creation {
-	int given_item;
+	int Q4Q1;
 	int Q462;
 	int Q62A = getObjType(this);
 	switch(Q62A) {
@@ -159,7 +159,7 @@ trigger creation {
 		break;
 	default
 		setObjVar(this, "emptyVersion", Q62A);
-		given_item = getResource(Q462, this, "water", 0x03, 0x02);
+		Q4Q1 = getResource(Q462, this, "water", 0x03, 0x02);
 		returnResourcesToBank(this, Q462, "water");
 		return(0x00);
 		break;

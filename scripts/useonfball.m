@@ -8,7 +8,7 @@ trigger creation {
 
 trigger callback(0x2F) {
 	int Q54U;
-	int given_item = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
 	int charges = Q54U / 0x09;
 	setObjVar(this, "charges", charges);
 	return(0x00);
@@ -25,15 +25,15 @@ trigger targetobj {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	if (!Q49W(this, user, usedon, 0x00)) {
+	if (!validate_spell_use(this, user, usedon, 0x00)) {
 		return(0x00);
 	}
 	if (hasScript(usedon, "reflctor")) {
 		doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-		Q4JZ(usedon, user, 0x01);
+		apply_fireball(usedon, user, 0x01);
 		detachScript(usedon, "reflctor");
 	} else {
-		Q4JZ(user, usedon, 0x00);
+		apply_fireball(user, usedon, 0x00);
 	}
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);

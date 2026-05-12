@@ -9,10 +9,10 @@ trigger equip {
 			return(0x01);
 		}
 	} else {
-		if (Q4SN(equippedon) >= 0x05) {
+		if (get_original_notoriety_level(equippedon) >= 0x05) {
 			return(0x01);
 		}
 	}
-	trigger_callback();
+	schedule_destroy();
 	return(0x00);
 }

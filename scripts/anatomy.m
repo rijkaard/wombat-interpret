@@ -20,7 +20,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	string bark_message;
+	string Q496;
 	if (!isMobile(usedon)) {
 		barkTo(usedon, user, "Only living things have anatomies!");
 		return(0x00);
@@ -43,10 +43,10 @@ trigger targetobj {
 	Q5WF = random(Q5WF - skill, Q5WF + skill);
 	Q4HY = random(Q4HY - skill, Q4HY + skill);
 	if (!skillTest(user, 0x01)) {
-		bark_message = "You can not quite get a sense of ");
-		concat(bark_message, getHisHer(usedon));
-		concat(bark_message, " physical characteristics.");
-		barkTo(usedon, user, bark_message);
+		Q496 = "You can not quite get a sense of ");
+		concat(Q496, getHisHer(usedon));
+		concat(Q496, " physical characteristics.");
+		barkTo(usedon, user, Q496);
 		return(0x00);
 	}
 	handleWatchingSkill(user, 0x01);
@@ -114,15 +114,15 @@ trigger targetobj {
 	if (Q5WF > 0x09) {
 		Q5XC = "superhumanly strong";
 	}
-	bark_message = getHeShe(usedon);
+	Q496 = getHeShe(usedon);
 	if (Q4HY != 0x08) {
-		concat(bark_message, " looks ");
+		concat(Q496, " looks ");
 	}
-	concat(bark_message, Q4I0);
-	concat(bark_message, " and ");
-	concat(bark_message, Q5XC);
-	concat(bark_message, ".");
-	toUpper(bark_message, 0x00, 0x01);
-	barkTo(usedon, user, bark_message);
+	concat(Q496, Q4I0);
+	concat(Q496, " and ");
+	concat(Q496, Q5XC);
+	concat(Q496, ".");
+	toUpper(Q496, 0x00, 0x01);
+	barkTo(usedon, user, Q496);
 	return(0x00);
 }

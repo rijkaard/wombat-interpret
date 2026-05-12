@@ -2,11 +2,11 @@ inherits itemmanip;
 
 forward void extinguish_light_source();
 
-forward void Q63J(obj user);
+forward void toggle_light(obj user);
 
 function int activate_light_source() {
-	int current_container_type = getObjType(this);
-	switch(current_container_type) {
+	int item_type = getObjType(this);
+	switch(item_type) {
 	case 0x0A28
 	case 0x0F64
 	case 0x0F6B
@@ -51,11 +51,11 @@ function int activate_light_source() {
 }
 
 function int light_torch_or_candle(obj user) {
-	int current_container_type = getObjType(this);
+	int item_type = getObjType(this);
 	if (hasObjVar(this, "fuel")) {
 		int fuel = getObjVar(this, "fuel");
 	}
-	switch(current_container_type) {
+	switch(item_type) {
 	case 0x0A26
 		setObjVar(this, "burning", 0x01);
 		setType(this, 0x0B1A);
@@ -156,7 +156,7 @@ function int light_torch_or_candle(obj user) {
 		if (fuel > 0x00) {
 			setObjVar(this, "burning", 0x01);
 			callback(this, 0x1E, 0x39);
-			setType(this, current_container_type - 0x03);
+			setType(this, item_type - 0x03);
 		} else {
 			systemMessage(user, "The lantern is out of fuel.");
 		}
@@ -170,11 +170,11 @@ function int light_torch_or_candle(obj user) {
 }
 
 function int blow_out_light_source(obj user) {
-	int current_container_type = getObjType(this);
+	int item_type = getObjType(this);
 	if (hasObjVar(this, "fuel")) {
 		int fuel = getObjVar(this, "fuel");
 	}
-	switch(current_container_type) {
+	switch(item_type) {
 	case 0x0B1A
 		setObjVar(this, "burning", 0x00);
 		setType(this, 0x0A26);
@@ -215,7 +215,7 @@ function int blow_out_light_source(obj user) {
 	case 0x0A1A
 	case 0x0A22
 		setObjVar(this, "burning", 0x00);
-		setType(this, current_container_type + 0x03);
+		setType(this, item_type + 0x03);
 		break;
 	default
 		return(0x00);
@@ -225,16 +225,16 @@ function int blow_out_light_source(obj user) {
 	return(0x01);
 }
 
-function void Q63J(obj user) {
+function void toggle_light(obj user) {
 	if (!light_torch_or_candle(user)) {
-		int Q527 = blow_out_light_source(user);
+		int result = blow_out_light_source(user);
 	}
 	return();
 }
 
 function void extinguish_light_source() {
-	int current_container_type = getObjType(this);
-	switch(current_container_type) {
+	int item_type = getObjType(this);
+	switch(item_type) {
 	case 0x0A0F
 	case 0x0A28
 	case 0x0A12
@@ -260,7 +260,7 @@ trigger creation {
 }
 
 trigger use {
-	Q63J(user);
+	toggle_light(user);
 	return(0x01);
 }
 
@@ -280,7 +280,7 @@ trigger callback(0x39) {
 
 trigger wasdropped {
 	int Q62A = getObjType(this);
-	int given_item;
+	int Q4Q1;
 	obj container;
 	int burning = getObjVar(this, "burning");
 	if (burning == 0x01) {
@@ -295,7 +295,7 @@ trigger wasdropped {
 			if (Q4O2 == this) {
 				return(0x01);
 			}
-			Q63J(dropper);
+			toggle_light(dropper);
 		}
 	}
 	return(0x01);
@@ -315,6 +315,6 @@ trigger message("douse") {
 
 trigger message("toggle") {
 	obj Q68S = args[0x00];
-	Q63J(Q68S);
+	toggle_light(Q68S);
 	return(0x00);
 }

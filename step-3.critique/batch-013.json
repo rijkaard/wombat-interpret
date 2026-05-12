@@ -1,0 +1,41 @@
+[
+  {
+    "script": "mastercrier.m",
+    "commentary": "",
+    "renames": {
+      "mastercrier.Q55I": { "verdict": "accept" },
+      "mastercrier.Q55I:Q56W": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "masterguildstone.m",
+    "commentary": "",
+    "renames": {
+      "masterguildstone.Q66E": { "verdict": "accept" },
+      "masterguildstone.Q4II": { "verdict": "accept" },
+      "masterguildstone.Q66E:Q4B6": { "verdict": "accept" },
+      "masterguildstone.Q4II:Q4GS": { "verdict": "accept" },
+      "masterguildstone.Q4II:Q4I1": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mguntrapbase.m",
+    "commentary": "",
+    "renames": {
+      "mguntrapbase.Q4KP": { "verdict": "accept" },
+      "mguntrapbase.Q4KP:Q5NC": { "verdict": "accept" },
+      "mguntrapbase.Q4KP:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mining.m",
+    "commentary": "The proposed name focuses on the animation call but the function also validates preconditions (riding, polymorph) and schedules the mining callback chain; a name reflecting its role as the entry point for a mining attempt is more accurate.",
+    "renames": {
+      "mining.Q579": {
+        "verdict": "suggest",
+        "suggestion": "begin_mining",
+        "reason": "The function validates that the user can mine, plays the animation, and schedules the callback chain, making it the full mining-attempt entry point rather than just an animation helper."
+      }
+    }
+  }
+]

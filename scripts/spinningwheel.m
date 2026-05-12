@@ -14,7 +14,7 @@ trigger callback(0x20) {
 	int Q5GS = getObjVar(this, "ORIGINAL_TYPE");
 	obj Q5UB = getObjVar(this, "SOURCE");
 	int Q5V6 = getObjVar(this, "SPINVALUE");
-	int given_item;
+	int Q4Q1;
 	int Q4DN;
 	obj Q5BX;
 	string Q5B4;
@@ -54,7 +54,7 @@ trigger callback(0x20) {
 		break;
 	}
 	if (canHold(Q47F, Q5BX)) {
-		given_item = putObjContainer(Q5BX, Q47F);
+		Q4Q1 = putObjContainer(Q5BX, Q47F);
 		systemMessage(user, "You create" + Q5B4 + " and put " + Q4Y3 + " in your backpack.");
 	} else {
 		systemMessage(user, "You create the" + Q5B4 + " and put it at your feet.");

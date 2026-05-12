@@ -8,13 +8,13 @@ forward int can_see_player_target(obj , obj );
 
 forward void add_to_recent_memory(obj , obj );
 
-forward void Q4M1(obj , obj , int );
+forward void update_fame_memory(obj , obj , int );
 
 forward void start_conversation_pause(obj );
 
 forward int matches_target_keywords(obj , list );
 
-forward int Q4J8(obj , obj , string );
+forward int check_convo_eligibility(obj , obj , string );
 
 forward string generate_rumor_message(obj , obj );
 
@@ -22,13 +22,13 @@ forward int get_current_target_count(obj );
 
 forward int is_object_in_guard_list(obj , obj );
 
-forward int Q4ZL(string , obj );
+forward int is_direct_address(string , obj );
 
 forward int is_target_in_recent_memory(obj , obj );
 
 forward int is_target_in_fame_memory(obj , obj );
 
-forward int Q4M0(obj , obj );
+forward int is_famous_target(obj , obj );
 
 forward int check_static_objects_at_location(obj , obj );
 
@@ -81,13 +81,13 @@ function void add_to_recent_memory(obj this, obj target) {
 	return();
 }
 
-function void Q4M1(obj this, obj target, int mod) {
+function void update_fame_memory(obj this, obj target, int mod) {
 	if (!can_see_player_target(this, target)) {
 		return();
 	}
-	loc Q4VS = getLocation(this);
-	loc Q60S = getLocation(target);
-	int Q603 = getDistanceInTiles(Q4VS, Q60S);
+	loc my_loc = getLocation(this);
+	loc target_loc = getLocation(target);
+	int dist = getDistanceInTiles(my_loc, target_loc);
 	list memoryNotoriety;
 	list memoryRecent;
 	if (hasObjVar(this, "memoryNotoriety")) {
@@ -96,80 +96,80 @@ function void Q4M1(obj this, obj target, int mod) {
 	if (hasObjVar(this, "memoryRecent")) {
 		getObjListVar(memoryRecent, this, "memoryRecent");
 	}
-	int Q4OW;
+	int fame_val;
 	if (!getCompileFlag(0x01)) {
-		Q4OW = getNotoriety(target) + mod;
+		fame_val = getNotoriety(target) + mod;
 	} else {
-		Q4OW = getFame(target) + mod;
+		fame_val = getFame(target) + mod;
 	}
-	if (Q4OW < 0x00) {
-		Q4OW = 0x00 - Q4OW;
+	if (fame_val < 0x00) {
+		fame_val = 0x00 - fame_val;
 	}
-	list Q61Q;
-	list Q63D;
-	int Q45N;
-	int Q61D;
-	obj Q5ZK;
-	list Q5H1;
-	setItem(Q5H1, target, 0x00);
-	setItem(Q5H1, Q4OW, 0x01);
-	setItem(Q5H1, 0x00, 0x02);
-	obj Q5H0;
-	int Q55T = numInList(memoryNotoriety);
+	list memory_entry;
+	list forget_indices;
+	int age;
+	int entry_fame;
+	obj entry_target;
+	list new_entry;
+	setItem(new_entry, target, 0x00);
+	setItem(new_entry, fame_val, 0x01);
+	setItem(new_entry, 0x00, 0x02);
+	obj existing_target;
+	int count = numInList(memoryNotoriety);
 	if (0x00) {
 		debugMessage("Updating memory of famous folks.");
 	}
-	for (int i = 0x00; i < Q55T; i++) {
-		copyList(Q61Q, memoryNotoriety[i]);
-		Q5ZK = Q61Q[0x00];
-		Q5H0 = Q5H1[0x00];
-		if (Q5ZK == Q5H0) {
+	for (int i = 0x00; i < count; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		entry_target = memory_entry[0x00];
+		existing_target = new_entry[0x00];
+		if (entry_target == existing_target) {
 			removeItem(memoryNotoriety, i);
-			Q55T--;
+			count--;
 			if (0x00) {
 				debugMessage("Found this guy in notoriety memory, erasing.");
 			}
 			break;
 		}
 	}
-	for (i = 0x00; i < Q55T; i++) {
-		copyList(Q61Q, memoryNotoriety[i]);
-		Q45N = Q61Q[0x02];
-		Q61D = Q61Q[0x01];
-		Q5ZK = Q61Q[0x00];
-		Q45N++;
-		setItem(Q61Q, Q45N, 0x02);
-		setItem(memoryNotoriety, Q61Q, i);
-		if ((Q61D - Q45N) <= Q4OW) {
-			appendToList(Q63D, i);
+	for (i = 0x00; i < count; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		age = memory_entry[0x02];
+		entry_fame = memory_entry[0x01];
+		entry_target = memory_entry[0x00];
+		age++;
+		setItem(memory_entry, age, 0x02);
+		setItem(memoryNotoriety, memory_entry, i);
+		if ((entry_fame - age) <= fame_val) {
+			appendToList(forget_indices, i);
 			if (0x00) {
 				debugMessage("Found someone to forget.");
 			}
 		}
 	}
-	if (numInList(Q63D) != 0x00) {
-		int Q548 = 0x00;
-		int Q549 = 0x0F;
-		int Q61T;
-		for (i = 0x00; i < numInList(Q63D); i++) {
-			Q61T = Q63D[i];
-			copyList(Q61Q, memoryNotoriety[Q61T]);
-			Q45N = Q61Q[0x02];
-			Q61D = Q61Q[0x01];
-			if (Q61D < Q549) {
-				Q548 = i;
-				Q549 = Q61D;
+	if (numInList(forget_indices) != 0x00) {
+		int best_idx = 0x00;
+		int min_fame = 0x0F;
+		int forget_idx;
+		for (i = 0x00; i < numInList(forget_indices); i++) {
+			forget_idx = forget_indices[i];
+			copyList(memory_entry, memoryNotoriety[forget_idx]);
+			age = memory_entry[0x02];
+			entry_fame = memory_entry[0x01];
+			if (entry_fame < min_fame) {
+				best_idx = i;
+				min_fame = entry_fame;
 			}
 		}
-		int Q60R = Q63D[Q548];
-		removeItem(memoryNotoriety, Q60R);
+		int remove_idx = forget_indices[best_idx];
+		removeItem(memoryNotoriety, remove_idx);
 		if (0x00) {
 			debugMessage("Removing a forgettable person.");
 		}
-		appendToList(memoryNotoriety, Q5H1);
+		appendToList(memoryNotoriety, new_entry);
 	} else {
 		if (numInList(memoryNotoriety) < 0x0A) {
-			appendToList(memoryNotoriety, Q5H1);
+			appendToList(memoryNotoriety, new_entry);
 		}
 	}
 	setObjVar(this, "memoryNotoriety", memoryNotoriety);
@@ -224,45 +224,45 @@ trigger callback(0x38) {
 }
 
 function int matches_target_keywords(obj this, list args) {
-	int unused_variable = 0x00;
+	int matched = 0x00;
 	if (isInList(args, getName(this))) {
-		unused_variable = 0x01;
+		matched = 0x01;
 	}
 	if (isShopkeeper(this)) {
 		if (isInList(args, "shopkeep")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 		if (isInList(args, "shopkeeper")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 		if (isInList(args, "merchant")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 		if (isInList(args, "vendor")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 		if (isInList(args, "vender")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 	}
 	if (isGuard(this)) {
 		if (isInList(args, "guard")) {
-			unused_variable = 0x01;
+			matched = 0x01;
 		}
 	}
-	return(unused_variable);
+	return(matched);
 }
 
-function int Q4J8(obj this, obj speaker, string arg) {
-	loc Q4VS = getLocation(this);
+function int check_convo_eligibility(obj this, obj speaker, string arg) {
+	loc my_loc = getLocation(this);
 	loc there = getLocation(speaker);
-	int Q602 = getDirectionInternal(Q4VS, there);
+	int dir = getDirectionInternal(my_loc, there);
 
-member int Q5M8 = Q602;
+member int facing_dir = dir;
 	list args;
 	split(args, arg);
-	int Q4QI = 0x00;
-	int Q4KB = 0x01;
+	int eligible = 0x00;
+	int send_init = 0x01;
 	if (isDead(speaker)) {
 		return(0x00);
 	}
@@ -276,7 +276,7 @@ member int Q5M8 = Q602;
 	if (hasObjVar(this, "lastSpokeTo")) {
 		lastSpokeTo = getObjVar(this, "lastSpokeTo");
 		if (lastSpokeTo == speaker) {
-			Q4KB = 0x00;
+			send_init = 0x00;
 			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x06) {
 				faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
 			}
@@ -286,20 +286,20 @@ member int Q5M8 = Q602;
 		if (lastSpokeTo != NULL()) {
 			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x04) {
 				if (lastSpokeTo == speaker) {
-					Q4QI = 0x01;
-					Q4KB = 0x00;
+					eligible = 0x01;
+					send_init = 0x00;
 				}
 			}
 		}
 		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x02) {
-			Q4QI = 0x01;
+			eligible = 0x01;
 		}
 		if (!matches_target_keywords(this, args)) {
-			Q4QI = 0x00;
+			eligible = 0x00;
 		}
-		if (Q4QI) {
+		if (eligible) {
 			faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
-			if (Q4KB) {
+			if (send_init) {
 				replyTo(this, speaker, "@InternalConvinit");
 			}
 			start_conversation_pause(this);
@@ -312,45 +312,45 @@ member int Q5M8 = Q602;
 		if (0x00) {
 			bark(this, "We are not facing each other.");
 		}
-		string Q618;
+		string word;
 		int i;
-		Q4QI = 0x00;
+		eligible = 0x00;
 		if (isInList(args, getName(this))) {
-			Q4QI = 0x01;
+			eligible = 0x01;
 			if (0x00) {
 				debugMessage("Detected my name in a speech trigger.");
 			}
 		}
 		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x04) {
 			if (matches_target_keywords(this, args)) {
-				Q4QI = 0x01;
+				eligible = 0x01;
 			}
 		}
 		if (lastSpokeTo != NULL()) {
 			if (lastSpokeTo == speaker) {
-				Q4KB = 0x00;
-				Q4QI = 0x01;
+				send_init = 0x00;
+				eligible = 0x01;
 			}
 		}
-		if (!Q4QI) {
+		if (!eligible) {
 			return(0x00);
 		}
 		if (lastSpokeTo != NULL()) {
 			if (lastSpokeTo != speaker) {
 				if (getDistanceInTiles(getLocation(this), getLocation(lastSpokeTo)) < 0x05) {
-					int Q4ID = getDirectionInternal(getLocation(this), getLocation(lastSpokeTo));
-					faceHere(this, Q4ID);
-					string Q4OD = "Excuse me, " + getName(lastSpokeTo) + ", but " + getName(speaker) + " is calling me.";
-					bark(this, Q4OD);
-					Q4KB = 0x01;
+					int dir_to_last = getDirectionInternal(getLocation(this), getLocation(lastSpokeTo));
+					faceHere(this, dir_to_last);
+					string excuse_msg = "Excuse me, " + getName(lastSpokeTo) + ", but " + getName(speaker) + " is calling me.";
+					bark(this, excuse_msg);
+					send_init = 0x01;
 				}
 			}
 		}
 		if (0x00) {
 			debugMessage("Calling the convinit keyword.");
 		}
-		faceHere(this, Q602);
-		if (Q4KB) {
+		faceHere(this, dir);
+		if (send_init) {
 			replyTo(this, speaker, "@InternalConvinit");
 		}
 		int bow = 0x00;
@@ -365,34 +365,34 @@ member int Q5M8 = Q602;
 		}
 		if (bow) {
 			if (getSex(this) == 0x00) {
-				face_and_cast_action(this, Q602);
+				face_and_cast_action(this, dir);
 			} else {
-				face_and_animate_action(this, Q602);
+				face_and_animate_action(this, dir);
 			}
 		}
 		setObjVar(this, "lastSpokeTo", speaker);
 		start_conversation_pause(this);
 	}
-	int Q68W = 0x01;
+	int can_walk = 0x01;
 	if (hasObjVar(this, "myJobLocation")) {
 		loc myJobLocation = getObjVar(this, "myJobLocation");
 		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
-			Q68W = 0x00;
+			can_walk = 0x00;
 		}
 	}
 	if (isGuard(this)) {
-		Q68W = 0x00;
+		can_walk = 0x00;
 	}
-	Q68W = 0x00;
+	can_walk = 0x00;
 	if (isInList(args, "come")) {
-		if (Q68W) {
+		if (can_walk) {
 			walkTo(this, getLocation(speaker), 0x05);
 			callback(this, 0x2D, 0x0C);
 		}
 	} else {
-		if (getDistanceInTiles(Q4VS, there) > 0x03) {
-			if (Q68W) {
-				walkTo(this, interpose(Q4VS, there), 0x05);
+		if (getDistanceInTiles(my_loc, there) > 0x03) {
+			if (can_walk) {
+				walkTo(this, interpose(my_loc, there), 0x05);
 				if (0x00) {
 					debugMessage("Walking closer to speaker.");
 				}
@@ -425,7 +425,7 @@ function string generate_rumor_message(obj this, obj talker) {
 	int quest_stage;
 	loc location_coordinate;
 	string threat_message;
-	string bark_message;
+	string Q496;
 	list threat_message_list;
 	int has_valid_hint;
 	intelligence_factor = getIntelligence(this) / 0x0A;
@@ -454,7 +454,7 @@ function string generate_rumor_message(obj this, obj talker) {
 		} else {
 			threat_message = threat_message + target_description_refined;
 		}
-		bark_message = bark_message + " is ";
+		Q496 = Q496 + " is ";
 	} else {
 		threat_message = threat_message + location_name;
 		threat_message = threat_message + " has ";
@@ -466,13 +466,13 @@ function string generate_rumor_message(obj this, obj talker) {
 		threat_message = threat_message + " and " + getHeShe(hint_subject_object);
 	}
 	string current_target_entity;
-	int location_description_type = getLocalizedDesc(bark_message, location_coordinate, place, getLocation(this));
+	int location_description_type = getLocalizedDesc(Q496, location_coordinate, place, getLocation(this));
 	if (location_description_type > 0x00) {
 		if ((location_description_type == 0x02) || (location_description_type == 0x04)) {
 			current_target_entity = current_target_entity + " here";
 		}
 		current_target_entity = current_target_entity + " in";
-		current_target_entity = current_target_entity + bark_message;
+		current_target_entity = current_target_entity + Q496;
 		if (location_description_type == 0x03) {
 			place = location_coordinate;
 		}
@@ -482,7 +482,7 @@ function string generate_rumor_message(obj this, obj talker) {
 	string compass_direction = getDirection(Q4VS, place);
 	clearList(threat_message_list);
 	threat_message_list = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
-	bark_message = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
+	Q496 = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
 	clearList(threat_message_list);
 	threat_message_list = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
 	string directional_prompt = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
@@ -491,7 +491,7 @@ function string generate_rumor_message(obj this, obj talker) {
 		threat_message = threat_message + current_target_entity;
 		threat_message = threat_message + ",";
 	}
-	threat_message = threat_message + bark_message + directional_prompt + " " + compass_direction + "?";
+	threat_message = threat_message + Q496 + directional_prompt + " " + compass_direction + "?";
 	return(threat_message);
 }
 
@@ -507,7 +507,7 @@ function int is_object_in_guard_list(obj this, obj Q61K) {
 		getObjListVar(guard_list, this, "guardList");
 		for (int i = 0x00; i < numInList(guard_list); i++) {
 			obj guard_entry = guard_list[i];
-			if (guard_entry == item_from_corpse) {
+			if (guard_entry == obj_to_check) {
 				return(0x01);
 			}
 		}
@@ -515,7 +515,7 @@ function int is_object_in_guard_list(obj this, obj Q61K) {
 	return(0x00);
 }
 
-function int Q4ZL(string arg, obj this) {
+function int is_direct_address(string arg, obj this) {
 	list args;
 	split(args, arg);
 	if (numInList(args) < 0x02) {
@@ -533,15 +533,15 @@ function int is_target_in_recent_memory(obj this, obj target) {
 	} else {
 		return(0x00);
 	}
-	int unused_variable = 0x00;
+	int found = 0x00;
 	obj remembered_object;
 	if (isInList(memoryRecent, target)) {
-		unused_variable = 0x01;
+		found = 0x01;
 		if (0x00) {
 			debugMessage("Found target in recent memory");
 		}
 	}
-	return(unused_variable);
+	return(found);
 }
 
 function int is_target_in_fame_memory(obj this, obj target) {
@@ -567,13 +567,13 @@ function int is_target_in_fame_memory(obj this, obj target) {
 	return(0x00);
 }
 
-function int Q4M0(obj this, obj target) {
-	int Q4QI = is_target_in_recent_memory(this, target);
-	int Q4QR = is_target_in_fame_memory(this, target);
-	if (Q4QI) {
+function int is_famous_target(obj this, obj target) {
+	int in_recent = is_target_in_recent_memory(this, target);
+	int in_fame = is_target_in_fame_memory(this, target);
+	if (in_recent) {
 		return(0x00);
 	}
-	if (Q4QR) {
+	if (in_fame) {
 		return(0x01);
 	}
 	return(0x00);
@@ -581,7 +581,7 @@ function int Q4M0(obj this, obj target) {
 
 function int check_static_objects_at_location(obj this, obj Q61K) {
 	list static_objects_list;
-	getStaticObjectsAt(static_objects_list, getLocation(item_from_corpse));
+	getStaticObjectsAt(static_objects_list, getLocation(target_obj));
 	if (0x00) {
 		bark(this, "Static objects at target:");
 		string debug = numInList(static_objects_list);
@@ -591,8 +591,8 @@ function int check_static_objects_at_location(obj this, obj Q61K) {
 		if (0x00) {
 			debugMessage("Statics at chosen item.");
 			for (int object_index = 0x00; object_index < numInList(static_objects_list); object_index++) {
-				obj container_result = static_objects_list[object_index];
-				string object_name = getName(container_result);
+				obj static_obj = static_objects_list[object_index];
+				string object_name = getName(static_obj);
 				bark(this, object_name);
 			}
 		}

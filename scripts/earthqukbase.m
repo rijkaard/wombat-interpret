@@ -8,7 +8,7 @@ function void earthquake_base_handler(obj Q486) {
 	return();
 }
 
-function int Q50E(obj caster, obj victim) {
+function int is_valid_quake_target(obj caster, obj victim) {
 	if (!is_valid_harm_target(caster, victim)) {
 		return(0x00);
 	}
@@ -29,26 +29,26 @@ function int Q4JK(obj user) {
 	for (int Q61N = 0x00; Q61N < numInList(Q5KB); Q61N++) {
 		obj victim = Q5KB[Q61N];
 		if (is_valid_spell_target(victim)) {
-			if (Q50E(user, victim)) {
+			if (is_valid_quake_target(user, victim)) {
 				appendToList(Q488, victim);
 			}
 		}
 	}
 	obj Q68A;
-	int gold_amount;
+	int Q45Y;
 	int Q527;
 	for (Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
 		Q5NC = 0x01;
 		Q68A = Q488[Q61N];
-		gold_amount = getCurHP(Q68A) - (getMaxHP(Q68A) / 0x02);
+		Q45Y = getCurHP(Q68A) - (getMaxHP(Q68A) / 0x02);
 		if (isNPC(Q68A)) {
-			gold_amount = gold_amount / 0x04;
+			Q45Y = Q45Y / 0x04;
 		}
 		disableBehaviors(Q68A);
 		earthquake_base_handler(Q68A);
 		handle_pvp_crime_report(user, Q68A, 0x01, 0x00);
-		if (gold_amount > 0x00) {
-			Q527 = Q428(this, gold_amount, user, Q68A, 0x08, 0x00);
+		if (Q45Y > 0x00) {
+			Q527 = Q428(this, Q45Y, user, Q68A, 0x08, 0x00);
 			Q5NC = 0x01;
 		}
 	}

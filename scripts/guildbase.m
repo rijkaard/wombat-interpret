@@ -18,100 +18,100 @@ function int get_guild_type() {
 }
 
 function string get_guild_type_article(int Q65M) {
-	string item_adjective;
-	switch(item_type_id) {
+	string type_article;
+	switch(guild_type) {
 	case 0x02
-		item_adjective = "an order";
+		type_article = "an order";
 		break;
 	case 0x03
-		item_adjective = "a chaos";
+		type_article = "a chaos";
 		break;
 	default
-		item_adjective = "a standard";
+		type_article = "a standard";
 		break;
 	}
-	return(item_adjective);
+	return(type_article);
 }
 
 function string get_guild_type_suffix(int Q65M) {
-	string item_adjective;
-	switch(item_type_id) {
+	string type_suffix;
+	switch(guild_type) {
 	case 0x02
-		item_adjective = "(Order)";
+		type_suffix = "(Order)";
 		break;
 	case 0x03
-		item_adjective = "(Chaos)";
+		type_suffix = "(Chaos)";
 		break;
 	default
-		item_adjective = "";
+		type_suffix = "";
 		break;
 	}
-	return(item_adjective);
+	return(type_suffix);
 }
 
 function string get_guildstone_type_name(int Q65M) {
-	string find_script_name;
-	switch(item_type_id) {
+	string stone_script_name;
+	switch(guild_type) {
 	case 0x02
-		find_script_name = "orderguildstone";
+		stone_script_name = "orderguildstone";
 		break;
 	case 0x03
-		find_script_name = "chaosguildstone";
+		stone_script_name = "chaosguildstone";
 		break;
 	default
-		find_script_name = "guildstone";
+		stone_script_name = "guildstone";
 		break;
 	}
-	return(find_script_name);
+	return(stone_script_name);
 }
 
-function string get_guild_type_identifier(int Q65M) {
-	string find_script_name;
-	switch(item_type_id) {
+function string get_guild_script_name(int Q65M) {
+	string guild_script_name;
+	switch(guild_type) {
 	case 0x02
-		find_script_name = "orderguild";
+		guild_script_name = "orderguild";
 		break;
 	case 0x03
-		find_script_name = "chaosguild";
+		guild_script_name = "chaosguild";
 		break;
 	default
-		find_script_name = "";
+		guild_script_name = "";
 		break;
 	}
-	return(find_script_name);
+	return(guild_script_name);
 }
 
-function int Q56L(obj player, int Q65M) {
-	string Q5OM = get_guild_type_identifier(Q65M);
-	if (Q5OM == "") {
+function int check_guild_requirements(obj player, int Q65M) {
+	string script_name = get_guild_script_name(guild_type);
+	if (script_name == "") {
 		return(0x01);
 	}
 	list args;
-	if (hasScript(player, Q5OM)) {
+	if (hasScript(player, script_name)) {
 		message(player, "checkGuildRequirements", args);
 	} else {
-		attachScript(player, Q5OM);
+		attachScript(player, script_name);
 		message(player, "checkGuildRequirements", args);
-		detachScript(player, Q5OM);
+		detachScript(player, script_name);
 	}
-	int Q56Y = getObjVar(player, "metGuildRequirements");
+	int met_requirements = getObjVar(player, "metGuildRequirements");
 	removeObjVar(player, "metGuildRequirements");
-	return(Q56Y);
+	return(met_requirements);
 }
 
-function void Q5MP(obj player) {
+function void resign_from_guild(obj player) {
 	list args;
 	if (!hasObjVar(player, "guildstoneId")) {
 		message(player, "removedFromGuild", args);
 		return();
 	}
-	obj Q4XN = getObjVar(player, "guildstoneId");
+	obj guildstone = getObjVar(player, "guildstoneId");
 	list info = get_player_display_name(player);
-	if (Q4XN == NULL()) {
+	if (guildstone == NULL()) {
 		message(player, "removedFromGuild", args);
 		return();
 	}
-	multimessage(Q4XN, "removeFromGuild", info);
+	multimessage(guildstone, "removeFromGuild", info);
 	message(player, "removedFromGuild", args);
 	return();
 }

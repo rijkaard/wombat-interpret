@@ -46,11 +46,11 @@ trigger targetloc {
 }
 
 trigger callback(0x19) {
-	int given_item;
+	int Q4Q1;
 	if (hasObjVar(this, "thrownTo")) {
-		given_item = teleport(this, getObjVar(this, "thrownTo"));
+		Q4Q1 = teleport(this, getObjVar(this, "thrownTo"));
 	} else {
-		given_item = teleport(this, getLocation(getObjVar(this, "thrownAt")));
+		Q4Q1 = teleport(this, getLocation(getObjVar(this, "thrownAt")));
 	}
 	return(0x00);
 }

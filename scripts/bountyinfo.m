@@ -62,7 +62,7 @@ trigger destroyed {
 	return(0x01);
 }
 
-function void Q5QV(obj recipient) {
+function void send_bounty_info(obj recipient) {
 	list args = subject, bounty, Q5XI;
 	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
 	send_delayed_message(recipient, "bountyInfo", args);
@@ -135,7 +135,7 @@ trigger message("takeBounty") {
 		return(0x01);
 	}
 	bark(this, "(" + objtoint(args[0x01]) + ") is collecting this bounty for " + Q5XI);
-	Q5QV(args[0x01]);
+	send_bounty_info(args[0x01]);
 	setDefaultReturn(0x01);
 	bounty = 0x00;
 	deleteObjectNoFall(this);

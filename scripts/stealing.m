@@ -161,7 +161,7 @@ trigger oortargetobj {
 		setCriminal(this, 0x01E0);
 	} else {
 		if (!canBeFreelyAggressedBy(owner, this)) {
-			int given_item = addToObjVarListSet(this, "crimeVictimList", owner);
+			int Q4Q1 = addToObjVarListSet(this, "crimeVictimList", owner);
 		}
 	}
 	int Q64H = 0x01;

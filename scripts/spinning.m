@@ -48,11 +48,11 @@ function void setup_spinning_wheel_animation(obj user, obj Q5V7, string Q5BX, in
 		break;
 	}
 	setObjVar(active_wheel_object, "SOURCE", this);
-	setObjVar(active_wheel_object, "CREATE_THIS", script_name);
-	setObjVar(active_wheel_object, "HUE", hue_color);
+	setObjVar(active_wheel_object, "CREATE_THIS", product_name);
+	setObjVar(active_wheel_object, "HUE", hue);
 	setObjVar(active_wheel_object, "USER", user);
 	setObjVar(active_wheel_object, "ORIGINAL_TYPE", original_wheel_type);
-	setObjVar(active_wheel_object, "SPINVALUE", spin_value);
+	setObjVar(active_wheel_object, "SPINVALUE", spin_amount);
 	callback(active_wheel_object, 0x05, 0x20);
 	return();
 }
@@ -74,7 +74,7 @@ trigger targetobj {
 	int Q62A = getObjType(this);
 	int Q55M;
 	int Q5UA;
-	int given_item;
+	int Q4Q1;
 	int Q4DN;
 	Q5UA = getHue(this);
 	switch(Q66P) {
@@ -131,7 +131,7 @@ trigger targetobj {
 		return(0x00);
 		break;
 	}
-	given_item = getResource(Q4DN, this, "cloth", 0x03, 0x02);
+	Q4Q1 = getResource(Q4DN, this, "cloth", 0x03, 0x02);
 	if ((Q4DN < 0x01) && (getQuantity(this) == 0x01)) {
 		deleteObject(this);
 	}

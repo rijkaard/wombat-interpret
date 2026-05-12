@@ -15,14 +15,14 @@ function int lock_it(obj Q4XN, int start, int stop) {
 
 function int set_random_lock_level(obj Q4XN, int start, int stop) {
 	lockLevel = random(start, stop);
-	setObjVar(crystal_obj, "lockLevel", lockLevel);
+	setObjVar(lock_target, "lockLevel", lockLevel);
 	return(0x01);
 }
 
-function void Q53P(obj Q4XN) {
-	if (!hasObjVar(crystal_obj, "isLocked")) {
-		int Q53R = getObjVar(crystal_obj, "lockLevel");
-		setObjVar(crystal_obj, "isLocked", Q53R);
+function void apply_lock(obj Q4XN) {
+	if (!hasObjVar(lock_target, "isLocked")) {
+		int level = getObjVar(lock_target, "lockLevel");
+		setObjVar(lock_target, "isLocked", level);
 	}
 	return();
 }

@@ -1,0 +1,25 @@
+[
+  {
+    "script": "dsplfildbase.m",
+    "commentary": "",
+    "renames": {
+      "dsplfildbase.Q4JJ": { "verdict": "accept" },
+      "dsplfildbase.Q4JJ:Q5NC": { "verdict": "accept" },
+      "dsplfildbase.Q4JJ:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dummyuse.m",
+    "commentary": "The function is a no-op stub; the name is acceptable but could be simpler.",
+    "renames": {
+      "dummyuse.Q4M8": { "verdict": "suggest", "suggestion": "on_use", "reason": "The function is a do-nothing stub invoked directly from the use trigger, making on_use clearer about its role as a trigger handler rather than an active operation." }
+    }
+  },
+  {
+    "script": "earthqukbase.m",
+    "commentary": "",
+    "renames": {
+      "earthqukbase.Q50E": { "verdict": "accept" }
+    }
+  }
+]

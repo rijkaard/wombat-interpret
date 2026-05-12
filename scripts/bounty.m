@@ -71,16 +71,16 @@ trigger typeselected(0x01) {
 	return(0x01);
 }
 
-function int Q4BG(obj killer, obj victim) {
-	int Q51M = get_kill_count(killer);
-	int Q67R = get_kill_count(victim);
+function int can_report_death(obj killer, obj victim) {
+	int killer_kill_count = get_kill_count(killer);
+	int victim_kill_count = get_kill_count(victim);
 	if (!isPlayer(killer)) {
 		return(0x00);
 	}
 	if (!isPlayer(victim)) {
 		return(0x00);
 	}
-	if (Q51M < Q67R) {
+	if (killer_kill_count < victim_kill_count) {
 		if (0x00) {
 			bark(victim, "Killer's killcount lower than victim's");
 		}
@@ -107,8 +107,8 @@ function int Q4BG(obj killer, obj victim) {
 		}
 		return(0x00);
 	}
-	obj Q52F = getObjVar(victim, "lastCriminal");
-	if (Q52F != killer) {
+	obj last_criminal = getObjVar(victim, "lastCriminal");
+	if (last_criminal != killer) {
 		if (0x00) {
 			bark(victim, "Victim's last criminal doesn't match killer");
 		}
@@ -118,7 +118,7 @@ function int Q4BG(obj killer, obj victim) {
 }
 
 function int Q4Y1(obj killer, obj victim) {
-	if (Q4BG(killer, victim)) {
+	if (can_report_death(killer, victim)) {
 		shortCallback(victim, 0x01, 0x8C);
 		if (0x00) {
 			bark(victim, "Allowed to report!");
@@ -127,8 +127,8 @@ function int Q4Y1(obj killer, obj victim) {
 	if (0x00) {
 		bark(killer, "Returning killcount.");
 		string Q4GQ;
-		int given_item = get_kill_count(killer);
-		Q4GQ = given_item;
+		int Q4Q1 = get_kill_count(killer);
+		Q4GQ = Q4Q1;
 		bark(killer, Q4GQ);
 	}
 	return(get_kill_count(killer));
@@ -282,14 +282,14 @@ function string get_hair_description_from_type(obj killer) {
 
 function string get_skin_tone_description(obj killer) {
 	string selected_bounty_text;
-	int hair_hue_offset = getHue(killer);
-	hair_hue_offset = hair_hue_offset - 0x03E8;
-	hair_hue_offset = hair_hue_offset - 0x8000;
+	int skin_hue_offset = getHue(killer);
+	skin_hue_offset = skin_hue_offset - 0x03E8;
+	skin_hue_offset = skin_hue_offset - 0x8000;
 	if (0x00) {
-		string hue_debug_string = hair_hue_offset;
+		string hue_debug_string = skin_hue_offset;
 		bark(killer, hue_debug_string);
 	}
-	switch(hair_hue_offset) {
+	switch(skin_hue_offset) {
 	case 0x0F
 	case 0x16
 	case 0x1D
@@ -537,10 +537,10 @@ trigger speech("add") {
 
 trigger speech("count") {
 	if (0x00) {
-		string given_item;
+		string Q4Q1;
 		int bar = get_kill_count(this);
-		given_item = bar;
-		bark(this, given_item);
+		Q4Q1 = bar;
+		bark(this, Q4Q1);
 	}
 	return(0x01);
 }

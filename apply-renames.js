@@ -206,4 +206,4 @@ for (const script of allScripts) {
 fs.writeFileSync('./renames.json', JSON.stringify(renames, null, 2));
 console.log(`\nApplied ${totalReplacements} replacements across ${allScripts.length} scripts.`);
 console.log(`Cumulative renames saved to renames.json (${Object.keys(renames).length} entries).`);
-console.log(`\nRun: node extract-symbols.js && node generate-report.js --round N`);
+console.log(`\nRun: node extract-symbols.js && node regen-preview-2.js --proposals renames-N-critiqued.json`);

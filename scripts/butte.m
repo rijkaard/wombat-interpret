@@ -55,7 +55,7 @@ trigger ooruse {
 		int Q5E0 = 0x00;
 		for (int i = 0x00; i < numInList(Q4QJ); i++) {
 			if (getZ(getLocation(Q4QJ[i])) == getZ(getLocation(this))) {
-				int given_item = putObjContainer(Q4QJ[i], getBackpack(user));
+				int Q4Q1 = putObjContainer(Q4QJ[i], getBackpack(user));
 				Q5E0++;
 			}
 		}
@@ -178,7 +178,7 @@ trigger ooruse {
 		Q5SV = createNoResObjectAt(getObjType(Q45X), getLocation(this));
 		transferGeneric(Q5SV, Q45X, 0x01);
 	} else {
-		given_item = teleport(Q45X, getLocation(this));
+		Q4Q1 = teleport(Q45X, getLocation(this));
 		Q5SV = Q45X;
 	}
 	return(0x00);

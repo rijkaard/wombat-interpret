@@ -13,13 +13,13 @@ trigger message("castspell") {
 	if (isMobile(this)) {
 		return(0x01);
 	}
-	Q5RD(user, this);
+	begin_targeting(user, this);
 	super_target_object(user, this);
 	return(0x00);
 }
 
 trigger targetobj {
-	if (!Q4C8(user, this)) {
+	if (!confirm_and_clear_targeting(user, this)) {
 		return(0x01);
 	}
 	if (usedon == NULL()) {

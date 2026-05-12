@@ -13,59 +13,59 @@ function int check_for_multi_component_in_range(loc place, int range) {
 	return(0x00);
 }
 
-function loc Q4TC(obj user, loc place) {
-	loc Q4OT = 0x00, 0x00, (0x00 - 0x80);
+function loc find_teleport_loc(obj user, loc place) {
+	loc invalid_loc = 0x00, 0x00, (0x00 - 0x80);
 	if (!isInMap(place)) {
-		return(Q4OT);
+		return(invalid_loc);
 	}
-	int Q4OU = 0x00;
+	int error = 0x00;
 	if (getDistanceInTiles(getLocation(user), place) > 0x0B) {
 		systemMessage(user, "That location is too far away");
-		Q4OU = 0x01;
+		error = 0x01;
 	}
-	if (!Q4OU && (getEncumbrance(user) > 0x64)) {
+	if (!error && (getEncumbrance(user) > 0x64)) {
 		systemMessage(user, "Thou art too encumbered to move.");
-		Q4OU = 0x01;
+		error = 0x01;
 	}
-	if (!Q4OU && (canSeeLoc(user, place) != 0x01)) {
+	if (!error && (canSeeLoc(user, place) != 0x01)) {
 		systemMessage(user, "Target cannot be seen.");
-		Q4OU = 0x01;
+		error = 0x01;
 	}
-	if (!Q4OU) {
+	if (!error) {
 		loc target = place;
-		list Q5HS;
-		getMobsAt(Q5HS, target);
-		int Q4XW = getHeight(user);
-		int Q48V = getZ(target);
-		int Q63L = Q48V + 0x08;
-		int Q4U1 = findGoodZ(target, Q48V, Q63L, Q4XW, 0x01);
-		setZ(target, Q4U1);
-		if (Q4U1 == (0x00 - 0x80)) {
+		list mobs_at_target;
+		getMobsAt(mobs_at_target, target);
+		int user_height = getHeight(user);
+		int base_z = getZ(target);
+		int max_z = base_z + 0x08;
+		int good_z = findGoodZ(target, base_z, max_z, user_height, 0x01);
+		setZ(target, good_z);
+		if (good_z == (0x00 - 0x80)) {
 			systemMessage(user, "Cannot teleport to that spot.");
-			return(Q4OT);
+			return(invalid_loc);
 		}
-		if ((0x07 == canExistAt(target, Q4XW, 0x01)) && (!is_location_in_multi(target))) {
-			if (0x00 == numInList(Q5HS)) {
+		if ((0x07 == canExistAt(target, user_height, 0x01)) && (!is_location_in_multi(target))) {
+			if (0x00 == numInList(mobs_at_target)) {
 				if (check_for_multi_component_in_range(target, 0x05)) {
 					systemMessage(user, "Cannot teleport to that spot.");
-					return(Q4OT);
+					return(invalid_loc);
 				}
 				return(target);
 			} else {
 				systemMessage(user, "Someone is standing there!");
-				return(Q4OT);
+				return(invalid_loc);
 			}
 		} else {
 			systemMessage(user, "Cannot teleport to that spot.");
-			return(Q4OT);
+			return(invalid_loc);
 		}
 	}
-	return(Q4OT);
+	return(invalid_loc);
 }
 
 function int Q4MM(obj user, loc there) {
 	int Q5NC = 0x00;
-	there = Q4TC(user, there);
+	there = find_teleport_loc(user, there);
 	if (getZ(there) != (0x00 - 0x80)) {
 		int Q4NA;
 		loc Q4VS = getLocation(user);

@@ -2,7 +2,7 @@ inherits globals;
 
 forward void append_direction_text_to_description(string , int );
 
-forward void Q47N(obj , int );
+forward void bark_trackee_direction(obj , int );
 
 trigger callback(0x50) {
 	obj trackee = getObjVar(this, "trackee");
@@ -19,11 +19,11 @@ trigger callback(0x50) {
 		lastDirection = getObjVar(this, "lastDirection");
 		if (lastDirection != Q4G4) {
 			setObjVar(this, "lastDirection", Q4G4);
-			Q47N(trackee, Q4G4);
+			bark_trackee_direction(trackee, Q4G4);
 		}
 	} else {
 		setObjVar(this, "lastDirection", Q4G4);
-		Q47N(trackee, Q4G4);
+		bark_trackee_direction(trackee, Q4G4);
 	}
 	callback(this, 0x01, 0x50);
 	return(0x00);
@@ -43,15 +43,15 @@ trigger speech("stop") {
 	return(0x00);
 }
 
-function void Q47N(obj trackee, int Q4IE) {
-	string Q47R = getName(trackee) + " is ";
-	append_direction_text_to_description(Q47R, Q4IE);
-	ebarkTo(this, this, Q47R);
+function void bark_trackee_direction(obj trackee, int Q4IE) {
+	string description = getName(trackee) + " is ";
+	append_direction_text_to_description(description, direction);
+	ebarkTo(this, this, description);
 	return();
 }
 
 function void append_direction_text_to_description(string description, int Q4IE) {
-	switch(primary_direction) {
+	switch(direction) {
 	case 0x00
 		description = description + "to the North.";
 		break;

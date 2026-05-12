@@ -26,7 +26,7 @@ function void restore_original_appearance() {
 		if (original_hair_style) {
 			hair_item = createNoResObjectIn(original_hair_style, this);
 			setHue(hair_item, original_hair_color);
-			int hair_equip_result = equipObj(hair_item, this, 0x0B);
+			int equip_result = equipObj(hair_item, this, 0x0B);
 		}
 	}
 	if (hasObjVar(this, "origFacialHairStyle")) {
@@ -44,7 +44,7 @@ function void restore_original_appearance() {
 		if (original_facial_hair_style) {
 			facial_hair_item = createNoResObjectIn(original_facial_hair_style, this);
 			setHue(facial_hair_item, original_facial_hair_color);
-			int facial_hair_equip_result = equipObj(facial_hair_item, this, 0x10);
+			int facial_equip_result = equipObj(facial_hair_item, this, 0x10);
 		}
 	}
 	detachScript(this, "remincognito");

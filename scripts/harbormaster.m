@@ -16,8 +16,8 @@ function int can_player_unlock_house(obj house, obj Q5HY) {
 	if (house_door_object == NULL()) {
 		return(0x00);
 	}
-	obj has_crystal_var = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
-	if (has_crystal_var == NULL()) {
+	obj key_obj = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (key_obj == NULL()) {
 		return(0x00);
 	}
 	return(0x01);
@@ -34,7 +34,7 @@ function void Q43Y(obj Q62K, obj ship, loc where) {
 	}
 	if (has_custom_multi_name(ship)) {
 		concat(desc, " for the ");
-		concat(desc, Q58N(ship));
+		concat(desc, get_custom_multi_name(ship));
 	}
 	setObjVar(Q62K, "lookAtText", desc);
 	return();

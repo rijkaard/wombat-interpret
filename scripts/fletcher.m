@@ -69,19 +69,19 @@ trigger targetobj {
 	} else {
 		systemMessage(user, "Fletching failed.");
 		int Q5MT;
-		int given_item;
+		int Q4Q1;
 		if (!random(0x00, 0x03)) {
 			debugMessage("!rand");
 			debugMessage("thistype = " + Q62A);
 			if (Q62A == 0x1BD1) {
 				systemMessage(user, "A feather was destroyed.");
 				returnResourcesToBank(this, 0x01, "feathers");
-				given_item = getResource(Q5MT, this, "feathers", 0x03, 0x02);
+				Q4Q1 = getResource(Q5MT, this, "feathers", 0x03, 0x02);
 			}
 			if (Q62A == 0x1BD4) {
 				systemMessage(user, "A shaft was destroyed.");
 				returnResourcesToBank(this, 0x01, "wood");
-				given_item = getResource(Q5MT, this, "wood", 0x03, 0x02);
+				Q4Q1 = getResource(Q5MT, this, "wood", 0x03, 0x02);
 			}
 			if (Q5MT < 0x01) {
 				deleteObject(this);
