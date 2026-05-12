@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-forward void Q65D();
+forward void attempt_tailoring();
 
 forward void create_garment();
 
@@ -256,7 +256,7 @@ trigger typeselected(0x13) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -297,7 +297,7 @@ trigger typeselected(0x14) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -344,7 +344,7 @@ trigger typeselected(0x15) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -383,7 +383,7 @@ trigger typeselected(0x3B) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -460,7 +460,7 @@ trigger typeselected(0x26) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -509,7 +509,7 @@ trigger typeselected(0x16) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -558,7 +558,7 @@ trigger typeselected(0x17) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -606,7 +606,7 @@ trigger typeselected(0x2A) {
 		}
 		return(0x00);
 	}
-	Q65D();
+	attempt_tailoring();
 	if (hasObjVar(Q5UC, "inUse")) {
 		removeObjVar(Q5UC, "inUse");
 	}
@@ -789,9 +789,9 @@ function void handle_tailoring_failure() {
 	return();
 }
 
-function void Q65D() {
-	int Q5TE = testSkillReal(Q62D, 0x22);
-	if (Q5TE < 0x01) {
+function void attempt_tailoring() {
+	int skill_check = testSkillReal(Q62D, 0x22);
+	if (skill_check < 0x01) {
 		handle_tailoring_failure();
 	} else {
 		create_garment();

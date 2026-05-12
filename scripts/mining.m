@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-forward void Q4S7(obj , loc );
+forward void prepare_mining_at(obj , loc );
 
 trigger use {
 	systemMessage(user, "Where do you wish to dig?");
@@ -19,13 +19,13 @@ trigger targetloc {
 	if (objtype == 0x00) {
 		int Q62L = getTileAt(place);
 		if (is_wieldable_armor(Q62L)) {
-			Q4S7(user, place);
+			prepare_mining_at(user, place);
 		} else {
 			systemMessage(user, "You can't mine there.");
 		}
 	} else {
 		if (is_slashing_weapon(objtype)) {
-			Q4S7(user, place);
+			prepare_mining_at(user, place);
 		} else {
 			systemMessage(user, "You can't mine that.");
 		}
@@ -47,11 +47,11 @@ function void begin_mining(obj user) {
 	return();
 }
 
-function void Q4S7(obj user, loc place) {
-	obj Q4D6 = getChunkEgg(place);
-	int Q56Z = 0x00;
-	int Q4Q1 = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
-	if (Q56Z <= 0x00) {
+function void prepare_mining_at(obj user, loc place) {
+	obj chunk_egg = getChunkEgg(place);
+	int metal_amount = 0x00;
+	int ok = getResource(metal_amount, chunk_egg, "metal", 0x03, 0x02);
+	if (metal_amount <= 0x00) {
 		systemMessage(user, "There is no metal here to mine.");
 		return();
 	}

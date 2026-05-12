@@ -11,7 +11,7 @@ trigger use {
 	return(0x00);
 }
 
-function void Q43S(obj user, int newType) {
+function void cast_polymorph(obj user, int newType) {
 	Q59T = newType;
 	Q4M9(this, user);
 	return();
@@ -26,7 +26,7 @@ trigger message("castspell") {
 		display_spell_fizzle_effect(user);
 		return(0x00);
 	}
-	if (!Q5YC(user, this)) {
+	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
 	if ((!(hasObjVar(user, "oldBodyType"))) && (Q4LT(user, getLocation(user), this))) {

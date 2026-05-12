@@ -20,27 +20,27 @@ function obj summon_spirit(loc location, obj Q5UY, obj caster) {
 	return(spirit);
 }
 
-function int Q4IZ(obj user, loc place) {
-	int Q5NC = 0x00;
+function int summon_blood_spirit(obj user, loc place) {
+	int success = 0x00;
 	int damage;
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
-	list Q5FG;
-	getObjectsAt(Q5FG, place);
-	if (numInList(Q5FG) == 0x00) {
+	loc user_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(user_loc, place));
+	list objects_at_loc;
+	getObjectsAt(objects_at_loc, place);
+	if (numInList(objects_at_loc) == 0x00) {
 		doLocAnimation(place, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 		Q57L = user;
 		Q4E1 = place;
 		if (!getCompileFlag(0x01)) {
 			report_crime_at_location(user, place, 0x02, 0x00);
 		}
-		obj Q5VB = summon_spirit(Q4E1, this, user);
-		if (isValid(Q5VB)) {
-			Q5NC = 0x01;
+		obj spirit = summon_spirit(Q4E1, this, user);
+		if (isValid(spirit)) {
+			success = 0x01;
 		}
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

@@ -11,7 +11,7 @@ function int Q4LF(obj user, obj usedon) {
 		sfx(there, 0x01E3, 0x00);
 		setLight(usedon, Q4YJ, 0x01);
 		Q5NC = 0x01;
-		int Q527 = Q41J(user, usedon, 0x00, this);
+		int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 	}
 	trigger_mana_drain(this);
 	return(Q5NC);

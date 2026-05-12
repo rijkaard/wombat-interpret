@@ -1,0 +1,10 @@
+[
+  {
+    "script": "tailor.m",
+    "commentary": "",
+    "renames": {
+      "tailor.Q65D": { "verdict": "accept" },
+      "tailor.Q65D:Q5TE": { "verdict": "suggest", "suggestion": "skill_check", "reason": "testSkillReal returns a pass/fail integer, not a result value; 'skill_check' better reflects the boolean nature of the outcome." }
+    }
+  }
+]

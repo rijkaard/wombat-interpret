@@ -23,7 +23,7 @@ function int Q4LI(obj user, obj usedon, int Q5NM) {
 			setMobFlag(usedon, 0x02, 0x01);
 			scriptTrig(usedon, 0x01, user);
 			if (isValid(usedon)) {
-				Q422(user, usedon, 0x00, Q5NM);
+				apply_damage_clamped(user, usedon, 0x00, Q5NM);
 				if (isValid(usedon)) {
 					handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
 					if (isValid(usedon)) {

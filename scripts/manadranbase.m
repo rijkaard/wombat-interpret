@@ -13,7 +13,7 @@ function int Q4KQ(obj user, obj usedon, int Q5NM) {
 			setCurMana(usedon, 0x00);
 			scriptTrig(usedon, 0x01, user);
 		}
-		Q422(user, usedon, 0x00, Q5NM);
+		apply_damage_clamped(user, usedon, 0x00, Q5NM);
 		handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
 	}
 	trigger_mana_drain(this);

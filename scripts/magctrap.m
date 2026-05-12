@@ -27,7 +27,7 @@ trigger targetobj {
 			barkToHued(user, user, 0x22, "You cannot cast this on a being.");
 			return(0x00);
 		}
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {

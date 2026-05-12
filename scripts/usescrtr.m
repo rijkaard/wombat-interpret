@@ -18,7 +18,7 @@ trigger use {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	Q4MF(user);
+	summon_creature(user);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x18, "magic");

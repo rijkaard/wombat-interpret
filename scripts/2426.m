@@ -10,6 +10,6 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	Q4E9(user, usedon, 0x097B);
+	cook_item_default(user, usedon, 0x097B);
 	return(0x01);
 }

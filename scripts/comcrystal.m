@@ -40,19 +40,19 @@ function void update_base_value(obj Q4XN) {
 	return();
 }
 
-function void Q43X(int newcharges) {
+function void set_charges(int newcharges) {
 	charges = newcharges;
 	update_base_value(this);
 	return();
 }
 
 function void Q43Z(int newcharges) {
-	Q43X(newcharges);
+	set_charges(newcharges);
 	return();
 }
 
-function int Q580(int Q463) {
-	charges = charges + Q463;
+function int adjust_charges(int Q463) {
+	charges = charges + delta;
 	update_base_value(this);
 	return(charges);
 }
@@ -79,12 +79,12 @@ function void set_active_state(obj it, int status) {
 	return();
 }
 
-function int Q63I(obj user, obj Q4XN) {
+function int toggle_active(obj user, obj Q4XN) {
 	if (Q454) {
-		set_active_state(Q4XN, 0x00);
+		set_active_state(crystal, 0x00);
 		systemMessage(user, "You turn the crystal off.");
 	} else {
-		set_active_state(Q4XN, 0x01);
+		set_active_state(crystal, 0x01);
 		systemMessage(user, "You turn the crystal on.");
 	}
 	return(Q454);
@@ -124,8 +124,8 @@ function int Q5QW(obj sender, obj speaker, string arg) {
 	for (Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
 		obj Q5R3 = Q535[Q4EJ];
 		multimessage(Q5R3, "comspeech", Q5QZ);
-		if (Q580((0x00 - 0x01)) == 0x00) {
-			Q63I(speaker, sender);
+		if (adjust_charges((0x00 - 0x01)) == 0x00) {
+			toggle_active(speaker, sender);
 			break;
 		}
 	}
@@ -136,7 +136,7 @@ function void Q4CR() {
 	if (hasObjVar(this, "newcharges")) {
 		int newcharges = getObjVar(this, "newcharges");
 		removeObjVar(this, "newcharges");
-		Q43X(newcharges);
+		set_charges(newcharges);
 	}
 	return();
 }
@@ -166,7 +166,7 @@ function string get_display_name() {
 	return(name);
 }
 
-function void Q5RE() {
+function void refresh_display_name() {
 	string name = get_display_name();
 	setObjVar(this, "lookAtText", name);
 	return();
@@ -254,9 +254,9 @@ function int Q4CL(obj it, obj user) {
 	} else {
 		systemMessage(user, "You recharge the crystal.");
 	}
-	Q43X(num);
+	set_charges(num);
 	destroy_item(it);
-	Q5RE();
+	refresh_display_name();
 	return(0x01);
 }
 
@@ -266,13 +266,13 @@ trigger creation {
 	setObjVar(this, "isComCrystal", 0x01);
 	set_active_state(this, 0x00);
 	Q4CR();
-	Q5RE();
+	refresh_display_name();
 	attachScript(this, "speechrelay");
 	return(0x01);
 }
 
 trigger lookedat {
-	Q5RE();
+	refresh_display_name();
 	string name = get_display_name();
 	barkTo(this, looker, name);
 	return(0x00);
@@ -294,7 +294,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (usedon == this) {
-		Q63I(user, this);
+		toggle_active(user, this);
 	} else {
 		if (is_com_crystal(usedon)) {
 			link_crystal_to_target(user, usedon);
@@ -309,7 +309,7 @@ trigger message("speechrelayed") {
 	Q4CR();
 	if (Q454) {
 		int Q527 = Q5QW(this, args[0x00], args[0x01]);
-		Q5RE();
+		refresh_display_name();
 	}
 	return(0x00);
 }

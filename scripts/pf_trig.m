@@ -1,18 +1,18 @@
 inherits spelskil;
 
-function void Q41O(obj Q4P2, obj target) {
+function void apply_poison_field_to_target(obj Q4P2, obj target) {
 	if (!isValid(target)) {
 		return();
 	}
 	if (isCounselor(target) || isDead(target)) {
 		return();
 	}
-	if (is_target_within_vertical_range(Q4P2, target)) {
+	if (is_target_within_vertical_range(caster, target)) {
 		sfx(getLocation(target), 0x0205, 0x00);
 		if (!hasScript(target, "poisoned")) {
 			int resist = 0x00;
 			resist = check_magic_resist_no_learn(NULL(), target, 0x05);
-			receiveUnhealthyActionFrom(target, Q4P2);
+			receiveUnhealthyActionFrom(target, caster);
 			if (!resist) {
 				setObjVar(target, "poison_strength", 0x02);
 				attachScript(target, "poisoned");
@@ -29,7 +29,7 @@ trigger creation {
 }
 
 trigger enterrange(0x00) {
-	Q41O(this, target);
+	apply_poison_field_to_target(this, target);
 	callback(this, 0x01, 0x2F);
 	return(0x01);
 }
@@ -40,7 +40,7 @@ trigger callback(0x2F) {
 	getMobsInRange(Q5HR, Q4VS, 0x01);
 	for (int i = 0x00; i < numInList(Q5HR); i++) {
 		obj target = Q5HR[i];
-		Q41O(this, target);
+		apply_poison_field_to_target(this, target);
 	}
 	if (numInList(Q5HR) > 0x00) {
 		callback(this, 0x01, 0x2F);

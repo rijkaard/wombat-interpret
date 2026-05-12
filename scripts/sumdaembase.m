@@ -1,23 +1,23 @@
 inherits spelskil;
 
-function int Q4MG(obj user) {
-	int Q5NC = 0x00;
-	int Q4NC;
-	loc Q4VS = getLocation(user);
+function int summon_daemon(obj user) {
+	int success = 0x00;
+	int despawn_delay;
+	loc user_loc = getLocation(user);
 	loc there = find_summon_location(user);
 	if (!isInMap(there)) {
 		display_spell_fizzle_effect(user);
 		systemMessage(user, "There is no room to summon that here.");
 	} else {
-		faceHere(user, getDirectionInternal(Q4VS, there));
+		faceHere(user, getDirectionInternal(user_loc, there));
 		if (hasObjVar(this, "magicItemModifier")) {
-			int Q52W = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * Q52W;
+			int item_modifier = getObjVar(this, "magicItemModifier");
+			despawn_delay = 0x06 * item_modifier;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
-				Q4NC = 0x14;
+				despawn_delay = 0x14;
 			} else {
-				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+				despawn_delay = 0x14 * getSkillLevel(user, 0x19) / 0x05;
 			}
 		}
 		obj daemon = createGlobalNPCAt(0x0255, there, 0x00);
@@ -28,14 +28,14 @@ function int Q4MG(obj user) {
 			setType(daemon, 0x0A);
 			attachScript(daemon, "destcrea");
 			setObjVar(daemon, "summonDifficulty", 0x03B6);
-			int Q5ND = initialize_pet_with_boss(daemon, user, 0x64, 0x01);
-			callback(daemon, Q4NC, 0x08);
+			int init_result = initialize_pet_with_boss(daemon, user, 0x64, 0x01);
+			callback(daemon, despawn_delay, 0x08);
 			changeKarma(user, (0x00 - 0x1B58));
-			Q5NC = 0x01;
+			success = 0x01;
 		} else {
 			barkTo(user, user, "Whoops...something got in the way.");
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

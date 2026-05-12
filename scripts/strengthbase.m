@@ -21,7 +21,7 @@ function int Q4MD(obj user, obj usedon) {
 		} else {
 			doMobAnimation(usedon, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
 			sfx(there, 0x01EE, 0x00);
-			Q5NC = Q41J(user, usedon, 0x00, this);
+			Q5NC = apply_spell_notoriety(user, usedon, 0x00, this);
 		}
 	}
 	trigger_mana_drain(this);

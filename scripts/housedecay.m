@@ -1,7 +1,7 @@
 inherits multidecay;
 
 trigger destroyed {
-	Q4WS(this);
+	evict_vendors_on_decay(this);
 	return(0x01);
 }
 

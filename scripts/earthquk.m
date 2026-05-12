@@ -10,7 +10,7 @@ trigger message("castspell") {
 	if (!isValid(user)) {
 		return(0x00);
 	}
-	if (!Q5YC(user, this)) {
+	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
 	if (Q4LT(user, getLocation(user), this)) {

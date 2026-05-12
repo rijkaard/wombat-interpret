@@ -7,7 +7,7 @@ trigger creation {
 
 trigger use {
 	loc Q4F2 = getLocation(this);
-	obj house = Q4YP(user, Q4F2);
+	obj house = get_nearby_house_for_user(user, Q4F2);
 	if (!isValid(house)) {
 		systemMessage(user, "Shops can only be set up near your house.");
 		return(0x00);

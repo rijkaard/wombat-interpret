@@ -1,25 +1,25 @@
 inherits spelskil;
 
-function int Q4MK(obj user) {
-	int Q5NC = 0x00;
-	int Q4NC;
-	loc Q4VS = getLocation(user);
+function int summon_water_elemental(obj user) {
+	int success = 0x00;
+	int duration;
+	loc user_loc = getLocation(user);
 	loc there = find_summon_location(user);
 	if (!isInMap(there)) {
 		display_spell_fizzle_effect(user);
 		systemMessage(user, "There is no room to summon that here.");
 	} else {
-		faceHere(user, getDirectionInternal(Q4VS, there));
-		list Q5FG;
-		getObjectsAt(Q5FG, there);
+		faceHere(user, getDirectionInternal(user_loc, there));
+		list loc_objects;
+		getObjectsAt(loc_objects, there);
 		if (hasObjVar(this, "magicItemModifier")) {
-			int Q52W = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * Q52W;
+			int item_modifier = getObjVar(this, "magicItemModifier");
+			duration = 0x06 * item_modifier;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
-				Q4NC = 0x14;
+				duration = 0x14;
 			} else {
-				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+				duration = 0x14 * getSkillLevel(user, 0x19) / 0x05;
 			}
 		}
 		obj water = createGlobalNPCAt(0x0257, there, 0x00);
@@ -30,13 +30,13 @@ function int Q4MK(obj user) {
 			animateMobile(water, 0x0C, 0x0F, 0x01, 0x00, 0x00);
 			attachScript(water, "destcrea");
 			setObjVar(water, "summonDifficulty", 0x02EE);
-			int Q5ND = initialize_pet_with_boss(water, user, 0x64, 0x01);
-			callback(water, Q4NC, 0x08);
-			Q5NC = 0x01;
+			int pet_init_result = initialize_pet_with_boss(water, user, 0x64, 0x01);
+			callback(water, duration, 0x08);
+			success = 0x01;
 		} else {
 			bark(user, "Whoops...something got in the way.");
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

@@ -1,0 +1,36 @@
+{
+  "sumfirebase.Q4MJ": "summon_fire_elemental",
+  "sumfirebase.Q4MJ:Q5NC": "success",
+  "sumfirebase.Q4MJ:Q4NC": "duration",
+  "sumfirebase.Q4MJ:Q4VS": "user_loc",
+  "sumfirebase.Q4MJ:Q52W": "item_modifier",
+  "sumfirebase.Q4MJ:Q4PE": "elemental",
+  "sumfirebase.Q4MJ:Q5ND": "pet_init_result",
+
+  "sumh2obase.Q4MK": "summon_water_elemental",
+  "sumh2obase.Q4MK:Q5NC": "success",
+  "sumh2obase.Q4MK:Q4NC": "duration",
+  "sumh2obase.Q4MK:Q4VS": "user_loc",
+  "sumh2obase.Q4MK:Q5FG": "objects_at_loc",
+  "sumh2obase.Q4MK:Q52W": "item_modifier",
+  "sumh2obase.Q4MK:Q5ND": "pet_init_result",
+
+  "summoncrbase.Q4MF": "summon_creature",
+  "summoncrbase.Q4MF:Q5NC": "success",
+  "summoncrbase.Q4MF:Q4NC": "duration",
+  "summoncrbase.Q4MF:Q4VS": "user_loc",
+  "summoncrbase.Q4MF:Q4F6": "creature_types",
+  "summoncrbase.Q4MF:Q52W": "item_modifier",
+  "summoncrbase.Q4MF:Q4D5": "rand_idx",
+  "summoncrbase.Q4MF:Q4F3": "creature",
+  "summoncrbase.Q4MF:Q5ND": "pet_init_result",
+
+  "tailor.Q65D": "attempt_tailoring",
+  "tailor.Q65D:Q5TE": "skill_result",
+
+  "teleportbase.Q4MM": "cast_teleport",
+  "teleportbase.Q4MM:Q5NC": "success",
+  "teleportbase.Q4MM:Q4NA": "ret",
+  "teleportbase.Q4MM:Q4VS": "origin",
+  "teleportbase.Q4MM:Q5ZL": "teleport_result"
+}

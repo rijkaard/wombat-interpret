@@ -40,7 +40,7 @@ function int Q4LH(obj user, loc place) {
 	doLocAnimation(Q5IF, 0x376A, 0x09, 0x0A, 0x00, 0x00);
 	doLocAnimation(Q5IG, 0x376A, 0x09, 0x0A, 0x00, 0x00);
 	int Q5EC = 0x02;
-	if (Q657(user, 0x37C3, place, Q67X, Q5EC, walldur, 0x01, 0x01) || Q657(user, 0x37C3, Q5ID, Q67X, Q5EC, walldur, 0x01, 0x02) || Q657(user, 0x37C3, Q5IE, Q67X, Q5EC, walldur, 0x01, 0x03) || Q657(user, 0x37C3, Q5IF, Q67X, Q5EC, walldur, 0x01, 0x04) || Q657(user, 0x37C3, Q5IG, Q67X, Q5EC, walldur, 0x01, 0x05)) {
+	if (create_field_wall(user, 0x37C3, place, Q67X, Q5EC, walldur, 0x01, 0x01) || create_field_wall(user, 0x37C3, Q5ID, Q67X, Q5EC, walldur, 0x01, 0x02) || create_field_wall(user, 0x37C3, Q5IE, Q67X, Q5EC, walldur, 0x01, 0x03) || create_field_wall(user, 0x37C3, Q5IF, Q67X, Q5EC, walldur, 0x01, 0x04) || create_field_wall(user, 0x37C3, Q5IG, Q67X, Q5EC, walldur, 0x01, 0x05)) {
 		sfx(place, 0x020B, 0x00);
 		Q5NC = 0x01;
 	}

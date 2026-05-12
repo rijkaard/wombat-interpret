@@ -88,7 +88,7 @@ trigger callback(0x1B) {
 		if ((Q50Y >= Q5A6) && (Q50Y <= (Q5A6 + 0x05))) {
 			handle_pvp_crime_report(thrower, it, 0x01, 0x00);
 			int damage = random(power / 0x02, power);
-			Q423(thrower, it, damage, 0x04, 0x00);
+			apply_typed_damage_clamped(thrower, it, damage, 0x04, 0x00);
 		}
 	}
 	clearList(Q5BC);

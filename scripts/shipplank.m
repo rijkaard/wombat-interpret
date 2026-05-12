@@ -134,12 +134,12 @@ function void update_plank_state(int Q5T4, obj Q5IB) {
 	return;
 }
 
-function void Q5RZ(int Q5T4, obj Q5IB, int Q50S) {
-	update_plank_state(Q5T4, Q5IB);
-	if ((Q50S) && (Q49K == NULL())) {
-		Q49L = Q5T4;
-		Q49K = Q5IB;
-		callback(Q5IB, 0x03, 0x55);
+function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
+	update_plank_state(plank_type, plank);
+	if ((is_locked) && (Q49K == NULL())) {
+		Q49L = plank_type;
+		Q49K = plank;
+		callback(plank, 0x03, 0x55);
 	}
 	return;
 }
@@ -173,13 +173,13 @@ function int Q5SA(int Q5T4, obj Q5IB, obj user) {
 			return(0x00);
 		}
 	}
-	Q5RZ(Q5T4, Q5IB, Q50S);
+	toggle_plank_and_schedule_close(Q5T4, Q5IB, Q50S);
 	return(0x01);
 }
 
-function void Q5RX(int Q5T4, obj Q5IB, int oldtype) {
-	if (is_valid_plank_combination(Q5T4, oldtype)) {
-		update_plank_state(Q5T4, Q5IB);
+function void update_plank_on_recycle(int Q5T4, obj Q5IB, int oldtype) {
+	if (is_valid_plank_combination(plank_type, oldtype)) {
+		update_plank_state(plank_type, plank);
 	}
 	return;
 }
@@ -209,27 +209,27 @@ function int teleport_off_plank(obj Q4XN, loc place, int Q4ID, int num) {
 	return(0x00);
 }
 
-function int Q5S5(int Q5T4, obj Q5IP, obj Q5HY) {
-	obj ship = getMultiSlaveId(Q5IP);
-	int Q5SH = getObjVar(ship, "myshipdir");
-	Q5SH = Q5SH * 0x02;
-	int Q5I1 = getFacing(Q5HY);
-	int Q4IA = Q5SH - Q5I1;
-	if (Q4IA < 0x00) {
-		Q4IA = 0x08 + Q4IA;
+function int handle_plank_enter(int Q5T4, obj Q5IP, obj Q5HY) {
+	obj ship = getMultiSlaveId(plank);
+	int ship_dir = getObjVar(ship, "myshipdir");
+	ship_dir = ship_dir * 0x02;
+	int mobile_facing = getFacing(mobile);
+	int dir_delta = ship_dir - mobile_facing;
+	if (dir_delta < 0x00) {
+		dir_delta = 0x08 + dir_delta;
 	}
-	int Q4DX = 0x06;
-	if (Q5T4 == 0x01) {
-		Q4DX = 0x02;
+	int eject_threshold = 0x06;
+	if (plank_type == 0x01) {
+		eject_threshold = 0x02;
 	}
-	if (Q4IA == Q4DX) {
-		loc Q4D0 = getLocation(Q5HY);
-		moveDir(Q4D0, Q5I1);
-		moveDir(Q4D0, Q5I1);
-		return(!teleport_off_plank(Q5HY, Q4D0, Q5I1, 0x09));
+	if (dir_delta == eject_threshold) {
+		loc exit_loc = getLocation(mobile);
+		moveDir(exit_loc, mobile_facing);
+		moveDir(exit_loc, mobile_facing);
+		return(!teleport_off_plank(mobile, exit_loc, mobile_facing, 0x09));
 	} else {
-		if (isNPC(Q5HY)) {
-			if (!isOwnedPet(Q5HY)) {
+		if (isNPC(mobile)) {
+			if (!isOwnedPet(mobile)) {
 				return(0x00);
 			}
 		}
@@ -293,7 +293,7 @@ function void Q5RW(int Q5T4, obj Q5IB, obj user) {
 			if ((!Q5GC) && (Q50S)) {
 				barkTo(user, user, "That is locked.");
 			} else {
-				Q5RZ(Q5T4, Q5IB, Q50S);
+				toggle_plank_and_schedule_close(Q5T4, Q5IB, Q50S);
 			}
 		}
 	}

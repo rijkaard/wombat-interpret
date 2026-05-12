@@ -1,0 +1,35 @@
+[
+  {
+    "script": "harbormaster.m",
+    "commentary": "",
+    "renames": {
+      "harbormaster.Q43Y": { "verdict": "accept" },
+      "harbormaster.Q43Y:Q62K": { "verdict": "accept" },
+      "harbormaster.Q43Y:Q5M7": { "verdict": "accept" },
+      "harbormaster.Q43Y:Q47A": { "verdict": "accept" },
+      "harbormaster.Q43Y:Q5NC": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housedeed.m",
+    "commentary": "",
+    "renames": {
+      "housedeed.Q4WU": { "verdict": "accept" },
+      "housedeed.Q4WU:Q4H5": { "verdict": "accept" },
+      "housedeed.Q4WU:Q65M": { "verdict": "accept" },
+      "housedeed.Q4WU:Q5CV": { "verdict": "accept" },
+      "housedeed.Q4WU:Q5AO": { "verdict": "accept" },
+      "housedeed.Q4WU:Q58D": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housestuff.m",
+    "commentary": "",
+    "renames": {
+      "housestuff.Q4X4": { "verdict": "suggest", "suggestion": "change_house_state", "reason": "The function both checks and changes state; 'set_house_state_if_changed' is redundantly verbose when the existing 'set_house_state' already handles the mutation and 'change_' naturally implies a no-op when there is nothing to change." },
+      "housestuff.Q4X4:Q5AK": { "verdict": "accept" },
+      "housestuff.Q4X4:Q5CX": { "verdict": "accept" },
+      "housestuff.Q4X4:Q5AR": { "verdict": "accept" }
+    }
+  }
+]

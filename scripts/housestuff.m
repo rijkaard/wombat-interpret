@@ -35,10 +35,10 @@ function obj place_house(int Q65M, loc place) {
 	return(house);
 }
 
-function int Q4X4(obj Q5AK, int Q5CX) {
-	int Q5AR = getObjVar(Q5AK, "myhousestate");
-	if (Q5CX != Q5AR) {
-		return(set_house_state(Q5AK, Q5CX));
+function int change_house_state(obj Q5AK, int Q5CX) {
+	int current_state = getObjVar(house, "myhousestate");
+	if (new_state != current_state) {
+		return(set_house_state(house, new_state));
 	}
 	return(0x00);
 }

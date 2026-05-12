@@ -29,7 +29,7 @@ function int Q4K4(obj user, obj usedon) {
 	obj Q55F = usedon;
 	Q4VS = dest;
 	loc destination = getObjVar(Q55F, "markLoc");
-	if (is_teleport_destination_allowed(destination) && is_teleport_source_allowed(destination) && is_teleport_destination_allowed(dest) && is_teleport_source_allowed(dest) && (!Q46L(dest))) {
+	if (is_teleport_destination_allowed(destination) && is_teleport_source_allowed(destination) && is_teleport_destination_allowed(dest) && is_teleport_source_allowed(dest) && (!gate_exists_at(dest))) {
 		obj Q4R9 = createGlobalObjectAt(0x0F6C, dest);
 		Q4VS = getLocation(Q4R9);
 		if (isValid(Q4R9)) {

@@ -1,0 +1,14 @@
+{
+  "human.Q5LX": "handle_name_speech",
+  "human.Q5LX:Q4QI": "found_name",
+  "human.Q5LX:Q5B5": "known_objs",
+  "human.Q5LX:Q61Q": "notoriety_entry",
+  "human.Q5LX:Q609": "noted_obj",
+  "human.Q5LX:Q55T": "notoriety_count",
+  "human.Q5LX:Q518": "j",
+  "human.Q5LX:Q60L": "word",
+  "human.Q5LX:Q4BA": "known_name",
+  "human.Q5LX:Q4W7": "speaker_name",
+  "human.Q5LX:Q611": "matched_obj",
+  "human.Q5LX:Q58D": "direction_str"
+}

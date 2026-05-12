@@ -6,23 +6,23 @@ member obj Q57L;
 
 member obj Q57M;
 
-function int Q4JO(obj user, obj usedon, int Q5NM) {
-	int Q5NC = 0x00;
+function int launch_energy_bolt(obj user, obj usedon, int Q5NM) {
+	int success = 0x00;
 	if (is_valid_spell_target(usedon)) {
-		loc Q4VS = getLocation(user);
+		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
-		faceHere(user, getDirectionInternal(Q4VS, there));
+		faceHere(user, getDirectionInternal(user_loc, there));
 		doMissile_Mob2Mob(user, usedon, 0x379F, 0x07, 0x00, 0x01);
-		sfx(Q4VS, 0x020A, 0x00);
+		sfx(user_loc, 0x020A, 0x00);
 		Q57M = usedon;
 		Q57L = user;
 		callback(this, 0x01, 0x19);
-		handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
-		Q5NQ = Q5NM;
-		Q5NC = 0x01;
+		handle_pvp_crime_report(user, usedon, 0x02, is_reflected);
+		Q5NQ = is_reflected;
+		success = 0x01;
 	}
-	trigger_mana_drain_if_enabled(this, Q5NC);
-	return(Q5NC);
+	trigger_mana_drain_if_enabled(this, success);
+	return(success);
 }
 
 trigger callback(0x19) {

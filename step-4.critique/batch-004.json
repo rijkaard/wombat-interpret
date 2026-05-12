@@ -1,0 +1,68 @@
+[
+  {
+    "script": "multistuff.m",
+    "commentary": "Q58Y's local named 'loc' shadows the loc type keyword; Q4WS does more than notify — it also removes the vendors objvar, making the name misleading.",
+    "renames": {
+      "multistuff.Q58K": { "verdict": "accept" },
+      "multistuff.Q58Y": { "verdict": "accept" },
+      "multistuff.Q4YP": { "verdict": "accept" },
+      "multistuff.Q4WS": { "verdict": "suggest", "suggestion": "evict_vendors_on_decay", "reason": "The function also removes the vendors objvar entirely after notifying, so it is an eviction, not just a notification." },
+      "multistuff.Q58X": { "verdict": "accept" },
+      "multistuff.Q4A3": { "verdict": "accept" },
+      "multistuff.Q4A6": { "verdict": "accept" },
+      "multistuff.Q591": { "verdict": "accept" },
+      "multistuff.Q594": { "verdict": "accept" },
+      "multistuff.Q58K:Q5AK": { "verdict": "accept" },
+      "multistuff.Q58K:Q68S": { "verdict": "accept" },
+      "multistuff.Q58K:Q68D": { "verdict": "accept" },
+      "multistuff.Q58K:Q5CQ": { "verdict": "accept" },
+      "multistuff.Q58K:Q5AS": { "verdict": "accept" },
+      "multistuff.Q58Y:Q5AK": { "verdict": "accept" },
+      "multistuff.Q58Y:Q57V": { "verdict": "accept" },
+      "multistuff.Q58Y:Q4VS": { "verdict": "suggest", "suggestion": "where", "reason": "'loc' is a type keyword in this language and would shadow it as a variable name." },
+      "multistuff.Q4YP:Q4ND": { "verdict": "accept" },
+      "multistuff.Q4WS:Q5AV": { "verdict": "accept" },
+      "multistuff.Q58X:Q5WA": { "verdict": "accept" },
+      "multistuff.Q4A3:Q68S": { "verdict": "accept" },
+      "multistuff.Q4A3:Q4X9": { "verdict": "accept" },
+      "multistuff.Q4A3:Q4OX": { "verdict": "accept" },
+      "multistuff.Q4A6:Q68S": { "verdict": "accept" },
+      "multistuff.Q4A6:Q5SR": { "verdict": "accept" },
+      "multistuff.Q4A6:Q4OX": { "verdict": "accept" },
+      "multistuff.Q591:Q4H5": { "verdict": "accept" },
+      "multistuff.Q591:Q65M": { "verdict": "accept" },
+      "multistuff.Q594:Q68S": { "verdict": "accept" },
+      "multistuff.Q594:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nonhuman.m",
+    "commentary": "",
+    "renames": {
+      "nonhuman.Q5LC": { "verdict": "accept" },
+      "nonhuman.Q5LC:Q4OL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nrgyboltbase.m",
+    "commentary": "",
+    "renames": {
+      "nrgyboltbase.Q4JO": { "verdict": "accept" },
+      "nrgyboltbase.Q4JO:Q5NM": { "verdict": "accept" },
+      "nrgyboltbase.Q4JO:Q5NC": { "verdict": "accept" },
+      "nrgyboltbase.Q4JO:Q4VS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nrgyvrtxbase.m",
+    "commentary": "",
+    "renames": {
+      "nrgyvrtxbase.Q4JQ": { "verdict": "accept" },
+      "nrgyvrtxbase.Q4JQ:Q5NC": { "verdict": "accept" },
+      "nrgyvrtxbase.Q4JQ:Q4VS": { "verdict": "accept" },
+      "nrgyvrtxbase.Q4JQ:Q5FG": { "verdict": "accept" },
+      "nrgyvrtxbase.Q4JQ:Q67S": { "verdict": "accept" },
+      "nrgyvrtxbase.Q4JQ:Q4XF": { "verdict": "accept" }
+    }
+  }
+]

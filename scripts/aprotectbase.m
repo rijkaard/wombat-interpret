@@ -17,7 +17,7 @@ function int Q4IW(obj user, loc place) {
 					int Q5BM = getNaturalAC(Q5HY) + defenseBonus;
 					setNaturalAC(Q5HY, Q5BM);
 					attachScript(Q5HY, "remprtct");
-					int Q527 = Q41J(user, Q5HY, 0x00, this);
+					int Q527 = apply_spell_notoriety(user, Q5HY, 0x00, this);
 					callback(Q5HY, Q4NC, 0x13);
 					sfx(place, 0x01F7, 0x00);
 					Q5NC = 0x01;

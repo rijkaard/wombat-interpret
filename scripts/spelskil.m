@@ -146,7 +146,7 @@ function int is_hand_free(obj it) {
 	return(0x00);
 }
 
-function int Q49Q(obj user, int Q55B) {
+function int validate_cast_prereqs(obj user, int Q55B) {
 	obj rightHand = getItemAtSlot(user, 0x01);
 	obj leftHand = getItemAtSlot(user, 0x02);
 	if (!is_hand_free(rightHand)) {
@@ -164,7 +164,7 @@ function int Q49Q(obj user, int Q55B) {
 			return(0x00);
 		}
 	}
-	if (!check_sufficient_mana(user, Q55B)) {
+	if (!check_sufficient_mana(user, mana_cost)) {
 		barkToHued(user, user, 0x22, "Not enough mana to cast this spell.");
 		return(0x00);
 	}
@@ -180,7 +180,7 @@ function int Q49R(obj user, loc usedon, int Q55B) {
 		barkToHued(user, user, 0x22, "You can not cast spells here.");
 		return(0x00);
 	}
-	return(Q49Q(user, Q55B));
+	return(validate_cast_prereqs(user, Q55B));
 }
 
 function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
@@ -1114,13 +1114,13 @@ function string get_spell_name_by_misc(int Q5UT) {
 	return(get_spell_name(spell_num - 0x01));
 }
 
-function int Q5YC(obj user, obj Q5UY) {
-	if (is_scroll(Q5UY)) {
+function int check_and_consume_reagents(obj user, obj Q5UY) {
+	if (is_scroll(spell_item)) {
 		return(0x01);
 	}
-	list Q5LQ;
-	populate_spell_reagents(Q5LQ, get_spell_index_from_item(Q5UY));
-	return(consume_spell_reagents(user, Q5LQ));
+	list reagents;
+	populate_spell_reagents(reagents, get_spell_index_from_item(spell_item));
+	return(consume_spell_reagents(user, reagents));
 }
 
 function int has_free_hand_to_drink_potion(obj user) {
@@ -1282,21 +1282,21 @@ function int clamp_damage_in_justice_region(obj Q5U8, obj target, int damage) {
 	return(adjusted_damage);
 }
 
-function void Q422(obj Q5U8, obj target, int damage, int Q5NM) {
-	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
-	if (Q5NM) {
-		doDamage(target, Q5U8, 0x00);
+function void apply_damage_clamped(obj Q5U8, obj target, int damage, int Q5NM) {
+	int clamped_damage = clamp_damage_in_justice_region(caster, target, damage);
+	if (reverse) {
+		doDamage(target, caster, 0x00);
 	}
-	doDamage(Q5U8, target, Q5CL);
+	doDamage(caster, target, clamped_damage);
 	return();
 }
 
-function void Q423(obj Q5U8, obj target, int damage, int Q65M, int Q5NM) {
-	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
-	if (Q5NM) {
-		doDamage(target, Q5U8, 0x00);
+function void apply_typed_damage_clamped(obj Q5U8, obj target, int damage, int Q65M, int Q5NM) {
+	int clamped_damage = clamp_damage_in_justice_region(caster, target, damage);
+	if (reverse) {
+		doDamage(target, caster, 0x00);
 	}
-	doDamageType(Q5U8, target, Q5CL, Q65M);
+	doDamageType(caster, target, clamped_damage, damage_type);
 	return();
 }
 
@@ -1365,14 +1365,14 @@ function void configure_scroll_scripts(obj scroll, string Q5OL) {
 	return();
 }
 
-function void Q41U(obj scroll) {
-	int Q57F = getMiscData(scroll);
+function void validate_and_configure_scroll(obj scroll) {
+	int spell_num = getMiscData(scroll);
 	int objtype = getObjType(scroll);
-	if (objtype != get_spell_obj_type(Q57F)) {
+	if (objtype != get_spell_obj_type(spell_num)) {
 		deleteObject(scroll);
 		return();
 	}
-	configure_scroll_scripts(scroll, get_spell_name_by_misc(Q57F));
+	configure_scroll_scripts(scroll, get_spell_name_by_misc(spell_num));
 	return();
 }
 
@@ -1456,26 +1456,26 @@ function int get_stat_effect_callback_type(int Q5VX, int Q463) {
 	return(callback_type);
 }
 
-function int Q432(obj user, int Q5VX, int Q463) {
-	if (Q463 == 0x00) {
+function int has_stat_effect(obj user, int Q5VX, int Q463) {
+	if (delta == 0x00) {
 		return(0x00);
 	}
-	return(hasScript(user, get_stat_effect_script_name(Q5VX, Q463)));
+	return(hasScript(user, get_stat_effect_script_name(stat_type, delta)));
 }
 
-function void Q43I(obj user, int Q5VX, int Q463, int Q4NC) {
-	if (Q463 == 0x00) {
+function void apply_stat_effect(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (delta == 0x00) {
 		return();
 	}
 	if (!isMobile(user)) {
 		return();
 	}
-	string Q5OK = get_stat_effect_script_name(Q5VX, Q463);
-	int Q4AT = get_stat_effect_callback_type(Q5VX, Q463);
-	setObjVar(user, Q5OK, Q463);
-	int Q4I5 = modifyStat(user, Q5VX, Q463);
-	attachScript(user, Q5OK);
-	callback(user, Q4NC, Q4AT);
+	string effect_script = get_stat_effect_script_name(stat_type, delta);
+	int callback_type = get_stat_effect_callback_type(stat_type, delta);
+	setObjVar(user, effect_script, delta);
+	int stat_result = modifyStat(user, stat_type, delta);
+	attachScript(user, effect_script);
+	callback(user, duration, callback_type);
 	return();
 }
 
@@ -1497,8 +1497,8 @@ function int Q41Q(obj user, int Q5VX, int Q463, int Q4NC) {
 	if (!isMobile(user)) {
 		return(0x00);
 	}
-	if (!Q432(user, Q5VX, Q463)) {
-		Q43I(user, Q5VX, Q463, Q4NC);
+	if (!has_stat_effect(user, Q5VX, Q463)) {
+		apply_stat_effect(user, Q5VX, Q463, Q4NC);
 		return(0x01);
 	}
 	return(0x00);
@@ -1536,18 +1536,18 @@ function int is_reflective_object(obj it) {
 	return(hasScript(it, "reflctor"));
 }
 
-function void Q42D(obj it, int Q5VX, int Q4ID) {
-	int Q463 = 0x01;
-	if (!Q4ID) {
-		Q463 = 0x00 - 0x01;
+function void remove_stat_effect(obj it, int Q5VX, int Q4ID) {
+	int delta = 0x01;
+	if (!is_up) {
+		delta = 0x00 - 0x01;
 	}
 	if (!isMobile(it)) {
 		return();
 	}
-	string name = get_stat_effect_script_name(Q5VX, Q463);
+	string name = get_stat_effect_script_name(stat_type, delta);
 	if (hasObjVar(it, name)) {
-		Q463 = getObjVar(it, name);
-		modify_character_stat(it, Q5VX, 0x00 - Q463);
+		delta = getObjVar(it, name);
+		modify_character_stat(it, stat_type, 0x00 - delta);
 		removeObjVar(it, name);
 	}
 	if (hasScript(it, name)) {
@@ -1734,7 +1734,7 @@ function int Q428(obj Q5UY, int Q45Y, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
 			damage = apply_magic_resist_with_learn(Q5U8, dest, damage);
 		}
 	}
-	Q423(Q5U8, dest, damage, Q65M, Q5NQ);
+	apply_typed_damage_clamped(Q5U8, dest, damage, Q65M, Q5NQ);
 	return(damage);
 }
 
@@ -1856,8 +1856,8 @@ function int apply_helpful_spell_notoriety(obj Q5U8, obj dest, int Q5NM, int Q52
 	return(0x00);
 }
 
-function int Q41J(obj Q5U8, obj dest, int Q5NM, obj Q5UY) {
-	return(apply_helpful_spell_notoriety(Q5U8, dest, Q5NM, 0x01, get_spell_circle(Q5UY)));
+function int apply_spell_notoriety(obj Q5U8, obj dest, int Q5NM, obj Q5UY) {
+	return(apply_helpful_spell_notoriety(caster, dest, reverse, 0x01, get_spell_circle(spell)));
 }
 
 function void super_target_object(obj Q68S, obj Q68D) {
@@ -1949,7 +1949,7 @@ function void Q4M9(obj spell, obj caster) {
 	int Q5UX = get_spell_index_from_item(spell);
 	int Q5US = calculate_spell_difficulty(Q5UX);
 	int Q55B = get_spell_mana_cost(Q5US);
-	if (!Q49Q(caster, Q55B)) {
+	if (!validate_cast_prereqs(caster, Q55B)) {
 		return();
 	}
 	setObjVar(caster, "spellObj", spell);
@@ -2053,24 +2053,24 @@ function int has_teleporter_in_range(loc where, int range) {
 	return(0x00);
 }
 
-function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int walldur, int Q4UK, int Q4H9) {
+function int create_field_wall(obj user, int objtype, loc place, int Q67X, int Q5EC, int walldur, int Q4UK, int Q4H9) {
 	if (!canSeeLoc(user, place)) {
 		return(0x00);
 	}
 	if (has_teleporter_in_range(place, 0x03)) {
 		return(0x00);
 	}
-	obj Q4EZ = create_object_if_no_wall(objtype, place);
-	if (Q4EZ != NULL()) {
-		set_spell_caster(Q4EZ, user);
-		copyControllerInfo(Q4EZ, user);
-		setObjVar(Q4EZ, "newType", Q67X);
-		setObjVar(Q4EZ, "walltype", Q5EC);
-		setObjVar(Q4EZ, "walldur", walldur);
-		attachScript(Q4EZ, "crtwall");
-		shortcallback(Q4EZ, Q4H9, 0x2E);
+	obj wall_obj = create_object_if_no_wall(objtype, place);
+	if (wall_obj != NULL()) {
+		set_spell_caster(wall_obj, user);
+		copyControllerInfo(wall_obj, user);
+		setObjVar(wall_obj, "newType", new_type);
+		setObjVar(wall_obj, "walltype", wall_type);
+		setObjVar(wall_obj, "walldur", walldur);
+		attachScript(wall_obj, "crtwall");
+		shortcallback(wall_obj, delay_ticks, 0x2E);
 		if (!getCompileFlag(0x01)) {
-			if (Q4UK) {
+			if (is_harmful) {
 				report_crime_at_location(user, place, 0x01, 0x00);
 			}
 		}
@@ -2194,7 +2194,7 @@ function int has_gate_at_loc(loc where, obj Q68S) {
 	return(0x00);
 }
 
-function int Q46L(loc where) {
+function int gate_exists_at(loc where) {
 	return(has_gate_at_loc(where, NULL()));
 }
 

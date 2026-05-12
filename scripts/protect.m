@@ -27,7 +27,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {

@@ -34,7 +34,7 @@ trigger oortargetobj {
 	string name;
 	if (skillTest(user, 0x03)) {
 		setObjVar(usedon, "appraising", 0x01);
-		name = Q4JM(user, usedon);
+		name = identify_item(user, usedon);
 	}
 	if (name == "") {
 		if (hasObjVar(usedon, "lookAtText")) {

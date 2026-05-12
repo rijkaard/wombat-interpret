@@ -32,7 +32,7 @@ function int Q4KC(obj user, obj usedon) {
 		}
 		attachScript(usedon, "reminvis");
 		setInvisible(usedon, 0x01);
-		int Q527 = Q41J(user, usedon, 0x00, this);
+		int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 		callback(usedon, Q4NC, 0x1F);
 		Q5NC = 0x01;
 	}

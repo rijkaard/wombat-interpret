@@ -1,0 +1,12 @@
+Changed renames: 4 of 34 total
+
+"inscribe.Q65B"       "prepare_inscription" → "show_inscription_menu"  // The function's primary action is building per-circle spell lists and presenting a selectType dialog, not performing inscription; show_inscription_menu describes that more precisely.
+"inscribe.Q65B:Q5BD"  "buf" → "reagent_list"  // Q5BD is used elsewhere in the inheritance chain as the reagent list parameter name; matching that convention here avoids confusion even if the local is unused in this scope.
+"mining.Q4S7"         "begin_mining_at" → "prepare_mining_at"  // The function validates and sets up state before delegating to begin_mining(), so begin_mining_at implies it does what begin_mining does, creating confusion.
+"mining.Q4S7:Q4Q1"    "resource_result" → "ok"  // This is a throwaway return-code from getResource used only to satisfy the call signature; a short name like ok is more idiomatic than resource_result.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  inscribe.m: Q65B builds and presents a circle-selection menu before any inscription work happens; the name is a reasonable description of the entry-point step.
+  mining.m: Q4S7 calls the existing begin_mining() internally, so naming it begin_mining_at creates a confusing near-duplicate pair; resource_result for a throwaway getResource return code is overly verbose.

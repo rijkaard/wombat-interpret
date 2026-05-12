@@ -1,0 +1,68 @@
+[
+  {
+    "script": "sumearthbase.m",
+    "commentary": "Two locals are inconsistent with the parallel fire and water elemental scripts: the duration variable and the pet-init return variable differ in name from their counterparts in sumfirebase and sumh2obase.",
+    "renames": {
+      "sumearthbase.Q4MI": { "verdict": "accept" },
+      "sumearthbase.Q4MI:Q5NC": { "verdict": "accept" },
+      "sumearthbase.Q4MI:Q4NC": {
+        "verdict": "suggest",
+        "suggestion": "duration",
+        "reason": "Parallel scripts sumfirebase and sumh2obase both use 'duration' for the same variable; 'despawn_delay' breaks cross-script consistency."
+      },
+      "sumearthbase.Q4MI:Q4VS": { "verdict": "accept" },
+      "sumearthbase.Q4MI:Q52W": { "verdict": "accept" },
+      "sumearthbase.Q4MI:Q4NE": { "verdict": "accept" },
+      "sumearthbase.Q4MI:Q5ND": {
+        "verdict": "suggest",
+        "suggestion": "pet_init_result",
+        "reason": "Parallel scripts sumfirebase and sumh2obase both use 'pet_init_result' for the same variable; 'init_result' is inconsistent."
+      }
+    }
+  },
+  {
+    "script": "sumfirebase.m",
+    "commentary": "",
+    "renames": {
+      "sumfirebase.Q4MJ": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q5NC": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q4NC": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q4VS": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q52W": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q4PE": { "verdict": "accept" },
+      "sumfirebase.Q4MJ:Q5ND": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sumh2obase.m",
+    "commentary": "Q5FG is populated but never read again in the function (dead code); the name is also more verbose than the convention warrants.",
+    "renames": {
+      "sumh2obase.Q4MK": { "verdict": "accept" },
+      "sumh2obase.Q4MK:Q5NC": { "verdict": "accept" },
+      "sumh2obase.Q4MK:Q4NC": { "verdict": "accept" },
+      "sumh2obase.Q4MK:Q4VS": { "verdict": "accept" },
+      "sumh2obase.Q4MK:Q5FG": {
+        "verdict": "suggest",
+        "suggestion": "loc_objects",
+        "reason": "'objects_at_loc' is verbose for a short-lived local; 'loc_objects' is more concise and equally clear."
+      },
+      "sumh2obase.Q4MK:Q52W": { "verdict": "accept" },
+      "sumh2obase.Q4MK:Q5ND": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "summoncrbase.m",
+    "commentary": "",
+    "renames": {
+      "summoncrbase.Q4MF": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q5NC": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q4NC": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q4VS": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q4F6": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q52W": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q4D5": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q4F3": { "verdict": "accept" },
+      "summoncrbase.Q4MF:Q5ND": { "verdict": "accept" }
+    }
+  }
+]

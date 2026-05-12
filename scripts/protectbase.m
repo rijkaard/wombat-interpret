@@ -22,7 +22,7 @@ function int Q4LV(obj user, obj usedon) {
 			setNaturalAC(usedon, getNaturalAC(usedon) + defenseBonus);
 			setObjVar(usedon, "defenseBonus", defenseBonus);
 			attachScript(usedon, "remprtct");
-			int Q527 = Q41J(user, usedon, 0x00, this);
+			int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 			callback(usedon, Q4NC, 0x13);
 			Q5NC = 0x01;
 		}

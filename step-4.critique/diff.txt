@@ -1,0 +1,37 @@
+Changed renames: 18 of 324 total
+
+"bounty.Q4Y1"             "check_and_report_kill" → "process_kill_report"  // The function schedules a bounty prompt callback and returns the kill count — it does not directly report the kill, making check_and_report_kill misleading.
+"housestuff.Q4X4"         "set_house_state_if_changed" → "change_house_state"  // The function both checks and changes state; 'set_house_state_if_changed' is redundantly verbose when the existing 'set_house_state' already handles the mutation and 'change_' naturally implies a no-op when there is nothing to change.
+"multistuff.Q58Y:Q4VS"    "loc" → "where"  // 'loc' is a type keyword in this language and would shadow it as a variable name.
+"multistuff.Q4WS"         "notify_vendors_house_decay" → "evict_vendors_on_decay"  // The function also removes the vendors objvar entirely after notifying, so it is an eviction, not just a notification.
+"old_human.Q4M5:Q61K"     "item" → "candidate_item"  // Q61K is also used as the parameter name in is_object_in_guard_list and check_static_objects_at_location; a more specific name avoids confusion when reading across inherited functions.
+"old_human.Q5TJ:Q619"     "words" → "speech_words"  // The script already uses a bare 'words' variable in handle_shop_query within the same file; a distinct name avoids visual ambiguity when reading the file.
+"old_human.Q5LX:Q60L"     "word" → "spoken_word"  // The variable is first assigned from args (a speech word) then reused for a person's name; 'word' alone is misleading for the second use and 'spoken_word' is more precise for the primary role.
+"pet.Q4IH"                "release_from_owner" → "abandon_owner"  // The function fires when loyalty hits zero and the pet goes rogue — the pet is abandoning the owner, not being released by one.
+"pet.Q4BR:Q698"           "command" → "cmd"  // All other command-handler functions (Q4BV, Q4BT) name this variable 'cmd'; 'command' is inconsistent.
+"pet.Q4C1:Q698"           "command" → "cmd"  // Consistent with Q4BV and Q4BT which use 'cmd' for the same Q698 command-word local.
+"pet.Q4C3:Q698"           "command" → "cmd"  // Consistent with Q4BV and Q4BT which use 'cmd' for the same Q698 command-word local.
+"polymrphbase.Q43S"       "apply_polymorph_by_type" → "cast_polymorph"  // Q43S is the spell-cast entry point that delegates to apply_polymorph; 'cast_polymorph' distinguishes it from the internal application function and drops the redundant '_by_type' suffix.
+"shipplank.Q5S5"          "check_plank_enter_range" → "handle_plank_enter"  // The function may teleport the mobile off the plank, so 'check_' understates its effect; 'handle_plank_enter' matches the enterrange trigger context.
+"spelskil.Q41U:Q57F"      "spell_index" → "spell_num"  // Q57F is the raw getMiscData() value (1-based spell number), not a 0-based index; get_spell_index_from_item subtracts 1 to produce the actual index, so 'spell_index' would misrepresent the value here.
+"sumearthbase.Q4MI:Q4NC"  "despawn_delay" → "duration"  // Parallel scripts sumfirebase and sumh2obase both use 'duration' for the same variable; 'despawn_delay' breaks cross-script consistency.
+"sumearthbase.Q4MI:Q5ND"  "init_result" → "pet_init_result"  // Parallel scripts sumfirebase and sumh2obase both use 'pet_init_result' for the same variable; 'init_result' is inconsistent.
+"sumh2obase.Q4MK:Q5FG"    "objects_at_loc" → "loc_objects"  // 'objects_at_loc' is verbose for a short-lived local; 'loc_objects' is more concise and equally clear.
+"tailor.Q65D:Q5TE"        "skill_result" → "skill_check"  // testSkillReal returns a pass/fail integer, not a result value; 'skill_check' better reflects the boolean nature of the outcome.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bounty.m: Q4Y1 is named check_and_report_kill but it schedules a deferred prompt (not a direct report) and also returns the kill count for the caller's threshold check; a more accurate name reflects both roles.
+  cook.m: Renames are accurate; Q4E9:Q66M and Q4E9:Q4QY correctly mirror the names already in use inside cook_item's body.
+  globals.m: Q4A7 is correctly read as a permission check on whether a mobile may cross the Britannia boundary; both origin params match the aliasing already present in is_entering_britannia / is_leaving_britannia.
+  guard.m: continue_patrol mirrors the ObjVar key continuePatrol exactly, which is the right choice for a local that holds its value.
+  multistuff.m: Q58Y's local named 'loc' shadows the loc type keyword; Q4WS does more than notify — it also removes the vendors objvar, making the name misleading.
+  old_human.m: Function names and most locals are well-chosen; no significant issues.
+  orderchaos.m: All proposed names are accurate and consistent with the existing readable counterparts in this script.
+  pet.m: Q4IH is named 'release_from_owner' but the function is triggered by loyalty failure and the pet abandoning its master, not by the owner releasing it; several command-handler locals inconsistently use 'command' vs 'cmd'.
+  polymrphbase.m: Q43S is a trivial one-liner wrapper over apply_polymorph; 'apply_polymorph_by_type' is redundant since the existing apply_polymorph already takes a type parameter.
+  shipplank.m: Q5S5 does more than check — it may teleport the mobile off the plank; 'check_plank_enter_range' understates the function's effect.
+  spelskil.m: Nearly all renames are accurate; one local name conflates the raw 1-based MiscData value with a 0-based index.
+  sumearthbase.m: Two locals are inconsistent with the parallel fire and water elemental scripts: the duration variable and the pet-init return variable differ in name from their counterparts in sumfirebase and sumh2obase.
+  sumh2obase.m: Q5FG is populated but never read again in the function (dead code); the name is also more verbose than the convention warrants.

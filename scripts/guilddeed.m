@@ -67,7 +67,7 @@ trigger message("canChangeName") {
 	string Q58D = "A new guild hath been founded, to be called " + name + "!";
 	barkTo(Q4QV, Q4QV, Q58D);
 	obj guild = createNoResObjectAt(0x0ED5, Q4UM);
-	if (!Q58X(myHome, guild)) {
+	if (!try_set_guildstone(myHome, guild)) {
 		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in on a given house or ship.");
 		deleteObject(guild);
 		return(0x00);

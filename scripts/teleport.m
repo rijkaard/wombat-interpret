@@ -23,11 +23,11 @@ trigger targetloc {
 	if (getZ(place) == (0x00 - 0x80)) {
 		return(0x00);
 	}
-	if (!Q5YC(user, this)) {
+	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
 	if (Q4LT(user, place, this)) {
-		Q4MM(user, place);
+		cast_teleport(user, place);
 	} else {
 		display_spell_fizzle_effect(user);
 	}

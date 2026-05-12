@@ -11,7 +11,7 @@ function int Q4LR(obj user, obj usedon, int Q5NM) {
 		doMobAnimation(usedon, 0x374A, 0x0A, 0x0F, 0x00, 0x00);
 		sfx(there, 0x0205, 0x00);
 		if (!hasScript(usedon, "poisoned")) {
-			Q422(user, usedon, 0x00, Q5NM);
+			apply_damage_clamped(user, usedon, 0x00, Q5NM);
 			receiveUnhealthyActionFrom(usedon, user);
 			handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
 			if (isValid(usedon) && (!check_magic_resist_no_learn(user, usedon, 0x03))) {

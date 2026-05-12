@@ -117,7 +117,7 @@ function int can_report_death(obj killer, obj victim) {
 	return(0x01);
 }
 
-function int Q4Y1(obj killer, obj victim) {
+function int process_kill_report(obj killer, obj victim) {
 	if (can_report_death(killer, victim)) {
 		shortCallback(victim, 0x01, 0x8C);
 		if (0x00) {
@@ -126,10 +126,10 @@ function int Q4Y1(obj killer, obj victim) {
 	}
 	if (0x00) {
 		bark(killer, "Returning killcount.");
-		string Q4GQ;
-		int Q4Q1 = get_kill_count(killer);
-		Q4GQ = Q4Q1;
-		bark(killer, Q4GQ);
+		string kill_count_str;
+		int count = get_kill_count(killer);
+		kill_count_str = count;
+		bark(killer, kill_count_str);
 	}
 	return(get_kill_count(killer));
 }
@@ -509,7 +509,7 @@ function void setBounty(obj killer) {
 }
 
 function void Q4J1(obj killer, obj victim) {
-	if (Q4Y1(killer, victim) > 0x0A) {
+	if (process_kill_report(killer, victim) > 0x0A) {
 		setBounty(killer);
 	}
 	return();

@@ -2,32 +2,32 @@ inherits spelskil;
 
 member loc Q4E1;
 
-function int Q4JQ(obj user, loc place) {
-	int Q5NC = 0x00;
+function int summon_energy_vortex(obj user, loc place) {
+	int success = 0x00;
 	int damage;
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
-	list Q5FG;
-	getObjectsAt(Q5FG, place);
-	if (numInList(Q5FG) == 0x00) {
+	loc user_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(user_loc, place));
+	list objects_at_target;
+	getObjectsAt(objects_at_target, place);
+	if (numInList(objects_at_target) == 0x00) {
 		if (!getCompileFlag(0x01)) {
 			report_crime_at_location(user, Q4E1, 0x02, 0x00);
 		}
 		Q4E1 = place;
-		obj Q67S = createGlobalNPCAt(0x023D, Q4E1, 0x00);
-		if (Q67S != NULL()) {
-			Q5NC = 0x01;
-			copyControllerInfo(Q67S, user);
-			attachScript(Q67S, "vortexai");
-			attachScript(Q67S, "destcrea");
-			setObjVar(Q67S, "summonDifficulty", 0x0320);
+		obj vortex = createGlobalNPCAt(0x023D, Q4E1, 0x00);
+		if (vortex != NULL()) {
+			success = 0x01;
+			copyControllerInfo(vortex, user);
+			attachScript(vortex, "vortexai");
+			attachScript(vortex, "destcrea");
+			setObjVar(vortex, "summonDifficulty", 0x0320);
 			sfx(Q4E1, 0x0212, 0x00);
-			callback(Q67S, 0x5A, 0x08);
-			int Q4XF = doNPCHandleStates(Q67S);
+			callback(vortex, 0x5A, 0x08);
+			int state_result = doNPCHandleStates(vortex);
 		}
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

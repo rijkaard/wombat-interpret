@@ -1,0 +1,53 @@
+[
+  {
+    "script": "spelskil.m",
+    "commentary": "Nearly all renames are accurate; one local name conflates the raw 1-based MiscData value with a 0-based index.",
+    "renames": {
+      "spelskil.Q49Q": { "verdict": "accept" },
+      "spelskil.Q5YC": { "verdict": "accept" },
+      "spelskil.Q422": { "verdict": "accept" },
+      "spelskil.Q423": { "verdict": "accept" },
+      "spelskil.Q41U": { "verdict": "accept" },
+      "spelskil.Q432": { "verdict": "accept" },
+      "spelskil.Q43I": { "verdict": "accept" },
+      "spelskil.Q42D": { "verdict": "accept" },
+      "spelskil.Q41J": { "verdict": "accept" },
+      "spelskil.Q657": { "verdict": "accept" },
+      "spelskil.Q46L": { "verdict": "accept" },
+      "spelskil.Q49Q:Q55B": { "verdict": "accept" },
+      "spelskil.Q5YC:Q5UY": { "verdict": "accept" },
+      "spelskil.Q5YC:Q5LQ": { "verdict": "accept" },
+      "spelskil.Q422:Q5U8": { "verdict": "accept" },
+      "spelskil.Q422:Q5NM": { "verdict": "accept" },
+      "spelskil.Q422:Q5CL": { "verdict": "accept" },
+      "spelskil.Q423:Q5U8": { "verdict": "accept" },
+      "spelskil.Q423:Q65M": { "verdict": "accept" },
+      "spelskil.Q423:Q5NM": { "verdict": "accept" },
+      "spelskil.Q423:Q5CL": { "verdict": "accept" },
+      "spelskil.Q41U:Q57F": {
+        "verdict": "suggest",
+        "suggestion": "spell_num",
+        "reason": "Q57F is the raw getMiscData() value (1-based spell number), not a 0-based index; get_spell_index_from_item subtracts 1 to produce the actual index, so 'spell_index' would misrepresent the value here."
+      },
+      "spelskil.Q432:Q5VX": { "verdict": "accept" },
+      "spelskil.Q432:Q463": { "verdict": "accept" },
+      "spelskil.Q43I:Q5VX": { "verdict": "accept" },
+      "spelskil.Q43I:Q463": { "verdict": "accept" },
+      "spelskil.Q43I:Q4NC": { "verdict": "accept" },
+      "spelskil.Q43I:Q5OK": { "verdict": "accept" },
+      "spelskil.Q43I:Q4AT": { "verdict": "accept" },
+      "spelskil.Q43I:Q4I5": { "verdict": "accept" },
+      "spelskil.Q42D:Q5VX": { "verdict": "accept" },
+      "spelskil.Q42D:Q4ID": { "verdict": "accept" },
+      "spelskil.Q42D:Q463": { "verdict": "accept" },
+      "spelskil.Q41J:Q5U8": { "verdict": "accept" },
+      "spelskil.Q41J:Q5NM": { "verdict": "accept" },
+      "spelskil.Q41J:Q5UY": { "verdict": "accept" },
+      "spelskil.Q657:Q67X": { "verdict": "accept" },
+      "spelskil.Q657:Q5EC": { "verdict": "accept" },
+      "spelskil.Q657:Q4UK": { "verdict": "accept" },
+      "spelskil.Q657:Q4H9": { "verdict": "accept" },
+      "spelskil.Q657:Q4EZ": { "verdict": "accept" }
+    }
+  }
+]

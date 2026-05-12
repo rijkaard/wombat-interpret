@@ -1,7 +1,7 @@
 inherits spelskil;
 
 trigger objectloaded {
-	Q41U(this);
+	validate_and_configure_scroll(this);
 	return(0x01);
 }
 

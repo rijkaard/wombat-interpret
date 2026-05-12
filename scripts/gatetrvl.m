@@ -24,7 +24,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (validate_gate_travel_use(user, usedon)) {
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {

@@ -23,7 +23,7 @@ function int Q4K9(obj user, obj usedon) {
 			systemMessage(user, Q4PN + " points of damage have been healed.");
 		}
 		if (Q5MJ > 0x00) {
-			int Q527 = Q41J(user, usedon, 0x00, this);
+			int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 			Q5NC = 0x01;
 		}
 	}

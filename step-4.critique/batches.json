@@ -1,0 +1,72 @@
+[
+  {
+    "scripts": [
+      "blacksmith",
+      "bldsprtsbase",
+      "bounty",
+      "build"
+    ]
+  },
+  {
+    "scripts": [
+      "comcrystal",
+      "cook",
+      "globals",
+      "guard"
+    ]
+  },
+  {
+    "scripts": [
+      "harbormaster",
+      "housedeed",
+      "housestuff",
+      "human"
+    ]
+  },
+  {
+    "scripts": [
+      "multistuff",
+      "nonhuman",
+      "nrgyboltbase",
+      "nrgyvrtxbase"
+    ]
+  },
+  {
+    "scripts": [
+      "old_human",
+      "orderchaos",
+      "packanimal",
+      "paf_trig"
+    ]
+  },
+  {
+    "scripts": [
+      "pet",
+      "pf_trig",
+      "polymrphbase",
+      "shipplank"
+    ]
+  },
+  {
+    "scripts": [
+      "spelskil",
+      "statfix",
+      "sumairebase",
+      "sumdaembase"
+    ]
+  },
+  {
+    "scripts": [
+      "sumearthbase",
+      "sumfirebase",
+      "sumh2obase",
+      "summoncrbase"
+    ]
+  },
+  {
+    "scripts": [
+      "tailor",
+      "teleportbase"
+    ]
+  }
+]

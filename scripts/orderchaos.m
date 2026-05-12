@@ -18,30 +18,30 @@ function int has_chaos_sigil(obj Q68S) {
 	return(0x00);
 }
 
-function int Q4VD(obj Q68S) {
+function int has_faction_sigil(obj Q68S) {
 	if (Q4YU) {
-		return(has_order_sigil(Q68S));
+		return(has_order_sigil(player));
 	}
-	return(has_chaos_sigil(Q68S));
+	return(has_chaos_sigil(player));
 }
 
-function int Q4VB(obj Q68S) {
+function int has_rival_sigil(obj Q68S) {
 	if (Q4YU) {
-		return(has_chaos_sigil(Q68S));
+		return(has_chaos_sigil(player));
 	}
-	return(has_order_sigil(Q68S));
+	return(has_order_sigil(player));
 }
 
 function int Q5YE(obj speaker, obj this) {
 	list Q5H7;
 	string Q58D;
-	if (Q4VD(speaker)) {
+	if (has_faction_sigil(speaker)) {
 		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?", "Why dost thou ask about virtue guards when thou art one?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		bark(this, Q58D);
 		return(0x00);
 	}
-	if (Q4VB(speaker)) {
+	if (has_rival_sigil(speaker)) {
 		Q5H7 = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
 		bark(this, Q58D);
@@ -111,7 +111,7 @@ function void Q4CQ(obj speaker) {
 	if (is_speaker_rival_faction(speaker)) {
 		Q5H7 = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?";
 		Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
-		if (!Q4VD(speaker)) {
+		if (!has_faction_sigil(speaker)) {
 			Q58D = Q58D + "  I see you are in need of our shield.  Here you go.";
 			obj Q5RU;
 			if (Q4YU) {
@@ -165,7 +165,7 @@ trigger speech("*chaos*shield*") {
 	return(0x00);
 }
 
-function int Q4V2(obj speaker) {
+function int handle_yea_response(obj speaker) {
 	if (speaker != Q5YH) {
 		return(0x01);
 	}
@@ -173,21 +173,21 @@ function int Q4V2(obj speaker) {
 		Q5YH = NULL();
 		return(0x00);
 	}
-	obj Q5RU;
+	obj sigil;
 	if (Q4YU) {
-		Q5RU = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
+		sigil = requestCreateObjectIn(0x1BC3, getBackpack(speaker));
 	} else {
-		Q5RU = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
+		sigil = requestCreateObjectIn(0x1BC4, getBackpack(speaker));
 	}
-	if (Q5RU == NULL()) {
+	if (sigil == NULL()) {
 		bark(this, "I'm sorry, the ranks of the knights are currently full.");
 		return(0x00);
 	}
-	setObjVar(Q5RU, "owner", speaker);
-	list Q5H7 = "Excellent! Welcome to our ranks!", "Welcome to our ranks!", "Excellent!", "'Tis a good choice.", "Congratulations!", "I congratulate thee!";
-	string Q58D = Q5H7[random(0x00, numInList(Q5H7) - 0x01)];
-	Q58D = Q58D + " Thy shield is in thy backpack. Be sure that thou dost not lose thy reputation, or else thou shalt lose thy life with it.";
-	bark(this, Q58D);
+	setObjVar(sigil, "owner", speaker);
+	list responses = "Excellent! Welcome to our ranks!", "Welcome to our ranks!", "Excellent!", "'Tis a good choice.", "Congratulations!", "I congratulate thee!";
+	string msg = responses[random(0x00, numInList(responses) - 0x01)];
+	msg = msg + " Thy shield is in thy backpack. Be sure that thou dost not lose thy reputation, or else thou shalt lose thy life with it.";
+	bark(this, msg);
 	Q5YH = NULL();
 	return(0x00);
 }
@@ -202,11 +202,11 @@ function int handle_nay_response(obj speaker) {
 }
 
 trigger speech("yes") {
-	return(Q4V2(speaker));
+	return(handle_yea_response(speaker));
 }
 
 trigger speech("yea") {
-	return(Q4V2(speaker));
+	return(handle_yea_response(speaker));
 }
 
 trigger speech("no") {

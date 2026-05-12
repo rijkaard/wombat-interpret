@@ -24,11 +24,11 @@ trigger targetobj {
 	}
 	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
 		if (is_lockable(user, usedon)) {
-			if (!Q5YC(user, this)) {
+			if (!check_and_consume_reagents(user, this)) {
 				return(0x00);
 			}
 			if (Q4LT(user, getLocation(usedon), this)) {
-				Q4KM(user, usedon);
+				apply_magic_lock(user, usedon);
 			} else {
 				display_spell_fizzle_effect(user);
 			}

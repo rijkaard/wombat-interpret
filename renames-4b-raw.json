@@ -1,0 +1,42 @@
+{
+  "identify.Q4JM": "identify_item",
+
+  "incogntobase.Q49Z": "validate_incognito_target",
+
+  "inscribe.Q65B": "prepare_inscription",
+  "inscribe.Q65B:Q5UJ": "spellbook",
+  "inscribe.Q65B:Q5UP": "i",
+  "inscribe.Q65B:Q5LN": "n",
+  "inscribe.Q65B:Q626": "scroll",
+  "inscribe.Q65B:Q5UU": "spell_index",
+  "inscribe.Q65B:Q5US": "spell_circle",
+  "inscribe.Q65B:Q627": "mana_cost",
+  "inscribe.Q65B:Q4AQ": "cur_mana",
+  "inscribe.Q65B:Q625": "flag",
+  "inscribe.Q65B:Q5LO": "obj_ref",
+  "inscribe.Q65B:Q65R": "result",
+  "inscribe.Q65B:Q5BD": "buf",
+  "inscribe.Q65B:Q5E5": "count",
+  "inscribe.Q65B:Q4VA": "val",
+  "inscribe.Q65B:Q47B": "list_buf",
+  "inscribe.Q65B:Q5X2": "spell_name",
+  "inscribe.Q65B:Q66U": "user_loc",
+  "inscribe.Q65B:Q4D8": "circle_options",
+
+  "magclockbase.Q4KM": "apply_magic_lock",
+  "magclockbase.Q4KM:Q5NC": "success",
+  "magclockbase.Q4KM:Q4VS": "user_loc",
+
+  "markbase.Q43D": "validate_mark_target",
+
+  "marker.Q42Z": "update_rune_desc",
+  "marker.Q42Z:Q4XN": "rune",
+  "marker.Q42Z:Q55G": "mark_loc",
+  "marker.Q42Z:Q5AH": "rune_loc",
+  "marker.Q42Z:Q4HI": "desc",
+
+  "mining.Q4S7": "begin_mining_at",
+  "mining.Q4S7:Q4D6": "chunk_egg",
+  "mining.Q4S7:Q56Z": "metal_amount",
+  "mining.Q4S7:Q4Q1": "resource_result"
+}

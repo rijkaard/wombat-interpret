@@ -173,7 +173,7 @@ function void Q4GJ(obj victim, int damage) {
 	if (!isValid(victim)) {
 		return();
 	}
-	Q423(this, victim, damage, 0x01, 0x00);
+	apply_typed_damage_clamped(this, victim, damage, 0x01, 0x00);
 	sfx(getLocation(this), 0x023B, 0x00);
 	if (is_valid_spell_target(victim)) {
 		attachScript(victim, "poisoned");

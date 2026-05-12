@@ -6,7 +6,7 @@ trigger creation {
 }
 
 trigger enterrange(0x00) {
-	return(Q5S5(0x00, this, target));
+	return(handle_plank_enter(0x00, this, target));
 }
 
 trigger ooruse {
@@ -34,6 +34,6 @@ trigger use {
 }
 
 trigger multirecycle {
-	Q5RX(0x00, this, oldtype);
+	update_plank_on_recycle(0x00, this, oldtype);
 	return(0x01);
 }

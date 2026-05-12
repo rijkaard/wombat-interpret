@@ -185,8 +185,8 @@ trigger 0x64 enterrange(0x05) {
 	return(0x01);
 }
 
-function void Q5LC(list Q4OL) {
-	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+function void bark_nonhuman_speech(list Q4OL) {
+	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
 	generate_nonhuman_speech(this, 0x03);
 	bark(this, x);
 	return();
@@ -194,13 +194,13 @@ function void Q5LC(list Q4OL) {
 
 trigger 0x64 death {
 	list Q4GU = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
-	Q5LC(Q4GU);
+	bark_nonhuman_speech(Q4GU);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
 	list Q58D = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
-	Q5LC(Q58D);
+	bark_nonhuman_speech(Q58D);
 	return(0x01);
 }
 
@@ -208,7 +208,7 @@ trigger 0x64 washit {
 	list Q58D;
 	if (damamt < 0x01) {
 		Q58D = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
-		Q5LC(Q58D);
+		bark_nonhuman_speech(Q58D);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
@@ -216,6 +216,6 @@ trigger 0x64 washit {
 	} else {
 		Q58D = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
 	}
-	Q5LC(Q58D);
+	bark_nonhuman_speech(Q58D);
 	return(0x01);
 }

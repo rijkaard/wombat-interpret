@@ -12,8 +12,8 @@ trigger message("castspell") {
 	}
 	obj usedon = user;
 	if (validate_target_in_range(user, usedon, 0x00)) {
-		if (Q49Z(usedon)) {
-			if (!Q5YC(user, this)) {
+		if (validate_incognito_target(usedon)) {
+			if (!check_and_consume_reagents(user, this)) {
 				return(0x00);
 			}
 			if (Q4LT(user, getLocation(usedon), this)) {

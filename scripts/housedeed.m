@@ -4,28 +4,28 @@ function void placeholder_cleanup_function(obj Q5AO, loc Q5CV) {
 	return();
 }
 
-function obj Q4WU(obj Q4H5, obj user, loc place) {
-	int Q65M;
+function obj place_house_from_deed(obj Q4H5, obj user, loc place) {
+	int house_type;
 	if (!isHousingOkay(place, 0x01)) {
 		barkTo(user, user, "Housing can not be created in this area.");
 		return(NULL());
 	}
-	if (!hasObjVar(Q4H5, "myhousetype")) {
-		Q65M = 0x00;
+	if (!hasObjVar(deed, "myhousetype")) {
+		house_type = 0x00;
 	} else {
-		Q65M = getobjvar_int(Q4H5, "myhousetype");
+		house_type = getobjvar_int(deed, "myhousetype");
 	}
-	loc Q5CV = adjust_placement_loc(Q65M, place);
+	loc adjusted_loc = adjust_placement_loc(house_type, place);
 	Q5NG = (0x00 - 0x07);
-	obj Q5AO = place_house(Q65M, Q5CV);
-	if (Q5AO == NULL()) {
-		string Q58D = format_placement_error_message(Q5NG, "house", "valid terrain");
-		barkTo(user, user, Q58D);
-		return(Q5AO);
+	obj house = place_house(house_type, adjusted_loc);
+	if (house == NULL()) {
+		string error_msg = format_placement_error_message(Q5NG, "house", "valid terrain");
+		barkTo(user, user, error_msg);
+		return(house);
 	}
-	placeholder_cleanup_function(Q5AO, Q5CV);
-	setObjVar(Q5AO, "mydeed", Q4H5);
-	return(Q5AO);
+	placeholder_cleanup_function(house, adjusted_loc);
+	setObjVar(house, "mydeed", deed);
+	return(house);
 }
 
 function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
@@ -114,7 +114,7 @@ trigger targetloc {
 	if (!Q58Z(user, this)) {
 		return(0x00);
 	}
-	obj Q5AO = Q4WU(this, user, place);
+	obj Q5AO = place_house_from_deed(this, user, place);
 	if (Q5AO != NULL()) {
 		int Q5ND = initialize_placed_house(Q5AO, this, user);
 	}

@@ -335,7 +335,7 @@ function void update_patrol_list(obj this) {
 	return;
 }
 
-function void Q5HF(obj this) {
+function void do_patrol_step(obj this) {
 	int myPatrolDelay = 0x1E;
 	if (hasObjVar(this, "myPatrolDelay")) {
 		myPatrolDelay = getObjVar(this, "myPatrolDelay");
@@ -354,18 +354,18 @@ function void Q5HF(obj this) {
 	}
 	walkTo(this, where, 0x04);
 	Q68M++;
-	int Q5SZ = 0x01;
+	int continue_patrol = 0x01;
 	if (hasObjVar(this, "continuePatrol")) {
-		Q5SZ = getObjVar(this, "continuePatrol");
+		continue_patrol = getObjVar(this, "continuePatrol");
 	}
-	if (Q5SZ == 0x01) {
+	if (continue_patrol == 0x01) {
 		callBack(this, myPatrolDelay, 0x17);
 	}
 	return;
 }
 
 trigger callback(0x17) {
-	Q5HF(this);
+	do_patrol_step(this);
 	return(0x01);
 }
 

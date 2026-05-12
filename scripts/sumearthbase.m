@@ -1,40 +1,40 @@
 inherits spelskil;
 
-function int Q4MI(obj user) {
-	int Q5NC = 0x00;
-	int Q4NC;
-	loc Q4VS = getLocation(user);
+function int summon_earth_elemental(obj user) {
+	int success = 0x00;
+	int duration;
+	loc user_loc = getLocation(user);
 	loc there = find_summon_location(user);
 	if (!isInMap(there)) {
 		display_spell_fizzle_effect(user);
 		systemMessage(user, "There is no room to summon that here.");
 	} else {
-		faceHere(user, getDirectionInternal(Q4VS, there));
+		faceHere(user, getDirectionInternal(user_loc, there));
 		if (hasObjVar(this, "magicItemModifier")) {
-			int Q52W = getObjVar(this, "magicItemModifier");
-			Q4NC = 0x06 * Q52W;
+			int item_modifier = getObjVar(this, "magicItemModifier");
+			duration = 0x06 * item_modifier;
 		} else {
 			if (getSkillLevel(user, 0x19) < 0x0A) {
-				Q4NC = 0x14;
+				duration = 0x14;
 			} else {
-				Q4NC = 0x14 * getSkillLevel(user, 0x19) / 0x05;
+				duration = 0x14 * getSkillLevel(user, 0x19) / 0x05;
 			}
 		}
-		obj Q4NE = createGlobalNPCAt(0x0256, there, 0x00);
-		if (Q4NE != NULL()) {
+		obj elemental = createGlobalNPCAt(0x0256, there, 0x00);
+		if (elemental != NULL()) {
 			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 			sfx(there, 0x0217, 0x00);
-			setType(Q4NE, 0x0E);
-			animateMobile(Q4NE, 0x0C, 0x0F, 0x01, 0x00, 0x00);
-			attachScript(Q4NE, "destcrea");
-			setObjVar(Q4NE, "summonDifficulty", 0x02EE);
-			int Q5ND = initialize_pet_with_boss(Q4NE, user, 0x64, 0x01);
-			callback(Q4NE, Q4NC, 0x08);
-			Q5NC = 0x01;
+			setType(elemental, 0x0E);
+			animateMobile(elemental, 0x0C, 0x0F, 0x01, 0x00, 0x00);
+			attachScript(elemental, "destcrea");
+			setObjVar(elemental, "summonDifficulty", 0x02EE);
+			int pet_init_result = initialize_pet_with_boss(elemental, user, 0x64, 0x01);
+			callback(elemental, duration, 0x08);
+			success = 0x01;
 		} else {
 			bark(user, "Whoops...something got in the way.");
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

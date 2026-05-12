@@ -1,0 +1,7412 @@
+You are critiquing proposed Wombat script rename changes for a 1998 UO server.
+The Q-codes (Q4SW, Q5NC, etc.) are OSI-internal identifiers being replaced with readable snake_case names.
+Convention: all names must be snake_case.
+
+Your job: review each proposed rename. For each entry either ACCEPT it or SUGGEST a better name.
+Only suggest when the proposed name is wrong, misleading, too verbose, or inconsistent.
+
+OUTPUT: one JSON object per script, written to stdout as a JSON array. Format:
+[
+  {
+    "script": "scriptname",
+    "commentary": "one sentence overall note, or empty string if no issues",
+    "renames": {
+      "key": { "verdict": "accept" }
+      // OR:
+      "key": { "verdict": "suggest", "suggestion": "better_name", "reason": "brief reason" }
+    }
+  }
+]
+
+Rules:
+- verdict is ALWAYS either "accept" or "suggest" — never omit an entry
+- suggestion must be snake_case, concise, accurate to what the code does
+- reason must be one sentence max
+- Do not suggest names that clash with existing renamed symbols or engine functions
+- Locals/params: prefer short names scoped to the function's purpose (e.g. "i", "count", "result" are fine if unambiguous in context)
+- Functions: prefer verb_noun format where the verb describes the action
+
+ENGINE API (built-in functions available to all scripts):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+
+=== SCRIPT: blacksmith.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+PROPOSED RENAMES:
+{
+  "blacksmith.Q4ER": "craft_item"   // function or member
+  "blacksmith.Q4ER:Q4Q1": "result"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q56Z": "metal_count"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q5NY": "recipe_index"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q573": "required_metal"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q4F0": "new_item"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q570": "metal_lost"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q47G": "backpack"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q4Q4": "put_result"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q59A": "quality_pct"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q47C": "avg_damage"   // local/param in Q4ER
+  "blacksmith.Q4ER:Q48Q": "damage_modifier"   // local/param in Q4ER
+}
+
+--- SOURCE: blacksmith.m ---
+inherits itemmanip;
+
+forward void Q555();
+
+forward void cleanup();
+
+forward void Q4ER();
+
+member obj Q62D;
+
+member list Q5NZ;
+
+function void collect_metals_from_container(list metal, obj Q57Q) {
+	clearList(metal);
+	for (int metal_type_id = 0x1BEF; metal_type_id <= 0x1BF4; metal_type_id++) {
+		getObjectsOfTypeIn(metal, container_obj, metal_type_id);
+	}
+	return();
+}
+
+function int count_metal(obj Q57Q) {
+	int total = 0x00;
+	list metal;
+	clearList(metal);
+	collect_metals_from_container(metal, container);
+	for (int num = numInList(metal); num > 0x00; num--) {
+		int amount;
+		int result = getResource(amount, metal[0x00], "metal", 0x03, 0x02);
+		total = total + amount;
+		removeItem(metal, 0x00);
+	}
+	return(total);
+}
+
+function void transfer_metal_to_item(obj Q4F0, obj Q62D, int Q571) {
+	int total;
+	list metal;
+	clearList(metal);
+	collect_metals_from_container(metal, source);
+	for (int num = numInList(metal); num > 0x00; num--) {
+		int metal_qty;
+		obj metal_obj = metal[0x00];
+		int result = getResource(metal_qty, metal_obj, "metal", 0x03, 0x02);
+		if (amount >= metal_qty) {
+			transferResources(item, metal_obj, metal_qty, "metal");
+			deleteObject(metal_obj);
+			removeItem(metal, 0x00);
+			amount = amount - metal_qty;
+		} else {
+			transferResources(item, metal_obj, amount, "metal");
+			result = getResource(metal_qty, metal_obj, "metal", 0x03, 0x02);
+			if (metal_qty < 0x01) {
+				deleteObject(metal_obj);
+			}
+			break;
+		}
+	}
+	clearList(metal);
+	return();
+}
+
+function int check_material_requirements(int Q5NY, int metal, int Q55Z) {
+	if (getArrayIntElem(0x00, 0x04, recipe_index) > metal) {
+		return(0x00);
+	}
+	if (getArrayIntElem(0x00, 0x05, recipe_index) > required_skill) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void open_crafting_menu(obj user, string Q636) {
+	list recipe_list;
+	clearList(recipe_list);
+	for (int i = 0x00; i < numInList(Q5NZ); i++) {
+		int recipe_index = Q5NZ[i];
+		append(recipe_list, getArrayIntElem(0x00, 0x00, recipe_index));
+		append(recipe_list, getArrayIntElem(0x00, 0x01, recipe_index));
+		append(recipe_list, getArrayStrElem(0x00, 0x02, recipe_index));
+	}
+	selectTypeAndHue(user, this, 0x00, callback_name, recipe_list);
+	return();
+}
+
+function int Q4DY(int metal, int Q55Z, int Q5VT, int Q5VN) {
+	int Q5NY = Q5VT;
+	while (Q5NY < 0x3D) {
+		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+		if (Q4HG > Q5VN) {
+			int Q4NT = numInList(Q5NZ);
+			int Q4NV = Q4DY(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
+			int Q5C8 = numInList(Q5NZ) - Q4NT;
+			if (Q5C8 > 0x01) {
+				truncateList(Q5NZ, Q4NT);
+				append(Q5NZ, Q5NY);
+			}
+			Q5NY = Q4NV;
+		} else {
+			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+				break;
+			}
+			if (check_material_requirements(Q5NY, metal, Q55Z)) {
+				append(Q5NZ, Q5NY);
+			}
+			Q5NY++;
+		}
+	}
+	return(Q5NY);
+}
+
+function int build_item_list(int Q5NY, int Q4HG, list Q65O) {
+	int debug_enabled = hasObjVar(this, "debugSkillInfo");
+	while (numInList(available_recipes)) {
+		setArrayIntElem(0x00, 0x00, recipe_index, available_recipes[0x00]);
+		setArrayIntElem(0x00, 0x03, recipe_index, skill_level);
+		obj sample_item = createNoResObjectAt(available_recipes[0x00], getLocation(this));
+		int required_resources = 0x00;
+		int Q4Q1 = getResource(required_resources, sample_item, "metal", 0x03, 0x00);
+		setArrayIntElem(0x00, 0x04, recipe_index, required_resources);
+		int val;
+		if (isReallyWeapon(sample_item)) {
+			val = required_resources + (getWeaponSpeed(sample_item) * getAverageDamage(sample_item) / 0x0C);
+		} else {
+			val = required_resources + (getMaxArmorClass(sample_item) * 0x02);
+		}
+		setArrayIntElem(0x00, 0x05, recipe_index, val);
+		string description = getNameByType(available_recipes[0x00]);
+		toUpper(description, 0x00, 0x01);
+		if (debug_enabled) {
+			description = description + ". $" + val + ", " + required_resources + " metal";
+		} else {
+			description = "Build " + description + ", " + required_resources + " metal.";
+		}
+		setArrayStrElem(0x00, 0x02, recipe_index, description);
+		deleteObject(sample_item);
+		removeItem(available_recipes, 0x00);
+		recipe_index++;
+	}
+	return(recipe_index);
+}
+
+function void init_recipe_table() {
+	if (hasObjVar(this, "debugSkillInfo")) {
+		deleteArray(0x00);
+	}
+	if (isArrayInit(0x00)) {
+		return();
+	}
+	list row = 0x00, 0x01, "COL_NAME", 0x03, 0x04, 0x05;
+	initArray(0x00, 0x06, 0x3D, row);
+	int idx = 0x00;
+	row = 0x0FAF, 0x00, "Repair an Item", 0x00;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13ED, 0x36, "Build Armor", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13EC, 0x36, "Build Ring Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x13BF, 0x36, "Build Chain Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x13BB, 0x13BE, 0x13BF;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1415, 0x36, "Build Plate Armor", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1408, 0x36, "Build Helmets", 0x03;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+	idx = build_item_list(idx, 0x03, row);
+	row = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1B74, 0x36, "Build Shields", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
+	idx = build_item_list(idx, 0x01, row);
+	row = 0x0F45, 0x36, "Build Weapons", 0x01;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F61, 0x36, "Build Blades", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F51, 0x1441, 0x13FF, 0x1401, 0x13B6, 0x0F5E, 0x0F61, 0x13B9;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x13FB, 0x36, "Build Axes", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F47, 0x0F49, 0x0F45, 0x1443, 0x0F4B, 0x13FB, 0x13B0;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x0F4D, 0x36, "Build Pole Arms", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x1403, 0x0F62, 0x1405, 0x0F4D, 0x143F;
+	idx = build_item_list(idx, 0x02, row);
+	row = 0x1407, 0x36, "Build Bludgeoning Weapons", 0x02;
+	setArrayElems(0x00, 0x00, idx, row);
+	idx++;
+	row = 0x0F5C, 0x143B, 0x1407, 0x1439, 0x143D;
+	idx = build_item_list(idx, 0x02, row);
+	debugMessage("BlackSmithing Loaded:  Allocated Rows= " + 0x3D + " Computed Rows:" + idx);
+	int min_val = 0x000F4240;
+	int max_val = 0x00;
+	int i;
+	int val;
+	int min_type;
+	int max_type;
+	for (i = 0x01; i < idx; i++) {
+		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
+			val = getArrayIntElem(0x00, 0x05, i);
+			if (max_val < val) {
+				max_val = val;
+				max_type = getArrayIntElem(0x00, 0x00, i);
+			}
+			if (min_val > val) {
+				min_val = val;
+				min_type = getArrayIntElem(0x00, 0x00, i);
+			}
+		}
+	}
+	debugMessage("Min Value=" + min_val + " (" + min_type + ") Max Value=" + max_val + " (" + max_type + ")");
+	int range = max_val - min_val;
+	for (i = 0x01; i < idx; i++) {
+		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
+			val = getArrayIntElem(0x00, 0x05, i);
+			int norm_val = (val - min_val) * 0x03E8 / range;
+			setArrayIntElem(0x00, 0x05, i, norm_val);
+		}
+	}
+	return();
+}
+
+trigger creation {
+	init_recipe_table();
+	return(0x01);
+}
+
+trigger objectloaded {
+	init_recipe_table();
+	return(0x01);
+}
+
+function int check_anvil_and_forge(obj user) {
+	int has_anvil = 0x00;
+	int has_forge = 0x00;
+	list nearby_objects;
+	clearList(nearby_objects);
+	getObjectsInRange(nearby_objects, getLocation(user), 0x03);
+	int object_count = numInList(nearby_objects);
+	for (int i = 0x00; i < object_count; i++) {
+		int object_type = getObjType(nearby_objects[i]);
+		switch(object_type) {
+		case 0x0FAF
+		case 0x0FB0
+			has_anvil = 0x01;
+			break;
+		case 0x0FB1
+			has_forge = 0x01;
+			break;
+		}
+		if (object_type >= 0x197A) {
+			if (object_type <= 0x19A9) {
+				has_forge = 0x01;
+			}
+		}
+	}
+	if (!has_anvil) {
+		string error_message = "You are not near an anvil";
+		if (!has_forge) {
+			error_message = error_message + " or a forge.";
+		} else {
+			error_message = error_message + ".";
+		}
+		systemMessage(user, error_message);
+	} else {
+		if (!has_forge) {
+			systemMessage(user, "You are not near a forge.");
+		}
+	}
+	return(has_anvil && has_forge);
+}
+
+trigger targetobj {
+	cleanup();
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	if (!check_anvil_and_forge(user)) {
+		return(0x00);
+	}
+	if (isWeapon(usedon) && hasResource(usedon, resourceTypeToId("metal"))) {
+		if (isInContainer(usedon)) {
+			obj container = getTopmostContainer(usedon);
+			if (isMobile(container)) {
+				if (container != user) {
+					systemMessage(user, "You can't work on that item.");
+					return(0x00);
+				}
+			}
+		}
+		int Q4G6 = getWeaponCurHP(usedon);
+		int Q56H = getWeaponMaxHP(usedon);
+		if ((Q56H == 0x00) || (Q4G6 >= Q56H)) {
+			systemMessage(user, "That is already in full repair.");
+			return(0x00);
+		}
+		int Q5MK = (Q56H - Q4G6) * 0x04E2 / Q56H - 0xFA;
+		int Q4Q1;
+		int success = testAndLearnSkill(user, 0x07, Q5MK, 0x32);
+		Q56H--;
+		Q4G6--;
+		if (Q4G6 < 0x01) {
+			systemMessage(user, "You destroyed the item.");
+			deleteObject(usedon);
+		} else {
+			if (success > 0x00) {
+				Q4G6 = Q56H;
+				systemMessage(user, "You repair the item.");
+			}
+			Q4Q1 = setWeaponMaxHP(usedon, Q56H);
+			Q4Q1 = setWeaponCurHP(usedon, Q4G6);
+		}
+		if (consume_item_durability(user, this)) {
+			deleteObject(this);
+		}
+		return(0x00);
+	}
+	systemMessage(user, "You can't repair that.");
+	return(0x00);
+}
+
+trigger use {
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "That is being used by someone else.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x00);
+		callBack(this, 0x3C, 0x1B);
+	}
+	Q62D = user;
+	systemMessage(user, "What would you like to do?");
+	loc Q66U = getLocation(user);
+	int Q4Q1;
+	list Q5FD;
+	int Q5E6;
+	int Q620;
+	int i;
+	if (check_anvil_and_forge(user)) {
+		int Q5TE = getSkillLevelReal(user, 0x07);
+		int Q56Z = count_metal(user);
+		clearList(Q5NZ);
+		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
+		open_crafting_menu(user, "What would you like to do?");
+	} else {
+		cleanup();
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x00) {
+	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	removeCallback(this, 0x4A);
+	if (listindex == 0x00) {
+		cleanup();
+		return(0x00);
+	}
+	listindex--;
+	if (listindex >= numInList(Q5NZ)) {
+		cleanup();
+		return(0x00);
+	}
+	int Q5NY = Q5NZ[listindex];
+	if (Q5NY == 0x00) {
+		systemMessage(user, "Select item to repair.");
+		targetObj(user, this);
+		return(0x00);
+	}
+	clearList(Q5NZ);
+	if (getArrayIntElem(0x00, 0x01, Q5NY) != 0x36) {
+		append(Q5NZ, Q5NY);
+		shortCallback(this, 0x01, 0x4A);
+		return(0x00);
+	}
+	int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+	int Q56Z = count_metal(user);
+	int Q5TE = getSkillLevelReal(user, 0x07);
+	int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
+	open_crafting_menu(user, getArrayStrElem(0x00, 0x02, Q5NY));
+	return(0x00);
+}
+
+trigger callback(0x1B) {
+	cleanup();
+	return(0x00);
+}
+
+trigger callback(0x4A) {
+	int Q4Q1;
+	sfx(getLocation(this), 0x2A, 0x00);
+	int Q5L6 = random(0x00, 0x05);
+	if (Q5L6) {
+		shortCallback(this, Q5L6, 0x4A);
+	} else {
+		Q4ER();
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+	}
+	return(0x00);
+}
+
+function void Q4ER() {
+	int Q4Q1;
+	int Q56Z = count_metal(Q62D);
+	int Q5NY = Q5NZ[0x00];
+	int Q573 = getArrayIntElem(0x00, 0x04, Q5NY);
+	if (Q573 > Q56Z) {
+		systemMessage(Q62D, "The amount of metal changed since you started smithing the ingots.");
+		cleanup();
+		return();
+	}
+	int newType = getArrayIntElem(0x00, 0x00, Q5NY);
+	int success = testAndLearnSkill(Q62D, 0x07, getArrayIntElem(0x00, 0x05, Q5NY), 0x32);
+	obj Q4F0;
+	if (success <= 0x00) {
+		int Q570 = Q573 * (0x00 - success) / 0x03E8 + 0x01;
+		Q56Z = Q56Z - Q570;
+		Q4F0 = createNoResObjectIn(newType, Q62D);
+		transfer_metal_to_item(Q4F0, Q62D, Q570);
+		deleteObject(Q4F0);
+		systemMessage(Q62D, "You lost some metal.");
+		cleanup();
+		return();
+	}
+	Q4F0 = createNoResObjectAt(newType, getLocation(Q62D));
+	transfer_metal_to_item(Q4F0, Q62D, Q573);
+	obj Q47G = getBackpack(Q62D);
+	if (canHold(Q47G, Q4F0)) {
+		int Q4Q4 = putObjContainer(Q4F0, Q47G);
+		systemMessage(Q62D, "You create the item and put it in your backpack.");
+	} else {
+		systemMessage(Q62D, "You create the item and put it at your feet.");
+	}
+	int Q59A = 0x64;
+	if (success >= 0x0258) {
+		systemMessage(Q62D, "Due to your exceptional skill, it's quality is higher than average.");
+		Q59A = 0x78;
+	} else {
+		if (success < 0x012C) {
+			systemMessage(Q62D, "You were barely able to make this item.  It's quality is below average.");
+			Q59A = 0x50;
+		}
+	}
+	if (Q59A != 0x64) {
+		Q4Q1 = setWeaponMaxHP(Q4F0, getWeaponMaxHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setWeaponCurHP(Q4F0, getWeaponCurHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setMaxArmorClass(Q4F0, getMaxArmorClass(Q4F0) * Q59A / 0x64);
+		int Q47C = getAverageDamage(Q4F0);
+		if (Q47C > 0x00) {
+			int Q48Q = Q47C * (Q59A - 0x64) / 0x64;
+			add_weapon_class_modifiers(this, 0x00, 0x00, Q48Q, 0x00);
+		}
+	}
+	cleanup();
+	if (consume_item_durability(Q62D, this)) {
+		deleteObject(this);
+	}
+	return();
+}
+
+function void cleanup() {
+	clearList(Q5NZ);
+	Q62D = NULL();
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return();
+}
+
+
+--- INHERITED: itemmanip.m ---
+inherits sndfx;
+
+function void change_object_type_and_script(obj Q5G0, int newType) {
+	int old_object_type = getObjType(target_object);
+	string old_type_string = old_object_type;
+	string new_type_string = newType;
+	if (old_object_type != newType) {
+		setType(target_object, newType);
+		attachScript(target_object, new_type_string);
+		detachScript(target_object, old_type_string);
+	}
+	return();
+}
+
+function void describe_resource_contents(obj looker, string Q5N4) {
+	int resource_amount_contained;
+	if (getResource(resource_amount_contained, this, resource_type_name, 0x03, 0x02)) {
+		if (resource_amount_contained > 0x00) {
+			string amount_string_for_bark = resource_amount_contained;
+			barkTo(this, looker, "contains " + amount_string_for_bark + " " + resource_type_name);
+		}
+	} else {
+	}
+	return();
+}
+
+function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+	int source_resource_amount;
+	int dest_current_amount;
+	int dest_max_capacity;
+	int overflow_remainder;
+	int final_destination_amount;
+	int Q4Q1;
+	Q4Q1 = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
+	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
+		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
+		final_destination_amount = dest_max_capacity;
+		overflow_remainder = source_resource_amount - (dest_max_capacity - dest_current_amount);
+	} else {
+		transferResources(destination_container, source_container, source_resource_amount, resource_type_name);
+		final_destination_amount = dest_current_amount + source_resource_amount;
+		overflow_remainder = 0x00;
+	}
+	appendToList(result_values_list, overflow_remainder);
+	appendToList(result_values_list, final_destination_amount);
+	return();
+}
+
+function void update_facing_type(int north, int east, int south, int west) {
+	loc cur_loc = getLocation(this);
+	loc ref_loc;
+	if (hasObjVar(this, "LOCATION")) {
+		ref_loc = getObjVar(this, "LOCATION");
+	} else {
+		ref_loc = cur_loc;
+	}
+	int ref_x = getX(ref_loc);
+	int ref_y = getY(ref_loc);
+	int cur_x = getX(cur_loc);
+	int cur_y = getY(cur_loc);
+	int dx = ref_x - cur_x;
+	int dy = ref_y - cur_y;
+	int abs_dx;
+	int abs_dy;
+	int neg_one = 0x00 - 0x01;
+	if (dx < 0x00) {
+		abs_dx = dx * neg_one;
+	} else {
+		abs_dx = dx;
+	}
+	if (dy < 0x00) {
+		abs_dy = dy * neg_one;
+	} else {
+		abs_dy = dy;
+	}
+	if (abs_dx == abs_dy) {
+		if ((abs_dx == 0x00) && (abs_dy == 0x00)) {
+			return();
+		}
+		int rand_tie = random(0x00, 0x01);
+		if (rand_tie) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	} else {
+		if (abs_dx > abs_dy) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	}
+	loc location = getLocation(this);
+	setObjVar(this, "LOCATION", location);
+	return();
+}
+
+function int is_metal_armor(int Q5HC) {
+	switch(item_type_id) {
+	case 0x0C95
+	case 0x0C96
+	case 0x0C9E
+	case 0x0CCA
+	case 0x0CCB
+	case 0x0CCC
+	case 0x0CCD
+	case 0x0CCE
+	case 0x0CCF
+	case 0x0CD0
+	case 0x0CD1
+	case 0x0CD2
+	case 0x0CD3
+	case 0x0CD4
+	case 0x0CD5
+	case 0x0CD6
+	case 0x0CD7
+	case 0x0CD8
+	case 0x0CD9
+	case 0x0CDA
+	case 0x0CDB
+	case 0x0CDC
+	case 0x0CDD
+	case 0x0CDE
+	case 0x0CDF
+	case 0x0CE0
+	case 0x0CE1
+	case 0x0CE2
+	case 0x0CE3
+	case 0x0CE4
+	case 0x0CE5
+	case 0x0CE6
+	case 0x0CE8
+	case 0x0CF8
+	case 0x0CF9
+	case 0x0CFA
+	case 0x0CFB
+	case 0x0CFC
+	case 0x0CFD
+	case 0x0CFE
+	case 0x0CFF
+	case 0x0D00
+	case 0x0D01
+	case 0x0D02
+	case 0x0D03
+	case 0x0D41
+	case 0x0D42
+	case 0x0D43
+	case 0x0D44
+	case 0x0D45
+	case 0x0D46
+	case 0x0D47
+	case 0x0D48
+	case 0x0D49
+	case 0x0D4A
+	case 0x0D4B
+	case 0x0D4C
+	case 0x0D4D
+	case 0x0D4E
+	case 0x0D4F
+	case 0x0D50
+	case 0x0D51
+	case 0x0D52
+	case 0x0D53
+	case 0x0D6E
+	case 0x0D6F
+	case 0x0D70
+	case 0x0D71
+	case 0x0D72
+	case 0x0D73
+	case 0x0D74
+	case 0x0D75
+	case 0x0D76
+	case 0x0D77
+	case 0x0D78
+	case 0x0D79
+	case 0x0D7A
+	case 0x0D7B
+	case 0x0D7C
+	case 0x0D7D
+	case 0x0D7E
+	case 0x0D7F
+	case 0x0D84
+	case 0x0D85
+	case 0x0D86
+	case 0x0D87
+	case 0x0D88
+	case 0x0D89
+	case 0x0D8A
+	case 0x0D8B
+	case 0x0D8C
+	case 0x0D8D
+	case 0x0D8E
+	case 0x0D8F
+	case 0x0D90
+	case 0x0D94
+	case 0x0D95
+	case 0x0D96
+	case 0x0D97
+	case 0x0D98
+	case 0x0D99
+	case 0x0D9A
+	case 0x0D9A
+	case 0x0D9C
+	case 0x0D9D
+	case 0x0D9E
+	case 0x0D9F
+	case 0x0DA0
+	case 0x0DA1
+	case 0x0DA2
+	case 0x0DA3
+	case 0x0DA4
+	case 0x0DA5
+	case 0x0DA6
+	case 0x0DA7
+	case 0x0DA8
+	case 0x0DA9
+	case 0x0DAA
+	case 0x0DAB
+	case 0x12B6
+	case 0x12B7
+	case 0x12B8
+	case 0x12B9
+	case 0x12BA
+	case 0x12BB
+	case 0x12BC
+	case 0x12BD
+	case 0x12BE
+	case 0x1323
+	case 0x12C0
+	case 0x12C1
+	case 0x12C2
+	case 0x12C3
+	case 0x12C4
+	case 0x12C5
+	case 0x12C6
+	case 0x12C7
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_slashing_weapon(int Q5HC) {
+	switch(item_type_id) {
+	case 0x025C
+	case 0x025D
+	case 0x025E
+	case 0x025F
+	case 0x0260
+	case 0x0261
+	case 0x0262
+	case 0x0263
+	case 0x0264
+	case 0x0265
+	case 0x0266
+	case 0x0267
+	case 0x0268
+	case 0x0269
+	case 0x026A
+	case 0x026B
+	case 0x026C
+	case 0x026D
+	case 0x026E
+	case 0x026F
+	case 0x0270
+	case 0x0271
+	case 0x0272
+	case 0x0273
+	case 0x0274
+	case 0x0275
+	case 0x0276
+	case 0x027D
+	case 0x027E
+	case 0x027F
+	case 0x0280
+	case 0x053B
+	case 0x053C
+	case 0x053D
+	case 0x053E
+	case 0x053F
+	case 0x0540
+	case 0x0541
+	case 0x0542
+	case 0x0543
+	case 0x0544
+	case 0x0545
+	case 0x0546
+	case 0x0547
+	case 0x0548
+	case 0x0549
+	case 0x054A
+	case 0x054B
+	case 0x054C
+	case 0x054D
+	case 0x054E
+	case 0x054F
+	case 0x0551
+	case 0x0552
+	case 0x0553
+	case 0x056A
+	case 0x16E4
+	case 0x16E5
+	case 0x16E6
+	case 0x16E7
+	case 0x16E8
+	case 0x16E9
+	case 0x16EA
+	case 0x16EB
+	case 0x16EC
+	case 0x16ED
+	case 0x16EE
+	case 0x16EF
+	case 0x16F0
+	case 0x16F1
+	case 0x16F2
+	case 0x16F3
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_wieldable_armor(int Q5HC) {
+	if ((item_type_id >= 0xDC) && (item_type_id <= 0xE7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xEC) && (item_type_id <= 0xF7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xFC) && (item_type_id <= 0x0107)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x010C) && (item_type_id <= 0x0117)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x011E) && (item_type_id <= 0x0129)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0141) && (item_type_id <= 0x0144)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x01D3) && (item_type_id <= 0x01DA)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x021F) && (item_type_id <= 0x0243)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06CD) && (item_type_id <= 0x06DD)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06EB) && (item_type_id <= 0x06FE)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0709) && (item_type_id <= 0x0720)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0727) && (item_type_id <= 0x073E)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0745) && (item_type_id <= 0x075C)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x07BD) && (item_type_id <= 0x07D4)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0245) && (item_type_id <= 0x026D)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int consume_item_durability(obj user, obj Q66L) {
+	if (hasObjVar(target_item, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
+		if (lifeRemaining > 0x01) {
+			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
+		} else {
+			string name = getNameByType(getObjType(this));
+			systemMessage(user, "You destroyed the " + name + ".");
+			return(0x01);
+		}
+	} else {
+		setObjVar(target_item, "lifeRemaining", 0x32);
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: sndfx.m ---
+inherits sk_table;
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (is_entering_britannia(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: bldsprtsbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+PROPOSED RENAMES:
+{
+  "bldsprtsbase.Q4IZ": "summon_blood_spirit"   // function or member
+  "bldsprtsbase.Q4IZ:Q5NC": "success"   // local/param in Q4IZ
+  "bldsprtsbase.Q4IZ:Q4VS": "user_loc"   // local/param in Q4IZ
+  "bldsprtsbase.Q4IZ:Q5FG": "objects_at_loc"   // local/param in Q4IZ
+  "bldsprtsbase.Q4IZ:Q5VB": "spirit"   // local/param in Q4IZ
+}
+
+--- SOURCE: bldsprtsbase.m ---
+inherits spelskil;
+
+member loc Q4E1;
+
+member obj Q57L;
+
+function obj summon_spirit(loc location, obj Q5UY, obj caster) {
+	obj spirit = createGlobalNPCAt(0x023E, location, 0x00);
+	if (spirit != NULL()) {
+		copyControllerInfo(spirit, caster);
+		attachScript(spirit, "bspiritai");
+		attachScript(spirit, "destcrea");
+		setObjVar(spirit, "summonDifficulty", 0x01F4);
+		callback(spirit, 0x78, 0x08);
+		if (!getCompileFlag(0x01)) {
+			report_crime_at_location(spirit, location, 0x02, 0x00);
+		}
+		int result = doNPCHandleStates(spirit);
+	}
+	return(spirit);
+}
+
+function int Q4IZ(obj user, loc place) {
+	int Q5NC = 0x00;
+	int damage;
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	list Q5FG;
+	getObjectsAt(Q5FG, place);
+	if (numInList(Q5FG) == 0x00) {
+		doLocAnimation(place, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		Q57L = user;
+		Q4E1 = place;
+		if (!getCompileFlag(0x01)) {
+			report_crime_at_location(user, place, 0x02, 0x00);
+		}
+		obj Q5VB = summon_spirit(Q4E1, this, user);
+		if (isValid(Q5VB)) {
+			Q5NC = 0x01;
+		}
+	} else {
+		barkTo(user, user, "That location is blocked.");
+	}
+	trigger_mana_drain(this);
+	return(Q5NC);
+}
+
+
+--- INHERITED: spelskil.m ---
+inherits sndfx;
+
+function int calculate_spell_cast_time_ms(int Q52T) {
+	return((circle_level - 0x01) * 0x03E8 / 0x07);
+}
+
+function void animate_spell_casting(obj user, int Q68O) {
+	int item_type_id = getObjType(user);
+	if (item_type_id < 0xC8) {
+		if (item_type_id == 0x16) {
+			animateMobile(user, 0x04 + cast_type - 0x01, 0x04, 0x01, 0x00, 0x00);
+			return();
+		}
+		if ((item_type_id != 0x18) && (item_type_id != 0x09) && (item_type_id != 0x0A) && (item_type_id != 0x04)) {
+			return();
+		}
+		switch(cast_type) {
+		case 0x01
+			animateMobile(user, 0x0C, 0x07, 0x01, 0x00, 0x00);
+			break;
+		case 0x02
+		case 0x03
+			animateMobile(user, 0x0D, 0x07, 0x01, 0x00, 0x00);
+			break;
+		}
+	} else {
+		if (item_type_id >= 0x0190) {
+			if (getItemAtSlot(user, 0x19) != NULL()) {
+				return();
+			}
+			switch(cast_type) {
+			case 0x01
+				animateMobile(user, 0x10, 0x07, 0x01, 0x00, 0x00);
+				break;
+			case 0x02
+			case 0x03
+				animateMobile(user, 0x11, 0x06, 0x01, 0x00, 0x00);
+				break;
+			}
+		}
+	}
+	return();
+}
+
+function int is_weapon_type(obj it) {
+	int obj_type = getObjType(it);
+	if ((obj_type < 0x1F2D) || (obj_type > 0x1F6C)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int is_specific_object(obj it) {
+	if (!isValid(it)) {
+		return(0x00)}
+	if (getObjType(it) == 0x0EFA) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_scroll(obj it) {
+	if (is_weapon_type(it)) {
+		obj container = containedBy(it);
+		if (container == NULL()) {
+			return(0x01);
+		}
+		if (!is_specific_object(container)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int isScroll() {
+	return(is_scroll(this));
+}
+
+function int check_sufficient_mana(obj user, int Q4EF) {
+	if (required_mana > (getCurMana(user))) {
+		barkToHued(user, user, 0x22, "Insufficient mana for this spell.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int get_spell_index_from_item(obj it) {
+	int num = getMiscData(it) - 0x01;
+	return(num);
+}
+
+function int increment_spell_circle(int Q5UX) {
+	return(spell_circle_id + 0x01);
+}
+
+function int get_spell_circle(obj Q4XN) {
+	int circle = 0x02;
+	if (is_weapon_type(spell_item)) {
+		circle = (get_spell_index_from_item(spell_item) / 0x08) + 0x01;
+	}
+	return(circle);
+}
+
+function int calculate_spell_difficulty(int num) {
+	return((num / 0x08) + 0x01);
+}
+
+function int get_spell_mana_cost(int Q52T) {
+	int required_mana = 0x00;
+	switch(circle_level) {
+	case 0x01
+		required_mana = 0x04;
+		break;
+	case 0x02
+		required_mana = 0x06;
+		break;
+	case 0x03
+		required_mana = 0x09;
+		break;
+	case 0x04
+		required_mana = 0x0B;
+		break;
+	case 0x05
+		required_mana = 0x0E;
+		break;
+	case 0x06
+		required_mana = 0x14;
+		break;
+	case 0x07
+		required_mana = 0x28;
+		break;
+	case 0x08
+		required_mana = 0x32;
+		break;
+	}
+	return(required_mana);
+}
+
+function int is_hand_free(obj it) {
+	if (it == NULL()) {
+		return(0x01);
+	}
+	if (is_specific_object(it)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q49Q(obj user, int Q55B) {
+	obj rightHand = getItemAtSlot(user, 0x01);
+	obj leftHand = getItemAtSlot(user, 0x02);
+	if (!is_hand_free(rightHand)) {
+		barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
+		return(0x00);
+	}
+	if (getCompileFlag(0x01)) {
+		if (!is_hand_free(leftHand)) {
+			barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
+			return(0x00);
+		}
+	} else {
+		if ((!isUsingVirtueShield(user)) && (!is_hand_free(leftHand))) {
+			barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
+			return(0x00);
+		}
+	}
+	if (!check_sufficient_mana(user, Q55B)) {
+		barkToHued(user, user, 0x22, "Not enough mana to cast this spell.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q49R(obj user, loc usedon, int Q55B) {
+	loc Q671 = getLocation(user);
+	if ((!areSpellsOkay(usedon)) || (!areSpellsOkay(Q671))) {
+		barkToHued(user, user, 0x22, "You can not cast spells here.");
+		return(0x00);
+	}
+	return(Q49Q(user, Q55B));
+}
+
+function int Q4LU(obj user, loc usedon, int Q5UX, int Q50V) {
+	if (isPlayer(user)) {
+		if (hasObjVar(user, "spellCastersLevel")) {
+			removeObjVar(user, "spellCastersLevel");
+		}
+	}
+	remove_invis_and_hidesk(user, 0x00);
+	int Q5US = calculate_spell_difficulty(Q5UX);
+	int Q55B = get_spell_mana_cost(Q5US);
+	if (!Q49R(user, usedon, Q55B)) {
+		return(0x00);
+	}
+	int Q5TG = 0x00;
+	if (Q50V) {
+		Q5TG = 0x02;
+	}
+	int Q4IB = calculate_spell_cast_time_ms(Q5US - Q5TG);
+	if (testAndLearnSkill(user, 0x19, Q4IB, 0x28) <= 0x00) {
+		return(0x00);
+	}
+	loseMana(user, Q55B);
+	return(0x01);
+}
+
+function int Q4LT(obj user, loc usedon, obj Q5UY) {
+	int Q50V = is_scroll(Q5UY);
+	int Q5UX = get_spell_index_from_item(Q5UY);
+	return(Q4LU(user, usedon, Q5UX, Q50V));
+}
+
+function int consume_spell_reagents(obj user, list Q5BD) {
+	int current_reagent_type = 0x00;
+	int insufficient_reagents_flag = 0x00;
+	for (int reagent_index = 0x00; (reagent_index < numInList(Q5BD)) && (insufficient_reagents_flag == 0x00); reagent_index++) {
+		current_reagent_type = Q5BD[reagent_index];
+		if (getGeneric(user, current_reagent_type) <= 0x00) {
+			insufficient_reagents_flag = 0x01;
+			break;
+		}
+	}
+	if (insufficient_reagents_flag == 0x01) {
+		if (isPlayer(user)) {
+			barkToHued(user, user, 0x22, "More reagents are needed for this spell.");
+		}
+		return(0x00);
+	} else {
+		for (int consumption_index = 0x00; consumption_index < numInList(Q5BD); consumption_index++) {
+			current_reagent_type = Q5BD[consumption_index];
+			destroyGeneric(user, current_reagent_type, 0x01);
+		}
+		return(0x01);
+	}
+	if (isPlayer(user)) {
+		bark(user, "BUG! Please report: Invalid takeReagent return.");
+	}
+	return(0x00);
+}
+
+function void display_spell_fizzle_effect(obj user) {
+	if (isPlayer(user)) {
+		barkTo(user, user, "The spell fizzles.");
+	}
+	doMobAnimation(user, 0x3735, 0x06, 0x1E, 0x00, 0x00);
+	sfx(getLocation(user), 0x5C, 0x00);
+	return();
+}
+
+function obj create_object_at_good_z(int Q5F8, loc place) {
+	int object_height = getTileHeight(obj_type);
+	int upper_z_bound = getZ(place) + 0x10;
+	int lower_z_bound = getZ(place) - 0x10;
+	setZ(place, findGoodZ(place, lower_z_bound, upper_z_bound, object_height, 0x01));
+	if (getZ(place) != (0x00 - 0x80)) {
+		return(createGlobalObjectAt(obj_type, place));
+	}
+	return(NULL());
+}
+
+function int check_wall_in_z_range(loc where, int Q4VQ) {
+	list objects_in_range;
+	int base_z = getZ(where);
+	int max_z = base_z + z_range;
+	getObjectsAtInZRange(objects_in_range, where, base_z, max_z);
+	int num = numInList(objects_in_range);
+	obj it;
+	for (int i = 0x00; i < num; i++) {
+		it = objects_in_range[i];
+		if (hasScript(it, "crtwall")) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function obj create_object_if_no_wall(int Q5F8, loc place) {
+	int tile_height = getTileHeight(obj_type);
+	int upper_z = getZ(place) + 0x10;
+	int lower_z = getZ(place) - 0x10;
+	setZ(place, findGoodZ(place, lower_z, upper_z, tile_height, 0x01));
+	if (getZ(place) != (0x00 - 0x80)) {
+		if (!check_wall_in_z_range(place, tile_height)) {
+			return(createGlobalObjectAt(obj_type, place));
+		}
+	}
+	return(NULL());
+}
+
+function void populate_spell_reagents(list Q5LQ, int Q5UT) {
+	switch(spell_id) {
+	case 0x00
+		reagent_list = 0x0F7B, 0x0F88;
+		break;
+	case 0x01
+		reagent_list = 0x0F84, 0x0F85, 0x0F86;
+		break;
+	case 0x02
+		reagent_list = 0x0F85, 0x0F88;
+		break;
+	case 0x03
+		reagent_list = 0x0F84, 0x0F85, 0x0F8D;
+		break;
+	case 0x04
+		reagent_list = 0x0F7A, 0x0F88;
+		break;
+	case 0x05
+		reagent_list = 0x0F8D, 0x0F8C;
+		break;
+	case 0x06
+		reagent_list = 0x0F84, 0x0F8C, 0x0F8D;
+		break;
+	case 0x07
+		reagent_list = 0x0F84, 0x0F88;
+		break;
+	case 0x08
+		reagent_list = 0x0F7B, 0x0F86;
+		break;
+	case 0x09
+		reagent_list = 0x0F86, 0x0F88;
+		break;
+	case 0x0A
+		reagent_list = 0x0F84, 0x0F85;
+		break;
+	case 0x0B
+		reagent_list = 0x0F88, 0x0F8D;
+		break;
+	case 0x0C
+		reagent_list = 0x0F84, 0x0F8C, 0x0F8D;
+		break;
+	case 0x0D
+		reagent_list = 0x0F7B, 0x0F8C;
+		break;
+	case 0x0E
+		reagent_list = 0x0F84, 0x0F85, 0x0F8C;
+		break;
+	case 0x0F
+		reagent_list = 0x0F86, 0x0F88;
+		break;
+	case 0x10
+		reagent_list = 0x0F84, 0x0F86;
+		break;
+	case 0x11
+		reagent_list = 0x0F7A, 0x0F8C;
+		break;
+	case 0x12
+		reagent_list = 0x0F8C, 0x0F7B, 0x0F84;
+		break;
+	case 0x13
+		reagent_list = 0x0F88;
+		break;
+	case 0x14
+		reagent_list = 0x0F7B, 0x0F86;
+		break;
+	case 0x15
+		reagent_list = 0x0F7B, 0x0F86;
+		break;
+	case 0x16
+		reagent_list = 0x0F7B, 0x0F8C;
+		break;
+	case 0x17
+		reagent_list = 0x0F7B, 0x0F84;
+		break;
+	case 0x18
+		reagent_list = 0x0F84, 0x0F85, 0x0F86;
+		break;
+	case 0x19
+		reagent_list = 0x0F84, 0x0F85, 0x0F86, 0x0F8C;
+		break;
+	case 0x1A
+		reagent_list = 0x0F84, 0x0F88, 0x0F8C;
+		break;
+	case 0x1B
+		reagent_list = 0x0F7A, 0x0F8D, 0x0F8C;
+		break;
+	case 0x1C
+		reagent_list = 0x0F84, 0x0F85, 0x0F86, 0x0F8D;
+		break;
+	case 0x1D
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
+		break;
+	case 0x1E
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8D;
+		break;
+	case 0x1F
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86;
+		break;
+	case 0x20
+		reagent_list = 0x0F7A, 0x0F86, 0x0F88;
+		break;
+	case 0x21
+		reagent_list = 0x0F84, 0x0F7A, 0x0F8D, 0x0F8C;
+		break;
+	case 0x22
+		reagent_list = 0x0F7B, 0x0F84, 0x0F88;
+		break;
+	case 0x23
+		reagent_list = 0x0F84, 0x0F86, 0x0F8D;
+		break;
+	case 0x24
+		reagent_list = 0x0F7A, 0x0F86, 0x0F88, 0x0F8C;
+		break;
+	case 0x25
+		reagent_list = 0x0F84, 0x0F86, 0x0F8D;
+		break;
+	case 0x26
+		reagent_list = 0x0F7A, 0x0F88, 0x0F8D;
+		break;
+	case 0x27
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
+		break;
+	case 0x28
+		reagent_list = 0x0F84, 0x0F86, 0x0F8C;
+		break;
+	case 0x29
+		reagent_list = 0x0F7A, 0x0F88;
+		break;
+	case 0x2A
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
+		break;
+	case 0x2B
+		reagent_list = 0x0F7B, 0x0F88;
+		break;
+	case 0x2C
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86;
+		break;
+	case 0x2D
+		reagent_list = 0x0F84, 0x0F86, 0x0F88, 0x0F8C;
+		break;
+	case 0x2E
+		reagent_list = 0x0F7A, 0x0F85, 0x0F8D;
+		break;
+	case 0x2F
+		reagent_list = 0x0F7B, 0x0F8C;
+		break;
+	case 0x30
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86, 0x0F8C;
+		break;
+	case 0x31
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8D, 0x0F8C;
+		break;
+	case 0x32
+		reagent_list = 0x0F8D, 0x0F8C;
+		break;
+	case 0x33
+		reagent_list = 0x0F7A, 0x0F86, 0x0F8C;
+		break;
+	case 0x34
+		reagent_list = 0x0F86, 0x0F7A, 0x0F7B, 0x0F8D;
+		break;
+	case 0x35
+		reagent_list = 0x0F7A, 0x0F84, 0x0F86, 0x0F8C;
+		break;
+	case 0x36
+		reagent_list = 0x0F7B, 0x0F8D, 0x0F86, 0x0F8C;
+		break;
+	case 0x37
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
+		break;
+	case 0x38
+		reagent_list = 0x0F7B, 0x0F85, 0x0F86, 0x0F8C;
+		break;
+	case 0x39
+		reagent_list = 0x0F7A, 0x0F7B, 0x0F86, 0x0F88;
+		break;
+	case 0x3A
+		reagent_list = 0x0F7B, 0x0F84, 0x0F85;
+		break;
+	case 0x3B
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
+		break;
+	case 0x3C
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
+		break;
+	case 0x3D
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
+		break;
+	case 0x3E
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D, 0x0F8C;
+		break;
+	case 0x3F
+		reagent_list = 0x0F7B, 0x0F86, 0x0F8D;
+		break;
+	}
+	return();
+}
+
+function string get_spell_rune_words(int Q5UT) {
+	string name;
+	switch(spell_id) {
+	case 0x00
+		name = "Uus Jux";
+		break;
+	case 0x01
+		name = "In Mani Ylem";
+		break;
+	case 0x02
+		name = "Rel Wis";
+		break;
+	case 0x03
+		name = "In Mani";
+		break;
+	case 0x04
+		name = "In Por Ylem";
+		break;
+	case 0x05
+		name = "In Lor";
+		break;
+	case 0x06
+		name = "Flam Sanct";
+		break;
+	case 0x07
+		name = "Des Mani";
+		break;
+	case 0x08
+		name = "Ex Uus";
+		break;
+	case 0x09
+		name = "Uus Wis";
+		break;
+	case 0x0A
+		name = "An Nox";
+		break;
+	case 0x0B
+		name = "An Mani";
+		break;
+	case 0x0C
+		name = "In Jux";
+		break;
+	case 0x0D
+		name = "An Jux";
+		break;
+	case 0x0E
+		name = "Uus Sanct";
+		break;
+	case 0x0F
+		name = "Uus Mani";
+		break;
+	case 0x10
+		name = "Rel Sanct";
+		break;
+	case 0x11
+		name = "Vas Flam";
+		break;
+	case 0x12
+		name = "An Por";
+		break;
+	case 0x13
+		name = "In Nox";
+		break;
+	case 0x14
+		name = "Ort Por Ylem";
+		break;
+	case 0x15
+		name = "Rel Por";
+		break;
+	case 0x16
+		name = "Ex Por";
+		break;
+	case 0x17
+		name = "In Sanct Ylem";
+		break;
+	case 0x18
+		name = "Vas An Nox";
+		break;
+	case 0x19
+		name = "Vas Uus Sanct";
+		break;
+	case 0x1A
+		name = "Des Sanct";
+		break;
+	case 0x1B
+		name = "In Flam Grav";
+		break;
+	case 0x1C
+		name = "In Vas Mani";
+		break;
+	case 0x1D
+		name = "Por Ort Grav";
+		break;
+	case 0x1E
+		name = "Ort Rel";
+		break;
+	case 0x1F
+		name = "Kal Ort Por";
+		break;
+	case 0x20
+		name = "In Jux Hur Ylem";
+		break;
+	case 0x21
+		name = "An Grav";
+		break;
+	case 0x22
+		name = "Kal In Ex";
+		break;
+	case 0x23
+		name = "In Jux Sanct";
+		break;
+	case 0x24
+		name = "Por Corp Wis";
+		break;
+	case 0x25
+		name = "An Ex Por";
+		break;
+	case 0x26
+		name = "In Nox Grav";
+		break;
+	case 0x27
+		name = "Kal Xen";
+		break;
+	case 0x28
+		name = "An Ort";
+		break;
+	case 0x29
+		name = "Corp Por";
+		break;
+	case 0x2A
+		name = "Vas Ort Flam";
+		break;
+	case 0x2B
+		name = "An Lor Xen";
+		break;
+	case 0x2C
+		name = "Kal Por Ylem";
+		break;
+	case 0x2D
+		name = "Vas Des Sanct";
+		break;
+	case 0x2E
+		name = "In Ex Grav";
+		break;
+	case 0x2F
+		name = "Wis Quas";
+		break;
+	case 0x30
+		name = "Vas Ort Grav";
+		break;
+	case 0x31
+		name = "In Sanct Grav";
+		break;
+	case 0x32
+		name = "Kal Vas Flam";
+		break;
+	case 0x33
+		name = "Vas Rel Por";
+		break;
+	case 0x34
+		name = "Ort Sanct";
+		break;
+	case 0x35
+		name = "Vas An Ort";
+		break;
+	case 0x36
+		name = "Flam Kal Des Ylem";
+		break;
+	case 0x37
+		name = "Vas Ylem Rel";
+		break;
+	case 0x38
+		name = "In Vas Por";
+		break;
+	case 0x39
+		name = "Vas Corp Por";
+		break;
+	case 0x3A
+		name = "An Corp";
+		break;
+	case 0x3B
+		name = "Kal Vas Xen Hur";
+		break;
+	case 0x3C
+		name = "Kal Vas Xen Corp";
+		break;
+	case 0x3D
+		name = "Kal Vas Xen Ylem";
+		break;
+	case 0x3E
+		name = "Kal Vas Xen Flam";
+		break;
+	case 0x3F
+		name = "Kal Vas Xen An Flam";
+		break;
+	}
+	return(name);
+}
+
+function string get_spell_name_by_index(int Q5UT) {
+	string name;
+	switch(spell_id) {
+	case 0x00
+		name = "Clumsy";
+		break;
+	case 0x01
+		name = "Create Food";
+		break;
+	case 0x02
+		name = "Feeblemind";
+		break;
+	case 0x03
+		name = "Heal";
+		break;
+	case 0x04
+		name = "Magic Arrow";
+		break;
+	case 0x05
+		name = "Night Sight";
+		break;
+	case 0x06
+		name = "Reactive Armor";
+		break;
+	case 0x07
+		name = "Weaken";
+		break;
+	case 0x08
+		name = "Agility";
+		break;
+	case 0x09
+		name = "Cunning";
+		break;
+	case 0x0A
+		name = "Cure";
+		break;
+	case 0x0B
+		name = "Harm";
+		break;
+	case 0x0C
+		name = "Magic Trap";
+		break;
+	case 0x0D
+		name = "Magic Untrap";
+		break;
+	case 0x0E
+		name = "Protection";
+		break;
+	case 0x0F
+		name = "Strength";
+		break;
+	case 0x10
+		name = "Bless";
+		break;
+	case 0x11
+		name = "Fireball";
+		break;
+	case 0x12
+		name = "Magic Lock";
+		break;
+	case 0x13
+		name = "Poison";
+		break;
+	case 0x14
+		name = "Telekinesis";
+		break;
+	case 0x15
+		name = "Teleport";
+		break;
+	case 0x16
+		name = "Unlock";
+		break;
+	case 0x17
+		name = "Wall of Stone";
+		break;
+	case 0x18
+		name = "Archcure";
+		break;
+	case 0x19
+		name = "Archprotection";
+		break;
+	case 0x1A
+		name = "Curse";
+		break;
+	case 0x1B
+		name = "Fire Field";
+		break;
+	case 0x1C
+		name = "Greater Heal";
+		break;
+	case 0x1D
+		name = "Lightning";
+		break;
+	case 0x1E
+		name = "Mana Drain";
+		break;
+	case 0x1F
+		name = "Recall";
+		break;
+	case 0x20
+		name = "Blade Spirits";
+		break;
+	case 0x21
+		name = "Dispel Field";
+		break;
+	case 0x22
+		name = "Incognito";
+		break;
+	case 0x23
+		name = "Magic Reflection";
+		break;
+	case 0x24
+		name = "Mind Blast";
+		break;
+	case 0x25
+		name = "Paralyze";
+		break;
+	case 0x26
+		name = "Poison Field";
+		break;
+	case 0x27
+		name = "Summon Creature";
+		break;
+	case 0x28
+		name = "Dispel";
+		break;
+	case 0x29
+		name = "Energy Bolt";
+		break;
+	case 0x2A
+		name = "Explosion";
+		break;
+	case 0x2B
+		name = "Invisibility";
+		break;
+	case 0x2C
+		name = "Mark";
+		break;
+	case 0x2D
+		name = "Mass Curse";
+		break;
+	case 0x2E
+		name = "Paralyze Field";
+		break;
+	case 0x2F
+		name = "Reveal";
+		break;
+	case 0x30
+		name = "Chain Lightning";
+		break;
+	case 0x31
+		name = "Energy Field";
+		break;
+	case 0x32
+		name = "Flamestrike";
+		break;
+	case 0x33
+		name = "Gate Travel";
+		break;
+	case 0x34
+		name = "Mana Vampire";
+		break;
+	case 0x35
+		name = "Mass Dispel";
+		break;
+	case 0x36
+		name = "Meteor Swarm";
+		break;
+	case 0x37
+		name = "Polymorph";
+		break;
+	case 0x38
+		name = "Earthquake";
+		break;
+	case 0x39
+		name = "Energy Vortex";
+		break;
+	case 0x3A
+		name = "Resurrection";
+		break;
+	case 0x3B
+		name = "Summon Air Elemental";
+		break;
+	case 0x3C
+		name = "Summon Daemon";
+		break;
+	case 0x3D
+		name = "Summon Earth Elemental";
+		break;
+	case 0x3E
+		name = "Summon Fire Elemental";
+		break;
+	case 0x3F
+		name = "Summon Water Elemental";
+		break;
+	}
+	return(name);
+}
+
+function string get_spell_name(int Q5UT) {
+	string name;
+	switch(spell_id) {
+	case 0x00
+		name = "clumsy";
+		break;
+	case 0x01
+		name = "creatfod";
+		break;
+	case 0x02
+		name = "feblmind";
+		break;
+	case 0x03
+		name = "heal";
+		break;
+	case 0x04
+		name = "magarrow";
+		break;
+	case 0x05
+		name = "nitesite";
+		break;
+	case 0x06
+		name = "reactarm";
+		break;
+	case 0x07
+		name = "weaken";
+		break;
+	case 0x08
+		name = "agility";
+		break;
+	case 0x09
+		name = "cunning";
+		break;
+	case 0x0A
+		name = "cure";
+		break;
+	case 0x0B
+		name = "harm";
+		break;
+	case 0x0C
+		name = "magctrap";
+		break;
+	case 0x0D
+		name = "mguntrap";
+		break;
+	case 0x0E
+		name = "protect";
+		break;
+	case 0x0F
+		name = "strength";
+		break;
+	case 0x10
+		name = "bless";
+		break;
+	case 0x11
+		name = "fireball";
+		break;
+	case 0x12
+		name = "magclock";
+		break;
+	case 0x13
+		name = "poison";
+		break;
+	case 0x14
+		name = "telknsis";
+		break;
+	case 0x15
+		name = "teleport";
+		break;
+	case 0x16
+		name = "unlock";
+		break;
+	case 0x17
+		name = "wallston";
+		break;
+	case 0x18
+		name = "archcure";
+		break;
+	case 0x19
+		name = "aprotect";
+		break;
+	case 0x1A
+		name = "curse";
+		break;
+	case 0x1B
+		name = "firefild";
+		break;
+	case 0x1C
+		name = "grtheal";
+		break;
+	case 0x1D
+		name = "lightng";
+		break;
+	case 0x1E
+		name = "manadran";
+		break;
+	case 0x1F
+		name = "recall";
+		break;
+	case 0x20
+		name = "bldsprts";
+		break;
+	case 0x21
+		name = "dsplfild";
+		break;
+	case 0x22
+		name = "incognto";
+		break;
+	case 0x23
+		name = "magrflct";
+		break;
+	case 0x24
+		name = "mindblst";
+		break;
+	case 0x25
+		name = "paralyze";
+		break;
+	case 0x26
+		name = "posnfild";
+		break;
+	case 0x27
+		name = "summoncr";
+		break;
+	case 0x28
+		name = "dispel";
+		break;
+	case 0x29
+		name = "nrgybolt";
+		break;
+	case 0x2A
+		name = "exploson";
+		break;
+	case 0x2B
+		name = "invis";
+		break;
+	case 0x2C
+		name = "mark";
+		break;
+	case 0x2D
+		name = "mascurse";
+		break;
+	case 0x2E
+		name = "parafild";
+		break;
+	case 0x2F
+		name = "reveal";
+		break;
+	case 0x30
+		name = "chainltg";
+		break;
+	case 0x31
+		name = "nrgyfild";
+		break;
+	case 0x32
+		name = "flamstrk";
+		break;
+	case 0x33
+		name = "gatetrvl";
+		break;
+	case 0x34
+		name = "manavamp";
+		break;
+	case 0x35
+		name = "massdspl";
+		break;
+	case 0x36
+		name = "meteor";
+		break;
+	case 0x37
+		name = "polymrph";
+		break;
+	case 0x38
+		name = "earthquk";
+		break;
+	case 0x39
+		name = "nrgyvrtx";
+		break;
+	case 0x3A
+		name = "resurect";
+		break;
+	case 0x3B
+		name = "sumaire";
+		break;
+	case 0x3C
+		name = "sumdaem";
+		break;
+	case 0x3D
+		name = "sumearth";
+		break;
+	case 0x3E
+		name = "sumfire";
+		break;
+	case 0x3F
+		name = "sumh2o";
+		break;
+	}
+	return(name);
+}
+
+function int calculate_spell_difficulty_variant(int num) {
+	return((num / 0x08) + 0x01);
+}
+
+function int get_spell_graphic_id(int num) {
+	if ((num < 0x00) || (num > 0x3F)) {
+		return(0x00 - 0x01);
+	}
+	int graphic_id;
+	if (num == 0x06) {
+		graphic_id = 0x1F2D;
+	} else {
+		if ((num >= 0x00) && (num <= 0x05)) {
+			graphic_id = 0x1F2E + num;
+		} else {
+			graphic_id = 0x1F34 + num - 0x07;
+		}
+	}
+	return(graphic_id);
+}
+
+function int get_spell_obj_type(int num) {
+	return(get_spell_graphic_id(num - 0x01));
+}
+
+function string get_spell_name_by_misc(int Q5UT) {
+	return(get_spell_name(spell_num - 0x01));
+}
+
+function int Q5YC(obj user, obj Q5UY) {
+	if (is_scroll(Q5UY)) {
+		return(0x01);
+	}
+	list Q5LQ;
+	populate_spell_reagents(Q5LQ, get_spell_index_from_item(Q5UY));
+	return(consume_spell_reagents(user, Q5LQ));
+}
+
+function int has_free_hand_to_drink_potion(obj user) {
+	obj rightHand = getItemAtSlot(user, 0x01);
+	obj leftHand = getItemAtSlot(user, 0x02);
+	if (leftHand != NULL()) {
+		if (isWeapon(leftHand)) {
+			barkToHued(user, user, 0x22, "You must have a free hand to drink a potion.");
+			return(0x00);
+		}
+		if (rightHand != NULL()) {
+			barkToHued(user, user, 0x22, "You must have a free hand to drink a potion.");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int initialize_pet_with_boss(obj Q487, obj boss, int Q54B, int Q5DC) {
+	list myBoss = boss;
+	setObjVar(pet_object, "myBoss", myBoss);
+	setObjVar(pet_object, "myLoyalty", loyalty_level);
+	if (mark_as_pet_flag) {
+		setObjVar(pet_object, "isPet", 0x01);
+	}
+	makeBeelineFailPathfind(pet_object, 0x01);
+	disableBehaviors(pet_object);
+	attachScript(pet_object, "pet");
+	return(0x01);
+}
+
+function int calculate_damage_with_scaling_25(int damage) {
+	int scaled_damage = damage * 0x19;
+	if (scaled_damage > 0x03E8) {
+		scaled_damage = 0x03E8;
+	}
+	return(scaled_damage);
+}
+
+function int calculate_damage_with_scaling_50(int Q52T) {
+	int scaled_damage = circle_level * 0x32;
+	if (scaled_damage > 0x03E8) {
+		scaled_damage = 0x03E8;
+	}
+	return(scaled_damage);
+}
+
+function int apply_magic_resist_with_learn(obj user, obj usedon, int damage) {
+	if (isDead(usedon)) {
+		return(0x00);
+	}
+	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_25(damage), 0x32) > 0x00) {
+		systemMessage(usedon, "You feel yourself resisting magical energy!");
+		return((damage + 0x01) / 0x02);
+	}
+	return(damage);
+}
+
+function int apply_magic_resist_no_learn(obj user, obj usedon, int damage) {
+	if (isDead(usedon)) {
+		return(0x00);
+	}
+	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_25(damage), 0x28) > 0x00) {
+		systemMessage(usedon, "You feel yourself resisting magical energy!");
+		return((damage + 0x01) / 0x02);
+	}
+	return(damage);
+}
+
+function int check_magic_resist_with_learn(obj user, obj usedon, int Q52T) {
+	if (isDead(usedon)) {
+		return(0x00);
+	}
+	if (testAndLearnSkill(usedon, 0x1A, calculate_damage_with_scaling_50(circle_level), 0x32) > 0x00) {
+		systemMessage(usedon, "You feel yourself resisting magical energy!");
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int check_magic_resist_no_learn(obj user, obj usedon, int Q52T) {
+	if (isDead(usedon)) {
+		return(0x00);
+	}
+	if (calculate_skill_success_roll(usedon, 0x1A, calculate_damage_with_scaling_50(circle_level), 0x28) > 0x00) {
+		systemMessage(usedon, "You feel yourself resisting magical energy!");
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function void handle_pvp_crime_report(obj user, obj usedon, int num, int Q5NO) {
+	if (user == usedon) {
+		return();
+	}
+	obj aggressor_object = user;
+	obj victim = usedon;
+	if (swap_aggressor_victim_flag) {
+		aggressor_object = usedon;
+		victim = user;
+	}
+	if (getCompileFlag(0x01)) {
+		if (!canBeFreelyAggressedBy(victim, aggressor_object)) {
+			committedCrimeAt(aggressor_object, getLocation(victim), 0x01E0);
+		}
+	} else {
+		callGuards(aggressor_object, getLocation(victim), num);
+	}
+	return();
+}
+
+function void report_crime_at_location(obj user, loc where, int num, int Q5NO) {
+	if (getCompileFlag(0x01)) {
+		committedCrimeAt(user, where, 0x01E0);
+	} else {
+		callGuards(user, where, num);
+	}
+	return();
+}
+
+function int has_magic_reflection(obj user, obj target) {
+	int has_reflection = 0x00;
+	if (hasScript(target, "reflctor")) {
+		has_reflection = 0x01;
+	}
+	return(has_reflection);
+}
+
+function int is_human(obj it) {
+	return(isHuman(it));
+}
+
+function int clamp_damage_in_justice_region(obj Q5U8, obj target, int damage) {
+	int adjusted_damage = damage;
+	int human_flag = 0x01;
+	int caster_in_justice = 0x00;
+	if (caster != NULL()) {
+		loc caster_loc = getLocation(caster);
+		caster_in_justice = inJusticeRegion(caster_loc);
+		if (isNPC(caster)) {
+			if (!is_human(caster)) {
+				human_flag = 0x00;
+			}
+		}
+	}
+	int target_in_justice = 0x00;
+	if (target != NULL()) {
+		loc target_loc = getLocation(target);
+		target_in_justice = inJusticeRegion(target_loc);
+		if (isNPC(target)) {
+			if (!is_human(target)) {
+				human_flag = 0x00;
+			}
+		}
+	}
+	if (human_flag && (caster_in_justice || target_in_justice)) {
+		adjusted_damage = 0x00;
+	}
+	return(adjusted_damage);
+}
+
+function void Q422(obj Q5U8, obj target, int damage, int Q5NM) {
+	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
+	if (Q5NM) {
+		doDamage(target, Q5U8, 0x00);
+	}
+	doDamage(Q5U8, target, Q5CL);
+	return();
+}
+
+function void Q423(obj Q5U8, obj target, int damage, int Q65M, int Q5NM) {
+	int Q5CL = clamp_damage_in_justice_region(Q5U8, target, damage);
+	if (Q5NM) {
+		doDamage(target, Q5U8, 0x00);
+	}
+	doDamageType(Q5U8, target, Q5CL, Q65M);
+	return();
+}
+
+function int is_target_within_vertical_range(obj Q4P2, obj target) {
+	if (isCounselor(target)) {
+		return(0x00);
+	}
+	int in_range = 0x00;
+	loc caster_location = getLocation(spell_effect_object);
+	int caster_z_coordinate = getZ(caster_location);
+	loc target_location = getLocation(target);
+	int target_z_coordinate = getZ(target_location);
+	int vertical_range_tolerance = 0x08;
+	if (target_z_coordinate >= caster_z_coordinate) {
+		int maximum_acceptable_z = caster_z_coordinate + vertical_range_tolerance;
+		if (target_z_coordinate <= maximum_acceptable_z) {
+			in_range = 0x01;
+		}
+	}
+	return(in_range);
+}
+
+function void configure_scroll_scripts(obj scroll, string Q5OL) {
+	if (script_to_attach == "") {
+		return();
+	}
+	string scroll_type_string;
+	int objtype = getObjType(scroll);
+	scroll_type_string = objtype;
+	if (!hasScript(scroll, scroll_type_string)) {
+		attachScript(scroll, scroll_type_string);
+	}
+	if (!hasScript(scroll, script_to_attach)) {
+		attachScript(scroll, script_to_attach);
+	}
+	if (hasScript(scroll, "magscroll")) {
+		detachScript(scroll, "magscroll");
+	}
+	list attached_scripts_list;
+	getScripts(attached_scripts_list, scroll);
+	int target_script_count = 0x00;
+	int scroll_type_script_count = 0x00;
+	int Q5ET = 0x00;
+	int vended_script_count = 0x00;
+	int unused_variable = 0x00;
+	int Q5EY = numInList(attached_scripts_list);
+	for (int i = 0x00; i < Q5EY; i++) {
+		unused_variable = 0x00;
+		string current_script_name = attached_scripts_list[i];
+		if (current_script_name == script_to_attach) {
+			target_script_count++;
+			unused_variable = 0x01;
+		}
+		if (current_script_name == scroll_type_string) {
+			scroll_type_script_count++;
+			unused_variable = 0x01;
+		}
+		if (current_script_name == "vended") {
+			vended_script_count++;
+			unused_variable = 0x01;
+		}
+		if (!unused_variable) {
+			detachScript(scroll, current_script_name);
+		}
+	}
+	return();
+}
+
+function void Q41U(obj scroll) {
+	int Q57F = getMiscData(scroll);
+	int objtype = getObjType(scroll);
+	if (objtype != get_spell_obj_type(Q57F)) {
+		deleteObject(scroll);
+		return();
+	}
+	configure_scroll_scripts(scroll, get_spell_name_by_misc(Q57F));
+	return();
+}
+
+function int get_spell_animation_frame(int Q5VX, int Q463) {
+	int num = 0x00;
+	switch(stat_type) {
+	case 0x00
+		if (Q463 > 0x00) {
+			num = 0x01;
+		} else {
+			num = 0x02;
+		}
+		break;
+	case 0x01
+		if (Q463 > 0x00) {
+			num = 0x03;
+		} else {
+			num = 0x04;
+		}
+		break;
+	case 0x02
+		if (Q463 > 0x00) {
+			num = 0x05;
+		} else {
+			num = 0x06;
+		}
+		break;
+	}
+	return(num);
+}
+
+function string get_stat_effect_script_name(int Q5VX, int Q463) {
+	string script_name;
+	int num = get_spell_animation_frame(stat_type, delta);
+	switch(num) {
+	case 0x01
+		script_name = "strup";
+		break;
+	case 0x02
+		script_name = "strdown";
+		break;
+	case 0x03
+		script_name = "dexup";
+		break;
+	case 0x04
+		script_name = "dexdown";
+		break;
+	case 0x05
+		script_name = "intup";
+		break;
+	case 0x06
+		script_name = "intdown";
+		break;
+	}
+	return(script_name);
+}
+
+function int get_stat_effect_callback_type(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(stat_type, delta);
+	int callback_type = 0x00;
+	switch(num) {
+	case 0x01
+		callback_type = 0x67;
+		break;
+	case 0x02
+		callback_type = 0x68;
+		break;
+	case 0x03
+		callback_type = 0x69;
+		break;
+	case 0x04
+		callback_type = 0x6A;
+		break;
+	case 0x05
+		callback_type = 0x6B;
+		break;
+	case 0x06
+		callback_type = 0x6C;
+		break;
+	}
+	return(callback_type);
+}
+
+function int Q432(obj user, int Q5VX, int Q463) {
+	if (Q463 == 0x00) {
+		return(0x00);
+	}
+	return(hasScript(user, get_stat_effect_script_name(Q5VX, Q463)));
+}
+
+function void Q43I(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (Q463 == 0x00) {
+		return();
+	}
+	if (!isMobile(user)) {
+		return();
+	}
+	string Q5OK = get_stat_effect_script_name(Q5VX, Q463);
+	int Q4AT = get_stat_effect_callback_type(Q5VX, Q463);
+	setObjVar(user, Q5OK, Q463);
+	int Q4I5 = modifyStat(user, Q5VX, Q463);
+	attachScript(user, Q5OK);
+	callback(user, Q4NC, Q4AT);
+	return();
+}
+
+function void modify_character_stat(obj user, int Q5VX, int Q463) {
+	if (!isMobile(user)) {
+		return();
+	}
+	if (Q463 == 0x00) {
+		return();
+	}
+	int result = modifyStat(user, stat_type, Q463);
+	return();
+}
+
+function int Q41Q(obj user, int Q5VX, int Q463, int Q4NC) {
+	if (Q463 == 0x00) {
+		return(0x01);
+	}
+	if (!isMobile(user)) {
+		return(0x00);
+	}
+	if (!Q432(user, Q5VX, Q463)) {
+		Q43I(user, Q5VX, Q463, Q4NC);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int get_stat_effect_sfx_id(int Q5VX, int Q463) {
+	int num = get_spell_animation_frame(stat_type, delta);
+	switch(num) {
+	case 0x01
+		return(0x01EE);
+	case 0x02
+		return(0x01E6);
+	case 0x03
+		return(0x01E7);
+	case 0x04
+		return(0x01DF);
+	case 0x05
+		return(0x01EB);
+	case 0x06
+		return(0x01E4);
+	}
+	return(0x00);
+}
+
+function int get_stat_gump_icon_id(int Q5VX, int Q4ID) {
+	if (is_up) {
+		return(0x375A);
+	} else {
+		return(0x3779);
+	}
+	return(0x00);
+}
+
+function int is_reflective_object(obj it) {
+	return(hasScript(it, "reflctor"));
+}
+
+function void Q42D(obj it, int Q5VX, int Q4ID) {
+	int Q463 = 0x01;
+	if (!Q4ID) {
+		Q463 = 0x00 - 0x01;
+	}
+	if (!isMobile(it)) {
+		return();
+	}
+	string name = get_stat_effect_script_name(Q5VX, Q463);
+	if (hasObjVar(it, name)) {
+		Q463 = getObjVar(it, name);
+		modify_character_stat(it, Q5VX, 0x00 - Q463);
+		removeObjVar(it, name);
+	}
+	if (hasScript(it, name)) {
+		detachScript(it, name);
+	}
+	return();
+}
+
+function void cure_poison_effect(obj it) {
+	setPoisoned(it, 0x00);
+	if (hasObjVar(it, "poison_strength")) {
+		removeObjVar(it, "poison_strength");
+	}
+	detachScript(it, "poisoned");
+	handleHealthGain(it);
+	return();
+}
+
+function void trigger_spell_effect(obj Q5U8, obj target, int Q5NM) {
+	if (is_reverse_trigger) {
+		scriptTrig(origin_location, 0x01, target);
+	} else {
+		scriptTrig(target, 0x01, origin_location);
+	}
+	return();
+}
+
+function int validate_target_in_range(obj Q5KD, obj Q5KC, int Q5NM) {
+	obj user = first_object;
+	obj usedon = second_object;
+	if (is_reverse_trigger) {
+		user = second_object;
+		usedon = first_object;
+	}
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (second_object != NULL()) {
+		if (getTopmostContainer(second_object) != first_object) {
+			if (!canSeeObj(user, usedon)) {
+				systemMessage(user, "Target can not be seen.");
+				return(0x00);
+			}
+			if (getDistanceInTiles(getLocation(user), getLocation(usedon)) > 0x0C) {
+				systemMessage(user, "Target is too far away.");
+				return(0x00);
+			}
+		}
+	}
+	return(0x01);
+}
+
+function int is_spell_component(obj Q4XN) {
+	int item_type_id = getObjType(crystal_obj);
+	switch(item_type_id) {
+	case 0x0DF2
+	case 0x0DF3
+	case 0x0DF4
+	case 0x0DF5
+	case 0x13F8
+	case 0x13F9
+		return(0x01);
+		break;
+	}
+	return(0x00);
+}
+
+function int validate_spell_use(obj Q4XN, obj Q5KD, obj Q5KC, int Q5NM) {
+	if (target == NULL()) {
+		return(0x00);
+	}
+	if (is_spell_component(item)) {
+		if ((!isEquipped(item)) || (containedBy(item) != user)) {
+			systemMessage(user, "You must equip this item to use it.");
+			return(0x00);
+		}
+	}
+	return(validate_target_in_range(user, target, reverse));
+}
+
+function void remove_reflection_effect(obj it) {
+	if (hasScript(it, "reflctor")) {
+		doMobAnimation(it, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
+		detachScript(it, "reflctor");
+	}
+	return();
+}
+
+function int calculate_spell_damage_by_level(int Q52T) {
+	int num;
+	int die;
+	int damage_bonus;
+	switch(circle_level) {
+	case 0x01
+		num = 0x01;
+		die = 0x03;
+		damage_bonus = 0x03;
+		break;
+	case 0x02
+		num = 0x01;
+		die = 0x08;
+		damage_bonus = 0x04;
+		break;
+	case 0x03
+		num = 0x04;
+		die = 0x04;
+		damage_bonus = 0x04;
+		break;
+	case 0x04
+		num = 0x03;
+		die = 0x08;
+		damage_bonus = 0x05;
+		break;
+	case 0x05
+		num = 0x05;
+		die = 0x08;
+		damage_bonus = 0x06;
+		break;
+	case 0x06
+		num = 0x06;
+		die = 0x08;
+		damage_bonus = 0x08;
+		break;
+	case 0x07
+		num = 0x07;
+		die = 0x08;
+		damage_bonus = 0x0A;
+		break;
+	case 0x08
+		num = 0x07;
+		die = 0x08;
+		damage_bonus = 0x0A;
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	int damage = (num * random(0x01, die)) + damage_bonus;
+	return(damage);
+}
+
+function int apply_skill_bonus_to_damage(int Q5TQ, int damage) {
+	int skill_adjusted_damage = (damage * (0x32 + skill_level_bonus)) / 0x64;
+	return(skill_adjusted_damage);
+}
+
+function int scale_damage_by_magery(obj Q5UY, obj Q4XN, int damage) {
+	int skill_bonus = 0x00;
+	if (isValid(spell_obj)) {
+		if (hasObjVar(spell_obj, "magicItemDamage")) {
+			int item_damage_mod = getObjVar(spell_obj, "magicItemDamage");
+			skill_bonus = item_damage_mod * 0x0A;
+		} else {
+			if (isValid(caster)) {
+				if (isMobile(caster)) {
+					skill_bonus = getSkillLevel(caster, 0x19);
+				}
+			}
+		}
+	} else {
+		if (isValid(caster)) {
+			if (isMobile(caster)) {
+				skill_bonus = getSkillLevel(caster, 0x19);
+			}
+		}
+	}
+	return(apply_skill_bonus_to_damage(skill_bonus, damage));
+}
+
+function int Q428(obj Q5UY, int Q45Y, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int damage = Q45Y;
+	if (isNPC(dest)) {
+		damage = Q45Y * 0x02;
+	}
+	obj caster = Q5U8;
+	if (Q5NQ) {
+		caster = dest;
+	}
+	damage = scale_damage_by_magery(Q5UY, caster, damage);
+	if (isValid(dest)) {
+		if (inJusticeRegion(getLocation(dest))) {
+			damage = apply_magic_resist_no_learn(Q5U8, dest, damage);
+		} else {
+			damage = apply_magic_resist_with_learn(Q5U8, dest, damage);
+		}
+	}
+	Q423(Q5U8, dest, damage, Q65M, Q5NQ);
+	return(damage);
+}
+
+function int Q427(obj Q5UY, int Q5UW, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int damage = calculate_spell_damage_by_level(Q5UW);
+	return(Q428(Q5UY, damage, Q5U8, dest, Q65M, Q5NQ));
+}
+
+function int Q429(obj Q5UY, obj Q5U8, obj dest, int Q65M, int Q5NQ) {
+	int Q5UW = get_spell_circle(Q5UY);
+	return(Q427(Q5UY, Q5UW, Q5U8, dest, Q65M, Q5NQ));
+}
+
+function int Q42B(int range, obj Q5UY, int Q45Y, obj Q5U8, list Q5YQ, int Q65M) {
+	int num = numInList(Q5YQ);
+	int damage = Q45Y;
+	if (num > 0x01) {
+		damage = damage * 0x02;
+	}
+	int Q5I0 = damage / num;
+	if ((Q45Y > 0x00) && (Q5I0 <= 0x00)) {
+		Q5I0 = 0x01;
+	}
+	obj Q5HY;
+	int Q527;
+	loc Q5UF = getLocation(Q5U8);
+	loc Q4HT;
+	int Q4IJ;
+	int Q5KX;
+	for (int i = 0x00; i < num; i++) {
+		Q5HY = Q5YQ[i];
+		if (isValid(Q5HY)) {
+			Q4HT = getLocation(Q5HY);
+			Q4IJ = getDistanceInTiles(Q5UF, Q4HT);
+			Q527 = Q428(Q5UY, Q5I0, Q5U8, Q5HY, Q65M, 0x00);
+			scriptTrig(Q5HY, 0x01, Q5U8);
+		}
+	}
+	return(Q45Y);
+}
+
+function int Q42A(int range, obj Q5UY, int Q5UW, obj Q5U8, list Q5YQ, int Q65M) {
+	int damage = calculate_spell_damage_by_level(Q5UW);
+	return(Q42B(range, Q5UY, damage, Q5U8, Q5YQ, Q65M));
+}
+
+function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
+	int Q5UW = get_spell_circle(Q5UY);
+	return(Q42A(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
+}
+
+function void schedule_random_callback(obj Q4XN, int Q4AT, int Q540, int Q4VZ) {
+	if (!hasCallback(crystal_obj, callback_type)) {
+		shortcallback(crystal_obj, random(min_delay_ticks, max_delay_ticks), callback_type);
+	}
+	return();
+}
+
+function int adjust_notoriety_with_bounds(obj it, int Q463, int Q5JO, int Q5BI) {
+	if (!isValid(it)) {
+		return(0x00);
+	}
+	int current_notoriety;
+	current_notoriety = getNotoriety(it);
+	int new_notoriety = current_notoriety + Q463;
+	if (Q463 > 0x00) {
+		if (current_notoriety > maximum_notoriety) {
+			new_notoriety = current_notoriety;
+		} else {
+			if (new_notoriety > maximum_notoriety) {
+				new_notoriety = maximum_notoriety;
+			}
+		}
+	}
+	if (Q463 < 0x00) {
+		if (current_notoriety < minimum_notoriety) {
+			new_notoriety = current_notoriety;
+		} else {
+			if (new_notoriety < minimum_notoriety) {
+				new_notoriety = minimum_notoriety;
+			}
+		}
+	}
+	if (new_notoriety != current_notoriety) {
+		setNotoriety(it, new_notoriety);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int apply_helpful_spell_notoriety(obj Q5U8, obj dest, int Q5NM, int Q524, int Q54K) {
+	obj aggressor = caster;
+	obj recipient = dest;
+	if (aggressor == recipient) {
+		return(0x00);
+	}
+	if (reverse) {
+		aggressor = dest;
+		recipient = caster;
+	}
+	if (getCompileFlag(0x01)) {
+		if (action_type == 0x01) {
+			receiveHelpfulActionFrom(recipient, aggressor);
+			int value = getKarma(recipient) / 0x05;
+			changeKarma(aggressor, value);
+		}
+	}
+	if (!getCompileFlag(0x01)) {
+		int notoriety_cmp = NotorietyCompare(aggressor, recipient);
+		if ((action_type == 0x01) && (notoriety_cmp == 0x01) && (!pet_has_boss(recipient, aggressor))) {
+			int delta = 0x00 - ((circle_level + 0x01) / 0x02);
+			int min_bound = (0x00 - (((circle_level + 0x01) / 0x02) * 0x18));
+			if (adjust_notoriety_with_bounds(aggressor, delta, 0x00, min_bound)) {
+				systemMessage(aggressor, "That action is frowned upon.");
+			}
+			return(delta);
+		}
+	}
+	return(0x00);
+}
+
+function int Q41J(obj Q5U8, obj dest, int Q5NM, obj Q5UY) {
+	return(apply_helpful_spell_notoriety(Q5U8, dest, Q5NM, 0x01, get_spell_circle(Q5UY)));
+}
+
+function void super_target_object(obj Q68S, obj Q68D) {
+	superTargetObj(target_player, item_obj, 0x01);
+	return();
+}
+
+function void super_target_location(obj Q68S, obj Q68D, int range) {
+	superTargetLoc(target_player, item_obj, 0x01, range);
+	return();
+}
+
+function void target_object_direct(obj Q68S, obj Q68D) {
+	superTargetObj(target_player, item_obj, 0x02);
+	return();
+}
+
+function void target_location_by_range(obj Q68S, obj Q68D, int range) {
+	superTargetLoc(target_player, item_obj, 0x02, range);
+	return();
+}
+
+function void mark_as_criminal(obj Q68S, int Q4NC) {
+	setCriminal(target_player, Q4NC);
+	return();
+}
+
+function loc find_summon_location(obj Q68S) {
+	loc origin = getLocation(user);
+	loc spot = origin;
+	int find = findGoodSpotNearMin(spot, 0x01, 0x01, 0x10, 0x01);
+	if ((!find) || (!is_obj_on_same_multi_as_loc(user, spot)) || (!canSeeLoc(user, spot))) {
+		spot = (0x00 - 0x01), (0x00 - 0x01), (0x00 - 0x01);
+	}
+	return(spot);
+}
+
+function int calculate_spell_delay(obj caster, int Q52T) {
+	return(0x0F + ((getSkillLevel(caster, 0x19) * 0x02) / circle_level));
+}
+
+function int has_callback_flag(obj Q68S) {
+	if (hasCallback(target_player, 0x80)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int calculate_spell_mana_cost(int Q5US, int Q5UX) {
+	switch(spell_circle_id) {
+	case 0x20
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x27
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x3B
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x3C
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x3D
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x3E
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	case 0x3F
+		return((mana_cost_base + 0x01) * 0x05);
+		break;
+	}
+	return(mana_cost_base + 0x01);
+}
+
+function int has_targeting_script(obj Q68S) {
+	return(hasScript(target_player, "targeting"));
+}
+
+function void Q4M9(obj spell, obj caster) {
+	if (has_callback_flag(caster) || has_targeting_script(caster)) {
+		systemMessage(caster, "You are already casting a spell.");
+		return();
+	}
+	if (getMobFlag(caster, 0x02)) {
+		systemMessage(caster, "You can not cast a spell while frozen.");
+		return();
+	}
+	int Q5UX = get_spell_index_from_item(spell);
+	int Q5US = calculate_spell_difficulty(Q5UX);
+	int Q55B = get_spell_mana_cost(Q5US);
+	if (!Q49Q(caster, Q55B)) {
+		return();
+	}
+	setObjVar(caster, "spellObj", spell);
+	attachScript(caster, "casting");
+	int Q4H9 = calculate_spell_mana_cost(Q5US, Q5UX);
+	shortcallback(caster, Q4H9, 0x80);
+	shortcallback(caster, 0x00, 0x82);
+	bark(caster, get_spell_rune_words(get_spell_index_from_item(spell)));
+	return();
+}
+
+function obj extract_user_from_container(obj this, list args) {
+	obj user = args[0x00];
+	obj container = getTopmostContainer(this);
+	if ((container != NULL()) && (container != user)) {
+		user = NULL();
+	}
+	return(user);
+}
+
+function int is_teleporter(obj it) {
+	if (hasScript(it, "teleporter")) {
+		return(0x01);
+	}
+	if (hasScript(it, "dec_teleport")) {
+		return(0x01);
+	}
+	if (hasScript(it, "des1_ankh_tele_1")) {
+		return(0x01);
+	}
+	if (hasScript(it, "des1_ankh_tele_2")) {
+		return(0x01);
+	}
+	if (hasScript(it, "despise_teleporter_four")) {
+		return(0x01);
+	}
+	if (hasScript(it, "despise_teleporter_one")) {
+		return(0x01);
+	}
+	if (hasScript(it, "despise_teleporter_three")) {
+		return(0x01);
+	}
+	if (hasScript(it, "despise_teleporter_two")) {
+		return(0x01);
+	}
+	if (hasScript(it, "dest_tele_one")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_tele_new")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter2")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter3")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter4")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter5")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter6")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleporter7")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teler_lever_2")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teler_switch")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleroom_lever")) {
+		return(0x01);
+	}
+	if (hasScript(it, "sha_teleroom_wall")) {
+		return(0x01);
+	}
+	if (hasScript(it, "trap_tele_gen_er_one")) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int has_teleporter_in_range(loc where, int range) {
+	list objects;
+	getObjectsInRange(objects, where, range);
+	int num = numInList(objects);
+	for (int i = 0x00; i < num; i++) {
+		obj it = objects[i];
+		if (is_teleporter(it)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q657(obj user, int objtype, loc place, int Q67X, int Q5EC, int walldur, int Q4UK, int Q4H9) {
+	if (!canSeeLoc(user, place)) {
+		return(0x00);
+	}
+	if (has_teleporter_in_range(place, 0x03)) {
+		return(0x00);
+	}
+	obj Q4EZ = create_object_if_no_wall(objtype, place);
+	if (Q4EZ != NULL()) {
+		set_spell_caster(Q4EZ, user);
+		copyControllerInfo(Q4EZ, user);
+		setObjVar(Q4EZ, "newType", Q67X);
+		setObjVar(Q4EZ, "walltype", Q5EC);
+		setObjVar(Q4EZ, "walldur", walldur);
+		attachScript(Q4EZ, "crtwall");
+		shortcallback(Q4EZ, Q4H9, 0x2E);
+		if (!getCompileFlag(0x01)) {
+			if (Q4UK) {
+				report_crime_at_location(user, place, 0x01, 0x00);
+			}
+		}
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function void begin_targeting(obj Q68S, obj Q5UY) {
+	if (!has_targeting_script(user)) {
+		attachScript(user, "targeting");
+	}
+	setObjVar(user, "targetingForObj", spell);
+	return();
+}
+
+function int confirm_and_clear_targeting(obj Q68S, obj Q5UY) {
+	if (!has_targeting_script(user)) {
+		return(0x00);
+	}
+	obj targeting_obj;
+	targeting_obj = getObjVar(user, "targetingForObj");
+	if (spell != targeting_obj) {
+		return(0x00);
+	}
+	detachScript(user, "targeting");
+	removeObjVar(user, "targetingForObj");
+	return(0x01);
+}
+
+function int is_spell_guaranteed_success(obj caster, int Q5US) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(circle), 0x28) >= 0x01F4) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int can_attempt_spell(obj caster, int Q5US) {
+	if (getSkillSuccessChance(caster, 0x19, calculate_spell_cast_time_ms(circle), 0x28) > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_valid_harm_target(obj caster, obj victim) {
+	if (caster == victim) {
+		return(0x00);
+	}
+	if (getMobFlag(victim, 0x02)) {
+		return(0x00);
+	}
+	if (isInvulnerable(victim)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void scatter_npc(obj it) {
+	if (isNPC(it)) {
+		if (is_valid_harm_target(NULL(), it)) {
+			loc where = getLocation(it);
+			setX(where, getX(where) + random(0x00, 0x0A) - 0x05);
+			setY(where, getY(where) + random(0x00, 0x0A) - 0x05);
+			walkTo(it, where, 0x17);
+		}
+	}
+	return();
+}
+
+function int is_teleport_destination_allowed(loc where) {
+	if (isInRegionWithPrefix("teleportation_in_no", where)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int is_teleport_source_allowed(loc where) {
+	if (isInRegionWithPrefix("teleportation_out_no", where)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int validate_target_visibility_and_range(obj user, obj usedon, int range) {
+	if (!canSeeObj(user, usedon)) {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(user), getLocation(usedon)) > range) {
+		systemMessage(user, "Target is too far away.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int is_specific_type(obj it) {
+	int item_type_id = getObjType(it);
+	switch(item_type_id) {
+	case 0x0F6C
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int has_gate_at_loc(loc where, obj Q68S) {
+	list objects;
+	getObjectsAt(objects, where);
+	int num = numInList(objects);
+	for (int i = 0x00; i < num; i++) {
+		obj it = objects[i];
+		if (it != exclude) {
+			if (is_specific_type(it)) {
+				return(0x01);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int Q46L(loc where) {
+	return(has_gate_at_loc(where, NULL()));
+}
+
+function int is_valid_spell_target(obj usedon) {
+	if (isMobile(usedon)) {
+		if (!isDead(usedon)) {
+			if (!isCounselor(usedon)) {
+				if (!getMobFlag(usedon, 0x01)) {
+					return(0x01);
+				}
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int is_valid_object(obj usedon) {
+	return(isValid(usedon));
+}
+
+function int is_location_in_map(loc place) {
+	return(isInMap(place));
+}
+
+function void trigger_mana_drain(obj it) {
+	shortcallback(it, 0x01, 0x48);
+	return();
+}
+
+function void trigger_mana_drain_if_enabled(obj it, int Q5NC) {
+	if (!disabled) {
+		shortcallback(it, 0x01, 0x48);
+	}
+	return();
+}
+
+
+--- INHERITED: sndfx.m ---
+inherits sk_table;
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (is_entering_britannia(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: bounty.m ===
+Inherits: globals
+
+PROPOSED RENAMES:
+{
+  "bounty.Q4Y1": "check_and_report_kill"   // function or member
+  "bounty.Q4Y1:Q4GQ": "kill_count_str"   // local/param in Q4Y1
+  "bounty.Q4Y1:Q4Q1": "count"   // local/param in Q4Y1
+}
+
+--- SOURCE: bounty.m ---
+inherits globals;
+
+function int get_kill_count(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		return(0x00);
+	}
+	list victim_name_list;
+	getObjListVar(victim_name_list, killer, "killcount");
+	return(numInList(victim_name_list));
+}
+
+function void add_victim_to_kill_list(obj killer, obj victim) {
+	list victim_name_list;
+	if (hasObjListVar(killer, "killcount")) {
+		getObjListVar(victim_name_list, killer, "killcount");
+	}
+	if (!0x00) {
+		if (isInList(victim_name_list, getName(victim))) {
+			return();
+		}
+	}
+	if (0x00) {
+		bark(killer, "Adding victim to the bounty list.");
+	}
+	appendToList(victim_name_list, getName(victim));
+	setObjVar(killer, "killcount", victim_name_list);
+	return();
+}
+
+function void prompt_murder_report(obj killer, obj victim) {
+	if (hasObjVar(this, "bountyKiller")) {
+		removeObjVar(this, "bountyKiller");
+	}
+	list report_menu_options;
+	setObjVar(victim, "myLastKiller", killer);
+	appendToList(report_menu_options, 0x00);
+	appendToList(report_menu_options, "YES - You report them to Lord British's guards. This will increase the recorded murders under this person's name and may result in a bounty placed on their head.");
+	appendToList(report_menu_options, 0x01);
+	appendToList(report_menu_options, "NO - you forgive this person for killing you and do not report them to Lord British's guards.");
+	selectType(victim, victim, 0x01, "You have been murdered! Do you wish to report this crime to Lord British's guards?", report_menu_options);
+	if (0x00) {
+		bark(killer, "Opening reporting menu.");
+	}
+	return();
+}
+
+trigger typeselected(0x01) {
+	if (listindex == 0x00) {
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		detachScript(this, "bounty");
+		return(0x01);
+	}
+	switch(objtype) {
+	case 0x00
+		if (!hasObjVar(this, "myLastKiller")) {
+			systemMessage(this, "An error has occurred and your murder cannot be reported.");
+			detachScript(this, "bounty");
+			return(0x01);
+		}
+		obj killer = getObjVar(this, "myLastKiller");
+		removeObjVar(this, "myLastKiller");
+		add_victim_to_kill_list(killer, this);
+		break;
+	case 0x01
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		break;
+	default
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		break;
+	}
+	return(0x01);
+}
+
+function int can_report_death(obj killer, obj victim) {
+	int killer_kill_count = get_kill_count(killer);
+	int victim_kill_count = get_kill_count(victim);
+	if (!isPlayer(killer)) {
+		return(0x00);
+	}
+	if (!isPlayer(victim)) {
+		return(0x00);
+	}
+	if (killer_kill_count < victim_kill_count) {
+		if (0x00) {
+			bark(victim, "Killer's killcount lower than victim's");
+		}
+		systemMessage(victim, "You cannot report this death because the person who killed you has slain less people than you have.");
+		return(0x00);
+	}
+	if (getNotorietyLevel(victim) < (0x00 - 0x01)) {
+		if (0x00) {
+			bark(victim, "Victim's notoriety too low to report.");
+		}
+		systemMessage(victim, "You cannot report this death to Lord British's guards because your notoriety is too low.");
+		return(0x00);
+	}
+	if (isCriminal(victim)) {
+		if (0x00) {
+			bark(victim, "Victim flagged criminal");
+		}
+		systemMessage(victim, "You cannot report this death to Lord British's guards because you are flagged as a criminal because of your recent deeds.");
+		return(0x00);
+	}
+	if (!hasObjVar(victim, "lastCriminal")) {
+		if (0x00) {
+			bark(victim, "Victim doesn't have lastCriminal attached");
+		}
+		return(0x00);
+	}
+	obj last_criminal = getObjVar(victim, "lastCriminal");
+	if (last_criminal != killer) {
+		if (0x00) {
+			bark(victim, "Victim's last criminal doesn't match killer");
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4Y1(obj killer, obj victim) {
+	if (can_report_death(killer, victim)) {
+		shortCallback(victim, 0x01, 0x8C);
+		if (0x00) {
+			bark(victim, "Allowed to report!");
+		}
+	}
+	if (0x00) {
+		bark(killer, "Returning killcount.");
+		string Q4GQ;
+		int Q4Q1 = get_kill_count(killer);
+		Q4GQ = Q4Q1;
+		bark(killer, Q4GQ);
+	}
+	return(get_kill_count(killer));
+}
+
+trigger callback(0x8C) {
+	if (getMobFlag(this, 0x02)) {
+		shortCallback(this, 0x01, 0x8C);
+		return(0x01);
+	}
+	obj killer = getObjVar(this, "bountyKiller");
+	prompt_murder_report(killer, this);
+	return(0x01);
+}
+
+function string get_hair_color_name(obj killer) {
+	obj hair_item_in_slot = getItemAtSlot(killer, 0x0B);
+	if (hair_item_in_slot == NULL()) {
+		return("indeterminate color");
+	}
+	int hair_hue_offset = getHue(hair_item_in_slot);
+	hair_hue_offset = hair_hue_offset - 0x044C;
+	switch(hair_hue_offset) {
+	case 0x01
+	case 0x02
+	case 0x03
+		return("white");
+		break;
+	case 0x04
+	case 0x05
+	case 0x06
+		return("graying");
+		break;
+	case 0x07
+	case 0x08
+		return("black hair");
+	case 0x09
+	case 0x0A
+	case 0x0B
+		return("copper");
+		break;
+	case 0x0C
+	case 0x0D
+	case 0x0E
+	case 0x0F
+		return("brown");
+		break;
+	case 0x10
+		return("reddish brown");
+		break;
+	case 0x11
+	case 0x12
+	case 0x13
+		return("blonde");
+		break;
+	case 0x14
+	case 0x15
+	case 0x16
+		return("light brown");
+		break;
+	case 0x17
+	case 0x18
+		return("golden brown");
+		break;
+	case 0x19
+	case 0x1A
+	case 0x1B
+		return("golden");
+		break;
+	case 0x1C
+	case 0x1D
+	case 0x1E
+		return("bronze");
+		break;
+	case 0x1F
+	case 0x20
+		return("dark brown");
+		break;
+	case 0x21
+	case 0x22
+		return("sandy");
+		break;
+	case 0x23
+	case 0x24
+	case 0x25
+		return("honey-colored");
+		break;
+	case 0x26
+	case 0x27
+	case 0x28
+		return("red");
+		break;
+	case 0x29
+	case 0x2A
+	case 0x2B
+		return("nut brown");
+		break;
+	case 0x2C
+	case 0x2D
+	case 0x2E
+		return("rich brown");
+		break;
+	case 0x2F
+	case 0x30
+		return("very dark brown");
+		break;
+	}
+	return("outlandishly colored");
+}
+
+function string get_hair_description_from_type(obj killer) {
+	obj hair_item_in_slot = getItemAtSlot(killer, 0x0B);
+	string selected_bounty_text;
+	switch(getObjType(hair_item_in_slot)) {
+	case 0x2049
+		selected_bounty_text = "hair in two pigtails";
+		break;
+	case 0x2047
+		selected_bounty_text = "curly hair";
+		break;
+	case 0x2046
+		selected_bounty_text = "hair tied in buns";
+		break;
+	case 0x204A
+		selected_bounty_text = "shaved head and topknot";
+		break;
+	case 0x203C
+		selected_bounty_text = "hair worn long";
+		break;
+	case 0x2044
+		selected_bounty_text = "a mohawk hairstyle";
+		break;
+	case 0x203D
+		selected_bounty_text = "hair tied back";
+		break;
+	case 0x2045
+		selected_bounty_text = "pageboy hair";
+		break;
+	case 0x2048
+		selected_bounty_text = "receding hairline";
+		break;
+	case 0x203B
+		selected_bounty_text = "hair worn short";
+		break;
+	default
+		selected_bounty_text = "bald";
+		break;
+	}
+	return(selected_bounty_text);
+}
+
+function string get_skin_tone_description(obj killer) {
+	string selected_bounty_text;
+	int skin_hue_offset = getHue(killer);
+	skin_hue_offset = skin_hue_offset - 0x03E8;
+	skin_hue_offset = skin_hue_offset - 0x8000;
+	if (0x00) {
+		string hue_debug_string = skin_hue_offset;
+		bark(killer, hue_debug_string);
+	}
+	switch(skin_hue_offset) {
+	case 0x0F
+	case 0x16
+	case 0x1D
+	case 0x1E
+	case 0x24
+	case 0x25
+		selected_bounty_text = "pale";
+		break;
+	case 0x08
+	case 0x09
+	case 0x17
+	case 0x1F
+	case 0x2C
+	case 0x2D
+	case 0x01
+	case 0x02
+	case 0x10
+	case 0x11
+	case 0x12
+	case 0x2E
+		selected_bounty_text = "fair";
+		break;
+	case 0x0A
+	case 0x0B
+	case 0x13
+	case 0x18
+	case 0x19
+	case 0x20
+	case 0x26
+	case 0x27
+	case 0x28
+	case 0x2F
+		selected_bounty_text = "tanned";
+		break;
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x0C
+	case 0x1A
+	case 0x29
+	case 0x2A
+	case 0x30
+	case 0x38
+		selected_bounty_text = "copper";
+		break;
+	case 0x06
+	case 0x07
+	case 0x0D
+	case 0x0E
+	case 0x14
+	case 0x15
+	case 0x1B
+	case 0x1C
+	case 0x21
+	case 0x22
+	case 0x23
+	case 0x2B
+	case 0x31
+	case 0x32
+	case 0x39
+		selected_bounty_text = "dark";
+		break;
+	case 0x33
+	case 0x34
+	case 0x35
+		selected_bounty_text = "yellow";
+		break;
+	default
+		selected_bounty_text = "pimply";
+		break;
+	}
+	return(selected_bounty_text);
+}
+
+function string get_random_bounty_condemnation_phrase(obj killer) {
+	list bounty_announcement_list = "hath murdered one too many!", "hath killed " + getHisHer(killer) + " last!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
+	return(selected_bounty_text);
+}
+
+function string get_random_bounty_text(obj killer) {
+	list bounty_announcement_list = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+	string selected_bounty_text = bounty_announcement_list[random(0x00, numInList(bounty_announcement_list) - 0x01)];
+	return(selected_bounty_text);
+}
+
+function obj find_bounty_parchment_by_killer(obj Q47Z, obj Q521) {
+	obj current_item_in_contents;
+	obj killer;
+	obj unused_variable;
+	list container_contents_list;
+	getContents(container_contents_list, container_object);
+	int contents_item_count = numInList(container_contents_list);
+	for (int i = 0x00; i < contents_item_count; i++) {
+		current_item_in_contents = container_contents_list[i];
+		if (getObjType(current_item_in_contents) == 0x0EB0) {
+			if (hasObjVar(current_item_in_contents, "killer")) {
+				killer = getObjVar(current_item_in_contents, "killer");
+				if (killer == killer_object) {
+					return(current_item_in_contents);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void postKillerToBB(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		detachScript(this, "bounty");
+		return();
+	}
+	list Q51M;
+	getObjListVar(Q51M, killer, "killcount");
+	obj Q47Z = findClosestBBoard(getLocation(this));
+	obj Q58D;
+	Q58D = find_bounty_parchment_by_killer(Q47Z, killer);
+	if (Q58D == NULL()) {
+		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
+	}
+	setObjVar(Q58D, "killer", killer);
+	obj bank = getItemAtSlot(killer, 0x1D);
+	obj Q5NR = doTakeMoney(bank, 0x0EED, 0xC350);
+	if (Q5NR == NULL()) {
+		if (0x00) {
+			bark(killer, "NULL reward!");
+		}
+	}
+	string reward = "alas, zero";
+	if (Q5NR != NULL()) {
+		int Q48S = teleport(Q5NR, getLocation(killer));
+		int Q463;
+		int blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
+		if (0x00) {
+			reward = Q463;
+			systemMessage(killer, "Gold resource from bank:");
+			systemMessage(killer, reward);
+		}
+		transferResources(Q58D, Q5NR, Q463, "gold");
+		if (0x00) {
+			blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
+			reward = Q463;
+			systemMessage(killer, "Gold resource on gold after transfer:");
+			systemMessage(killer, reward);
+		}
+		blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+		if (0x00) {
+			reward = Q463;
+			systemMessage(killer, "Gold resource from board:");
+			systemMessage(killer, reward);
+		}
+		reward = Q463;
+		if (0x00) {
+			bark(killer, "reward!");
+			bark(killer, reward);
+		}
+		deleteObject(Q5NR);
+	}
+	string Q5Y5;
+	string Q5Y6;
+	string Q67E;
+	string Q67F;
+	switch(random(0x00, 0x05)) {
+	case 0x00
+		default
+		Q5Y5 = "Bounty for ";
+		Q5Y6 = "!";
+		break;
+	case 0x01
+		Q5Y5 = "";
+		Q5Y6 = " must die!";
+		break;
+	case 0x02
+		Q5Y5 = "A price on ";
+		Q5Y6 = "!";
+		break;
+	case 0x03
+		Q5Y5 = "";
+		Q5Y6 = " outlawed!";
+		break;
+	case 0x04
+		Q5Y5 = "Execute ";
+		Q5Y6 = "!";
+		break;
+	case 0x05
+		Q5Y5 = "WANTED: ";
+		Q5Y6 = "!";
+		break;
+	}
+	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+	int Q600 = get_kill_count(killer);
+	string dead = Q600;
+	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), get_random_bounty_condemnation_phrase(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", get_random_bounty_text(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + get_hair_color_name(killer) + " hair", "    - " + get_hair_description_from_type(killer), "    - " + get_skin_tone_description(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+	setObjVar(Q58D, "postText", postText);
+	return();
+}
+
+function void setBounty(obj killer) {
+	string Q4GQ;
+	postKillerToBB(killer);
+	attachScript(killer, "bountymark");
+	setNotoriety(killer, (0x00 - 0x7F));
+	barkTo(killer, killer, "A bounty hath been issued for thee, and thy worldly goods are hereby confiscated!");
+	obj bank = getItemAtSlot(killer, 0x1D);
+	list Q47M;
+	getContents(Q47M, bank);
+	for (int i = 0x00; i < numInList(Q47M); i++) {
+		bank = Q47M[i];
+		if (0x00) {
+			Q4GQ = "Deleting bank item: " + getName(bank);
+			systemMessage(killer, Q4GQ);
+		}
+		deleteObject(bank);
+	}
+	return();
+}
+
+function void Q4J1(obj killer, obj victim) {
+	if (Q4Y1(killer, victim) > 0x0A) {
+		setBounty(killer);
+	}
+	return();
+}
+
+trigger creation {
+	if (!hasObjVar(this, "bountyKiller")) {
+		if (0x00) {
+			bark(this, "Error attaching bounty script.");
+		}
+		detachScript(this, "bounty");
+		return(0x01);
+	}
+	obj killer = getObjVar(this, "bountyKiller");
+	Q4J1(killer, this);
+	return(0x01);
+}
+
+trigger speech("add") {
+	if (0x00) {
+		Q4J1(speaker, this);
+	}
+	return(0x01);
+}
+
+trigger speech("count") {
+	if (0x00) {
+		string Q4Q1;
+		int bar = get_kill_count(this);
+		Q4Q1 = bar;
+		bark(this, Q4Q1);
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (is_entering_britannia(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+
+=== SCRIPT: build.m ===
+Inherits: tilesets → globals
+
+PROPOSED RENAMES:
+{
+  "build.Q5OH": "run_terrain_scan"   // function or member
+  "build.Q5OH:Q65M": "mode"   // local/param in Q5OH
+  "build.Q5OH:Q5VV": "start_x"   // local/param in Q5OH
+  "build.Q5OH:Q5VW": "start_y"   // local/param in Q5OH
+  "build.Q5OH:Q4NW": "end_x"   // local/param in Q5OH
+  "build.Q5OH:Q4NX": "end_y"   // local/param in Q5OH
+  "build.Q5OH:Q6A0": "elev"   // local/param in Q5OH
+}
+
+--- SOURCE: build.m ---
+inherits tilesets;
+
+forward int is_location_excluded_from_scan(loc );
+
+forward int is_valid_world_location(loc );
+
+forward void apply_mountain_transition(loc );
+
+forward void spawn_terrain_flora(loc );
+
+forward void randomize_location_elevation(loc );
+
+forward void set_random_tile(loc );
+
+forward void shade_mountain_tile(loc );
+
+forward void apply_water_embankment(loc );
+
+forward void Q5OH(int );
+
+forward void restore_terrain_from_undo_history(int , loc );
+
+forward void apply_terrain_raise(loc );
+
+forward void apply_terrain_lower(loc );
+
+forward void show_building_tools_menu(obj );
+
+forward void request_elevation_filter_minimum();
+
+forward void show_terrain_type_selector();
+
+forward void request_terrain_scan_area();
+
+forward void show_transition_type_menu();
+
+forward void Q5RR();
+
+forward void show_embankment_type_selector();
+
+forward void show_terrain_type_menu();
+
+forward void prompt_elevation_and_randomization();
+
+forward void show_random_tile_type_selector();
+
+forward void Q65Z();
+
+forward void prompt_terrain_raise_amount();
+
+forward void prompt_terrain_lower_amount();
+
+trigger creation {
+
+member obj gm;
+
+member int Q542;
+
+member int Q4W0;
+
+member loc Q5VR;
+
+member loc Q4NU;
+
+member list Q5ZF;
+
+member int Q5W4;
+
+member list Q5ZG;
+
+member list Q64K;
+
+member int Q4NL;
+
+member int Q4NK;
+
+member list Q65Y;
+
+member list Q5RF;
+
+member list Q5RJ;
+	Q542 = 0x00 - 0x7F;
+	Q4W0 = 0x7F;
+	Q5VR = 0x00, 0x00, 0x00;
+	Q4NU = 0x00, 0x00, 0x00;
+	Q5ZF = "None";
+	Q64K = "None";
+	return(0x01);
+}
+
+function int is_location_excluded_from_scan(loc Q5H7) {
+	int elevation_value = getZ(location_to_check);
+	if (elevation_value < Q542) {
+		return(0x01);
+	}
+	if (elevation_value > Q4W0) {
+		return(0x01);
+	}
+	if (numInList(Q5ZF) < 0x02) {
+		return(0x00);
+	}
+	int t = getTile(location_to_check);
+	if (!isInList(Q5ZF, t)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_valid_world_location(loc place) {
+	int x = getX(place);
+	int y = getY(place);
+	int elevation_value = getZ(place);
+	if (x < 0x00) {
+		return(0x00);
+	}
+	if (x > 0x0BB8) {
+		return(0x00);
+	}
+	if (y < 0x00) {
+		return(0x00);
+	}
+	if (y > 0x0BB8) {
+		return(0x00);
+	}
+	if (elevation_value > 0x7F) {
+		return(0x00);
+	}
+	if (elevation_value < (0x00 - 0x7F)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int is_mountain_tile(int t) {
+	return(isInList(Q5RF, t));
+}
+
+function int is_water_tile(int t) {
+	return(isInList(Q5RJ, t));
+}
+
+function void apply_mountain_transition(loc place) {
+	int upper_left_tile;
+	int upper_tile;
+	int upper_right_tile;
+	int left;
+	int right;
+	int lower_left_tile;
+	int lower;
+	int lower_right_tile;
+	int current_tile = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc sample_loc = place;
+	int c = 0x00;
+	int transition_index = getTile(place);
+	setX(sample_loc, x - 0x01);
+	left = getTile(sample_loc);
+	setY(sample_loc, y - 0x01);
+	upper_left_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	upper_tile = getTile(sample_loc);
+	setX(sample_loc, x + 0x01);
+	upper_right_tile = getTile(sample_loc);
+	setY(sample_loc, y);
+	right = getTile(sample_loc);
+	setY(sample_loc, y + 0x01);
+	lower_right_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	lower = getTile(sample_loc);
+	setX(sample_loc, x - 0x01);
+	lower_left_tile = getTile(sample_loc);
+	if (is_mountain_tile(current_tile)) {
+		return();
+	}
+	if ((is_mountain_tile(upper_left_tile)) && (!is_mountain_tile(left)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x07;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(upper_right_tile)) && (!is_mountain_tile(right)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x08;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower_right_tile)) && (!is_mountain_tile(right)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x09;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower_left_tile)) && (!is_mountain_tile(left)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x0A;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (!is_mountain_tile(right))) {
+		transition_index = 0x03;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (!is_mountain_tile(left))) {
+		transition_index = 0x06;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(upper_tile)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x04;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x05;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (is_mountain_tile(upper_tile))) {
+		transition_index = 0x0D;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (is_mountain_tile(lower))) {
+		transition_index = 0x0C;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (is_mountain_tile(upper_tile))) {
+		transition_index = 0x0E;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (is_mountain_tile(lower))) {
+		transition_index = 0x0B;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[transition_index]);
+	}
+	return();
+}
+
+function void spawn_terrain_flora(loc place) {
+	list s;
+	string e;
+	string coord_string;
+	coord_string = "" + getX(place) + " " + getY(place) + " " + getZ(place);
+	int x;
+	if (random(0x00, 0x05) > 0x03) {
+		switch(Q5W4) {
+		case 0x00
+			s = "newtree", "underbrush", "newlog", "newrock";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, coord_string);
+			break;
+		case 0x01
+			if (random(0x00, 0x03)) {
+				break;
+			}
+			s = 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D, 0x0D2E, 0x0D32, 0x0D32, 0x0D32, 0x0C95, 0x0C96, 0x0D31, 0x0D30, 0x0D35, 0x0D37;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			if (random(0x00, 0x01)) {
+				if (x == 0x0D28) {
+					createStatic(place, 0x0D29);
+				}
+				if (x == 0x0D2A) {
+					createStatic(place, 0x0D2B);
+				}
+				if (x == 0x0D2C) {
+					createStatic(place, 0x0D2D);
+				}
+				if (x == 0x0D2E) {
+					createStatic(place, 0x0D2F);
+				}
+				if (x == 0x0D35) {
+					createStatic(place, 0x0D36);
+				}
+			}
+			break;
+		case 0x02
+			s = "newjtree", "newjbrush", "newjbrush", "newjbrush", "newjlog", "newrock", "newjshroom";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, coord_string);
+			break;
+		case 0x03
+			if (random(0x00, 0x0A)) {
+				break;
+			}
+			s = 0x0CAF, 0x0CB0, 0x0CB5, 0x0CB6, 0x0C85, 0x0D29, 0x0D2B, 0x0D2D, 0x0D2F, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D14, 0x0D13, 0x0D12, 0x1773, 0x1774, 0x177B, 0x177C, 0x1777, 0x1778, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x04
+			escript(gm, "newtree", coord_string);
+			break;
+		case 0x05
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CC4, 0x0C94, 0x0C93, 0x0C98, 0x0C97, 0x0CA7;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x06
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0D05, 0x324E, 0x3250, 0x324D, 0x324C, 0x0CF8, 0x0CFB, 0x0CFE, 0x0D01;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			loc adjacent_tile_location;
+			if (x == 0x324E) {
+				adjacent_tile_location = place;
+				setY(place, (getY(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			if (x == 0x3250) {
+				adjacent_tile_location = place;
+				setX(place, (getX(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			break;
+		case 0x07
+			s = 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8;
+			if (random(0x00, 0x07)) {
+				x = s[random(0x00, numInList(s) - 0x01)];
+				createStatic(place, x);
+				if (x == 0x0CD6) {
+					createStatic(place, 0x0CD7);
+				}
+				if (x == 0x0CD8) {
+					createStatic(place, 0x0CD9);
+				}
+			} else {
+				escript(gm, "newrock", coord_string);
+			}
+			break;
+		case 0x08
+			escript(gm, "underbrush", coord_string);
+			break;
+		case 0x09
+			escript(gm, "newrock", coord_string);
+			break;
+		case 0x0A
+			escript(gm, "newshroom", coord_string);
+			break;
+		default
+			break;
+		}
+	}
+	return();
+}
+
+function void randomize_location_elevation(loc place) {
+	setElevation(place, Q4NL + (random((0x00 - Q4NK), Q4NK)));
+	return();
+}
+
+function void apply_terrain_raise(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation + Q4NL;
+	setElevation(place, current_elevation);
+	return();
+}
+
+function void apply_terrain_lower(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation - Q4NL;
+	setElevation(place, current_elevation);
+	return();
+}
+
+function void set_random_tile(loc place) {
+	setTile(place, Q5ZG[random(0x01, numInList(Q5ZG) - 0x01)]);
+	return();
+}
+
+function int is_terrain_flat_at_location(loc place) {
+	int center_elevation;
+	int south_elevation;
+	int east_elevation;
+	int southeast_elevation;
+	center_elevation = getElevation(place);
+	loc south_location = getX(place), getY(place) + 0x01, 0x00;
+	south_elevation = getElevation(south_location);
+	loc east_location = getX(place) + 0x01, getY(place), 0x00;
+	east_elevation = getElevation(east_location);
+	loc southeast_location = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	southeast_elevation = getElevation(southeast_location);
+	if (center_elevation != southeast_elevation) {
+		return(0x00);
+	}
+	if (center_elevation != east_elevation) {
+		return(0x00);
+	}
+	if (center_elevation != south_elevation) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void shade_mountain_tile(loc place) {
+	int center_elev;
+	int south_elev;
+	int east_elev;
+	int southeast_elev;
+	list t;
+	t = 0x022C, 0x022D, 0x022E, 0x022F;
+	center_elev = getElevation(place);
+	loc south_loc = getX(place), getY(place) + 0x01, 0x00;
+	south_elev = getElevation(south_loc);
+	loc east_loc = getX(place) + 0x01, getY(place), 0x00;
+	east_elev = getElevation(east_loc);
+	loc southeast_loc = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	southeast_elev = getElevation(southeast_loc);
+	if (is_terrain_flat_at_location(place)) {
+		t = 0x0230;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((center_elev > south_elev) && (southeast_elev == south_elev) && (center_elev > east_elev)) {
+		t = 0x0229;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((south_elev > center_elev) && (south_elev > southeast_elev) && (east_elev > center_elev) && (east_elev > southeast_elev)) {
+		t = 0x0227;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (south_elev > east_elev) {
+		t = 0x022B, 0x021F, 0x0220, 0x0221, 0x0222, 0x0223, 0x0224, 0x0225, 0x0226;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (getTile(place) != 0x022B) {
+		if (getTile(east_loc) == 0x022B) {
+			t = 0x0220;
+			setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+			return();
+		}
+	}
+	setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+	return();
+}
+
+function void apply_water_embankment(loc place) {
+	int upper_left_tile;
+	int upper_tile;
+	int upper_right_tile;
+	int left;
+	int right;
+	int lower_left_tile;
+	int lower;
+	int lower_right_tile;
+	int current_tile = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc sample_loc = place;
+	int c = 0x00;
+	loc elev_source_loc = place;
+	int transition_index = getTile(place);
+	setX(sample_loc, x - 0x01);
+	left = getTile(sample_loc);
+	setY(sample_loc, y - 0x01);
+	upper_left_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	upper_tile = getTile(sample_loc);
+	setX(sample_loc, x + 0x01);
+	upper_right_tile = getTile(sample_loc);
+	setY(sample_loc, y);
+	right = getTile(sample_loc);
+	setY(sample_loc, y + 0x01);
+	lower_right_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	lower = getTile(sample_loc);
+	setX(sample_loc, x - 0x01);
+	lower_left_tile = getTile(sample_loc);
+	if (is_water_tile(current_tile)) {
+		return();
+	}
+	if ((is_water_tile(upper_left_tile)) && (!is_water_tile(left)) && (!is_water_tile(upper_tile))) {
+		transition_index = 0x0D;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(upper_right_tile)) && (!is_water_tile(right)) && (!is_water_tile(upper_tile))) {
+		transition_index = 0x0E;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((is_water_tile(lower_right_tile)) && (!is_water_tile(right)) && (!is_water_tile(lower))) {
+		transition_index = 0x0F;
+		c = 0x01;
+	}
+	if ((is_water_tile(lower_left_tile)) && (!is_water_tile(left)) && (!is_water_tile(lower))) {
+		transition_index = 0x10;
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (!is_water_tile(right))) {
+		transition_index = random(0x01, 0x03);
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place), getZ(place);
+	}
+	if ((is_water_tile(right)) && (!is_water_tile(left))) {
+		transition_index = random(0x07, 0x09);
+		c = 0x01;
+	}
+	if ((is_water_tile(upper_tile)) && (!is_water_tile(lower))) {
+		transition_index = random(0x04, 0x06);
+		c = 0x01;
+		elev_source_loc = getX(place), getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(lower)) && (!is_water_tile(upper_tile))) {
+		transition_index = random(0x0A, 0x0C);
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (is_water_tile(upper_tile))) {
+		transition_index = 0x0D + 0x06;
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (is_water_tile(lower))) {
+		transition_index = 0x0C + 0x06;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((is_water_tile(right)) && (is_water_tile(upper_tile))) {
+		transition_index = 0x0E + 0x06;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(right)) && (is_water_tile(lower))) {
+		transition_index = 0x0B + 0x06;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[transition_index]);
+	}
+	setElevation(place, getElevation(elev_source_loc));
+	return();
+}
+
+function void restore_terrain_from_undo_history(int c, loc place) {
+	return();
+	int elevation_value = Q65Y[c];
+	int t = Q65Y[c + 0x01];
+	setElevation(place, elevation_value);
+	setTile(place, t);
+	return();
+}
+
+function void Q5OH(int Q65M) {
+	int Q5VV = getX(Q5VR);
+	int Q5VW = getY(Q5VR);
+	int Q4NW = getX(Q4NU);
+	int Q4NX = getY(Q4NU);
+	loc place;
+	int y;
+	int x;
+	int Q6A0;
+	int c = 0x00;
+	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+	updatesOff();
+	for (y = Q5VW; y < (Q4NX + 0x01); y++) {
+		for (x = Q5VV; x < (Q4NW + 0x01); x++) {
+			place = x, y, 0x00;
+			Q6A0 = getElevation(place);
+			place = x, y, Q6A0;
+			if (!is_location_excluded_from_scan(place)) {
+				switch(Q65M) {
+				case 0x01
+					set_random_tile(place);
+					break;
+				case 0x02
+					randomize_location_elevation(place);
+					break;
+				case 0x03
+					apply_mountain_transition(place);
+					break;
+				case 0x04
+					spawn_terrain_flora(place);
+					break;
+				case 0x05
+					shade_mountain_tile(place);
+					break;
+				case 0x06
+					apply_water_embankment(place);
+					break;
+				case 0x07
+					break;
+				case 0x08
+					apply_terrain_raise(place);
+					break;
+				case 0x09
+					apply_terrain_lower(place);
+					break;
+				default
+					break;
+				}
+			}
+		}
+	}
+	if (Q65M == 0x06) {
+		copyList(Q5ZF, Q5RJ);
+	}
+	systemMessage(gm, "Terrain scan complete.");
+	updatesOn();
+	return();
+}
+
+trigger use {
+	if (!isEditing(user)) {
+		return(0x01);
+	}
+	show_building_tools_menu(user);
+	return(0x00);
+}
+
+function void show_building_tools_menu(obj user) {
+	list options;
+	gm = user;
+	string x = Q5ZF[0x00];
+	appendToList(options, 0x00);
+	appendToList(options, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
+	appendToList(options, 0x01);
+	appendToList(options, "Set the terrain tile filter. Currently set to " + x + ".");
+	appendToList(options, 0x02);
+	appendToList(options, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
+	appendToList(options, 0x03);
+	appendToList(options, "Transition terrain.");
+	appendToList(options, 0x04);
+	appendToList(options, "Shade mountains (Defaults to mountain tiles unless overridden by the terrain tile filter).");
+	appendToList(options, 0x05);
+	appendToList(options, "Auto-embankments.");
+	appendToList(options, 0x06);
+	appendToList(options, "Place static items.");
+	appendToList(options, 0x07);
+	appendToList(options, "Change elevations.");
+	appendToList(options, 0x08);
+	appendToList(options, "Terrain fill.");
+	appendToList(options, 0x09);
+	appendToList(options, "Raise terrain.");
+	appendToList(options, 0x0A);
+	appendToList(options, "Lower terrain.");
+	if (numInList(Q65Y) > 0x00) {
+		appendToList(options, 0x0B);
+		appendToList(options, "Undo last operation.");
+	}
+	selectType(gm, this, 0x00, "Building tools menu.", options);
+	return();
+}
+
+trigger typeselected(0x00) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	switch(objtype) {
+	case 0x00
+		request_elevation_filter_minimum();
+		break;
+	case 0x01
+		show_terrain_type_selector();
+		break;
+	case 0x02
+		request_terrain_scan_area();
+		break;
+	case 0x03
+		show_transition_type_menu();
+		break;
+	case 0x04
+		Q5RR();
+		break;
+	case 0x05
+		show_embankment_type_selector();
+		break;
+	case 0x06
+		show_terrain_type_menu();
+		break;
+	case 0x07
+		prompt_elevation_and_randomization();
+		break;
+	case 0x08
+		show_random_tile_type_selector();
+		break;
+	case 0x09
+		prompt_terrain_raise_amount();
+		break;
+	case 0x0A
+		prompt_terrain_lower_amount();
+		break;
+	case 0x0B
+		Q65Z();
+		break;
+	default
+		break;
+	}
+	return(0x00);
+}
+
+function void prompt_terrain_raise_amount() {
+	systemMessage(gm, "Enter the amount by which to move terrain up.");
+	textEntry(this, gm, 0x04, 0x00, "");
+	return();
+}
+
+trigger textentry(0x04) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	Q5OH(0x08);
+	return(0x01);
+}
+
+function void prompt_terrain_lower_amount() {
+	systemMessage(gm, "Enter the amount by which to move terrain lower.");
+	textEntry(this, gm, 0x05, 0x00, "");
+	return();
+}
+
+trigger textentry(0x05) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	Q5OH(0x09);
+	return(0x01);
+}
+
+function void request_elevation_filter_minimum() {
+	systemMessage(gm, "Enter the low end of the elevation filter:");
+	textEntry(this, gm, 0x00, 0x00, "");
+	return();
+}
+
+trigger textentry(0x00) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q542 = text;
+	systemMessage(gm, "Enter the high end of the elevation filter:");
+	textEntry(this, gm, 0x01, 0x00, "");
+	return(0x00);
+}
+
+trigger textentry(0x01) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4W0 = text;
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_terrain_type_selector() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(options, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x01, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x01) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of terrain type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		Q5ZF = "None";
+	} else {
+		copyList(Q5ZF, Q45U[objtype]);
+	}
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void request_terrain_scan_area() {
+	systemMessage(gm, "Enter the area of operation for the terrain scan, in (x, y) (x, y) format:");
+	textEntry(this, gm, 0x02, 0x00, "");
+	return();
+}
+
+trigger textentry(0x02) {
+	if (button == 0x00) {
+		systemMessage(gm, "Setting of operations area cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x04) {
+		systemMessage(gm, "Format for operations area incorrect.");
+		request_terrain_scan_area();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	string Q69I = t[0x02];
+	string Q69R = t[0x03];
+	int Q69N;
+	int Q69O;
+	int Q69Y;
+	int Q69Z;
+	Q69N = Q69G;
+	Q69O = Q69I;
+	Q69Y = Q69P;
+	Q69Z = Q69R;
+	Q5VR = Q69N, Q69Y, 0x00;
+	Q4NU = Q69O, Q69Z, 0x00;
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_transition_type_menu() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q647); i++) {
+		appendToList(options, i);
+		n = oprlist(Q647[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x02, "Transition types.", options);
+	return();
+}
+
+trigger typeselected(0x02) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of transition type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q647) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q647[objtype]);
+		copyList(Q5RF, Q64K[0x01]);
+		copyList(Q5RJ, Q64K[0x02]);
+	}
+	Q5OH(0x03);
+	return(0x00);
+}
+
+function void Q5RR() {
+	Q5OH(0x05);
+	return();
+}
+
+function void show_embankment_type_selector() {
+	list embankment_options;
+	string n;
+	for (int i = 0x00; i < numInList(Q4NM); i++) {
+		appendToList(embankment_options, i);
+		n = oprlist(Q4NM[i], 0x00);
+		appendToList(embankment_options, n);
+	}
+	appendToList(embankment_options, numInList(embankment_options));
+	appendToList(embankment_options, "None.");
+	selectType(gm, this, 0x05, "Embankment types.", embankment_options);
+	return();
+}
+
+trigger typeselected(0x05) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of embankment type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q4NM) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q4NM[objtype]);
+		copyList(Q5RJ, Q5ZF);
+		Q5ZF = "None";
+	}
+	Q5OH(0x06);
+	return(0x00);
+}
+
+function void show_terrain_type_menu() {
+	list options;
+	appendToList(options, 0x00);
+	appendToList(options, "Full forest");
+	appendToList(options, 0x01);
+	appendToList(options, "Desert flora and rocks");
+	appendToList(options, 0x02);
+	appendToList(options, "Jungle");
+	appendToList(options, 0x03);
+	appendToList(options, "Grassland flora");
+	appendToList(options, 0x04);
+	appendToList(options, "Trees only");
+	appendToList(options, 0x05);
+	appendToList(options, "Swamp flora (run on muck only)");
+	appendToList(options, 0x06);
+	appendToList(options, "Swamp trees (run on swamp water only)");
+	appendToList(options, 0x07);
+	appendToList(options, "Arctic forest");
+	appendToList(options, 0x08);
+	appendToList(options, "Underbrush");
+	appendToList(options, 0x09);
+	appendToList(options, "Rocks");
+	appendToList(options, 0x0A);
+	appendToList(options, "Mushrooms");
+	selectType(gm, this, 0x04, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x04) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q5W4 = objtype;
+	Q5OH(0x04);
+	return(0x00);
+}
+
+function void Q65Z() {
+	Q5OH(0x07);
+	return();
+}
+
+function void prompt_elevation_and_randomization() {
+	systemMessage(gm, "Enter the target elevation, then a +/- fudge factor for randomization, in the format (a, b):");
+	textEntry(this, gm, 0x03, 0x00, "");
+	return();
+}
+
+trigger textentry(0x03) {
+	if (button == 0x00) {
+		systemMessage(gm, "Elevation changes cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x02) {
+		systemMessage(gm, "Format for elevations change incorrect.");
+		prompt_elevation_and_randomization();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	Q4NL = Q69G;
+	Q4NK = Q69P;
+	Q5OH(0x02);
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_random_tile_type_selector() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(options, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x03, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x03) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	} else {
+		copyList(Q5ZG, Q45U[objtype]);
+		Q5OH(0x01);
+	}
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+
+--- INHERITED: tilesets.m ---
+inherits globals;
+
+function void initialize_terrain_tilesets() {
+
+member list cave_terrain_tiles = "Cave", 0x0245, 0x0246, 0x0247, 0x0248, 0x0249;
+
+member list dirt_terrain_tiles = "Dirt", 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78;
+
+member list mountain_terrain_tiles = "Mountain", 0x021F, 0x0220, 0x0221, 0x0222, 0x0223, 0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022A, 0x022B, 0x022C, 0x022D, 0x022E, 0x022F, 0x0230;
+
+member list grass_terrain_tiles = "Grass", 0x03, 0x04, 0x05, 0x06;
+
+member list sand_terrain_tiles = "Sand", 0x16, 0x17, 0x18, 0x19;
+
+member list forest_terrain_tiles = "Forest", 0xC4, 0xC5, 0xC6, 0xC7;
+
+member list jungle_terrain_tiles = "Jungle", 0xAC, 0xAD, 0xAE, 0xAF;
+
+member list lava_terrain_tiles = "Lava", 0x01F4, 0x01F5, 0x01F6, 0x01F7;
+
+member list snow_terrain_tiles = "Snow", 0x011A, 0x011B, 0x011C, 0x011D;
+
+member list stars_terrain_tiles = "Stars", 0x01FA, 0x01FB, 0x01FC, 0x01FD, 0x01FE, 0x01FF;
+
+member list swamp_muck_terrain_tiles = "Swamp Muck", 0x3DED, 0x3DEE, 0x3DEF, 0x3DF0;
+
+member list swamp_water_terrain_tiles = "Swamp Water", 0x3DE9, 0x3DEA, 0x3DEB, 0x3DEC;
+
+member list water_terrain_tiles = "Water", 0xA8, 0xA9, 0xAA, 0xAB;
+
+member list light_sandstone_pavers_tiles = "Light Sandstone Pavers", 0x0442, 0x0443;
+
+member list dark_sandstone_pavers_tiles = "Dark Sandstone Pavers", 0x0444, 0x0445;
+
+member list square_flagstones_tiles = "Square Flagstones", 0x04EB, 0x04EC, 0x04ED, 0x04EE;
+
+member list jungle_pavers_tiles = "Jungle Pavers", 0x043E, 0x043F, 0x0440, 0x0441;
+
+member list gray_pavers_tiles = "Gray Pavers", 0x0436, 0x0437, 0x0438, 0x0439;
+
+member list dark_gray_pavers_tiles = "Dark Gray Pavers", 0x043A, 0x043B, 0x043C, 0x043D;
+
+member list all_base_terrains = cave_terrain_tiles, dirt_terrain_tiles, mountain_terrain_tiles, grass_terrain_tiles, sand_terrain_tiles, forest_terrain_tiles, jungle_terrain_tiles, lava_terrain_tiles, snow_terrain_tiles, swamp_muck_terrain_tiles, swamp_water_terrain_tiles, water_terrain_tiles, stars_terrain_tiles, light_sandstone_pavers_tiles, dark_sandstone_pavers_tiles, square_flagstones_tiles, jungle_pavers_tiles, gray_pavers_tiles, dark_gray_pavers_tiles;
+
+member list dirt_to_grass_transition_tiles = "Dirt to Grass", dirt_terrain_tiles, grass_terrain_tiles, 0x87, 0x85, 0x8B, 0x89, 0x7E, 0x83, 0x7D, 0x82, 0x7A, 0x7C, 0x79, 0x7B;
+
+member list mountain_to_dirt_transition_tiles = "Mountain to Dirt", mountain_terrain_tiles, dirt_terrain_tiles, 0xDE, 0xDF, 0xDD, 0xDC, 0xE3, 0xE0, 0xE1, 0xE2, 0xE6, 0xE7, 0xE4, 0xE5;
+
+member list sand_to_dirt_transition_tiles = "Sand to Dirt", sand_terrain_tiles, dirt_terrain_tiles, 0x0336, 0x0335, 0x0338, 0x0337, 0x033D, 0x033F, 0x033E, 0x0340, 0x0339, 0x033B, 0x033A, 0x033C;
+
+member list jungle_to_dirt_transition_tiles = "Jungle to Dirt", jungle_terrain_tiles, dirt_terrain_tiles, 0x0270, 0x0271, 0x026E, 0x026F, 0x0273, 0x0274, 0x0272, 0x0275, 0x0276, 0x0278, 0x0277, 0x0279;
+
+member list forest_to_dirt_transition_tiles = "Forest To Dirt", forest_terrain_tiles, dirt_terrain_tiles, 0x0167, 0x0168, 0x0165, 0x0166, 0x016B, 0x016A, 0x016C, 0x0169, 0x0163, 0x0162, 0x0164, 0x0161;
+
+member list forest_to_grass_transition_tiles = "Forest To Grass", forest_terrain_tiles, dirt_terrain_tiles, 0xCB, 0xC8, 0xD2, 0xCE, 0xD8, 0xDA, 0xD9, 0xDB, 0xD5, 0xD6, 0xD4, 0xD7;
+
+member list forest_to_jungle_transition_tiles = "Forest to Jungle", forest_terrain_tiles, jungle_terrain_tiles, 0x05F3, 0x05F4, 0x05F1, 0x05F2, 0x05F5, 0x05F7, 0x05F6, 0x05F8, 0x05F9, 0x05FB, 0x05FA, 0x05FC;
+
+member list forest_to_sand_transition_tiles = "Forest to Sand", forest_terrain_tiles, sand_terrain_tiles, 0x064D, 0x064E, 0x064B, 0x064C, 0x064F, 0x0651, 0x0650, 0x0652, 0x0653, 0x0655, 0x0654, 0x0656;
+
+member list jungle_to_grass_transition_tiles = "Jungle to Grass", jungle_terrain_tiles, grass_terrain_tiles, 0xB9, 0xB0, 0xB6, 0xB3, 0xC0, 0xC1, 0xC2, 0xC3, 0xBE, 0xBF, 0xBC, 0xBD;
+
+member list jungle_to_sand_transition_tiles = "Jungle to Sand", jungle_terrain_tiles, sand_terrain_tiles, 0x0285, 0x0284, 0x0282, 0x0283, 0x028A, 0x028C, 0x028B, 0x028D, 0x0287, 0x0288, 0x0286, 0x0289;
+
+member list mountain_to_forest_transition_tiles = "Mountain to Forest", mountain_terrain_tiles, forest_terrain_tiles, 0xEF, 0xEC, 0xEE, 0xED, 0x0719, 0x0717, 0x071B, 0x0718, 0xF6, 0xF7, 0xF4, 0xF5;
+
+member list mountain_to_grass_transition_tiles = "Mountain to Grass", mountain_terrain_tiles, grass_terrain_tiles, 0x023A, 0x023B, 0x0239, 0x023C, 0x0233, 0x0234, 0x0231, 0x0232, 0x0237, 0x0238, 0x0235, 0x0236;
+
+member list mountain_to_jungle_transition_tiles = "Mountain to Jungle", mountain_terrain_tiles, jungle_terrain_tiles, 0xFF, 0xFC, 0xFE, 0xFD, 0x0103, 0x0100, 0x0101, 0x0102, 0x0105, 0x0106, 0x0107, 0x0104;
+
+member list mountain_to_sand_transition_tiles = "Mountain to Sand", mountain_terrain_tiles, sand_terrain_tiles, 0x0128, 0x0129, 0x0127, 0x0126, 0x07BD, 0x07BF, 0x07BE, 0x07C0, 0x0124, 0x0125, 0x0122, 0x0123;
+
+member list mountain_to_snow_transition_tiles = "Mountain to Snow", mountain_terrain_tiles, snow_terrain_tiles, 0x0115, 0x0116, 0x0114, 0x0117, 0x010E, 0x010F, 0x010C, 0x010D, 0x0112, 0x0113, 0x0110, 0x0111;
+
+member list sand_to_grass_transition_tiles = "Sand to Grass", sand_terrain_tiles, grass_terrain_tiles, 0x37, 0x39, 0x3A, 0x38, 0x3E, 0x3B, 0x3D, 0x3C, 0x35, 0x36, 0x33, 0x34;
+
+member list snow_to_dirt_transition_tiles = "Snow to Dirt", snow_terrain_tiles, dirt_terrain_tiles, 0x0386, 0x0385, 0x0388, 0x0387, 0x038D, 0x038F, 0x038E, 0x0390, 0x0389, 0x038B, 0x038A, 0x038C;
+
+member list snow_to_grass_transition_tiles = "Snow to Grass", snow_terrain_tiles, grass_terrain_tiles, 0x05C1, 0x05C2, 0x05BF, 0x05C0, 0x05C3, 0x05C5, 0x05C4, 0x05C6, 0x05C7, 0x05C9, 0x05C8, 0x05CA;
+
+member list swamp_muck_to_water_transition_tiles = "Swamp Muck to Swamp Water", swamp_water_terrain_tiles, swamp_muck_terrain_tiles, 0x3DDB, 0x3DE2, 0x3DDF, 0x3DDE, 0x3DDC, 0x3DC1, 0x3DE8, 0x3DC2, 0x3DE5, 0x3DE3, 0x3DE6, 0x3DE4;
+
+member list all_transitions = dirt_to_grass_transition_tiles, mountain_to_dirt_transition_tiles, sand_to_dirt_transition_tiles, forest_to_dirt_transition_tiles, forest_to_grass_transition_tiles, forest_to_jungle_transition_tiles, forest_to_sand_transition_tiles, jungle_to_dirt_transition_tiles, jungle_to_grass_transition_tiles, jungle_to_sand_transition_tiles, mountain_to_forest_transition_tiles, mountain_to_grass_transition_tiles, mountain_to_jungle_transition_tiles, mountain_to_sand_transition_tiles, mountain_to_snow_transition_tiles, sand_to_grass_transition_tiles, snow_to_dirt_transition_tiles, snow_to_grass_transition_tiles, swamp_muck_to_water_transition_tiles;
+
+member list dirt_grass_embankments_both = "Dirt Embankments, Grass Top and Bottom", 0x90, 0x9E, 0x9F, 0x94, 0x9C, 0x9D, 0x90, 0x9E, 0x9F, 0x94, 0x9C, 0x9D, 0xA0, 0xA1, 0xA3, 0xA2, 0x97, 0xA1, 0x98, 0xA2;
+
+member list dirt_grass_embankments_top = "Dirt Embankments, Grass on Top", 0x8E, 0x8E, 0x9B, 0x93, 0x93, 0x9A, 0x8F, 0x8F, 0x96, 0x92, 0x92, 0x99, 0x95, 0x91, 0x95, 0x8D, 0x97, 0xA1, 0x98, 0xA2;
+
+member list dirt_forest_embankments_both = "Dirt Embankments, Forest Top and Bottom", 0x02E8, 0x02F6, 0x02F7, 0x02EC, 0x02F4, 0x02F5, 0x02E8, 0x02F6, 0x02F7, 0x02EC, 0x02F4, 0x02F5, 0x02F8, 0x02F9, 0x02FB, 0x02FA, 0x02EF, 0x02F9, 0x02F0, 0x02FA;
+
+member list dirt_forest_embankments_top = "Dirt Embankments, Forest on Top", 0x02E6, 0x02E6, 0x02F3, 0x02EB, 0x02EB, 0x02F2, 0x02E7, 0x02E7, 0x02EE, 0x02EA, 0x02EA, 0x02F1, 0x02ED, 0x02E9, 0x02ED, 0x02E5, 0x02EF, 0x02F9, 0x02F0, 0x02FA;
+
+member list dirt_jungle_embankments_both = "Dirt Embankments, Jungle Top and Bottom", 0x077A, 0x0788, 0x0789, 0x077E, 0x0786, 0x0787, 0x077A, 0x0788, 0x0789, 0x077E, 0x0786, 0x0787, 0x078A, 0x078B, 0x078D, 0x078C, 0x0781, 0x078B, 0x0782, 0x078C;
+
+member list dirt_jungle_embankments_top = "Dirt Embankments, Jungle on Top", 0x0778, 0x0778, 0x0785, 0x077D, 0x077D, 0x0784, 0x0779, 0x0779, 0x0780, 0x077C, 0x077C, 0x0783, 0x077F, 0x077B, 0x077F, 0x0777, 0x0781, 0x078B, 0x0782, 0x078C;
+
+member list dirt_snow_embankments_both = "Dirt Embankments, Snow Top and Bottom", 0x031F, 0x0318, 0x0317, 0x031E, 0x0319, 0x0316, 0x031F, 0x0318, 0x0317, 0x031E, 0x0319, 0x0316, 0x030C, 0x030D, 0x030E, 0x030A, 0x0308, 0x0309, 0x0307, 0x0306;
+
+member list dirt_snow_embankments_top = "Dirt Embankments, Snow on Top", 0x0310, 0x0310, 0x0314, 0x0312, 0x0312, 0x0312, 0x030F, 0x030F, 0x0313, 0x0311, 0x0311, 0x0315, 0x0305, 0x0304, 0x0305, 0x0303, 0x030C, 0x0309, 0x0307, 0x0306;
+
+member list sand_grass_embankments_both = "Sand Embankments, Grass Top and Bottom", 0x32, 0x2B, 0x2A, 0x31, 0x2C, 0x29, 0x32, 0x2B, 0x2A, 0x31, 0x2C, 0x29, 0x4B, 0x4A, 0x48, 0x49, 0x20, 0x1F, 0x1D, 0x1E;
+
+member list sand_grass_embankments_top = "Sand Embankments, Grass on Top", 0x23, 0x23, 0x27, 0x21, 0x21, 0x25, 0x22, 0x22, 0x26, 0x24, 0x24, 0x28, 0x1C, 0x1B, 0x1C, 0x1A, 0x4B, 0x1F, 0x1D, 0x49;
+
+member list sand_sand_embankments_both = "Sand Embankments, Sand Top and Bottom", 0x01D1, 0x01CA, 0x01C9, 0x01D0, 0x01CB, 0x01C8, 0x01D1, 0x01CA, 0x01C9, 0x01D0, 0x01CB, 0x01C8, 0x01BF, 0x01BE, 0x01CE, 0x01CC, 0x01BF, 0x01BE, 0x01BC, 0x01BD;
+
+member list sand_sand_embankments_top = "Sand Embankments, Sand on Top", 0x01C2, 0x01C2, 0x01C6, 0x01C0, 0x01C0, 0x01C4, 0x01C1, 0x01C1, 0x01C5, 0x01C3, 0x01C3, 0x01C7, 0x01BB, 0x01BA, 0x01BB, 0x01B9, 0x01BF, 0x01BE, 0x01BC, 0x01BD;
+
+member list snow_snow_embankments_both = "Snow Embankments, Snow Top and Bottom", 0x0773, 0x018A, 0x0189, 0x0772, 0x076D, 0x0188, 0x0773, 0x018A, 0x0189, 0x0772, 0x076D, 0x0188, 0x017F, 0x017E, 0x017C, 0x017D, 0x076D, 0x0771, 0x0770, 0x076F;
+
+member list snow_snow_embankments_top = "Snow Embankments, Snow on Top", 0x0182, 0x0182, 0x0186, 0x0180, 0x0180, 0x0184, 0x0181, 0x0181, 0x0185, 0x0183, 0x0183, 0x0187, 0x0179, 0x017A, 0x0179, 0x017B, 0x017F, 0x017E, 0x017C, 0x017D;
+
+member list all_embankments = dirt_grass_embankments_both, dirt_grass_embankments_top, dirt_forest_embankments_both, dirt_forest_embankments_top, dirt_jungle_embankments_both, dirt_jungle_embankments_top, dirt_snow_embankments_both, dirt_snow_embankments_top, sand_grass_embankments_both, sand_grass_embankments_top, sand_sand_embankments_both, sand_sand_embankments_top, snow_snow_embankments_both, snow_snow_embankments_top;
+	return();
+}
+
+trigger creation {
+	initialize_terrain_tilesets();
+	return(0x01);
+}
+
+trigger objectloaded {
+	initialize_terrain_tilesets();
+	return(0x01);
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (is_entering_britannia(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (is_undead_npc(Q68D)) {
+			if (is_leaving_britannia(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+
+Respond ONLY with the JSON array.

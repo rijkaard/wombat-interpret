@@ -16,7 +16,7 @@ forward void shade_mountain_tile(loc );
 
 forward void apply_water_embankment(loc );
 
-forward void Q5OH(int );
+forward void run_terrain_scan(int );
 
 forward void restore_terrain_from_undo_history(int , loc );
 
@@ -531,25 +531,25 @@ function void restore_terrain_from_undo_history(int c, loc place) {
 	return();
 }
 
-function void Q5OH(int Q65M) {
-	int Q5VV = getX(Q5VR);
-	int Q5VW = getY(Q5VR);
-	int Q4NW = getX(Q4NU);
-	int Q4NX = getY(Q4NU);
+function void run_terrain_scan(int Q65M) {
+	int start_x = getX(Q5VR);
+	int start_y = getY(Q5VR);
+	int end_x = getX(Q4NU);
+	int end_y = getY(Q4NU);
 	loc place;
 	int y;
 	int x;
-	int Q6A0;
+	int elev;
 	int c = 0x00;
 	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
 	updatesOff();
-	for (y = Q5VW; y < (Q4NX + 0x01); y++) {
-		for (x = Q5VV; x < (Q4NW + 0x01); x++) {
+	for (y = start_y; y < (end_y + 0x01); y++) {
+		for (x = start_x; x < (end_x + 0x01); x++) {
 			place = x, y, 0x00;
-			Q6A0 = getElevation(place);
-			place = x, y, Q6A0;
+			elev = getElevation(place);
+			place = x, y, elev;
 			if (!is_location_excluded_from_scan(place)) {
-				switch(Q65M) {
+				switch(mode) {
 				case 0x01
 					set_random_tile(place);
 					break;
@@ -582,7 +582,7 @@ function void Q5OH(int Q65M) {
 			}
 		}
 	}
-	if (Q65M == 0x06) {
+	if (mode == 0x06) {
 		copyList(Q5ZF, Q5RJ);
 	}
 	systemMessage(gm, "Terrain scan complete.");
@@ -691,7 +691,7 @@ trigger textentry(0x04) {
 		return(0x00);
 	}
 	Q4NL = text;
-	Q5OH(0x08);
+	run_terrain_scan(0x08);
 	return(0x01);
 }
 
@@ -707,7 +707,7 @@ trigger textentry(0x05) {
 		return(0x00);
 	}
 	Q4NL = text;
-	Q5OH(0x09);
+	run_terrain_scan(0x09);
 	return(0x01);
 }
 
@@ -831,12 +831,12 @@ trigger typeselected(0x02) {
 		copyList(Q5RF, Q64K[0x01]);
 		copyList(Q5RJ, Q64K[0x02]);
 	}
-	Q5OH(0x03);
+	run_terrain_scan(0x03);
 	return(0x00);
 }
 
 function void Q5RR() {
-	Q5OH(0x05);
+	run_terrain_scan(0x05);
 	return();
 }
 
@@ -867,7 +867,7 @@ trigger typeselected(0x05) {
 		copyList(Q5RJ, Q5ZF);
 		Q5ZF = "None";
 	}
-	Q5OH(0x06);
+	run_terrain_scan(0x06);
 	return(0x00);
 }
 
@@ -906,12 +906,12 @@ trigger typeselected(0x04) {
 		return(0x00);
 	}
 	Q5W4 = objtype;
-	Q5OH(0x04);
+	run_terrain_scan(0x04);
 	return(0x00);
 }
 
 function void Q65Z() {
-	Q5OH(0x07);
+	run_terrain_scan(0x07);
 	return();
 }
 
@@ -938,7 +938,7 @@ trigger textentry(0x03) {
 	string Q69P = t[0x01];
 	Q4NL = Q69G;
 	Q4NK = Q69P;
-	Q5OH(0x02);
+	run_terrain_scan(0x02);
 	show_building_tools_menu(gm);
 	return(0x00);
 }
@@ -969,7 +969,7 @@ trigger typeselected(0x03) {
 		return(0x00);
 	} else {
 		copyList(Q5ZG, Q45U[objtype]);
-		Q5OH(0x01);
+		run_terrain_scan(0x01);
 	}
 	show_building_tools_menu(gm);
 	return(0x00);

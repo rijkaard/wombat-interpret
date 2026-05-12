@@ -10,7 +10,7 @@ function int is_human_mobile(obj it) {
 	return(0x00);
 }
 
-function int Q49Z(obj usedon) {
+function int validate_incognito_target(obj usedon) {
 	if (!is_valid_spell_target(usedon)) {
 		return(0x00);
 	}
@@ -28,7 +28,7 @@ function int Q49Z(obj usedon) {
 
 function int Q4KA(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q49Z(usedon)) {
+	if (validate_incognito_target(usedon)) {
 		Q5NC = 0x01;
 		int Q4NC;
 		int Q4G8;
@@ -41,7 +41,7 @@ function int Q4KA(obj user, obj usedon) {
 		} else {
 			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05;
 		}
-		int Q527 = Q41J(user, usedon, 0x00, this);
+		int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 		obj Q4US = getItemAtSlot(usedon, 0x0B);
 		if (Q4US != NULL()) {
 			setObjVar(usedon, "origHairStyle", getObjType(Q4US));

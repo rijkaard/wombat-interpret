@@ -1,0 +1,42 @@
+[
+  {
+    "script": "comcrystal.m",
+    "commentary": "",
+    "renames": {
+      "comcrystal.Q43X": { "verdict": "accept" },
+      "comcrystal.Q580": { "verdict": "accept" },
+      "comcrystal.Q63I": { "verdict": "accept" },
+      "comcrystal.Q5RE": { "verdict": "accept" },
+      "comcrystal.Q580:Q463": { "verdict": "accept" },
+      "comcrystal.Q63I:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cook.m",
+    "commentary": "Renames are accurate; Q4E9:Q66M and Q4E9:Q4QY correctly mirror the names already in use inside cook_item's body.",
+    "renames": {
+      "cook.Q4E9": { "verdict": "accept" },
+      "cook.Q4E9:Q66M": { "verdict": "accept" },
+      "cook.Q4E9:Q4QY": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "globals.m",
+    "commentary": "Q4A7 is correctly read as a permission check on whether a mobile may cross the Britannia boundary; both origin params match the aliasing already present in is_entering_britannia / is_leaving_britannia.",
+    "renames": {
+      "globals.Q4YV": { "verdict": "accept" },
+      "globals.Q4A7": { "verdict": "accept" },
+      "globals.Q4YV:Q5U8": { "verdict": "accept" },
+      "globals.Q4A7:Q68D": { "verdict": "accept" },
+      "globals.Q4A7:Q5U8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "guard.m",
+    "commentary": "continue_patrol mirrors the ObjVar key continuePatrol exactly, which is the right choice for a local that holds its value.",
+    "renames": {
+      "guard.Q5HF": { "verdict": "accept" },
+      "guard.Q5HF:Q5SZ": { "verdict": "accept" }
+    }
+  }
+]

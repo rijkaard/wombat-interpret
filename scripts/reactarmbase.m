@@ -12,7 +12,7 @@ function int Q4LX(obj user, obj usedon) {
 			attachScript(usedon, "reaction");
 			int Q4NC = 0x19 + getSkillLevel(user, 0x19) / 0x02;
 			callback(usedon, Q4NC, 0x2F);
-			int Q527 = Q41J(user, usedon, 0x00, this);
+			int Q527 = apply_spell_notoriety(user, usedon, 0x00, this);
 			Q5NC = 0x01;
 		} else {
 			barkToHued(user, user, 0x22, "This target already has Reactive Armor");

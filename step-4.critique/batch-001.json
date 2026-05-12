@@ -1,0 +1,57 @@
+[
+  {
+    "script": "blacksmith.m",
+    "commentary": "",
+    "renames": {
+      "blacksmith.Q4ER": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q4Q1": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q56Z": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q5NY": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q573": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q4F0": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q570": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q47G": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q4Q4": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q59A": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q47C": { "verdict": "accept" },
+      "blacksmith.Q4ER:Q48Q": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bldsprtsbase.m",
+    "commentary": "",
+    "renames": {
+      "bldsprtsbase.Q4IZ": { "verdict": "accept" },
+      "bldsprtsbase.Q4IZ:Q5NC": { "verdict": "accept" },
+      "bldsprtsbase.Q4IZ:Q4VS": { "verdict": "accept" },
+      "bldsprtsbase.Q4IZ:Q5FG": { "verdict": "accept" },
+      "bldsprtsbase.Q4IZ:Q5VB": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bounty.m",
+    "commentary": "Q4Y1 is named check_and_report_kill but it schedules a deferred prompt (not a direct report) and also returns the kill count for the caller's threshold check; a more accurate name reflects both roles.",
+    "renames": {
+      "bounty.Q4Y1": {
+        "verdict": "suggest",
+        "suggestion": "process_kill_report",
+        "reason": "The function schedules a bounty prompt callback and returns the kill count — it does not directly report the kill, making check_and_report_kill misleading."
+      },
+      "bounty.Q4Y1:Q4GQ": { "verdict": "accept" },
+      "bounty.Q4Y1:Q4Q1": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "build.m",
+    "commentary": "",
+    "renames": {
+      "build.Q5OH": { "verdict": "accept" },
+      "build.Q5OH:Q65M": { "verdict": "accept" },
+      "build.Q5OH:Q5VV": { "verdict": "accept" },
+      "build.Q5OH:Q5VW": { "verdict": "accept" },
+      "build.Q5OH:Q4NW": { "verdict": "accept" },
+      "build.Q5OH:Q4NX": { "verdict": "accept" },
+      "build.Q5OH:Q6A0": { "verdict": "accept" }
+    }
+  }
+]

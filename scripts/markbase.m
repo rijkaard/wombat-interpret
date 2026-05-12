@@ -16,7 +16,7 @@ function int is_rune(obj it) {
 	return(0x00);
 }
 
-function int Q43D(obj user, obj usedon) {
+function int validate_mark_target(obj user, obj usedon) {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -41,7 +41,7 @@ function int Q43D(obj user, obj usedon) {
 
 function int Q4KT(obj user, obj usedon) {
 	int Q5NC = 0x00;
-	if (Q43D(user, usedon)) {
+	if (validate_mark_target(user, usedon)) {
 		loc Q4VS = getLocation(user);
 		if (is_teleport_destination_allowed(Q4VS)) {
 			Q5NC = 0x01;

@@ -14,13 +14,13 @@ trigger targetobj {
 		string name;
 		name = getObjVar(this, "NAME");
 		if (name == "cake mix") {
-			Q4E9(user, usedon, 0x09E9)return(0x01);
+			cook_item_default(user, usedon, 0x09E9)return(0x01);
 		} else {
 			barkTo(this, user, "name incorrect");
 			return(0x01);
 		}
 	}
-	Q4E9(user, usedon, 0x160B);
+	cook_item_default(user, usedon, 0x160B);
 	return(0x01);
 }
 

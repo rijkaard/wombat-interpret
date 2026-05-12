@@ -63,22 +63,22 @@ function loc find_teleport_loc(obj user, loc place) {
 	return(invalid_loc);
 }
 
-function int Q4MM(obj user, loc there) {
-	int Q5NC = 0x00;
+function int cast_teleport(obj user, loc there) {
+	int success = 0x00;
 	there = find_teleport_loc(user, there);
 	if (getZ(there) != (0x00 - 0x80)) {
-		int Q4NA;
-		loc Q4VS = getLocation(user);
-		int Q5ZL = teleport(user, there);
-		if (Q5ZL) {
-			doLocAnimation(Q4VS, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		int ret;
+		loc origin = getLocation(user);
+		int teleport_result = teleport(user, there);
+		if (teleport_result) {
+			doLocAnimation(origin, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 			doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 			sfx(there, 0x01FE, 0x00);
-			Q5NC = 0x01;
+			success = 0x01;
 		} else {
 			bark(user, "I can't teleport there!");
 		}
 	}
 	trigger_mana_drain(this);
-	return(Q5NC);
+	return(success);
 }

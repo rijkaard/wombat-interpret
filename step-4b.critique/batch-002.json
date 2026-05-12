@@ -1,0 +1,38 @@
+[
+  {
+    "script": "markbase.m",
+    "commentary": "",
+    "renames": {
+      "markbase.Q43D": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "marker.m",
+    "commentary": "",
+    "renames": {
+      "marker.Q42Z": { "verdict": "accept" },
+      "marker.Q42Z:Q4XN": { "verdict": "accept" },
+      "marker.Q42Z:Q55G": { "verdict": "accept" },
+      "marker.Q42Z:Q5AH": { "verdict": "accept" },
+      "marker.Q42Z:Q4HI": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "mining.m",
+    "commentary": "Q4S7 calls the existing begin_mining() internally, so naming it begin_mining_at creates a confusing near-duplicate pair; resource_result for a throwaway getResource return code is overly verbose.",
+    "renames": {
+      "mining.Q4S7": {
+        "verdict": "suggest",
+        "suggestion": "prepare_mining_at",
+        "reason": "The function validates and sets up state before delegating to begin_mining(), so begin_mining_at implies it does what begin_mining does, creating confusion."
+      },
+      "mining.Q4S7:Q4D6": { "verdict": "accept" },
+      "mining.Q4S7:Q56Z": { "verdict": "accept" },
+      "mining.Q4S7:Q4Q1": {
+        "verdict": "suggest",
+        "suggestion": "ok",
+        "reason": "This is a throwaway return-code from getResource used only to satisfy the call signature; a short name like ok is more idiomatic than resource_result."
+      }
+    }
+  }
+]

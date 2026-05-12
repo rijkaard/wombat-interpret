@@ -53,7 +53,7 @@ function obj find_item_owner_mobile(obj item) {
 	return(NULL());
 }
 
-function string Q4JM(obj user, obj usedon) {
+function string identify_item(obj user, obj usedon) {
 	string name;
 	name = get_magic_item_name(usedon);
 	if (name == "") {

@@ -2,9 +2,9 @@ inherits sk_table;
 
 forward void cook_item(obj user, obj Q66M, int Q4QY, string name);
 
-function void Q4E9(obj user, obj Q66M, int Q4QY) {
+function void cook_item_default(obj user, obj Q66M, int Q4QY) {
 	string name = "default";
-	cook_item(user, Q66M, Q4QY, name);
+	cook_item(user, ingredient, result_type, name);
 	return();
 }
 

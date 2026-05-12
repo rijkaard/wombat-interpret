@@ -332,8 +332,8 @@ function int is_entering_britannia(loc Q5U8, loc dest) {
 	return((!is_britannia_area(origin)) && is_britannia_area(dest));
 }
 
-function int Q4YV(loc Q5U8, loc dest) {
-	return(is_entering_britannia(Q5U8, dest) || is_leaving_britannia(Q5U8, dest));
+function int is_crossing_britannia_boundary(loc Q5U8, loc dest) {
+	return(is_entering_britannia(origin, dest) || is_leaving_britannia(origin, dest));
 }
 
 function int is_undead_npc(obj it) {
@@ -363,25 +363,25 @@ function int is_undead_npc(obj it) {
 	return(0x00);
 }
 
-function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
-	if (isPlayer(Q68D)) {
-		if (is_entering_britannia(Q5U8, dest)) {
-			if (isGoldAccount(Q68D)) {
+function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(mobile)) {
+		if (is_entering_britannia(origin, dest)) {
+			if (isGoldAccount(mobile)) {
 				return(0x01);
 			} else {
 				return(0x00);
 			}
 		} else {
-			if (is_leaving_britannia(Q5U8, dest)) {
-				if (isRiding(Q68D)) {
+			if (is_leaving_britannia(origin, dest)) {
+				if (isRiding(mobile)) {
 				}
 			}
 		}
 		return(0x01);
 	}
-	if (isNPC(Q68D)) {
-		if (is_undead_npc(Q68D)) {
-			if (is_leaving_britannia(Q5U8, dest)) {
+	if (isNPC(mobile)) {
+		if (is_undead_npc(mobile)) {
+			if (is_leaving_britannia(origin, dest)) {
 				return(0x00);
 			} else {
 				return(0x01);
@@ -393,7 +393,7 @@ function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
 }
 
 function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
-	if (!Q4A7(Q68D, Q5U8, dest)) {
+	if (!can_mobile_cross_boundary(Q68D, Q5U8, dest)) {
 		string Q56O = "You must be a registered UO Gold user to ";
 		concat(Q56O, Q4HF);
 		concat(Q56O, ".");

@@ -1,0 +1,68 @@
+[
+  {
+    "script": "pet.m",
+    "commentary": "Q4IH is named 'release_from_owner' but the function is triggered by loyalty failure and the pet abandoning its master, not by the owner releasing it; several command-handler locals inconsistently use 'command' vs 'cmd'.",
+    "renames": {
+      "pet.Q4IH": { "verdict": "suggest", "suggestion": "abandon_owner", "reason": "The function fires when loyalty hits zero and the pet goes rogue — the pet is abandoning the owner, not being released by one." },
+      "pet.Q4BV": { "verdict": "accept" },
+      "pet.Q4BT": { "verdict": "accept" },
+      "pet.Q4BR": { "verdict": "accept" },
+      "pet.Q4C1": { "verdict": "accept" },
+      "pet.Q4C3": { "verdict": "accept" },
+      "pet.Q4LQ": { "verdict": "accept" },
+      "pet.Q4IH:Q58D": { "verdict": "accept" },
+      "pet.Q4IH:Q5ZW": { "verdict": "accept" },
+      "pet.Q4IH:Q4Q1": { "verdict": "accept" },
+      "pet.Q4IH:Q4WM": { "verdict": "accept" },
+      "pet.Q4BV:Q698": { "verdict": "accept" },
+      "pet.Q4BV:Q4V9": { "verdict": "accept" },
+      "pet.Q4BT:Q698": { "verdict": "accept" },
+      "pet.Q4BT:Q4V9": { "verdict": "accept" },
+      "pet.Q4BR:Q698": { "verdict": "suggest", "suggestion": "cmd", "reason": "All other command-handler functions (Q4BV, Q4BT) name this variable 'cmd'; 'command' is inconsistent." },
+      "pet.Q4BR:Q4E4": { "verdict": "accept" },
+      "pet.Q4BR:Q5ZX": { "verdict": "accept" },
+      "pet.Q4BR:Q53X": { "verdict": "accept" },
+      "pet.Q4BR:Q68N": { "verdict": "accept" },
+      "pet.Q4C1:Q698": { "verdict": "suggest", "suggestion": "cmd", "reason": "Consistent with Q4BV and Q4BT which use 'cmd' for the same Q698 command-word local." },
+      "pet.Q4C1:Q609": { "verdict": "accept" },
+      "pet.Q4C3:Q698": { "verdict": "suggest", "suggestion": "cmd", "reason": "Consistent with Q4BV and Q4BT which use 'cmd' for the same Q698 command-word local." }
+    }
+  },
+  {
+    "script": "pf_trig.m",
+    "commentary": "",
+    "renames": {
+      "pf_trig.Q41O": { "verdict": "accept" },
+      "pf_trig.Q41O:Q4P2": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "polymrphbase.m",
+    "commentary": "Q43S is a trivial one-liner wrapper over apply_polymorph; 'apply_polymorph_by_type' is redundant since the existing apply_polymorph already takes a type parameter.",
+    "renames": {
+      "polymrphbase.Q43S": { "verdict": "suggest", "suggestion": "cast_polymorph", "reason": "Q43S is the spell-cast entry point that delegates to apply_polymorph; 'cast_polymorph' distinguishes it from the internal application function and drops the redundant '_by_type' suffix." }
+    }
+  },
+  {
+    "script": "shipplank.m",
+    "commentary": "Q5S5 does more than check — it may teleport the mobile off the plank; 'check_plank_enter_range' understates the function's effect.",
+    "renames": {
+      "shipplank.Q5RZ": { "verdict": "accept" },
+      "shipplank.Q5RX": { "verdict": "accept" },
+      "shipplank.Q5S5": { "verdict": "suggest", "suggestion": "handle_plank_enter", "reason": "The function may teleport the mobile off the plank, so 'check_' understates its effect; 'handle_plank_enter' matches the enterrange trigger context." },
+      "shipplank.Q5RZ:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5RZ:Q5IB": { "verdict": "accept" },
+      "shipplank.Q5RZ:Q50S": { "verdict": "accept" },
+      "shipplank.Q5RX:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5RX:Q5IB": { "verdict": "accept" },
+      "shipplank.Q5S5:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5S5:Q5IP": { "verdict": "accept" },
+      "shipplank.Q5S5:Q5HY": { "verdict": "accept" },
+      "shipplank.Q5S5:Q5SH": { "verdict": "accept" },
+      "shipplank.Q5S5:Q5I1": { "verdict": "accept" },
+      "shipplank.Q5S5:Q4IA": { "verdict": "accept" },
+      "shipplank.Q5S5:Q4DX": { "verdict": "accept" },
+      "shipplank.Q5S5:Q4D0": { "verdict": "accept" }
+    }
+  }
+]

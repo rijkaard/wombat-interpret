@@ -23,11 +23,11 @@ trigger targetloc {
 		return(0x00);
 	}
 	if (canSeeLoc(user, place) == 0x01) {
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, place, this)) {
-			Q4IZ(user, place);
+			summon_blood_spirit(user, place);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -44,6 +44,6 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	Q4IZ(user, getLocation(target));
+	summon_blood_spirit(user, getLocation(target));
 	return(0x00);
 }

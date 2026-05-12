@@ -32,7 +32,7 @@ trigger targetobj {
 			default
 				if (is_cooking_ingredient(Q66P)) {
 					removeObjVar(this, "lookAtText");
-					Q4E9(user, usedon, 0x09EB);
+					cook_item_default(user, usedon, 0x09EB);
 					return(0x00);
 				}
 				break;
@@ -106,6 +106,6 @@ trigger targetobj {
 		break;
 	}
 	int Q65M = 0x103A + random(0x01, 0x02);
-	Q4E9(user, usedon, Q65M);
+	cook_item_default(user, usedon, Q65M);
 	return(0x00);
 }

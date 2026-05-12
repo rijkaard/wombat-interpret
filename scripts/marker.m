@@ -10,35 +10,35 @@ function string get_mark_desc(loc Q4D0, loc Q5K4) {
 	return(desc);
 }
 
-function void Q42Z(obj Q4XN) {
+function void update_rune_desc(obj Q4XN) {
 	string text = "an unmarked recall rune";
-	if (hasObjVar(Q4XN, "markLoc")) {
-		loc Q55G = getObjVar(Q4XN, "markLoc");
-		loc Q5AH = getLocation(Q4XN);
-		string Q4HI = get_mark_desc(Q55G, Q5AH);
-		text = "a recall rune for " + Q4HI;
+	if (hasObjVar(rune, "markLoc")) {
+		loc mark_loc = getObjVar(rune, "markLoc");
+		loc rune_loc = getLocation(rune);
+		string desc = get_mark_desc(mark_loc, rune_loc);
+		text = "a recall rune for " + desc;
 	}
-	setObjVar(Q4XN, "lookAtText", text);
+	setObjVar(rune, "lookAtText", text);
 	return();
 }
 
 trigger creation {
-	Q42Z(this);
+	update_rune_desc(this);
 	return(0x01);
 }
 
 trigger message("marked") {
-	Q42Z(this);
+	update_rune_desc(this);
 	return(0x01);
 }
 
 function void prompt_rune_desc(obj Q4XN, obj user) {
-	if (!hasObjVar(crystal_obj, "markLoc")) {
+	if (!hasObjVar(rune, "markLoc")) {
 		systemMessage(user, "That rune is not yet marked.");
 		return();
 	}
 	systemMessage(user, "Please enter a description for this marked object:");
-	textEntry(crystal_obj, user, 0x15, 0x00, "");
+	textEntry(rune, user, 0x15, 0x00, "");
 	return();
 }
 

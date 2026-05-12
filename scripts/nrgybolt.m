@@ -26,16 +26,16 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, getLocation(usedon), this)) {
 			if (hasScript(usedon, "reflctor")) {
 				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-				Q4JO(usedon, user, 0x01);
+				launch_energy_bolt(usedon, user, 0x01);
 				detachScript(usedon, "reflctor");
 			} else {
-				Q4JO(user, usedon, 0x00);
+				launch_energy_bolt(user, usedon, 0x00);
 			}
 		} else {
 			display_spell_fizzle_effect(user);
@@ -52,10 +52,10 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	if (has_magic_reflection(user, target)) {
-		Q4JO(target, user, 0x01);
+		launch_energy_bolt(target, user, 0x01);
 		remove_reflection_effect(target);
 	} else {
-		Q4JO(user, target, 0x00);
+		launch_energy_bolt(user, target, 0x00);
 	}
 	return(0x00);
 }

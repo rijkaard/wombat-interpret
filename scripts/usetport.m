@@ -29,7 +29,7 @@ trigger targetloc {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	Q4MM(user, place);
+	cast_teleport(user, place);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x09, "magic");

@@ -55,27 +55,27 @@ trigger use {
 	return(0x00);
 }
 
-function int Q4V0(obj Q57P) {
-	if (isDead(Q57P)) {
+function int can_access_pack(obj Q57P) {
+	if (isDead(user)) {
 		return(0x00);
 	}
-	if (isEditing(Q57P) || is_pet_loyal_to_owner(Q57P, this)) {
+	if (isEditing(user) || is_pet_loyal_to_owner(user, this)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
 trigger objaccess(0x05) {
-	return(!Q4V0(user))}
+	return(!can_access_pack(user))}
 
 trigger objaccess(0x07) {
-	return(!Q4V0(user))}
+	return(!can_access_pack(user))}
 
 trigger objaccess(0x08) {
 	if (usedon == this) {
 		return(0x01);
 	}
-	if (isContainer(usedon) && Q4V0(user)) {
+	if (isContainer(usedon) && can_access_pack(user)) {
 		int Q4Q1 = openContainer(user, usedon);
 	}
 	return(0x00);

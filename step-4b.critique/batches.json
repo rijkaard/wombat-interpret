@@ -1,0 +1,17 @@
+[
+  {
+    "scripts": [
+      "identify",
+      "incogntobase",
+      "inscribe",
+      "magclockbase"
+    ]
+  },
+  {
+    "scripts": [
+      "markbase",
+      "marker",
+      "mining"
+    ]
+  }
+]

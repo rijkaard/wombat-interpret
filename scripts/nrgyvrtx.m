@@ -23,11 +23,11 @@ trigger targetloc {
 		return(0x00);
 	}
 	if (canSeeLoc(user, place) == 0x01) {
-		if (!Q5YC(user, this)) {
+		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (Q4LT(user, place, this)) {
-			Q4JQ(user, place);
+			summon_energy_vortex(user, place);
 		} else {
 			display_spell_fizzle_effect(user);
 		}
@@ -46,6 +46,6 @@ trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
 	loc Q5NT = getLocation(target);
-	Q4JQ(user, Q5NT);
+	summon_energy_vortex(user, Q5NT);
 	return(0x00);
 }

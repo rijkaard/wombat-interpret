@@ -22,7 +22,7 @@ trigger targetobj {
 	if (!can_resurrect_target(user, usedon)) {
 		return(0x00);
 	}
-	if (!Q5YC(user, this)) {
+	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
 	if (Q4LT(user, getLocation(usedon), this)) {

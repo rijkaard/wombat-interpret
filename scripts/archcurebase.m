@@ -24,7 +24,7 @@ function int Q4IV(obj user, loc Q5YM, int Q4PO) {
 			if ((hasScript(Q5HY, "poisoned")) || (hasObjVar(Q5HY, "poison_strength"))) {
 				if (((0x2710 + (Q5KQ - Q5JC)) / 0x64) > random(0x01, 0x64)) {
 					cure_poison_effect(Q5HY);
-					int Q527 = Q41J(user, Q5HY, 0x00, this);
+					int Q527 = apply_spell_notoriety(user, Q5HY, 0x00, this);
 					systemMessage(Q5HY, " " + getName(user) + " has cured you of all poisons!");
 				} else {
 					systemMessage(Q5HY, " " + getName(user) + " has failed to cure you!");

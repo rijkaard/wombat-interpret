@@ -23,20 +23,20 @@ function int can_player_unlock_house(obj house, obj Q5HY) {
 	return(0x01);
 }
 
-function void Q43Y(obj Q62K, obj ship, loc where) {
+function void set_claim_ticket_desc(obj Q62K, obj ship, loc where) {
 	string desc = "a ship claim ticket";
-	loc Q5M7;
-	string Q47A;
-	int Q5NC = getLocalizedDesc(Q47A, Q5M7, where, where);
-	if (Q5NC) {
+	loc area_loc;
+	string area_name;
+	int has_area = getLocalizedDesc(area_name, area_loc, where, where);
+	if (has_area) {
 		concat(desc, " from ");
-		concat(desc, Q47A);
+		concat(desc, area_name);
 	}
 	if (has_custom_multi_name(ship)) {
 		concat(desc, " for the ");
 		concat(desc, get_custom_multi_name(ship));
 	}
-	setObjVar(Q62K, "lookAtText", desc);
+	setObjVar(ticket, "lookAtText", desc);
 	return();
 }
 
@@ -73,7 +73,7 @@ function obj Q440(obj ship, loc where) {
 		string Q57O = getObjVar(ship, "mymultiname");
 		setObjVar(Q62K, "mymultiname", Q57O);
 	}
-	Q43Y(Q62K, ship, where);
+	set_claim_ticket_desc(Q62K, ship, where);
 	setObjVar(Q62K, "claimloc", where);
 	setObjVar(Q62K, "shipobj", ship);
 	attachScript(Q62K, "shipclaim");

@@ -33,7 +33,7 @@ function int apply_polymorph(obj user, int newType) {
 	return(success);
 }
 
-function void Q43S(obj user, int newType) {
+function void cast_polymorph(obj user, int newType) {
 	apply_polymorph(user, newType);
 	return();
 }
@@ -106,7 +106,7 @@ trigger typeselected(0x1B) {
 		systemMessage(user, "Unknown body type");
 		break;
 	}
-	Q43S(Q62D, newType);
+	cast_polymorph(Q62D, newType);
 	return(0x00);
 }
 

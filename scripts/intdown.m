@@ -2,7 +2,7 @@ inherits spelskil;
 
 function void Q65X() {
 	setDefaultReturn(0x01);
-	Q42D(this, 0x02, 0x00);
+	remove_stat_effect(this, 0x02, 0x00);
 	handleHealthGain(this);
 	return();
 }

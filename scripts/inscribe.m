@@ -32,7 +32,7 @@ forward void Q4YH(int Q5UT);
 
 forward void clear_all_spell_lists();
 
-function int Q65B(obj user, obj usedon) {
+function int show_inscription_menu(obj user, obj usedon) {
 	if (isAtHome(usedon)) {
 		systemMessage(user, "That scroll belongs to someone else.");
 		if (hasObjVar(usedon, "inUse")) {
@@ -40,111 +40,111 @@ function int Q65B(obj user, obj usedon) {
 		}
 		return(0x00);
 	}
-	obj Q5UJ = mobileContainsObjType(user, 0x0EFA);
-	if (isValid(Q5UJ)) {
-		int Q5UP;
-		int Q5LN;
-		obj Q626;
-		int Q5UU;
-		int Q5US;
-		int Q627;
-		int Q4AQ = getCurMana(user);
-		int Q625;
-		obj Q5LO;
-		int Q65R;
-		list Q5BD;
-		int Q5E5;
-		int Q4VA;
-		list Q47B;
-		string Q5X2;
-		loc Q66U = getLocation(user);
-		getContents(Q5V0, Q5UJ);
+	obj spellbook = mobileContainsObjType(user, 0x0EFA);
+	if (isValid(spellbook)) {
+		int i;
+		int n;
+		obj scroll;
+		int spell_index;
+		int spell_circle;
+		int mana_cost;
+		int cur_mana = getCurMana(user);
+		int flag;
+		obj obj_ref;
+		int result;
+		list reagent_list;
+		int count;
+		int val;
+		list list_buf;
+		string spell_name;
+		loc user_loc = getLocation(user);
+		getContents(Q5V0, spellbook);
 		int Q5EA;
 		Q5EA = numInList(Q5V0);
 		sortList(Q5V0, 0x04);
-		for (Q5UP = 0x00; Q5UP < Q5EA; Q5UP++) {
-			Q626 = Q5V0[Q5UP];
-			Q5UU = get_spell_index_from_item(Q626);
-			Q5US = get_spell_circle(Q626);
-			Q627 = get_spell_mana_cost(Q5US);
-			if (!can_attempt_spell(Q62D, Q5US)) {
-				Q5UP++;
+		for (i = 0x00; i < Q5EA; i++) {
+			scroll = Q5V0[i];
+			spell_index = get_spell_index_from_item(scroll);
+			spell_circle = get_spell_circle(scroll);
+			mana_cost = get_spell_mana_cost(spell_circle);
+			if (!can_attempt_spell(Q62D, spell_circle)) {
+				i++;
 				continue;
 			}
-			if (Q4AQ < Q627) {
-				Q5UP++;
+			if (cur_mana < mana_cost) {
+				i++;
 				continue;
 			}
-			Q5X2 = get_spell_name_by_index(Q5UU);
-			switch(Q5US) {
+			spell_name = get_spell_name_by_index(spell_index);
+			switch(spell_circle) {
 			case 0x01
-				appendToList(Q4PF, Q5UU + 0x2080);
-				appendToList(Q4PF, Q5X2);
+				appendToList(Q4PF, spell_index + 0x2080);
+				appendToList(Q4PF, spell_name);
 				break;
 			case 0x02
-				appendToList(Q5QM, Q5UU + 0x2080);
-				appendToList(Q5QM, Q5X2);
+				appendToList(Q5QM, spell_index + 0x2080);
+				appendToList(Q5QM, spell_name);
 				break;
 			case 0x03
-				appendToList(Q61M, Q5UU + 0x2080);
-				appendToList(Q61M, Q5X2);
+				appendToList(Q61M, spell_index + 0x2080);
+				appendToList(Q61M, spell_name);
 				break;
 			case 0x04
-				appendToList(Q4QW, Q5UU + 0x2080);
-				appendToList(Q4QW, Q5X2);
+				appendToList(Q4QW, spell_index + 0x2080);
+				appendToList(Q4QW, spell_name);
 				break;
 			case 0x05
-				appendToList(Q4P4, Q5UU + 0x2080);
-				appendToList(Q4P4, Q5X2);
+				appendToList(Q4P4, spell_index + 0x2080);
+				appendToList(Q4P4, spell_name);
 				break;
 			case 0x06
-				appendToList(Q5T7, Q5UU + 0x2080);
-				appendToList(Q5T7, Q5X2);
+				appendToList(Q5T7, spell_index + 0x2080);
+				appendToList(Q5T7, spell_name);
 				break;
 			case 0x07
-				appendToList(Q5RM, Q5UU + 0x2080);
-				appendToList(Q5RM, Q5X2);
+				appendToList(Q5RM, spell_index + 0x2080);
+				appendToList(Q5RM, spell_name);
 				break;
 			case 0x08
-				appendToList(Q4NI, Q5UU + 0x2080);
-				appendToList(Q4NI, Q5X2);
+				appendToList(Q4NI, spell_index + 0x2080);
+				appendToList(Q4NI, spell_name);
 				break;
 			default
 				break;
 			}
 		}
-		list Q4D8;
+		list circle_options;
 		if (numInList(Q4PF) > 0x00) {
-			appendToList(Q4D8, 0x20C0);
-			appendToList(Q4D8, "First Circle");
+			appendToList(circle_options, 0x20C0);
+			appendToList(circle_options, "First Circle");
 		}
 		if (numInList(Q5QM) > 0x00) {
-			appendToList(Q4D8, 0x20C1);
-			appendToList(Q4D8, "Second Circle");
+			appendToList(circle_options, 0x20C1);
+			appendToList(circle_options, "Second Circle");
 		}
 		if (numInList(Q61M) > 0x00) {
-			appendToList(Q4D8, 0x20C2);
-			appendToList(Q4D8, "Third Circle");
+			appendToList(circle_options, 0x20C2);
+			appendToList(circle_options, "Third Circle");
 		}
 		if (numInList(Q4QW) > 0x00) {
-			appendToList(Q4D8, 0x20C3);
-			appendToList(Q4D8, "Fourth Circle");
+			appendToList(circle_options, 0x20C3);
+			appendToList(circle_options, "Fourth Circle");
 		}
 		if (numInList(Q4P4) > 0x00) {
-			appendToList(Q4D8, 0x20C4);
-			appendToList(Q4D8, "Fifth Circle");
+			appendToList(circle_options, 0x20C4);
+			appendToList(circle_options, "Fifth Circle");
 		}
 		if (numInList(Q5T7) > 0x00) {
-			appendToList(Q4D8, 0x20C5);
-			appendToList(Q4D8, "Sixth Circle");
+			appendToList(circle_options, 0x20C5);
+			appendToList(circle_options, "Sixth Circle");
 		}
 		if (numInList(Q5RM) > 0x00) {
-			appendToList(Q4D8, 0x20C6);
-			appendToList(Q4D8, "Seventh Circle");
+			appendToList(circle_options, 0x20C6);
+			appendToList(circle_options, "Seventh Circle");
 		}
 		if (numInList(Q4NI) > 0x00) {
-			appendToList(Q4D8, 0x20C7);
-			appendToList(Q4D8, "Eighth Circle");
+			appendToList(circle_options, 0x20C7);
+			appendToList(circle_options, "Eighth Circle");
 		}
 	} else {
 		systemMessage(user, "You don't have a spellbook.");
@@ -153,8 +153,8 @@ function int Q65B(obj user, obj usedon) {
 		}
 		return(0x00);
 	}
-	if (numInList(Q4D8) > 0x00) {
-		selectType(Q62D, this, 0x1C, "Choose a circle.", Q4D8);
+	if (numInList(circle_options) > 0x00) {
+		selectType(Q62D, this, 0x1C, "Choose a circle.", circle_options);
 		return(0x01);
 	} else {
 		systemMessage(user, "You can't inscribe any spells.");
@@ -294,7 +294,7 @@ function int Q61L(obj user, obj usedon) {
 		setObjVar(Q56M, "inUse", 0x00);
 		attachscript(Q56M, "removeinuse");
 		callback(Q56M, 0x3C, 0x1B);
-		return(Q65B(user, usedon));
+		return(show_inscription_menu(user, usedon));
 		break;
 	case 0x0FEF
 	case 0x0FF0

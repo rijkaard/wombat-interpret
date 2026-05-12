@@ -30,7 +30,7 @@ trigger targetloc {
 		systemMessage(user, "Target is too far away.");
 		return(0x00);
 	}
-	if (!Q5YC(user, this)) {
+	if (!check_and_consume_reagents(user, this)) {
 		return(0x00);
 	}
 	if (Q4LT(user, place, this)) {

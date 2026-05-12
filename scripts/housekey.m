@@ -38,7 +38,7 @@ function int key_unlocks_house(obj key, obj house) {
 
 function int Q4X8(obj key, obj Q68S, obj it) {
 	loc where = getLocation(Q68S);
-	obj house = Q4YP(Q68S, where);
+	obj house = get_nearby_house_for_user(Q68S, where);
 	if (!isValid(house)) {
 		systemMessage(Q68S, "You are not around your house.");
 		return(0x00);

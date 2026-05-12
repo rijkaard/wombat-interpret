@@ -4,7 +4,7 @@ forward void Q555();
 
 forward void cleanup();
 
-forward void Q4ER();
+forward void craft_item();
 
 member obj Q62D;
 
@@ -411,7 +411,7 @@ trigger callback(0x4A) {
 	if (Q5L6) {
 		shortCallback(this, Q5L6, 0x4A);
 	} else {
-		Q4ER();
+		craft_item();
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
@@ -419,56 +419,56 @@ trigger callback(0x4A) {
 	return(0x00);
 }
 
-function void Q4ER() {
-	int Q4Q1;
-	int Q56Z = count_metal(Q62D);
-	int Q5NY = Q5NZ[0x00];
-	int Q573 = getArrayIntElem(0x00, 0x04, Q5NY);
-	if (Q573 > Q56Z) {
+function void craft_item() {
+	int result;
+	int metal_count = count_metal(Q62D);
+	int recipe_index = Q5NZ[0x00];
+	int required_metal = getArrayIntElem(0x00, 0x04, recipe_index);
+	if (required_metal > metal_count) {
 		systemMessage(Q62D, "The amount of metal changed since you started smithing the ingots.");
 		cleanup();
 		return();
 	}
-	int newType = getArrayIntElem(0x00, 0x00, Q5NY);
-	int success = testAndLearnSkill(Q62D, 0x07, getArrayIntElem(0x00, 0x05, Q5NY), 0x32);
-	obj Q4F0;
+	int newType = getArrayIntElem(0x00, 0x00, recipe_index);
+	int success = testAndLearnSkill(Q62D, 0x07, getArrayIntElem(0x00, 0x05, recipe_index), 0x32);
+	obj new_item;
 	if (success <= 0x00) {
-		int Q570 = Q573 * (0x00 - success) / 0x03E8 + 0x01;
-		Q56Z = Q56Z - Q570;
-		Q4F0 = createNoResObjectIn(newType, Q62D);
-		transfer_metal_to_item(Q4F0, Q62D, Q570);
-		deleteObject(Q4F0);
+		int metal_lost = required_metal * (0x00 - success) / 0x03E8 + 0x01;
+		metal_count = metal_count - metal_lost;
+		new_item = createNoResObjectIn(newType, Q62D);
+		transfer_metal_to_item(new_item, Q62D, metal_lost);
+		deleteObject(new_item);
 		systemMessage(Q62D, "You lost some metal.");
 		cleanup();
 		return();
 	}
-	Q4F0 = createNoResObjectAt(newType, getLocation(Q62D));
-	transfer_metal_to_item(Q4F0, Q62D, Q573);
-	obj Q47G = getBackpack(Q62D);
-	if (canHold(Q47G, Q4F0)) {
-		int Q4Q4 = putObjContainer(Q4F0, Q47G);
+	new_item = createNoResObjectAt(newType, getLocation(Q62D));
+	transfer_metal_to_item(new_item, Q62D, required_metal);
+	obj backpack = getBackpack(Q62D);
+	if (canHold(backpack, new_item)) {
+		int put_result = putObjContainer(new_item, backpack);
 		systemMessage(Q62D, "You create the item and put it in your backpack.");
 	} else {
 		systemMessage(Q62D, "You create the item and put it at your feet.");
 	}
-	int Q59A = 0x64;
+	int quality_pct = 0x64;
 	if (success >= 0x0258) {
 		systemMessage(Q62D, "Due to your exceptional skill, it's quality is higher than average.");
-		Q59A = 0x78;
+		quality_pct = 0x78;
 	} else {
 		if (success < 0x012C) {
 			systemMessage(Q62D, "You were barely able to make this item.  It's quality is below average.");
-			Q59A = 0x50;
+			quality_pct = 0x50;
 		}
 	}
-	if (Q59A != 0x64) {
-		Q4Q1 = setWeaponMaxHP(Q4F0, getWeaponMaxHP(Q4F0) * Q59A / 0x64);
-		Q4Q1 = setWeaponCurHP(Q4F0, getWeaponCurHP(Q4F0) * Q59A / 0x64);
-		Q4Q1 = setMaxArmorClass(Q4F0, getMaxArmorClass(Q4F0) * Q59A / 0x64);
-		int Q47C = getAverageDamage(Q4F0);
-		if (Q47C > 0x00) {
-			int Q48Q = Q47C * (Q59A - 0x64) / 0x64;
-			add_weapon_class_modifiers(this, 0x00, 0x00, Q48Q, 0x00);
+	if (quality_pct != 0x64) {
+		result = setWeaponMaxHP(new_item, getWeaponMaxHP(new_item) * quality_pct / 0x64);
+		result = setWeaponCurHP(new_item, getWeaponCurHP(new_item) * quality_pct / 0x64);
+		result = setMaxArmorClass(new_item, getMaxArmorClass(new_item) * quality_pct / 0x64);
+		int avg_damage = getAverageDamage(new_item);
+		if (avg_damage > 0x00) {
+			int damage_modifier = avg_damage * (quality_pct - 0x64) / 0x64;
+			add_weapon_class_modifiers(this, 0x00, 0x00, damage_modifier, 0x00);
 		}
 	}
 	cleanup();

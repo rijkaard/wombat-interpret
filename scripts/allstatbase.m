@@ -31,7 +31,7 @@ function int Q4IT(obj user, obj usedon, int Q4ID, int Q5NM) {
 			}
 		}
 		if (!Q4ID) {
-			Q422(user, usedon, 0x00, Q5NM);
+			apply_damage_clamped(user, usedon, 0x00, Q5NM);
 			handle_pvp_crime_report(user, usedon, 0x02, Q5NM);
 			trigger_spell_effect(user, usedon, Q5NM);
 			receiveUnhealthyActionFrom(usedon, user);

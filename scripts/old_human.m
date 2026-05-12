@@ -4,13 +4,13 @@ forward int check_murder_witness(string );
 
 forward int check_nearby_scavenge_targets(obj );
 
-forward void Q4M5(obj );
+forward void scavenge_item(obj );
 
-forward int Q5TJ(obj , obj , string );
+forward int handle_train_speech(obj , obj , string );
 
-forward int Q5LX(obj , obj , string );
+forward int handle_name_speech(obj , obj , string );
 
-forward int Q5VF(obj , obj , string );
+forward int handle_need_speech(obj , obj , string );
 
 forward int handle_time_query(obj , obj , string );
 
@@ -76,13 +76,13 @@ trigger speech("*") {
 	if (!handle_time_query(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q5VF(this, speaker, arg)) {
+	if (!handle_need_speech(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q5LX(this, speaker, arg)) {
+	if (!handle_name_speech(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q5TJ(this, speaker, arg)) {
+	if (!handle_train_speech(this, speaker, arg)) {
 		return(0x00);
 	}
 	if (!Q5B3) {
@@ -178,39 +178,39 @@ trigger callback(0x0B) {
 	if (!check_nearby_scavenge_targets(this)) {
 		return(0x01);
 	}
-	Q4M5(this);
+	scavenge_item(this);
 	return(0x01);
 }
 
-function void Q4M5(obj this) {
-	list Q5XE;
-	getObjectsInRange(Q5XE, getLocation(this), 0x0A);
-	int Q60R = random(0x00, numInList(Q5XE) - 0x01);
-	obj Q61K = Q5XE[Q60R];
-	if (!check_static_objects_at_location(this, Q61K)) {
+function void scavenge_item(obj this) {
+	list nearby_objects;
+	getObjectsInRange(nearby_objects, getLocation(this), 0x0A);
+	int rand_idx = random(0x00, numInList(nearby_objects) - 0x01);
+	obj candidate_item = nearby_objects[rand_idx];
+	if (!check_static_objects_at_location(this, candidate_item)) {
 		return();
 	}
-	if (getWeight(Q61K) > 0x14) {
+	if (getWeight(candidate_item) > 0x14) {
 		if (0x00) {
 			bark(this, "Tried to scavenge something too heavy. :P");
 		}
 		return();
 	}
-	if (is_object_in_guard_list(this, Q61K)) {
+	if (is_object_in_guard_list(this, candidate_item)) {
 		return();
 	}
-	if (getObjType(Q61K) == 0x00) {
+	if (getObjType(candidate_item) == 0x00) {
 		return();
 	}
 	if (hasObjVar(this, "ScavengeLastItemGotten")) {
-		obj Q63H = getObjVar(this, "ScavengeLastItemGotten");
-		if (hasObj(this, Q63H)) {
-			deleteObject(Q63H);
+		obj last_item = getObjVar(this, "ScavengeLastItemGotten");
+		if (hasObj(this, last_item)) {
+			deleteObject(last_item);
 		}
 	}
 
-member obj Q5OI = Q61K;
-	walkTo(this, getLocation(Q61K), 0x08);
+member obj scavenge_target = candidate_item;
+	walkTo(this, getLocation(candidate_item), 0x08);
 	return();
 }
 
@@ -336,723 +336,723 @@ trigger callback(0x0C) {
 	return(0x01);
 }
 
-function int Q5TJ(obj this, obj speaker, string arg) {
+function int handle_train_speech(obj this, obj speaker, string arg) {
 	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
-	list Q619;
-	split(Q619, arg);
-	int Q4QI = 0x00;
-	if (isInList(Q619, "train")) {
-		Q4QI = 0x01;
+	list speech_words;
+	split(speech_words, arg);
+	int found_train = 0x00;
+	if (isInList(speech_words, "train")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "training")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "training")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "teach")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "teach")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "teaching")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "teaching")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "learn")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "learn")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "learning")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "learning")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "practice")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "practice")) {
+		found_train = 0x01;
 	}
-	if (isInList(Q619, "practicing")) {
-		Q4QI = 0x01;
+	if (isInList(speech_words, "practicing")) {
+		found_train = 0x01;
 	}
-	if (!Q4QI) {
+	if (!found_train) {
 		return(0x01);
 	}
-	int Q4QQ = 0x00;
-	list Q5TH = "parrying", "parry", "battle", "defense", "first", "aid", "heal", "healing", "medicine", "hide", "hiding", "steal", "stealing", "alchemy", "anatomy", "animal", "lore", "appraise", "item", "identification", "identify", "armslore", "arms", "beg", "begging", "blacksmith", "smith", "blacksmithy", "smithing", "blacksmithing", "bowyer", "bow", "arrow", "fletcher", "bowcraft", "fletching", "calm", "peace", "peacemaking", "camp", "camping", "carpentry", "woodwork", "woodworking", "cartography", "map", "mapmaking", "cooking", "cook", "detect", "hidden", "entice", "enticement", "enticing", "evaluate", "intelligence", "evaluating", "fish", "fishing", "incite", "provoke", "provoking", "provocation", "lockpicking", "lock", "pick", "picking", "locks", "magic", "magery", "sorcery", "wizardry", "mage", "resist", "resisting", "spells", "battle", "tactic", "tactics", "fight", "fighting", "peek", "peeking", "snoop", "snooping", "play", "instrument", "playing", "musician", "musicianship", "poisoning", "poison", "ranged", "missile", "missiles", "shoot", "shooting", "archery", "archer", "spirit", "ghost", "seance", "spiritualism", "tailoring", "tailor", "clothier", "tame", "animal", "animals", "taming", "taste", "tasting", "tinker", "tinkering", "vet", "veterinarian", "forensic", "forensics", "herd", "herding", "tracking", "track", "hunt", "hunting", "inscribe", "scroll", "inscribing", "inscription", "sword", "swords", "blade", "blades", "swordsman", "swordsmanship", "club", "clubs", "mace", "maces", "dagger", "daggers", "fence", "fencing", "hand", "wrestle", "wrestling";
-	string Q5Z4;
-	string Q60Z;
-	for (int i = 0x00; i < numInList(Q5TH); i++) {
-		Q5Z4 = Q5TH[i];
-		if (isInList(Q619, Q5Z4)) {
-			Q4QQ = 0x01;
-			Q60Z = Q5Z4;
+	int found_skill = 0x00;
+	list skill_keywords = "parrying", "parry", "battle", "defense", "first", "aid", "heal", "healing", "medicine", "hide", "hiding", "steal", "stealing", "alchemy", "anatomy", "animal", "lore", "appraise", "item", "identification", "identify", "armslore", "arms", "beg", "begging", "blacksmith", "smith", "blacksmithy", "smithing", "blacksmithing", "bowyer", "bow", "arrow", "fletcher", "bowcraft", "fletching", "calm", "peace", "peacemaking", "camp", "camping", "carpentry", "woodwork", "woodworking", "cartography", "map", "mapmaking", "cooking", "cook", "detect", "hidden", "entice", "enticement", "enticing", "evaluate", "intelligence", "evaluating", "fish", "fishing", "incite", "provoke", "provoking", "provocation", "lockpicking", "lock", "pick", "picking", "locks", "magic", "magery", "sorcery", "wizardry", "mage", "resist", "resisting", "spells", "battle", "tactic", "tactics", "fight", "fighting", "peek", "peeking", "snoop", "snooping", "play", "instrument", "playing", "musician", "musicianship", "poisoning", "poison", "ranged", "missile", "missiles", "shoot", "shooting", "archery", "archer", "spirit", "ghost", "seance", "spiritualism", "tailoring", "tailor", "clothier", "tame", "animal", "animals", "taming", "taste", "tasting", "tinker", "tinkering", "vet", "veterinarian", "forensic", "forensics", "herd", "herding", "tracking", "track", "hunt", "hunting", "inscribe", "scroll", "inscribing", "inscription", "sword", "swords", "blade", "blades", "swordsman", "swordsmanship", "club", "clubs", "mace", "maces", "dagger", "daggers", "fence", "fencing", "hand", "wrestle", "wrestling";
+	string keyword;
+	string matched_keyword;
+	for (int i = 0x00; i < numInList(skill_keywords); i++) {
+		keyword = skill_keywords[i];
+		if (isInList(speech_words, keyword)) {
+			found_skill = 0x01;
+			matched_keyword = keyword;
 		}
 	}
-	if (!Q4QQ) {
-		list Q56X;
-		Q56X = "If thy desire is to learn, thou must say what thou wishest to learn.", "I cannot teach thee if thou dost not name what to learn!", "Without the name of a skill, 'tis difficult for me to teach thee.", "If thou namest a skill or ability, perhaps I can aid thee.", "If thou art desirous of practice in a craft or skill, name it when thou askest for aid.";
+	if (!found_skill) {
+		list responses;
+		responses = "If thy desire is to learn, thou must say what thou wishest to learn.", "I cannot teach thee if thou dost not name what to learn!", "Without the name of a skill, 'tis difficult for me to teach thee.", "If thou namest a skill or ability, perhaps I can aid thee.", "If thou art desirous of practice in a craft or skill, name it when thou askest for aid.";
 		if (getIntelligence(this) > 0x46) {
-			Q56X = "'Tis a noble endeavor to seek to improve thyself. Perhaps if thou couldst name the particular skill thou seekest to improve?", "If thou failest to name what thou desirest me to teach, I cannot fulfill thy desire!", "'Tis a difficult task to instruct thee in mine arts, if thou dost not specify which of said arts thou seekest to master.", "If thou wouldst name the skill when thou askest, I could, perchance, aid thee.", "I presume that thou art on a quest to locate teachers of some ability. If this is indeed thy desire, name the skill as part of thy inquiry.";
+			responses = "'Tis a noble endeavor to seek to improve thyself. Perhaps if thou couldst name the particular skill thou seekest to improve?", "If thou failest to name what thou desirest me to teach, I cannot fulfill thy desire!", "'Tis a difficult task to instruct thee in mine arts, if thou dost not specify which of said arts thou seekest to master.", "If thou wouldst name the skill when thou askest, I could, perchance, aid thee.", "I presume that thou art on a quest to locate teachers of some ability. If this is indeed thy desire, name the skill as part of thy inquiry.";
 		}
 		if (getIntelligence(this) < 0x23) {
-			Q56X = "I dunno what thou wishest to learn.", "If thou dost not tell me what thou'rt wantin' to learn, well...", "'Tis hard to teach thee without the name of the skill.", "I mebbe could help thee, methinks, if thou namest what thou'rt wishin' to learn.", "If thou wantest to learn a skill, thou needest name it when thou'rt askin'.";
+			responses = "I dunno what thou wishest to learn.", "If thou dost not tell me what thou'rt wantin' to learn, well...", "'Tis hard to teach thee without the name of the skill.", "I mebbe could help thee, methinks, if thou namest what thou'rt wishin' to learn.", "If thou wantest to learn a skill, thou needest name it when thou'rt askin'.";
 		}
-		string Q60K = Q56X[random(0x00, 0x04)];
-		bark(this, Q60K);
+		string response = responses[random(0x00, 0x04)];
+		bark(this, response);
 		start_conversation_pause(this);
-		list Q5TC;
-		string Q59Z = "I can teach thee of ";
+		list teachable_skills;
+		string skills_str = "I can teach thee of ";
 		if (0x00) {
 			bark(this, "All known skill slots...");
 		}
-		for (int Q65G = 0x00; Q65G < (0x2E - 0x01); Q65G++) {
+		for (int slot = 0x00; slot < (0x2E - 0x01); slot++) {
 			if (0x00) {
-				string Q49A = Q65G;
-				if (getSkillLevel(this, Q65G) > 0x01) {
-					bark(this, "Have slot #" + Q49A);
+				string slot_str = slot;
+				if (getSkillLevel(this, slot) > 0x01) {
+					bark(this, "Have slot #" + slot_str);
 				}
 			} else {
-				if (getSkillLevel(this, Q65G) > getSkillLevel(speaker, Q65G)) {
-					appendToList(Q5TC, Q65G);
+				if (getSkillLevel(this, slot) > getSkillLevel(speaker, slot)) {
+					appendToList(teachable_skills, slot);
 				}
 			}
 		}
-		if (numInList(Q5TC) == 0x00) {
+		if (numInList(teachable_skills) == 0x00) {
 			bark(this, "Alas, I cannot teach thee anything.");
 			start_conversation_pause(this);
 			return(0x00);
 		}
-		for (Q65G = 0x00; Q65G < numInList(Q5TC); Q65G++) {
-			if (Q65G != 0x00) {
-				Q59Z = Q59Z + ", ";
+		for (slot = 0x00; slot < numInList(teachable_skills); slot++) {
+			if (slot != 0x00) {
+				skills_str = skills_str + ", ";
 			}
-			if (Q65G == (numInList(Q5TC) - 0x01)) {
-				Q59Z = Q59Z + "and ";
+			if (slot == (numInList(teachable_skills) - 0x01)) {
+				skills_str = skills_str + "and ";
 			}
-			switch(Q5TC[Q65G]) {
+			switch(teachable_skills[slot]) {
 			case 0x00
-				Q59Z = Q59Z + "alchemy";
+				skills_str = skills_str + "alchemy";
 				break;
 			case 0x01
-				Q59Z = Q59Z + "anatomy";
+				skills_str = skills_str + "anatomy";
 				break;
 			case 0x02
-				Q59Z = Q59Z + "animal lore";
+				skills_str = skills_str + "animal lore";
 				break;
 			case 0x03
-				Q59Z = Q59Z + "appraising and identifying items";
+				skills_str = skills_str + "appraising and identifying items";
 				break;
 			case 0x04
-				Q59Z = Q59Z + "arms lore";
+				skills_str = skills_str + "arms lore";
 				break;
 			case 0x05
-				Q59Z = Q59Z + "parrying attacks";
+				skills_str = skills_str + "parrying attacks";
 				break;
 			case 0x06
-				Q59Z = Q59Z + "begging";
+				skills_str = skills_str + "begging";
 				break;
 			case 0x07
-				Q59Z = Q59Z + "blacksmithing";
+				skills_str = skills_str + "blacksmithing";
 				break;
 			case 0x08
-				Q59Z = Q59Z + "the making of bows and fletching of arrows";
+				skills_str = skills_str + "the making of bows and fletching of arrows";
 				break;
 			case 0x09
-				Q59Z = Q59Z + "peacemaking";
+				skills_str = skills_str + "peacemaking";
 				break;
 			case 0x0A
-				Q59Z = Q59Z + "camping in the wilderness";
+				skills_str = skills_str + "camping in the wilderness";
 				break;
 			case 0x0B
-				Q59Z = Q59Z + "carpentry";
+				skills_str = skills_str + "carpentry";
 				break;
 			case 0x0C
-				Q59Z = Q59Z + "cartography and the making of maps";
+				skills_str = skills_str + "cartography and the making of maps";
 				break;
 			case 0x0D
-				Q59Z = Q59Z + "cooking";
+				skills_str = skills_str + "cooking";
 				break;
 			case 0x0E
-				Q59Z = Q59Z + "detecting hidden people";
+				skills_str = skills_str + "detecting hidden people";
 				break;
 			case 0x0F
-				Q59Z = Q59Z + "enticing folk with music";
+				skills_str = skills_str + "enticing folk with music";
 				break;
 			case 0x10
-				Q59Z = Q59Z + "evaluating people's intelligence";
+				skills_str = skills_str + "evaluating people's intelligence";
 				break;
 			case 0x11
-				Q59Z = Q59Z + "basic healing";
+				skills_str = skills_str + "basic healing";
 				break;
 			case 0x12
-				Q59Z = Q59Z + "fishing";
+				skills_str = skills_str + "fishing";
 				break;
 			case 0x13
-				Q59Z = Q59Z + "forensic evaluation";
+				skills_str = skills_str + "forensic evaluation";
 				break;
 			case 0x14
-				Q59Z = Q59Z + "herding animals";
+				skills_str = skills_str + "herding animals";
 				break;
 			case 0x15
-				Q59Z = Q59Z + "hiding in plain sight";
+				skills_str = skills_str + "hiding in plain sight";
 				break;
 			case 0x16
-				Q59Z = Q59Z + "provoking anger and causing fights";
+				skills_str = skills_str + "provoking anger and causing fights";
 				break;
 			case 0x17
-				Q59Z = Q59Z + "inscribing scrolls and books";
+				skills_str = skills_str + "inscribing scrolls and books";
 				break;
 			case 0x18
-				Q59Z = Q59Z + "picking locks";
+				skills_str = skills_str + "picking locks";
 				break;
 			case 0x19
-				Q59Z = Q59Z + "magery";
+				skills_str = skills_str + "magery";
 				break;
 			case 0x1A
-				Q59Z = Q59Z + "resisting magic spells";
+				skills_str = skills_str + "resisting magic spells";
 				break;
 			case 0x1B
-				Q59Z = Q59Z + "battle tactics";
+				skills_str = skills_str + "battle tactics";
 				break;
 			case 0x1C
-				Q59Z = Q59Z + "snooping in backpacks";
+				skills_str = skills_str + "snooping in backpacks";
 				break;
 			case 0x1D
-				Q59Z = Q59Z + "musicianship";
+				skills_str = skills_str + "musicianship";
 				break;
 			case 0x1E
-				Q59Z = Q59Z + "the deadly art of poisoning";
+				skills_str = skills_str + "the deadly art of poisoning";
 				break;
 			case 0x1F
-				Q59Z = Q59Z + "archery";
+				skills_str = skills_str + "archery";
 				break;
 			case 0x20
-				Q59Z = Q59Z + "spirit talking";
+				skills_str = skills_str + "spirit talking";
 				break;
 			case 0x21
-				Q59Z = Q59Z + "stealing";
+				skills_str = skills_str + "stealing";
 				break;
 			case 0x22
-				Q59Z = Q59Z + "tailoring";
+				skills_str = skills_str + "tailoring";
 				break;
 			case 0x23
-				Q59Z = Q59Z + "taming wild animals";
+				skills_str = skills_str + "taming wild animals";
 				break;
 			case 0x24
-				Q59Z = Q59Z + "food tasting";
+				skills_str = skills_str + "food tasting";
 				break;
 			case 0x25
-				Q59Z = Q59Z + "tinkering";
+				skills_str = skills_str + "tinkering";
 				break;
 			case 0x26
-				Q59Z = Q59Z + "tracking";
+				skills_str = skills_str + "tracking";
 				break;
 			case 0x27
-				Q59Z = Q59Z + "veterinary healing";
+				skills_str = skills_str + "veterinary healing";
 				break;
 			case 0x28
-				Q59Z = Q59Z + "swordsmanship";
+				skills_str = skills_str + "swordsmanship";
 				break;
 			case 0x29
-				Q59Z = Q59Z + "clubs and maces";
+				skills_str = skills_str + "clubs and maces";
 				break;
 			case 0x2A
-				Q59Z = Q59Z + "fencing and daggers";
+				skills_str = skills_str + "fencing and daggers";
 				break;
 			case 0x2B
-				Q59Z = Q59Z + "hand to hand combat and wrestling";
+				skills_str = skills_str + "hand to hand combat and wrestling";
 				break;
 			default
-				Q59Z = Q59Z + "idle chattering";
+				skills_str = skills_str + "idle chattering";
 				break;
 			}
 		}
-		Q59Z = Q59Z + ".";
-		bark(this, Q59Z);
+		skills_str = skills_str + ".";
+		bark(this, skills_str);
 		return(0x00);
 	}
-	int Q5TI = 0xFF;
-	if (Q60Z == "battle") {
-		Q5TI = 0x05;
+	int skill_id = 0xFF;
+	if (matched_keyword == "battle") {
+		skill_id = 0x05;
 	}
-	if (Q60Z == "defense") {
-		Q5TI = 0x05;
+	if (matched_keyword == "defense") {
+		skill_id = 0x05;
 	}
-	if (Q60Z == "parry") {
-		Q5TI = 0x05;
+	if (matched_keyword == "parry") {
+		skill_id = 0x05;
 	}
-	if (Q60Z == "parrying") {
-		Q5TI = 0x05;
+	if (matched_keyword == "parrying") {
+		skill_id = 0x05;
 	}
-	if (Q60Z == "first") {
-		Q5TI = 0x11;
+	if (matched_keyword == "first") {
+		skill_id = 0x11;
 	}
-	if (Q60Z == "aid") {
-		Q5TI = 0x11;
+	if (matched_keyword == "aid") {
+		skill_id = 0x11;
 	}
-	if (Q60Z == "heal") {
-		Q5TI = 0x11;
+	if (matched_keyword == "heal") {
+		skill_id = 0x11;
 	}
-	if (Q60Z == "healing") {
-		Q5TI = 0x11;
+	if (matched_keyword == "healing") {
+		skill_id = 0x11;
 	}
-	if (Q60Z == "medicine") {
-		Q5TI = 0x11;
+	if (matched_keyword == "medicine") {
+		skill_id = 0x11;
 	}
-	if (Q60Z == "hide") {
-		Q5TI = 0x15;
+	if (matched_keyword == "hide") {
+		skill_id = 0x15;
 	}
-	if (Q60Z == "hiding") {
-		Q5TI = 0x15;
+	if (matched_keyword == "hiding") {
+		skill_id = 0x15;
 	}
-	if (Q60Z == "steal") {
-		Q5TI = 0x21;
+	if (matched_keyword == "steal") {
+		skill_id = 0x21;
 	}
-	if (Q60Z == "stealing") {
-		Q5TI = 0x21;
+	if (matched_keyword == "stealing") {
+		skill_id = 0x21;
 	}
-	if (Q60Z == "alchemy") {
-		Q5TI = 0x00;
+	if (matched_keyword == "alchemy") {
+		skill_id = 0x00;
 	}
-	if (Q60Z == "anatomy") {
-		Q5TI = 0x01;
+	if (matched_keyword == "anatomy") {
+		skill_id = 0x01;
 	}
-	if (Q60Z == "animal") {
-		Q5TI = 0x02;
+	if (matched_keyword == "animal") {
+		skill_id = 0x02;
 	}
-	if (Q60Z == "lore") {
-		Q5TI = 0x02;
+	if (matched_keyword == "lore") {
+		skill_id = 0x02;
 	}
-	if (Q60Z == "appraise") {
-		Q5TI = 0x03;
+	if (matched_keyword == "appraise") {
+		skill_id = 0x03;
 	}
-	if (Q60Z == "identify") {
-		Q5TI = 0x03;
+	if (matched_keyword == "identify") {
+		skill_id = 0x03;
 	}
-	if (Q60Z == "identification") {
-		Q5TI = 0x03;
+	if (matched_keyword == "identification") {
+		skill_id = 0x03;
 	}
-	if (Q60Z == "item") {
-		Q5TI = 0x03;
+	if (matched_keyword == "item") {
+		skill_id = 0x03;
 	}
-	if (Q60Z == "armslore") {
-		Q5TI = 0x04;
+	if (matched_keyword == "armslore") {
+		skill_id = 0x04;
 	}
-	if (Q60Z == "arms") {
-		Q5TI = 0x04;
+	if (matched_keyword == "arms") {
+		skill_id = 0x04;
 	}
-	if (Q60Z == "beg") {
-		Q5TI = 0x06;
+	if (matched_keyword == "beg") {
+		skill_id = 0x06;
 	}
-	if (Q60Z == "begging") {
-		Q5TI = 0x06;
+	if (matched_keyword == "begging") {
+		skill_id = 0x06;
 	}
-	if (Q60Z == "blacksmith") {
-		Q5TI = 0x07;
+	if (matched_keyword == "blacksmith") {
+		skill_id = 0x07;
 	}
-	if (Q60Z == "blacksmithy") {
-		Q5TI = 0x07;
+	if (matched_keyword == "blacksmithy") {
+		skill_id = 0x07;
 	}
-	if (Q60Z == "blacksmithing") {
-		Q5TI = 0x07;
+	if (matched_keyword == "blacksmithing") {
+		skill_id = 0x07;
 	}
-	if (Q60Z == "smith") {
-		Q5TI = 0x07;
+	if (matched_keyword == "smith") {
+		skill_id = 0x07;
 	}
-	if (Q60Z == "smithing") {
-		Q5TI = 0x07;
+	if (matched_keyword == "smithing") {
+		skill_id = 0x07;
 	}
-	if (Q60Z == "bowyer") {
-		Q5TI = 0x08;
+	if (matched_keyword == "bowyer") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "bowcraft") {
-		Q5TI = 0x08;
+	if (matched_keyword == "bowcraft") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "bow") {
-		Q5TI = 0x08;
+	if (matched_keyword == "bow") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "arrow") {
-		Q5TI = 0x08;
+	if (matched_keyword == "arrow") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "fletcher") {
-		Q5TI = 0x08;
+	if (matched_keyword == "fletcher") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "fletching") {
-		Q5TI = 0x08;
+	if (matched_keyword == "fletching") {
+		skill_id = 0x08;
 	}
-	if (Q60Z == "calm") {
-		Q5TI = 0x09;
+	if (matched_keyword == "calm") {
+		skill_id = 0x09;
 	}
-	if (Q60Z == "peace") {
-		Q5TI = 0x09;
+	if (matched_keyword == "peace") {
+		skill_id = 0x09;
 	}
-	if (Q60Z == "peacemaking") {
-		Q5TI = 0x09;
+	if (matched_keyword == "peacemaking") {
+		skill_id = 0x09;
 	}
-	if (Q60Z == "camp") {
-		Q5TI = 0x0A;
+	if (matched_keyword == "camp") {
+		skill_id = 0x0A;
 	}
-	if (Q60Z == "camping") {
-		Q5TI = 0x0A;
+	if (matched_keyword == "camping") {
+		skill_id = 0x0A;
 	}
-	if (Q60Z == "carpentry") {
-		Q5TI = 0x0B;
+	if (matched_keyword == "carpentry") {
+		skill_id = 0x0B;
 	}
-	if (Q60Z == "woodwork") {
-		Q5TI = 0x0B;
+	if (matched_keyword == "woodwork") {
+		skill_id = 0x0B;
 	}
-	if (Q60Z == "woodworking") {
-		Q5TI = 0x0B;
+	if (matched_keyword == "woodworking") {
+		skill_id = 0x0B;
 	}
-	if (Q60Z == "cartography") {
-		Q5TI = 0x0C;
+	if (matched_keyword == "cartography") {
+		skill_id = 0x0C;
 	}
-	if (Q60Z == "map") {
-		Q5TI = 0x0C;
+	if (matched_keyword == "map") {
+		skill_id = 0x0C;
 	}
-	if (Q60Z == "mapmaking") {
-		Q5TI = 0x0C;
+	if (matched_keyword == "mapmaking") {
+		skill_id = 0x0C;
 	}
-	if (Q60Z == "cooking") {
-		Q5TI = 0x0D;
+	if (matched_keyword == "cooking") {
+		skill_id = 0x0D;
 	}
-	if (Q60Z == "cook") {
-		Q5TI = 0x0D;
+	if (matched_keyword == "cook") {
+		skill_id = 0x0D;
 	}
-	if (Q60Z == "detect") {
-		Q5TI = 0x0E;
+	if (matched_keyword == "detect") {
+		skill_id = 0x0E;
 	}
-	if (Q60Z == "detecting") {
-		Q5TI = 0x0E;
+	if (matched_keyword == "detecting") {
+		skill_id = 0x0E;
 	}
-	if (Q60Z == "hidden") {
-		Q5TI = 0x0E;
+	if (matched_keyword == "hidden") {
+		skill_id = 0x0E;
 	}
-	if (Q60Z == "entice") {
-		Q5TI = 0x0F;
+	if (matched_keyword == "entice") {
+		skill_id = 0x0F;
 	}
-	if (Q60Z == "enticement") {
-		Q5TI = 0x0F;
+	if (matched_keyword == "enticement") {
+		skill_id = 0x0F;
 	}
-	if (Q60Z == "evaluate") {
-		Q5TI = 0x10;
+	if (matched_keyword == "evaluate") {
+		skill_id = 0x10;
 	}
-	if (Q60Z == "evaluating") {
-		Q5TI = 0x10;
+	if (matched_keyword == "evaluating") {
+		skill_id = 0x10;
 	}
-	if (Q60Z == "intelligence") {
-		Q5TI = 0x10;
+	if (matched_keyword == "intelligence") {
+		skill_id = 0x10;
 	}
-	if (Q60Z == "fish") {
-		Q5TI = 0x12;
+	if (matched_keyword == "fish") {
+		skill_id = 0x12;
 	}
-	if (Q60Z == "fishing") {
-		Q5TI = 0x12;
+	if (matched_keyword == "fishing") {
+		skill_id = 0x12;
 	}
-	if (Q60Z == "incite") {
-		Q5TI = 0x16;
+	if (matched_keyword == "incite") {
+		skill_id = 0x16;
 	}
-	if (Q60Z == "provoke") {
-		Q5TI = 0x16;
+	if (matched_keyword == "provoke") {
+		skill_id = 0x16;
 	}
-	if (Q60Z == "provoking") {
-		Q5TI = 0x16;
+	if (matched_keyword == "provoking") {
+		skill_id = 0x16;
 	}
-	if (Q60Z == "provocation") {
-		Q5TI = 0x16;
+	if (matched_keyword == "provocation") {
+		skill_id = 0x16;
 	}
-	if (Q60Z == "lockpicking") {
-		Q5TI = 0x18;
+	if (matched_keyword == "lockpicking") {
+		skill_id = 0x18;
 	}
-	if (Q60Z == "lock") {
-		Q5TI = 0x18;
+	if (matched_keyword == "lock") {
+		skill_id = 0x18;
 	}
-	if (Q60Z == "pick") {
-		Q5TI = 0x18;
+	if (matched_keyword == "pick") {
+		skill_id = 0x18;
 	}
-	if (Q60Z == "picking") {
-		Q5TI = 0x18;
+	if (matched_keyword == "picking") {
+		skill_id = 0x18;
 	}
-	if (Q60Z == "locks") {
-		Q5TI = 0x18;
+	if (matched_keyword == "locks") {
+		skill_id = 0x18;
 	}
-	if (Q60Z == "magic") {
-		Q5TI = 0x19;
+	if (matched_keyword == "magic") {
+		skill_id = 0x19;
 	}
-	if (Q60Z == "magery") {
-		Q5TI = 0x19;
+	if (matched_keyword == "magery") {
+		skill_id = 0x19;
 	}
-	if (Q60Z == "mage") {
-		Q5TI = 0x19;
+	if (matched_keyword == "mage") {
+		skill_id = 0x19;
 	}
-	if (Q60Z == "sorcery") {
-		Q5TI = 0x19;
+	if (matched_keyword == "sorcery") {
+		skill_id = 0x19;
 	}
-	if (Q60Z == "wizardry") {
-		Q5TI = 0x19;
+	if (matched_keyword == "wizardry") {
+		skill_id = 0x19;
 	}
-	if (Q60Z == "resist") {
-		Q5TI = 0x1A;
+	if (matched_keyword == "resist") {
+		skill_id = 0x1A;
 	}
-	if (Q60Z == "resisting") {
-		Q5TI = 0x1A;
+	if (matched_keyword == "resisting") {
+		skill_id = 0x1A;
 	}
-	if (Q60Z == "spells") {
-		Q5TI = 0x1A;
+	if (matched_keyword == "spells") {
+		skill_id = 0x1A;
 	}
-	if (Q60Z == "battle") {
-		Q5TI = 0x1B;
+	if (matched_keyword == "battle") {
+		skill_id = 0x1B;
 	}
-	if (Q60Z == "tactic") {
-		Q5TI = 0x1B;
+	if (matched_keyword == "tactic") {
+		skill_id = 0x1B;
 	}
-	if (Q60Z == "tactics") {
-		Q5TI = 0x1B;
+	if (matched_keyword == "tactics") {
+		skill_id = 0x1B;
 	}
-	if (Q60Z == "fighting") {
-		Q5TI = 0x1B;
+	if (matched_keyword == "fighting") {
+		skill_id = 0x1B;
 	}
-	if (Q60Z == "fight") {
-		Q5TI = 0x1B;
+	if (matched_keyword == "fight") {
+		skill_id = 0x1B;
 	}
-	if (Q60Z == "peek") {
-		Q5TI = 0x1C;
+	if (matched_keyword == "peek") {
+		skill_id = 0x1C;
 	}
-	if (Q60Z == "peeking") {
-		Q5TI = 0x1C;
+	if (matched_keyword == "peeking") {
+		skill_id = 0x1C;
 	}
-	if (Q60Z == "snooping") {
-		Q5TI = 0x1C;
+	if (matched_keyword == "snooping") {
+		skill_id = 0x1C;
 	}
-	if (Q60Z == "snoop") {
-		Q5TI = 0x1C;
+	if (matched_keyword == "snoop") {
+		skill_id = 0x1C;
 	}
-	if (Q60Z == "play") {
-		Q5TI = 0x1D;
+	if (matched_keyword == "play") {
+		skill_id = 0x1D;
 	}
-	if (Q60Z == "playing") {
-		Q5TI = 0x1D;
+	if (matched_keyword == "playing") {
+		skill_id = 0x1D;
 	}
-	if (Q60Z == "instrument") {
-		Q5TI = 0x1D;
+	if (matched_keyword == "instrument") {
+		skill_id = 0x1D;
 	}
-	if (Q60Z == "musician") {
-		Q5TI = 0x1D;
+	if (matched_keyword == "musician") {
+		skill_id = 0x1D;
 	}
-	if (Q60Z == "musicianship") {
-		Q5TI = 0x1D;
+	if (matched_keyword == "musicianship") {
+		skill_id = 0x1D;
 	}
-	if (Q60Z == "poisoning") {
-		Q5TI = 0x1E;
+	if (matched_keyword == "poisoning") {
+		skill_id = 0x1E;
 	}
-	if (Q60Z == "poison") {
-		Q5TI = 0x1E;
+	if (matched_keyword == "poison") {
+		skill_id = 0x1E;
 	}
-	if (Q60Z == "ranged") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "ranged") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "missile") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "missile") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "missiles") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "missiles") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "shoot") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "shoot") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "shooting") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "shooting") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "archery") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "archery") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "archer") {
-		Q5TI = 0x1F;
+	if (matched_keyword == "archer") {
+		skill_id = 0x1F;
 	}
-	if (Q60Z == "spirit") {
-		Q5TI = 0x20;
+	if (matched_keyword == "spirit") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "ghost") {
-		Q5TI = 0x20;
+	if (matched_keyword == "ghost") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "ghosts") {
-		Q5TI = 0x20;
+	if (matched_keyword == "ghosts") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "seance") {
-		Q5TI = 0x20;
+	if (matched_keyword == "seance") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "spiritualism") {
-		Q5TI = 0x20;
+	if (matched_keyword == "spiritualism") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "spiritualism") {
-		Q5TI = 0x20;
+	if (matched_keyword == "spiritualism") {
+		skill_id = 0x20;
 	}
-	if (Q60Z == "tailoring") {
-		Q5TI = 0x22;
+	if (matched_keyword == "tailoring") {
+		skill_id = 0x22;
 	}
-	if (Q60Z == "tailor") {
-		Q5TI = 0x22;
+	if (matched_keyword == "tailor") {
+		skill_id = 0x22;
 	}
-	if (Q60Z == "clothier") {
-		Q5TI = 0x22;
+	if (matched_keyword == "clothier") {
+		skill_id = 0x22;
 	}
-	if (Q60Z == "tame") {
-		Q5TI = 0x23;
+	if (matched_keyword == "tame") {
+		skill_id = 0x23;
 	}
-	if (Q60Z == "taming") {
-		Q5TI = 0x23;
+	if (matched_keyword == "taming") {
+		skill_id = 0x23;
 	}
-	if (Q60Z == "animal") {
-		Q5TI = 0x23;
+	if (matched_keyword == "animal") {
+		skill_id = 0x23;
 	}
-	if (Q60Z == "animals") {
-		Q5TI = 0x23;
+	if (matched_keyword == "animals") {
+		skill_id = 0x23;
 	}
-	if (Q60Z == "taste") {
-		Q5TI = 0x24;
+	if (matched_keyword == "taste") {
+		skill_id = 0x24;
 	}
-	if (Q60Z == "tasting") {
-		Q5TI = 0x24;
+	if (matched_keyword == "tasting") {
+		skill_id = 0x24;
 	}
-	if (Q60Z == "tinker") {
-		Q5TI = 0x25;
+	if (matched_keyword == "tinker") {
+		skill_id = 0x25;
 	}
-	if (Q60Z == "tinkering") {
-		Q5TI = 0x25;
+	if (matched_keyword == "tinkering") {
+		skill_id = 0x25;
 	}
-	if (Q60Z == "vet") {
-		Q5TI = 0x27;
+	if (matched_keyword == "vet") {
+		skill_id = 0x27;
 	}
-	if (Q60Z == "veterinarian") {
-		Q5TI = 0x27;
+	if (matched_keyword == "veterinarian") {
+		skill_id = 0x27;
 	}
-	if (Q60Z == "veterinary") {
-		Q5TI = 0x27;
+	if (matched_keyword == "veterinary") {
+		skill_id = 0x27;
 	}
-	if (Q60Z == "forensic") {
-		Q5TI = 0x13;
+	if (matched_keyword == "forensic") {
+		skill_id = 0x13;
 	}
-	if (Q60Z == "forensics") {
-		Q5TI = 0x13;
+	if (matched_keyword == "forensics") {
+		skill_id = 0x13;
 	}
-	if (Q60Z == "herd") {
-		Q5TI = 0x14;
+	if (matched_keyword == "herd") {
+		skill_id = 0x14;
 	}
-	if (Q60Z == "herding") {
-		Q5TI = 0x14;
+	if (matched_keyword == "herding") {
+		skill_id = 0x14;
 	}
-	if (Q60Z == "track") {
-		Q5TI = 0x26;
+	if (matched_keyword == "track") {
+		skill_id = 0x26;
 	}
-	if (Q60Z == "tracking") {
-		Q5TI = 0x26;
+	if (matched_keyword == "tracking") {
+		skill_id = 0x26;
 	}
-	if (Q60Z == "hunt") {
-		Q5TI = 0x26;
+	if (matched_keyword == "hunt") {
+		skill_id = 0x26;
 	}
-	if (Q60Z == "hunting") {
-		Q5TI = 0x26;
+	if (matched_keyword == "hunting") {
+		skill_id = 0x26;
 	}
-	if (Q60Z == "inscribe") {
-		Q5TI = 0x17;
+	if (matched_keyword == "inscribe") {
+		skill_id = 0x17;
 	}
-	if (Q60Z == "scroll") {
-		Q5TI = 0x17;
+	if (matched_keyword == "scroll") {
+		skill_id = 0x17;
 	}
-	if (Q60Z == "inscribing") {
-		Q5TI = 0x17;
+	if (matched_keyword == "inscribing") {
+		skill_id = 0x17;
 	}
-	if (Q60Z == "inscription") {
-		Q5TI = 0x17;
+	if (matched_keyword == "inscription") {
+		skill_id = 0x17;
 	}
-	if (Q60Z == "sword") {
-		Q5TI = 0x28;
+	if (matched_keyword == "sword") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "swords") {
-		Q5TI = 0x28;
+	if (matched_keyword == "swords") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "blade") {
-		Q5TI = 0x28;
+	if (matched_keyword == "blade") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "blades") {
-		Q5TI = 0x28;
+	if (matched_keyword == "blades") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "swordsman") {
-		Q5TI = 0x28;
+	if (matched_keyword == "swordsman") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "swordsmanship") {
-		Q5TI = 0x28;
+	if (matched_keyword == "swordsmanship") {
+		skill_id = 0x28;
 	}
-	if (Q60Z == "club") {
-		Q5TI = 0x29;
+	if (matched_keyword == "club") {
+		skill_id = 0x29;
 	}
-	if (Q60Z == "clubs") {
-		Q5TI = 0x29;
+	if (matched_keyword == "clubs") {
+		skill_id = 0x29;
 	}
-	if (Q60Z == "mace") {
-		Q5TI = 0x29;
+	if (matched_keyword == "mace") {
+		skill_id = 0x29;
 	}
-	if (Q60Z == "maces") {
-		Q5TI = 0x29;
+	if (matched_keyword == "maces") {
+		skill_id = 0x29;
 	}
-	if (Q60Z == "dagger") {
-		Q5TI = 0x2A;
+	if (matched_keyword == "dagger") {
+		skill_id = 0x2A;
 	}
-	if (Q60Z == "daggers") {
-		Q5TI = 0x2A;
+	if (matched_keyword == "daggers") {
+		skill_id = 0x2A;
 	}
-	if (Q60Z == "fence") {
-		Q5TI = 0x2A;
+	if (matched_keyword == "fence") {
+		skill_id = 0x2A;
 	}
-	if (Q60Z == "fencing") {
-		Q5TI = 0x2A;
+	if (matched_keyword == "fencing") {
+		skill_id = 0x2A;
 	}
-	if (Q60Z == "hand") {
-		Q5TI = 0x2B;
+	if (matched_keyword == "hand") {
+		skill_id = 0x2B;
 	}
-	if (Q60Z == "wrestle") {
-		Q5TI = 0x2B;
+	if (matched_keyword == "wrestle") {
+		skill_id = 0x2B;
 	}
-	if (Q60Z == "wrestling") {
-		Q5TI = 0x2B;
+	if (matched_keyword == "wrestling") {
+		skill_id = 0x2B;
 	}
-	if (Q5TI == 0xFF) {
+	if (skill_id == 0xFF) {
 		if (0x00) {
 			bark(this, "Somehow I recognized a skill keyword but didn't see it the second time I checked...");
 		}
 		return(0x00);
 	}
-	if (getSkillLevel(this, Q5TI) < 0x0A) {
+	if (getSkillLevel(this, skill_id) < 0x0A) {
 		if (0x00) {
-			bark(this, Q60Z);
+			bark(this, matched_keyword);
 		}
 		bark(this, "'Tis not something I can teach thee of.");
 		start_conversation_pause(this);
 		return(0x00);
 	}
-	if (getSkillLevel(this, Q5TI) < getSkillLevel(speaker, Q5TI)) {
+	if (getSkillLevel(this, skill_id) < getSkillLevel(speaker, skill_id)) {
 		bark(this, "I cannot teach thee, for thou knowest more than I!");
 		start_conversation_pause(this);
 		return(0x00);
 	}
-	int Q463 = (getSkillLevel(this, Q5TI) - getSkillLevel(speaker, Q5TI));
-	if (Q463 < 0x01) {
+	int skill_diff = (getSkillLevel(this, skill_id) - getSkillLevel(speaker, skill_id));
+	if (skill_diff < 0x01) {
 		bark(this, "I cannot teach thee, for thou knowest all I can teach!");
 		start_conversation_pause(this);
 		return(0x00);
 	}
-	Q463 = Q463 * 0x0A;
-	string Q5ZZ = Q463;
-	string Q44N = "I can teach thee, for a fee. For " + Q5ZZ + " gold coins, I can teach thee all I know. For less, I shall teach thee less.";
-	bark(this, Q44N);
+	skill_diff = skill_diff * 0x0A;
+	string cost_str = skill_diff;
+	string msg = "I can teach thee, for a fee. For " + cost_str + " gold coins, I can teach thee all I know. For less, I shall teach thee less.";
+	bark(this, msg);
 	start_conversation_pause(this);
-	setObjVar(this, "trainerSkillToTeach", Q5TI);
-	setObjVar(speaker, "trainingSkillToLearn", Q5TI);
+	setObjVar(this, "trainerSkillToTeach", skill_id);
+	setObjVar(speaker, "trainingSkillToLearn", skill_id);
 	return(0x00);
 }
 
-function int Q5LX(obj this, obj speaker, string arg) {
+function int handle_name_speech(obj this, obj speaker, string arg) {
 	list args;
 	int i;
-	int Q4QI;
+	int found;
 	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
 	split(args, arg);
-	list Q5B5;
+	list known_names;
 	list memoryRecent;
 	list memoryNotoriety;
 	if (hasObjVar(this, "memoryRecent")) {
@@ -1061,63 +1061,63 @@ function int Q5LX(obj this, obj speaker, string arg) {
 	if (hasObjVar(this, "memoryNotoriety")) {
 		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
 	}
-	copyList(Q5B5, memoryRecent);
+	copyList(known_names, memoryRecent);
 	if (0x00) {
 		debugMessage("Added recent memory to the names check list.");
 	}
-	list Q61Q;
-	obj Q609;
-	int Q55T = numInList(memoryNotoriety);
-	for (i = 0x00; i < Q55T; i++) {
-		copyList(Q61Q, memoryNotoriety[i]);
-		Q609 = Q61Q[0x00];
-		appendToList(Q5B5, Q609);
+	list memory_entry;
+	obj person;
+	int num_entries = numInList(memoryNotoriety);
+	for (i = 0x00; i < num_entries; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		person = memory_entry[0x00];
+		appendToList(known_names, person);
 		if (0x00) {
 			debugMessage("Added a name from fame memory to the names check list.");
 		}
 	}
-	int Q518;
-	Q4QI = 0x00;
-	string Q60L;
-	string Q4BA;
+	int j;
+	found = 0x00;
+	string spoken_word;
+	string known_name;
 	for (i = 0x00; i < numInList(args); i++) {
-		Q60L = args[i];
-		for (Q518 = 0x00; Q518 < numInList(Q5B5); Q518++) {
-			Q4BA = getName(Q5B5[Q518]);
-			if (Q60L == Q4BA) {
-				Q4QI = 0x01;
+		spoken_word = args[i];
+		for (j = 0x00; j < numInList(known_names); j++) {
+			known_name = getName(known_names[j]);
+			if (spoken_word == known_name) {
+				found = 0x01;
 				break;
 			}
 		}
 	}
-	if (!Q4QI) {
-		Q4QI = check_murder_witness(arg);
+	if (!found) {
+		found = check_murder_witness(arg);
 	}
-	if (Q4QI) {
+	if (found) {
 		if (0x00) {
 			debugMessage("Recognized a name in speech.");
 		}
-		Q60L = getName(Q5B5[Q518]);
-		string Q4W7 = getName(speaker);
-		if (Q60L != Q4W7) {
-			replyTo(this, Q5B5[Q518], "@InternalNameRecognition");
+		spoken_word = getName(known_names[j]);
+		string speaker_name = getName(speaker);
+		if (spoken_word != speaker_name) {
+			replyTo(this, known_names[j], "@InternalNameRecognition");
 			start_conversation_pause(this);
 			if (0x00) {
 				debugMessage("doing Convo Pause");
 			}
-			obj Q611 = Q5B5[Q518];
-			string Q58D = getHeShe(Q611) + " is " + getDirection(getLocation(this), getLocation(Q611)) + ".";
-			toUpper(Q58D, 0x00, 0x01);
-			bark(this, Q58D);
-			if (getDistance(getLocation(this), getLocation(Q611)) == "right here") {
-				Q58D = "Just turn around and look.";
+			obj recognized = known_names[j];
+			string msg = getHeShe(recognized) + " is " + getDirection(getLocation(this), getLocation(recognized)) + ".";
+			toUpper(msg, 0x00, 0x01);
+			bark(this, msg);
+			if (getDistance(getLocation(this), getLocation(recognized)) == "right here") {
+				msg = "Just turn around and look.";
 			} else {
-				if (getDistance(getLocation(this), getLocation(Q611)) == "a long journey") {
-					Q58D = "Just turn around and look.";
+				if (getDistance(getLocation(this), getLocation(recognized)) == "a long journey") {
+					msg = "Just turn around and look.";
 				} else {
-					Q58D = getHeShe(Q611) + " is " + getDistance(getLocation(this), getLocation(Q611)) + " from here.";
-					toUpper(Q58D, 0x00, 0x01);
-					bark(this, Q58D);
+					msg = getHeShe(recognized) + " is " + getDistance(getLocation(this), getLocation(recognized)) + " from here.";
+					toUpper(msg, 0x00, 0x01);
+					bark(this, msg);
 				}
 			}
 			return(0x00);
@@ -1129,46 +1129,46 @@ function int Q5LX(obj this, obj speaker, string arg) {
 	return(0x01);
 }
 
-function int Q5VF(obj this, obj speaker, string arg) {
+function int handle_need_speech(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
-	int Q4QI = 0x00;
-	int Q4Q1;
+	int found = 0x00;
+	int result;
 	string bar;
-	list Q4BC;
-	list Q5Z4;
-	string Q4QS;
-	if (getResourcesOnObj(this, 0x00, Q5Z4)) {
-		copyList(Q4BC, Q5Z4);
+	list resources;
+	list tmp_resources;
+	string matched_resource;
+	if (getResourcesOnObj(this, 0x00, tmp_resources)) {
+		copyList(resources, tmp_resources);
 	}
-	if (getResourcesOnObj(this, 0x02, Q5Z4)) {
-		for (int i = 0x00; i < (numInList(Q5Z4) - 0x01); i++) {
-			bar = Q5Z4[i];
-			appendToList(Q4BC, bar);
+	if (getResourcesOnObj(this, 0x02, tmp_resources)) {
+		for (int i = 0x00; i < (numInList(tmp_resources) - 0x01); i++) {
+			bar = tmp_resources[i];
+			appendToList(resources, bar);
 		}
 	}
-	string Q47Y;
-	for (i = 0x00; i < numInList(Q4BC); i++) {
-		for (int Q518 = 0x00; Q518 < numInList(args); Q518++) {
-			bar = Q4BC[i];
-			Q47Y = args[Q518];
-			if (bar == Q47Y) {
-				Q4QI = 0x01;
-				Q4QS = Q4BC[i];
+	string word;
+	for (i = 0x00; i < numInList(resources); i++) {
+		for (int j = 0x00; j < numInList(args); j++) {
+			bar = resources[i];
+			word = args[j];
+			if (bar == word) {
+				found = 0x01;
+				matched_resource = resources[i];
 			}
 		}
 	}
-	if (Q4QI) {
+	if (found) {
 		if (0x00) {
 			bark(this, "Found something!");
-			bark(this, Q4QS);
+			bark(this, matched_resource);
 		}
-		bar = Q4QS;
-		if (getResource(Q4Q1, this, Q4QS, 0x00, 0x02)) {
-			bar = getResourceName(Q4QS, 0x00);
+		bar = matched_resource;
+		if (getResource(result, this, matched_resource, 0x00, 0x02)) {
+			bar = getResourceName(matched_resource, 0x00);
 		} else {
-			if (getResource(Q4Q1, this, Q4QS, 0x02, 0x02)) {
-				bar = getResourceName(Q4QS, 0x02);
+			if (getResource(result, this, matched_resource, 0x02, 0x02)) {
+				bar = getResourceName(matched_resource, 0x02);
 			}
 		}
 		setObjVar(this, "CurrentNeedString", bar);

@@ -109,7 +109,7 @@ function int has_only_recognized_scripts(obj it) {
 	return(0x01);
 }
 
-function void Q4C9(obj it) {
+function void check_and_fix_stats(obj it) {
 	if (has_only_recognized_scripts(it)) {
 		fix_and_detach(it);
 	} else {
@@ -119,11 +119,11 @@ function void Q4C9(obj it) {
 }
 
 trigger creation {
-	Q4C9(this);
+	check_and_fix_stats(this);
 	return(0x01);
 }
 
 trigger callback(0x77) {
-	Q4C9(this);
+	check_and_fix_stats(this);
 	return(0x01);
 }

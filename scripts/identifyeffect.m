@@ -36,7 +36,7 @@ trigger oortargetobj {
 		systemMessage(user, "You can't see that object well enough to identify it.");
 		return(0x00);
 	}
-	string Q527 = Q4JM(user, usedon);
+	string Q527 = identify_item(user, usedon);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x0F, "magic");
