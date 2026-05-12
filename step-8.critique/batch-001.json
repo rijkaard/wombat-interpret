@@ -1,0 +1,50 @@
+[
+  {
+    "script": "chainltgbase.m",
+    "commentary": "",
+    "renames": {
+      "chainltgbase.Q4J6": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q5NC": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q4VS": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q5HQ": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q63V": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q49M": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q5HY": { "verdict": "accept" },
+      "chainltgbase.Q4J6:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "harmbase.m",
+    "commentary": "",
+    "renames": {
+      "harmbase.Q4K8": { "verdict": "accept" },
+      "harmbase.Q4K8:Q5NM": { "verdict": "accept" },
+      "harmbase.Q4K8:Q5NC": { "verdict": "accept" },
+      "harmbase.Q4K8:Q4VS": { "verdict": "accept" },
+      "harmbase.Q4K8:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "meteorbase.m",
+    "commentary": "",
+    "renames": {
+      "meteorbase.Q4LA": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q5NC": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q4VS": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q5HQ": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q49M": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q5HY": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q527": { "verdict": "accept" },
+      "meteorbase.Q4LA:Q631": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "opengate.m",
+    "commentary": "teleport_result is overly verbose for a discarded return value.",
+    "renames": {
+      "opengate.Q4K3": { "verdict": "accept" },
+      "opengate.Q4K3:Q68S": { "verdict": "accept" },
+      "opengate.Q4K3:Q527": { "verdict": "suggest", "suggestion": "result", "reason": "The variable's return value is discarded in every code path, making the longer teleport_result unnecessarily specific." }
+    }
+  }
+]

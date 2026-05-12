@@ -35,10 +35,10 @@ trigger targetobj {
 	}
 	if (hasScript(usedon, "reflctor")) {
 		doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-		Q4K8(usedon, user, 0x01);
+		apply_harm(usedon, user, 0x01);
 		detachScript(usedon, "reflctor");
 	} else {
-		Q4K8(user, usedon, 0x00);
+		apply_harm(user, usedon, 0x00);
 	}
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);

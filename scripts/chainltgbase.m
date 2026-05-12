@@ -6,49 +6,49 @@ member obj Q57L;
 
 member int Q5NQ;
 
-function int Q4J6(obj user, loc place) {
-	int Q5NC = 0x00;
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
+function int apply_chain_lightning(obj user, loc place) {
+	int hit = 0x00;
+	loc caster_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(caster_loc, place));
 	clearList(Q5HT);
-	list Q5HQ;
-	getMobsInRange(Q5HQ, place, 0x02);
-	int Q63V = numInList(Q5HQ);
+	list nearby_mobs;
+	getMobsInRange(nearby_mobs, place, 0x02);
+	int mob_count = numInList(nearby_mobs);
 	beginSequence();
 	Q57L = user;
 	Q5NQ = 0x00;
-	int Q49M = 0x00;
-	for (int x = 0x00; x < Q63V; x++) {
-		obj Q5HY = Q5HQ[x];
-		if (is_valid_spell_target(Q5HY)) {
-			if (hasScript(Q5HY, "reflctor")) {
+	int crime_reported = 0x00;
+	for (int x = 0x00; x < mob_count; x++) {
+		obj mob = nearby_mobs[x];
+		if (is_valid_spell_target(mob)) {
+			if (hasScript(mob, "reflctor")) {
 				doLightning(user);
-				detachScript(Q5HY, "reflctor");
-				int Q527 = apply_spell_damage(this, Q57L, Q57L, 0x02, 0x01);
-				if (!Q49M) {
-					Q49M = 0x01;
-					handle_pvp_crime_report(user, Q5HY, 0x02, 0x00);
+				detachScript(mob, "reflctor");
+				int damage = apply_spell_damage(this, Q57L, Q57L, 0x02, 0x01);
+				if (!crime_reported) {
+					crime_reported = 0x01;
+					handle_pvp_crime_report(user, mob, 0x02, 0x00);
 				}
 			} else {
-				Q5NC = 0x01;
-				doLightning(Q5HY);
-				if (!Q49M) {
-					Q49M = 0x01;
-					handle_pvp_crime_report(user, Q5HY, 0x02, 0x00);
+				hit = 0x01;
+				doLightning(mob);
+				if (!crime_reported) {
+					crime_reported = 0x01;
+					handle_pvp_crime_report(user, mob, 0x02, 0x00);
 				}
 				callback(this, 0x01, 0x19);
-				appendToList(Q5HT, Q5HY);
+				appendToList(Q5HT, mob);
 			}
 		}
 	}
 	endSequence(0x01);
 	sfx(place, 0x29, 0x00);
-	trigger_mana_drain_if_enabled(this, Q5NC);
-	return(Q5NC);
+	trigger_mana_drain_if_enabled(this, hit);
+	return(hit);
 }
 
 trigger callback(0x19) {
-	int Q527 = Q42C(0x02, this, Q57L, Q5HT, 0x02);
+	int Q527 = apply_circle_damage(0x02, this, Q57L, Q5HT, 0x02);
 	trigger_mana_drain(this);
 	return(0x00);
 }

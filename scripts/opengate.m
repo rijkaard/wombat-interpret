@@ -54,29 +54,29 @@ function int can_player_use_gate(obj gate, obj it) {
 	return(0x01);
 }
 
-function int Q4K3(obj gate, obj Q68S) {
-	if (!can_player_use_gate(gate, Q68S)) {
+function int handle_gate_enter(obj gate, obj Q68S) {
+	if (!can_player_use_gate(gate, player)) {
 		return(0x01);
 	}
-	reveal_and_notify(Q68S);
-	int Q527;
-	if (exits_justice_region(gate, Q68S)) {
-		prompt_moongate_confirmation(gate, Q68S);
-		Q527 = teleport(Q68S, getLocation(gate));
+	reveal_and_notify(player);
+	int result;
+	if (exits_justice_region(gate, player)) {
+		prompt_moongate_confirmation(gate, player);
+		result = teleport(player, getLocation(gate));
 		return(0x00);
 	} else {
-		Q527 = teleport_player_to_dest(gate, Q68S);
+		result = teleport_player_to_dest(gate, player);
 	}
 	return(0x00);
 }
 
 trigger enterrange(0x00) {
-	return(Q4K3(this, target));
+	return(handle_gate_enter(this, target));
 }
 
 trigger use {
 	if (getLocation(this) == getLocation(user)) {
-		int Q527 = Q4K3(this, user);
+		int Q527 = handle_gate_enter(this, user);
 	}
 	return(0x00);
 }

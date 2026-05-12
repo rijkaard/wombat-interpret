@@ -1781,9 +1781,9 @@ function int apply_circle_damage_to_targets(int range, obj Q5UY, int Q5UW, obj Q
 	return(apply_typed_damage_to_targets(range, spell, damage, caster, targets, damage_type));
 }
 
-function int Q42C(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
-	int Q5UW = get_spell_circle(Q5UY);
-	return(apply_circle_damage_to_targets(range, Q5UY, Q5UW, Q5U8, Q5YQ, Q65M));
+function int apply_circle_damage(int range, obj Q5UY, obj Q5U8, list Q5YQ, int Q65M) {
+	int circle = get_spell_circle(spell);
+	return(apply_circle_damage_to_targets(range, spell, circle, caster, targets, damage_type));
 }
 
 function void schedule_random_callback(obj Q4XN, int Q4AT, int Q540, int Q4VZ) {

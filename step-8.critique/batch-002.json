@@ -1,0 +1,41 @@
+[
+  {
+    "script": "spelskil.m",
+    "commentary": "",
+    "renames": {
+      "spelskil.Q42C": { "verdict": "accept" },
+      "spelskil.Q42C:Q5UY": { "verdict": "accept" },
+      "spelskil.Q42C:Q5U8": { "verdict": "accept" },
+      "spelskil.Q42C:Q5YQ": { "verdict": "accept" },
+      "spelskil.Q42C:Q65M": { "verdict": "accept" },
+      "spelskil.Q42C:Q5UW": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vortexai.m",
+    "commentary": "Two declared-but-never-used locals (Q5KF, Q5KG) are named as if they form a third swap pair alongside tmp_obj_a/tmp_score_a and tmp_obj_b/tmp_score_b, which is misleading since no 'c' slot participates in the sort logic.",
+    "renames": {
+      "vortexai.Q5YK": { "verdict": "accept" },
+      "vortexai.Q5YK:Q4VS": { "verdict": "accept" },
+      "vortexai.Q5YK:Q4IK": { "verdict": "accept" },
+      "vortexai.Q5YK:Q629": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5XO": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5KH": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5KI": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5KG": { "verdict": "suggest", "suggestion": "unused_score", "reason": "Variable is declared but never read or written, so a 'tmp_score_c' label falsely implies it participates in the bubble-sort swap alongside the a/b pairs." },
+      "vortexai.Q5YK:Q5KF": { "verdict": "suggest", "suggestion": "unused_obj", "reason": "Variable is declared but never read or written, so 'tmp_obj_c' falsely implies it is the object half of an active third swap pair." },
+      "vortexai.Q5YK:Q5D6": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5D7": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5D5": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5D1": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5BB": { "verdict": "accept" },
+      "vortexai.Q5YK:Q4CW": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5D4": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5JP": { "verdict": "accept" },
+      "vortexai.Q5YK:Q5JQ": { "verdict": "accept" },
+      "vortexai.Q5YK:Q4IM": { "verdict": "accept" },
+      "vortexai.Q5YK:Q4IN": { "verdict": "accept" },
+      "vortexai.Q5YK:Q455": { "verdict": "accept" }
+    }
+  }
+]

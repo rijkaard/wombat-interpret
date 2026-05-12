@@ -1,0 +1,16 @@
+[
+  {
+    "scripts": [
+      "chainltgbase",
+      "harmbase",
+      "meteorbase",
+      "opengate"
+    ]
+  },
+  {
+    "scripts": [
+      "spelskil",
+      "vortexai"
+    ]
+  }
+]

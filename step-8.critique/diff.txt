@@ -1,0 +1,11 @@
+Changed renames: 3 of 51 total
+
+"opengate.Q4K3:Q527"  "teleport_result" → "result"  // The variable's return value is discarded in every code path, making the longer teleport_result unnecessarily specific.
+"vortexai.Q5YK:Q5KG"  "tmp_score_c" → "unused_score"  // Variable is declared but never read or written, so a 'tmp_score_c' label falsely implies it participates in the bubble-sort swap alongside the a/b pairs.
+"vortexai.Q5YK:Q5KF"  "tmp_obj_c" → "unused_obj"  // Variable is declared but never read or written, so 'tmp_obj_c' falsely implies it is the object half of an active third swap pair.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  opengate.m: teleport_result is overly verbose for a discarded return value.
+  vortexai.m: Two declared-but-never-used locals (Q5KF, Q5KG) are named as if they form a third swap pair alongside tmp_obj_a/tmp_score_a and tmp_obj_b/tmp_score_b, which is misleading since no 'c' slot participates in the sort logic.

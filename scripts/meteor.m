@@ -34,7 +34,7 @@ trigger targetloc {
 		return(0x00);
 	}
 	if (try_cast_spell(user, place, this)) {
-		Q4LA(user, place);
+		apply_meteor_swarm(user, place);
 	} else {
 		display_spell_fizzle_effect(user);
 	}
