@@ -1,0 +1,15 @@
+{
+  "build.@creation.Q542": "elev_min",
+  "build.@creation.Q4W0": "elev_max",
+  "build.@creation.Q5VR": "scan_start",
+  "build.@creation.Q4NU": "scan_end",
+  "build.@creation.Q5ZF": "tile_filter",
+  "build.@creation.Q5W4": "flora_type",
+  "build.@creation.Q5ZG": "random_tiles",
+  "build.@creation.Q64K": "transition_table",
+  "build.@creation.Q4NL": "elev_target",
+  "build.@creation.Q4NK": "elev_fudge",
+  "build.@creation.Q65Y": "undo_history",
+  "build.@creation.Q5RF": "mountain_tiles",
+  "build.@creation.Q5RJ": "water_tiles"
+}

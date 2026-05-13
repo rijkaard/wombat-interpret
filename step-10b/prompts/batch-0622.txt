@@ -1,0 +1,144 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+callback(obj, int, int)
+callBack(obj, int, int)
+int hasObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+int teleport(obj, loc)
+int dice(int, int)
+setType(obj, int)
+int getDistanceInTiles(loc, loc)
+ebarkTo(obj, obj, str)
+loc getLocation(obj)
+loseHP(obj, int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+
+=== FUNCTION: maiden.m / trigger callback(0x02) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  maiden.@callback(0x02).Q5DQ  [int local]
+
+--- FUNCTION SOURCE: maiden.m ---
+trigger callback(0x02) {
+	int Q5DQ;
+	if (hasObjVar(this, "MaidenWorking")) {
+		removeObjVar(this, "MaidenWorking");
+	}
+	if (hasObjVar(this, "MaidenOpen")) {
+		removeObjVar(this, "MaidenOpen")}
+	if (!hasObjVar(this, "MaidenClosed")) {
+		setType(this, 0x124B);
+		setObjVar(this, "MaidenClosed", Q5DQ);
+	}
+	return(0x00);
+}
+
+--- FULL SCRIPT: maiden.m ---
+trigger creation {
+	int Q5DQ;
+	setType(this, 0x124B);
+	setObjVar(this, "MaidenClosed", Q5DQ);
+	return(0x00);
+}
+
+trigger use {
+	int Q5DQ;
+	loc Q59R = getLocation(this);
+	loc Q5H8 = getLocation(user);
+	if (getDistanceInTiles(Q59R, Q5H8) > 0x02) {
+		ebarkTo(user, user, "If you had been closer, you might have stepped in and met a gruesome fate!");
+		return(0x00);
+	}
+	if (hasObjVar(this, "MaidenWorking")) {
+		return(0x00);
+	}
+	if (hasObjVar(this, "MaidenClosed")) {
+		setType(this, 0x1249);
+		removeObjVar(this, "MaidenClosed");
+		setObjVar(this, "MaidenOpen", Q5DQ);
+		callBack(this, 0x0A, 0x01);
+		ebarkTo(user, user, "Hmm... you suspect that if you used this again, it might hurt.");
+		return(0x00);
+	}
+	if (hasObjVar(this, "MaidenOpen")) {
+		setType(this, 0x124B);
+		removeObjVar(this, "MaidenOpen");
+		setObjVar(this, "MaidenWorking", Q5DQ);
+		callBack(this, 0x01, 0x03);
+		callBack(this, 0x05, 0x02);
+		int Q69K = getX(Q59R) + 0x01;
+		int Q69T = getY(Q59R) + 0x01;
+		int Q6A2 = getZ(Q59R);
+		loc Q63E = Q69K, Q69T, Q6A2;
+		if (!teleport(user, Q59R)) {
+		}
+		loseHP(user, dice(0x0A, 0x03));
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger callback(0x01) {
+	if (hasObjVar(this, "MaidenOpen")) {
+		callback(this, 0x00, 0x02);
+	}
+	return(0x00);
+}
+
+trigger callback(0x02) {
+	int Q5DQ;
+	if (hasObjVar(this, "MaidenWorking")) {
+		removeObjVar(this, "MaidenWorking");
+	}
+	if (hasObjVar(this, "MaidenOpen")) {
+		removeObjVar(this, "MaidenOpen")}
+	if (!hasObjVar(this, "MaidenClosed")) {
+		setType(this, 0x124B);
+		setObjVar(this, "MaidenClosed", Q5DQ);
+	}
+	return(0x00);
+}
+
+trigger callback(0x03) {
+	setType(this, 0x124C);
+	callback(this, 0x01, 0x04);
+	return(0x00);
+}
+
+trigger callback(0x04) {
+	setType(this, 0x124D);
+	callback(this, 0x01, 0x05);
+	return(0x00);
+}
+
+trigger callback(0x05) {
+	setType(this, 0x124C);
+	callback(this, 0x03, 0x02);
+	return(0x00);
+}
+

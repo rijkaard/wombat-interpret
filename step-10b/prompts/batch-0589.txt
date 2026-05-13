@@ -1,0 +1,115 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+callback(obj, int, int)
+messageToRange(loc, int, str, list)
+loc getLocation(obj)
+int getX(loc)
+int getY(loc)
+
+=== FUNCTION: l1floortrigger.m / trigger callback(0x01) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  l1floortrigger.@callback(0x01).Q56T  [loc local]
+
+--- FUNCTION SOURCE: l1floortrigger.m ---
+trigger callback(0x01) {
+	loc Q56T = 0x1430, 0x0257, 0x00;
+	messageToRange(Q56T, 0x01, "WTreload", msg_args);
+	return(0x00);
+}
+
+--- FULL SCRIPT: l1floortrigger.m ---
+member list msg_args;
+
+trigger enterrange(0x00) {
+	loc Q56T;
+	if (getX(getLocation(this)) == 0x143B) {
+		if (getY(getLocation(this)) == 0x024C) {
+			Q56T = 0x1430, 0x0248, 0x00;
+			messageToRange(Q56T, 0x01, "PPdisarm", msg_args);
+		}
+		if (getY(getLocation(this)) == 0x0249) {
+			Q56T = 0x1435, 0x0257, 0x00;
+			messageToRange(Q56T, 0x0A, "FSdisarm", msg_args);
+		}
+	}
+	if (getX(getLocation(this)) == 0x1431) {
+		if (getY(getLocation(this)) == 0x0249) {
+			Q56T = 0x1430, 0x0257, 0x00;
+			messageToRange(Q56T, 0x01, "WTdisarm", msg_args);
+			messageToRange(getLocation(this), 0x02, "trapCheck", msg_args);
+		}
+		if (getY(getLocation(this)) == 0x024C) {
+			Q56T = 0x1435, 0x0250, 0x04;
+			messageToRange(Q56T, 0x02, "WSdisarm", msg_args);
+		}
+	}
+	return(0x00);
+}
+
+trigger leaverange(0x00) {
+	if (getX(getLocation(this)) == 0x143B) {
+		if (getY(getLocation(this)) == 0x0249) {
+			callback(this, 0x3C, 0x02);
+		}
+		if (getY(getLocation(this)) == 0x024C) {
+			callback(this, 0x3C, 0x04);
+		}
+	}
+	if (getX(getLocation(this)) == 0x1431) {
+		if (getY(getLocation(this)) == 0x0249) {
+			callback(this, 0x3C, 0x01);
+		}
+		if (getY(getLocation(this)) == 0x024C) {
+			callback(this, 0x3C, 0x03);
+		}
+	}
+	return(0x00);
+}
+
+trigger callback(0x01) {
+	loc Q56T = 0x1430, 0x0257, 0x00;
+	messageToRange(Q56T, 0x01, "WTreload", msg_args);
+	return(0x00);
+}
+
+trigger callback(0x02) {
+	loc Q56T = 0x1435, 0x0257, 0x00;
+	messageToRange(Q56T, 0x0A, "FSreload", msg_args);
+	return(0x00);
+}
+
+trigger callback(0x03) {
+	loc Q56T = 0x1435, 0x0250, 0x04;
+	messageToRange(Q56T, 0x02, "WSreload", msg_args);
+	return(0x00);
+}
+
+trigger callback(0x04) {
+	loc Q56T = 0x1430, 0x0248, 0x00;
+	messageToRange(Q56T, 0x01, "PPreload", msg_args);
+	return(0x00);
+}
+

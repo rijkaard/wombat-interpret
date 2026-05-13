@@ -1,0 +1,101 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+clearList(list)
+int teleport(obj, loc)
+int findGoodZ(loc, int, int, int, int)
+int isPlayer(obj)
+loc getLocation(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+str getName(obj)
+int getZ(loc)
+setZ(C, int)
+
+=== FUNCTION: findunderground.m / trigger use ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  findunderground.@use.Q4QI  [list local]
+  findunderground.@use.Q4FK  [obj local]
+  findunderground.@use.Q4FH  [loc local]
+  findunderground.@use.Q4FU  [int local]
+  findunderground.@use.Q5Z6  [loc local]
+  findunderground.@use.Q5NC  [int local]
+  findunderground.@use.Q4QU  [int local]
+
+--- FUNCTION SOURCE: findunderground.m ---
+trigger use {
+	list Q4QI;
+	clearList(Q4QI);
+	getMobsInRange(Q4QI, getLocation(this), 0x14);
+	for (int i = (numInList(Q4QI) - 0x01); i >= 0x00; i--) {
+		obj Q4FK = Q4QI[i];
+		if (!isPlayer(Q4FK)) {
+			loc Q4FH = getLocation(Q4FK);
+			int Q4FU = getZ(Q4FH);
+			loc Q5Z6 = Q4FH;
+			setZ(Q5Z6, Q4FU + 0x10);
+			int Q5NC = teleport(Q4QI[i], Q5Z6);
+			int Q4QU = findGoodZ(Q4FH, Q4FU, Q4FU, 0x10, 0x02);
+			Q5NC = teleport(Q4QI[i], Q4FH);
+			if ((Q4QU == (0x00 - 0x80)) || (Q4QU > Q4FU)) {
+				systemMessage(user, "FoundZ=" + Q4QU + " Currently at:" + Q4FU);
+				systemMessage(user, "'" + getName(Q4FK) + "' was not in a valid position");
+				Q5NC = teleport(user, Q4FH);
+				return(0x00);
+			}
+		}
+	}
+	systemMessage(user, "All mobiles were in valid positions (for flying creatures)");
+	return(0x01);
+}
+
+--- FULL SCRIPT: findunderground.m ---
+trigger use {
+	list Q4QI;
+	clearList(Q4QI);
+	getMobsInRange(Q4QI, getLocation(this), 0x14);
+	for (int i = (numInList(Q4QI) - 0x01); i >= 0x00; i--) {
+		obj Q4FK = Q4QI[i];
+		if (!isPlayer(Q4FK)) {
+			loc Q4FH = getLocation(Q4FK);
+			int Q4FU = getZ(Q4FH);
+			loc Q5Z6 = Q4FH;
+			setZ(Q5Z6, Q4FU + 0x10);
+			int Q5NC = teleport(Q4QI[i], Q5Z6);
+			int Q4QU = findGoodZ(Q4FH, Q4FU, Q4FU, 0x10, 0x02);
+			Q5NC = teleport(Q4QI[i], Q4FH);
+			if ((Q4QU == (0x00 - 0x80)) || (Q4QU > Q4FU)) {
+				systemMessage(user, "FoundZ=" + Q4QU + " Currently at:" + Q4FU);
+				systemMessage(user, "'" + getName(Q4FK) + "' was not in a valid position");
+				Q5NC = teleport(user, Q4FH);
+				return(0x00);
+			}
+		}
+	}
+	systemMessage(user, "All mobiles were in valid positions (for flying creatures)");
+	return(0x01);
+}
+

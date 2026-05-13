@@ -1,0 +1,10 @@
+{
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XW": "objs",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5Y1": "type_up",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XT": "type_down",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XY": "loc_switch_1",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5Y0": "loc_switch_2",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XZ": "loc_switch_3",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XV": "loc_switch_4",
+  "cov1_gas_trap_daemon.@message(\"flipped\").Q5XU": "loc_switch_5"
+}

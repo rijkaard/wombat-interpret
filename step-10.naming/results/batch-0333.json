@@ -1,0 +1,9 @@
+{
+  "firstaid.@targetobj.Q4F7": "healable_types",
+  "firstaid.@targetobj.Q4G6": "cur_hp",
+  "firstaid.@targetobj.Q56H": "max_hp",
+  "firstaid.@targetobj.Q48O": "obj_type",
+  "firstaid.@targetobj.Q4GN": "skill_diff",
+  "firstaid.@targetobj.Q5NL": "skill_result",
+  "firstaid.@targetobj.Q4VP": "heal_amt"
+}

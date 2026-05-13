@@ -1,0 +1,101 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int teleport(obj, loc)
+loc getLocation(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+
+=== FUNCTION: dec_teleport.m / trigger enterrange(0x01) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  dec_teleport.@enterrange(0x01).Q4WJ  [loc local]
+  dec_teleport.@enterrange(0x01).Q53G  [int local]
+  dec_teleport.@enterrange(0x01).Q53H  [int local]
+  dec_teleport.@enterrange(0x01).Q53I  [int local]
+  dec_teleport.@enterrange(0x01).Q648  [loc local]
+
+--- FUNCTION SOURCE: dec_teleport.m ---
+trigger enterrange(0x01) {
+	loc Q4WJ = getLocation(this);
+	int Q53G = getX(Q4WJ);
+	int Q53H = getY(Q4WJ);
+	int Q53I = getZ(Q4WJ);
+	loc Q648;
+	if ((Q53G == 0x1461) && (Q53H == 0x0249) && (Q53I == (0x00 - 0x0A))) {
+		Q648 = 0x14BA, 0x0216, 0x00;
+	}
+	if ((Q53G == 0x14B9) && (Q53H == 0x0213) && (Q53I == 0x0A)) {
+		Q648 = 0x1461, 0x0247, 0x00;
+	}
+	if ((Q53G == 0x14E4) && (Q53H == 0x0242) && (Q53I == (0x00 - 0x0A))) {
+		Q648 = 0x1415, 0x028A, 0x00;
+	}
+	if ((Q53G == 0x1413) && (Q53H == 0x028A) && (Q53I == 0x0A)) {
+		Q648 = 0x14DE, 0x0242, 0x00;
+	}
+	if ((Q53G == 0x1462) && (Q53H == 0x02F9) && (Q53I == (0x00 - 0x1E))) {
+		Q648 = 0x14BA, 0x028E, 0x00;
+	}
+	if ((Q53G == 0x14BA) && (Q53H == 0x028B) && (Q53I == 0x0A)) {
+		Q648 = 0x1463, 0x0242, (0x00 - 0x14);
+	}
+	if (!teleport(target, Q648)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: dec_teleport.m ---
+trigger enterrange(0x01) {
+	loc Q4WJ = getLocation(this);
+	int Q53G = getX(Q4WJ);
+	int Q53H = getY(Q4WJ);
+	int Q53I = getZ(Q4WJ);
+	loc Q648;
+	if ((Q53G == 0x1461) && (Q53H == 0x0249) && (Q53I == (0x00 - 0x0A))) {
+		Q648 = 0x14BA, 0x0216, 0x00;
+	}
+	if ((Q53G == 0x14B9) && (Q53H == 0x0213) && (Q53I == 0x0A)) {
+		Q648 = 0x1461, 0x0247, 0x00;
+	}
+	if ((Q53G == 0x14E4) && (Q53H == 0x0242) && (Q53I == (0x00 - 0x0A))) {
+		Q648 = 0x1415, 0x028A, 0x00;
+	}
+	if ((Q53G == 0x1413) && (Q53H == 0x028A) && (Q53I == 0x0A)) {
+		Q648 = 0x14DE, 0x0242, 0x00;
+	}
+	if ((Q53G == 0x1462) && (Q53H == 0x02F9) && (Q53I == (0x00 - 0x1E))) {
+		Q648 = 0x14BA, 0x028E, 0x00;
+	}
+	if ((Q53G == 0x14BA) && (Q53H == 0x028B) && (Q53I == 0x0A)) {
+		Q648 = 0x1463, 0x0242, (0x00 - 0x14);
+	}
+	if (!teleport(target, Q648)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+

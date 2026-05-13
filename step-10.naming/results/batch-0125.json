@@ -1,0 +1,11 @@
+{
+  "bughunt.@speech(\"*\").Q44J": "cmd",
+  "bughunt.@speech(\"*\").Q44K": "stat_arg",
+  "bughunt.@speech(\"*\").Q44L": "idx_arg",
+  "bughunt.@speech(\"*\").Q4XJ": "stat_id",
+  "bughunt.@speech(\"*\").Q4XK": "idx",
+  "bughunt.@speech(\"*\").Q499": "players",
+  "bughunt.@speech(\"*\").Q5NC": "ret",
+  "bughunt.@speech(\"*\").Q5AJ": "msg",
+  "bughunt.@speech(\"*\").Q5ND": "tele_ok"
+}

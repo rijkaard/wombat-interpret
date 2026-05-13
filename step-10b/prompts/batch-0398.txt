@@ -1,0 +1,59 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+prependToList(list, any)
+clearList(list)
+attachScript(obj, str)
+message(obj, str, list)
+setObjVar(obj, str, any)
+int teleport(obj, loc)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+int isValid(obj)
+obj createNoResObjectAt(int, loc)
+
+=== FUNCTION: globals.m / function send_delayed_message ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  globals.send_delayed_message.Q56R  [unknown param]
+  globals.send_delayed_message.Q4Q1  [int local]
+
+--- FUNCTION SOURCE: globals.m ---
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}

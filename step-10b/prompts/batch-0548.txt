@@ -1,0 +1,79 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+int random(int, int)
+int isShopkeeper(obj)
+bark(obj, str)
+
+=== FUNCTION: humfight.m / function speak_random_message ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  humfight.speak_random_message.Q4OL  [list param]
+
+--- FUNCTION SOURCE: humfight.m ---
+function void speak_random_message(list Q4OL) {
+	string x = message_list[random(0x00, numInList(message_list) - 0x01)];
+	bark(this, x);
+	return();
+}
+
+--- FULL SCRIPT: humfight.m ---
+function void speak_random_message(list Q4OL) {
+	string x = message_list[random(0x00, numInList(message_list) - 0x01)];
+	bark(this, x);
+	return();
+}
+
+trigger 0x64 death {
+	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+	if (isShopkeeper(this)) {
+		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+	}
+	speak_random_message(Q4GU);
+	return(0x01);
+}
+
+trigger 0x64 killedtarget {
+	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+	speak_random_message(Q58D);
+	return(0x01);
+}
+
+trigger 0x64 washit {
+	list Q58D;
+	if (damamt < 0x01) {
+		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+		speak_random_message(Q58D);
+		return(0x01);
+	}
+	if (damamt < 0x05) {
+		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+	} else {
+		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+	}
+	speak_random_message(Q58D);
+	return(0x01);
+}
+

@@ -1,0 +1,16 @@
+{
+  "dec_stairs.@enterrange(0x01).Q648": "dest",
+  "dec_stairs.@enterrange(0x01).Q59R": "this_loc",
+  "dec_stairs.@enterrange(0x01).Q52X": "step_1",
+  "dec_stairs.@enterrange(0x01).Q530": "step_2",
+  "dec_stairs.@enterrange(0x01).Q531": "step_3",
+  "dec_stairs.@enterrange(0x01).Q52Z": "step_4",
+  "dec_stairs.@enterrange(0x01).Q52Y": "step_5",
+  "dec_stairs.@enterrange(0x01).Q52V": "step_6",
+  "dec_stairs.@enterrange(0x01).Q64A": "exit_1",
+  "dec_stairs.@enterrange(0x01).Q64D": "exit_2",
+  "dec_stairs.@enterrange(0x01).Q64E": "exit_3",
+  "dec_stairs.@enterrange(0x01).Q64C": "exit_4",
+  "dec_stairs.@enterrange(0x01).Q64B": "exit_5",
+  "dec_stairs.@enterrange(0x01).Q649": "exit_6"
+}

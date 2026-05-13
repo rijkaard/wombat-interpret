@@ -1,0 +1,6 @@
+{
+  "guilded.@message(\"updateGuildInfo\").Q4ZH": "still_member",
+  "guilded.@message(\"updateGuildInfo\").Q43M": "new_name",
+  "guilded.@message(\"updateGuildInfo\").Q43L": "new_abbr",
+  "guilded.@message(\"updateGuildInfo\").Q43O": "new_title"
+}

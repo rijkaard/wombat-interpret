@@ -1,0 +1,7 @@
+{
+  "banker.@give.Q58D": "msg",
+  "banker.@give.Q5ZP": "amount_str",
+  "banker.@give.Q4QI": "result",
+  "banker.@give.Q45Y": "qty",
+  "banker.@give.Q47K": "prev_balance"
+}

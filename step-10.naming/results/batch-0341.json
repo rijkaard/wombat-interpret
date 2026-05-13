@@ -1,0 +1,5 @@
+{
+  "flame_statue.@leaverange(0x07).Q67G": "mobs_in_range",
+  "flame_statue.@leaverange(0x07).Q5DQ": "msg_args",
+  "flame_statue.@leaverange(0x07).Q5C0": "loc_below"
+}

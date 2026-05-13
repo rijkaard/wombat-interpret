@@ -1,0 +1,106 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int teleport(obj, loc)
+int dice(int, int)
+bark(obj, str)
+int getCurFatigue(obj)
+int getCurMana(obj)
+setCurFatigue(obj, int)
+setCurMana(obj, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+
+=== FUNCTION: leaverange.m / trigger leaverange(0x00) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  leaverange.@leaverange(0x00).Q64U  [int local]
+
+--- FUNCTION SOURCE: leaverange.m ---
+trigger leaverange(0x00) {
+	int Q64U = apply_trap_effect(0x01, target, 0x00, 0x00, 0x00);
+	return(0x00);
+}
+
+--- FULL SCRIPT: leaverange.m ---
+inherits trap_single;
+
+trigger leaverange(0x00) {
+	int Q64U = apply_trap_effect(0x01, target, 0x00, 0x00, 0x00);
+	return(0x00);
+}
+
+
+--- INHERITED: trap_single.m ---
+function int apply_trap_effect(int Q443, obj victim, int Q673, int Q674, int Q675) {
+	int damage;
+	obj victim_obj = victim;
+	string effect_message = effect_type;
+	bark(victim_obj, effect_message);
+	if ((effect_type == 0x01) || (effect_type == 0x02) || (effect_type == 0x03)) {
+		int dice_count = damage_dice_count;
+		int dice_sides = damage_dice_sides;
+		int damage_mult = damage_multiplier;
+		damage = damage_mult * (dice(dice_count, dice_sides));
+	}
+	if (effect_type == 0x01) {
+		loseHP(victim_obj, damage);
+		return(damage);
+	}
+	if (effect_type == 0x02) {
+		int remaining_mana = getCurMana(victim_obj) - damage;
+		if (remaining_mana < 0x00) {
+			setCurMana(victim_obj, 0x00);
+		} else {
+			loseMana(victim_obj, damage);
+		}
+		return(damage);
+	}
+	if (effect_type == 0x03) {
+		bark(victim_obj, "My move should be affected");
+		int remaining_fatigue = getCurFatigue(victim_obj) - damage;
+		if (remaining_fatigue < 0x00) {
+			setCurFatigue(victim_obj, 0x00);
+		} else {
+			loseFatigue(victim_obj, damage);
+		}
+		return(damage);
+	}
+	if (effect_type == 0x04) {
+		return(0x00);
+	}
+	if (effect_type == 0x05) {
+		int dest_x = damage_dice_count;
+		int dest_y = damage_dice_sides;
+		int dest_z = damage_multiplier;
+		loc dest_location = dest_x, dest_y, dest_z;
+		if (!teleport(victim_obj, dest_location)) {
+			return(0x00);
+		}
+		return(0x01);
+	}
+	return(0x00);
+}
+

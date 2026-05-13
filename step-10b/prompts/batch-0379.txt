@@ -1,0 +1,73 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+multimessage(obj, str, list)
+setObjVar(obj, str, any)
+deleteObject(obj)
+setHue(obj, int)
+sfx(loc, int, int)
+int isPlayer(obj)
+obj containedBy(obj)
+loc getLocation(obj)
+doDamageWithWeapon(obj, obj, obj, int)
+debugMessage(str)
+int applyWeaponTemplate(obj, int)
+
+=== FUNCTION: glasssword.m / trigger creation ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  glasssword.@creation.Q527  [int local]
+
+--- FUNCTION SOURCE: glasssword.m ---
+trigger creation {
+	setHue(this, 0x53);
+	int Q527 = applyWeaponTemplate(this, 0x3D);
+	setObjVar(this, "lookAtText", "a glass sword");
+	return(0x01);
+}
+
+--- FULL SCRIPT: glasssword.m ---
+trigger ishitting {
+	sfx(getLocation(this), 0x3F, 0x3F);
+	debugMessage("HIT");
+	doDamageWithWeapon(containedBy(this), victim, this, 0x2710);
+	deleteObject(this);
+	return(0x01);
+}
+
+trigger equip {
+	if (isPlayer(equippedon)) {
+		list args = 0x0A;
+		multimessage(equippedon, "usedme", args);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	setHue(this, 0x53);
+	int Q527 = applyWeaponTemplate(this, 0x3D);
+	setObjVar(this, "lookAtText", "a glass sword");
+	return(0x01);
+}
+

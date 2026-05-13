@@ -1,0 +1,2337 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+assignint(I, int)
+assignstr(S, str)
+assignust(Q, ustr)
+assignobj(O, obj)
+assignloc(C, loc)
+assignlist(list, list)
+append(list, any)
+appendToList(list, any)
+prepend(list, any)
+prependToList(list, any)
+insert(list, any, int)
+insertInList(list, any, int)
+int numinlist(list)
+int numInList(list)
+int isinlist(list, any)
+int isInList(list, any)
+setitem(list, any, int)
+setItem(list, any, int)
+setLocItem(list, loc, int)
+concatList(list, list)
+truncateList(list, int)
+removeitem(list, int)
+removeItem(list, int)
+removespecificitem(list, any)
+removeSpecificItem(list, any)
+clearlist(list)
+clearList(list)
+printList(list)
+int getListItemType(list, int)
+copylist(list, list)
+copyList(list, list)
+sortList(list, int)
+int isArrayInit(int)
+initArray(int, int, int, list)
+initArrayFromFile(int, int, int, str)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayUStrElem(int, int, int, ustr)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+ustr getArrayUStrElem(int, int, int)
+int getArrayWidth(int)
+int getArrayHeight(int)
+assignintstr(I, str)
+assignstrint(S, int)
+assignustint(Q, int)
+assignlocint(C, int, int, int)
+int objtoint(obj)
+split(list, str)
+int wordWrap(list, str, int)
+int textSubstitute(S, str, str, str)
+splitCommaDelimitedString(list, str)
+concat(str, str)
+barkstr(str)
+barkint(int)
+int strtoi(str)
+int strlen(str)
+toUpper(S, int, int)
+removePrefix(S, str)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetloc(obj, obj)
+targetLoc(obj, obj)
+supertargetobj(obj, obj, int)
+superTargetObj(obj, obj, int)
+supertargetloc(obj, obj, int, int)
+superTargetLoc(obj, obj, int, int)
+targetlocmulti(obj, obj, int, int, int, int)
+targetLocMulti(obj, obj, int, int, int, int)
+targetLocObjList(obj, obj, int, int, int, list)
+addfrag(obj, str)
+addFrag(obj, str)
+addfragment(obj, str)
+addFragment(obj, str)
+removefragment(obj, str)
+removeFragment(obj, str)
+int hasscript(obj, str)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachscript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+getcontents(list, obj)
+getContents(list, obj)
+getequipment(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+removeCallbackAdvanced(obj, int, int)
+int hasCallback(obj, int)
+int hasCallbackAdvanced(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+selectHue(obj, obj, int, int)
+message(obj, str, list)
+int messageret(obj, obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+multiMessageToRange(loc, int, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+loc getobjvar_loc(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+copyAllObjVars(obj, obj)
+int addToObjVarListSet(obj, str, any)
+int isInObjVarListSet(obj, str, any)
+changeLoc(C, int, int, int)
+obj NULL()
+setDefaultReturn(int)
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+callGuards(obj, loc, int)
+seance(obj, int)
+setLastValidTerrainLoc(obj, loc)
+int teleport(obj, loc)
+int teleportNoFall(obj, loc)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int putObjBank(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int withdrawAndDestroy(obj, int)
+openBank(obj)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+int dropObj(obj, loc)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+int findGoodSpotNear(C, int, int, int)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+int walk(obj, int)
+int run(obj, int)
+setType(obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+setDefaultTextHue(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+sfxTo(obj, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isFacingPlace(obj, loc)
+int isFacingPerson(obj, obj)
+int facingEachOther(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int sameSex(obj, obj)
+int isHumanBodyType(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isMoveable(obj, obj)
+int isFreelyUsable(obj, obj)
+int isFreelyViewable(obj, obj)
+int isOnline(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+int isNoDrawType(int)
+bark(obj, str)
+ebark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int isInCamp(obj)
+int getWeight(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+loc whereIs(obj)
+loc getMasterObjLoc(int)
+int numInContainer(obj)
+int isRidable(obj)
+int isRiding(obj)
+int isVirtueGuard(obj)
+int isOrderGuard(obj)
+int isChaosGuard(obj)
+int isUsingVirtueShield(obj)
+int unRide(obj)
+int getAC(obj)
+int getMovementType(obj)
+setMovementType(obj, int)
+int getGeneric(obj, int)
+int getMoney(obj)
+gainFame(obj, int)
+loseFame(obj, int)
+int NotorietyCompare(obj, obj)
+int notorietyCompare(obj, obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getNotorietyLevelByNot(int)
+setNotoriety(obj, int)
+int getFame(obj)
+int getAdjFame(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+setFame(obj, int)
+int getKarma(obj)
+int getAdjKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+setKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getCurFatigue(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+int getMaxMana(obj)
+int getCanCarry(obj)
+int getSkillTotal(obj)
+int getCappedSkillTotal(obj)
+int getNaturalAC(obj)
+int getHPLevel(obj)
+int getFatigueLevel(obj)
+int getManaLevel(obj)
+setCurHP(obj, int)
+setMaxHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+setCurMana(obj, int)
+setMaxMana(obj, int)
+setNaturalAC(obj, int)
+addHP(obj, int)
+addMana(obj, int)
+addFatigue(obj, int)
+doDamageWithWeapon(obj, obj, obj, int)
+doDamage(obj, obj, int)
+doDamageFight(obj, obj, int, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+loseMana(obj, int)
+loseFatigue(obj, int)
+restoreMobile(obj)
+restoreFatigue(obj)
+restoreHP(obj)
+restoreMana(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int hasObjEquipped(obj, obj)
+int hasObjTypeEquipped(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+obj getWeapon(obj)
+int isArmed(obj)
+int getFreeHandSlot(obj)
+int getYear()
+int getMonth()
+int getWeek()
+int getDay()
+int getHour()
+int getMinute()
+int getSeconds()
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getStat(obj, int)
+int getRealStat(obj, int)
+int getStatAttributeMax(obj, int)
+int setStatAttributeMax(obj, int, int)
+int modifyStat(obj, int, int)
+int modifyRealStat(obj, int, int)
+int setRealStat(obj, int, int)
+int getStatMod(obj, int)
+int setStatMod(obj, int, int)
+int getSkillMod(obj, int)
+int setSkillMod(obj, int, int)
+addSatiety(obj, int)
+int testSkill(obj, int)
+int skillTest(obj, int)
+int testSkillReal(obj, int)
+int skillTestReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelRealStat(obj, int)
+int getSkillLevelNoStat(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+int modifySkillMod(obj, int, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int getSkillNumber(str)
+str getSkillName(int)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+handleWatchingSkill(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+obj transferGenericToWorld(loc, obj, int, int)
+destroyGeneric(obj, int, int)
+obj takeMoney(obj, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getMobsInRange(list, loc, int)
+getMobsInRangeOld(list, loc, int)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int getNumAllObjectsInRangeWithFlags(loc, int, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+getObjectsInRangeOfType(list, loc, int, int)
+getObjectsInSpecRange(list, loc, int, int)
+obj getFirstObjectOfType(loc, int)
+obj getNextObjectOfType(loc, int, obj)
+getPlayersInRange(list, loc, int)
+getNPCsInRange(list, loc, int)
+getNPCsInRangeOld(list, loc, int)
+int getTileAt(loc)
+int isInMap(loc)
+int isInWorld(loc)
+int getTileHeight(int)
+getMobsAt(list, loc)
+getPlayersAt(list, loc)
+getNPCsAt(list, loc)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getQuantity(obj)
+int getMiscData(obj)
+int getQuality(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+logOut(obj)
+safeLogOut(obj)
+safeLogout(obj)
+setHidden(obj, int)
+int isHidden(obj)
+openGump(obj, int)
+closeGump(obj, int)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doMissile_Mob2Loc(obj, loc, int, int, int, int)
+doMissile_Mob2Mob(obj, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+doLightning(obj)
+beginSequence()
+endSequence(int)
+int waitState(obj)
+setWaitState(obj, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+setPoisoned(obj, int)
+setCursed(obj, int)
+str getName(obj)
+str getRealName(obj)
+setRealName(obj, str)
+setRealNameFromTemplate(obj, int)
+str getTitledName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int getElevationAt(int, int)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getTemplate(obj)
+int getDefaultAlignment(int)
+setAlignment(obj, int)
+becomeTemplate(obj, int)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+int hasHome(obj)
+loc getHome(obj)
+setHome(obj, loc)
+loc getCreationLoc(obj)
+getStaticObjectsAt(list, loc)
+getStaticObjectsAtXY(list, loc)
+getStaticObjectsAtXYZ(list, loc)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+debugMessage(str)
+replyTo(obj, obj, str)
+replyToMobAbout(obj, obj, obj, str)
+returnObject(obj)
+int containsObj(obj, obj)
+obj containsObjType(obj, int)
+int mobileContainsObj(obj, obj)
+getObjectsOfTypeIn(list, obj, int)
+obj mobileContainsObjType(obj, int)
+getContainersOnMobile(list, obj)
+useItem(obj, obj)
+doLookAt(obj, obj)
+str getArticle(int)
+str objToStr(obj)
+scoreToSpace(str)
+scriptTrig(obj, int, obj)
+processTriggerCmds(obj, str)
+deleteIfValid(obj, int)
+deleteIfValidNoFall(obj, int)
+createPlaceHolder(obj)
+int changeRange(obj, int, int, int)
+int findClosestArea(S, C, str, loc, int)
+int isInArea(str, loc, int)
+setLooksLikeTemplate(obj, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+runAway(obj, obj)
+int getHungerLevel(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+loiter(obj, int)
+goLoiter(obj, loc, int)
+int getDesireLevel(obj)
+setLoiterMode(obj, int)
+int getLightVal(obj)
+int getLightTime(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int getResourceTypeIdByName(I, str)
+int hasResource(obj, int)
+int hasObj(obj, obj)
+int hasObjType(obj, int)
+int hasObjTypeInBank(obj, int)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+criminalActAdvanced(obj, obj, int, int, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int canBeFreelyAggressedBy(obj, obj)
+refreshAggression(obj)
+receiveAggressionFrom(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+updateHint(int, obj, int, str, str, loc, obj, str, int)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getSmallestArea(S, loc)
+int isInRegionWithPrefix(S, loc)
+int getTrammelPhase()
+int getFeluccaPhase()
+str getMoonPhaseStr(int)
+int getMoonGateDest(int)
+int canWield(obj, obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+int getMaxArmorClass(obj)
+int getCurArmorClass(obj)
+int getAmmoType(obj)
+int getBow(obj)
+int setMaxArmorClass(obj, int)
+int getWeaponRange(obj)
+int getWeaponMinRange(obj)
+int getWeaponHandedness(obj)
+str getWeaponName(obj)
+int getAverageDamage(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponMinStr(obj)
+int getWeaponSpeed(obj)
+int getWeaponHitSfx(obj)
+int getWeaponMissSfx(obj)
+int applyWeaponTemplate(obj, int)
+makeDice(S, str, int, int, str, int)
+splitDice(str, S, I, I, S, I)
+attack(obj, obj)
+peace(obj)
+stopAttack(obj)
+stopFight(obj, obj)
+getTargets(list, obj)
+getVisableTargets(list, obj)
+obj getFirstVisableTarget(obj)
+obj getFirstVisableTargetInRange(obj, int)
+getAttackers(list, obj)
+getAttackersNearby(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+obj getFirstTarget(obj)
+obj makeMultiInst(loc, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMulti(obj, loc)
+int moveMultiCheck(obj, loc, int)
+int recycleMulti(obj, int)
+int recycleMultiCheck(obj, int, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+int isMultiComp(obj)
+int isMultiSlave(obj)
+obj getMultiSlaveId(obj)
+loc getMultiComponentOffset(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+int areSpellsOkay(loc)
+int isInCityRegion(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+resetMultiCarriedDecay(obj)
+int multiCanExistAt(loc, int, int)
+int canMultiExistAt(obj, loc, int)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiAt(loc)
+obj isAnyMultiBelow(loc)
+int getNumInMultiType(int)
+multiCompSetSendSlave(obj, int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+getObjectsOnMulti(list, obj)
+sendPlayerZmoveStuff(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+int getHomeDecayRate()
+int getNonHomeDecayRate()
+int getDefaultDieDecay()
+int getDecayInterval()
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+int getPulseNum()
+setDecayTest(int)
+obj getClosestMobile(loc, int)
+obj getClosestPlayer(loc, int)
+obj getClosestOnlinePlayer(loc, int)
+obj getClosestMobileOrOnlinePlayer(loc, int)
+obj getClosestVisibleOnlinePlayer(loc, int)
+setMapProperties(obj, int, int, int, int, int, int, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+int copybook(obj, obj)
+int setNPCState(obj, int)
+int getNPCState(obj)
+int goSleep(obj, int, int)
+transferAllResources(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+returnAllResourcesToBank(obj)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+obj requestCreateNPCAt(int, loc, int)
+int defineResource(obj, str, int, int, int)
+obj getChunkEgg(loc)
+addGlobalQuantity(obj, int)
+int requestAddQuantity(obj, int)
+addConsumer(C, str, int, int)
+int whoIsLargestConsumer(loc, int)
+int resourceTypeToId(str)
+int isGeneric(obj)
+int canBeGeneric(obj)
+destroyOne(obj)
+str getROBookTitle(int)
+int getBookPages(obj)
+removeLeadingWords(S, int)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int getTimeSecs()
+int objectsNearby(list, C, int, int)
+intRet(int)
+textEntry(obj, obj, int, int, str)
+stringQuery(obj, obj, int, str, int, int, int, str)
+webBrowse(obj, str)
+makeBeelineFailPathfind(obj, int)
+overloadWeight(obj, int)
+recalcWeight(obj)
+fixBank(obj)
+setStatus(obj, int, int)
+int getStatus(obj, int)
+int isHair(obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int getPlayerBugStat(list, int)
+int doNPCHeartBeat(obj)
+int doNPCHandleStates(obj)
+int isManifesting(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int removePlayerFromGame(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+obj doTakeMoney(obj, int, int)
+doSCommand(obj, str)
+int resurrect(obj, int)
+destroyContents(obj)
+int canHold(obj, obj)
+transferPlayer(obj, obj, str)
+checkTransferAccount(obj, obj)
+int getGMCallStatus()
+setGMCallStatus(int)
+int getEncumbrance(obj)
+getCurrentTimeStr(str)
+setROBookNum(obj, int)
+int getPlayAge(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isObscene(str)
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int getCombatMode(obj)
+int isInvulnerable(obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+openGenericGump(obj, obj, int, int, int, list, list)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+createStaticHued(loc, int, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+int abs(int)
+int isGoldAccount(obj)
+int strContains(str, str)
+
+=== FUNCTION: build.m / function run_terrain_scan ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  build.run_terrain_scan.Q65M  [int param]
+
+--- FUNCTION SOURCE: build.m ---
+function void run_terrain_scan(int Q65M) {
+	int start_x = getX(Q5VR);
+	int start_y = getY(Q5VR);
+	int end_x = getX(Q4NU);
+	int end_y = getY(Q4NU);
+	loc place;
+	int y;
+	int x;
+	int elev;
+	int c = 0x00;
+	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+	updatesOff();
+	for (y = start_y; y < (end_y + 0x01); y++) {
+		for (x = start_x; x < (end_x + 0x01); x++) {
+			place = x, y, 0x00;
+			elev = getElevation(place);
+			place = x, y, elev;
+			if (!is_location_excluded_from_scan(place)) {
+				switch(mode) {
+				case 0x01
+					set_random_tile(place);
+					break;
+				case 0x02
+					randomize_location_elevation(place);
+					break;
+				case 0x03
+					apply_mountain_transition(place);
+					break;
+				case 0x04
+					spawn_terrain_flora(place);
+					break;
+				case 0x05
+					shade_mountain_tile(place);
+					break;
+				case 0x06
+					apply_water_embankment(place);
+					break;
+				case 0x07
+					break;
+				case 0x08
+					apply_terrain_raise(place);
+					break;
+				case 0x09
+					apply_terrain_lower(place);
+					break;
+				default
+					break;
+				}
+			}
+		}
+	}
+	if (mode == 0x06) {
+		copyList(Q5ZF, Q5RJ);
+	}
+	systemMessage(gm, "Terrain scan complete.");
+	updatesOn();
+	return();
+}
+
+--- FULL SCRIPT: build.m ---
+inherits tilesets;
+
+forward int is_location_excluded_from_scan(loc );
+
+forward int is_valid_world_location(loc );
+
+forward void apply_mountain_transition(loc );
+
+forward void spawn_terrain_flora(loc );
+
+forward void randomize_location_elevation(loc );
+
+forward void set_random_tile(loc );
+
+forward void shade_mountain_tile(loc );
+
+forward void apply_water_embankment(loc );
+
+forward void run_terrain_scan(int );
+
+forward void restore_terrain_from_undo_history(int , loc );
+
+forward void apply_terrain_raise(loc );
+
+forward void apply_terrain_lower(loc );
+
+forward void show_building_tools_menu(obj );
+
+forward void request_elevation_filter_minimum();
+
+forward void show_terrain_type_selector();
+
+forward void request_terrain_scan_area();
+
+forward void show_transition_type_menu();
+
+forward void run_shade_mountains();
+
+forward void show_embankment_type_selector();
+
+forward void show_terrain_type_menu();
+
+forward void prompt_elevation_and_randomization();
+
+forward void show_random_tile_type_selector();
+
+forward void run_undo_terrain();
+
+forward void prompt_terrain_raise_amount();
+
+forward void prompt_terrain_lower_amount();
+
+trigger creation {
+
+member obj gm;
+
+member int Q542;
+
+member int Q4W0;
+
+member loc Q5VR;
+
+member loc Q4NU;
+
+member list Q5ZF;
+
+member int Q5W4;
+
+member list Q5ZG;
+
+member list Q64K;
+
+member int Q4NL;
+
+member int Q4NK;
+
+member list Q65Y;
+
+member list Q5RF;
+
+member list Q5RJ;
+	Q542 = 0x00 - 0x7F;
+	Q4W0 = 0x7F;
+	Q5VR = 0x00, 0x00, 0x00;
+	Q4NU = 0x00, 0x00, 0x00;
+	Q5ZF = "None";
+	Q64K = "None";
+	return(0x01);
+}
+
+function int is_location_excluded_from_scan(loc Q5H7) {
+	int elevation_value = getZ(location_to_check);
+	if (elevation_value < Q542) {
+		return(0x01);
+	}
+	if (elevation_value > Q4W0) {
+		return(0x01);
+	}
+	if (numInList(Q5ZF) < 0x02) {
+		return(0x00);
+	}
+	int t = getTile(location_to_check);
+	if (!isInList(Q5ZF, t)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int is_valid_world_location(loc place) {
+	int x = getX(place);
+	int y = getY(place);
+	int elevation_value = getZ(place);
+	if (x < 0x00) {
+		return(0x00);
+	}
+	if (x > 0x0BB8) {
+		return(0x00);
+	}
+	if (y < 0x00) {
+		return(0x00);
+	}
+	if (y > 0x0BB8) {
+		return(0x00);
+	}
+	if (elevation_value > 0x7F) {
+		return(0x00);
+	}
+	if (elevation_value < (0x00 - 0x7F)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int is_mountain_tile(int t) {
+	return(isInList(Q5RF, t));
+}
+
+function int is_water_tile(int t) {
+	return(isInList(Q5RJ, t));
+}
+
+function void apply_mountain_transition(loc place) {
+	int upper_left_tile;
+	int upper_tile;
+	int upper_right_tile;
+	int left;
+	int right;
+	int lower_left_tile;
+	int lower;
+	int lower_right_tile;
+	int current_tile = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc sample_loc = place;
+	int c = 0x00;
+	int transition_index = getTile(place);
+	setX(sample_loc, x - 0x01);
+	left = getTile(sample_loc);
+	setY(sample_loc, y - 0x01);
+	upper_left_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	upper_tile = getTile(sample_loc);
+	setX(sample_loc, x + 0x01);
+	upper_right_tile = getTile(sample_loc);
+	setY(sample_loc, y);
+	right = getTile(sample_loc);
+	setY(sample_loc, y + 0x01);
+	lower_right_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	lower = getTile(sample_loc);
+	setX(sample_loc, x - 0x01);
+	lower_left_tile = getTile(sample_loc);
+	if (is_mountain_tile(current_tile)) {
+		return();
+	}
+	if ((is_mountain_tile(upper_left_tile)) && (!is_mountain_tile(left)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x07;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(upper_right_tile)) && (!is_mountain_tile(right)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x08;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower_right_tile)) && (!is_mountain_tile(right)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x09;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower_left_tile)) && (!is_mountain_tile(left)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x0A;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (!is_mountain_tile(right))) {
+		transition_index = 0x03;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (!is_mountain_tile(left))) {
+		transition_index = 0x06;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(upper_tile)) && (!is_mountain_tile(lower))) {
+		transition_index = 0x04;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(lower)) && (!is_mountain_tile(upper_tile))) {
+		transition_index = 0x05;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (is_mountain_tile(upper_tile))) {
+		transition_index = 0x0D;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(left)) && (is_mountain_tile(lower))) {
+		transition_index = 0x0C;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (is_mountain_tile(upper_tile))) {
+		transition_index = 0x0E;
+		c = 0x01;
+	}
+	if ((is_mountain_tile(right)) && (is_mountain_tile(lower))) {
+		transition_index = 0x0B;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[transition_index]);
+	}
+	return();
+}
+
+function void spawn_terrain_flora(loc place) {
+	list s;
+	string e;
+	string coord_string;
+	coord_string = "" + getX(place) + " " + getY(place) + " " + getZ(place);
+	int x;
+	if (random(0x00, 0x05) > 0x03) {
+		switch(Q5W4) {
+		case 0x00
+			s = "newtree", "underbrush", "newlog", "newrock";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, coord_string);
+			break;
+		case 0x01
+			if (random(0x00, 0x03)) {
+				break;
+			}
+			s = 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D, 0x0D2E, 0x0D32, 0x0D32, 0x0D32, 0x0C95, 0x0C96, 0x0D31, 0x0D30, 0x0D35, 0x0D37;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			if (random(0x00, 0x01)) {
+				if (x == 0x0D28) {
+					createStatic(place, 0x0D29);
+				}
+				if (x == 0x0D2A) {
+					createStatic(place, 0x0D2B);
+				}
+				if (x == 0x0D2C) {
+					createStatic(place, 0x0D2D);
+				}
+				if (x == 0x0D2E) {
+					createStatic(place, 0x0D2F);
+				}
+				if (x == 0x0D35) {
+					createStatic(place, 0x0D36);
+				}
+			}
+			break;
+		case 0x02
+			s = "newjtree", "newjbrush", "newjbrush", "newjbrush", "newjlog", "newrock", "newjshroom";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, coord_string);
+			break;
+		case 0x03
+			if (random(0x00, 0x0A)) {
+				break;
+			}
+			s = 0x0CAF, 0x0CB0, 0x0CB5, 0x0CB6, 0x0C85, 0x0D29, 0x0D2B, 0x0D2D, 0x0D2F, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D14, 0x0D13, 0x0D12, 0x1773, 0x1774, 0x177B, 0x177C, 0x1777, 0x1778, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x04
+			escript(gm, "newtree", coord_string);
+			break;
+		case 0x05
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CC4, 0x0C94, 0x0C93, 0x0C98, 0x0C97, 0x0CA7;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x06
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0D05, 0x324E, 0x3250, 0x324D, 0x324C, 0x0CF8, 0x0CFB, 0x0CFE, 0x0D01;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			loc adjacent_tile_location;
+			if (x == 0x324E) {
+				adjacent_tile_location = place;
+				setY(place, (getY(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			if (x == 0x3250) {
+				adjacent_tile_location = place;
+				setX(place, (getX(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			break;
+		case 0x07
+			s = 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8;
+			if (random(0x00, 0x07)) {
+				x = s[random(0x00, numInList(s) - 0x01)];
+				createStatic(place, x);
+				if (x == 0x0CD6) {
+					createStatic(place, 0x0CD7);
+				}
+				if (x == 0x0CD8) {
+					createStatic(place, 0x0CD9);
+				}
+			} else {
+				escript(gm, "newrock", coord_string);
+			}
+			break;
+		case 0x08
+			escript(gm, "underbrush", coord_string);
+			break;
+		case 0x09
+			escript(gm, "newrock", coord_string);
+			break;
+		case 0x0A
+			escript(gm, "newshroom", coord_string);
+			break;
+		default
+			break;
+		}
+	}
+	return();
+}
+
+function void randomize_location_elevation(loc place) {
+	setElevation(place, Q4NL + (random((0x00 - Q4NK), Q4NK)));
+	return();
+}
+
+function void apply_terrain_raise(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation + Q4NL;
+	setElevation(place, current_elevation);
+	return();
+}
+
+function void apply_terrain_lower(loc place) {
+	int current_elevation = getZ(place);
+	current_elevation = current_elevation - Q4NL;
+	setElevation(place, current_elevation);
+	return();
+}
+
+function void set_random_tile(loc place) {
+	setTile(place, Q5ZG[random(0x01, numInList(Q5ZG) - 0x01)]);
+	return();
+}
+
+function int is_terrain_flat_at_location(loc place) {
+	int center_elevation;
+	int south_elevation;
+	int east_elevation;
+	int southeast_elevation;
+	center_elevation = getElevation(place);
+	loc south_location = getX(place), getY(place) + 0x01, 0x00;
+	south_elevation = getElevation(south_location);
+	loc east_location = getX(place) + 0x01, getY(place), 0x00;
+	east_elevation = getElevation(east_location);
+	loc southeast_location = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	southeast_elevation = getElevation(southeast_location);
+	if (center_elevation != southeast_elevation) {
+		return(0x00);
+	}
+	if (center_elevation != east_elevation) {
+		return(0x00);
+	}
+	if (center_elevation != south_elevation) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void shade_mountain_tile(loc place) {
+	int center_elev;
+	int south_elev;
+	int east_elev;
+	int southeast_elev;
+	list t;
+	t = 0x022C, 0x022D, 0x022E, 0x022F;
+	center_elev = getElevation(place);
+	loc south_loc = getX(place), getY(place) + 0x01, 0x00;
+	south_elev = getElevation(south_loc);
+	loc east_loc = getX(place) + 0x01, getY(place), 0x00;
+	east_elev = getElevation(east_loc);
+	loc southeast_loc = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	southeast_elev = getElevation(southeast_loc);
+	if (is_terrain_flat_at_location(place)) {
+		t = 0x0230;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((center_elev > south_elev) && (southeast_elev == south_elev) && (center_elev > east_elev)) {
+		t = 0x0229;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((south_elev > center_elev) && (south_elev > southeast_elev) && (east_elev > center_elev) && (east_elev > southeast_elev)) {
+		t = 0x0227;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (south_elev > east_elev) {
+		t = 0x022B, 0x021F, 0x0220, 0x0221, 0x0222, 0x0223, 0x0224, 0x0225, 0x0226;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (getTile(place) != 0x022B) {
+		if (getTile(east_loc) == 0x022B) {
+			t = 0x0220;
+			setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+			return();
+		}
+	}
+	setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+	return();
+}
+
+function void apply_water_embankment(loc place) {
+	int upper_left_tile;
+	int upper_tile;
+	int upper_right_tile;
+	int left;
+	int right;
+	int lower_left_tile;
+	int lower;
+	int lower_right_tile;
+	int current_tile = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc sample_loc = place;
+	int c = 0x00;
+	loc elev_source_loc = place;
+	int transition_index = getTile(place);
+	setX(sample_loc, x - 0x01);
+	left = getTile(sample_loc);
+	setY(sample_loc, y - 0x01);
+	upper_left_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	upper_tile = getTile(sample_loc);
+	setX(sample_loc, x + 0x01);
+	upper_right_tile = getTile(sample_loc);
+	setY(sample_loc, y);
+	right = getTile(sample_loc);
+	setY(sample_loc, y + 0x01);
+	lower_right_tile = getTile(sample_loc);
+	setX(sample_loc, x);
+	lower = getTile(sample_loc);
+	setX(sample_loc, x - 0x01);
+	lower_left_tile = getTile(sample_loc);
+	if (is_water_tile(current_tile)) {
+		return();
+	}
+	if ((is_water_tile(upper_left_tile)) && (!is_water_tile(left)) && (!is_water_tile(upper_tile))) {
+		transition_index = 0x0D;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(upper_right_tile)) && (!is_water_tile(right)) && (!is_water_tile(upper_tile))) {
+		transition_index = 0x0E;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((is_water_tile(lower_right_tile)) && (!is_water_tile(right)) && (!is_water_tile(lower))) {
+		transition_index = 0x0F;
+		c = 0x01;
+	}
+	if ((is_water_tile(lower_left_tile)) && (!is_water_tile(left)) && (!is_water_tile(lower))) {
+		transition_index = 0x10;
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (!is_water_tile(right))) {
+		transition_index = random(0x01, 0x03);
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place), getZ(place);
+	}
+	if ((is_water_tile(right)) && (!is_water_tile(left))) {
+		transition_index = random(0x07, 0x09);
+		c = 0x01;
+	}
+	if ((is_water_tile(upper_tile)) && (!is_water_tile(lower))) {
+		transition_index = random(0x04, 0x06);
+		c = 0x01;
+		elev_source_loc = getX(place), getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(lower)) && (!is_water_tile(upper_tile))) {
+		transition_index = random(0x0A, 0x0C);
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (is_water_tile(upper_tile))) {
+		transition_index = 0x0D + 0x06;
+		c = 0x01;
+	}
+	if ((is_water_tile(left)) && (is_water_tile(lower))) {
+		transition_index = 0x0C + 0x06;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((is_water_tile(right)) && (is_water_tile(upper_tile))) {
+		transition_index = 0x0E + 0x06;
+		c = 0x01;
+		elev_source_loc = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((is_water_tile(right)) && (is_water_tile(lower))) {
+		transition_index = 0x0B + 0x06;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[transition_index]);
+	}
+	setElevation(place, getElevation(elev_source_loc));
+	return();
+}
+
+function void restore_terrain_from_undo_history(int c, loc place) {
+	return();
+	int elevation_value = Q65Y[c];
+	int t = Q65Y[c + 0x01];
+	setElevation(place, elevation_value);
+	setTile(place, t);
+	return();
+}
+
+function void run_terrain_scan(int Q65M) {
+	int start_x = getX(Q5VR);
+	int start_y = getY(Q5VR);
+	int end_x = getX(Q4NU);
+	int end_y = getY(Q4NU);
+	loc place;
+	int y;
+	int x;
+	int elev;
+	int c = 0x00;
+	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+	updatesOff();
+	for (y = start_y; y < (end_y + 0x01); y++) {
+		for (x = start_x; x < (end_x + 0x01); x++) {
+			place = x, y, 0x00;
+			elev = getElevation(place);
+			place = x, y, elev;
+			if (!is_location_excluded_from_scan(place)) {
+				switch(mode) {
+				case 0x01
+					set_random_tile(place);
+					break;
+				case 0x02
+					randomize_location_elevation(place);
+					break;
+				case 0x03
+					apply_mountain_transition(place);
+					break;
+				case 0x04
+					spawn_terrain_flora(place);
+					break;
+				case 0x05
+					shade_mountain_tile(place);
+					break;
+				case 0x06
+					apply_water_embankment(place);
+					break;
+				case 0x07
+					break;
+				case 0x08
+					apply_terrain_raise(place);
+					break;
+				case 0x09
+					apply_terrain_lower(place);
+					break;
+				default
+					break;
+				}
+			}
+		}
+	}
+	if (mode == 0x06) {
+		copyList(Q5ZF, Q5RJ);
+	}
+	systemMessage(gm, "Terrain scan complete.");
+	updatesOn();
+	return();
+}
+
+trigger use {
+	if (!isEditing(user)) {
+		return(0x01);
+	}
+	show_building_tools_menu(user);
+	return(0x00);
+}
+
+function void show_building_tools_menu(obj user) {
+	list options;
+	gm = user;
+	string x = Q5ZF[0x00];
+	appendToList(options, 0x00);
+	appendToList(options, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
+	appendToList(options, 0x01);
+	appendToList(options, "Set the terrain tile filter. Currently set to " + x + ".");
+	appendToList(options, 0x02);
+	appendToList(options, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
+	appendToList(options, 0x03);
+	appendToList(options, "Transition terrain.");
+	appendToList(options, 0x04);
+	appendToList(options, "Shade mountains (Defaults to mountain tiles unless overridden by the terrain tile filter).");
+	appendToList(options, 0x05);
+	appendToList(options, "Auto-embankments.");
+	appendToList(options, 0x06);
+	appendToList(options, "Place static items.");
+	appendToList(options, 0x07);
+	appendToList(options, "Change elevations.");
+	appendToList(options, 0x08);
+	appendToList(options, "Terrain fill.");
+	appendToList(options, 0x09);
+	appendToList(options, "Raise terrain.");
+	appendToList(options, 0x0A);
+	appendToList(options, "Lower terrain.");
+	if (numInList(Q65Y) > 0x00) {
+		appendToList(options, 0x0B);
+		appendToList(options, "Undo last operation.");
+	}
+	selectType(gm, this, 0x00, "Building tools menu.", options);
+	return();
+}
+
+trigger typeselected(0x00) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	switch(objtype) {
+	case 0x00
+		request_elevation_filter_minimum();
+		break;
+	case 0x01
+		show_terrain_type_selector();
+		break;
+	case 0x02
+		request_terrain_scan_area();
+		break;
+	case 0x03
+		show_transition_type_menu();
+		break;
+	case 0x04
+		run_shade_mountains();
+		break;
+	case 0x05
+		show_embankment_type_selector();
+		break;
+	case 0x06
+		show_terrain_type_menu();
+		break;
+	case 0x07
+		prompt_elevation_and_randomization();
+		break;
+	case 0x08
+		show_random_tile_type_selector();
+		break;
+	case 0x09
+		prompt_terrain_raise_amount();
+		break;
+	case 0x0A
+		prompt_terrain_lower_amount();
+		break;
+	case 0x0B
+		run_undo_terrain();
+		break;
+	default
+		break;
+	}
+	return(0x00);
+}
+
+function void prompt_terrain_raise_amount() {
+	systemMessage(gm, "Enter the amount by which to move terrain up.");
+	textEntry(this, gm, 0x04, 0x00, "");
+	return();
+}
+
+trigger textentry(0x04) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	run_terrain_scan(0x08);
+	return(0x01);
+}
+
+function void prompt_terrain_lower_amount() {
+	systemMessage(gm, "Enter the amount by which to move terrain lower.");
+	textEntry(this, gm, 0x05, 0x00, "");
+	return();
+}
+
+trigger textentry(0x05) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	run_terrain_scan(0x09);
+	return(0x01);
+}
+
+function void request_elevation_filter_minimum() {
+	systemMessage(gm, "Enter the low end of the elevation filter:");
+	textEntry(this, gm, 0x00, 0x00, "");
+	return();
+}
+
+trigger textentry(0x00) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q542 = text;
+	systemMessage(gm, "Enter the high end of the elevation filter:");
+	textEntry(this, gm, 0x01, 0x00, "");
+	return(0x00);
+}
+
+trigger textentry(0x01) {
+	if (button == 0x00) {
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q4W0 = text;
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_terrain_type_selector() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(options, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x01, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x01) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of terrain type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		Q5ZF = "None";
+	} else {
+		copyList(Q5ZF, Q45U[objtype]);
+	}
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void request_terrain_scan_area() {
+	systemMessage(gm, "Enter the area of operation for the terrain scan, in (x, y) (x, y) format:");
+	textEntry(this, gm, 0x02, 0x00, "");
+	return();
+}
+
+trigger textentry(0x02) {
+	if (button == 0x00) {
+		systemMessage(gm, "Setting of operations area cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x04) {
+		systemMessage(gm, "Format for operations area incorrect.");
+		request_terrain_scan_area();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	string Q69I = t[0x02];
+	string Q69R = t[0x03];
+	int Q69N;
+	int Q69O;
+	int Q69Y;
+	int Q69Z;
+	Q69N = Q69G;
+	Q69O = Q69I;
+	Q69Y = Q69P;
+	Q69Z = Q69R;
+	Q5VR = Q69N, Q69Y, 0x00;
+	Q4NU = Q69O, Q69Z, 0x00;
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_transition_type_menu() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q647); i++) {
+		appendToList(options, i);
+		n = oprlist(Q647[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x02, "Transition types.", options);
+	return();
+}
+
+trigger typeselected(0x02) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of transition type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q647) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q647[objtype]);
+		copyList(Q5RF, Q64K[0x01]);
+		copyList(Q5RJ, Q64K[0x02]);
+	}
+	run_terrain_scan(0x03);
+	return(0x00);
+}
+
+function void run_shade_mountains() {
+	run_terrain_scan(0x05);
+	return();
+}
+
+function void show_embankment_type_selector() {
+	list embankment_options;
+	string n;
+	for (int i = 0x00; i < numInList(Q4NM); i++) {
+		appendToList(embankment_options, i);
+		n = oprlist(Q4NM[i], 0x00);
+		appendToList(embankment_options, n);
+	}
+	appendToList(embankment_options, numInList(embankment_options));
+	appendToList(embankment_options, "None.");
+	selectType(gm, this, 0x05, "Embankment types.", embankment_options);
+	return();
+}
+
+trigger typeselected(0x05) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of embankment type cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q4NM) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q4NM[objtype]);
+		copyList(Q5RJ, Q5ZF);
+		Q5ZF = "None";
+	}
+	run_terrain_scan(0x06);
+	return(0x00);
+}
+
+function void show_terrain_type_menu() {
+	list options;
+	appendToList(options, 0x00);
+	appendToList(options, "Full forest");
+	appendToList(options, 0x01);
+	appendToList(options, "Desert flora and rocks");
+	appendToList(options, 0x02);
+	appendToList(options, "Jungle");
+	appendToList(options, 0x03);
+	appendToList(options, "Grassland flora");
+	appendToList(options, 0x04);
+	appendToList(options, "Trees only");
+	appendToList(options, 0x05);
+	appendToList(options, "Swamp flora (run on muck only)");
+	appendToList(options, 0x06);
+	appendToList(options, "Swamp trees (run on swamp water only)");
+	appendToList(options, 0x07);
+	appendToList(options, "Arctic forest");
+	appendToList(options, 0x08);
+	appendToList(options, "Underbrush");
+	appendToList(options, 0x09);
+	appendToList(options, "Rocks");
+	appendToList(options, 0x0A);
+	appendToList(options, "Mushrooms");
+	selectType(gm, this, 0x04, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x04) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	Q5W4 = objtype;
+	run_terrain_scan(0x04);
+	return(0x00);
+}
+
+function void run_undo_terrain() {
+	run_terrain_scan(0x07);
+	return();
+}
+
+function void prompt_elevation_and_randomization() {
+	systemMessage(gm, "Enter the target elevation, then a +/- fudge factor for randomization, in the format (a, b):");
+	textEntry(this, gm, 0x03, 0x00, "");
+	return();
+}
+
+trigger textentry(0x03) {
+	if (button == 0x00) {
+		systemMessage(gm, "Elevation changes cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x02) {
+		systemMessage(gm, "Format for elevations change incorrect.");
+		prompt_elevation_and_randomization();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	Q4NL = Q69G;
+	Q4NK = Q69P;
+	run_terrain_scan(0x02);
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+function void show_random_tile_type_selector() {
+	list options;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(options, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(options, n);
+	}
+	appendToList(options, numInList(options));
+	appendToList(options, "None.");
+	selectType(gm, this, 0x03, "Terrain types.", options);
+	return();
+}
+
+trigger typeselected(0x03) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		show_building_tools_menu(gm);
+		return(0x00);
+	} else {
+		copyList(Q5ZG, Q45U[objtype]);
+		run_terrain_scan(0x01);
+	}
+	show_building_tools_menu(gm);
+	return(0x00);
+}
+
+
+--- INHERITED: tilesets.m ---
+inherits globals;
+
+function void initialize_terrain_tilesets() {
+
+member list cave_terrain_tiles = "Cave", 0x0245, 0x0246, 0x0247, 0x0248, 0x0249;
+
+member list dirt_terrain_tiles = "Dirt", 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78, 0x75, 0x76, 0x77, 0x78;
+
+member list mountain_terrain_tiles = "Mountain", 0x021F, 0x0220, 0x0221, 0x0222, 0x0223, 0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022A, 0x022B, 0x022C, 0x022D, 0x022E, 0x022F, 0x0230;
+
+member list grass_terrain_tiles = "Grass", 0x03, 0x04, 0x05, 0x06;
+
+member list sand_terrain_tiles = "Sand", 0x16, 0x17, 0x18, 0x19;
+
+member list forest_terrain_tiles = "Forest", 0xC4, 0xC5, 0xC6, 0xC7;
+
+member list jungle_terrain_tiles = "Jungle", 0xAC, 0xAD, 0xAE, 0xAF;
+
+member list lava_terrain_tiles = "Lava", 0x01F4, 0x01F5, 0x01F6, 0x01F7;
+
+member list snow_terrain_tiles = "Snow", 0x011A, 0x011B, 0x011C, 0x011D;
+
+member list stars_terrain_tiles = "Stars", 0x01FA, 0x01FB, 0x01FC, 0x01FD, 0x01FE, 0x01FF;
+
+member list swamp_muck_terrain_tiles = "Swamp Muck", 0x3DED, 0x3DEE, 0x3DEF, 0x3DF0;
+
+member list swamp_water_terrain_tiles = "Swamp Water", 0x3DE9, 0x3DEA, 0x3DEB, 0x3DEC;
+
+member list water_terrain_tiles = "Water", 0xA8, 0xA9, 0xAA, 0xAB;
+
+member list light_sandstone_pavers_tiles = "Light Sandstone Pavers", 0x0442, 0x0443;
+
+member list dark_sandstone_pavers_tiles = "Dark Sandstone Pavers", 0x0444, 0x0445;
+
+member list square_flagstones_tiles = "Square Flagstones", 0x04EB, 0x04EC, 0x04ED, 0x04EE;
+
+member list jungle_pavers_tiles = "Jungle Pavers", 0x043E, 0x043F, 0x0440, 0x0441;
+
+member list gray_pavers_tiles = "Gray Pavers", 0x0436, 0x0437, 0x0438, 0x0439;
+
+member list dark_gray_pavers_tiles = "Dark Gray Pavers", 0x043A, 0x043B, 0x043C, 0x043D;
+
+member list all_base_terrains = cave_terrain_tiles, dirt_terrain_tiles, mountain_terrain_tiles, grass_terrain_tiles, sand_terrain_tiles, forest_terrain_tiles, jungle_terrain_tiles, lava_terrain_tiles, snow_terrain_tiles, swamp_muck_terrain_tiles, swamp_water_terrain_tiles, water_terrain_tiles, stars_terrain_tiles, light_sandstone_pavers_tiles, dark_sandstone_pavers_tiles, square_flagstones_tiles, jungle_pavers_tiles, gray_pavers_tiles, dark_gray_pavers_tiles;
+
+member list dirt_to_grass_transition_tiles = "Dirt to Grass", dirt_terrain_tiles, grass_terrain_tiles, 0x87, 0x85, 0x8B, 0x89, 0x7E, 0x83, 0x7D, 0x82, 0x7A, 0x7C, 0x79, 0x7B;
+
+member list mountain_to_dirt_transition_tiles = "Mountain to Dirt", mountain_terrain_tiles, dirt_terrain_tiles, 0xDE, 0xDF, 0xDD, 0xDC, 0xE3, 0xE0, 0xE1, 0xE2, 0xE6, 0xE7, 0xE4, 0xE5;
+
+member list sand_to_dirt_transition_tiles = "Sand to Dirt", sand_terrain_tiles, dirt_terrain_tiles, 0x0336, 0x0335, 0x0338, 0x0337, 0x033D, 0x033F, 0x033E, 0x0340, 0x0339, 0x033B, 0x033A, 0x033C;
+
+member list jungle_to_dirt_transition_tiles = "Jungle to Dirt", jungle_terrain_tiles, dirt_terrain_tiles, 0x0270, 0x0271, 0x026E, 0x026F, 0x0273, 0x0274, 0x0272, 0x0275, 0x0276, 0x0278, 0x0277, 0x0279;
+
+member list forest_to_dirt_transition_tiles = "Forest To Dirt", forest_terrain_tiles, dirt_terrain_tiles, 0x0167, 0x0168, 0x0165, 0x0166, 0x016B, 0x016A, 0x016C, 0x0169, 0x0163, 0x0162, 0x0164, 0x0161;
+
+member list forest_to_grass_transition_tiles = "Forest To Grass", forest_terrain_tiles, dirt_terrain_tiles, 0xCB, 0xC8, 0xD2, 0xCE, 0xD8, 0xDA, 0xD9, 0xDB, 0xD5, 0xD6, 0xD4, 0xD7;
+
+member list forest_to_jungle_transition_tiles = "Forest to Jungle", forest_terrain_tiles, jungle_terrain_tiles, 0x05F3, 0x05F4, 0x05F1, 0x05F2, 0x05F5, 0x05F7, 0x05F6, 0x05F8, 0x05F9, 0x05FB, 0x05FA, 0x05FC;
+
+member list forest_to_sand_transition_tiles = "Forest to Sand", forest_terrain_tiles, sand_terrain_tiles, 0x064D, 0x064E, 0x064B, 0x064C, 0x064F, 0x0651, 0x0650, 0x0652, 0x0653, 0x0655, 0x0654, 0x0656;
+
+member list jungle_to_grass_transition_tiles = "Jungle to Grass", jungle_terrain_tiles, grass_terrain_tiles, 0xB9, 0xB0, 0xB6, 0xB3, 0xC0, 0xC1, 0xC2, 0xC3, 0xBE, 0xBF, 0xBC, 0xBD;
+
+member list jungle_to_sand_transition_tiles = "Jungle to Sand", jungle_terrain_tiles, sand_terrain_tiles, 0x0285, 0x0284, 0x0282, 0x0283, 0x028A, 0x028C, 0x028B, 0x028D, 0x0287, 0x0288, 0x0286, 0x0289;
+
+member list mountain_to_forest_transition_tiles = "Mountain to Forest", mountain_terrain_tiles, forest_terrain_tiles, 0xEF, 0xEC, 0xEE, 0xED, 0x0719, 0x0717, 0x071B, 0x0718, 0xF6, 0xF7, 0xF4, 0xF5;
+
+member list mountain_to_grass_transition_tiles = "Mountain to Grass", mountain_terrain_tiles, grass_terrain_tiles, 0x023A, 0x023B, 0x0239, 0x023C, 0x0233, 0x0234, 0x0231, 0x0232, 0x0237, 0x0238, 0x0235, 0x0236;
+
+member list mountain_to_jungle_transition_tiles = "Mountain to Jungle", mountain_terrain_tiles, jungle_terrain_tiles, 0xFF, 0xFC, 0xFE, 0xFD, 0x0103, 0x0100, 0x0101, 0x0102, 0x0105, 0x0106, 0x0107, 0x0104;
+
+member list mountain_to_sand_transition_tiles = "Mountain to Sand", mountain_terrain_tiles, sand_terrain_tiles, 0x0128, 0x0129, 0x0127, 0x0126, 0x07BD, 0x07BF, 0x07BE, 0x07C0, 0x0124, 0x0125, 0x0122, 0x0123;
+
+member list mountain_to_snow_transition_tiles = "Mountain to Snow", mountain_terrain_tiles, snow_terrain_tiles, 0x0115, 0x0116, 0x0114, 0x0117, 0x010E, 0x010F, 0x010C, 0x010D, 0x0112, 0x0113, 0x0110, 0x0111;
+
+member list sand_to_grass_transition_tiles = "Sand to Grass", sand_terrain_tiles, grass_terrain_tiles, 0x37, 0x39, 0x3A, 0x38, 0x3E, 0x3B, 0x3D, 0x3C, 0x35, 0x36, 0x33, 0x34;
+
+member list snow_to_dirt_transition_tiles = "Snow to Dirt", snow_terrain_tiles, dirt_terrain_tiles, 0x0386, 0x0385, 0x0388, 0x0387, 0x038D, 0x038F, 0x038E, 0x0390, 0x0389, 0x038B, 0x038A, 0x038C;
+
+member list snow_to_grass_transition_tiles = "Snow to Grass", snow_terrain_tiles, grass_terrain_tiles, 0x05C1, 0x05C2, 0x05BF, 0x05C0, 0x05C3, 0x05C5, 0x05C4, 0x05C6, 0x05C7, 0x05C9, 0x05C8, 0x05CA;
+
+member list swamp_muck_to_water_transition_tiles = "Swamp Muck to Swamp Water", swamp_water_terrain_tiles, swamp_muck_terrain_tiles, 0x3DDB, 0x3DE2, 0x3DDF, 0x3DDE, 0x3DDC, 0x3DC1, 0x3DE8, 0x3DC2, 0x3DE5, 0x3DE3, 0x3DE6, 0x3DE4;
+
+member list all_transitions = dirt_to_grass_transition_tiles, mountain_to_dirt_transition_tiles, sand_to_dirt_transition_tiles, forest_to_dirt_transition_tiles, forest_to_grass_transition_tiles, forest_to_jungle_transition_tiles, forest_to_sand_transition_tiles, jungle_to_dirt_transition_tiles, jungle_to_grass_transition_tiles, jungle_to_sand_transition_tiles, mountain_to_forest_transition_tiles, mountain_to_grass_transition_tiles, mountain_to_jungle_transition_tiles, mountain_to_sand_transition_tiles, mountain_to_snow_transition_tiles, sand_to_grass_transition_tiles, snow_to_dirt_transition_tiles, snow_to_grass_transition_tiles, swamp_muck_to_water_transition_tiles;
+
+member list dirt_grass_embankments_both = "Dirt Embankments, Grass Top and Bottom", 0x90, 0x9E, 0x9F, 0x94, 0x9C, 0x9D, 0x90, 0x9E, 0x9F, 0x94, 0x9C, 0x9D, 0xA0, 0xA1, 0xA3, 0xA2, 0x97, 0xA1, 0x98, 0xA2;
+
+member list dirt_grass_embankments_top = "Dirt Embankments, Grass on Top", 0x8E, 0x8E, 0x9B, 0x93, 0x93, 0x9A, 0x8F, 0x8F, 0x96, 0x92, 0x92, 0x99, 0x95, 0x91, 0x95, 0x8D, 0x97, 0xA1, 0x98, 0xA2;
+
+member list dirt_forest_embankments_both = "Dirt Embankments, Forest Top and Bottom", 0x02E8, 0x02F6, 0x02F7, 0x02EC, 0x02F4, 0x02F5, 0x02E8, 0x02F6, 0x02F7, 0x02EC, 0x02F4, 0x02F5, 0x02F8, 0x02F9, 0x02FB, 0x02FA, 0x02EF, 0x02F9, 0x02F0, 0x02FA;
+
+member list dirt_forest_embankments_top = "Dirt Embankments, Forest on Top", 0x02E6, 0x02E6, 0x02F3, 0x02EB, 0x02EB, 0x02F2, 0x02E7, 0x02E7, 0x02EE, 0x02EA, 0x02EA, 0x02F1, 0x02ED, 0x02E9, 0x02ED, 0x02E5, 0x02EF, 0x02F9, 0x02F0, 0x02FA;
+
+member list dirt_jungle_embankments_both = "Dirt Embankments, Jungle Top and Bottom", 0x077A, 0x0788, 0x0789, 0x077E, 0x0786, 0x0787, 0x077A, 0x0788, 0x0789, 0x077E, 0x0786, 0x0787, 0x078A, 0x078B, 0x078D, 0x078C, 0x0781, 0x078B, 0x0782, 0x078C;
+
+member list dirt_jungle_embankments_top = "Dirt Embankments, Jungle on Top", 0x0778, 0x0778, 0x0785, 0x077D, 0x077D, 0x0784, 0x0779, 0x0779, 0x0780, 0x077C, 0x077C, 0x0783, 0x077F, 0x077B, 0x077F, 0x0777, 0x0781, 0x078B, 0x0782, 0x078C;
+
+member list dirt_snow_embankments_both = "Dirt Embankments, Snow Top and Bottom", 0x031F, 0x0318, 0x0317, 0x031E, 0x0319, 0x0316, 0x031F, 0x0318, 0x0317, 0x031E, 0x0319, 0x0316, 0x030C, 0x030D, 0x030E, 0x030A, 0x0308, 0x0309, 0x0307, 0x0306;
+
+member list dirt_snow_embankments_top = "Dirt Embankments, Snow on Top", 0x0310, 0x0310, 0x0314, 0x0312, 0x0312, 0x0312, 0x030F, 0x030F, 0x0313, 0x0311, 0x0311, 0x0315, 0x0305, 0x0304, 0x0305, 0x0303, 0x030C, 0x0309, 0x0307, 0x0306;
+
+member list sand_grass_embankments_both = "Sand Embankments, Grass Top and Bottom", 0x32, 0x2B, 0x2A, 0x31, 0x2C, 0x29, 0x32, 0x2B, 0x2A, 0x31, 0x2C, 0x29, 0x4B, 0x4A, 0x48, 0x49, 0x20, 0x1F, 0x1D, 0x1E;
+
+member list sand_grass_embankments_top = "Sand Embankments, Grass on Top", 0x23, 0x23, 0x27, 0x21, 0x21, 0x25, 0x22, 0x22, 0x26, 0x24, 0x24, 0x28, 0x1C, 0x1B, 0x1C, 0x1A, 0x4B, 0x1F, 0x1D, 0x49;
+
+member list sand_sand_embankments_both = "Sand Embankments, Sand Top and Bottom", 0x01D1, 0x01CA, 0x01C9, 0x01D0, 0x01CB, 0x01C8, 0x01D1, 0x01CA, 0x01C9, 0x01D0, 0x01CB, 0x01C8, 0x01BF, 0x01BE, 0x01CE, 0x01CC, 0x01BF, 0x01BE, 0x01BC, 0x01BD;
+
+member list sand_sand_embankments_top = "Sand Embankments, Sand on Top", 0x01C2, 0x01C2, 0x01C6, 0x01C0, 0x01C0, 0x01C4, 0x01C1, 0x01C1, 0x01C5, 0x01C3, 0x01C3, 0x01C7, 0x01BB, 0x01BA, 0x01BB, 0x01B9, 0x01BF, 0x01BE, 0x01BC, 0x01BD;
+
+member list snow_snow_embankments_both = "Snow Embankments, Snow Top and Bottom", 0x0773, 0x018A, 0x0189, 0x0772, 0x076D, 0x0188, 0x0773, 0x018A, 0x0189, 0x0772, 0x076D, 0x0188, 0x017F, 0x017E, 0x017C, 0x017D, 0x076D, 0x0771, 0x0770, 0x076F;
+
+member list snow_snow_embankments_top = "Snow Embankments, Snow on Top", 0x0182, 0x0182, 0x0186, 0x0180, 0x0180, 0x0184, 0x0181, 0x0181, 0x0185, 0x0183, 0x0183, 0x0187, 0x0179, 0x017A, 0x0179, 0x017B, 0x017F, 0x017E, 0x017C, 0x017D;
+
+member list all_embankments = dirt_grass_embankments_both, dirt_grass_embankments_top, dirt_forest_embankments_both, dirt_forest_embankments_top, dirt_jungle_embankments_both, dirt_jungle_embankments_top, dirt_snow_embankments_both, dirt_snow_embankments_top, sand_grass_embankments_both, sand_grass_embankments_top, sand_sand_embankments_both, sand_sand_embankments_top, snow_snow_embankments_both, snow_snow_embankments_top;
+	return();
+}
+
+trigger creation {
+	initialize_terrain_tilesets();
+	return(0x01);
+}
+
+trigger objectloaded {
+	initialize_terrain_tilesets();
+	return(0x01);
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int is_crossing_britannia_boundary(loc Q5U8, loc dest) {
+	return(is_entering_britannia(origin, dest) || is_leaving_britannia(origin, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(mobile)) {
+		if (is_entering_britannia(origin, dest)) {
+			if (isGoldAccount(mobile)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(origin, dest)) {
+				if (isRiding(mobile)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(mobile)) {
+		if (is_undead_npc(mobile)) {
+			if (is_leaving_britannia(origin, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!can_mobile_cross_boundary(mobile, origin, dest)) {
+		string msg = "You must be a registered UO Gold user to ";
+		concat(msg, action);
+		concat(msg, ".");
+		systemMessage(mobile, msg);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void teleport_followers(obj boss, loc destination) {
+	list mobs;
+	list boss_list;
+	obj it;
+	int should_teleport = 0x00;
+	getMobsInRange(mobs, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		it = mobs[i];
+		should_teleport = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(boss_list, it, "myBoss");
+			if (isInList(boss_list, boss)) {
+				if (getLeader(it) == boss) {
+					should_teleport = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					should_teleport = 0x01;
+				}
+			}
+		}
+		if (should_teleport) {
+			if (check_britannia_boundary_allowed(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+

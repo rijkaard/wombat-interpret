@@ -1,0 +1,98 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+setObjVar(obj, str, any)
+int isWeapon(obj)
+int isSlashing(obj)
+int isPiercing(obj)
+int isBashing(obj)
+int isRanged(obj)
+str getWeaponName(obj)
+int applyWeaponTemplate(obj, int)
+overloadWeight(obj, int)
+
+=== FUNCTION: starteq.m / trigger creation ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  starteq.@creation.Q68O  [int local]
+  starteq.@creation.Q5Z4  [int local]
+  starteq.@creation.Q527  [int local]
+  starteq.@creation.Q5C2  [unknown local]
+
+--- FUNCTION SOURCE: starteq.m ---
+trigger creation {
+	overloadWeight(this, 0x02);
+	if (isWeapon(this)) {
+		int Q68O = 0x00;
+		if (isSlashing(this)) {
+			Q68O = 0x01;
+		}
+		if (isBashing(this)) {
+			Q68O = 0x02;
+		}
+		if (isPiercing(this)) {
+			Q68O = 0x03;
+		}
+		if (isRanged(this)) {
+			Q68O = 0x04;
+		}
+		if (Q68O > 0x00) {
+			int Q5Z4 = 0x3C + Q68O;
+			int Q527 = applyWeaponTemplate(this, Q5Z4);
+		}
+		string Q5C2;
+		Q5C2 = getWeaponName(this) + " (practice weapon)";
+		setObjVar(this, "lookAtText", Q5C2);
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: starteq.m ---
+trigger creation {
+	overloadWeight(this, 0x02);
+	if (isWeapon(this)) {
+		int Q68O = 0x00;
+		if (isSlashing(this)) {
+			Q68O = 0x01;
+		}
+		if (isBashing(this)) {
+			Q68O = 0x02;
+		}
+		if (isPiercing(this)) {
+			Q68O = 0x03;
+		}
+		if (isRanged(this)) {
+			Q68O = 0x04;
+		}
+		if (Q68O > 0x00) {
+			int Q5Z4 = 0x3C + Q68O;
+			int Q527 = applyWeaponTemplate(this, Q5Z4);
+		}
+		string Q5C2;
+		Q5C2 = getWeaponName(this) + " (practice weapon)";
+		setObjVar(this, "lookAtText", Q5C2);
+	}
+	return(0x01);
+}
+

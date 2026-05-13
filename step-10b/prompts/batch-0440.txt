@@ -1,0 +1,817 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+removeSpecificItem(list, any)
+split(list, str)
+concat(str, str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+getContents(list, obj)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int random(int, int)
+int putObjContainer(obj, obj)
+int toMobile(obj, obj)
+int withdrawAndDestroy(obj, int)
+int amtGoldInBank(obj)
+setType(obj, int)
+int getDistanceInTiles(loc, loc)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int getFameLevel(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int isValid(obj)
+int getLocalizedDesc(S, C, loc, loc)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+resetMultiCarriedDecay(obj)
+getObjectsOnMulti(list, obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+obj createGlobalObjectAt(int, loc)
+setStatus(obj, int, int)
+getCurrentTimeStr(str)
+
+=== FUNCTION: harbormaster.m / function request_docking_fee ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  harbormaster.request_docking_fee.Q4XN  [obj param]
+
+--- FUNCTION SOURCE: harbormaster.m ---
+function void request_docking_fee(obj user, obj Q4XN) {
+	if (amtGoldInBank(user) < 0x19) {
+		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
+		return();
+	}
+	barkTo(crystal_obj, user, "I charge 25 gold for docking thy ship.  What ship do you want to dock?");
+	targetObj(user, crystal_obj);
+	return();
+}
+
+--- FULL SCRIPT: harbormaster.m ---
+inherits multistuff;
+
+function int can_player_unlock_house(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
+	if (hasObjListVar(house, "myhousedoors")) {
+		list doors;
+		getObjListVar(doors, house, "myhousedoors");
+		if (numInList(doors) > 0x00) {
+			house_door_object = doors[0x00];
+		}
+	} else {
+		if (hasObjVar(house, "myhousedoor")) {
+			house_door_object = getObjVar(house, "myhousedoor");
+		}
+	}
+	if (house_door_object == NULL()) {
+		return(0x00);
+	}
+	obj key_obj = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (key_obj == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void set_claim_ticket_desc(obj Q62K, obj ship, loc where) {
+	string desc = "a ship claim ticket";
+	loc area_loc;
+	string area_name;
+	int has_area = getLocalizedDesc(area_name, area_loc, where, where);
+	if (has_area) {
+		concat(desc, " from ");
+		concat(desc, area_name);
+	}
+	if (has_custom_multi_name(ship)) {
+		concat(desc, " for the ");
+		concat(desc, get_custom_multi_name(ship));
+	}
+	setObjVar(ticket, "lookAtText", desc);
+	return();
+}
+
+function obj dock_ship(obj ship, loc where) {
+	list objects_on_deck;
+	getObjectsOnMulti(objects_on_deck, ship);
+	if (numInList(objects_on_deck) > 0x00) {
+		return(NULL());
+	}
+	obj shiphold = NULL();
+	if (hasObjVar(ship, "myshiphold")) {
+		shiphold = getObjVar(ship, "myshiphold");
+	}
+	if (shiphold != NULL()) {
+		list hold_contents;
+		getContents(hold_contents, shiphold);
+		int hold_count = numInList(hold_contents);
+		if (hold_count > 0x00) {
+			return(NULL());
+		}
+	}
+	obj claim_ticket = createGlobalObjectAt(0x0E76, where);
+	if (claim_ticket == NULL()) {
+		return(NULL());
+	}
+	setType(claim_ticket, 0x14F2);
+	setStatus(claim_ticket, 0x80, 0x01);
+	int ship_type = 0x00;
+	if (hasObjVar(ship, "myshiptype")) {
+		ship_type = getObjVar(ship, "myshiptype");
+		setObjVar(claim_ticket, "myshiptype", ship_type);
+	}
+	if (hasObjVar(ship, "mymultiname")) {
+		string ship_name = getObjVar(ship, "mymultiname");
+		setObjVar(claim_ticket, "mymultiname", ship_name);
+	}
+	set_claim_ticket_desc(claim_ticket, ship, where);
+	setObjVar(claim_ticket, "claimloc", where);
+	setObjVar(claim_ticket, "shipobj", ship);
+	attachScript(claim_ticket, "shipclaim");
+	int ticket_put_result = putObjContainer(ship, claim_ticket);
+	return(claim_ticket);
+}
+
+function void request_docking_fee(obj user, obj Q4XN) {
+	if (amtGoldInBank(user) < 0x19) {
+		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
+		return();
+	}
+	barkTo(crystal_obj, user, "I charge 25 gold for docking thy ship.  What ship do you want to dock?");
+	targetObj(user, crystal_obj);
+	return();
+}
+
+trigger speech("*") {
+	list Q69B;
+	split(Q69B, arg);
+	if (isInList(Q69B, "dock")) {
+		request_docking_fee(speaker, this);
+		return(0x00);
+	} else {
+		if (isInList(Q69B, "job")) {
+			bark(this, "I am a harbormaster.  I dock ships for a fee.");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (amtGoldInBank(user) < 0x19) {
+		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
+		return(0x00);
+	}
+	if (!isValid(usedon)) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(this), getLocation(usedon)) > 0x64) {
+		barkTo(this, user, "That is too far away.");
+		return(0x00);
+	}
+	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
+		obj ship = getMultiSlaveId(usedon);
+		if (can_player_unlock_house(ship, user)) {
+			obj Q62K = dock_ship(ship, getLocation(this));
+			if (Q62K == NULL()) {
+				barkTo(this, user, "I could not dock the ship.");
+				barkTo(this, user, "Make sure the deck is clear and the hold is empty.");
+			} else {
+				int Q527 = withdrawAndDestroy(user, 0x19);
+				int Q528 = toMobile(Q62K, user);
+				barkTo(this, user, "Here is your claim ticket.  I suggest you store it in your safety deposit box for safety.");
+			}
+		} else {
+			barkTo(this, user, "You must have the key to the ship you wish to dock.");
+		}
+	} else {
+		barkTo(this, user, "That is not a ship!");
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: multistuff.m ---
+inherits add_door_to_key;
+
+function int check_mobile_has_house_key(obj house, obj Q5HY) {
+	obj house_door_object = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		house_door_object = getObjVar(house, "myhousedoor");
+	}
+	if (house_door_object == NULL()) {
+		if (hasObjListVar(house, "myhousedoors")) {
+			list Q5Z5;
+			getObjListVar(Q5Z5, house, "myhousedoors");
+			if (numInList(Q5Z5) > 0x00) {
+				house_door_object = Q5Z5[0x00];
+			}
+		}
+	}
+	if (house_door_object == NULL()) {
+		return(0x00);
+	}
+	obj found_key_obj = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
+	if (found_key_obj == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int mobile_has_house_key(obj house, obj Q5HY) {
+	return(check_mobile_has_house_key(house, mobile));
+}
+
+function string format_placement_error_message(int num, string name, string terrain) {
+	string current_item_in_contents = "A ";
+	concat(current_item_in_contents, name);
+	concat(current_item_in_contents, " can not be created here.");
+	if (num == (0x00 - 0x09)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  A living creature is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num == (0x00 - 0x05)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num <= (0x00 - 0x02)) {
+		current_item_in_contents = "An internal error occured.  Please notify a game master that you received this message.");
+		return(current_item_in_contents);
+	}
+	if (num == (0x00 - 0x01)) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.");
+		return(current_item_in_contents);
+	}
+	if (num == 0x00) {
+		current_item_in_contents = "A ";
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " can not be created here.  Either something is blocking the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " or part of the ");
+		concat(current_item_in_contents, name);
+		concat(current_item_in_contents, " would not be on ");
+		concat(current_item_in_contents, terrain);
+		concat(current_item_in_contents, ".");
+		return(current_item_in_contents);
+	}
+	if (num > 0x00) {
+		current_item_in_contents = "";
+		return(current_item_in_contents);
+	}
+	return(current_item_in_contents);
+}
+
+function void reset_multi_decay(obj multi) {
+	if (getDecayMax(multi) == 0xFFFF) {
+		return;
+	}
+	int unused_result = setDecayCount(multi, 0x00);
+	setObjVar(multi, "decayvisits", 0x00);
+	return;
+}
+
+function int is_multi_decaying(obj multi) {
+	int decay_count = getDecayCount(multi);
+	if (decay_count > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int reset_decay_if_active(obj me) {
+	obj multi = getMultiSlaveId(me);
+	int decay_count = getDecayCount(multi);
+	if (getDecayMax(multi) == 0xFFFF) {
+		resetMultiCarriedDecay(multi);
+		return(0x00);
+	}
+	if (decay_count > 0x00) {
+		reset_multi_decay(multi);
+		resetMultiCarriedDecay(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int has_custom_multi_name(obj multi) {
+	return(hasObjVar(multi, "mymultiname"));
+}
+
+function string get_custom_multi_name(obj multi) {
+	string name = getObjVar(multi, "mymultiname");
+	return(name);
+}
+
+function void set_custom_multi_name(obj multi, string name) {
+	setObjVar(multi, "mymultiname", name);
+	return;
+}
+
+function void remove_custom_multi_name(obj multi) {
+	removeObjVar(multi, "mymultiname");
+	return;
+}
+
+function int refresh_decay_if_key_holder(obj Q5AK, obj Q68S, string Q68D) {
+	if (mobile_has_house_key(house, mobile)) {
+		if (reset_decay_if_active(house)) {
+			string msg = "Your ";
+			concat(msg, name);
+			concat(msg, "'s age and its contents have been refreshed.");
+			systemMessage(mobile, msg);
+			string time_str;
+			getCurrentTimeStr(time_str);
+			setObjVar(house, "refreshtime", time_str);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int refresh_decay_for_key_holders(obj Q5AK, list Q68S, string Q68D) {
+	int count = numInList(mobiles);
+	obj mobile;
+	for (int i = 0x00; i < count; i++) {
+		mobile = mobiles[i];
+		if (refresh_decay_if_key_holder(house, mobile, type_name)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function void try_refresh_decay_on_use(obj me, obj Q68S, string Q68D) {
+	obj multi = getMultiSlaveId(me);
+	if (is_multi_decaying(multi)) {
+		int refreshed = refresh_decay_if_key_holder(multi, mobile, type_name);
+	}
+	return();
+}
+
+function void bark_decay_status(obj me, obj Q68S, string Q68D) {
+	string condition_str;
+	obj multi = getMultiSlaveId(me);
+	int decay_max = getDecayMax(multi);
+	if (decay_max == 0xFFFF) {
+		condition_str = " is ageless.";
+	} else {
+		int decay_count = getDecayCount(multi);
+		if (decay_count == 0x00) {
+			condition_str = " is like new.";
+		} else {
+			if (decay_count < (decay_max / 0x04)) {
+				condition_str = " is slightly worn.";
+			} else {
+				if (decay_count < (0x02 * decay_max / 0x04)) {
+					condition_str = " is somewhat worn.";
+				} else {
+					if (decay_count < (0x03 * decay_max / 0x04)) {
+						condition_str = " is fairly worn.";
+					} else {
+						if (decay_count < (0x13 * decay_max / 0x14)) {
+							condition_str = " is greatly worn.";
+						} else {
+							condition_str = " is in danger of collapsing.";
+						}
+					}
+				}
+			}
+		}
+	}
+	string msg = "This ";
+	concat(msg, type_name);
+	concat(msg, condition_str);
+	barkTo(me, looker, msg);
+	return();
+}
+
+function int reset_decay_if_mobs_nearby(obj Q5AK) {
+	list mobs;
+	loc where = getLocation(multi);
+	getMobsInRange(mobs, where, 0x07);
+	int num = numInList(mobs);
+	if (num > 0x00) {
+		reset_decay_if_active(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int get_multi_decay_type(obj multi) {
+	if (hasScript(multi, "housedecay")) {
+		return(0x00);
+	} else {
+		if (hasScript(multi, "shipdecay")) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function obj get_nearby_house_for_user(obj user, loc where) {
+	list objs;
+	getObjectsInRange(objs, where, 0x02);
+	int num = numInList(objs);
+	for (int i = 0x00; i < num; i++) {
+		obj it = objs[i];
+		if (isMultiComp(it)) {
+			obj multi = getMultiSlaveId(it);
+			if (get_multi_decay_type(multi) == 0x00) {
+				if (mobile_has_house_key(multi, user)) {
+					return(multi);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void add_vendor_to_house(obj house, obj it) {
+	list vendors;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(vendors, house, "vendors");
+	}
+	appendToList(vendors, it);
+	setObjVar(house, "vendors", vendors);
+	return();
+}
+
+function int house_can_add_vendor(obj house) {
+	list vendors;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(vendors, house, "vendors");
+	}
+	if (numInList(vendors) >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void get_house_vendors(obj house, list Q5AV) {
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(vendors, house, "vendors");
+	}
+	return();
+}
+
+function void remove_vendor_from_house(obj house, obj vendor) {
+	if (hasObjListVar(house, "vendors")) {
+		list vendors;
+		getObjListVar(vendors, house, "vendors");
+		removeSpecificItem(vendors, vendor);
+		if (numInList(vendors) > 0x00) {
+			setObjVar(house, "vendors", vendors);
+		} else {
+			removeObjVar(house, "vendors");
+		}
+	}
+	return();
+}
+
+function void evict_vendors_on_decay(obj house) {
+	list vendors;
+	get_house_vendors(house, vendors);
+	obj vendor;
+	int num = numInList(vendors);
+	for (int i = 0x00; i < num; i++) {
+		vendor = vendors[i];
+		if (isValid(vendor)) {
+			list args;
+			appendToList(args, house);
+			message(vendor, "housedecay", args);
+		}
+	}
+	removeObjVar(house, "vendors");
+	return();
+}
+
+function void remove_guildstone(obj multi) {
+	removeObjVar(multi, "guildstone");
+	return();
+}
+
+function void set_guildstone(obj multi, obj Q5WA) {
+	setObjVar(multi, "guildstone", guildstone);
+	return();
+}
+
+function int has_guildstone(obj multi) {
+	return(hasObjVar(multi, "guildstone"));
+}
+
+function obj get_guildstone(obj multi) {
+	obj guildstone = NULL();
+	if (hasObjVar(multi, "guildstone")) {
+		guildstone = getObjVar(multi, "guildstone");
+	}
+	return(guildstone);
+}
+
+function int try_set_guildstone(obj multi, obj Q5WA) {
+	if (has_guildstone(multi)) {
+		return(0x00);
+	}
+	set_guildstone(multi, guildstone);
+	return(0x01);
+}
+
+function int get_ship_type(obj Q4H5) {
+	if (!hasObjVar(deed, "myshiptype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(deed, "myshiptype"));
+}
+
+function int get_house_type(obj Q4H5) {
+	if (!hasObjVar(deed, "myhousetype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(deed, "myhousetype"));
+}
+
+function int meets_fame_requirement(obj Q68S, int Q4OX) {
+	if (getFameLevel(user) < required_level) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int check_house_fame_requirement(obj Q68S, int Q4X9) {
+	int required_level = 0x00;
+	switch(house_type) {
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x14
+		required_level = 0x02;
+		break;
+	case 0x06
+	case 0x07
+		required_level = 0x01;
+		break;
+	case 0x08
+	case 0x09
+	case 0x0A
+		required_level = 0x03;
+		break;
+	case 0x0B
+	case 0x0C
+	case 0x0D
+		required_level = 0x04;
+		break;
+	}
+	return(meets_fame_requirement(mobile, required_level));
+}
+
+function int check_ship_fame_requirement(obj Q68S, int Q5SR) {
+	int required_level = 0x00;
+	switch(ship_type) {
+	case 0x00
+	case 0x01
+		required_level = 0x02;
+		break;
+	case 0x02
+	case 0x03
+		required_level = 0x03;
+		break;
+	case 0x04
+	case 0x05
+		required_level = 0x04;
+		break;
+	}
+	return(meets_fame_requirement(mobile, required_level));
+}
+
+function int check_fame_for_deed(obj Q68S, obj Q4H5) {
+	int type = get_house_type(deed);
+	if (type >= 0x00) {
+		return(check_house_fame_requirement(mobile, type));
+	} else {
+		type = get_ship_type(deed);
+		if (type >= 0x00) {
+			return(check_ship_fame_requirement(mobile, type));
+		}
+	}
+	return(0x01);
+}
+
+function int get_multi_category(obj Q4H5) {
+	int type = get_house_type(deed);
+	if (type >= 0x00) {
+		return(0x00);
+	} else {
+		type = get_ship_type(deed);
+		if (type >= 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function void handle_multi_callback(obj multi, obj Q68S) {
+	return();
+}
+
+function obj get_multi_null_object(obj multi) {
+	return(NULL());
+}
+
+function void cleanup_multi_object(obj Q68S, obj multi) {
+	return();
+}
+
+function void process_multi_object_event(obj Q68S, obj multi) {
+	return();
+}
+
+function obj get_null_result(obj Q68S) {
+	return(NULL());
+}
+
+function obj get_null_object(obj Q68S) {
+	return(NULL());
+}
+
+function obj get_owned_multi_by_type(obj Q68S, int Q65M) {
+	switch(type) {
+	case 0x00
+		return(get_null_object(user));
+		break;
+	case 0x01
+		return(get_null_result(user));
+		break;
+	}
+	return(NULL());
+}
+
+function int can_own_multi_of_type(obj Q68S, int Q65M) {
+	obj multi = get_owned_multi_by_type(user, type);
+	if (multi != NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int check_deed_buy_allowed(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!check_fame_for_deed(user, deed)) {
+			barkTo(deed, user, "You are not famous enough to buy this!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int check_deed_place_allowed(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!check_fame_for_deed(user, deed)) {
+			barkTo(deed, user, "You are not famous enough to build this!");
+			return(0x00);
+		}
+		if (!can_own_multi_of_type(user, get_multi_category(deed))) {
+			barkTo(deed, user, "You already own one of those!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: add_door_to_key.m ---
+inherits lock_it;
+
+function int attach_lockable_to_key(obj Q4MZ, obj key) {
+	list Q5Z5;
+	int Q51N = getObjType(key);
+	switch(Q51N) {
+	case 0x100E
+	case 0x100F
+	case 0x1010
+	case 0x1012
+	case 0x1013
+		break;
+	default
+		bark(key, "Honestly, I'm not a key.");
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(key, "whatIUnlock")) {
+		getObjListVar(Q5Z5, key, "whatIUnlock");
+	}
+	appendToList(Q5Z5, Q4MZ);
+	setObjVar(key, "whatIUnlock", Q5Z5);
+	return(0x01);
+}
+
+function int can_unlock(obj key, obj Q4MZ) {
+	if (!hasObjVar(key, "whatIUnlock")) {
+		return(0x00);
+	}
+	list Q665;
+	getObjListVar(Q665, key, "whatIUnlock");
+	if (isInList(Q665, Q4MZ)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int toggle_lock(obj key, obj Q4MZ) {
+	if (!hasObjVar(Q4MZ, "isLocked")) {
+		int one = getObjVar(Q4MZ, "lockLevel");
+		setObjVar(Q4MZ, "isLocked", one);
+		return(0x01);
+	}
+	removeObjVar(Q4MZ, "isLocked");
+	return(0x00);
+}
+
+
+--- INHERITED: lock_it.m ---
+inherits globals;
+
+member int lockLevel;
+
+function int lock_it(obj Q4XN, int start, int stop) {
+	if (!hasObjVar(Q4XN, "isLocked")) {
+		attachScript(Q4XN, "locked");
+		lockLevel = random(start, stop);
+		setObjVar(Q4XN, "isLocked", lockLevel);
+		setObjVar(Q4XN, "lockLevel", lockLevel);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int set_random_lock_level(obj Q4XN, int start, int stop) {
+	lockLevel = random(start, stop);
+	setObjVar(lock_target, "lockLevel", lockLevel);
+	return(0x01);
+}
+
+function void apply_lock(obj Q4XN) {
+	if (!hasObjVar(lock_target, "isLocked")) {
+		int level = getObjVar(lock_target, "lockLevel");
+		setObjVar(lock_target, "isLocked", level);
+	}
+	return();
+}
+

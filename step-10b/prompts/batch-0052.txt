@@ -1,0 +1,82 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+callback(obj, int, int)
+messageToRange(loc, int, str, list)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+setType(obj, int)
+
+=== FUNCTION: axe_trap_switch.m / trigger callback(0x01) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  axe_trap_switch.@callback(0x01).Q47E  [loc local]
+  axe_trap_switch.@callback(0x01).Q5DQ  [list local]
+
+--- FUNCTION SOURCE: axe_trap_switch.m ---
+trigger callback(0x01) {
+	loc Q47E = 0x1458, 0x022D, (0x00 - 0x14);
+	list Q5DQ;
+	setObjVar(this, "switchState", 0x00);
+	setType(this, 0x1092);
+	messageToRange(Q47E, 0x01, "axe_reload", Q5DQ);
+	return(0x00);
+}
+
+--- FULL SCRIPT: axe_trap_switch.m ---
+trigger creation {
+	int switchState = 0x00;
+	setType(this, 0x1092);
+	setObjVar(this, "switchState", switchState);
+	return(0x00);
+}
+
+trigger use {
+	loc Q47E = 0x1458, 0x022D, (0x00 - 0x14);
+	list Q5DQ;
+	int switchState = getObjVar(this, "switchState");
+	if (switchState == 0x00) {
+		setObjVar(this, "switchState", 0x01);
+		callback(this, 0x1E, 0x01);
+		setType(this, 0x1091);
+		messageToRange(Q47E, 0x01, "axe_disarm", Q5DQ);
+		return(0x00);
+	} else {
+		setObjVar(this, "switchState", 0x00);
+		setType(this, 0x1092);
+		messageToRange(Q47E, 0x01, "axe_reload", Q5DQ);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+trigger callback(0x01) {
+	loc Q47E = 0x1458, 0x022D, (0x00 - 0x14);
+	list Q5DQ;
+	setObjVar(this, "switchState", 0x00);
+	setType(this, 0x1092);
+	messageToRange(Q47E, 0x01, "axe_reload", Q5DQ);
+	return(0x00);
+}
+

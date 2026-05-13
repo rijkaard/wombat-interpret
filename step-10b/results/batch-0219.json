@@ -1,0 +1,16 @@
+{
+  "dec1_orb_oracle.@use.Q41Z": "tmp",
+  "dec1_orb_oracle.@use.Q4WP": "hour",
+  "dec1_orb_oracle.@use.Q44E": "strength",
+  "dec1_orb_oracle.@use.Q44A": "intel",
+  "dec1_orb_oracle.@use.Q449": "dex",
+  "dec1_orb_oracle.@use.Q44C": "notoriety",
+  "dec1_orb_oracle.@use.Q44B": "name",
+  "dec1_orb_oracle.@use.Q44D": "sex",
+  "dec1_orb_oracle.@use.Q5L6": "roll",
+  "dec1_orb_oracle.@use.Q41D": "msg_parts",
+  "dec1_orb_oracle.@use.Q5DH": "moral_desc",
+  "dec1_orb_oracle.@use.Q636": "title",
+  "dec1_orb_oracle.@use.Q5X9": "speech",
+  "dec1_orb_oracle.@use.Q5N8": "prophecies"
+}

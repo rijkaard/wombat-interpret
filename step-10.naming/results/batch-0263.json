@@ -1,0 +1,15 @@
+{
+  "destroyarea.@speech(\"*\").Q69B": "parts",
+  "destroyarea.@speech(\"*\").Q69H": "x1_str",
+  "destroyarea.@speech(\"*\").Q69Q": "y1_str",
+  "destroyarea.@speech(\"*\").Q69J": "x2_str",
+  "destroyarea.@speech(\"*\").Q69S": "y2_str",
+  "destroyarea.@speech(\"*\").Q69G": "x1",
+  "destroyarea.@speech(\"*\").Q69P": "y1",
+  "destroyarea.@speech(\"*\").Q69I": "x2",
+  "destroyarea.@speech(\"*\").Q69R": "y2",
+  "destroyarea.@speech(\"*\").Q5FJ": "objs",
+  "destroyarea.@speech(\"*\").Q4HW": "count",
+  "destroyarea.@speech(\"*\").Q55T": "n",
+  "destroyarea.@speech(\"*\").Q60Q": "obj"
+}

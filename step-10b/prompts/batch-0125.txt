@@ -1,0 +1,143 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+split(list, str)
+int teleport(obj, loc)
+barkTo(obj, obj, str)
+loc getLocation(obj)
+str getName(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+str objToStr(obj)
+int getPlayerBugStat(list, int)
+
+=== FUNCTION: bughunt.m / trigger speech("*") ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  bughunt.@speech("*").Q44J  [unknown local]
+  bughunt.@speech("*").Q44K  [unknown local]
+  bughunt.@speech("*").Q44L  [unknown local]
+  bughunt.@speech("*").Q4XJ  [int local]
+  bughunt.@speech("*").Q4XK  [int local]
+  bughunt.@speech("*").Q499  [list local]
+  bughunt.@speech("*").Q5NC  [int local]
+  bughunt.@speech("*").Q5AJ  [unknown local]
+  bughunt.@speech("*").Q5ND  [int local]
+
+--- FUNCTION SOURCE: bughunt.m ---
+trigger speech("*") {
+	if (speaker == this) {
+		list args;
+		split(args, arg);
+		if (numInList(args) == 0x03) {
+			string Q44J;
+			string Q44K;
+			string Q44L;
+			Q44J = args[0x00];
+			Q44K = args[0x01];
+			Q44L = args[0x02];
+			int Q4XJ = Q44K;
+			int Q4XK = Q44L;
+			if ((Q44J == "sb") || (Q44J == "sbg")) {
+				list Q499;
+				int Q5NC = getPlayerBugStat(Q499, Q4XJ);
+				string Q5AJ;
+				Q5AJ = "not found";
+				if (numInList(Q499) > Q4XK) {
+					obj player = Q499[Q4XK];
+					Q5AJ = "found ";
+					Q5AJ = Q5AJ + getName(player);
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + objToStr(player);
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getX(getLocation(player));
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getY(getLocation(player));
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getZ(getLocation(player));
+					barkTo(speaker, speaker, Q5AJ);
+					if (Q44J == "sbg") {
+						int Q5ND = teleport(this, getLocation(player));
+						if (!Q5ND) {
+							barkTo(speaker, speaker, "teleport unsuccessful");
+						}
+					}
+				} else {
+					barkTo(speaker, speaker, Q5AJ);
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: bughunt.m ---
+trigger speech("*") {
+	if (speaker == this) {
+		list args;
+		split(args, arg);
+		if (numInList(args) == 0x03) {
+			string Q44J;
+			string Q44K;
+			string Q44L;
+			Q44J = args[0x00];
+			Q44K = args[0x01];
+			Q44L = args[0x02];
+			int Q4XJ = Q44K;
+			int Q4XK = Q44L;
+			if ((Q44J == "sb") || (Q44J == "sbg")) {
+				list Q499;
+				int Q5NC = getPlayerBugStat(Q499, Q4XJ);
+				string Q5AJ;
+				Q5AJ = "not found";
+				if (numInList(Q499) > Q4XK) {
+					obj player = Q499[Q4XK];
+					Q5AJ = "found ";
+					Q5AJ = Q5AJ + getName(player);
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + objToStr(player);
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getX(getLocation(player));
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getY(getLocation(player));
+					Q5AJ = Q5AJ + " ";
+					Q5AJ = Q5AJ + getZ(getLocation(player));
+					barkTo(speaker, speaker, Q5AJ);
+					if (Q44J == "sbg") {
+						int Q5ND = teleport(this, getLocation(player));
+						if (!Q5ND) {
+							barkTo(speaker, speaker, "teleport unsuccessful");
+						}
+					}
+				} else {
+					barkTo(speaker, speaker, Q5AJ);
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+

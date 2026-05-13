@@ -1,0 +1,4 @@
+{
+  "daemtrap.@enterrange(0x00).Q64T": "trap_z",
+  "daemtrap.@enterrange(0x00).Q5YP": "target_z"
+}

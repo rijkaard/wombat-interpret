@@ -1,0 +1,6 @@
+{
+  "boulder.@speech(\"*\").Q4FS": "x",
+  "boulder.@speech(\"*\").Q4FT": "y",
+  "boulder.@speech(\"*\").Q4FU": "z",
+  "boulder.@speech(\"*\").Q5C0": "dest"
+}

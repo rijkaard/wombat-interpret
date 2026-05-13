@@ -1,0 +1,1346 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+targetObj(obj, obj)
+attachscript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+selectType(obj, obj, int, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setType(obj, int)
+setHue(obj, int)
+sfx(loc, int, int)
+int getHue(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int testSkillReal(obj, int)
+int getSkillLevelReal(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+int getQuantity(obj)
+int isAtHome(obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getResource(I, obj, str, int, int)
+transferResources(obj, obj, int, str)
+returnResourcesToBank(obj, int, str)
+obj createNoResObjectAt(int, loc)
+int canHold(obj, obj)
+
+=== FUNCTION: tailor.m / trigger typeselected(0x2A) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  tailor.@typeselected(0x2A).Q4Q1  [int local]
+
+--- FUNCTION SOURCE: tailor.m ---
+trigger typeselected(0x2A) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x1C00
+	case 0x1C0A
+	case 0x1C0C
+		material_cost = 0x04;
+		break;
+	case 0x1C08
+		material_cost = 0x06;
+		break;
+	case 0x1C06
+		material_cost = 0x08;
+		break;
+	case 0x1C02
+		material_cost = 0x0A;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+--- FULL SCRIPT: tailor.m ---
+inherits itemmanip;
+
+forward void attempt_tailoring();
+
+forward void create_garment();
+
+forward void handle_tailoring_failure();
+
+member obj crafter;
+
+member obj material_obj;
+
+member int garment_type;
+
+member int material_amount;
+
+member int material_cost;
+
+member int is_cloth_bolt;
+
+member int material_hue;
+
+trigger use {
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "Someone else is using that.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x00);
+		callback(this, 0x3C, 0x1B);
+	}
+	systemMessage(user, "What cloth shall I use this sewing kit on?");
+	targetObj(user, this);
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	crafter = user;
+	material_obj = usedon;
+	int Q4Q1;
+	int Q66S = getObjType(usedon);
+	switch(Q66S) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+	case 0x0F98
+	case 0x0F99
+	case 0x0F9A
+	case 0x0F9B
+	case 0x0F9C
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That cloth belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(material_obj, "inUse")) {
+			systemMessage(user, "Someone else is using that cloth.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x01;
+			material_hue = getHue(material_obj);
+			list Q4DM = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc";
+			selectType(crafter, this, 0x11, "Choose a category.", Q4DM);
+		} else {
+			bark(user, "There's no cloth on that");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	case 0x175D
+	case 0x175E
+	case 0x175F
+	case 0x1760
+	case 0x1761
+	case 0x1762
+	case 0x1763
+	case 0x1764
+	case 0x1765
+	case 0x1766
+	case 0x1767
+	case 0x1768
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That cloth belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(material_obj, "inUse")) {
+			systemMessage(user, "Someone else is using that cloth.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x01;
+			material_hue = getHue(material_obj);
+			list cloth = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc", 0x0F95, "bolt of cloth";
+			selectType(crafter, this, 0x11, "Choose a category.", cloth);
+		} else {
+			bark(user, "There's no cloth on that");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	case 0x1067
+	case 0x1068
+	case 0x1081
+	case 0x1082
+	case 0x1078
+	case 0x1079
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That leather belongs to someone else.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		if (hasObjVar(material_obj, "inUse")) {
+			systemMessage(user, "Someone else is using that leather.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(material_obj, "inUse", 0x01);
+			attachscript(material_obj, "removeinuse");
+			callback(material_obj, 0x3C, 0x1B);
+		}
+		Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+		if (material_amount > 0x00) {
+			is_cloth_bolt = 0x00;
+			list leather = 0x1710, "footwear", 0x13CC, "leather armor", 0x13DB, "studded armor", 0x1C02, "female armor";
+			selectType(crafter, this, 0x12, "Choose a category.", leather);
+		} else {
+			bark(user, "There's no leather on that");
+			if (hasObjVar(material_obj, "inUse")) {
+				removeObjVar(material_obj, "inUse");
+			}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	default
+		systemMessage(user, "Can't use a sewing kit on that.");
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x11) {
+	switch(listindex) {
+	case 0x01
+		list shirts = 0x1517, "Shirt - takes 8 cloth.", 0x1515, "Cloak - takes 14 cloth.", 0x1EFD, "Fancy shirt - takes 8 cloth.", 0x1EFF, "Fancy dress - takes 12 cloth.", 0x1F01, "Plain dress - takes 10 cloth.", 0x1F03, "Robe - takes 16 cloth.";
+		selectType(crafter, this, 0x13, "What kind of shirt?", shirts);
+		break;
+	case 0x02
+		list pants = 0x1539, "Fancy pants - takes 8 cloth.", 0x1537, "Kilt - takes 8 cloth.", 0x1516, "Skirt - takes 10 cloth.";
+		selectType(crafter, this, 0x14, "What kind of pants?", pants);
+		break;
+	case 0x03
+		list misc = 0x1544, "Skullcap - takes 2 cloth.", 0x1540, "Bandana - takes 2 cloth.", 0x1541, "Body sash - takes 4 cloth.", 0x153B, "Half apron - takes 6 cloth.", 0x153D, "Full apron - takes 10 cloth.";
+		selectType(crafter, this, 0x15, "What do you want to make?", misc);
+		break;
+	case 0x04
+		list bolt = 0x0F95, "Bolt of cloth - takes 50 cloth.", 0x0F96, "Bolt of cloth - takes 50 cloth.", 0x0F97, "Bolt of cloth - takes 50 cloth.";
+		selectType(crafter, this, 0x3B, "What do you want to make?", bolt);
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x13) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x1517
+	case 0x1EFD
+		material_cost = 0x08;
+		break;
+	case 0x1F01
+		material_cost = 0x0A;
+		break;
+	case 0x1EFF
+		material_cost = 0x0C;
+		break;
+	case 0x1515
+		material_cost = 0x0E;
+		break;
+	case 0x1F03
+		material_cost = 0x10;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x14) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x1539
+	case 0x1537
+		material_cost = 0x08;
+		break;
+	case 0x1516
+		material_cost = 0x0A;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x15) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x1544
+	case 0x1540
+		material_cost = 0x02;
+		break;
+	case 0x1541
+		material_cost = 0x04;
+		break;
+	case 0x153B
+		material_cost = 0x06;
+		break;
+	case 0x153D
+		material_cost = 0x0A;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x3B) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+		material_cost = 0x32;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x12) {
+	switch(listindex) {
+	case 0x01
+		list Q5SU = 0x170B, "Boots - take 8 leather.", 0x170D, "Sandals - take 4 leather.", 0x1710, "Shoes - take 6 leather.", 0x1712, "Thigh boots - take 10 leather.";
+		selectType(crafter, this, 0x26, "What kind of shoes?", Q5SU);
+		break;
+	case 0x02
+		list Q52K = 0x13C7, "Leather gorget - takes 4 leather.", 0x13C6, "Leather gloves - takes 6 leather.", 0x13C5, "Leather sleeves - takes 8 leather.", 0x13CB, "Leather leggings - takes 10 leather.", 0x13CC, "Leather tunic - takes 12 leather.";
+		selectType(crafter, this, 0x16, "What kind of leather armor?", Q52K);
+		break;
+	case 0x03
+		list Q5XD = 0x13D6, "Studded gorget - takes 6 leather.", 0x13D5, "Studded gloves - takes 8 leather.", 0x13D4, "Studded sleeves - takes 10 leather.", 0x13DA, "Studded leggings - takes 12 leather.", 0x13DB, "Studded tunic - takes 14 leather.";
+		selectType(crafter, this, 0x17, "What kind of studded armor?", Q5XD);
+		break;
+	case 0x04
+		list Q4P0 = 0x1C00, "Shorts - take 4 leather.", 0x1C02, "One piece - takes 10 leather.", 0x1C06, "One Piece - takes 8 leather.", 0x1C08, "Skirt - takes 6 leather.", 0x1C0A, "Top - takes 4 leather.", 0x1C0C, "Top - takes 4 leather.";
+		selectType(crafter, this, 0x2A, "What kind of female armor?", Q4P0);
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x26) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x170D
+		material_cost = 0x04;
+		break;
+	case 0x1710
+		material_cost = 0x06;
+		break;
+	case 0x170B
+		material_cost = 0x08;
+		break;
+	case 0x1712
+		material_cost = 0x0A;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x16) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x13C7
+		material_cost = 0x04;
+		break;
+	case 0x13C6
+		material_cost = 0x06;
+		break;
+	case 0x13C5
+		material_cost = 0x08;
+		break;
+	case 0x13CB
+		material_cost = 0x0A;
+		break;
+	case 0x13CC
+		material_cost = 0x0C;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x17) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x13D6
+		material_cost = 0x06;
+		break;
+	case 0x13D5
+		material_cost = 0x08;
+		break;
+	case 0x13D4
+		material_cost = 0x0A;
+		break;
+	case 0x13DA
+		material_cost = 0x0C;
+		break;
+	case 0x13DB
+		material_cost = 0x0E;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x2A) {
+	garment_type = objtype;
+	switch(objtype) {
+	case 0x1C00
+	case 0x1C0A
+	case 0x1C0C
+		material_cost = 0x04;
+		break;
+	case 0x1C08
+		material_cost = 0x06;
+		break;
+	case 0x1C06
+		material_cost = 0x08;
+		break;
+	case 0x1C02
+		material_cost = 0x0A;
+		break;
+	default
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	if (material_cost > material_amount) {
+		barkTo(material_obj, crafter, "There's not enough material to make this.");
+		if (hasObjVar(material_obj, "inUse")) {
+			removeObjVar(material_obj, "inUse");
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	attempt_tailoring();
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+function void create_garment() {
+	obj garment;
+	int cloth_remainder = 0x32 - material_cost;
+	obj leftover_cloth;
+	list temp_list;
+	int material_remaining = material_amount - material_cost;
+	int result;
+	obj backpack = getBackpack(crafter);
+	loc location = getLocation(crafter);
+	string name = getNameByType(garment_type);
+	if (is_cloth_bolt) {
+		is_cloth_bolt = 0x00;
+		switch(getObjType(material_obj)) {
+		case 0x0F95
+		case 0x0F96
+		case 0x0F97
+		case 0x0F98
+		case 0x0F99
+		case 0x0F9A
+		case 0x0F9B
+		case 0x0F9C
+			leftover_cloth = createNoResObjectAt(0x1766, getLocation(crafter));
+			garment = createNoResObjectAt(garment_type, getLocation(crafter));
+			sfx(location, 0x0248, 0x00);
+			transferResources(leftover_cloth, material_obj, 0x32, "cloth");
+			transferResources(garment, leftover_cloth, material_cost, "cloth");
+			setHue(leftover_cloth, material_hue);
+			setHue(garment, material_hue);
+			if (canHold(backpack, leftover_cloth)) {
+				int put_result = putObjContainer(leftover_cloth, backpack);
+				systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
+			} else {
+				systemMessage(crafter, "You place the left over cloth pieces at your feet.");
+			}
+			int src_cloth_amt;
+			int leftover_cloth_amt;
+			result = getResource(leftover_cloth_amt, leftover_cloth, "cloth", 0x03, 0x02);
+			result = getResource(src_cloth_amt, material_obj, "cloth", 0x03, 0x02);
+			if ((getQuantity(material_obj) == 0x01) && (src_cloth_amt < 0x32)) {
+				deleteObject(material_obj);
+			}
+			if ((getQuantity(leftover_cloth) == 0x01) && (leftover_cloth_amt < 0x01)) {
+				deleteObject(leftover_cloth);
+			}
+			break;
+		default
+			garment = createNoResObjectAt(garment_type, getLocation(crafter));
+			sfx(location, 0x0248, 0x00);
+			transferResources(garment, material_obj, material_cost, "cloth");
+			setHue(garment, material_hue);
+			if ((getQuantity(material_obj) == 0x01) && (material_remaining < 0x01)) {
+				deleteObject(material_obj);
+			}
+			break;
+		}
+	} else {
+		garment = createNoResObjectAt(garment_type, getLocation(crafter));
+		sfx(location, 0x0248, 0x00);
+		transferResources(garment, material_obj, material_cost, "leather");
+		if ((getQuantity(material_obj) == 0x01) && (material_remaining < 0x01)) {
+			deleteObject(material_obj);
+		}
+	}
+	if (canHold(backpack, garment)) {
+		put_result = putObjContainer(garment, backpack);
+		systemMessage(crafter, "You create the " + name + " and put it in your backpack.");
+	} else {
+		systemMessage(crafter, "You create the " + name + " and put it at your feet.");
+	}
+	if (hasObjVar(material_obj, "inUse")) {
+		removeObjVar(material_obj, "inUse");
+	}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	if (consume_item_durability(crafter, this)) {
+		deleteObject(this);
+	}
+	return();
+}
+
+function void handle_tailoring_failure() {
+	obj created_cloth_item;
+	int skill_tier_level;
+	int damage_multiplier;
+	int material_loss_amount;
+	int transfer_amount;
+	list unused_resource_list;
+	int Q55R = material_amount - material_cost;
+	int Q4Q1;
+	obj user_backpack = getBackpack(crafter);
+	loc location = getLocation(crafter);
+	string resource_type;
+	resource_type = "cloth";
+	skill_tier_level = (getSkillLevelReal(crafter, 0x22) / 0x64);
+	switch(skill_tier_level) {
+	case 0x0A
+	case 0x09
+	case 0x08
+		damage_multiplier = 0x04;
+		break;
+	case 0x07
+	case 0x06
+	case 0x05
+	case 0x04
+		damage_multiplier = 0x02;
+		break;
+	default
+		damage_multiplier = 0x01;
+		break;
+	}
+	material_loss_amount = (material_cost / damage_multiplier) - (random(0x00, (material_cost / damage_multiplier)));
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	switch(getObjType(material_obj)) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+	case 0x0F98
+	case 0x0F99
+	case 0x0F9A
+	case 0x0F9B
+	case 0x0F9C
+		transfer_amount = 0x32 - material_loss_amount;
+		created_cloth_item = createNoResObjectAt(0x1766, getLocation(crafter));
+		transferResources(created_cloth_item, material_obj, transfer_amount, "cloth");
+		setHue(created_cloth_item, material_hue);
+		if (canHold(user_backpack, created_cloth_item)) {
+			int container_insert_result = putObjContainer(created_cloth_item, user_backpack);
+			systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
+		} else {
+			systemMessage(crafter, "You place the left over cloth pieces at your feet.");
+		}
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
+		int extracted_resource_amount;
+		Q4Q1 = getResource(extracted_resource_amount, material_obj, "cloth", 0x03, 0x02);
+		if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x32)) {
+			deleteObject(material_obj);
+		}
+		break;
+	case 0x175D
+	case 0x175E
+	case 0x175F
+	case 0x1760
+	case 0x1761
+	case 0x1762
+	case 0x1763
+	case 0x1764
+	case 0x1765
+	case 0x1766
+	case 0x1767
+	case 0x1768
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
+		returnResourcesToBank(material_obj, material_loss_amount, "cloth");
+		break;
+	case 0x1067
+	case 0x1068
+	case 0x1081
+	case 0x1082
+	case 0x1078
+	case 0x1079
+		systemMessage(crafter, "Tailoring failed. Some of the leather is ruined.");
+		returnResourcesToBank(material_obj, material_loss_amount, "leather");
+		break;
+	}
+	Q4Q1 = getResource(extracted_resource_amount, material_obj, resource_type, 0x03, 0x02);
+	if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x01)) {
+		deleteObject(material_obj);
+	}
+	return();
+}
+
+function void attempt_tailoring() {
+	int skill_check = testSkillReal(crafter, 0x22);
+	if (skill_check < 0x01) {
+		handle_tailoring_failure();
+	} else {
+		create_garment();
+	}
+	return();
+}
+
+trigger callback(0x1B) {
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: itemmanip.m ---
+inherits sndfx;
+
+function void change_object_type_and_script(obj Q5G0, int newType) {
+	int old_object_type = getObjType(target_object);
+	string old_type_string = old_object_type;
+	string new_type_string = newType;
+	if (old_object_type != newType) {
+		setType(target_object, newType);
+		attachScript(target_object, new_type_string);
+		detachScript(target_object, old_type_string);
+	}
+	return();
+}
+
+function void describe_resource_contents(obj looker, string Q5N4) {
+	int resource_amount_contained;
+	if (getResource(resource_amount_contained, this, resource_type_name, 0x03, 0x02)) {
+		if (resource_amount_contained > 0x00) {
+			string amount_string_for_bark = resource_amount_contained;
+			barkTo(this, looker, "contains " + amount_string_for_bark + " " + resource_type_name);
+		}
+	} else {
+	}
+	return();
+}
+
+function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+	int source_resource_amount;
+	int dest_current_amount;
+	int dest_max_capacity;
+	int overflow_remainder;
+	int final_destination_amount;
+	int Q4Q1;
+	Q4Q1 = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
+	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
+		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
+		final_destination_amount = dest_max_capacity;
+		overflow_remainder = source_resource_amount - (dest_max_capacity - dest_current_amount);
+	} else {
+		transferResources(destination_container, source_container, source_resource_amount, resource_type_name);
+		final_destination_amount = dest_current_amount + source_resource_amount;
+		overflow_remainder = 0x00;
+	}
+	appendToList(result_values_list, overflow_remainder);
+	appendToList(result_values_list, final_destination_amount);
+	return();
+}
+
+function void update_facing_type(int north, int east, int south, int west) {
+	loc cur_loc = getLocation(this);
+	loc ref_loc;
+	if (hasObjVar(this, "LOCATION")) {
+		ref_loc = getObjVar(this, "LOCATION");
+	} else {
+		ref_loc = cur_loc;
+	}
+	int ref_x = getX(ref_loc);
+	int ref_y = getY(ref_loc);
+	int cur_x = getX(cur_loc);
+	int cur_y = getY(cur_loc);
+	int dx = ref_x - cur_x;
+	int dy = ref_y - cur_y;
+	int abs_dx;
+	int abs_dy;
+	int neg_one = 0x00 - 0x01;
+	if (dx < 0x00) {
+		abs_dx = dx * neg_one;
+	} else {
+		abs_dx = dx;
+	}
+	if (dy < 0x00) {
+		abs_dy = dy * neg_one;
+	} else {
+		abs_dy = dy;
+	}
+	if (abs_dx == abs_dy) {
+		if ((abs_dx == 0x00) && (abs_dy == 0x00)) {
+			return();
+		}
+		int rand_tie = random(0x00, 0x01);
+		if (rand_tie) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	} else {
+		if (abs_dx > abs_dy) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	}
+	loc location = getLocation(this);
+	setObjVar(this, "LOCATION", location);
+	return();
+}
+
+function int is_metal_armor(int Q5HC) {
+	switch(item_type_id) {
+	case 0x0C95
+	case 0x0C96
+	case 0x0C9E
+	case 0x0CCA
+	case 0x0CCB
+	case 0x0CCC
+	case 0x0CCD
+	case 0x0CCE
+	case 0x0CCF
+	case 0x0CD0
+	case 0x0CD1
+	case 0x0CD2
+	case 0x0CD3
+	case 0x0CD4
+	case 0x0CD5
+	case 0x0CD6
+	case 0x0CD7
+	case 0x0CD8
+	case 0x0CD9
+	case 0x0CDA
+	case 0x0CDB
+	case 0x0CDC
+	case 0x0CDD
+	case 0x0CDE
+	case 0x0CDF
+	case 0x0CE0
+	case 0x0CE1
+	case 0x0CE2
+	case 0x0CE3
+	case 0x0CE4
+	case 0x0CE5
+	case 0x0CE6
+	case 0x0CE8
+	case 0x0CF8
+	case 0x0CF9
+	case 0x0CFA
+	case 0x0CFB
+	case 0x0CFC
+	case 0x0CFD
+	case 0x0CFE
+	case 0x0CFF
+	case 0x0D00
+	case 0x0D01
+	case 0x0D02
+	case 0x0D03
+	case 0x0D41
+	case 0x0D42
+	case 0x0D43
+	case 0x0D44
+	case 0x0D45
+	case 0x0D46
+	case 0x0D47
+	case 0x0D48
+	case 0x0D49
+	case 0x0D4A
+	case 0x0D4B
+	case 0x0D4C
+	case 0x0D4D
+	case 0x0D4E
+	case 0x0D4F
+	case 0x0D50
+	case 0x0D51
+	case 0x0D52
+	case 0x0D53
+	case 0x0D6E
+	case 0x0D6F
+	case 0x0D70
+	case 0x0D71
+	case 0x0D72
+	case 0x0D73
+	case 0x0D74
+	case 0x0D75
+	case 0x0D76
+	case 0x0D77
+	case 0x0D78
+	case 0x0D79
+	case 0x0D7A
+	case 0x0D7B
+	case 0x0D7C
+	case 0x0D7D
+	case 0x0D7E
+	case 0x0D7F
+	case 0x0D84
+	case 0x0D85
+	case 0x0D86
+	case 0x0D87
+	case 0x0D88
+	case 0x0D89
+	case 0x0D8A
+	case 0x0D8B
+	case 0x0D8C
+	case 0x0D8D
+	case 0x0D8E
+	case 0x0D8F
+	case 0x0D90
+	case 0x0D94
+	case 0x0D95
+	case 0x0D96
+	case 0x0D97
+	case 0x0D98
+	case 0x0D99
+	case 0x0D9A
+	case 0x0D9A
+	case 0x0D9C
+	case 0x0D9D
+	case 0x0D9E
+	case 0x0D9F
+	case 0x0DA0
+	case 0x0DA1
+	case 0x0DA2
+	case 0x0DA3
+	case 0x0DA4
+	case 0x0DA5
+	case 0x0DA6
+	case 0x0DA7
+	case 0x0DA8
+	case 0x0DA9
+	case 0x0DAA
+	case 0x0DAB
+	case 0x12B6
+	case 0x12B7
+	case 0x12B8
+	case 0x12B9
+	case 0x12BA
+	case 0x12BB
+	case 0x12BC
+	case 0x12BD
+	case 0x12BE
+	case 0x1323
+	case 0x12C0
+	case 0x12C1
+	case 0x12C2
+	case 0x12C3
+	case 0x12C4
+	case 0x12C5
+	case 0x12C6
+	case 0x12C7
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_slashing_weapon(int Q5HC) {
+	switch(item_type_id) {
+	case 0x025C
+	case 0x025D
+	case 0x025E
+	case 0x025F
+	case 0x0260
+	case 0x0261
+	case 0x0262
+	case 0x0263
+	case 0x0264
+	case 0x0265
+	case 0x0266
+	case 0x0267
+	case 0x0268
+	case 0x0269
+	case 0x026A
+	case 0x026B
+	case 0x026C
+	case 0x026D
+	case 0x026E
+	case 0x026F
+	case 0x0270
+	case 0x0271
+	case 0x0272
+	case 0x0273
+	case 0x0274
+	case 0x0275
+	case 0x0276
+	case 0x027D
+	case 0x027E
+	case 0x027F
+	case 0x0280
+	case 0x053B
+	case 0x053C
+	case 0x053D
+	case 0x053E
+	case 0x053F
+	case 0x0540
+	case 0x0541
+	case 0x0542
+	case 0x0543
+	case 0x0544
+	case 0x0545
+	case 0x0546
+	case 0x0547
+	case 0x0548
+	case 0x0549
+	case 0x054A
+	case 0x054B
+	case 0x054C
+	case 0x054D
+	case 0x054E
+	case 0x054F
+	case 0x0551
+	case 0x0552
+	case 0x0553
+	case 0x056A
+	case 0x16E4
+	case 0x16E5
+	case 0x16E6
+	case 0x16E7
+	case 0x16E8
+	case 0x16E9
+	case 0x16EA
+	case 0x16EB
+	case 0x16EC
+	case 0x16ED
+	case 0x16EE
+	case 0x16EF
+	case 0x16F0
+	case 0x16F1
+	case 0x16F2
+	case 0x16F3
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_wieldable_armor(int Q5HC) {
+	if ((item_type_id >= 0xDC) && (item_type_id <= 0xE7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xEC) && (item_type_id <= 0xF7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xFC) && (item_type_id <= 0x0107)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x010C) && (item_type_id <= 0x0117)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x011E) && (item_type_id <= 0x0129)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0141) && (item_type_id <= 0x0144)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x01D3) && (item_type_id <= 0x01DA)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x021F) && (item_type_id <= 0x0243)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06CD) && (item_type_id <= 0x06DD)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06EB) && (item_type_id <= 0x06FE)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0709) && (item_type_id <= 0x0720)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0727) && (item_type_id <= 0x073E)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0745) && (item_type_id <= 0x075C)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x07BD) && (item_type_id <= 0x07D4)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0245) && (item_type_id <= 0x026D)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int consume_item_durability(obj user, obj Q66L) {
+	if (hasObjVar(target_item, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
+		if (lifeRemaining > 0x01) {
+			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
+		} else {
+			string name = getNameByType(getObjType(this));
+			systemMessage(user, "You destroyed the " + name + ".");
+			return(0x01);
+		}
+	} else {
+		setObjVar(target_item, "lifeRemaining", 0x32);
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: sndfx.m ---
+inherits sk_table;
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+

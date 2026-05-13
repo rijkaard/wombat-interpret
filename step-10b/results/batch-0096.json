@@ -1,0 +1,13 @@
+{
+  "bounty.postKillerToBB.Q51M": "kill_list",
+  "bounty.postKillerToBB.Q47Z": "bboard",
+  "bounty.postKillerToBB.Q58D": "parchment",
+  "bounty.postKillerToBB.Q5NR": "gold",
+  "bounty.postKillerToBB.Q48S": "tp_result",
+  "bounty.postKillerToBB.Q463": "gold_amount",
+  "bounty.postKillerToBB.Q5Y5": "title_prefix",
+  "bounty.postKillerToBB.Q5Y6": "title_suffix",
+  "bounty.postKillerToBB.Q67E": "victim_name_a",
+  "bounty.postKillerToBB.Q67F": "victim_name_b",
+  "bounty.postKillerToBB.Q600": "kill_count"
+}

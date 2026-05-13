@@ -1,0 +1,250 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+append(list, any)
+int numInList(list)
+removeItem(list, int)
+clearList(list)
+int hasScript(obj, str)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+int teleport(obj, loc)
+loc getLocation(obj)
+int getFame(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getPlayersInRange(list, loc, int)
+int getTemplate(obj)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+
+=== FUNCTION: find.m / function filter_objects ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  find.filter_objects.Q57R  [list param]
+
+--- FUNCTION SOURCE: find.m ---
+function int filter_objects(list Q57R) {
+	int match_count = numInList(objects_to_filter);
+	if (hasObjVar(this, "findScript")) {
+		int previous_list_count = match_count;
+		match_count = 0x00;
+		string find_script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < previous_list_count; i++) {
+			obj candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasScript(candidate, find_script_name)) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	if (hasObjVar(this, "findTemplate")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		int find_template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (getTemplate(candidate) == find_template_id) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	if (hasObjVar(this, "findObjVarInt")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		string find_objvar_name = getObjVar(this, "findObjVarInt");
+		int objvar_min_value = getObjVar(this, "minValue");
+		int objvar_max_value = getObjVar(this, "maxValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasObjVar(candidate, find_objvar_name)) {
+				int val = getObjVar(candidate, find_objvar_name);
+				if ((val >= objvar_min_value) && (val <= objvar_max_value)) {
+					match_count++;
+					append(objects_to_filter, candidate);
+				}
+			}
+		}
+	}
+	if (hasObjVar(this, "findObjVarObj")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		find_objvar_name = getObjVar(this, "findObjVarObj");
+		obj expected_objvar_value = getObjVar(this, "objValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasObjVar(candidate, find_objvar_name)) {
+				if (expected_objvar_value == getObjVar(candidate, find_objvar_name)) {
+					match_count++;
+					append(objects_to_filter, candidate);
+				}
+			}
+		}
+	}
+	if (hasObjVar(this, "findFame")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		int fame_threshold = getObjVar(this, "findFame");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (getFame(candidate) >= fame_threshold) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	return(match_count);
+}
+
+--- FULL SCRIPT: find.m ---
+member list scan_results;
+
+member int match_count;
+
+function int filter_objects(list Q57R) {
+	int match_count = numInList(objects_to_filter);
+	if (hasObjVar(this, "findScript")) {
+		int previous_list_count = match_count;
+		match_count = 0x00;
+		string find_script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < previous_list_count; i++) {
+			obj candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasScript(candidate, find_script_name)) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	if (hasObjVar(this, "findTemplate")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		int find_template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (getTemplate(candidate) == find_template_id) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	if (hasObjVar(this, "findObjVarInt")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		string find_objvar_name = getObjVar(this, "findObjVarInt");
+		int objvar_min_value = getObjVar(this, "minValue");
+		int objvar_max_value = getObjVar(this, "maxValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasObjVar(candidate, find_objvar_name)) {
+				int val = getObjVar(candidate, find_objvar_name);
+				if ((val >= objvar_min_value) && (val <= objvar_max_value)) {
+					match_count++;
+					append(objects_to_filter, candidate);
+				}
+			}
+		}
+	}
+	if (hasObjVar(this, "findObjVarObj")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		find_objvar_name = getObjVar(this, "findObjVarObj");
+		obj expected_objvar_value = getObjVar(this, "objValue");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (hasObjVar(candidate, find_objvar_name)) {
+				if (expected_objvar_value == getObjVar(candidate, find_objvar_name)) {
+					match_count++;
+					append(objects_to_filter, candidate);
+				}
+			}
+		}
+	}
+	if (hasObjVar(this, "findFame")) {
+		previous_list_count = match_count;
+		match_count = 0x00;
+		int fame_threshold = getObjVar(this, "findFame");
+		for (i = 0x00; i < previous_list_count; i++) {
+			candidate = objects_to_filter[0x00];
+			removeItem(objects_to_filter, 0x00);
+			if (getFame(candidate) >= fame_threshold) {
+				match_count++;
+				append(objects_to_filter, candidate);
+			}
+		}
+	}
+	return(match_count);
+}
+
+function void scan() {
+	clearList(scan_results);
+	if (hasObjVar(this, "findMobiles")) {
+		getMobsInRange(scan_results, getLocation(this), 0x1388);
+	} else {
+		if (hasObjVar(this, "findPlayers")) {
+			getPlayersInRange(scan_results, getLocation(this), 0x1388);
+		}
+	}
+	match_count = filter_objects(scan_results);
+	return();
+}
+
+trigger use {
+	if (!isEditing(user)) {
+		systemMessage(user, "This is a GM only tool.");
+		return(0x01);
+	}
+	systemMessage(user, "Enter a search command:");
+	textEntry(this, user, 0x029A, 0x00, "Enter a search command:");
+	return(0x01);
+}
+
+trigger textentry(0x029A) {
+	if (!isEditing(sender)) {
+		systemMessage(sender, "This is a GM only tool.");
+		return(0x00);
+	}
+	if (text == "scan") {
+		scan();
+		systemMessage(sender, "" + match_count + " matching mobiles were found.");
+		return(0x00);
+	}
+	int Q5FR = text;
+	if ((Q5FR < 0x00) || (Q5FR >= match_count)) {
+		systemMessage(sender, "Invalid mobile");
+		return(0x00);
+	}
+	int Q4Q1 = teleport(sender, getLocation(scan_results[Q5FR]));
+	return(0x00);
+}
+

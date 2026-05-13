@@ -1,0 +1,71 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+bark(obj, str)
+
+=== FUNCTION: door_one.m / trigger message("unlocked") ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  door_one.@message("unlocked").Q5DQ  [int local]
+
+--- FUNCTION SOURCE: door_one.m ---
+trigger message("unlocked") {
+	int Q5DQ;
+	if (!hasObjVar(this, "unlocked")) {
+		setObjVar(this, "unlocked", Q5DQ);
+		callback(this, 0x78, 0x01);
+	}
+	return(0x00);
+}
+
+--- FULL SCRIPT: door_one.m ---
+trigger message("unlocked") {
+	int Q5DQ;
+	if (!hasObjVar(this, "unlocked")) {
+		setObjVar(this, "unlocked", Q5DQ);
+		callback(this, 0x78, 0x01);
+	}
+	return(0x00);
+}
+
+trigger use {
+	if (!hasObjVar(this, "unlocked")) {
+		bark(this, "This door appears to be locked.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger callback(0x01) {
+	if (hasObjVar(this, "unlocked")) {
+		removeObjVar(this, "unlocked");
+	}
+	return(0x00);
+}
+

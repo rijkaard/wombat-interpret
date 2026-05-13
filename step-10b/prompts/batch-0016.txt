@@ -1,0 +1,82 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+int numInList(list)
+message(obj, str, list)
+int isMobile(obj)
+loc getLocation(obj)
+loseHP(obj, int)
+getObjectsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+
+=== FUNCTION: 4506.m / function activate ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  4506.activate.Q61V  [loc local]
+  4506.activate.Q67L  [list local]
+  4506.activate.Q53A  [int local]
+
+--- FUNCTION SOURCE: 4506.m ---
+function void activate(obj victim) {
+	loc Q61V = getLocation(this);
+	doLocAnimation(Q61V, 0x119B, 0x0A, 0x05, 0x00, 0x00);
+	list Q67L;
+	getObjectsAt(Q67L, Q61V);
+	appendToList(Q67L, victim);
+	int Q53A = numInList(Q67L);
+	for (int i = 0x00; i < Q53A; i++) {
+		if (isMobile(Q67L[i])) {
+			loseHP(Q67L[i], 0x0A);
+		}
+	}
+	return();
+}
+
+--- FULL SCRIPT: 4506.m ---
+function void activate(obj victim) {
+	loc Q61V = getLocation(this);
+	doLocAnimation(Q61V, 0x119B, 0x0A, 0x05, 0x00, 0x00);
+	list Q67L;
+	getObjectsAt(Q67L, Q61V);
+	appendToList(Q67L, victim);
+	int Q53A = numInList(Q67L);
+	for (int i = 0x00; i < Q53A; i++) {
+		if (isMobile(Q67L[i])) {
+			loseHP(Q67L[i], 0x0A);
+		}
+	}
+	return();
+}
+
+trigger message("activate") {
+	activate(this);
+	return(0x01);
+}
+
+trigger enterrange(0x00) {
+	activate(target);
+	return(0x01);
+}
+

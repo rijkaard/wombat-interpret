@@ -1,0 +1,16 @@
+{
+  "flame_bridge_switch.@use.Q4PV": "flame_types",
+  "flame_bridge_switch.@use.Q5Z5": "objs_at",
+  "flame_bridge_switch.@use.Q4OM": "tile_loc",
+  "flame_bridge_switch.@use.Q5VV": "x_start",
+  "flame_bridge_switch.@use.Q5VW": "y_base",
+  "flame_bridge_switch.@use.Q4NW": "x_end",
+  "flame_bridge_switch.@use.Q5W1": "z",
+  "flame_bridge_switch.@use.Q5IN": "flame_obj",
+  "flame_bridge_switch.@use.Q5F5": "flame_type",
+  "flame_bridge_switch.@use.Q5IJ": "is_clear",
+  "flame_bridge_switch.@use.Q5Z8": "obj_type",
+  "flame_bridge_switch.@use.Q5ZA": "y",
+  "flame_bridge_switch.@use.Q51K": "row",
+  "flame_bridge_switch.@use.Q518": "idx"
+}

@@ -1,0 +1,1201 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+prependToList(list, any)
+int numInList(list)
+int isInList(list, any)
+clearList(list)
+copyList(list, list)
+split(list, str)
+concat(str, str)
+int strtoi(str)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int canExistAt(loc, int, int)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+int getFacing(obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHumanBodyType(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isNPC(obj)
+int isDead(obj)
+obj containedBy(obj)
+ebarkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+int isRiding(obj)
+int getNotoriety(obj)
+int getNotorietyLevelByNot(int)
+setCurHP(obj, int)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+obj getItemAtSlot(obj, int)
+int getSkillLevel(obj, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int getHeight(obj)
+int isInvisible(obj)
+setInvisible(obj, int)
+int canSeeObj(obj, obj)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+useItem(obj, obj)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj getLeader(obj)
+int hasObjType(obj, int)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+attack(obj, obj)
+obj isOnAnyMulti(obj)
+obj isAnyMultiBelow(loc)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalObjectAt(int, loc)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+destroyOne(obj)
+int objectsNearby(list, C, int, int)
+int isHair(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+makeInvulnerable(obj)
+int isGoldAccount(obj)
+
+=== FUNCTION: tutwisp.m / trigger callback(0x000182AD) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  tutwisp.@callback(0x000182AD).Q4IJ  [int local]
+
+--- FUNCTION SOURCE: tutwisp.m ---
+trigger callback(0x000182AD) {
+	int Q4IJ = getDistanceInTiles(getLocation(this), Q52H);
+	if ((Q4IJ < 0x16) && (state == 0x13)) {
+		if (hasScript(getItemAtSlot(this, 0x01), "tutwisp")) {
+			state = 0x16;
+		} else {
+			state = 0x14;
+		}
+		Q5QX();
+		return(0x00);
+	}
+	if (0x00) {
+		systemMessage(this, "Dist:" + Q4IJ + ":" + getLocation(this) + ":" + getLocation(Q5FQ));
+	}
+	callback(this, 0x03, 0x000182AD);
+	return(0x00);
+}
+
+--- FULL SCRIPT: tutwisp.m ---
+inherits globals;
+
+forward void Q5QX();
+
+forward void set_tutorial_hint_message();
+
+forward void delete_tutorial_wisp();
+
+forward void spawn_tutorial_wisp();
+
+forward void Q5QY(string Q58D);
+
+forward void create_dragon_slaying_notice();
+
+member int state;
+
+trigger death {
+	setCurHP(this, 0x03);
+	attack(this, attacker);
+	return(0x00);
+}
+
+trigger online {
+	loc Q53U = 0x0D6D, 0x0A56, 0x27;
+	obj Q5GE = getBackpack(this);
+	obj Q5FS = createGlobalNPCAt(0x05E0, Q53U, 0x05);
+	int Q4Q1 = putObjContainer(Q5FS, Q5GE);
+	state = 0x01;
+	callback(this, 0x09, 0x0001046C);
+	return(0x01);
+}
+
+trigger creation {
+	loc Q536 = 0x0E56, 0x0A3A, 0x00;
+	int Q4Q1 = teleport(this, Q536);
+	faceHere(this, 0x04);
+	state = 0x01;
+
+member string Q49J = "";
+
+member int Q5MI;
+
+member obj Q5HA = getBackpack(this);
+	attachScript(Q5HA, "tutpack");
+
+member loc Q54F = 0x0E9B, 0x0A7A, 0x28;
+
+member loc Q54D = 0x0E38, 0x0A23, 0x00;
+
+member loc Q529 = 0x0E38, 0x0A23, 0x00;
+
+member loc Q54E = 0x0E1C, 0x09AB, 0x00;
+
+member loc Q54I;
+
+member loc Q52H = 0x0D6D, 0x0A56, 0x27;
+
+member loc Q52E = 0x0E56, 0x0A60, (0x00 - 0x02);
+
+member obj Q5GT = createGlobalNPCAt(0x4C, Q54F, 0x01);
+
+member obj Q5F1 = createGlobalNPCAt(0x35, Q529, 0x01);
+
+member obj Q5GI = Q5F1;
+
+member obj Q5GK = createGlobalNPCAt(0x4B, Q54E, 0x01);
+
+member obj Q5FQ = createGlobalNPCAt(0x0221, Q52H, 0x01);
+
+member obj Q5FN = createGlobalObjectAt(0x1E5E, Q52E);
+	loc Q52G = 0x0E54, 0x0A3F, 0x00;
+	obj Q4N0;
+	obj Q4N1;
+	list doors;
+	getObjectsInRange(doors, Q52G, 0x02);
+	if (numInList(doors) > 0x00) {
+		Q4N0 = doors[0x00];
+	}
+	if (numInList(doors) > 0x01) {
+		Q4N1 = doors[0x01];
+	}
+	faceHere(Q5GT, 0x04);
+	setMaxFatigue(Q5GT, 0x00);
+	setCurFatigue(Q5GT, 0x00);
+	setMaxFatigue(Q5F1, 0x00);
+	setCurFatigue(Q5F1, 0x00);
+	setMaxFatigue(Q5GK, 0x00);
+	setCurFatigue(Q5GK, 0x00);
+	setMaxFatigue(Q5FQ, 0x00);
+	setCurFatigue(Q5FQ, 0x00);
+	attachScript(Q5GT, "tutsage");
+	attachScript(Q5F1, "tutarmorer");
+	attachScript(Q5F1, "tutprovisioner");
+	attachScript(Q5GK, "tutranger");
+	attachScript(Q5FQ, "tutdragon");
+	attachScript(Q5FN, "tutboard");
+	if (Q4N0 != NULL()) {
+		attachScript(Q4N0, "tutdoor");
+	}
+	if (Q4N1 != NULL()) {
+		attachScript(Q4N1, "tutdoor");
+	}
+	create_dragon_slaying_notice();
+	return(0x01);
+}
+
+trigger message("givenglass") {
+	state = 0x11;
+	Q5QX();
+	return(0x00);
+}
+
+trigger message("hammerquest") {
+	if ((hasObjType(this, 0x0FB4)) || (hasObjType(this, 0x0FB5)) || (hasObjType(this, 0x13E3)) || (hasObjType(this, 0x13E4))) {
+		state = 0x0B;
+		Q49J = "You need to open your inventory to give the hammer to the sage, open it by pressing Alt-I.";
+		callback(this, 0x0A, 0x0001046A);
+		return(0x00);
+	} else {
+		state = 0x08;
+	}
+	Q5QX();
+	return(0x00);
+}
+
+trigger message("swordquest") {
+	if ((hasObjType(this, 0x0F5E)) || (hasObjType(this, 0x0F5F)) || (hasObjType(this, 0x0F60)) || (hasObjType(this, 0x0F61)) || (hasObjType(this, 0x13B7)) || (hasObjType(this, 0x13B9)) || (hasObjType(this, 0x13B9)) || (hasObjType(this, 0x13BA))) {
+		state = 0x10;
+		Q49J = "Drag your sword from your inventory to the sage to give it to him, if you have it wielded, drag it from your 'paper doll,' which you open by pressing Alt-P.";
+		callback(this, 0x0A, 0x0001046A);
+		return(0x00);
+	} else {
+		state = 0x0D;
+	}
+	Q5QX();
+	return(0x00);
+}
+
+trigger message("usedme") {
+	switch(args[0x00]) {
+	case 0x01
+		if (state == 0x02) {
+			state = 0x03;
+			Q5QX();
+		}
+		break;
+	case 0x02
+		if (state == 0x04) {
+			state = 0x05;
+			Q5QX();
+		}
+		break;
+	case 0x08
+		if (state == 0x0B) {
+			state = 0x0C;
+			Q5QX();
+		}
+		break;
+	case 0x06
+		if (state == 0x12) {
+			state = 0x13;
+			callback(this, 0x03, 0x000182AD);
+			Q5QX();
+		}
+		break;
+	case 0x0A
+		if (getSkillLevel(this, 0x26) > 0x46) {
+			state = 0x16;
+			Q5QX();
+		}
+		break;
+	case 0x07
+		state = 0x18;
+		break;
+	case 0x09
+		Q49J = "Well, I have helped you all I can, I hope your adventures are as pleasant as they will be exciting!";
+		Q5QY(Q49J);
+		obj w = getObjVar(this, "curWisp");
+		stopFollowing(w);
+		detachScript(this, "tutwisp");
+		return(0x00);
+		break;
+	}
+	return(0x01);
+}
+
+trigger speech("*") {
+	list text;
+	string Q698;
+	split(text, arg);
+	Q698 = text[0x00];
+	if (0x00) {
+		if (Q698 == "face") {
+			systemMessage(this, "Dir:" + getFacing(this));
+		}
+		if (numInList(text) == 0x02) {
+			systemMessage(this, "2 in list");
+			Q698 = text[0x00];
+			if (Q698 == "state") {
+				Q698 = text[0x01];
+				int Q5Z4 = strtoi(Q698);
+				state = Q5Z4;
+				set_tutorial_hint_message();
+				systemMessage(this, "New State: " + state);
+				return(0x00);
+			}
+		}
+	}
+	for (int i = 0x00; i < numInList(text); i++) {
+		Q698 = text[i];
+		if (Q698 == "help") {
+			set_tutorial_hint_message();
+			Q5QY(Q49J);
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger message("leftme") {
+	int arg = args[0x00];
+	if (arg == 0x02) {
+		if (state == 0x05) {
+			state = 0x06;
+			Q5QX();
+		}
+	}
+	return(0x01);
+}
+
+trigger message("foundme") {
+	switch(args[0x00]) {
+	case 0x01
+		if (state == 0x01) {
+			state = 0x02;
+			Q5QX();
+		}
+		break;
+	case 0x02
+		if (state <= 0x03) {
+			state = 0x04;
+			Q5QX();
+		}
+		break;
+	case 0x03
+		if (state == 0x06) {
+			state = 0x07;
+			Q5QX();
+		}
+		if (state == 0x0A) {
+			state = 0x0B;
+			Q5QX();
+		}
+		if (state == 0x0F) {
+			state = 0x10;
+			Q5QX();
+		}
+		break;
+	case 0x04
+		if (state == 0x08) {
+			state = 0x09;
+			callback(this, 0x03, 0x00010469);
+			Q5QX();
+		}
+	case 0x05
+		if (state == 0x0D) {
+			state = 0x0E;
+			callback(this, 0x03, 0x00010469);
+			Q5QX();
+		}
+		break;
+	case 0x06
+		if (state == 0x11) {
+			state = 0x12;
+			Q5QX();
+		}
+		break;
+	case 0x07
+		if (state == 0x16) {
+			state = 0x17;
+			Q5QX();
+		}
+		if (state == 0x13) {
+			state = 0x14;
+			Q5QX();
+		}
+		break;
+	}
+	return(0x01);
+}
+
+trigger use {
+	if (state == 0x14) {
+		state = 0x15;
+		Q5QX();
+	}
+	return(0x01);
+}
+
+trigger killedtarget {
+	if (hasScript(attacker, "tutdragon")) {
+		state = 0x19;
+		Q5QX();
+	}
+	return(0x01);
+}
+
+trigger callback(0x000182AD) {
+	int Q4IJ = getDistanceInTiles(getLocation(this), Q52H);
+	if ((Q4IJ < 0x16) && (state == 0x13)) {
+		if (hasScript(getItemAtSlot(this, 0x01), "tutwisp")) {
+			state = 0x16;
+		} else {
+			state = 0x14;
+		}
+		Q5QX();
+		return(0x00);
+	}
+	if (0x00) {
+		systemMessage(this, "Dist:" + Q4IJ + ":" + getLocation(this) + ":" + getLocation(Q5FQ));
+	}
+	callback(this, 0x03, 0x000182AD);
+	return(0x00);
+}
+
+trigger callback(0x00010469) {
+	if (state == 0x09) {
+		if ((hasObjType(this, 0x0FB4)) || (hasObjType(this, 0x0FB5)) || (hasObjType(this, 0x13E3)) || (hasObjType(this, 0x13E4))) {
+			state = 0x0A;
+			Q5QX();
+			return(0x00);
+		}
+	}
+	if (state == 0x0E) {
+		if ((hasObjType(this, 0x0F5E)) || (hasObjType(this, 0x0F5F)) || (hasObjType(this, 0x0F60)) || (hasObjType(this, 0x0F61)) || (hasObjType(this, 0x13B7)) || (hasObjType(this, 0x13B8)) || (hasObjType(this, 0x13B9)) || (hasObjType(this, 0x13BA))) {
+			state = 0x0F;
+			Q5QX();
+			return(0x00);
+		}
+	}
+	callback(this, 0x03, 0x00010469);
+	return(0x00);
+}
+
+trigger callback(0x0001046A) {
+	Q5QY(Q49J);
+	set_tutorial_hint_message();
+	callback(this, 0x2D, 0x0001046B);
+	return(0x00);
+}
+
+trigger callback(0x0001046B) {
+	Q5MI++;
+	if (Q5MI > 0x02) {
+		string Q5Z9 = "Remember, you can ask me for 'help' if you need it.";
+		Q5QY(Q5Z9);
+		return(0x00);
+	}
+	Q5QY(Q49J);
+	callback(this, 0x3C * Q5MI, 0x0001046B);
+	return(0x00);
+}
+
+trigger callback(0x0001046C) {
+	Q5QY("Welcome to Ultima Online! I am thy guide wisp, and will help thee as thou dost explore the world of Britannia. Ask for 'help' if you need it!");
+	Q5QX();
+	return(0x00);
+}
+
+function void Q5QX() {
+	string Q68Y;
+	Q5MI = 0x00;
+	switch(state) {
+	case 0x01
+		Q49J = "Lets get out of the inn, shall we?  Walk to the door by moving your cursor so the arrow points at it, and then hold down the right mouse button.";
+		callback(this, 0x1E, 0x0001046A);
+		return();
+		break;
+	case 0x02
+		Q49J = "Now double click on the door to open it and then walk through.";
+		break;
+	case 0x03
+		Q49J = "Lets go find the town bulletin board and see whats going on.  Its " + getDirection(getLocation(this), Q52E) + " of here.  You might want to open your map to help navigate by pressing Alt-R.";
+		break;
+	case 0x04
+		Q49J = "Lets read the board and see whats going on in the area.  Double click the bulletin board to read the messages on it.";
+		break;
+	case 0x05
+		Q49J = "";
+		break;
+	case 0x06
+		Q49J = "That dragon sounds dangerous.  We should seek the aide of the sage in town to see if he can help us out, he is " + getDirection(getLocation(this), Q54F) + ".";
+		break;
+	case 0x07
+		Q49J = "There's the sage, ask him about the dragon and see if he can help.";
+		break;
+	case 0x08
+		Q49J = "That sword is sure to help, lets find the blacksmith, they're " + getDirection(getLocation(this), Q529) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x09
+		Q49J = "There's the shopkeeper, say 'shopkeeper' near him to get his attention and you'll be shown his inventory to shop from.";
+		break;
+	case 0x0A
+		Q49J = "Okay, we have the hammer for the sage, lets head " + getDirection(getLocation(this), Q54F) + ", back to the sage's home.";
+		break;
+	case 0x0B
+		Q49J = "You need to open your inventory to give the hammer to the sage, open it by pressing Alt-I.";
+		break;
+	case 0x0C
+		Q49J = "There's the hammer in your pack, while very close to the sage click on the hammer and drag it on top of the sage to give it to him, then right click on the inventory window to close it.";
+		break;
+	case 0x0D
+		Q49J = "Sheesh, a sword too eh?  Lets go back to the blacksmith's to buy one - " + getDirection(getLocation(this), Q529) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x0E
+		Q49J = "Shop now just like you did before.";
+		break;
+	case 0x0F
+		Q49J = "Okay, lets head back to the sage's home and hope this is all we need.";
+		break;
+	case 0x10
+		Q49J = "Drag your sword from your inventory to the sage to give it to him, if you have it wielded, drag it from your 'paper doll,' which you open by pressing Alt-P.";
+		break;
+	case 0x11
+		Q49J = "Well now that we finally have our enchanted sword, lets find the ranger to learn how to track the dragon down, he's most likely at the library, " + getDirection(getLocation(this), Q54E) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x12
+		Q49J = "There is the ranger now, ask him to 'teach tracking', and see how much he wants to teach you how to track.";
+		break;
+	case 0x13
+		Q49J = "You're as ready as you're going to be to take on the dragon, lets head out into the woods!";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x14
+		Q49J = "I have a feeling the dragon is near, you'd better wield your glass sword.  First open your 'paperdoll' by pressing Alt-P now.";
+		break;
+	case 0x15
+		Q49J = "Unwield anything you're wielding by dragging it from your paperdoll to your pack.  Now drag the sword from your inventory to the picture of you in the paperdoll and you will wield it!";
+		break;
+	case 0x16
+		Q49J = "Time to kill us a dragon.  Click on the skills button on your paperdoll, then the arrow next to 'actions'.  You should now see the tracking skill in the list if you scroll down with the red ribbon some, click on that, and then select 'creatures'.  A box will appear with the monsters nearby in it, click on the dragon in that box.  If there isn't a dragon, wander some more and try again.";
+		break;
+	case 0x17
+		Q49J = "There's the dragon!  Click on the button labeled 'peace' on your paperdoll.  This will change you to war mode.  Now walk VERY close to the dragon and double click on it to begin combat!";
+		break;
+	case 0x18
+		Q49J = "Combat has begun!  Slay the wicked beast!!";
+		break;
+	case 0x19
+		Q49J = "Congratulations!!  Take the items on the dragon's body and dragging them to your inventory.";
+		break;
+	}
+	Q5QY(Q49J);
+	set_tutorial_hint_message();
+	callback(this, 0x78, 0x0001046B);
+	return();
+}
+
+function void set_tutorial_hint_message() {
+	if (0x00) {
+		systemMessage(this, "STATE:" + state);
+	}
+	switch(state) {
+	case 0x01
+		Q49J = "Walk by holding down the right mouse button in the world around you.";
+		break;
+	case 0x02
+		Q49J = "Open the door by double clicking on it while standing next to it.";
+		break;
+	case 0x03
+		Q49J = "The bulletin board is " + getDirection(getLocation(this), Q52E) + ".";
+		break;
+	case 0x04
+		Q49J = "Double click the board to read the messages on it.";
+		break;
+	case 0x05
+		Q49J = "";
+		break;
+	case 0x06
+		Q49J = "The sage that can help us lives " + getDirection(getLocation(this), Q54F) + ".";
+		break;
+	case 0x07
+		Q49J = "Ask the sage about the 'dragon.'  Talk by typing in what you want so say and press enter.";
+		break;
+	case 0x08
+		Q49J = "The blacksmith's shoppe is " + getDirection(getLocation(this), Q529) + ".";
+		break;
+	case 0x09
+		Q49J = "Get the shopkeep's attention by saying 'shopkeep', and follow the menus to purchase items.";
+	case 0x0A
+		Q49J = "Lets head " + getDirection(getLocation(this), Q54F) + ", back towards the sage's home.";
+		break;
+	case 0x0B
+		Q49J = "Press Alt-I to open your inventory window.";
+		break;
+	case 0x0C
+		Q49J = "Drag the hammer from your inventory window to the sage to give it to him.";
+		break;
+	case 0x0D
+		Q49J = "The blacksmith's is " + getDirection(getLocation(this), Q529) + ".";
+		break;
+	case 0x0E
+		Q49J = "Get the shopkeep's attention by saying 'shopkeep.'";
+		break;
+	case 0x0F
+		Q49J = "Lets go back to the sage's home, " + getDirection(getLocation(this), Q54F) + ".";
+		break;
+	case 0x10
+		Q49J = "Drag the sword from your inventory window to the sage to give it to him.";
+		break;
+	case 0x11
+		Q49J = "The ranger is " + getDirection(getLocation(this), Q54E) + ".";
+		break;
+	case 0x12
+		Q49J = "Ask the ranger to 'teach tracking.'";
+		break;
+	case 0x13
+		Q49J = "Be careful!";
+		break;
+	case 0x14
+		Q49J = "Press Alt-P to open your 'paperdoll' window.";
+		break;
+	case 0x15
+		Q49J = "Drag the sword from your inventory to your paperdoll to wield it.";
+		break;
+	case 0x16
+		Q49J = "Press the skills button on your paper doll, click on the arrow by actions.  Select 'tracking' and try tracking creatures by double clicking the two-headed ettin in the window that just opened, and then select the dragon in the window following that to track it.";
+		break;
+	case 0x17
+		Q49J = "Attack the dragon by clicking on the 'peace' button on your paperdoll window, and then double clicking the dragon when near it.";
+		break;
+	case 0x18
+		Q49J = "You can do it!  Fear not my brave friend!!";
+		break;
+	case 0x19
+		Q49J = "Double click the dragon's body to see whats on it, and then drag things you want to your inventory.";
+		break;
+	}
+	return();
+}
+
+function void delete_tutorial_wisp() {
+	if (!hasObjVar(this, "curWisp")) {
+		return();
+	}
+	obj w = getObjVar(this, "curWisp");
+	deleteObject(w);
+	removeObjVar(this, "curWisp");
+	return();
+}
+
+function void spawn_tutorial_wisp() {
+	loc Q4VS = getLocation(this);
+	obj w = createGlobalNPCAt(0x021F, Q4VS, 0x03);
+	makeInvulnerable(w);
+	detachScript(w, "nonhuman");
+	followNpc(w, this, 0x00);
+	setObjVar(this, "curWisp", w);
+	return();
+}
+
+function void Q5QY(string Q58D) {
+	if (!hasObjVar(this, "curWisp")) {
+		spawn_tutorial_wisp();
+	}
+	obj Q68X = getObjVar(this, "curWisp");
+	if (getDistanceInTiles(getLocation(this), getLocation(Q68X)) > 0x08) {
+		delete_tutorial_wisp();
+		Q5QY(Q58D);
+		return();
+	}
+	ebarkTo(Q68X, this, Q58D);
+	return();
+}
+
+function void create_dragon_slaying_notice() {
+	obj notice_obj = createNoResObjectIn(0x0EB0, Q5FN);
+	list postText;
+	list lineTimes;
+	string hero_gender_term;
+	if (getSex(this) == 0x01) {
+		hero_gender_term = "heroine";
+	} else {
+		hero_gender_term = "hero";
+	}
+	appendToList(postText, "We need your help!");
+	appendToList(postText, "A horrible dragon hath");
+	appendToList(postText, "been terrorizing our");
+	appendToList(postText, "forests of late, and a");
+	appendToList(postText, "valiant " + hero_gender_term + " is");
+	appendToList(postText, "needed to rid us of the");
+	appendToList(postText, "scourge!");
+	appendToList(postText, "");
+	appendToList(postText, "Prithee, if thou canst");
+	appendToList(postText, "offer any aid, venture");
+	appendToList(postText, "forth into the forest");
+	appendToList(postText, "and slay this terrible");
+	appendToList(postText, "beast! Our best warriors");
+	appendToList(postText, "have tried and failed,");
+	appendToList(postText, "for their swords merely");
+	appendToList(postText, "bounced off the draconian");
+	appendToList(postText, "hide... mayhap a special");
+	appendToList(postText, "weapon is required, or");
+	appendToList(postText, "merely a stouter arm!");
+	appendToList(postText, "");
+	appendToList(postText, "Abandon us not in times");
+	appendToList(postText, "of need...");
+	appendToList(postText, "");
+	appendToList(postText, "-the citizens of Ocllo");
+	setObjVar(notice_obj, "postText", postText);
+	return();
+}
+
+trigger speech("*dismiss*") {
+	Q5QY("Very well, I will leave thee to thy exploration of Ocllo. I wish thee the best of luck!i Farewell!");
+	obj w = getObjVar(this, "curWisp");
+	stopFollowing(w);
+	detachScript(this, "tutwisp");
+	return(0x00);
+}
+
+
+--- INHERITED: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int is_location_in_multi(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int are_objects_in_same_multi(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(getLocation(second_object)));
+}
+
+function int is_obj_on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(first_object)) == isAnyMultiBelow(where));
+}
+
+function int is_obj_on_multi(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(subject)) == multi);
+}
+
+function obj get_multi_at_location(loc Q4G3) {
+	return(isAnyMultiBelow(where));
+}
+
+function obj get_multi_at_item_location(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int is_feature_disabled(obj user, string Q5H3, int Q480) {
+	if (is_disabled) {
+		string disable_message;
+		disable_message = feature_name;
+		concat(disable_message, " has been temporarily disabled.");
+		systemMessage(user, disable_message);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int pet_has_boss(obj pet, obj boss) {
+	list boss_list;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(boss_list, pet, "myBoss");
+	return(isInList(boss_list, boss));
+}
+
+function int can_resurrect_target(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int target_height = getHeight(usedon);
+			if (0x07 != canExistAt(target, target_height, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc user_loc = getLocation(user);
+			if ((getDistanceInTiles(user_loc, target) > 0x01) || (!are_objects_in_same_multi(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void setup_resurrection(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", resurrect_type);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int get_original_notoriety(obj Q68S) {
+	int orig_notoriety;
+	if (hasObjVar(target_player, "origNotoriety")) {
+		orig_notoriety = getObjVar(target_player, "origNotoriety");
+	} else {
+		orig_notoriety = getNotoriety(target_player);
+	}
+	return(orig_notoriety);
+}
+
+function int get_original_notoriety_level(obj Q68S) {
+	return(getNotorietyLevelByNot(get_original_notoriety(target)));
+}
+
+function int deduplicate_list(list Q5AG) {
+	int duplicate_count = 0x00;
+	list source_list;
+	copyList(source_list, item_list);
+	clearList(item_list);
+	obj it;
+	int num = numInList(source_list);
+	for (int i = 0x00; i < num; i++) {
+		it = source_list[i];
+		if (isInList(item_list, it)) {
+			duplicate_count++;
+		} else {
+			appendToList(item_list, it);
+		}
+	}
+	return(duplicate_count);
+}
+
+function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+	if (isInvisible(target_obj)) {
+		setInvisible(target_obj, 0x00);
+	}
+	if (remove_hidesk) {
+		if (hasScript(target_obj, "hidesk")) {
+			detachScript(target_obj, "hidesk");
+		}
+	}
+	return();
+}
+
+function void reveal(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void set_spell_caster(obj Q4P2, obj caster) {
+	setObjVar(spell_effect_object, "caster", caster);
+	return();
+}
+
+function obj get_spell_caster(obj Q4P2) {
+	obj caster = NULL();
+	if (hasObjVar(spell_effect_object, "caster")) {
+		caster = getObjVar(spell_effect_object, "caster");
+	}
+	return(caster);
+}
+
+function int calculate_skill_success_roll(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(target_player, skill, minimum_skill_level, maximum_skill_level) - random(0x00, 0x03E7));
+}
+
+function void trigger_teleport_object(obj Q68D, loc where) {
+	attachScript(item_obj, "teleobj");
+	list destination_list;
+	appendToList(destination_list, where);
+	message(item_obj, "teleobj", destination_list);
+	return();
+}
+
+function void add_weapon_class_modifiers(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int swing_class;
+	int thrust_class;
+	int slash_class;
+	int pierce_class;
+	getWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	swing_class = swing_class + swing_modifier;
+	thrust_class = thrust_class + thrust_modifier;
+	slash_class = slash_class + slash_modifier;
+	pierce_class = pierce_class + pierce_modifier;
+	setWeaponClass(it, swing_class, thrust_class, slash_class, pierce_class);
+	return();
+}
+
+function void send_delayed_message(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, message_text, args);
+		return();
+	}
+	obj relay_object = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(relay_object, "recipient", recipient);
+	attachScript(relay_object, "comprobe");
+	prependToList(args, message_text);
+	message(relay_object, "addMessage", args);
+	int Q4Q1 = teleport(relay_object, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(relay_object)) {
+		message(relay_object, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int is_human_corpse(obj it) {
+	if (isCorpse(it)) {
+		int item_type_id = getCorpseBodyType(it);
+		if (isHumanBodyType(item_type_id)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_poison_creature(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int object_type = getObjType(victim);
+	switch(object_type) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void cleanup_corpse_contents(obj corpse) {
+	list container_contents_list;
+	getContents(container_contents_list, corpse);
+	int num = numInList(container_contents_list);
+	for (int i = 0x00; i < num; i++) {
+		obj item_from_corpse = container_contents_list[i];
+		if (isHair(item_from_corpse)) {
+			deleteObject(item_from_corpse);
+		} else {
+			int teleport_result = teleport(item_from_corpse, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc find_valid_spawn_location(loc where) {
+	loc target_location;
+	list spawn_trees_list = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(spawn_trees_list, blah, 0x06, 0x0FEA)) {
+		target_location = blah;
+		return(target_location);
+	}
+	list spawn_grass_list = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(spawn_grass_list, blah, 0x06, 0x1216)) {
+		target_location = blah;
+		return(target_location);
+	}
+	return(target_location);
+}
+
+function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
+	list valid_item_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list nearby_objects;
+	int count = 0x00;
+	getObjectsInRange(nearby_objects, target_location, 0x02);
+	int objects_count = numInList(nearby_objects);
+	int valid_types_count = numInList(valid_item_types);
+	for (int i = 0x00; i < objects_count; i++) {
+		int object_type_id = getObjType(nearby_objects[i]);
+		for (int type_index = 0x00; type_index < valid_types_count; type_index++) {
+			if (object_type_id == (valid_item_types[type_index])) {
+				count++;
+				if (use_items_flag) {
+					useItem(user, nearby_objects[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void reveal_and_notify(obj Q61K) {
+	remove_invis_and_hidesk(target, 0x00);
+	list args;
+	message(target, "uninvis", args);
+	return();
+}
+
+function void set_look_at_text(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void cleanup_spellbook_item(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int is_britannia_area(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int is_leaving_britannia(loc Q5U8, loc dest) {
+	return(is_britannia_area(origin) && (!is_britannia_area(dest)));
+}
+
+function int is_entering_britannia(loc Q5U8, loc dest) {
+	return((!is_britannia_area(origin)) && is_britannia_area(dest));
+}
+
+function int is_crossing_britannia_boundary(loc Q5U8, loc dest) {
+	return(is_entering_britannia(origin, dest) || is_leaving_britannia(origin, dest));
+}
+
+function int is_undead_npc(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(mobile)) {
+		if (is_entering_britannia(origin, dest)) {
+			if (isGoldAccount(mobile)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (is_leaving_britannia(origin, dest)) {
+				if (isRiding(mobile)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(mobile)) {
+		if (is_undead_npc(mobile)) {
+			if (is_leaving_britannia(origin, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!can_mobile_cross_boundary(mobile, origin, dest)) {
+		string msg = "You must be a registered UO Gold user to ";
+		concat(msg, action);
+		concat(msg, ".");
+		systemMessage(mobile, msg);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void teleport_followers(obj boss, loc destination) {
+	list mobs;
+	list boss_list;
+	obj it;
+	int should_teleport = 0x00;
+	getMobsInRange(mobs, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		it = mobs[i];
+		should_teleport = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(boss_list, it, "myBoss");
+			if (isInList(boss_list, boss)) {
+				if (getLeader(it) == boss) {
+					should_teleport = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					should_teleport = 0x01;
+				}
+			}
+		}
+		if (should_teleport) {
+			if (check_britannia_boundary_allowed(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+

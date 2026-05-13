@@ -1,0 +1,6 @@
+{
+  "globals.add_weapon_class_modifiers.Q5DU": "swing_modifier",
+  "globals.add_weapon_class_modifiers.Q5DV": "thrust_modifier",
+  "globals.add_weapon_class_modifiers.Q5DW": "slash_modifier",
+  "globals.add_weapon_class_modifiers.Q5DX": "pierce_modifier"
+}

@@ -1,0 +1,9 @@
+{
+  "dice.@use.Q4I6": "die1",
+  "dice.@use.Q4I7": "die2",
+  "dice.@use.Q63R": "total",
+  "dice.@use.Q4I8": "die1_str",
+  "dice.@use.Q4I9": "die2_str",
+  "dice.@use.Q5XE": "total_str",
+  "dice.@use.Q47T": "msg"
+}

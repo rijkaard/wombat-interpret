@@ -1,0 +1,11 @@
+{
+  "clock.@use.Q613": "msg",
+  "clock.@use.Q60B": "hour",
+  "clock.@use.Q4WP": "hour_str",
+  "clock.@use.Q60I": "minute",
+  "clock.@use.Q57B": "minute_str",
+  "clock.@use.Q45A": "oclock_flag",
+  "clock.@use.Q4GV": "hour_s",
+  "clock.@use.Q4GX": "minute_s",
+  "clock.@use.Q4GY": "debug_msg"
+}

@@ -1,0 +1,8 @@
+{
+  "forge.@use.Q61V": "forge_loc",
+  "forge.@use.Q5D2": "scan_loc",
+  "forge.@use.Q5T2": "part2",
+  "forge.@use.Q5T3": "part3",
+  "forge.@use.Q5FR": "coord",
+  "forge.@use.Q62A": "obj_type"
+}

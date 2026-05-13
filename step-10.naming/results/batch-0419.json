@@ -1,0 +1,14 @@
+{
+  "guard.@callback(0x52).Q65N": "should_react",
+  "guard.@callback(0x52).Q5ZR": "offender",
+  "guard.@callback(0x52).Q615": "complaint_type",
+  "guard.@callback(0x52).Q53J": "boss_list",
+  "guard.@callback(0x52).Q5ZV": "boss",
+  "guard.@callback(0x52).Q4TO": "complaint_str",
+  "guard.@callback(0x52).Q4YQ": "hostile_act",
+  "guard.@callback(0x52).Q4MW": "force_attack",
+  "guard.@callback(0x52).Q60U": "reaction",
+  "guard.@callback(0x52).Q44N": "msg",
+  "guard.@callback(0x52).Q47H": "offender_loc",
+  "guard.@callback(0x52).Q48C": "interpose_loc"
+}

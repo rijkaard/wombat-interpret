@@ -1,0 +1,7 @@
+{
+  "blacksmith.@typeselected(0x00).Q5NY": "recipe_idx",
+  "blacksmith.@typeselected(0x00).Q4HG": "depth",
+  "blacksmith.@typeselected(0x00).Q56Z": "metal_count",
+  "blacksmith.@typeselected(0x00).Q5TE": "skill_level",
+  "blacksmith.@typeselected(0x00).Q5Z4": "next_idx"
+}

@@ -1,0 +1,16 @@
+{
+  "bountyboard.postKillerToBB.Q522": "killer_name",
+  "bountyboard.postKillerToBB.Q5RO": "is_female",
+  "bountyboard.postKillerToBB.Q4UT": "hair_type",
+  "bountyboard.postKillerToBB.Q4UR": "hair_hue",
+  "bountyboard.postKillerToBB.Q5TN": "skin_hue",
+  "bountyboard.postKillerToBB.Q58D": "bounty_post",
+  "bountyboard.postKillerToBB.Q5Y5": "title_prefix",
+  "bountyboard.postKillerToBB.Q5Y6": "title_suffix",
+  "bountyboard.postKillerToBB.Q67E": "unused_a",
+  "bountyboard.postKillerToBB.Q67F": "unused_b",
+  "bountyboard.postKillerToBB.Q4W4": "obj_pronoun",
+  "bountyboard.postKillerToBB.Q4W6": "poss_pronoun",
+  "bountyboard.postKillerToBB.Q4VJ": "subj_pronoun",
+  "bountyboard.postKillerToBB.Q534": "wrap_count"
+}

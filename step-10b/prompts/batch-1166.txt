@@ -1,0 +1,74 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+int isDead(obj)
+loc getLocation(obj)
+
+=== FUNCTION: traprange.m / trigger enterrange(0x01) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  traprange.@enterrange(0x01).Q58D  [unknown local]
+  traprange.@enterrange(0x01).Q4OK  [list local]
+
+--- FUNCTION SOURCE: traprange.m ---
+trigger enterrange(0x01) {
+	if (isDead(target)) {
+		return(0x01);
+	}
+	string Q58D;
+	if (hasObjVar(this, "TrapMessageRange")) {
+		int range = getObjVar(this, "TrapMessageRange");
+		if (hasObjVar(this, "TrapTheMessage")) {
+			Q58D = getObjVar(this, "TrapTheMessage");
+		} else {
+			Q58D = "blah";
+		}
+		list Q4OK = target, Q58D;
+		messageToRange(getLocation(this), range, "TRAP", Q4OK);
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: traprange.m ---
+trigger enterrange(0x01) {
+	if (isDead(target)) {
+		return(0x01);
+	}
+	string Q58D;
+	if (hasObjVar(this, "TrapMessageRange")) {
+		int range = getObjVar(this, "TrapMessageRange");
+		if (hasObjVar(this, "TrapTheMessage")) {
+			Q58D = getObjVar(this, "TrapTheMessage");
+		} else {
+			Q58D = "blah";
+		}
+		list Q4OK = target, Q58D;
+		messageToRange(getLocation(this), range, "TRAP", Q4OK);
+	}
+	return(0x01);
+}
+

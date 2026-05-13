@@ -1,0 +1,9 @@
+{
+  "bladed.@callback(0x6D).Q696": "wood_required",
+  "bladed.@callback(0x6D).Q694": "wood_amt",
+  "bladed.@callback(0x6D).Q4E2": "container",
+  "bladed.@callback(0x6D).Q4Q1": "res_ok",
+  "bladed.@callback(0x6D).Q5BY": "item_type",
+  "bladed.@callback(0x6D).Q4EV": "crafted",
+  "bladed.@callback(0x6D).Q5KR": "pronoun"
+}

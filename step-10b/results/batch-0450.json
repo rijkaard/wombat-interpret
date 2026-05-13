@@ -1,0 +1,6 @@
+{
+  "healer.@enterrange(0x03).Q4GT": "target_loc",
+  "healer.@enterrange(0x03).Q5H2": "self_loc",
+  "healer.@enterrange(0x03).Q6A5": "z_diff",
+  "healer.@enterrange(0x03).Q4ID": "dir"
+}

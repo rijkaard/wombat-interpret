@@ -1,0 +1,8 @@
+{
+  "des_stairs.@enterrange(0x01).Q54M": "loc_a",
+  "des_stairs.@enterrange(0x01).Q54P": "loc_b",
+  "des_stairs.@enterrange(0x01).Q54Q": "loc_c",
+  "des_stairs.@enterrange(0x01).Q54N": "loc_d",
+  "des_stairs.@enterrange(0x01).Q43K": "cur_loc",
+  "des_stairs.@enterrange(0x01).Q648": "dest"
+}

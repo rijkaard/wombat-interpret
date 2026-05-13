@@ -1,0 +1,213 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int hasScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+obj NULL()
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+faceHere(obj, int)
+loc getLocation(obj)
+int getSkillLevel(obj, int)
+systemMessage(obj, str)
+doMobAnimation(obj, int, int, int, int, int)
+int isValid(obj)
+int getResource(I, obj, str, int, int)
+receiveUnhealthyActionFrom(obj, obj)
+returnResourcesToBank(obj, int, str)
+
+=== FUNCTION: usecurse.m / trigger callback(0x2F) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  usecurse.@callback(0x2F).Q54U  [int local]
+  usecurse.@callback(0x2F).Q4Q1  [int local]
+
+--- FUNCTION SOURCE: usecurse.m ---
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x0F;
+	setObjVar(this, "charges", charges);
+	return(0x00);
+}
+
+--- FULL SCRIPT: usecurse.m ---
+inherits curse;
+
+trigger creation {
+	setObjVar(this, "magicItemDamage", 0x06);
+	shortcallback(this, 0x01, 0x2F);
+	return(0x00);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x0F;
+	setObjVar(this, "charges", charges);
+	return(0x00);
+}
+
+trigger use {
+	int charges = getObjVar(this, "charges");
+	if (charges <= 0x00) {
+		systemMessage(user, "This magic item is out of charges.");
+		return(0x00);
+	}
+	if (hasScript(user, "reflctor")) {
+		doMobAnimation(user, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
+		detachScript(user, "reflctor");
+	} else {
+		apply_curse_effect(user, user, 0x00);
+	}
+	charges = charges - 0x01;
+	setObjVar(this, "charges", charges);
+	returnResourcesToBank(this, 0x0F, "magic");
+	if (charges <= 0x00) {
+		systemMessage(user, "This magic item is out of charges.");
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: curse.m ---
+inherits cursebase;
+
+trigger use {
+	begin_spell_cast(this, user);
+	return(0x00);
+}
+
+trigger message("castspell") {
+	obj user = extract_user_from_container(this, args);
+	if (!isValid(user)) {
+		return(0x00);
+	}
+	begin_targeting(user, this);
+	super_target_object(user, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (!confirm_and_clear_targeting(user, this)) {
+		return(0x01);
+	}
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+		if (!check_and_consume_reagents(user, this)) {
+			return(0x00);
+		}
+		if (try_cast_spell(user, getLocation(usedon), this)) {
+			if (hasScript(usedon, "reflctor")) {
+				doMobAnimation(usedon, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
+				apply_curse_effect(usedon, user, 0x01);
+				detachScript(usedon, "reflctor");
+			} else {
+				apply_curse_effect(user, usedon, 0x00);
+			}
+		} else {
+			display_spell_fizzle_effect(user);
+		}
+	}
+	return(0x00);
+}
+
+trigger creation {
+	return(0x00);
+}
+
+trigger callback(0x49) {
+	obj user = getObjVar(this, "user");
+	obj target = getObjVar(this, "target");
+	if (has_magic_reflection(user, target)) {
+		apply_curse_effect(target, user, 0x01);
+		remove_reflection_effect(target);
+	} else {
+		apply_curse_effect(user, target, 0x00);
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: cursebase.m ---
+inherits allstatbase;
+
+function int apply_curse_effect(obj user, obj usedon, int Q5NM) {
+	int result = apply_all_stat_effect(user, usedon, 0x00, reverse);
+	return(result);
+}
+
+
+--- INHERITED: allstatbase.m ---
+inherits spelskil;
+
+function int apply_all_stat_effect(obj user, obj usedon, int Q4ID, int Q5NM) {
+	int success = 0x00;
+	if (is_valid_spell_target(usedon)) {
+		int duration;
+		loc user_loc = getLocation(user);
+		loc there = getLocation(usedon);
+		int effect_power;
+		faceHere(user, getDirectionInternal(user_loc, there));
+		if (hasObjVar(this, "magicItemModifier")) {
+			int magic_modifier = getObjVar(this, "magicItemModifier");
+			duration = 0x06 * magic_modifier;
+			effect_power = magic_modifier;
+		} else {
+			duration = 0x06 * getSkillLevel(user, 0x19) / 0x05;
+			effect_power = (getSkillLevel(user, 0x19) / 0x0A) + 0x01;
+		}
+		int anim_id = 0x373A;
+		int sfx_id = 0x01EA;
+		if (!is_buff) {
+			anim_id = 0x374A;
+			sfx_id = 0x01E1;
+			effect_power = 0x00 - effect_power;
+		}
+		sfx(there, 0x01EA, 0x00);
+		doMobAnimation(usedon, anim_id, 0x0A, 0x0F, 0x00, 0x00);
+		for (int s = 0x00; s < 0x03; s++) {
+			if (apply_stat_effect_if_absent(usedon, s, effect_power, duration)) {
+				success = 0x01;
+			}
+		}
+		if (!is_buff) {
+			apply_damage_clamped(user, usedon, 0x00, reverse);
+			handle_pvp_crime_report(user, usedon, 0x02, reverse);
+			trigger_spell_effect(user, usedon, reverse);
+			receiveUnhealthyActionFrom(usedon, user);
+		}
+	}
+	trigger_mana_drain(this);
+	return(success);
+}
+

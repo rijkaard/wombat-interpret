@@ -1,0 +1,16 @@
+{
+  "armslore.@oortargetobj.Q4VS": "user_loc",
+  "armslore.@oortargetobj.Q65K": "two_handed",
+  "armslore.@oortargetobj.Q4GH": "avg_dmg",
+  "armslore.@oortargetobj.Q44Z": "armor_class",
+  "armslore.@oortargetobj.Q5TO": "slashing",
+  "armslore.@oortargetobj.Q5IC": "piercing",
+  "armslore.@oortargetobj.Q47X": "bashing",
+  "armslore.@oortargetobj.Q65M": "hit_clause",
+  "armslore.@oortargetobj.Q5LE": "range_clause",
+  "armslore.@oortargetobj.Q5KT": "armor_desc",
+  "armslore.@oortargetobj.Q5ZQ": "msg",
+  "armslore.@oortargetobj.Q48B": "max_hp",
+  "armslore.@oortargetobj.Q4FV": "cur_hp",
+  "armslore.@oortargetobj.Q61C": "condition"
+}

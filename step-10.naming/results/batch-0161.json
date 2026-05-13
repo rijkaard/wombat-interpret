@@ -1,0 +1,8 @@
+{
+  "comcrystal.@message(\"comspeech\").Q5R1": "speaker_name",
+  "comcrystal.@message(\"comspeech\").Q5R0": "hue",
+  "comcrystal.@message(\"comspeech\").Q5R5": "speech_text",
+  "comcrystal.@message(\"comspeech\").Q5CR": "msg",
+  "comcrystal.@message(\"comspeech\").Q4E2": "owner",
+  "comcrystal.@message(\"comspeech\").Q5NC": "result"
+}

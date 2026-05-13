@@ -1,0 +1,14 @@
+{
+  "dec3_ft_one.@enterrange(0x00).Q5DQ": "args",
+  "dec3_ft_one.@enterrange(0x00).Q5XA": "door_id",
+  "dec3_ft_one.@enterrange(0x00).Q650": "pos_one",
+  "dec3_ft_one.@enterrange(0x00).Q654": "pos_two",
+  "dec3_ft_one.@enterrange(0x00).Q653": "pos_three",
+  "dec3_ft_one.@enterrange(0x00).Q64Z": "pos_four",
+  "dec3_ft_one.@enterrange(0x00).Q64Y": "pos_five",
+  "dec3_ft_one.@enterrange(0x00).Q652": "pos_six",
+  "dec3_ft_one.@enterrange(0x00).Q651": "pos_seven",
+  "dec3_ft_one.@enterrange(0x00).Q64X": "pos_eight",
+  "dec3_ft_one.@enterrange(0x00).Q59R": "self_loc",
+  "dec3_ft_one.@enterrange(0x00).Q4GG": "msg_loc"
+}

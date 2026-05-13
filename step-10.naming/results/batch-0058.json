@@ -1,0 +1,11 @@
+{
+  "banker.@speech(\"*\").Q618": "word",
+  "banker.@speech(\"*\").Q46S": "words",
+  "banker.@speech(\"*\").Q4QI": "cmd",
+  "banker.@speech(\"*\").Q690": "amount_idx",
+  "banker.@speech(\"*\").Q68Z": "amount",
+  "banker.@speech(\"*\").Q5GG": "bank_cmd",
+  "banker.@speech(\"*\").Q606": "tmp_obj",
+  "banker.@speech(\"*\").Q58D": "msg",
+  "banker.@speech(\"*\").Q5ZW": "spare_obj"
+}

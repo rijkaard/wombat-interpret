@@ -1,0 +1,11 @@
+{
+  "fruittree.@callback(0x40).Q4Q1": "res_ok",
+  "fruittree.@callback(0x40).Q4R1": "fruit_count",
+  "fruittree.@callback(0x40).Q61U": "tree_loc",
+  "fruittree.@callback(0x40).Q62A": "tree_type",
+  "fruittree.@callback(0x40).Q4R2": "fruit_nearby",
+  "fruittree.@callback(0x40).Q5L7": "roll",
+  "fruittree.@callback(0x40).Q5L9": "dx",
+  "fruittree.@callback(0x40).Q5LA": "dy",
+  "fruittree.@callback(0x40).Q4EY": "new_fruit"
+}

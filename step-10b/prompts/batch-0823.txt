@@ -1,0 +1,1101 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+removeSpecificItem(list, any)
+clearList(list)
+copyList(list, list)
+split(list, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+callback(obj, int, int)
+callBack(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int teleport(obj, loc)
+int random(int, int)
+animateMobile(obj, int, int, int, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+int isFacingPerson(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isPlayer(obj)
+int isNPC(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+bark(obj, str)
+loc getLocation(obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getFame(obj)
+int getFameLevel(obj)
+str getHeShe(obj)
+int getIntelligence(obj)
+obj giveItem(obj, obj)
+str getName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+getStaticObjectsAt(list, loc)
+str getNameByType(int)
+debugMessage(str)
+replyTo(obj, obj, str)
+int hasObj(obj, obj)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+getTargets(list, obj)
+
+=== FUNCTION: quest_general_funcs.m / trigger callback(0x38) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  quest_general_funcs.@callback(0x38).Q54G  [obj local]
+  quest_general_funcs.@callback(0x38).Q5YQ  [list local]
+
+--- FUNCTION SOURCE: quest_general_funcs.m ---
+trigger callback(0x38) {
+	disableBehaviors(this);
+	int myLoyalty = 0x00;
+	if (hasObjVar(this, "myLoyalty")) {
+		myLoyalty = getObjVar(this, "myLoyalty");
+	}
+	if (myLoyalty < 0x01) {
+		enableBehaviors(this);
+		if (hasObjVar(this, "lastSpokeTo")) {
+			obj Q54G = getObjVar(this, "lastSpokeTo");
+			removeObjVar(this, "lastSpokeTo");
+			if (hasObjVar(this, "wasAskedBuy")) {
+				removeObjVar(this, "wasAskedBuy");
+				return(0x00);
+			}
+			list Q5YQ;
+			getTargets(Q5YQ, this);
+			if (numInList(Q5YQ) > 0x00) {
+				return(0x00);
+			}
+		}
+	}
+	return(0x00);
+}
+
+--- FULL SCRIPT: quest_general_funcs.m ---
+inherits human_funcs;
+
+forward int is_valid_quest_target(obj , obj );
+
+forward void face_and_engage_target(obj , obj );
+
+forward string build_quest_greeting(obj );
+
+forward string build_quest_reward_message(obj );
+
+forward void disable_npc_and_schedule_death(obj );
+
+forward string build_reward_response(obj , list );
+
+forward string get_refusal_response_for_reward(obj , list );
+
+forward string build_fetch_item_response(obj , list );
+
+forward string get_quest_item_holder_location_response(obj , list );
+
+forward string build_delivery_object_response(obj , list );
+
+forward void complete_quest_and_reward(obj , obj , int );
+
+forward string build_murder_justification_text();
+
+function int is_valid_quest_target(obj this, obj target) {
+	if (!isPlayer(target)) {
+		return(0x00);
+	}
+	if (isDead(target)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, target)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void face_and_engage_target(obj this, obj target) {
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
+	string greeting_bark = getName(target) + "!";
+	bark(this, greeting_bark);
+	setObjVar(this, "questTarget", target);
+	walkTo(this, interpose(getLocation(this), getLocation(target)), 0x13);
+	return();
+}
+
+trigger pathfound(0x13) {
+	if (!hasObjVar(this, "questTarget")) {
+		return(0x01);
+	}
+	obj target = getObjVar(this, "questTarget");
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
+	string Q58D = getObjVar(this, "questIntroMessage");
+	bark(this, Q58D);
+	removeObjVar(this, "questTarget");
+	disable_npc_and_schedule_death(this);
+	return(0x01);
+}
+
+function string build_quest_greeting(obj target) {
+	list greeting_phrases = "Thou dost look like a likely sort. ", "Thou hast the look of an adventurer to thee. ", "I am in need of aid, and thou hast the look of an adventurer. ", "Mightest thou be able to help me? ", "Mightest thou be able to aid me? ", "Mightest thou be able to assist me? ", "I am in need of assistance! ", "I am in need of aid! ", "I am in need of help! ", "Dost thou suppose thou canst help me? ", "Dost thou suppose thou canst assist me? ", "Dost thou suppose thou canst aid me? ", "Couldst thou help me? ", "Couldst thou aid me? ", "Couldst thou assist me? ", "Thou seemst to be one who relishes a difficult task... ", "Surely thou wilt help me! ", "Surely thou wilt aid me! ", "Surely thou wilt assist me!", "Hmm, if thou hast a moment... ", "Couldst thou spare some of thy time? ", "If thou couldst find the time... ";
+	string greeting = greeting_phrases[random(0x00, (numInList(greeting_phrases) - 0x01))];
+	if ((getNotoriety(target) > 0x64) || (getNotoriety(target) < (0x00 - 0x64))) {
+		greeting_phrases = "I have heard of thy deeds. ", "Thy name precedes thee. ", "I have heard of thee. ", "I have heard of thy deeds. ", "I recognized thy face, for oft thou art mentioned by folk. ", "I recognized thee from descriptions and tales of thy doings. ", "Thou'rt the sort of powerful person who can best help me. ", "Thou'rt well-known as the sort of person who can help me. ", "Thy deeds make thee the best to be able to aid me. ", "I hope that my poor problem is not beneath thee. ", "My small problem may be beneath thy notice, but... ", "Given thy prowess, I am sure that thou canst solve my problem. ", "Given what thou hast accomplished, I am sure that thou canst help me. ";
+		string fame_greeting = greeting_phrases[random(0x00, numInList(greeting_phrases) - 0x01)];
+		greeting = greeting + fame_greeting;
+	}
+	return(greeting);
+}
+
+function string build_quest_reward_message(obj this) {
+	string reward_message;
+	list reward_phrases;
+	obj reward;
+	reward = getObjVar(this, "questReward");
+	if (reward == NULL()) {
+		reward_phrases = "Alas, I have naught to offer thee in payment save rumors.", "Sadly, all I can offer thee in return is rumors.", "Rumors and news are all I can offer in payment.", "I have no reward to give thee, though.", "I have nothing to offer thee as a reward save rumors.", "I wish that I had aught to entice thee with, but all I can offer is rumors.", "Sadly, rumors and news are all I have to give thee in return.";
+		reward_message = reward_phrases[random(0x00, numInList(reward_phrases) - 0x01)];
+		return(reward_message);
+	}
+	reward_phrases = "I can pay thee.", "I can reward thee.", "I have some small payment to offer.", "I have some small reward to give.", "I can give thee a reward.", "I can give thee some payment.", "I can offer thee a small reward.", "I can offer thee some small payment.";
+	reward_message = reward_phrases[random(0x00, numInList(reward_phrases) - 0x01)];
+	reward_phrases = " As reward, I have ", " I can give thee ", " I would give thee ", " I could give thee ", " I might give thee ", " As reward, mayhap I have ", " Mayhap I can give thee ", " Mayhap I would give thee ", " Mayhap I could give thee ";
+	reward_message = reward_phrases[random(0x00, numInList(reward_phrases) - 0x01)];
+	reward_message = reward_message + getName(reward) + ".";
+	return(reward_message);
+}
+
+function void disable_npc_and_schedule_death(obj this) {
+	disableBehaviors(this);
+	callBack(this, 0x2D, 0x38);
+	return();
+}
+
+trigger callback(0x38) {
+	disableBehaviors(this);
+	int myLoyalty = 0x00;
+	if (hasObjVar(this, "myLoyalty")) {
+		myLoyalty = getObjVar(this, "myLoyalty");
+	}
+	if (myLoyalty < 0x01) {
+		enableBehaviors(this);
+		if (hasObjVar(this, "lastSpokeTo")) {
+			obj Q54G = getObjVar(this, "lastSpokeTo");
+			removeObjVar(this, "lastSpokeTo");
+			if (hasObjVar(this, "wasAskedBuy")) {
+				removeObjVar(this, "wasAskedBuy");
+				return(0x00);
+			}
+			list Q5YQ;
+			getTargets(Q5YQ, this);
+			if (numInList(Q5YQ) > 0x00) {
+				return(0x00);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function string build_reward_response(obj this, list args) {
+	string response;
+	int keyword_found;
+	string name;
+	list reward_keywords = "payment", "reward", "pay", "give";
+	int i;
+	if (!hasObjVar(this, "questReward")) {
+		return(response);
+	}
+	keyword_found = 0x00;
+	for (i = 0x00; i < numInList(reward_keywords); i++) {
+		name = reward_keywords[i];
+		if (isInList(args, name)) {
+			keyword_found = 0x01;
+		}
+	}
+	if (keyword_found) {
+		response = build_quest_reward_message(this) + " ";
+	}
+	return(response);
+}
+
+function string get_refusal_response_for_reward(obj this, list args) {
+	obj reward;
+	string name;
+	list reward_name_words;
+	int item_name_matched = 0x00;
+	list refusal_phrases;
+	int i;
+	string response;
+	if (!hasObjVar(this, "questReward")) {
+		return(response);
+	}
+	reward = getObjVar(this, "questReward");
+	name = getName(reward);
+	split(reward_name_words, name);
+	for (i = 0x00; i < numInList(reward_name_words); i++) {
+		name = reward_name_words[i];
+		if (isInList(args, name)) {
+			item_name_matched = 0x01;
+		}
+	}
+	if (item_name_matched) {
+		refusal_phrases = "Ah! I shan't give thee ", "Thou canst not have the ", "I will not simply give thee the ", "I shan't just give thee the ", "What? Nay, I will not just give thee ", "Ah! I will not simply hand thee ";
+		response = refusal_phrases[random(0x00, numInList(refusal_phrases) - 0x01)];
+		response = response + getName(reward) + " lest thou dost as I ask." + " ";
+		string fetch_reason_text = getObjVar(this, "questFetchReason");
+		int required_item_type = getObjVar(this, "questFetchObjType");
+		response = response + fetch_reason_text + getNameByType(required_item_type) + ". ";
+		if (hasObjVar(this, "questItemHolder")) {
+			obj hint_subject_object = getObjVar(this, "questItemHolder");
+			if (hint_subject_object != NULL()) {
+				response = response + getName(hint_subject_object) + " hath one, I hear. ";
+			}
+		}
+	}
+	return(response);
+}
+
+function string build_fetch_item_response(obj this, list args) {
+	int fetch_obj_type;
+	int keyword_found = 0x00;
+	string name;
+	list item_name_words;
+	int i;
+	obj holder;
+	string response;
+	if (!hasObjVar(this, "questFetchObjType")) {
+		return(response);
+	}
+	fetch_obj_type = getObjVar(this, "questFetchObjType");
+	keyword_found = 0x00;
+	name = getNameByType(fetch_obj_type);
+	split(item_name_words, name);
+	for (i = 0x00; i < numInList(item_name_words); i++) {
+		name = item_name_words[i];
+		if (isInList(args, name)) {
+			keyword_found = 0x01;
+		}
+	}
+	if (keyword_found) {
+		name = getObjVar(this, "questFetchReason");
+		if (hasObjVar(this, "questItemHolder")) {
+			holder = getObjVar(this, "questItemHolder");
+			name = getName(holder);
+			response = getNameByType(fetch_obj_type) + "s? Hast thou spoken to " + name + "? " + build_quest_reward_message(this);
+		} else {
+			response = getNameByType(fetch_obj_type) + "s? " + name + "one. " + build_quest_reward_message(this);
+		}
+		toUpper(response, 0x00, 0x01);
+		response = response + " ";
+	}
+	return(response);
+}
+
+function string get_quest_item_holder_location_response(obj this, list args) {
+	string response;
+	obj hint_subject_object;
+	int item_type_id;
+	string name;
+	if (!hasObjVar(this, "questItemHolder")) {
+		return(response);
+	}
+	if (!hasObjVar(this, "questFetchObjType")) {
+		return(response);
+	}
+	hint_subject_object = getObjVar(this, "questItemHolder");
+	item_type_id = getObjVar(this, "questFetchObjType");
+	name = getName(hint_subject_object);
+	if (isInList(args, name)) {
+		response = "Yes, " + getName(hint_subject_object) + " hath my " + getNameByType(item_type_id) + " and " + getHeShe(hint_subject_object) + " is " + getDirection(getLocation(this), getLocation(hint_subject_object)) + ".";
+		toUpper(response, 0x00, 0x01);
+		if (getDistance(getLocation(this), getLocation(hint_subject_object)) == "right here") {
+			response = response + " Just turn around and look.";
+		} else {
+			if (getDistance(getLocation(this), getLocation(hint_subject_object)) == "a long journey") {
+				response = response + " Just turn around and look.";
+			} else {
+				response = response + getHeShe(hint_subject_object) + " is " + getDistance(getLocation(this), getLocation(hint_subject_object)) + " from here.";
+				toUpper(response, 0x00, 0x01);
+			}
+		}
+	}
+	return(response);
+}
+
+function string build_murder_victim_response(obj this, list args) {
+	string response;
+	if (!hasObjVar(this, "questMurderVictim")) {
+		return(response);
+	}
+	if (!hasObjVar(this, "questMurderReason")) {
+		return(response);
+	}
+	obj victim = getObjVar(this, "questMurderVictim");
+	if (!isInList(args, getName(victim))) {
+		return(response);
+	}
+	response = getName(victim) + "? Aye" + build_murder_justification_text();
+	return(response);
+}
+
+function string build_delivery_object_response(obj this, list args) {
+	string name;
+	string word;
+	list name_words;
+	string response;
+	obj deliver_obj;
+	string reason;
+	obj destination;
+	int has_deliver_obj = 0x00;
+	if (hasObjVar(this, "questDeliverObject")) {
+		deliver_obj = getObjVar(this, "questDeliverObject");
+		reason = getObjVar(this, "questDeliverReason");
+		destination = getObjVar(this, "questItemDestination");
+		has_deliver_obj = 0x01;
+	}
+	if (hasObjVar(this, "questDeliverObjectRec")) {
+		deliver_obj = getObjVar(this, "questDeliverObjectRec");
+	}
+	if (deliver_obj == NULL()) {
+		return(response);
+	}
+	name = getName(deliver_obj);
+	split(name_words, name);
+	int matched = 0x00;
+	for (int i = 0x00; i < numInList(name_words); i++) {
+		word = name_words[i];
+		if (isInList(args, word)) {
+			matched = 0x01;
+		}
+	}
+	if (!matched) {
+		return(response);
+	}
+	response = "Ah, " + name + ". ";
+	if (has_deliver_obj) {
+		response = response + reason + name + ". Couldst thou take this one to " + getName(destination) + "? " + build_quest_reward_message(destination);
+	} else {
+		response = response + "I am expecting one delivered.";
+	}
+	return(response);
+}
+
+trigger speech("*") {
+	list args;
+	string Q58D;
+	split(args, arg);
+	if (isInList(args, "quest")) {
+		if (hasObjVar(this, "questIntroMessage")) {
+			string Q5N5 = getObjVar(this, "questIntroMessage");
+			bark(this, Q5N5);
+			disable_npc_and_schedule_death(this);
+			return(0x00);
+		}
+	}
+	Q58D = Q58D + build_reward_response(this, args);
+	Q58D = Q58D + get_refusal_response_for_reward(this, args);
+	Q58D = Q58D + build_fetch_item_response(this, args);
+	Q58D = Q58D + get_quest_item_holder_location_response(this, args);
+	Q58D = Q58D + build_murder_victim_response(this, args);
+	Q58D = Q58D + build_delivery_object_response(this, args);
+	if (Q58D != "") {
+		bark(this, Q58D);
+		disable_npc_and_schedule_death(this);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void complete_quest_and_reward(obj this, obj giver, int Q4TZ) {
+	list thanks_phrases = "I shall tell all of thy deed.", "Thy reputation shall be cemented by what I shall tell!", "I thank thee kindly!", "I cannot tell thee how much this helps me!", "I thank thee indeed!", "I confess I never expected thee to aid me!", "I admit that I never expected thee to help me!", "Thou'rt amazing! I thank thee.", "My gratitude hath no bounds!", "I shall tell all my friends of thee!", "My thanks.", "I owe thee many thanks.", "Thou hast accomplished what I sought!", "From the bottom of my heart, I thank thee.";
+	string response = thanks_phrases[random(0x00, numInList(thanks_phrases) - 0x01)];
+	response = response + " ";
+	if (grant_notoriety) {
+		addNotoriety(giver, 0x01);
+	} else {
+		removeNotoriety(giver, 0x01);
+	}
+	obj reward = getObjVar(this, "questReward");
+	if (reward == NULL()) {
+		response = response + "I have no item to give thee, only news... " + generate_rumor_message(this, giver);
+	} else {
+		if (!hasObj(this, reward)) {
+			response = response + " Alas, the reward I was to give thee has been lost! + But... " + generate_rumor_message(this, giver);
+		} else {
+			if (giveItem(giver, reward) == NULL()) {
+				int teleport_result = teleport(reward, getLocation(giver));
+			}
+			response = response + " Please accept this " + getName(reward) + " as a reward.";
+		}
+	}
+	bark(this, response);
+	disable_npc_and_schedule_death(this);
+	return();
+}
+
+function string build_murder_justification_text() {
+	string justification_text;
+	list justification_phrases;
+	if (random(0x00, 0x01)) {
+		justification_phrases = ", someone nobody shall miss", ", whom even their mother disliketh", ", well-known as scum", ", a scab upon the face of the earth", ", who clearly deserveth to die", ", who is unworthy of thy blade, perhaps... but worthy of someone's", ". I am not the sort to dirty my hands", ", but I have standing in this town and dare not jeopardize it", "; I fear I cannot do it myself", "; I dare not do it myself", "; suspicion would fall 'pon me were I to do it myself", "; all would suspect me immediately";
+		justification_text = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
+	}
+	justification_phrases = ". I'd like thee to kill them.", ". Thou shouldst kill them for me.", " and I'd like thee to kill them.", " and thou'rt a good choice for the murderer.", ". Thou mightest be a good choice for the murderer.", ". Kill them for me.";
+	string kill_instruction_phrase = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
+	justification_text = justification_text + kill_instruction_phrase;
+	return(justification_text);
+}
+
+
+--- INHERITED: human_funcs.m ---
+inherits sndfx;
+
+forward void face_and_animate_action(obj , int );
+
+forward void face_and_cast_action(obj , int );
+
+forward int can_see_player_target(obj , obj );
+
+forward void add_to_recent_memory(obj , obj );
+
+forward void update_fame_memory(obj , obj , int );
+
+forward void start_conversation_pause(obj );
+
+forward int matches_target_keywords(obj , list );
+
+forward int check_convo_eligibility(obj , obj , string );
+
+forward string generate_rumor_message(obj , obj );
+
+forward int get_current_target_count(obj );
+
+forward int is_object_in_guard_list(obj , obj );
+
+forward int is_direct_address(string , obj );
+
+forward int is_target_in_recent_memory(obj , obj );
+
+forward int is_target_in_fame_memory(obj , obj );
+
+forward int is_famous_target(obj , obj );
+
+forward int check_static_objects_at_location(obj , obj );
+
+function void face_and_animate_action(obj this, int Q4ID) {
+	faceHere(this, compass_direction);
+	animateMobile(this, 0x20, 0x05, 0x01, 0x00, 0x03);
+	return();
+}
+
+function void face_and_cast_action(obj this, int Q4ID) {
+	faceHere(this, compass_direction);
+	animateMobile(this, 0x21, 0x05, 0x01, 0x00, 0x01);
+	return();
+}
+
+function int can_see_player_target(obj this, obj target) {
+	if (!isHuman(target)) {
+		return(0x00);
+	}
+	if (isNPC(target)) {
+		return(0x00);
+	}
+	if (isDead(target)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, target)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void add_to_recent_memory(obj this, obj target) {
+	list memoryRecent;
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	}
+	removeSpecificItem(memoryRecent, target);
+	appendToList(memoryRecent, target);
+	if (0x00) {
+		bark(this, "I am remembering ");
+		bark(this, getName(target));
+	}
+	if (0x00) {
+		debugMessage("Recognizing someone from a distance.");
+	}
+	if (numInList(memoryRecent) > 0x1E) {
+		removeItem(memoryRecent, 0x00);
+	}
+	setObjVar(this, "memoryRecent", memoryRecent);
+	return();
+}
+
+function void update_fame_memory(obj this, obj target, int mod) {
+	if (!can_see_player_target(this, target)) {
+		return();
+	}
+	loc my_loc = getLocation(this);
+	loc target_loc = getLocation(target);
+	int dist = getDistanceInTiles(my_loc, target_loc);
+	list memoryNotoriety;
+	list memoryRecent;
+	if (hasObjVar(this, "memoryNotoriety")) {
+		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
+	}
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	}
+	int fame_val;
+	if (!getCompileFlag(0x01)) {
+		fame_val = getNotoriety(target) + mod;
+	} else {
+		fame_val = getFame(target) + mod;
+	}
+	if (fame_val < 0x00) {
+		fame_val = 0x00 - fame_val;
+	}
+	list memory_entry;
+	list forget_indices;
+	int age;
+	int entry_fame;
+	obj entry_target;
+	list new_entry;
+	setItem(new_entry, target, 0x00);
+	setItem(new_entry, fame_val, 0x01);
+	setItem(new_entry, 0x00, 0x02);
+	obj existing_target;
+	int count = numInList(memoryNotoriety);
+	if (0x00) {
+		debugMessage("Updating memory of famous folks.");
+	}
+	for (int i = 0x00; i < count; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		entry_target = memory_entry[0x00];
+		existing_target = new_entry[0x00];
+		if (entry_target == existing_target) {
+			removeItem(memoryNotoriety, i);
+			count--;
+			if (0x00) {
+				debugMessage("Found this guy in notoriety memory, erasing.");
+			}
+			break;
+		}
+	}
+	for (i = 0x00; i < count; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		age = memory_entry[0x02];
+		entry_fame = memory_entry[0x01];
+		entry_target = memory_entry[0x00];
+		age++;
+		setItem(memory_entry, age, 0x02);
+		setItem(memoryNotoriety, memory_entry, i);
+		if ((entry_fame - age) <= fame_val) {
+			appendToList(forget_indices, i);
+			if (0x00) {
+				debugMessage("Found someone to forget.");
+			}
+		}
+	}
+	if (numInList(forget_indices) != 0x00) {
+		int best_idx = 0x00;
+		int min_fame = 0x0F;
+		int forget_idx;
+		for (i = 0x00; i < numInList(forget_indices); i++) {
+			forget_idx = forget_indices[i];
+			copyList(memory_entry, memoryNotoriety[forget_idx]);
+			age = memory_entry[0x02];
+			entry_fame = memory_entry[0x01];
+			if (entry_fame < min_fame) {
+				best_idx = i;
+				min_fame = entry_fame;
+			}
+		}
+		int remove_idx = forget_indices[best_idx];
+		removeItem(memoryNotoriety, remove_idx);
+		if (0x00) {
+			debugMessage("Removing a forgettable person.");
+		}
+		appendToList(memoryNotoriety, new_entry);
+	} else {
+		if (numInList(memoryNotoriety) < 0x0A) {
+			appendToList(memoryNotoriety, new_entry);
+		}
+	}
+	setObjVar(this, "memoryNotoriety", memoryNotoriety);
+	return();
+}
+
+function void start_conversation_pause(obj this) {
+	if (!isGuard(this)) {
+		disableBehaviors(this);
+	}
+	if (0x00) {
+		bark(this, "Starting convo pause.");
+	}
+	callBack(this, 0x2D, 0x38);
+	return();
+}
+
+trigger callback(0x38) {
+	disableBehaviors(this);
+	int myLoyalty = 0x00;
+	if (hasObjVar(this, "myLoyalty")) {
+		myLoyalty = getObjVar(this, "myLoyalty");
+	}
+	if (myLoyalty < 0x01) {
+		enableBehaviors(this);
+		list Q5N8;
+		Q5N8 = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
+		if (getIntelligence(this) < 0x22) {
+			Q5N8 = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
+		}
+		if (0x00) {
+			bark(this, "Ending convo pause.");
+		}
+		if (hasObjVar(this, "lastSpokeTo")) {
+			obj Q54G = getObjVar(this, "lastSpokeTo");
+			removeObjVar(this, "lastSpokeTo");
+			if (hasObjVar(this, "wasAskedBuy")) {
+				removeObjVar(this, "wasAskedBuy");
+				return(0x00);
+			}
+			list Q5YQ;
+			getTargets(Q5YQ, this);
+			if (numInList(Q5YQ) > 0x00) {
+				return(0x00);
+			}
+			if (getDistanceInTiles(getLocation(this), getLocation(Q54G)) < 0x05) {
+				bark(this, Q5N8[random(0x00, (numInList(Q5N8) - 0x01))]);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int matches_target_keywords(obj this, list args) {
+	int matched = 0x00;
+	if (isInList(args, getName(this))) {
+		matched = 0x01;
+	}
+	if (isShopkeeper(this)) {
+		if (isInList(args, "shopkeep")) {
+			matched = 0x01;
+		}
+		if (isInList(args, "shopkeeper")) {
+			matched = 0x01;
+		}
+		if (isInList(args, "merchant")) {
+			matched = 0x01;
+		}
+		if (isInList(args, "vendor")) {
+			matched = 0x01;
+		}
+		if (isInList(args, "vender")) {
+			matched = 0x01;
+		}
+	}
+	if (isGuard(this)) {
+		if (isInList(args, "guard")) {
+			matched = 0x01;
+		}
+	}
+	return(matched);
+}
+
+function int check_convo_eligibility(obj this, obj speaker, string arg) {
+	loc my_loc = getLocation(this);
+	loc there = getLocation(speaker);
+	int dir = getDirectionInternal(my_loc, there);
+
+member int facing_dir = dir;
+	list args;
+	split(args, arg);
+	int eligible = 0x00;
+	int send_init = 0x01;
+	if (isDead(speaker)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, speaker)) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(this), getLocation(speaker)) > 0x05) {
+		return(0x00);
+	}
+	obj lastSpokeTo = NULL();
+	if (hasObjVar(this, "lastSpokeTo")) {
+		lastSpokeTo = getObjVar(this, "lastSpokeTo");
+		if (lastSpokeTo == speaker) {
+			send_init = 0x00;
+			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x06) {
+				faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+			}
+		}
+	}
+	if (!isFacingPerson(speaker, this)) {
+		if (lastSpokeTo != NULL()) {
+			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x04) {
+				if (lastSpokeTo == speaker) {
+					eligible = 0x01;
+					send_init = 0x00;
+				}
+			}
+		}
+		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x02) {
+			eligible = 0x01;
+		}
+		if (!matches_target_keywords(this, args)) {
+			eligible = 0x00;
+		}
+		if (eligible) {
+			faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+			if (send_init) {
+				replyTo(this, speaker, "@InternalConvinit");
+			}
+			start_conversation_pause(this);
+			setObjVar(this, "lastSpokeTo", speaker);
+			return(0x01);
+		}
+		return(0x00);
+	}
+	if (!isFacingPerson(this, speaker)) {
+		if (0x00) {
+			bark(this, "We are not facing each other.");
+		}
+		string word;
+		int i;
+		eligible = 0x00;
+		if (isInList(args, getName(this))) {
+			eligible = 0x01;
+			if (0x00) {
+				debugMessage("Detected my name in a speech trigger.");
+			}
+		}
+		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x04) {
+			if (matches_target_keywords(this, args)) {
+				eligible = 0x01;
+			}
+		}
+		if (lastSpokeTo != NULL()) {
+			if (lastSpokeTo == speaker) {
+				send_init = 0x00;
+				eligible = 0x01;
+			}
+		}
+		if (!eligible) {
+			return(0x00);
+		}
+		if (lastSpokeTo != NULL()) {
+			if (lastSpokeTo != speaker) {
+				if (getDistanceInTiles(getLocation(this), getLocation(lastSpokeTo)) < 0x05) {
+					int dir_to_last = getDirectionInternal(getLocation(this), getLocation(lastSpokeTo));
+					faceHere(this, dir_to_last);
+					string excuse_msg = "Excuse me, " + getName(lastSpokeTo) + ", but " + getName(speaker) + " is calling me.";
+					bark(this, excuse_msg);
+					send_init = 0x01;
+				}
+			}
+		}
+		if (0x00) {
+			debugMessage("Calling the convinit keyword.");
+		}
+		faceHere(this, dir);
+		if (send_init) {
+			replyTo(this, speaker, "@InternalConvinit");
+		}
+		int bow = 0x00;
+		if (!getCompileFlag(0x01)) {
+			if (getNotoriety(speaker) > 0x5A) {
+				bow = 0x01;
+			}
+		} else {
+			if (getFameLevel(speaker) > 0x03) {
+				bow = 0x01;
+			}
+		}
+		if (bow) {
+			if (getSex(this) == 0x00) {
+				face_and_cast_action(this, dir);
+			} else {
+				face_and_animate_action(this, dir);
+			}
+		}
+		setObjVar(this, "lastSpokeTo", speaker);
+		start_conversation_pause(this);
+	}
+	int can_walk = 0x01;
+	if (hasObjVar(this, "myJobLocation")) {
+		loc myJobLocation = getObjVar(this, "myJobLocation");
+		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
+			can_walk = 0x00;
+		}
+	}
+	if (isGuard(this)) {
+		can_walk = 0x00;
+	}
+	can_walk = 0x00;
+	if (isInList(args, "come")) {
+		if (can_walk) {
+			walkTo(this, getLocation(speaker), 0x05);
+			callback(this, 0x2D, 0x0C);
+		}
+	} else {
+		if (getDistanceInTiles(my_loc, there) > 0x03) {
+			if (can_walk) {
+				walkTo(this, interpose(my_loc, there), 0x05);
+				if (0x00) {
+					debugMessage("Walking closer to speaker.");
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+
+trigger pathfound(0x05) {
+	faceHere(this, Q5M8);
+	return(0x00);
+}
+
+trigger pathnotfound(0x05) {
+	faceHere(this, Q5M8);
+	return(0x00);
+}
+
+function string generate_rumor_message(obj this, obj talker) {
+	int intelligence_factor;
+	int item_type_id;
+	obj hint_target_object;
+	int hint_confidence;
+	string target_description_common;
+	string target_description_refined;
+	loc place;
+	obj hint_subject_object;
+	string location_name;
+	int quest_stage;
+	loc location_coordinate;
+	string threat_message;
+	string Q496;
+	list threat_message_list;
+	int has_valid_hint;
+	intelligence_factor = getIntelligence(this) / 0x0A;
+	has_valid_hint = getHint(this, intelligence_factor, item_type_id, hint_target_object, hint_confidence, target_description_common, target_description_refined, place, hint_subject_object, location_name, quest_stage);
+	if ((hint_subject_object == this) || (hint_subject_object == talker)) {
+		has_valid_hint = 0x00;
+	}
+	if (!has_valid_hint) {
+		threat_message_list = "I have not heard any interesting tales lately.", "I can't tell thee much that thou dost not already know.", "I haven't heard much news that would be of interest to thee.", "I haven't heard much lately.", ",I can't tell thee much. I haven't heard anything interest ing.", "No rumors of note are circulating.", "'Tis a pity, but gossip is scarce these days.", "I have heard no rumors lately.", "The rumor mill seemeth to have taken a break lately, methinks.", "Life is dull, methinks, for I have not heard interesting rumors of late.";
+		if (intelligence_factor < 0x04) {
+			threat_message_list = "I's not heard much lately.", "Has ye heard about the donkey accident?", "Ain't no good gossip hereabouts.", "No stories worth tellin' these days.", "Ho-hum.", "I ain't been hearin' nothin'.", "I ain't been party to no gossip lately.", "I's heard nothing that'd interest thee, I assure ye.", "I 'aven't 'eard nothin' interestin'.", "I haven't picked up anythin' new.";
+		}
+		if (intelligence_factor > 0x06) {
+			threat_message_list = "'Tis a failing of mine, but I follow the rumors of the common folk. None seem interesting of late, however.", "Quite a shame, but I have not heard any interesting tales of late.", "No tales of folly or woe, nor indeed any of powerful magical artifacts, have reached mine ears in the last few days.", "While petty gossip is a fault, surely restrained rumormongering is not!", "Alas, no rumors bear repeating these days.", "One could wish for a livelier life, with more tales to tell.", "I cannot tell thee much, I fear. No tales of interest have crossed my path.", "No new gossip has reached mine ears, to my great regret.", "Knowing thy elevated tastes, I fear that nothing I can tell thee would be of interest.", "New rumors have been slow in coming of late. I regret that I have none to pass along to thee!";
+		}
+		threat_message = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
+		return(threat_message);
+	}
+	string Q60S;
+	string Q612;
+	threat_message_list = "Rumor has it that ", "According to tales, ", "I have heard that ", "Thou didst not hear this from me, but ", "Hast thou heard that ", "Some say that ", "According to some, ", "'Tis bandied about that ", "The word is, ", "The word is that ", "'Tis rumored that ", "'Tis said that ", "Gossip has it that ", "Tongues are wagging! They say that ", "All that rumormongerers can think about is that ", "All I hear of these days is that ", "They are saying that ";
+	threat_message = threat_message_list[random(0x00, 0x10)];
+	if (location_name == "") {
+		if (random(0x00, 0x09) > intelligence_factor) {
+			threat_message = threat_message + target_description_common;
+		} else {
+			threat_message = threat_message + target_description_refined;
+		}
+		Q496 = Q496 + " is ";
+	} else {
+		threat_message = threat_message + location_name;
+		threat_message = threat_message + " has ";
+		if (random(0x00, 0x09) > intelligence_factor) {
+			threat_message = threat_message + target_description_common;
+		} else {
+			threat_message = threat_message + target_description_refined;
+		}
+		threat_message = threat_message + " and " + getHeShe(hint_subject_object);
+	}
+	string current_target_entity;
+	int location_description_type = getLocalizedDesc(Q496, location_coordinate, place, getLocation(this));
+	if (location_description_type > 0x00) {
+		if ((location_description_type == 0x02) || (location_description_type == 0x04)) {
+			current_target_entity = current_target_entity + " here";
+		}
+		current_target_entity = current_target_entity + " in";
+		current_target_entity = current_target_entity + Q496;
+		if (location_description_type == 0x03) {
+			place = location_coordinate;
+		}
+	}
+	threat_message = threat_message + " ";
+	loc Q4VS = getLocation(this);
+	string compass_direction = getDirection(Q4VS, place);
+	clearList(threat_message_list);
+	threat_message_list = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
+	Q496 = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
+	clearList(threat_message_list);
+	threat_message_list = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
+	string directional_prompt = threat_message_list[random(0x00, (numInList(threat_message_list) - 0x01))];
+	if (current_target_entity != "") {
+		threat_message = threat_message + " ";
+		threat_message = threat_message + current_target_entity;
+		threat_message = threat_message + ",";
+	}
+	threat_message = threat_message + Q496 + directional_prompt + " " + compass_direction + "?";
+	return(threat_message);
+}
+
+function int get_current_target_count(obj this) {
+	list current_targets;
+	getTargets(current_targets, this);
+	return(numInList(current_targets));
+}
+
+function int is_object_in_guard_list(obj this, obj Q61K) {
+	if (hasObjVar(this, "guardList")) {
+		list guard_list;
+		getObjListVar(guard_list, this, "guardList");
+		for (int i = 0x00; i < numInList(guard_list); i++) {
+			obj guard_entry = guard_list[i];
+			if (guard_entry == obj_to_check) {
+				return(0x01);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int is_direct_address(string arg, obj this) {
+	list args;
+	split(args, arg);
+	if (numInList(args) < 0x02) {
+		if (matches_target_keywords(this, args)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int is_target_in_recent_memory(obj this, obj target) {
+	list memoryRecent;
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	} else {
+		return(0x00);
+	}
+	int found = 0x00;
+	obj remembered_object;
+	if (isInList(memoryRecent, target)) {
+		found = 0x01;
+		if (0x00) {
+			debugMessage("Found target in recent memory");
+		}
+	}
+	return(found);
+}
+
+function int is_target_in_fame_memory(obj this, obj target) {
+	list memoryNotoriety;
+	if (hasObjVar(this, "memoryNotoriety")) {
+		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
+	} else {
+		return(0x00);
+	}
+	list memory_entry;
+	obj remembered_object;
+	int contents_item_count = numInList(memoryNotoriety);
+	for (int i = 0x00; i < contents_item_count; i++) {
+		copyList(memory_entry, memoryNotoriety[i]);
+		remembered_object = memory_entry[0x00];
+		if (target == remembered_object) {
+			return(0x01);
+			if (0x00) {
+				debugMessage("Found target in fame memory.");
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int is_famous_target(obj this, obj target) {
+	int in_recent = is_target_in_recent_memory(this, target);
+	int in_fame = is_target_in_fame_memory(this, target);
+	if (in_recent) {
+		return(0x00);
+	}
+	if (in_fame) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int check_static_objects_at_location(obj this, obj Q61K) {
+	list static_objects_list;
+	getStaticObjectsAt(static_objects_list, getLocation(target_obj));
+	if (0x00) {
+		bark(this, "Static objects at target:");
+		string debug = numInList(static_objects_list);
+		bark(this, debug);
+	}
+	if (numInList(static_objects_list) > 0x00) {
+		if (0x00) {
+			debugMessage("Statics at chosen item.");
+			for (int object_index = 0x00; object_index < numInList(static_objects_list); object_index++) {
+				obj static_obj = static_objects_list[object_index];
+				string object_name = getName(static_obj);
+				bark(this, object_name);
+			}
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: sndfx.m ---
+inherits sk_table;
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+

@@ -1,0 +1,18 @@
+{
+  "butte.@ooruse.Q49D": "butte_type",
+  "butte.@ooruse.Q4VS": "user_loc",
+  "butte.@ooruse.Q4QJ": "objs_at_butte",
+  "butte.@ooruse.Q5E0": "gathered_count",
+  "butte.@ooruse.Q4Q1": "result",
+  "butte.@ooruse.Q56E": "anim_frames",
+  "butte.@ooruse.Q476": "anim_id",
+  "butte.@ooruse.Q5TL": "ammo_list",
+  "butte.@ooruse.Q688": "weapon_type",
+  "butte.@ooruse.Q57N": "ammo_type",
+  "butte.@ooruse.Q45X": "ammo_obj",
+  "butte.@ooruse.Q57I": "ammo_name",
+  "butte.@ooruse.Q5IW": "user_x",
+  "butte.@ooruse.Q5IX": "user_y",
+  "butte.@ooruse.Q49E": "butte_x",
+  "butte.@ooruse.Q49F": "butte_y"
+}

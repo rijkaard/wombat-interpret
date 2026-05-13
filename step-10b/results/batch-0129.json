@@ -1,0 +1,10 @@
+{
+  "build.@textentry(0x02).Q69G": "start_x_str",
+  "build.@textentry(0x02).Q69P": "start_y_str",
+  "build.@textentry(0x02).Q69I": "end_x_str",
+  "build.@textentry(0x02).Q69R": "end_y_str",
+  "build.@textentry(0x02).Q69N": "start_x",
+  "build.@textentry(0x02).Q69O": "end_x",
+  "build.@textentry(0x02).Q69Y": "start_y",
+  "build.@textentry(0x02).Q69Z": "end_y"
+}

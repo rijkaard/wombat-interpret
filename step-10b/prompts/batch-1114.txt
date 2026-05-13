@@ -1,0 +1,91 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+clearList(list)
+callback(obj, int, int)
+int hasObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+deleteObject(obj)
+setType(obj, int)
+loc getLocation(obj)
+loseHP(obj, int)
+getMobsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+int getX(loc)
+
+=== FUNCTION: test_floor.m / trigger leaverange(0x02) ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  test_floor.@leaverange(0x02).Q5YO  [int local]
+  test_floor.@leaverange(0x02).Q62F  [int local]
+  test_floor.@leaverange(0x02).Q67G  [list local]
+
+--- FUNCTION SOURCE: test_floor.m ---
+trigger leaverange(0x02) {
+	int Q5YO = getX(getLocation(target));
+	int Q62F = getX(getLocation(this));
+	list Q67G;
+	if (!hasObjVar(this, "working") && (Q5YO < Q62F)) {
+		setObjVar(this, "working", 0x01);
+		doLocAnimation(getLocation(this), 0x3709, 0x02, 0x38, 0x00, 0x00);
+		setType(this, 0x3727);
+		callback(this, 0x01, 0x01);
+		clearList(Q67G);
+		getMobsAt(Q67G, getLocation(this));
+		for (int i = 0x00; i < numInList(Q67G); i++) {
+			loseHP(Q67G[i], 0x03E8);
+		}
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: test_floor.m ---
+trigger leaverange(0x02) {
+	int Q5YO = getX(getLocation(target));
+	int Q62F = getX(getLocation(this));
+	list Q67G;
+	if (!hasObjVar(this, "working") && (Q5YO < Q62F)) {
+		setObjVar(this, "working", 0x01);
+		doLocAnimation(getLocation(this), 0x3709, 0x02, 0x38, 0x00, 0x00);
+		setType(this, 0x3727);
+		callback(this, 0x01, 0x01);
+		clearList(Q67G);
+		getMobsAt(Q67G, getLocation(this));
+		for (int i = 0x00; i < numInList(Q67G); i++) {
+			loseHP(Q67G[i], 0x03E8);
+		}
+	}
+	return(0x01);
+}
+
+trigger callback(0x01) {
+	if (hasObjVar(this, "working")) {
+		removeObjVar(this, "working");
+	}
+	deleteObject(this);
+	return(0x00);
+}
+

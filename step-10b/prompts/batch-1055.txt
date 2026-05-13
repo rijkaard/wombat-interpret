@@ -1,0 +1,664 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+appendToList(list, any)
+targetObj(obj, obj)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int random(int, int)
+deleteObject(obj)
+setType(obj, int)
+int getHue(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+systemMessage(obj, str)
+int getQuantity(obj)
+int canSeeObj(obj, obj)
+int isAtHome(obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+int getResource(I, obj, str, int, int)
+transferResources(obj, obj, int, str)
+
+=== FUNCTION: spinning.m / function setup_spinning_wheel_animation ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  spinning.setup_spinning_wheel_animation.Q5V7  [obj param]
+  spinning.setup_spinning_wheel_animation.Q5BX  [unknown param]
+  spinning.setup_spinning_wheel_animation.Q5V6  [int param]
+  spinning.setup_spinning_wheel_animation.Q5UA  [int param]
+  spinning.setup_spinning_wheel_animation.Q5BP  [int local]
+
+--- FUNCTION SOURCE: spinning.m ---
+function void setup_spinning_wheel_animation(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
+	loc wheel_location = getLocation(wheel_object);
+	loc current_location = wheel_location;
+	int original_wheel_type;
+	obj active_wheel_object;
+	int Q5BP;
+	int wheel_type_id = getObjType(wheel_object);
+	switch(wheel_type_id) {
+	case 0x1015
+		original_wheel_type = 0x1015;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x1016);
+		break;
+	case 0x1019
+		original_wheel_type = 0x1019;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101A);
+		break;
+	case 0x101C
+		original_wheel_type = 0x101C;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101D);
+		break;
+	}
+	setObjVar(active_wheel_object, "SOURCE", this);
+	setObjVar(active_wheel_object, "CREATE_THIS", product_name);
+	setObjVar(active_wheel_object, "HUE", hue);
+	setObjVar(active_wheel_object, "USER", user);
+	setObjVar(active_wheel_object, "ORIGINAL_TYPE", original_wheel_type);
+	setObjVar(active_wheel_object, "SPINVALUE", spin_amount);
+	callback(active_wheel_object, 0x05, 0x20);
+	return();
+}
+
+--- FULL SCRIPT: spinning.m ---
+inherits itemmanip;
+
+trigger use {
+	if (!canSeeObj(user, this)) {
+		return(0x00);
+	}
+	if (isAtHome(this)) {
+		systemMessage(user, "You can't use that, it belongs to someone else.");
+		return(0x00);
+	}
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "Someone is using that.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x01);
+		callback(this, 0x1E, 0x1B);
+	}
+	systemMessage(user, "What spinning wheel do you wish to spin this on?");
+	targetObj(user, this);
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+function void setup_spinning_wheel_animation(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
+	loc wheel_location = getLocation(wheel_object);
+	loc current_location = wheel_location;
+	int original_wheel_type;
+	obj active_wheel_object;
+	int Q5BP;
+	int wheel_type_id = getObjType(wheel_object);
+	switch(wheel_type_id) {
+	case 0x1015
+		original_wheel_type = 0x1015;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x1016);
+		break;
+	case 0x1019
+		original_wheel_type = 0x1019;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101A);
+		break;
+	case 0x101C
+		original_wheel_type = 0x101C;
+		active_wheel_object = wheel_object;
+		setType(active_wheel_object, 0x101D);
+		break;
+	}
+	setObjVar(active_wheel_object, "SOURCE", this);
+	setObjVar(active_wheel_object, "CREATE_THIS", product_name);
+	setObjVar(active_wheel_object, "HUE", hue);
+	setObjVar(active_wheel_object, "USER", user);
+	setObjVar(active_wheel_object, "ORIGINAL_TYPE", original_wheel_type);
+	setObjVar(active_wheel_object, "SPINVALUE", spin_amount);
+	callback(active_wheel_object, 0x05, 0x20);
+	return();
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	if (!canSeeObj(user, usedon)) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	int Q66P = getObjType(usedon);
+	int Q62A = getObjType(this);
+	int Q55M;
+	int Q5UA;
+	int Q4Q1;
+	int Q4DN;
+	Q5UA = getHue(this);
+	switch(Q66P) {
+	case 0x1015
+	case 0x1019
+	case 0x101C
+		if (hasObjVar(usedon, "inUse")) {
+			systemMessage(user, "That spinning wheel is being used.");
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		} else {
+			setObjVar(usedon, "inUse", 0x01);
+		}
+		int Q5V6;
+		string Q5V5;
+		switch(Q62A) {
+		case 0x0DF8
+			Q5V6 = 0x1E;
+			Q5V5 = "yarn";
+			break;
+		case 0x101F
+			Q5V6 = 0x0A;
+			Q5V5 = "yarn";
+			break;
+		case 0x0DF9
+		case 0x1A9C
+		case 0x1A9D
+			Q5V6 = 0x3C;
+			Q5V5 = "thread";
+			break;
+		}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		transferResources(usedon, this, Q5V6, "cloth");
+		setup_spinning_wheel_animation(user, usedon, Q5V5, Q5V6, Q5UA);
+		break;
+	case 0x1016
+	case 0x101A
+	case 0x101D
+		systemMessage(user, "That spinning wheel is being used.");
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	default
+		systemMessage(user, "Use that on a spinning wheel.");
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	Q4Q1 = getResource(Q4DN, this, "cloth", 0x03, 0x02);
+	if ((Q4DN < 0x01) && (getQuantity(this) == 0x01)) {
+		deleteObject(this);
+	}
+	return(0x00);
+}
+
+trigger callback(0x1B) {
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x01);
+}
+
+
+--- INHERITED: itemmanip.m ---
+inherits sndfx;
+
+function void change_object_type_and_script(obj Q5G0, int newType) {
+	int old_object_type = getObjType(target_object);
+	string old_type_string = old_object_type;
+	string new_type_string = newType;
+	if (old_object_type != newType) {
+		setType(target_object, newType);
+		attachScript(target_object, new_type_string);
+		detachScript(target_object, old_type_string);
+	}
+	return();
+}
+
+function void describe_resource_contents(obj looker, string Q5N4) {
+	int resource_amount_contained;
+	if (getResource(resource_amount_contained, this, resource_type_name, 0x03, 0x02)) {
+		if (resource_amount_contained > 0x00) {
+			string amount_string_for_bark = resource_amount_contained;
+			barkTo(this, looker, "contains " + amount_string_for_bark + " " + resource_type_name);
+		}
+	} else {
+	}
+	return();
+}
+
+function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+	int source_resource_amount;
+	int dest_current_amount;
+	int dest_max_capacity;
+	int overflow_remainder;
+	int final_destination_amount;
+	int Q4Q1;
+	Q4Q1 = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
+	Q4Q1 = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
+	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
+		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
+		final_destination_amount = dest_max_capacity;
+		overflow_remainder = source_resource_amount - (dest_max_capacity - dest_current_amount);
+	} else {
+		transferResources(destination_container, source_container, source_resource_amount, resource_type_name);
+		final_destination_amount = dest_current_amount + source_resource_amount;
+		overflow_remainder = 0x00;
+	}
+	appendToList(result_values_list, overflow_remainder);
+	appendToList(result_values_list, final_destination_amount);
+	return();
+}
+
+function void update_facing_type(int north, int east, int south, int west) {
+	loc cur_loc = getLocation(this);
+	loc ref_loc;
+	if (hasObjVar(this, "LOCATION")) {
+		ref_loc = getObjVar(this, "LOCATION");
+	} else {
+		ref_loc = cur_loc;
+	}
+	int ref_x = getX(ref_loc);
+	int ref_y = getY(ref_loc);
+	int cur_x = getX(cur_loc);
+	int cur_y = getY(cur_loc);
+	int dx = ref_x - cur_x;
+	int dy = ref_y - cur_y;
+	int abs_dx;
+	int abs_dy;
+	int neg_one = 0x00 - 0x01;
+	if (dx < 0x00) {
+		abs_dx = dx * neg_one;
+	} else {
+		abs_dx = dx;
+	}
+	if (dy < 0x00) {
+		abs_dy = dy * neg_one;
+	} else {
+		abs_dy = dy;
+	}
+	if (abs_dx == abs_dy) {
+		if ((abs_dx == 0x00) && (abs_dy == 0x00)) {
+			return();
+		}
+		int rand_tie = random(0x00, 0x01);
+		if (rand_tie) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	} else {
+		if (abs_dx > abs_dy) {
+			if (dx > 0x00) {
+				change_object_type_and_script(this, west);
+			} else {
+				change_object_type_and_script(this, east);
+			}
+		} else {
+			if (dy > 0x00) {
+				change_object_type_and_script(this, north);
+			} else {
+				change_object_type_and_script(this, south);
+			}
+		}
+	}
+	loc location = getLocation(this);
+	setObjVar(this, "LOCATION", location);
+	return();
+}
+
+function int is_metal_armor(int Q5HC) {
+	switch(item_type_id) {
+	case 0x0C95
+	case 0x0C96
+	case 0x0C9E
+	case 0x0CCA
+	case 0x0CCB
+	case 0x0CCC
+	case 0x0CCD
+	case 0x0CCE
+	case 0x0CCF
+	case 0x0CD0
+	case 0x0CD1
+	case 0x0CD2
+	case 0x0CD3
+	case 0x0CD4
+	case 0x0CD5
+	case 0x0CD6
+	case 0x0CD7
+	case 0x0CD8
+	case 0x0CD9
+	case 0x0CDA
+	case 0x0CDB
+	case 0x0CDC
+	case 0x0CDD
+	case 0x0CDE
+	case 0x0CDF
+	case 0x0CE0
+	case 0x0CE1
+	case 0x0CE2
+	case 0x0CE3
+	case 0x0CE4
+	case 0x0CE5
+	case 0x0CE6
+	case 0x0CE8
+	case 0x0CF8
+	case 0x0CF9
+	case 0x0CFA
+	case 0x0CFB
+	case 0x0CFC
+	case 0x0CFD
+	case 0x0CFE
+	case 0x0CFF
+	case 0x0D00
+	case 0x0D01
+	case 0x0D02
+	case 0x0D03
+	case 0x0D41
+	case 0x0D42
+	case 0x0D43
+	case 0x0D44
+	case 0x0D45
+	case 0x0D46
+	case 0x0D47
+	case 0x0D48
+	case 0x0D49
+	case 0x0D4A
+	case 0x0D4B
+	case 0x0D4C
+	case 0x0D4D
+	case 0x0D4E
+	case 0x0D4F
+	case 0x0D50
+	case 0x0D51
+	case 0x0D52
+	case 0x0D53
+	case 0x0D6E
+	case 0x0D6F
+	case 0x0D70
+	case 0x0D71
+	case 0x0D72
+	case 0x0D73
+	case 0x0D74
+	case 0x0D75
+	case 0x0D76
+	case 0x0D77
+	case 0x0D78
+	case 0x0D79
+	case 0x0D7A
+	case 0x0D7B
+	case 0x0D7C
+	case 0x0D7D
+	case 0x0D7E
+	case 0x0D7F
+	case 0x0D84
+	case 0x0D85
+	case 0x0D86
+	case 0x0D87
+	case 0x0D88
+	case 0x0D89
+	case 0x0D8A
+	case 0x0D8B
+	case 0x0D8C
+	case 0x0D8D
+	case 0x0D8E
+	case 0x0D8F
+	case 0x0D90
+	case 0x0D94
+	case 0x0D95
+	case 0x0D96
+	case 0x0D97
+	case 0x0D98
+	case 0x0D99
+	case 0x0D9A
+	case 0x0D9A
+	case 0x0D9C
+	case 0x0D9D
+	case 0x0D9E
+	case 0x0D9F
+	case 0x0DA0
+	case 0x0DA1
+	case 0x0DA2
+	case 0x0DA3
+	case 0x0DA4
+	case 0x0DA5
+	case 0x0DA6
+	case 0x0DA7
+	case 0x0DA8
+	case 0x0DA9
+	case 0x0DAA
+	case 0x0DAB
+	case 0x12B6
+	case 0x12B7
+	case 0x12B8
+	case 0x12B9
+	case 0x12BA
+	case 0x12BB
+	case 0x12BC
+	case 0x12BD
+	case 0x12BE
+	case 0x1323
+	case 0x12C0
+	case 0x12C1
+	case 0x12C2
+	case 0x12C3
+	case 0x12C4
+	case 0x12C5
+	case 0x12C6
+	case 0x12C7
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_slashing_weapon(int Q5HC) {
+	switch(item_type_id) {
+	case 0x025C
+	case 0x025D
+	case 0x025E
+	case 0x025F
+	case 0x0260
+	case 0x0261
+	case 0x0262
+	case 0x0263
+	case 0x0264
+	case 0x0265
+	case 0x0266
+	case 0x0267
+	case 0x0268
+	case 0x0269
+	case 0x026A
+	case 0x026B
+	case 0x026C
+	case 0x026D
+	case 0x026E
+	case 0x026F
+	case 0x0270
+	case 0x0271
+	case 0x0272
+	case 0x0273
+	case 0x0274
+	case 0x0275
+	case 0x0276
+	case 0x027D
+	case 0x027E
+	case 0x027F
+	case 0x0280
+	case 0x053B
+	case 0x053C
+	case 0x053D
+	case 0x053E
+	case 0x053F
+	case 0x0540
+	case 0x0541
+	case 0x0542
+	case 0x0543
+	case 0x0544
+	case 0x0545
+	case 0x0546
+	case 0x0547
+	case 0x0548
+	case 0x0549
+	case 0x054A
+	case 0x054B
+	case 0x054C
+	case 0x054D
+	case 0x054E
+	case 0x054F
+	case 0x0551
+	case 0x0552
+	case 0x0553
+	case 0x056A
+	case 0x16E4
+	case 0x16E5
+	case 0x16E6
+	case 0x16E7
+	case 0x16E8
+	case 0x16E9
+	case 0x16EA
+	case 0x16EB
+	case 0x16EC
+	case 0x16ED
+	case 0x16EE
+	case 0x16EF
+	case 0x16F0
+	case 0x16F1
+	case 0x16F2
+	case 0x16F3
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int is_wieldable_armor(int Q5HC) {
+	if ((item_type_id >= 0xDC) && (item_type_id <= 0xE7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xEC) && (item_type_id <= 0xF7)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0xFC) && (item_type_id <= 0x0107)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x010C) && (item_type_id <= 0x0117)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x011E) && (item_type_id <= 0x0129)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0141) && (item_type_id <= 0x0144)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x01D3) && (item_type_id <= 0x01DA)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x021F) && (item_type_id <= 0x0243)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06CD) && (item_type_id <= 0x06DD)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x06EB) && (item_type_id <= 0x06FE)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0709) && (item_type_id <= 0x0720)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0727) && (item_type_id <= 0x073E)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0745) && (item_type_id <= 0x075C)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x07BD) && (item_type_id <= 0x07D4)) {
+		return(0x01);
+	}
+	if ((item_type_id >= 0x0245) && (item_type_id <= 0x026D)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int consume_item_durability(obj user, obj Q66L) {
+	if (hasObjVar(target_item, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
+		if (lifeRemaining > 0x01) {
+			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
+		} else {
+			string name = getNameByType(getObjType(this));
+			systemMessage(user, "You destroyed the " + name + ".");
+			return(0x01);
+		}
+	} else {
+		setObjVar(target_item, "lifeRemaining", 0x32);
+	}
+	return(0x00);
+}
+
+
+--- INHERITED: sndfx.m ---
+inherits sk_table;
+
+
+--- INHERITED: sk_table.m ---
+inherits globals;
+

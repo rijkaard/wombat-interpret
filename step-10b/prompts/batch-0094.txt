@@ -1,0 +1,108 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int teleport(obj, loc)
+setType(obj, int)
+loc getLocation(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+
+=== FUNCTION: boulder.m / trigger speech("*") ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  boulder.@speech("*").Q4FS  [int local]
+  boulder.@speech("*").Q4FT  [int local]
+  boulder.@speech("*").Q4FU  [int local]
+  boulder.@speech("*").Q5C0  [loc local]
+
+--- FUNCTION SOURCE: boulder.m ---
+trigger speech("*") {
+	int Q4FS = getX(getLocation(this));
+	int Q4FT = getY(getLocation(this));
+	int Q4FU = getZ(getLocation(this));
+	loc Q5C0;
+	if (arg == "w" || (arg == "west")) {
+		Q5C0 = (Q4FS - 0x01), Q4FT, Q4FU;
+	}
+	if (arg == "e" || (arg == "east")) {
+		Q5C0 = (Q4FS + 0x01), Q4FT, Q4FU;
+	}
+	if (arg == "n" || (arg == "north")) {
+		Q5C0 = Q4FS, (Q4FT - 0x01), Q4FU;
+	}
+	if (arg == "s" || (arg == "south")) {
+		Q5C0 = Q4FS, (Q4FT + 0x01), Q4FU;
+	}
+	if (arg == "implode" || (arg == "Andrew")) {
+		setType(this, 0x11A6);
+		return(0x00);
+	}
+	if (arg == "boulder") {
+		setType(this, 0x11B6);
+		return(0x00);
+	}
+	if (!teleport(this, Q5C0)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: boulder.m ---
+trigger creation {
+	setType(this, 0x11B6);
+	return(0x00);
+}
+
+trigger speech("*") {
+	int Q4FS = getX(getLocation(this));
+	int Q4FT = getY(getLocation(this));
+	int Q4FU = getZ(getLocation(this));
+	loc Q5C0;
+	if (arg == "w" || (arg == "west")) {
+		Q5C0 = (Q4FS - 0x01), Q4FT, Q4FU;
+	}
+	if (arg == "e" || (arg == "east")) {
+		Q5C0 = (Q4FS + 0x01), Q4FT, Q4FU;
+	}
+	if (arg == "n" || (arg == "north")) {
+		Q5C0 = Q4FS, (Q4FT - 0x01), Q4FU;
+	}
+	if (arg == "s" || (arg == "south")) {
+		Q5C0 = Q4FS, (Q4FT + 0x01), Q4FU;
+	}
+	if (arg == "implode" || (arg == "Andrew")) {
+		setType(this, 0x11A6);
+		return(0x00);
+	}
+	if (arg == "boulder") {
+		setType(this, 0x11B6);
+		return(0x00);
+	}
+	if (!teleport(this, Q5C0)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+

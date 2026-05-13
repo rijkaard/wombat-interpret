@@ -1,0 +1,20 @@
+{
+  "drink.@targetobj.Q5JW": "alcohol_level",
+  "drink.@targetobj.Q62A": "this_type",
+  "drink.@targetobj.Q66P": "target_type",
+  "drink.@targetobj.Q66N": "target_loc",
+  "drink.@targetobj.Q5EL": "contents_count",
+  "drink.@targetobj.Q5NJ": "transfer_result",
+  "drink.@targetobj.Q4E4": "contents",
+  "drink.@targetobj.Q4N9": "drunk_level",
+  "drink.@targetobj.Q4Q1": "res_ret",
+  "drink.@targetobj.Q4N5": "water_amt",
+  "drink.@targetobj.Q5LD": "sfx_roll",
+  "drink.@targetobj.Q4N6": "water_after",
+  "drink.@targetobj.Q684": "filled_type",
+  "drink.@targetobj.Q683": "new_container",
+  "drink.@targetobj.Q47F": "backpack",
+  "drink.@targetobj.Q4N3": "dough",
+  "drink.@targetobj.Q5U8": "src_remainder",
+  "drink.@targetobj.Q4NP": "empty_barrel"
+}

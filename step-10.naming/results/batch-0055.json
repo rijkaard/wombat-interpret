@@ -1,0 +1,15 @@
+{
+  "ballofyarn.@targetobj.Q66P": "target_type",
+  "ballofyarn.@targetobj.Q48P": "cloth_obj",
+  "ballofyarn.@targetobj.Q66N": "target_loc",
+  "ballofyarn.@targetobj.Q550": "loom",
+  "ballofyarn.@targetobj.Q5FR": "adj_loc",
+  "ballofyarn.@targetobj.Q5UA": "hue",
+  "ballofyarn.@targetobj.Q4Q1": "result",
+  "ballofyarn.@targetobj.Q53W": "cloth_amt",
+  "ballofyarn.@targetobj.Q4QY": "cloth_type",
+  "ballofyarn.@targetobj.Q47G": "backpack",
+  "ballofyarn.@targetobj.Q47R": "progress_msg",
+  "ballofyarn.@targetobj.Q5KY": "qty",
+  "ballofyarn.@targetobj.Q55P": "yarn_cloth_amt"
+}

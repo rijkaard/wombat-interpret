@@ -1,0 +1,6 @@
+{
+  "alchemy.@typeselected(0x2B).Q65M": "potion_type",
+  "alchemy.@typeselected(0x2B).Q5LR": "reagent_qty",
+  "alchemy.@typeselected(0x2B).Q4IB": "skill_param",
+  "alchemy.@typeselected(0x2B).Q5OM": "script_name"
+}

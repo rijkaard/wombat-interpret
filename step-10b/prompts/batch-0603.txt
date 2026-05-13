@@ -1,0 +1,66 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+int getObjType(obj)
+loc getLocation(obj)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+int getHeight(obj)
+str getName(obj)
+int getZ(loc)
+
+=== FUNCTION: locationinfo.m / trigger use ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  locationinfo.@use.Q4QI  [list local]
+  locationinfo.@use.Q4FK  [obj local]
+  locationinfo.@use.Q47V  [int local]
+
+--- FUNCTION SOURCE: locationinfo.m ---
+trigger use {
+	list Q4QI;
+	getObjectsInRange(Q4QI, getLocation(this), 0x01);
+	systemMessage(user, "Objects Here:");
+	for (int i = (numInList(Q4QI) - 0x01); i >= 0x00; i--) {
+		obj Q4FK = Q4QI[i];
+		int Q47V = getZ(getLocation(Q4FK));
+		systemMessage(user, "(" + Q47V + "-" + (Q47V + getHeight(Q4FK)) + ") '" + getName(Q4FK) + "' Type:" + getObjType(Q4FK));
+	}
+	return(0x01);
+}
+
+--- FULL SCRIPT: locationinfo.m ---
+trigger use {
+	list Q4QI;
+	getObjectsInRange(Q4QI, getLocation(this), 0x01);
+	systemMessage(user, "Objects Here:");
+	for (int i = (numInList(Q4QI) - 0x01); i >= 0x00; i--) {
+		obj Q4FK = Q4QI[i];
+		int Q47V = getZ(getLocation(Q4FK));
+		systemMessage(user, "(" + Q47V + "-" + (Q47V + getHeight(Q4FK)) + ") '" + getName(Q4FK) + "' Type:" + getObjType(Q4FK));
+	}
+	return(0x01);
+}
+

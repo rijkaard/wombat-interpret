@@ -1,0 +1,141 @@
+You are naming obfuscated Wombat script local variables and parameters for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Locals and params are scoped to the function — name what the variable HOLDS or REPRESENTS in this context
+- Loop counters: prefer i, j, count, idx over verbose names when context is clear
+- Prefer short names: "target" not "target_object", "dmg" not "damage_amount" if obvious
+- Params: name what the caller passes in
+- Don't repeat the function name unless necessary for clarity
+- Only output Q-codes listed in the task — do not rename already-resolved names
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "add_door_to_key.attach_lockable_to_key.Q4MZ": "lockable",
+  "add_door_to_key.attach_lockable_to_key.Q5Z5": "key_list",
+  "add_door_to_key.attach_lockable_to_key.Q51N": "key_type"
+}
+
+Keys:
+  "script.function_name.Q"   → function local or param
+  "script.@trigger_name.Q"   → trigger local or param (@ prefix for triggers)
+
+ENGINE API (built-in functions, for context):
+int numInList(list)
+split(list, str)
+deleteObject(obj)
+int isPlayer(obj)
+barkTo(obj, obj, str)
+getObjectsAtInZRange(list, loc, int, int)
+int thinksItsAtHome(obj)
+setX(C, int)
+setY(C, int)
+int isMultiComp(obj)
+int isEditing(obj)
+
+=== FUNCTION: destroyarea.m / trigger speech("*") ===
+
+Q-CODED LOCALS/PARAMS TO NAME:
+  destroyarea.@speech("*").Q69B  [list local]
+  destroyarea.@speech("*").Q69H  [unknown local]
+  destroyarea.@speech("*").Q69Q  [unknown local]
+  destroyarea.@speech("*").Q69J  [unknown local]
+  destroyarea.@speech("*").Q69S  [unknown local]
+  destroyarea.@speech("*").Q69G  [int local]
+  destroyarea.@speech("*").Q69P  [int local]
+  destroyarea.@speech("*").Q69I  [int local]
+  destroyarea.@speech("*").Q69R  [int local]
+  destroyarea.@speech("*").Q5FJ  [list local]
+  destroyarea.@speech("*").Q4HW  [int local]
+  destroyarea.@speech("*").Q55T  [int local]
+  destroyarea.@speech("*").Q60Q  [obj local]
+
+--- FUNCTION SOURCE: destroyarea.m ---
+trigger speech("*") {
+	if (speaker != this) {
+		return(0x01);
+	}
+	if (!isEditing(this)) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	if (numInList(Q69B) != 0x04) {
+		barkTo(this, this, "say 'x1 y1 x2 y2' to use this");
+		return(0x00);
+	}
+	string Q69H = Q69B[0x00];
+	string Q69Q = Q69B[0x01];
+	string Q69J = Q69B[0x02];
+	string Q69S = Q69B[0x03];
+	int Q69G = Q69H;
+	int Q69P = Q69Q;
+	int Q69I = Q69J;
+	int Q69R = Q69S;
+	loc where;
+	list Q5FJ;
+	int Q4HW = 0x00;
+	for (int y = Q69P; y <= Q69R; y++) {
+		setY(where, y);
+		for (int x = Q69G; x <= Q69I; x++) {
+			setX(where, x);
+			getObjectsAtInZRange(Q5FJ, where, 0x00 - 0x80, 0x7F);
+			int Q55T = numInList(Q5FJ);
+			for (int i = 0x00; i < Q55T; i++) {
+				obj Q60Q = Q5FJ[i];
+				if ((!thinksItsAtHome(Q60Q)) && (!isPlayer(Q60Q)) && (!isMultiComp(Q60Q))) {
+					deleteObject(Q60Q);
+					Q4HW++;
+				}
+			}
+		}
+	}
+	barkTo(this, this, "destroyed " + Q4HW + "objects.");
+	return(0x00);
+}
+
+--- FULL SCRIPT: destroyarea.m ---
+trigger speech("*") {
+	if (speaker != this) {
+		return(0x01);
+	}
+	if (!isEditing(this)) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	if (numInList(Q69B) != 0x04) {
+		barkTo(this, this, "say 'x1 y1 x2 y2' to use this");
+		return(0x00);
+	}
+	string Q69H = Q69B[0x00];
+	string Q69Q = Q69B[0x01];
+	string Q69J = Q69B[0x02];
+	string Q69S = Q69B[0x03];
+	int Q69G = Q69H;
+	int Q69P = Q69Q;
+	int Q69I = Q69J;
+	int Q69R = Q69S;
+	loc where;
+	list Q5FJ;
+	int Q4HW = 0x00;
+	for (int y = Q69P; y <= Q69R; y++) {
+		setY(where, y);
+		for (int x = Q69G; x <= Q69I; x++) {
+			setX(where, x);
+			getObjectsAtInZRange(Q5FJ, where, 0x00 - 0x80, 0x7F);
+			int Q55T = numInList(Q5FJ);
+			for (int i = 0x00; i < Q55T; i++) {
+				obj Q60Q = Q5FJ[i];
+				if ((!thinksItsAtHome(Q60Q)) && (!isPlayer(Q60Q)) && (!isMultiComp(Q60Q))) {
+					deleteObject(Q60Q);
+					Q4HW++;
+				}
+			}
+		}
+	}
+	barkTo(this, this, "destroyed " + Q4HW + "objects.");
+	return(0x00);
+}
+
