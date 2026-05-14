@@ -1,0 +1,33 @@
+{
+  "humfight.Q5LC": "bark_random",
+  "humfight.Q5LC:Q4OL": "phrases",
+
+  "identify.Q4XP": "get_magic_name",
+  "identify.Q4XP:Q5F3": "item",
+  "identify.Q4XP:Q43P": "name",
+  "identify.Q4RB": "get_display_name",
+  "identify.Q4RB:Q5K9": "prefix",
+  "identify.Q4RB:Q4R4": "full_name",
+  "identify.Q4RB:Q5NC": "has_magic",
+  "identify.Q4RZ": "find_owner",
+  "identify.Q4RZ:Q4BA": "container",
+  "identify.Q4RZ:Q5KE": "current",
+
+  "immunity.Q434": "set_immunity",
+  "immunity.Q434:Q61K": "target",
+  "immunity.Q434:Q65M": "immunity_type",
+
+  "incite.Q4CJ": "is_too_loyal",
+  "incite.Q4CJ:Q5H7": "npc",
+  "incite.Q4CJ:Q525": "loyalty",
+
+  "incogntobase.Q4V7": "is_human_mobile",
+  "incogntobase.Q4V7:Q65M": "obj_type",
+
+  "info.Q47O": "show_debug_info",
+  "info.Q47O:Q5T5": "die_sides",
+  "info.Q47O:Q4PP": "wc_bonus",
+  "info.Q47O:Q4E4": "contents",
+  "info.Q47O:Q57X": "total_skill_mods",
+  "info.Q47O:Q4XG": "hue"
+}

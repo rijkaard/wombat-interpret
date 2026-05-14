@@ -1,0 +1,2226 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+insertInList(list, any, int)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+clearList(list)
+copyList(list, list)
+split(list, str)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+int hasCallback(obj, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+multiMessage(obj, str, list)
+int hasObjListVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+enableBehaviors(obj)
+int teleport(obj, loc)
+int random(int, int)
+sfx(loc, int, int)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+int isPlayer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int getNotorietyLevel(obj)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+int getStrength(obj)
+int getRealStat(obj, int)
+int modifyRealStat(obj, int, int)
+int getSkillLevel(obj, int)
+loseSkillLevel(obj, int, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+str getName(obj)
+walkTo(obj, loc, int)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+debugMessage(str)
+obj createGlobalObjectIn(int, obj)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+setTile(loc, int)
+int getTile(loc)
+setElevation(loc, int)
+int getElevation(loc)
+createStatic(loc, int)
+updatesOn()
+updatesOff()
+escript(obj, str, str)
+
+=== SCRIPT: bountymark.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  bountymark.Q5HL  [function]
+  bountymark.Q5HL:Q5HY  [local/param]
+
+--- FULL SOURCE: bountymark.m ---
+inherits sk_table;
+
+trigger creation {
+	if (0x00) {
+		bark(this, "I am now bounty hunted!");
+	}
+	return(0x01);
+}
+
+function int Q4S2(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		return(0x00);
+	}
+	list Q51M;
+	getObjListVar(Q51M, killer, "killcount");
+	return(numInList(Q51M));
+}
+
+trigger time("hour:12") {
+	if (!hasObjListVar(this, "killcount")) {
+		return(0x01);
+	}
+	list Q51M;
+	getObjListVar(Q51M, this, "killcount");
+	removeObjVar(this, "killcount");
+	removeItem(Q51M, 0x01);
+	if (numInList(Q51M) > 0x00) {
+		setObjVar(this, "killcount", Q51M);
+	}
+	if (0x00) {
+		bark(this, "Reducing bounty count.");
+	}
+	return(0x01);
+}
+
+function void Q5HL(obj Q5HY) {
+	if (0x00) {
+		bark(Q5HY, "Penalizing stats.");
+	}
+	for (int i = 0x00; i < 0x2E; i++) {
+		loseSkillLevel(Q5HY, i, (getSkillLevel(Q5HY, i) / 0x0A));
+	}
+	int Q4Q1;
+	for (i = 0x00; i < 0x03; i++) {
+		Q4Q1 = modifyRealStat(Q5HY, i, (0x00 - getRealStat(Q5HY, i) / 0x0A));
+	}
+	removeObjVar(Q5HY, "killcount");
+	return();
+}
+
+trigger death {
+	if (!isPlayer(attacker)) {
+		return(0x01);
+	}
+	if (getNotorietyLevel(attacker) < 0x01) {
+		if (0x00) {
+			bark(this, "Killer must be above neutral to collect bounty.");
+		}
+		return(0x01);
+	}
+	if (Q4S2(attacker) >= Q4S2(this)) {
+		if (0x00) {
+			bark(this, "You have a higher killcount than the victim and cannot claim the bounty.");
+		}
+		return(0x01);
+	}
+	obj head;
+	barkTo(attacker, attacker, "As you kill them, you realize there is a bounty on their head! You take the head as evidence of your victory.");
+	head = createGlobalObjectIn(0x1DA0, this);
+	string Q65L = "the head of " + getName(this);
+	setObjVar(head, "lookAtText", Q65L);
+	if (giveItem(attacker, head) == NULL()) {
+		int Q4TR = teleport(head, getLocation(attacker));
+	}
+	setObjVar(head, "bountyObjID", this);
+	setObjVar(head, "bountyClaimant", attacker);
+	Q5HL(this);
+	shortCallback(this, 0x7F, 0x01);
+	return(0x01);
+}
+
+trigger callback(0x7F) {
+	detachScript(this, "bountymark");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5HL (2 shown) ---
+[bountymark.m line 36]
+   28: 		setObjVar(this, "killcount", Q51M);
+   29: 	}
+   30: 	if (0x00) {
+   31: 		bark(this, "Reducing bounty count.");
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+→  36: function void Q5HL(obj Q5HY) {
+   37: 	if (0x00) {
+   38: 		bark(Q5HY, "Penalizing stats.");
+   39: 	}
+   40: 	for (int i = 0x00; i < 0x2E; i++) {
+   41: 		loseSkillLevel(Q5HY, i, (getSkillLevel(Q5HY, i) / 0x0A));
+   42: 	}
+   43: 	int Q4Q1;
+   44: 	for (i = 0x00; i < 0x03; i++) {
+
+[bountymark.m line 77]
+   69: 	head = createGlobalObjectIn(0x1DA0, this);
+   70: 	string Q65L = "the head of " + getName(this);
+   71: 	setObjVar(head, "lookAtText", Q65L);
+   72: 	if (giveItem(attacker, head) == NULL()) {
+   73: 		int Q4TR = teleport(head, getLocation(attacker));
+   74: 	}
+   75: 	setObjVar(head, "bountyObjID", this);
+   76: 	setObjVar(head, "bountyClaimant", attacker);
+→  77: 	Q5HL(this);
+   78: 	shortCallback(this, 0x7F, 0x01);
+   79: 	return(0x01);
+   80: }
+   81: 
+   82: trigger callback(0x7F) {
+   83: 	detachScript(this, "bountymark");
+   84: 	return(0x01);
+   85: }
+
+
+=== SCRIPT: bountymasterboard.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  bountymasterboard.Q4T6  [function]
+  bountymasterboard.Q4T6:Q4NR  [local/param]
+  bountymasterboard.Q4RL  [function]
+  bountymasterboard.Q66B  [function]
+  bountymasterboard.Q66B:Q4NR  [local/param]
+  bountymasterboard.Q66B:Q518  [local/param]
+
+--- FULL SOURCE: bountymasterboard.m ---
+inherits globals;
+
+member list Q490;
+
+member list Q48J;
+
+trigger decay {
+	return(0x00);
+}
+
+trigger objectloaded {
+	clearList(Q490);
+	clearList(Q48J);
+	callback(this, 0x0A, 0x2F);
+	return(0x01);
+}
+
+function int Q4T6() {
+	int Q4NR = numInList(Q490);
+	int start = Q4NR - 0x14;
+	if (start < 0x00) {
+		start = 0x00;
+	}
+	return(start);
+}
+
+function int Q4RL() {
+	return(numInList(Q490));
+}
+
+trigger lookedat {
+	int start = Q4T6();
+	int Q4NR = Q4RL();
+	int Q55T = 0x00;
+	int Q576 = 0x00;
+	if (Q4NR > 0x00) {
+		Q55T = oprlist(Q490[Q4NR - 0x01], 0x01);
+		Q576 = oprlist(Q490[start], 0x01);
+	}
+	barkTo(this, looker, "" + Q4NR + " bounties starting at #" + start + " and ranging from " + Q576 + " to " + Q55T + " are posted on " + numInList(Q48J) + " bounty boards.");
+	return(0x00);
+}
+
+function void Q66B(int start, int Q4NR) {
+	if (hasCallback(this, 0x2F)) {
+		return();
+	}
+	for (int Q518 = numInList(Q48J) - 0x01; Q518 >= 0x00; Q518--) {
+		list args;
+		multiMessage(Q48J[Q518], "clearBounties", args);
+		for (int i = Q4NR - 0x01; i >= start; i--) {
+			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
+			multiMessage(Q48J[Q518], "setBounty", Q490[i]);
+		}
+	}
+	return();
+}
+
+trigger callback(0x2F) {
+	Q66B(Q4T6(), Q4RL());
+	return(0x01);
+}
+
+trigger message("registerBoard") {
+	appendToList(Q48J, sender);
+	return(0x01);
+}
+
+function int addBounty(list args) {
+	int bounty = args[0x01];
+	int Q5T8 = numInList(Q490);
+	for (int i = 0x00; i < Q5T8; i++) {
+		int Q4FD = oprlist(Q490[i], 0x01);
+		if (bounty <= Q4FD) {
+			break;
+		}
+	}
+	if (Q5T8 >= 0x32) {
+		if (i <= 0x00) {
+			return(0x00 - 0x01);
+		}
+		i--;
+		removeItem(Q490, 0x00);
+	}
+	insertInList(Q490, args, i);
+	return(i);
+}
+
+trigger message("updateBounty") {
+	obj subject = args[0x00];
+	int bounty = args[0x01];
+	int Q5T8 = numInList(Q490);
+	string name = args[0x02];
+	debugMessage("Bounty updating:  " + bounty + " gold for " + name + ".");
+	for (int i = 0x00; i < Q5T8; i++) {
+		obj Q4FO = oprlist(Q490[i], 0x00);
+		if (Q4FO == subject) {
+			break;
+		}
+	}
+	int Q45H;
+	int start;
+	if (i == Q5T8) {
+		if (bounty == 0x00) {
+			return(0x01);
+		}
+		Q45H = addBounty(args);
+		start = Q4T6();
+		if (Q45H < start) {
+			return(0x01);
+		}
+		Q66B(start, Q4RL());
+	} else {
+		int Q5FW = oprlist(Q490[i], 0x01);
+		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
+		if (Q5FW == bounty) {
+			return(0x01);
+		}
+		removeItem(Q490, i);
+		if (bounty > 0x00) {
+			Q45H = addBounty(args);
+			if (i < Q45H) {
+				i = Q45H;
+			}
+		}
+		start = Q4T6();
+		if (i < start) {
+			return(0x01);
+		}
+		Q66B(start, Q4RL());
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4T6 (5 shown) ---
+[bountymasterboard.m line 18]
+   10: 
+   11: trigger objectloaded {
+   12: 	clearList(Q490);
+   13: 	clearList(Q48J);
+   14: 	callback(this, 0x0A, 0x2F);
+   15: 	return(0x01);
+   16: }
+   17: 
+→  18: function int Q4T6() {
+   19: 	int Q4NR = numInList(Q490);
+   20: 	int start = Q4NR - 0x14;
+   21: 	if (start < 0x00) {
+   22: 		start = 0x00;
+   23: 	}
+   24: 	return(start);
+   25: }
+   26: 
+
+[bountymasterboard.m line 32]
+   24: 	return(start);
+   25: }
+   26: 
+   27: function int Q4RL() {
+   28: 	return(numInList(Q490));
+   29: }
+   30: 
+   31: trigger lookedat {
+→  32: 	int start = Q4T6();
+   33: 	int Q4NR = Q4RL();
+   34: 	int Q55T = 0x00;
+   35: 	int Q576 = 0x00;
+   36: 	if (Q4NR > 0x00) {
+   37: 		Q55T = oprlist(Q490[Q4NR - 0x01], 0x01);
+   38: 		Q576 = oprlist(Q490[start], 0x01);
+   39: 	}
+   40: 	barkTo(this, looker, "" + Q4NR + " bounties starting at #" + start + " and ranging from " + Q576 + " to " + Q55T + " are posted on " + numInList(Q48J) + " bounty boards.");
+
+[bountymasterboard.m line 60]
+   52: 			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
+   53: 			multiMessage(Q48J[Q518], "setBounty", Q490[i]);
+   54: 		}
+   55: 	}
+   56: 	return();
+   57: }
+   58: 
+   59: trigger callback(0x2F) {
+→  60: 	Q66B(Q4T6(), Q4RL());
+   61: 	return(0x01);
+   62: }
+   63: 
+   64: trigger message("registerBoard") {
+   65: 	appendToList(Q48J, sender);
+   66: 	return(0x01);
+   67: }
+   68: 
+
+[bountymasterboard.m line 108]
+  100: 	}
+  101: 	int Q45H;
+  102: 	int start;
+  103: 	if (i == Q5T8) {
+  104: 		if (bounty == 0x00) {
+  105: 			return(0x01);
+  106: 		}
+  107: 		Q45H = addBounty(args);
+→ 108: 		start = Q4T6();
+  109: 		if (Q45H < start) {
+  110: 			return(0x01);
+  111: 		}
+  112: 		Q66B(start, Q4RL());
+  113: 	} else {
+  114: 		int Q5FW = oprlist(Q490[i], 0x01);
+  115: 		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
+  116: 		if (Q5FW == bounty) {
+
+[bountymasterboard.m line 126]
+  118: 		}
+  119: 		removeItem(Q490, i);
+  120: 		if (bounty > 0x00) {
+  121: 			Q45H = addBounty(args);
+  122: 			if (i < Q45H) {
+  123: 				i = Q45H;
+  124: 			}
+  125: 		}
+→ 126: 		start = Q4T6();
+  127: 		if (i < start) {
+  128: 			return(0x01);
+  129: 		}
+  130: 		Q66B(start, Q4RL());
+  131: 	}
+  132: 	return(0x01);
+  133: }
+  134: 
+
+
+--- CALL SITES: Q4RL (5 shown) ---
+[bountymasterboard.m line 27]
+   19: 	int Q4NR = numInList(Q490);
+   20: 	int start = Q4NR - 0x14;
+   21: 	if (start < 0x00) {
+   22: 		start = 0x00;
+   23: 	}
+   24: 	return(start);
+   25: }
+   26: 
+→  27: function int Q4RL() {
+   28: 	return(numInList(Q490));
+   29: }
+   30: 
+   31: trigger lookedat {
+   32: 	int start = Q4T6();
+   33: 	int Q4NR = Q4RL();
+   34: 	int Q55T = 0x00;
+   35: 	int Q576 = 0x00;
+
+[bountymasterboard.m line 33]
+   25: }
+   26: 
+   27: function int Q4RL() {
+   28: 	return(numInList(Q490));
+   29: }
+   30: 
+   31: trigger lookedat {
+   32: 	int start = Q4T6();
+→  33: 	int Q4NR = Q4RL();
+   34: 	int Q55T = 0x00;
+   35: 	int Q576 = 0x00;
+   36: 	if (Q4NR > 0x00) {
+   37: 		Q55T = oprlist(Q490[Q4NR - 0x01], 0x01);
+   38: 		Q576 = oprlist(Q490[start], 0x01);
+   39: 	}
+   40: 	barkTo(this, looker, "" + Q4NR + " bounties starting at #" + start + " and ranging from " + Q576 + " to " + Q55T + " are posted on " + numInList(Q48J) + " bounty boards.");
+   41: 	return(0x00);
+
+[bountymasterboard.m line 60]
+   52: 			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
+   53: 			multiMessage(Q48J[Q518], "setBounty", Q490[i]);
+   54: 		}
+   55: 	}
+   56: 	return();
+   57: }
+   58: 
+   59: trigger callback(0x2F) {
+→  60: 	Q66B(Q4T6(), Q4RL());
+   61: 	return(0x01);
+   62: }
+   63: 
+   64: trigger message("registerBoard") {
+   65: 	appendToList(Q48J, sender);
+   66: 	return(0x01);
+   67: }
+   68: 
+
+[bountymasterboard.m line 112]
+  104: 		if (bounty == 0x00) {
+  105: 			return(0x01);
+  106: 		}
+  107: 		Q45H = addBounty(args);
+  108: 		start = Q4T6();
+  109: 		if (Q45H < start) {
+  110: 			return(0x01);
+  111: 		}
+→ 112: 		Q66B(start, Q4RL());
+  113: 	} else {
+  114: 		int Q5FW = oprlist(Q490[i], 0x01);
+  115: 		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
+  116: 		if (Q5FW == bounty) {
+  117: 			return(0x01);
+  118: 		}
+  119: 		removeItem(Q490, i);
+  120: 		if (bounty > 0x00) {
+
+[bountymasterboard.m line 130]
+  122: 			if (i < Q45H) {
+  123: 				i = Q45H;
+  124: 			}
+  125: 		}
+  126: 		start = Q4T6();
+  127: 		if (i < start) {
+  128: 			return(0x01);
+  129: 		}
+→ 130: 		Q66B(start, Q4RL());
+  131: 	}
+  132: 	return(0x01);
+  133: }
+  134: 
+
+
+--- CALL SITES: Q66B (4 shown) ---
+[bountymasterboard.m line 44]
+   36: 	if (Q4NR > 0x00) {
+   37: 		Q55T = oprlist(Q490[Q4NR - 0x01], 0x01);
+   38: 		Q576 = oprlist(Q490[start], 0x01);
+   39: 	}
+   40: 	barkTo(this, looker, "" + Q4NR + " bounties starting at #" + start + " and ranging from " + Q576 + " to " + Q55T + " are posted on " + numInList(Q48J) + " bounty boards.");
+   41: 	return(0x00);
+   42: }
+   43: 
+→  44: function void Q66B(int start, int Q4NR) {
+   45: 	if (hasCallback(this, 0x2F)) {
+   46: 		return();
+   47: 	}
+   48: 	for (int Q518 = numInList(Q48J) - 0x01; Q518 >= 0x00; Q518--) {
+   49: 		list args;
+   50: 		multiMessage(Q48J[Q518], "clearBounties", args);
+   51: 		for (int i = Q4NR - 0x01; i >= start; i--) {
+   52: 			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
+
+[bountymasterboard.m line 60]
+   52: 			debugMessage("updating board#" + Q518 + " with bounty#" + i + ".");
+   53: 			multiMessage(Q48J[Q518], "setBounty", Q490[i]);
+   54: 		}
+   55: 	}
+   56: 	return();
+   57: }
+   58: 
+   59: trigger callback(0x2F) {
+→  60: 	Q66B(Q4T6(), Q4RL());
+   61: 	return(0x01);
+   62: }
+   63: 
+   64: trigger message("registerBoard") {
+   65: 	appendToList(Q48J, sender);
+   66: 	return(0x01);
+   67: }
+   68: 
+
+[bountymasterboard.m line 112]
+  104: 		if (bounty == 0x00) {
+  105: 			return(0x01);
+  106: 		}
+  107: 		Q45H = addBounty(args);
+  108: 		start = Q4T6();
+  109: 		if (Q45H < start) {
+  110: 			return(0x01);
+  111: 		}
+→ 112: 		Q66B(start, Q4RL());
+  113: 	} else {
+  114: 		int Q5FW = oprlist(Q490[i], 0x01);
+  115: 		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
+  116: 		if (Q5FW == bounty) {
+  117: 			return(0x01);
+  118: 		}
+  119: 		removeItem(Q490, i);
+  120: 		if (bounty > 0x00) {
+
+[bountymasterboard.m line 130]
+  122: 			if (i < Q45H) {
+  123: 				i = Q45H;
+  124: 			}
+  125: 		}
+  126: 		start = Q4T6();
+  127: 		if (i < start) {
+  128: 			return(0x01);
+  129: 		}
+→ 130: 		Q66B(start, Q4RL());
+  131: 	}
+  132: 	return(0x01);
+  133: }
+  134: 
+
+
+=== SCRIPT: bspiritai.m ===
+Inherits: bldsprtsbase → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  bspiritai.Q4DH  [function]
+  bspiritai.Q4DH:Q68Q  [local/param]
+  bspiritai.Q4DH:Q629  [local/param]
+  bspiritai.Q4DH:Q61S  [local/param]
+  bspiritai.Q4BQ  [function]
+  bspiritai.Q4BQ:Q629  [local/param]
+  bspiritai.Q4BQ:Q4XM  [local/param]
+
+--- FULL SOURCE: bspiritai.m ---
+inherits bldsprtsbase;
+
+member list Q67L;
+
+member list Q67K;
+
+member list Q5CD;
+
+member list Q5CC;
+
+member int Q4G9;
+
+member obj trackee;
+
+forward void Q5YK();
+
+forward void Q4TV(obj victim);
+
+forward void Q4GJ(obj victim, int damage);
+
+forward void Q5GP();
+
+forward void Q4DH(int Q68Q);
+
+forward void Q4BQ();
+
+trigger creation {
+	loc Q4VS = getLocation(this);
+	sfx(Q4VS, 0x0212, 0x00);
+	setMaxFatigue(this, 0x03E7);
+	setCurFatigue(this, 0x03E7);
+	enableBehaviors(this);
+	getMobsInRange(Q67L, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+		setItem(Q67K, 0x01, Q5GY);
+	}
+	Q4BQ();
+	int Q68Q = 0x00;
+	Q4DH(Q68Q);
+	if (0x00 < numInList(Q67L)) {
+		shortcallback(this, 0x03, 0x2F);
+		Q5YK();
+	} else {
+		shortcallback(this, 0x03, 0x2F);
+		shortcallback(this, 0x01, 0x35);
+	}
+	return(0x00);
+}
+
+function void Q4DH(int Q68Q) {
+	if (Q68Q == 0x00) {
+		if (0x00 < numInList(Q67L)) {
+			for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+				int Q61S = getObjType(Q67L[Q629]);
+				if (isValid(Q67L[Q629])) {
+					if (Q61S == 0x0336) {
+						removeItem(Q67L, Q629);
+						removeItem(Q67K, Q629);
+					}
+				}
+			}
+		}
+	} else {
+		if (0x00 < numInList(Q5CD)) {
+			for (Q629 = 0x00; Q629 < numInList(Q5CD); Q629++) {
+				if (!isValid(Q67L[Q629])) {
+					Q61S = getObjType(Q5CD[Q629]);
+					if (Q61S == 0x0336) {
+						removeItem(Q5CD, Q629);
+						removeItem(Q5CC, Q629);
+					}
+				}
+			}
+		}
+	}
+	return();
+}
+
+function void Q5YK() {
+	loc Q4VS = getLocation(this);
+	int Q4IK;
+	loc there;
+	Q4BQ();
+	if (0x00 == numInList(Q67L)) {
+		shortcallback(this, 0x01, 0x35);
+	}
+	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+		if (isValid(Q67L[Q629])) {
+			there = getLocation(Q67L[Q629]);
+			Q4IK = getDistanceInTiles(Q4VS, there);
+			if (Q4IK == 0x00) {
+				Q4IK = 0x01;
+			}
+			int strength = getStrength(Q67L[Q629]);
+			int skill = (getSkillLevel(Q67L[Q629], 0x1B) + getSkillLevel(Q67L[Q629], 0x1F));
+			int Q5XO = (strength + skill) / Q4IK;
+			setItem(Q67K, Q5XO, Q629);
+		} else {
+			removeItem(Q67K, Q629);
+			removeItem(Q67L, Q629);
+		}
+	}
+	obj Q5KH;
+	int Q5KI;
+	int Q5KG;
+	int Q5KF;
+	obj Q5D6;
+	int Q5D7;
+	int Q5D5;
+	int Q5D1 = numInList(Q67K);
+	string Q5BB = Q5D1;
+	for (int Q4CW; Q4CW < numInList(Q67K); Q4CW++) {
+		for (int Q5D4 = 0x00; Q5D4 < Q5D1; Q5D4++) {
+			if (Q4CW < Q5D4) {
+				if ((Q67K[Q4CW]) < (Q67K[Q5D4])) {
+					if (isValid(Q67L[Q4CW])) {
+						Q5KI = Q67K[Q4CW];
+						Q5KH = Q67L[Q4CW];
+						Q5D7 = Q67K[Q5D4];
+						Q5D6 = Q67L[Q5D4];
+						setItem(Q67K, Q5D7, Q4CW);
+						setItem(Q67L, Q5D6, Q4CW);
+						setItem(Q67K, Q5KI, Q5D4);
+						setItem(Q67L, Q5KH, Q5D4);
+					}
+				}
+				if ((Q67K[Q4CW]) == (Q67K[Q5D4])) {
+					if (isValid(Q67L[Q4CW])) {
+						loc Q5JP = getLocation(Q67L[Q4CW]);
+						loc Q5JQ = getLocation(Q67L[Q5D4]);
+						int Q4IM = getDistance(Q4VS, Q5JP);
+						int Q4IN = getDistance(Q4VS, Q5JQ);
+						if (Q4IM > Q4IN) {
+							Q5KI = Q67K[Q4CW];
+							Q5KH = Q67L[Q4CW];
+							Q5D7 = Q67K[Q5D4];
+							Q5D6 = Q67L[Q5D4];
+							setItem(Q67K, Q5D7, Q4CW);
+							setItem(Q67L, Q5D6, Q4CW);
+							setItem(Q67K, Q5KI, Q5D4);
+							setItem(Q67L, Q5KH, Q5D4);
+						}
+					}
+				}
+			}
+		}
+	}
+	Q4G9 = numInList(Q67L);
+	obj Q455 = Q67L[0x00];
+	Q4TV(Q455);
+	return();
+}
+
+function void Q4TV(obj victim) {
+	loc Q4VS = getLocation(this);
+	loc there = getLocation(victim);
+	trackee = victim;
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
+	if (Q5R6 < 0x01) {
+		Q5R6 = 0x01;
+		if (!isValid(victim)) {
+			return();
+		}
+		Q4GJ(victim, 0x14);
+	} else {
+		walkTo(this, there, 0x0F);
+		shortcallback(this, Q5R6, 0x34);
+	}
+	return();
+}
+
+function void Q4GJ(obj victim, int damage) {
+	if (!isValid(victim)) {
+		return();
+	}
+	Q423(this, victim, damage, 0x01, 0x00);
+	sfx(getLocation(this), 0x023B, 0x00);
+	if (Q50G(victim)) {
+		attachScript(victim, "poisoned");
+		setObjVar(victim, "poison_strength", 0x02);
+	}
+	return();
+}
+
+function void Q4BQ() {
+	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+		if (isValid(Q67L[Q629])) {
+			int Q4XM = getObjType(Q67L[Q629]);
+			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+				removeItem(Q67L, Q629);
+				removeItem(Q67K, Q629);
+			}
+		}
+	}
+	return();
+}
+
+trigger callback(0x34) {
+	loc Q4VS = getLocation(this);
+	loc there = getLocation(trackee);
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
+	if (Q5R6 <= 0x01) {
+		if (!isValid(trackee)) {
+			return(0x00);
+		}
+		Q4GJ(trackee, 0x07);
+		Q5YK();
+	} else {
+		getMobsInRange(Q5CD, Q4VS, 0x06);
+		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+			setItem(Q5CC, 0x01, Q5GY);
+		}
+		int Q68Q = 0x01;
+		Q4DH(Q68Q);
+		if (0x00 < numInList(Q5CD)) {
+			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+				int Q4XM = getObjType(Q5CD[Q5CI]);
+				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+					removeItem(Q5CD, Q5CI);
+					removeItem(Q5CC, Q5CI);
+					return(0x00);
+				}
+				obj Q5C9 = Q5CD[Q5CI];
+				if (isInList(Q67L, Q5C9)) {
+					removeItem(Q5CD, Q5CI);
+					removeItem(Q5CC, Q5CI);
+				} else {
+					appendToList(Q67L, Q5C9);
+					appendToList(Q67K, 0x01);
+				}
+			}
+		}
+		if (Q4G9 == numInList(Q67L)) {
+			walkTo(this, there, 0x0F);
+			sfx(Q4VS, 0x023A, 0x00);
+			shortcallback(this, Q5R6, 0x34);
+			return(0x00);
+		}
+		if (numInList(Q67L) < 0x01) {
+			sfx(Q4VS, 0x023A, 0x00);
+			shortcallback(this, Q5R6, 0x35);
+			return(0x00);
+		}
+		Q5YK();
+	}
+	sfx(Q4VS, 0x023A, 0x00);
+	return(0x00);
+}
+
+trigger callback(0x35) {
+	loc Q4VS = getLocation(this);
+	getMobsInRange(Q5CD, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+		setItem(Q5CC, 0x01, Q5GY);
+	}
+	int Q68Q = 0x01;
+	Q4DH(Q68Q);
+	if (0x00 < numInList(Q5CD)) {
+		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+			int Q4XM = getObjType(Q5CD[Q5CI]);
+			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+				removeItem(Q5CD, Q5CI);
+				removeItem(Q5CC, Q5CI);
+				return(0x00);
+			}
+			obj Q5C9 = Q5CD[Q5CI];
+			if (isInList(Q67L, Q5C9)) {
+				removeItem(Q5CD, Q5CI);
+				removeItem(Q5CC, Q5CI);
+			} else {
+				appendToList(Q67L, Q5C9);
+				appendToList(Q67K, 0x01);
+			}
+		}
+		Q5YK();
+	} else {
+		shortcallback(this, 0x02, 0x35);
+	}
+	sfx(Q4VS, 0x023A, 0x00);
+	return(0x00);
+}
+
+trigger enterrange(0x04) {
+	if (!(isInList(Q67L, target))) {
+		appendToList(Q67L, target);
+		appendToList(Q67K, 0x00);
+	}
+	Q5YK();
+	return(0x01);
+}
+
+trigger enterrange(0x00) {
+	if (!isValid(target)) {
+		return(0x01);
+	}
+	Q4GJ(target, 0x14)Q5YK();
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	loc Q4VS = getLocation(this);
+	sfx(Q4VS, 0x023A, 0x00);
+	shortcallback(this, 0x03, 0x2F);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4DH (5 shown) ---
+[bspiritai.m line 23]
+   15: forward void Q5YK();
+   16: 
+   17: forward void Q4TV(obj victim);
+   18: 
+   19: forward void Q4GJ(obj victim, int damage);
+   20: 
+   21: forward void Q5GP();
+   22: 
+→  23: forward void Q4DH(int Q68Q);
+   24: 
+   25: forward void Q4BQ();
+   26: 
+   27: trigger creation {
+   28: 	loc Q4VS = getLocation(this);
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+
+[bspiritai.m line 39]
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+   34: 	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+   35: 		setItem(Q67K, 0x01, Q5GY);
+   36: 	}
+   37: 	Q4BQ();
+   38: 	int Q68Q = 0x00;
+→  39: 	Q4DH(Q68Q);
+   40: 	if (0x00 < numInList(Q67L)) {
+   41: 		shortcallback(this, 0x03, 0x2F);
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+   46: 	}
+   47: 	return(0x00);
+
+[bspiritai.m line 50]
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+   46: 	}
+   47: 	return(0x00);
+   48: }
+   49: 
+→  50: function void Q4DH(int Q68Q) {
+   51: 	if (Q68Q == 0x00) {
+   52: 		if (0x00 < numInList(Q67L)) {
+   53: 			for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+   54: 				int Q61S = getObjType(Q67L[Q629]);
+   55: 				if (isValid(Q67L[Q629])) {
+   56: 					if (Q61S == 0x0336) {
+   57: 						removeItem(Q67L, Q629);
+   58: 						removeItem(Q67K, Q629);
+
+[bspiritai.m line 214]
+  206: 		Q4GJ(trackee, 0x07);
+  207: 		Q5YK();
+  208: 	} else {
+  209: 		getMobsInRange(Q5CD, Q4VS, 0x06);
+  210: 		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+  211: 			setItem(Q5CC, 0x01, Q5GY);
+  212: 		}
+  213: 		int Q68Q = 0x01;
+→ 214: 		Q4DH(Q68Q);
+  215: 		if (0x00 < numInList(Q5CD)) {
+  216: 			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+  217: 				int Q4XM = getObjType(Q5CD[Q5CI]);
+  218: 				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  219: 					removeItem(Q5CD, Q5CI);
+  220: 					removeItem(Q5CC, Q5CI);
+  221: 					return(0x00);
+  222: 				}
+
+[bspiritai.m line 257]
+  249: 
+  250: trigger callback(0x35) {
+  251: 	loc Q4VS = getLocation(this);
+  252: 	getMobsInRange(Q5CD, Q4VS, 0x06);
+  253: 	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+  254: 		setItem(Q5CC, 0x01, Q5GY);
+  255: 	}
+  256: 	int Q68Q = 0x01;
+→ 257: 	Q4DH(Q68Q);
+  258: 	if (0x00 < numInList(Q5CD)) {
+  259: 		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+  260: 			int Q4XM = getObjType(Q5CD[Q5CI]);
+  261: 			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  262: 				removeItem(Q5CD, Q5CI);
+  263: 				removeItem(Q5CC, Q5CI);
+  264: 				return(0x00);
+  265: 			}
+
+
+--- CALL SITES: Q4BQ (5 shown) ---
+[bspiritai.m line 25]
+   17: forward void Q4TV(obj victim);
+   18: 
+   19: forward void Q4GJ(obj victim, int damage);
+   20: 
+   21: forward void Q5GP();
+   22: 
+   23: forward void Q4DH(int Q68Q);
+   24: 
+→  25: forward void Q4BQ();
+   26: 
+   27: trigger creation {
+   28: 	loc Q4VS = getLocation(this);
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+
+[bspiritai.m line 37]
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+   34: 	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+   35: 		setItem(Q67K, 0x01, Q5GY);
+   36: 	}
+→  37: 	Q4BQ();
+   38: 	int Q68Q = 0x00;
+   39: 	Q4DH(Q68Q);
+   40: 	if (0x00 < numInList(Q67L)) {
+   41: 		shortcallback(this, 0x03, 0x2F);
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+
+[bspiritai.m line 83]
+   75: 	}
+   76: 	return();
+   77: }
+   78: 
+   79: function void Q5YK() {
+   80: 	loc Q4VS = getLocation(this);
+   81: 	int Q4IK;
+   82: 	loc there;
+→  83: 	Q4BQ();
+   84: 	if (0x00 == numInList(Q67L)) {
+   85: 		shortcallback(this, 0x01, 0x35);
+   86: 	}
+   87: 	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+   88: 		if (isValid(Q67L[Q629])) {
+   89: 			there = getLocation(Q67L[Q629]);
+   90: 			Q4IK = getDistanceInTiles(Q4VS, there);
+   91: 			if (Q4IK == 0x00) {
+
+[bspiritai.m line 185]
+  177: 	sfx(getLocation(this), 0x023B, 0x00);
+  178: 	if (Q50G(victim)) {
+  179: 		attachScript(victim, "poisoned");
+  180: 		setObjVar(victim, "poison_strength", 0x02);
+  181: 	}
+  182: 	return();
+  183: }
+  184: 
+→ 185: function void Q4BQ() {
+  186: 	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+  187: 		if (isValid(Q67L[Q629])) {
+  188: 			int Q4XM = getObjType(Q67L[Q629]);
+  189: 			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  190: 				removeItem(Q67L, Q629);
+  191: 				removeItem(Q67K, Q629);
+  192: 			}
+  193: 		}
+
+[vortexai.m line 27]
+   19: forward void Q4TV(obj victim);
+   20: 
+   21: forward void Q4GJ(obj victim, int damage);
+   22: 
+   23: forward void Q5GP();
+   24: 
+   25: forward void Q4DH(int Q68Q);
+   26: 
+→  27: forward void Q4BQ();
+   28: 
+   29: trigger creation {
+   30: 	if (random(0x00, 0x01F4) == 0x2A) {
+   31: 		setType(this, 0xDC);
+   32: 	}
+   33: 	Q67S = this;
+   34: 	loc Q4VS = getLocation(Q67S);
+   35: 	setMaxFatigue(Q67S, 0x03E7);
+
+
+=== SCRIPT: build.m ===
+Inherits: tilesets → globals
+
+Q-CODES TO NAME:
+  build.Q4Z1  [function]
+  build.Q4Z1:Q5H7  [local/param]
+  build.Q4Z1:Q6A0  [local/param]
+  build.Q50P  [function]
+  build.Q50P:Q6A0  [local/param]
+
+--- FULL SOURCE: build.m ---
+inherits tilesets;
+
+forward int Q4Z1(loc );
+
+forward int Q50P(loc );
+
+forward void Q4MO(loc );
+
+forward void Q5IK(loc );
+
+forward void Q4B4(loc );
+
+forward void Q5IL(loc );
+
+forward void Q4M6(loc );
+
+forward void Q4JN(loc );
+
+forward void Q5OH(int );
+
+forward void Q4MP(int , loc );
+
+forward void Q5L5(loc );
+
+forward void Q545(loc );
+
+forward void Q4JL(obj );
+
+forward void Q5RB();
+
+forward void Q5RI();
+
+forward void Q5RG();
+
+forward void Q5IA();
+
+forward void Q5RR();
+
+forward void Q479();
+
+forward void Q5I8();
+
+forward void Q4B5();
+
+forward void Q5ZH();
+
+forward void Q65Z();
+
+forward void Q5L4();
+
+forward void Q544();
+
+trigger creation {
+
+member obj gm;
+
+member int Q542;
+
+member int Q4W0;
+
+member loc Q5VR;
+
+member loc Q4NU;
+
+member list Q5ZF;
+
+member int Q5W4;
+
+member list Q5ZG;
+
+member list Q64K;
+
+member int Q4NL;
+
+member int Q4NK;
+
+member list Q65Y;
+
+member list Q5RF;
+
+member list Q5RJ;
+	Q542 = 0x00 - 0x7F;
+	Q4W0 = 0x7F;
+	Q5VR = 0x00, 0x00, 0x00;
+	Q4NU = 0x00, 0x00, 0x00;
+	Q5ZF = "None";
+	Q64K = "None";
+	return(0x01);
+}
+
+function int Q4Z1(loc Q5H7) {
+	int Q6A0 = getZ(Q5H7);
+	if (Q6A0 < Q542) {
+		return(0x01);
+	}
+	if (Q6A0 > Q4W0) {
+		return(0x01);
+	}
+	if (numInList(Q5ZF) < 0x02) {
+		return(0x00);
+	}
+	int t = getTile(Q5H7);
+	if (!isInList(Q5ZF, t)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q50P(loc place) {
+	int x = getX(place);
+	int y = getY(place);
+	int Q6A0 = getZ(place);
+	if (x < 0x00) {
+		return(0x00);
+	}
+	if (x > 0x0BB8) {
+		return(0x00);
+	}
+	if (y < 0x00) {
+		return(0x00);
+	}
+	if (y > 0x0BB8) {
+		return(0x00);
+	}
+	if (Q6A0 > 0x7F) {
+		return(0x00);
+	}
+	if (Q6A0 < (0x00 - 0x7F)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q502(int t) {
+	return(isInList(Q5RF, t));
+}
+
+function int Q503(int t) {
+	return(isInList(Q5RJ, t));
+}
+
+function void Q4MO(loc place) {
+	int Q66J;
+	int Q66I;
+	int Q66K;
+	int left;
+	int right;
+	int Q546;
+	int lower;
+	int Q547;
+	int Q4AU = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc Q5DL = place;
+	int c = 0x00;
+	int Q62L = getTile(place);
+	setX(Q5DL, x - 0x01);
+	left = getTile(Q5DL);
+	setY(Q5DL, y - 0x01);
+	Q66J = getTile(Q5DL);
+	setX(Q5DL, x);
+	Q66I = getTile(Q5DL);
+	setX(Q5DL, x + 0x01);
+	Q66K = getTile(Q5DL);
+	setY(Q5DL, y);
+	right = getTile(Q5DL);
+	setY(Q5DL, y + 0x01);
+	Q547 = getTile(Q5DL);
+	setX(Q5DL, x);
+	lower = getTile(Q5DL);
+	setX(Q5DL, x - 0x01);
+	Q546 = getTile(Q5DL);
+	if (Q502(Q4AU)) {
+		return();
+	}
+	if ((Q502(Q66J)) && (!Q502(left)) && (!Q502(Q66I))) {
+		Q62L = 0x07;
+		c = 0x01;
+	}
+	if ((Q502(Q66K)) && (!Q502(right)) && (!Q502(Q66I))) {
+		Q62L = 0x08;
+		c = 0x01;
+	}
+	if ((Q502(Q547)) && (!Q502(right)) && (!Q502(lower))) {
+		Q62L = 0x09;
+		c = 0x01;
+	}
+	if ((Q502(Q546)) && (!Q502(left)) && (!Q502(lower))) {
+		Q62L = 0x0A;
+		c = 0x01;
+	}
+	if ((Q502(left)) && (!Q502(right))) {
+		Q62L = 0x03;
+		c = 0x01;
+	}
+	if ((Q502(right)) && (!Q502(left))) {
+		Q62L = 0x06;
+		c = 0x01;
+	}
+	if ((Q502(Q66I)) && (!Q502(lower))) {
+		Q62L = 0x04;
+		c = 0x01;
+	}
+	if ((Q502(lower)) && (!Q502(Q66I))) {
+		Q62L = 0x05;
+		c = 0x01;
+	}
+	if ((Q502(left)) && (Q502(Q66I))) {
+		Q62L = 0x0D;
+		c = 0x01;
+	}
+	if ((Q502(left)) && (Q502(lower))) {
+		Q62L = 0x0C;
+		c = 0x01;
+	}
+	if ((Q502(right)) && (Q502(Q66I))) {
+		Q62L = 0x0E;
+		c = 0x01;
+	}
+	if ((Q502(right)) && (Q502(lower))) {
+		Q62L = 0x0B;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[Q62L]);
+	}
+	return();
+}
+
+function void Q5IK(loc place) {
+	list s;
+	string e;
+	string Q5H7;
+	Q5H7 = "" + getX(place) + " " + getY(place) + " " + getZ(place);
+	int x;
+	if (random(0x00, 0x05) > 0x03) {
+		switch(Q5W4) {
+		case 0x00
+			s = "newtree", "underbrush", "newlog", "newrock";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, Q5H7);
+			break;
+		case 0x01
+			if (random(0x00, 0x03)) {
+				break;
+			}
+			s = 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x0D2E, 0x0D25, 0x0D26, 0x0D27, 0x0D28, 0x0D2A, 0x0D2C, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D, 0x0D2E, 0x0D32, 0x0D32, 0x0D32, 0x0C95, 0x0C96, 0x0D31, 0x0D30, 0x0D35, 0x0D37;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			if (random(0x00, 0x01)) {
+				if (x == 0x0D28) {
+					createStatic(place, 0x0D29);
+				}
+				if (x == 0x0D2A) {
+					createStatic(place, 0x0D2B);
+				}
+				if (x == 0x0D2C) {
+					createStatic(place, 0x0D2D);
+				}
+				if (x == 0x0D2E) {
+					createStatic(place, 0x0D2F);
+				}
+				if (x == 0x0D35) {
+					createStatic(place, 0x0D36);
+				}
+			}
+			break;
+		case 0x02
+			s = "newjtree", "newjbrush", "newjbrush", "newjbrush", "newjlog", "newrock", "newjshroom";
+			e = s[random(0x00, numInList(s) - 0x01)];
+			escript(gm, e, Q5H7);
+			break;
+		case 0x03
+			if (random(0x00, 0x0A)) {
+				break;
+			}
+			s = 0x0CAF, 0x0CB0, 0x0CB5, 0x0CB6, 0x0C85, 0x0D29, 0x0D2B, 0x0D2D, 0x0D2F, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D15, 0x0D16, 0x0D17, 0x0D18, 0x0D19, 0x0D14, 0x0D13, 0x0D12, 0x1773, 0x1774, 0x177B, 0x177C, 0x1777, 0x1778, 0x1363, 0x1364, 0x1365, 0x1366, 0x1367, 0x1368, 0x1369, 0x136A, 0x136B, 0x136C, 0x136D;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x04
+			escript(gm, "newtree", Q5H7);
+			break;
+		case 0x05
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CB7, 0x0CB8, 0x0CB9, 0x0CBA, 0x0CBB, 0x0CBC, 0x0CBD, 0x0CC4, 0x0C94, 0x0C93, 0x0C98, 0x0C97, 0x0CA7;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			break;
+		case 0x06
+			s = 0x0D08, 0x0D06, 0x0DC2, 0x0D07, 0x0DC3, 0x0DC1, 0x0D0A, 0x0DBC, 0x0D09, 0x0DBD, 0x0D0B, 0x0DBE, 0x0D04, 0x0D05, 0x324E, 0x3250, 0x324D, 0x324C, 0x0CF8, 0x0CFB, 0x0CFE, 0x0D01;
+			x = s[random(0x00, numInList(s) - 0x01)];
+			createStatic(place, x);
+			loc Q5DL;
+			if (x == 0x324E) {
+				Q5DL = place;
+				setY(place, (getY(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			if (x == 0x3250) {
+				Q5DL = place;
+				setX(place, (getX(place) - 0x01));
+				createStatic(place, 0x324F);
+			}
+			break;
+		case 0x07
+			s = 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x1B7E, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8, 0x0CD6, 0x0CD8;
+			if (random(0x00, 0x07)) {
+				x = s[random(0x00, numInList(s) - 0x01)];
+				createStatic(place, x);
+				if (x == 0x0CD6) {
+					createStatic(place, 0x0CD7);
+				}
+				if (x == 0x0CD8) {
+					createStatic(place, 0x0CD9);
+				}
+			} else {
+				escript(gm, "newrock", Q5H7);
+			}
+			break;
+		case 0x08
+			escript(gm, "underbrush", Q5H7);
+			break;
+		case 0x09
+			escript(gm, "newrock", Q5H7);
+			break;
+		case 0x0A
+			escript(gm, "newshroom", Q5H7);
+			break;
+		default
+			break;
+		}
+	}
+	return();
+}
+
+function void Q4B4(loc place) {
+	setElevation(place, Q4NL + (random((0x00 - Q4NK), Q4NK)));
+	return();
+}
+
+function void Q5L5(loc place) {
+	int Q5CG = getZ(place);
+	Q5CG = Q5CG + Q4NL;
+	setElevation(place, Q5CG);
+	return();
+}
+
+function void Q545(loc place) {
+	int Q5CG = getZ(place);
+	Q5CG = Q5CG - Q4NL;
+	setElevation(place, Q5CG);
+	return();
+}
+
+function void Q5IL(loc place) {
+	setTile(place, Q5ZG[random(0x01, numInList(Q5ZG) - 0x01)]);
+	return();
+}
+
+function int Q4Z3(loc place) {
+	int Q63M;
+	int Q52M;
+	int Q5NS;
+	int Q48W;
+	Q63M = getElevation(place);
+	loc Q52P = getX(place), getY(place) + 0x01, 0x00;
+	Q52M = getElevation(Q52P);
+	loc Q5NU = getX(place) + 0x01, getY(place), 0x00;
+	Q5NS = getElevation(Q5NU);
+	loc Q48X = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	Q48W = getElevation(Q48X);
+	if (Q63M != Q48W) {
+		return(0x00);
+	}
+	if (Q63M != Q5NS) {
+		return(0x00);
+	}
+	if (Q63M != Q52M) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4M6(loc place) {
+	int Q63M;
+	int Q52M;
+	int Q5NS;
+	int Q48W;
+	list t;
+	t = 0x022C, 0x022D, 0x022E, 0x022F;
+	Q63M = getElevation(place);
+	loc Q52P = getX(place), getY(place) + 0x01, 0x00;
+	Q52M = getElevation(Q52P);
+	loc Q5NU = getX(place) + 0x01, getY(place), 0x00;
+	Q5NS = getElevation(Q5NU);
+	loc Q48X = getX(place) + 0x01, getY(place) + 0x01, 0x00;
+	Q48W = getElevation(Q48X);
+	if (Q4Z3(place)) {
+		t = 0x0230;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((Q63M > Q52M) && (Q48W == Q52M) && (Q63M > Q5NS)) {
+		t = 0x0229;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if ((Q52M > Q63M) && (Q52M > Q48W) && (Q5NS > Q63M) && (Q5NS > Q48W)) {
+		t = 0x0227;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (Q52M > Q5NS) {
+		t = 0x022B, 0x021F, 0x0220, 0x0221, 0x0222, 0x0223, 0x0224, 0x0225, 0x0226;
+		setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+		return();
+	}
+	if (getTile(place) != 0x022B) {
+		if (getTile(Q5NU) == 0x022B) {
+			t = 0x0220;
+			setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+			return();
+		}
+	}
+	setTile(place, t[random(0x00, numInList(t) - 0x01)]);
+	return();
+}
+
+function void Q4JN(loc place) {
+	int Q66J;
+	int Q66I;
+	int Q66K;
+	int left;
+	int right;
+	int Q546;
+	int lower;
+	int Q547;
+	int Q4AU = getTile(place);
+	int x = getX(place);
+	int y = getY(place);
+	loc Q5DL = place;
+	int c = 0x00;
+	loc Q4FA = place;
+	int Q62L = getTile(place);
+	setX(Q5DL, x - 0x01);
+	left = getTile(Q5DL);
+	setY(Q5DL, y - 0x01);
+	Q66J = getTile(Q5DL);
+	setX(Q5DL, x);
+	Q66I = getTile(Q5DL);
+	setX(Q5DL, x + 0x01);
+	Q66K = getTile(Q5DL);
+	setY(Q5DL, y);
+	right = getTile(Q5DL);
+	setY(Q5DL, y + 0x01);
+	Q547 = getTile(Q5DL);
+	setX(Q5DL, x);
+	lower = getTile(Q5DL);
+	setX(Q5DL, x - 0x01);
+	Q546 = getTile(Q5DL);
+	if (Q503(Q4AU)) {
+		return();
+	}
+	if ((Q503(Q66J)) && (!Q503(left)) && (!Q503(Q66I))) {
+		Q62L = 0x0D;
+		c = 0x01;
+		Q4FA = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((Q503(Q66K)) && (!Q503(right)) && (!Q503(Q66I))) {
+		Q62L = 0x0E;
+		c = 0x01;
+		Q4FA = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((Q503(Q547)) && (!Q503(right)) && (!Q503(lower))) {
+		Q62L = 0x0F;
+		c = 0x01;
+	}
+	if ((Q503(Q546)) && (!Q503(left)) && (!Q503(lower))) {
+		Q62L = 0x10;
+		c = 0x01;
+	}
+	if ((Q503(left)) && (!Q503(right))) {
+		Q62L = random(0x01, 0x03);
+		c = 0x01;
+		Q4FA = getX(place) - 0x01, getY(place), getZ(place);
+	}
+	if ((Q503(right)) && (!Q503(left))) {
+		Q62L = random(0x07, 0x09);
+		c = 0x01;
+	}
+	if ((Q503(Q66I)) && (!Q503(lower))) {
+		Q62L = random(0x04, 0x06);
+		c = 0x01;
+		Q4FA = getX(place), getY(place) - 0x01, getZ(place);
+	}
+	if ((Q503(lower)) && (!Q503(Q66I))) {
+		Q62L = random(0x0A, 0x0C);
+		c = 0x01;
+	}
+	if ((Q503(left)) && (Q503(Q66I))) {
+		Q62L = 0x0D + 0x06;
+		c = 0x01;
+	}
+	if ((Q503(left)) && (Q503(lower))) {
+		Q62L = 0x0C + 0x06;
+		c = 0x01;
+		Q4FA = getX(place) - 0x01, getY(place) + 0x01, getZ(place);
+	}
+	if ((Q503(right)) && (Q503(Q66I))) {
+		Q62L = 0x0E + 0x06;
+		c = 0x01;
+		Q4FA = getX(place) - 0x01, getY(place) - 0x01, getZ(place);
+	}
+	if ((Q503(right)) && (Q503(lower))) {
+		Q62L = 0x0B + 0x06;
+		c = 0x01;
+	}
+	if (c) {
+		setTile(place, Q64K[Q62L]);
+	}
+	setElevation(place, getElevation(Q4FA));
+	return();
+}
+
+function void Q4MP(int c, loc place) {
+	return();
+	int Q6A0 = Q65Y[c];
+	int t = Q65Y[c + 0x01];
+	setElevation(place, Q6A0);
+	setTile(place, t);
+	return();
+}
+
+function void Q5OH(int Q65M) {
+	int Q5VV = getX(Q5VR);
+	int Q5VW = getY(Q5VR);
+	int Q4NW = getX(Q4NU);
+	int Q4NX = getY(Q4NU);
+	loc place;
+	int y;
+	int x;
+	int Q6A0;
+	int c = 0x00;
+	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+	updatesOff();
+	for (y = Q5VW; y < (Q4NX + 0x01); y++) {
+		for (x = Q5VV; x < (Q4NW + 0x01); x++) {
+			place = x, y, 0x00;
+			Q6A0 = getElevation(place);
+			place = x, y, Q6A0;
+			if (!Q4Z1(place)) {
+				switch(Q65M) {
+				case 0x01
+					Q5IL(place);
+					break;
+				case 0x02
+					Q4B4(place);
+					break;
+				case 0x03
+					Q4MO(place);
+					break;
+				case 0x04
+					Q5IK(place);
+					break;
+				case 0x05
+					Q4M6(place);
+					break;
+				case 0x06
+					Q4JN(place);
+					break;
+				case 0x07
+					break;
+				case 0x08
+					Q5L5(place);
+					break;
+				case 0x09
+					Q545(place);
+					break;
+				default
+					break;
+				}
+			}
+		}
+	}
+	if (Q65M == 0x06) {
+		copyList(Q5ZF, Q5RJ);
+	}
+	systemMessage(gm, "Terrain scan complete.");
+	updatesOn();
+	return();
+}
+
+trigger use {
+	if (!isEditing(user)) {
+		return(0x01);
+	}
+	Q4JL(user);
+	return(0x00);
+}
+
+function void Q4JL(obj user) {
+	list Q56N;
+	gm = user;
+	string x = Q5ZF[0x00];
+	appendToList(Q56N, 0x00);
+	appendToList(Q56N, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
+	appendToList(Q56N, 0x01);
+	appendToList(Q56N, "Set the terrain tile filter. Currently set to " + x + ".");
+	appendToList(Q56N, 0x02);
+	appendToList(Q56N, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
+	appendToList(Q56N, 0x03);
+	appendToList(Q56N, "Transition terrain.");
+	appendToList(Q56N, 0x04);
+	appendToList(Q56N, "Shade mountains (Defaults to mountain tiles unless overridden by the terrain tile filter).");
+	appendToList(Q56N, 0x05);
+	appendToList(Q56N, "Auto-embankments.");
+	appendToList(Q56N, 0x06);
+	appendToList(Q56N, "Place static items.");
+	appendToList(Q56N, 0x07);
+	appendToList(Q56N, "Change elevations.");
+	appendToList(Q56N, 0x08);
+	appendToList(Q56N, "Terrain fill.");
+	appendToList(Q56N, 0x09);
+	appendToList(Q56N, "Raise terrain.");
+	appendToList(Q56N, 0x0A);
+	appendToList(Q56N, "Lower terrain.");
+	if (numInList(Q65Y) > 0x00) {
+		appendToList(Q56N, 0x0B);
+		appendToList(Q56N, "Undo last operation.");
+	}
+	selectType(gm, this, 0x00, "Building tools menu.", Q56N);
+	return();
+}
+
+trigger typeselected(0x00) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	switch(objtype) {
+	case 0x00
+		Q5RB();
+		break;
+	case 0x01
+		Q5RI();
+		break;
+	case 0x02
+		Q5RG();
+		break;
+	case 0x03
+		Q5IA();
+		break;
+	case 0x04
+		Q5RR();
+		break;
+	case 0x05
+		Q479();
+		break;
+	case 0x06
+		Q5I8();
+		break;
+	case 0x07
+		Q4B5();
+		break;
+	case 0x08
+		Q5ZH();
+		break;
+	case 0x09
+		Q5L4();
+		break;
+	case 0x0A
+		Q544();
+		break;
+	case 0x0B
+		Q65Z();
+		break;
+	default
+		break;
+	}
+	return(0x00);
+}
+
+function void Q5L4() {
+	systemMessage(gm, "Enter the amount by which to move terrain up.");
+	textEntry(this, gm, 0x04, 0x00, "");
+	return();
+}
+
+trigger textentry(0x04) {
+	if (button == 0x00) {
+		Q4JL(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	Q5OH(0x08);
+	return(0x01);
+}
+
+function void Q544() {
+	systemMessage(gm, "Enter the amount by which to move terrain lower.");
+	textEntry(this, gm, 0x05, 0x00, "");
+	return();
+}
+
+trigger textentry(0x05) {
+	if (button == 0x00) {
+		Q4JL(gm);
+		return(0x00);
+	}
+	Q4NL = text;
+	Q5OH(0x09);
+	return(0x01);
+}
+
+function void Q5RB() {
+	systemMessage(gm, "Enter the low end of the elevation filter:");
+	textEntry(this, gm, 0x00, 0x00, "");
+	return();
+}
+
+trigger textentry(0x00) {
+	if (button == 0x00) {
+		Q4JL(gm);
+		return(0x00);
+	}
+	Q542 = text;
+	systemMessage(gm, "Enter the high end of the elevation filter:");
+	textEntry(this, gm, 0x01, 0x00, "");
+	return(0x00);
+}
+
+trigger textentry(0x01) {
+	if (button == 0x00) {
+		Q4JL(gm);
+		return(0x00);
+	}
+	Q4W0 = text;
+	Q4JL(gm);
+	return(0x00);
+}
+
+function void Q5RI() {
+	list Q56N;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(Q56N, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(Q56N, n);
+	}
+	appendToList(Q56N, numInList(Q56N));
+	appendToList(Q56N, "None.");
+	selectType(gm, this, 0x01, "Terrain types.", Q56N);
+	return();
+}
+
+trigger typeselected(0x01) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of terrain type cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		Q5ZF = "None";
+	} else {
+		copyList(Q5ZF, Q45U[objtype]);
+	}
+	Q4JL(gm);
+	return(0x00);
+}
+
+function void Q5RG() {
+	systemMessage(gm, "Enter the area of operation for the terrain scan, in (x, y) (x, y) format:");
+	textEntry(this, gm, 0x02, 0x00, "");
+	return();
+}
+
+trigger textentry(0x02) {
+	if (button == 0x00) {
+		systemMessage(gm, "Setting of operations area cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x04) {
+		systemMessage(gm, "Format for operations area incorrect.");
+		Q5RG();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	string Q69I = t[0x02];
+	string Q69R = t[0x03];
+	int Q69N;
+	int Q69O;
+	int Q69Y;
+	int Q69Z;
+	Q69N = Q69G;
+	Q69O = Q69I;
+	Q69Y = Q69P;
+	Q69Z = Q69R;
+	Q5VR = Q69N, Q69Y, 0x00;
+	Q4NU = Q69O, Q69Z, 0x00;
+	Q4JL(gm);
+	return(0x00);
+}
+
+function void Q5IA() {
+	list Q56N;
+	string n;
+	for (int i = 0x00; i < numInList(Q647); i++) {
+		appendToList(Q56N, i);
+		n = oprlist(Q647[i], 0x00);
+		appendToList(Q56N, n);
+	}
+	appendToList(Q56N, numInList(Q56N));
+	appendToList(Q56N, "None.");
+	selectType(gm, this, 0x02, "Transition types.", Q56N);
+	return();
+}
+
+trigger typeselected(0x02) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of transition type cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q647) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q647[objtype]);
+		copyList(Q5RF, Q64K[0x01]);
+		copyList(Q5RJ, Q64K[0x02]);
+	}
+	Q5OH(0x03);
+	return(0x00);
+}
+
+function void Q5RR() {
+	Q5OH(0x05);
+	return();
+}
+
+function void Q479() {
+	list Q56N;
+	string n;
+	for (int i = 0x00; i < numInList(Q4NM); i++) {
+		appendToList(Q56N, i);
+		n = oprlist(Q4NM[i], 0x00);
+		appendToList(Q56N, n);
+	}
+	appendToList(Q56N, numInList(Q56N));
+	appendToList(Q56N, "None.");
+	selectType(gm, this, 0x05, "Embankment types.", Q56N);
+	return();
+}
+
+trigger typeselected(0x05) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Setting of embankment type cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q4NM) - 0x01)) {
+		Q64K = "None";
+	} else {
+		copyList(Q64K, Q4NM[objtype]);
+		copyList(Q5RJ, Q5ZF);
+		Q5ZF = "None";
+	}
+	Q5OH(0x06);
+	return(0x00);
+}
+
+function void Q5I8() {
+	list Q56N;
+	appendToList(Q56N, 0x00);
+	appendToList(Q56N, "Full forest");
+	appendToList(Q56N, 0x01);
+	appendToList(Q56N, "Desert flora and rocks");
+	appendToList(Q56N, 0x02);
+	appendToList(Q56N, "Jungle");
+	appendToList(Q56N, 0x03);
+	appendToList(Q56N, "Grassland flora");
+	appendToList(Q56N, 0x04);
+	appendToList(Q56N, "Trees only");
+	appendToList(Q56N, 0x05);
+	appendToList(Q56N, "Swamp flora (run on muck only)");
+	appendToList(Q56N, 0x06);
+	appendToList(Q56N, "Swamp trees (run on swamp water only)");
+	appendToList(Q56N, 0x07);
+	appendToList(Q56N, "Arctic forest");
+	appendToList(Q56N, 0x08);
+	appendToList(Q56N, "Underbrush");
+	appendToList(Q56N, 0x09);
+	appendToList(Q56N, "Rocks");
+	appendToList(Q56N, 0x0A);
+	appendToList(Q56N, "Mushrooms");
+	selectType(gm, this, 0x04, "Terrain types.", Q56N);
+	return();
+}
+
+trigger typeselected(0x04) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	Q5W4 = objtype;
+	Q5OH(0x04);
+	return(0x00);
+}
+
+function void Q65Z() {
+	Q5OH(0x07);
+	return();
+}
+
+function void Q4B5() {
+	systemMessage(gm, "Enter the target elevation, then a +/- fudge factor for randomization, in the format (a, b):");
+	textEntry(this, gm, 0x03, 0x00, "");
+	return();
+}
+
+trigger textentry(0x03) {
+	if (button == 0x00) {
+		systemMessage(gm, "Elevation changes cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	list t;
+	split(t, text);
+	if (numInList(t) != 0x02) {
+		systemMessage(gm, "Format for elevations change incorrect.");
+		Q4B5();
+		return(0x00);
+	}
+	string Q69G = t[0x00];
+	string Q69P = t[0x01];
+	Q4NL = Q69G;
+	Q4NK = Q69P;
+	Q5OH(0x02);
+	Q4JL(gm);
+	return(0x00);
+}
+
+function void Q5ZH() {
+	list Q56N;
+	string n;
+	for (int i = 0x00; i < numInList(Q45U); i++) {
+		appendToList(Q56N, i);
+		n = oprlist(Q45U[i], 0x00);
+		appendToList(Q56N, n);
+	}
+	appendToList(Q56N, numInList(Q56N));
+	appendToList(Q56N, "None.");
+	selectType(gm, this, 0x03, "Terrain types.", Q56N);
+	return();
+}
+
+trigger typeselected(0x03) {
+	if (listindex == 0x00) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	}
+	if (objtype > (numInList(Q45U) - 0x01)) {
+		systemMessage(gm, "Terrain fill cancelled.");
+		Q4JL(gm);
+		return(0x00);
+	} else {
+		copyList(Q5ZG, Q45U[objtype]);
+		Q5OH(0x01);
+	}
+	Q4JL(gm);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4Z1 (3 shown) ---
+[build.m line 3]
+    1: inherits tilesets;
+    2: 
+→   3: forward int Q4Z1(loc );
+    4: 
+    5: forward int Q50P(loc );
+    6: 
+    7: forward void Q4MO(loc );
+    8: 
+    9: forward void Q5IK(loc );
+   10: 
+   11: forward void Q4B4(loc );
+
+[build.m line 91]
+   83: 	Q4W0 = 0x7F;
+   84: 	Q5VR = 0x00, 0x00, 0x00;
+   85: 	Q4NU = 0x00, 0x00, 0x00;
+   86: 	Q5ZF = "None";
+   87: 	Q64K = "None";
+   88: 	return(0x01);
+   89: }
+   90: 
+→  91: function int Q4Z1(loc Q5H7) {
+   92: 	int Q6A0 = getZ(Q5H7);
+   93: 	if (Q6A0 < Q542) {
+   94: 		return(0x01);
+   95: 	}
+   96: 	if (Q6A0 > Q4W0) {
+   97: 		return(0x01);
+   98: 	}
+   99: 	if (numInList(Q5ZF) < 0x02) {
+
+[build.m line 551]
+  543: 	int c = 0x00;
+  544: 	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+  545: 	updatesOff();
+  546: 	for (y = Q5VW; y < (Q4NX + 0x01); y++) {
+  547: 		for (x = Q5VV; x < (Q4NW + 0x01); x++) {
+  548: 			place = x, y, 0x00;
+  549: 			Q6A0 = getElevation(place);
+  550: 			place = x, y, Q6A0;
+→ 551: 			if (!Q4Z1(place)) {
+  552: 				switch(Q65M) {
+  553: 				case 0x01
+  554: 					Q5IL(place);
+  555: 					break;
+  556: 				case 0x02
+  557: 					Q4B4(place);
+  558: 					break;
+  559: 				case 0x03
+
+
+--- CALL SITES: Q50P (2 shown) ---
+[build.m line 5]
+    1: inherits tilesets;
+    2: 
+    3: forward int Q4Z1(loc );
+    4: 
+→   5: forward int Q50P(loc );
+    6: 
+    7: forward void Q4MO(loc );
+    8: 
+    9: forward void Q5IK(loc );
+   10: 
+   11: forward void Q4B4(loc );
+   12: 
+   13: forward void Q5IL(loc );
+
+[build.m line 109]
+  101: 	}
+  102: 	int t = getTile(Q5H7);
+  103: 	if (!isInList(Q5ZF, t)) {
+  104: 		return(0x01);
+  105: 	}
+  106: 	return(0x00);
+  107: }
+  108: 
+→ 109: function int Q50P(loc place) {
+  110: 	int x = getX(place);
+  111: 	int y = getY(place);
+  112: 	int Q6A0 = getZ(place);
+  113: 	if (x < 0x00) {
+  114: 		return(0x00);
+  115: 	}
+  116: 	if (x > 0x0BB8) {
+  117: 		return(0x00);
+

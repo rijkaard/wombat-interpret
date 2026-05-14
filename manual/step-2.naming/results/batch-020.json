@@ -1,0 +1,27 @@
+{
+  "guilded.Q4UL": "get_guild_abbreviation",
+  "guilded.Q4TI": "sync_guild_info",
+  "guilded.Q4TI:Q4UE": "guildstone",
+
+  "harbormaster.Q5SK": "user_has_ship_key",
+  "harbormaster.Q5SK:Q5HY": "mobile",
+  "harbormaster.Q5SK:Q5AB": "door",
+  "harbormaster.Q5SK:Q5NC": "key",
+  "harbormaster.Q425": "prompt_dock_ship",
+  "harbormaster.Q425:Q4XN": "npc",
+
+  "harbormastertest.Q5SK": "user_has_ship_key",
+  "harbormastertest.Q5SK:Q5HY": "mobile",
+  "harbormastertest.Q5SK:Q5AB": "door",
+  "harbormastertest.Q5SK:Q5NC": "key",
+  "harbormastertest.Q43Y": "set_claim_ticket_desc",
+  "harbormastertest.Q43Y:Q62K": "ticket",
+  "harbormastertest.Q43Y:Q5M7": "loc_out",
+  "harbormastertest.Q43Y:Q47A": "loc_name",
+  "harbormastertest.Q43Y:Q5NC": "has_loc",
+  "harbormastertest.Q425": "prompt_dock_ship",
+  "harbormastertest.Q425:Q4XN": "npc",
+
+  "help.Q689": "notify_browser_starting",
+  "help.Q689:Q4XN": "player"
+}

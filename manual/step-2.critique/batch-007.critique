@@ -1,0 +1,35 @@
+[
+  {
+    "script": "daemtrap",
+    "commentary": "",
+    "renames": {
+      "daemtrap.Q4MG": { "verdict": "accept" },
+      "daemtrap.Q4MG:Q5DR": { "verdict": "accept" },
+      "daemtrap.Q4MG:Q5FG": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "decounselor",
+    "commentary": "",
+    "renames": {
+      "decounselor.Q4JA": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "decounselor2",
+    "commentary": "",
+    "renames": {
+      "decounselor2.Q4JA": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "defbonus",
+    "commentary": "",
+    "renames": {
+      "defbonus.Q424": { "verdict": "accept" },
+      "defbonus.Q424:Q4XN": { "verdict": "accept" },
+      "defbonus.Q424:Q5D0": { "verdict": "accept" },
+      "defbonus.Q424:Q5NC": { "verdict": "accept" }
+    }
+  }
+]

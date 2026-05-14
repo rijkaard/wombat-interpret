@@ -1,0 +1,36 @@
+{
+  "spelskil.Q5UQ": "schedule_cleanup",
+  "spelskil.Q5UR": "schedule_cleanup_if_miss",
+  "spelskil.Q5UR:Q5NC": "hit",
+
+  "spinning.Q5V4": "start_spinning",
+  "spinning.Q5V4:Q5V7": "wheel",
+  "spinning.Q5V4:Q5BX": "product",
+  "spinning.Q5V4:Q5V6": "spin_value",
+  "spinning.Q5V4:Q5UA": "hue",
+  "spinning.Q5V4:Q5V8": "wheel_loc",
+  "spinning.Q5V4:Q5BZ": "loc_copy",
+  "spinning.Q5V4:Q5GS": "orig_type",
+  "spinning.Q5V4:Q68I": "wheel_ref",
+  "spinning.Q5V4:Q5V9": "wheel_type",
+
+  "stables.Q5N6": "respawn_self",
+  "stables.Q5N6:Q5C1": "new_npc",
+  "stables.Q5N6:Q4E4": "contents",
+  "stables.Q42T": "obj_list_var_contains",
+  "stables.Q42T:Q61K": "target",
+  "stables.Q42T:Q5FM": "var_name",
+  "stables.Q42T:Q4NJ": "member",
+  "stables.Q5VI": "handle_stable_request",
+  "stables.Q5VI:Q5I2": "stabled_animals",
+
+  "statfix.Q5LY": "record_stat_fix",
+  "statfix.Q5LY:Q68S": "target",
+  "statfix.Q5ML": "reset_stat_mods",
+  "statfix.Q5ML:Q68S": "target",
+  "statfix.Q5ML:Q5W5": "mod",
+  "statfix.Q5ML:Q5LU": "real_val",
+  "statfix.Q5ML:Q5W0": "max_val",
+  "statfix.Q5ML:Q5NC": "result",
+  "statfix.Q5ML:Q5NG": "changed"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "script": "towncrier",
+    "commentary": "Q4IC is a string copy of the integer loop index used only for concatenation — index_str is verbose for such a short-lived local.",
+    "renames": {
+      "towncrier.Q67N": { "verdict": "accept" },
+      "towncrier.Q63Z": { "verdict": "accept" },
+      "towncrier.Q67N:Q58D": { "verdict": "accept" },
+      "towncrier.Q67N:Q4IC": { "verdict": "suggest", "suggestion": "idx", "reason": "It is a temporary string holding the loop counter i; a short name is sufficient and index_str is over-specified for a one-line temp." }
+    }
+  },
+  {
+    "script": "tracking",
+    "commentary": "",
+    "renames": {
+      "tracking.Q4RJ": { "verdict": "accept" },
+      "tracking.Q4RJ:Q4IE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "trap_globals",
+    "commentary": "",
+    "renames": {
+      "trap_globals.Q4DB": { "verdict": "accept" },
+      "trap_globals.Q4YA": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "trap_single",
+    "commentary": "",
+    "renames": {
+      "trap_single.Q64S": { "verdict": "accept" },
+      "trap_single.Q64S:Q443": { "verdict": "accept" },
+      "trap_single.Q64S:Q673": { "verdict": "accept" },
+      "trap_single.Q64S:Q674": { "verdict": "accept" },
+      "trap_single.Q64S:Q675": { "verdict": "accept" },
+      "trap_single.Q64S:Q67D": { "verdict": "accept" },
+      "trap_single.Q64S:Q65C": { "verdict": "accept" },
+      "trap_single.Q64S:Q4I3": { "verdict": "accept" },
+      "trap_single.Q64S:Q4I4": { "verdict": "accept" },
+      "trap_single.Q64S:Q4I2": { "verdict": "accept" },
+      "trap_single.Q64S:Q43C": { "verdict": "accept" },
+      "trap_single.Q64S:Q43J": { "verdict": "accept" },
+      "trap_single.Q64S:Q437": { "verdict": "accept" },
+      "trap_single.Q64S:Q438": { "verdict": "accept" },
+      "trap_single.Q64S:Q439": { "verdict": "accept" },
+      "trap_single.Q64S:Q648": { "verdict": "accept" }
+    }
+  }
+]

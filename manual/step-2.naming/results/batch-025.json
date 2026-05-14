@@ -1,0 +1,15 @@
+{
+  "human.Q4UX": "handle_armageddon",
+  "human.Q4UX:Q52T": "level",
+  "human.Q506": "has_scavenge_target",
+  "human.Q506:Q4QI": "in_range",
+  "human.Q4LD": "handle_move_speech",
+  "human.Q5LC": "say_random",
+  "human.Q5LC:Q4OL": "phrases",
+  "human_funcs.Q4J3": "bow",
+  "human_funcs.Q4J3:Q4ID": "dir",
+  "human_funcs.Q4M4": "curtsy",
+  "human_funcs.Q4M4:Q4ID": "dir",
+  "human_funcs.Q50K": "is_valid_player",
+  "human_funcs.Q45D": "remember_target"
+}

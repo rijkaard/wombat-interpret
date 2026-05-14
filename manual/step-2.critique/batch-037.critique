@@ -1,0 +1,45 @@
+[
+  {
+    "script": "useristracking",
+    "commentary": "",
+    "renames": {
+      "useristracking.Q4RJ": { "verdict": "accept" },
+      "useristracking.Q4RJ:Q4IE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vended",
+    "commentary": "",
+    "renames": {
+      "vended.Q4TJ": { "verdict": "accept" },
+      "vended.Q4SH": { "verdict": "accept" },
+      "vended.Q4YS": { "verdict": "accept" },
+      "vended.Q4TJ:Q63O": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "vendor",
+    "commentary": "",
+    "renames": {
+      "vendor.Q4LE": { "verdict": "accept" },
+      "vendor.Q4SD": { "verdict": "accept" },
+      "vendor.Q4CG": { "verdict": "accept" },
+      "vendor.Q64F": { "verdict": "accept" },
+      "vendor.Q4RQ": { "verdict": "accept" },
+      "vendor.Q4DB": { "verdict": "accept" },
+      "vendor.Q64F:Q63R": { "verdict": "accept" },
+      "vendor.Q64F:Q5BT": { "verdict": "accept" },
+      "vendor.Q64F:Q4FL": { "verdict": "accept" },
+      "vendor.Q64F:Q5EB": { "verdict": "accept" },
+      "vendor.Q64F:Q63T": { "verdict": "accept" },
+      "vendor.Q4RQ:Q4FL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "virtueshield",
+    "commentary": "",
+    "renames": {
+      "virtueshield.Q4HV": { "verdict": "accept" }
+    }
+  }
+]

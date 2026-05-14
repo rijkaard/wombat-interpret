@@ -1,0 +1,1660 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+concatList(list, list)
+targetObj(obj, obj)
+targetLoc(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getcontents(list, obj)
+getContents(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int areBehaviorsEnabled(obj)
+int random(int, int)
+int dice(int, int)
+deleteObject(obj)
+setType(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+int getFacing(obj)
+faceHere(obj, int)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isContainer(obj)
+int isDead(obj)
+obj containedBy(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int getCurHP(obj)
+doDamageType(obj, obj, int, int)
+obj getItemAtSlot(obj, int)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStatMod(obj, int)
+int getSkillMod(obj, int)
+int testSkill(obj, int)
+int getSkillLevelReal(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+setSkillLevel(obj, int, int)
+addSkillLevel(obj, int, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int getObjectFlags(obj, int)
+int getTerrainFlags(int, int)
+int getTileAt(loc)
+int isInMap(loc)
+int getQuantity(obj)
+doMissile_Loc2Loc(loc, loc, int, int, int, int)
+doMissile_Loc2Mob(loc, obj, int, int, int, int)
+doLocAnimation(loc, int, int, int, int, int)
+doMobAnimation(obj, int, int, int, int, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+str getName(obj)
+int canSeeLoc(obj, loc)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+scriptTrig(obj, int, obj)
+int getResource(I, obj, str, int, int)
+int getMaxArmorClass(obj)
+int setMaxArmorClass(obj, int)
+attack(obj, obj)
+obj getFirstVisableTargetInRange(obj, int)
+int getNumTargets(obj)
+returnResourcesToBank(obj, int, str)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+addGlobalQuantity(obj, int)
+int isEditing(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int getGMCallStatus()
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int abs(int)
+
+=== SCRIPT: defbonus.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  defbonus.Q424  [function]
+  defbonus.Q424:Q4XN  [local/param]
+  defbonus.Q424:Q5D0  [local/param]
+  defbonus.Q424:Q5NC  [local/param]
+
+--- FULL SOURCE: defbonus.m ---
+inherits spelskil;
+
+function void Q424(obj Q4XN, int val) {
+	int Q5D0 = getMaxArmorClass(Q4XN);
+	Q5D0 = Q5D0 + val;
+	int Q5NC = setMaxArmorClass(this, Q5D0);
+	return();
+}
+
+
+--- CALL SITES: Q424 (5 shown) ---
+[defbonus.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q424(obj Q4XN, int val) {
+    4: 	int Q5D0 = getMaxArmorClass(Q4XN);
+    5: 	Q5D0 = Q5D0 + val;
+    6: 	int Q5NC = setMaxArmorClass(this, Q5D0);
+    7: 	return();
+    8: }
+    9: 
+
+[defbonus1.m line 7]
+    1: inherits defbonus;
+    2: 
+    3: member int Q4H7;
+    4: 
+    5: trigger creation {
+    6: 	Q4H7 = 0x32;
+→   7: 	Q424(this, Q4H7 / 0x0A);
+    8: 	return(0x01);
+    9: }
+   10: 
+
+[defbonus2.m line 7]
+    1: inherits defbonus;
+    2: 
+    3: member int Q4H7;
+    4: 
+    5: trigger creation {
+    6: 	Q4H7 = 0x64;
+→   7: 	Q424(this, Q4H7 / 0x0A);
+    8: 	return(0x01);
+    9: }
+   10: 
+
+[defbonus3.m line 7]
+    1: inherits defbonus;
+    2: 
+    3: member int Q4H7;
+    4: 
+    5: trigger creation {
+    6: 	Q4H7 = 0x96;
+→   7: 	Q424(this, Q4H7 / 0x0A);
+    8: 	return(0x01);
+    9: }
+   10: 
+
+[defbonus4.m line 7]
+    1: inherits defbonus;
+    2: 
+    3: member int Q4H7;
+    4: 
+    5: trigger creation {
+    6: 	Q4H7 = 0xC8;
+→   7: 	Q424(this, Q4H7 / 0x0A);
+    8: 	return(0x01);
+    9: }
+   10: 
+
+
+=== SCRIPT: detcthid.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  detcthid.Q4JF  [function]
+  detcthid.Q4JF:Q4VV  [local/param]
+  detcthid.Q4JF:Q4VX  [local/param]
+  detcthid.Q4JF:Q4VW  [local/param]
+
+--- FULL SOURCE: detcthid.m ---
+inherits spelskil;
+
+function void Q4JF(obj user, loc place) {
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	int Q4VV = 0x00;
+	if (testSkill(user, 0x0E)) {
+		list Q4VX;
+		list Q4VW;
+		getMobsInRange(Q4VX, place, 0x02);
+		getObjectsInRange(Q4VW, place, 0x02);
+		concatList(Q4VX, Q4VW);
+		for (int x = 0x00; x < numInList(Q4VX); x++) {
+			if (!isMobile(Q4VX[x])) {
+				if (hasObjVar(Q4VX[x], "trapLevel")) {
+					barkTo(Q4VX[x], user, "You notice something funny about this object.");
+					Q4VV = 0x01;
+				}
+			}
+			if (isInvisible(Q4VX[x]) && !isEditing(Q4VX[x])) {
+				Q4VV = 0x01;
+				setInvisible(Q4VX[x], 0x00);
+				if (isPlayer(Q4VX[x])) {
+					barkTo(Q4VX[x], Q4VX[x], "You have been revealed!");
+				}
+			}
+		}
+	}
+	if (!Q4VV) {
+		systemMessage(user, "You can see nothing hidden there.");
+	}
+	return();
+}
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	detachScript(this, "detcthid");
+	return(0x00);
+}
+
+trigger message("useSkill") {
+	callback(this, 0x0A, 0x4D);
+	systemMessage(this, "Where will you search?");
+	targetLoc(this, this);
+	return(0x00);
+}
+
+trigger targetloc {
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	Q4JF(user, place)return(0x00);
+}
+
+
+--- CALL SITES: Q4JF (2 shown) ---
+[detcthid.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q4JF(obj user, loc place) {
+    4: 	loc Q4VS = getLocation(user);
+    5: 	faceHere(user, getDirectionInternal(Q4VS, place));
+    6: 	int Q4VV = 0x00;
+    7: 	if (testSkill(user, 0x0E)) {
+    8: 		list Q4VX;
+    9: 		list Q4VW;
+   10: 		getMobsInRange(Q4VX, place, 0x02);
+   11: 		getObjectsInRange(Q4VW, place, 0x02);
+
+[detcthid.m line 55]
+   47: 	targetLoc(this, this);
+   48: 	return(0x00);
+   49: }
+   50: 
+   51: trigger targetloc {
+   52: 	if (!isInMap(place)) {
+   53: 		return(0x00);
+   54: 	}
+→  55: 	Q4JF(user, place)return(0x00);
+   56: }
+   57: 
+
+
+=== SCRIPT: detctinv.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  detctinv.Q4JG  [function]
+  detctinv.Q4JG:Q5VE  [local/param]
+  detctinv.Q4JG:Q4B3  [local/param]
+  detctinv.Q4JG:Q4YN  [local/param]
+  detctinv.Q4JG:Q4YM  [local/param]
+  detctinv.Q4JG:Q4B0  [local/param]
+  detctinv.Q4JG:Q4Y0  [local/param]
+
+--- FULL SOURCE: detctinv.m ---
+inherits spelskil;
+
+function void Q4JG(obj user, loc place) {
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	int Q5VE = getSkillLevelReal(user, 0x19);
+	int Q4B3 = dice(0x01, 0x03E8);
+	if (Q4B3 < Q5VE) {
+		list Q4YN;
+		getMobsInRange(Q4YN, place, 0x02);
+		for (int x = 0x00; x < numInList(Q4YN); x++) {
+			if (hasScript(Q4YN[x], "reminvis")) {
+				doMobAnimation(Q4YN[x], 0x376A, 0x09, 0x28, 0x00, 0x00);
+			}
+		}
+		list Q4YM;
+		getObjectsInRange(Q4YM, place, 0x02);
+		for (int y = 0x00; y < numInList(Q4YM); y++) {
+			if (hasScript(Q4YM[y], "reminvis")) {
+				doLocAnimation(getLocation(Q4YM[y]), 0x376A, 0x09, 0x14, 0x00, 0x00);
+			}
+		}
+	}
+	int Q4B0 = dice(0x01, 0x03E8);
+	if ((0x03E8 - Q5VE) < Q4B0) {
+		int Q4Y0 = dice(0x0A, 0x3C);
+		if ((Q4Y0 + Q5VE) < 0x03E8) {
+			addSkillLevel(user, 0x0E, Q4Y0);
+		} else {
+			setSkillLevel(user, 0x0E, 0x03E8);
+		}
+	}
+	return();
+}
+
+trigger use {
+	targetLoc(user, this);
+	return(0x00);
+}
+
+trigger targetloc {
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	Q4JG(user, place);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4JG (2 shown) ---
+[detctinv.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q4JG(obj user, loc place) {
+    4: 	loc Q4VS = getLocation(user);
+    5: 	faceHere(user, getDirectionInternal(Q4VS, place));
+    6: 	int Q5VE = getSkillLevelReal(user, 0x19);
+    7: 	int Q4B3 = dice(0x01, 0x03E8);
+    8: 	if (Q4B3 < Q5VE) {
+    9: 		list Q4YN;
+   10: 		getMobsInRange(Q4YN, place, 0x02);
+   11: 		for (int x = 0x00; x < numInList(Q4YN); x++) {
+
+[detctinv.m line 45]
+   37: 	targetLoc(user, this);
+   38: 	return(0x00);
+   39: }
+   40: 
+   41: trigger targetloc {
+   42: 	if (!isInMap(place)) {
+   43: 		return(0x00);
+   44: 	}
+→  45: 	Q4JG(user, place);
+   46: 	return(0x00);
+   47: }
+   48: 
+
+
+=== SCRIPT: dragonai.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  dragonai.Q41B  [function]
+  dragonai.Q41E  [function]
+  dragonai.Q45M  [function]
+  dragonai.Q45M:Q4OS  [local/param]
+
+--- FULL SOURCE: dragonai.m ---
+inherits spelskil;
+
+member obj dragon;
+
+member obj victim;
+
+member loc Q4VS;
+
+member loc there;
+
+member int Q494;
+
+member int Q4DJ;
+
+member int Q49P;
+
+member int Q421;
+
+member int Q420;
+
+member int Q57H;
+
+member obj Q57M;
+
+forward void Q45M(obj me, int Q4OS);
+
+function void Q41B(obj me) {
+	int time = random(Q421, Q420);
+	callback(me, time, 0x65);
+	return();
+}
+
+trigger creation {
+	Q494 = 0x00;
+	Q4DJ = 0x00;
+	Q49P = 0x01;
+	Q421 = 0x07;
+	Q420 = 0x0E;
+	Q41B(this);
+	return(0x01);
+}
+
+function int Q41E(obj me, obj target) {
+	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
+	sfx(Q4VS, 0x016A, 0x00);
+	Q494 = 0x01;
+	shortcallback(me, 0x04, 0x2F);
+	return(0x01);
+}
+
+function int Q41F(obj me, obj target) {
+	if ((Q494 == 0x00) && (Q49P == 0x01)) {
+		victim = target;
+		there = getLocation(victim);
+		Q4VS = getLocation(me);
+		if ((!isDead(victim)) && (canSeeLoc(me, there) == 0x01)) {
+			disableBehaviors(me);
+			faceHere(me, getDirectionInternal(Q4VS, there));
+			Q41E(me, target);
+			Q49P = 0x00;
+			int time = random(Q421, Q420);
+			callback(me, time, 0x64);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+trigger callback(0x2F) {
+	int damage = (getCurHP(this) / 0x0A);
+	int Q4OS = getFacing(this);
+	Q45M(this, Q4OS);
+	if (Q4DJ == 0x00) {
+		int Q4AY = random(0x01, 0x64);
+		if (Q4AY > 0x21) {
+			doMissile_Loc2Mob(Q4VS, victim, 0x36D4, 0x05, 0x00, 0x01);
+		} else {
+			loc there = getLocation(victim);
+			int Q5CG = getZ(there) + 0x06;
+			setZ(there, Q5CG);
+			doMissile_Loc2Loc(Q4VS, there, 0x36D4, 0x05, 0x00, 0x01);
+		}
+		Q57H = damage;
+		callback(this, 0x01, 0x19);
+	} else {
+		enableBehaviors(this);
+		doDamageType(this, victim, damage, 0x04);
+		scriptTrig(Q57M, 0x07, this);
+		Q494 = 0x00;
+		Q4DJ = 0x00;
+	}
+	sfx(Q4VS, 0x015E, 0x00);
+	return(0x00);
+}
+
+trigger callback(0x19) {
+	enableBehaviors(this);
+	doDamageType(this, victim, Q57H, 0x04);
+	scriptTrig(victim, 0x07, this);
+	Q494 = 0x00;
+	return(0x00);
+}
+
+function void Q45M(obj me, int Q4OS) {
+	Q4VS = getLocation(me);
+	switch(Q4OS) {
+	case 0x00
+		setY(Q4VS, getY(Q4VS) - 0x03)setZ(Q4VS, getZ(Q4VS) + 0x0C)break;
+	case 0x01
+		setX(Q4VS, getX(Q4VS) + 0x02);
+		setY(Q4VS, getY(Q4VS) - 0x01);
+		setZ(Q4VS, getZ(Q4VS) + 0x14)break;
+	case 0x02
+		setX(Q4VS, getX(Q4VS) + 0x03);
+		setZ(Q4VS, getZ(Q4VS) + 0x17)break;
+	case 0x03
+		break;
+	case 0x04
+		setX(Q4VS, getX(Q4VS) - 0x01);
+		setY(Q4VS, getY(Q4VS) + 0x02);
+		setZ(Q4VS, getZ(Q4VS) + 0x08)break;
+	case 0x05
+		setX(Q4VS, getX(Q4VS) - 0x02);
+		setY(Q4VS, getY(Q4VS) + 0x01);
+		setZ(Q4VS, getZ(Q4VS) + 0x07)break;
+	case 0x06
+		setX(Q4VS, getX(Q4VS) - 0x02);
+		setZ(Q4VS, getZ(Q4VS) + 0x0A)break;
+	case 0x07
+		setZ(Q4VS, getZ(Q4VS) + 0x14)break;
+	default
+		break;
+	}
+	return();
+}
+
+trigger enterrange(0x08) {
+	if (containedBy(this) == NULL()) {
+		if (areBehaviorsEnabled(this)) {
+			if (isHuman(target)) {
+				if (!isDead(target)) {
+					attack(this, target);
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+
+trigger callback(0x64) {
+	Q49P = 0x01;
+	return(0x01);
+}
+
+trigger callback(0x65) {
+	Q41B(this);
+	if (containedBy(this) == NULL()) {
+		if (getNumTargets(this) > 0x00) {
+			obj target = getFirstVisableTargetInRange(this, 0x09);
+			if (target != NULL()) {
+				Q41F(this, target);
+			}
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q41B (3 shown) ---
+[dragonai.m line 27]
+   19: member int Q420;
+   20: 
+   21: member int Q57H;
+   22: 
+   23: member obj Q57M;
+   24: 
+   25: forward void Q45M(obj me, int Q4OS);
+   26: 
+→  27: function void Q41B(obj me) {
+   28: 	int time = random(Q421, Q420);
+   29: 	callback(me, time, 0x65);
+   30: 	return();
+   31: }
+   32: 
+   33: trigger creation {
+   34: 	Q494 = 0x00;
+   35: 	Q4DJ = 0x00;
+
+[dragonai.m line 39]
+   31: }
+   32: 
+   33: trigger creation {
+   34: 	Q494 = 0x00;
+   35: 	Q4DJ = 0x00;
+   36: 	Q49P = 0x01;
+   37: 	Q421 = 0x07;
+   38: 	Q420 = 0x0E;
+→  39: 	Q41B(this);
+   40: 	return(0x01);
+   41: }
+   42: 
+   43: function int Q41E(obj me, obj target) {
+   44: 	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
+   45: 	sfx(Q4VS, 0x016A, 0x00);
+   46: 	Q494 = 0x01;
+   47: 	shortcallback(me, 0x04, 0x2F);
+
+[dragonai.m line 156]
+  148: }
+  149: 
+  150: trigger callback(0x64) {
+  151: 	Q49P = 0x01;
+  152: 	return(0x01);
+  153: }
+  154: 
+  155: trigger callback(0x65) {
+→ 156: 	Q41B(this);
+  157: 	if (containedBy(this) == NULL()) {
+  158: 		if (getNumTargets(this) > 0x00) {
+  159: 			obj target = getFirstVisableTargetInRange(this, 0x09);
+  160: 			if (target != NULL()) {
+  161: 				Q41F(this, target);
+  162: 			}
+  163: 		}
+  164: 	}
+
+
+--- CALL SITES: Q41E (2 shown) ---
+[dragonai.m line 43]
+   35: 	Q4DJ = 0x00;
+   36: 	Q49P = 0x01;
+   37: 	Q421 = 0x07;
+   38: 	Q420 = 0x0E;
+   39: 	Q41B(this);
+   40: 	return(0x01);
+   41: }
+   42: 
+→  43: function int Q41E(obj me, obj target) {
+   44: 	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
+   45: 	sfx(Q4VS, 0x016A, 0x00);
+   46: 	Q494 = 0x01;
+   47: 	shortcallback(me, 0x04, 0x2F);
+   48: 	return(0x01);
+   49: }
+   50: 
+   51: function int Q41F(obj me, obj target) {
+
+[dragonai.m line 59]
+   51: function int Q41F(obj me, obj target) {
+   52: 	if ((Q494 == 0x00) && (Q49P == 0x01)) {
+   53: 		victim = target;
+   54: 		there = getLocation(victim);
+   55: 		Q4VS = getLocation(me);
+   56: 		if ((!isDead(victim)) && (canSeeLoc(me, there) == 0x01)) {
+   57: 			disableBehaviors(me);
+   58: 			faceHere(me, getDirectionInternal(Q4VS, there));
+→  59: 			Q41E(me, target);
+   60: 			Q49P = 0x00;
+   61: 			int time = random(Q421, Q420);
+   62: 			callback(me, time, 0x64);
+   63: 			return(0x01);
+   64: 		}
+   65: 	}
+   66: 	return(0x00);
+   67: }
+
+
+--- CALL SITES: Q45M (3 shown) ---
+[dragonai.m line 25]
+   17: member int Q421;
+   18: 
+   19: member int Q420;
+   20: 
+   21: member int Q57H;
+   22: 
+   23: member obj Q57M;
+   24: 
+→  25: forward void Q45M(obj me, int Q4OS);
+   26: 
+   27: function void Q41B(obj me) {
+   28: 	int time = random(Q421, Q420);
+   29: 	callback(me, time, 0x65);
+   30: 	return();
+   31: }
+   32: 
+   33: trigger creation {
+
+[dragonai.m line 72]
+   64: 		}
+   65: 	}
+   66: 	return(0x00);
+   67: }
+   68: 
+   69: trigger callback(0x2F) {
+   70: 	int damage = (getCurHP(this) / 0x0A);
+   71: 	int Q4OS = getFacing(this);
+→  72: 	Q45M(this, Q4OS);
+   73: 	if (Q4DJ == 0x00) {
+   74: 		int Q4AY = random(0x01, 0x64);
+   75: 		if (Q4AY > 0x21) {
+   76: 			doMissile_Loc2Mob(Q4VS, victim, 0x36D4, 0x05, 0x00, 0x01);
+   77: 		} else {
+   78: 			loc there = getLocation(victim);
+   79: 			int Q5CG = getZ(there) + 0x06;
+   80: 			setZ(there, Q5CG);
+
+[dragonai.m line 104]
+   96: trigger callback(0x19) {
+   97: 	enableBehaviors(this);
+   98: 	doDamageType(this, victim, Q57H, 0x04);
+   99: 	scriptTrig(victim, 0x07, this);
+  100: 	Q494 = 0x00;
+  101: 	return(0x00);
+  102: }
+  103: 
+→ 104: function void Q45M(obj me, int Q4OS) {
+  105: 	Q4VS = getLocation(me);
+  106: 	switch(Q4OS) {
+  107: 	case 0x00
+  108: 		setY(Q4VS, getY(Q4VS) - 0x03)setZ(Q4VS, getZ(Q4VS) + 0x0C)break;
+  109: 	case 0x01
+  110: 		setX(Q4VS, getX(Q4VS) + 0x02);
+  111: 		setY(Q4VS, getY(Q4VS) - 0x01);
+  112: 		setZ(Q4VS, getZ(Q4VS) + 0x14)break;
+
+
+=== SCRIPT: drink.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  drink.Q5R9  [function]
+  drink.Q5R9:Q62A  [local/param]
+
+--- FULL SOURCE: drink.m ---
+inherits itemmanip;
+
+forward void Q5R9();
+
+trigger use {
+	int Q4Q1;
+	int Q4N5;
+	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
+	if (Q4N5 > 0x00) {
+		string drinkType = "water";
+		if (hasObjVar(this, "drinkType")) {
+			drinkType = getObjVar(this, "drinkType");
+		}
+		systemMessage(user, "What do you want to use this " + drinkType + " on?");
+		targetObj(user, this);
+	} else {
+		barkTo(this, user, "Fill from what?");
+		if (hasObjVar(this, "drinkType")) {
+			removeObjVar(this, "drinkType");
+		}
+		targetLoc(user, this);
+	}
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	string drinkType = "water";
+	if (hasObjVar(this, "drinkType")) {
+		drinkType = getObjVar(this, "drinkType");
+	}
+	int Q5JW = 0x00;
+	if (drinkType == "water") {
+		Q5JW = 0x00;
+	}
+	if (drinkType == "milk") {
+		Q5JW = 0x00;
+	}
+	if (drinkType == "ale") {
+		Q5JW = 0x01;
+	}
+	if (drinkType == "wine") {
+		Q5JW = 0x02;
+	}
+	if (drinkType == "cider") {
+		Q5JW = 0x03;
+	}
+	if (drinkType == "liquor") {
+		Q5JW = 0x04;
+	}
+	int Q62A = getObjType(this);
+	int Q66P = getObjType(usedon);
+	loc Q66N = getLocation(usedon);
+	int Q5EL;
+	list Q5NJ;
+	list Q4E4;
+	int Q4N9 = 0x00;
+	int Q4Q1;
+	int Q4N5;
+	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
+	if (Q4N5 > 0x00) {
+		if (usedon == user) {
+			returnResourcesToBank(this, 0x01, "water");
+			int Q5LD = random(0x01, 0x02);
+			if (Q5LD == 0x01) {
+				sfx(Q66N, 0x30, 0x00);
+			}
+			if (Q5LD == 0x02) {
+				sfx(Q66N, 0x31, 0x00);
+			}
+			if (Q5JW > 0x00) {
+				if (hasObjVar(user, "drunk")) {
+					Q4N9 = getObjVar(user, "drunk");
+				}
+				Q4N9 = Q4N9 + Q5JW;
+				if (Q4N9 + Q5JW > 0x00) {
+					setObjVar(user, "drunk", Q4N9);
+					attachScript(user, "drunk");
+				}
+			}
+		} else {
+			int Q4N6;
+			switch(Q66P) {
+			case 0x0995
+			case 0x0996
+			case 0x0997
+			case 0x0998
+			case 0x0999
+			case 0x099A
+			case 0x09B3
+			case 0x09BF
+			case 0x09CA
+			case 0x09CB
+			case 0x0FFB
+			case 0x0FFC
+			case 0x0FFD
+			case 0x0FFE
+			case 0x0FFF
+			case 0x1000
+			case 0x1001
+			case 0x1002
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x1F81
+				if (drinkType == "ale") {
+					setType(usedon, 0x09EE);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F8D);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F7D);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F85);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x1F89);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F91);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x1F82
+				if (drinkType == "ale") {
+					setType(usedon, 0x09EE);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F8E);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F7E);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F86);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x1F8A);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F92);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x1F83
+				if (drinkType == "ale") {
+					setType(usedon, 0x09EF);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F8F);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F7F);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F87);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x1F8B);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F93);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x1F84
+				if (drinkType == "ale") {
+					setType(usedon, 0x09EF);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F90);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F80);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F88);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x1F8C);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F94);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x0FF6
+				if (drinkType == "ale") {
+					setType(usedon, 0x1F95);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F97);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F99);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F9B);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x09F0);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F9D);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x0FF7
+				if (drinkType == "ale") {
+					setType(usedon, 0x1F96);
+				}
+				if (drinkType == "cider") {
+					setType(usedon, 0x1F98);
+				}
+				if (drinkType == "liquor") {
+					setType(usedon, 0x1F9A);
+				}
+				if (drinkType == "wine") {
+					setType(usedon, 0x1F9C);
+				}
+				if (drinkType == "milk") {
+					setType(usedon, 0x09F0);
+				}
+				if (drinkType == "water") {
+					setType(usedon, 0x1F9E);
+				}
+				setObjVar(usedon, "drinkType", drinkType);
+				Q4DV(Q5NJ, this, usedon, "water");
+				break;
+			case 0x0FFA
+			case 0x154D
+			case 0x0E7B
+				if (drinkType == "water") {
+					Q4DV(Q5NJ, this, usedon, "water");
+				} else {
+					barkTo(this, user, "Can't pour that in there.");
+				}
+				break;
+			case 0x14E0
+			case 0x0E77
+			case 0x0E83
+				if (drinkType == "water") {
+					getcontents(Q4E4, usedon);
+					Q5EL = numInList(Q4E4);
+					if (Q5EL < 0x01) {
+						int Q684;
+						if (Q66P == 0x14E0) {
+							Q684 = 0x0FFA;
+						}
+						if (Q66P == 0x0E77) {
+							Q684 = 0x154D;
+						}
+						if (Q66P == 0x0E83) {
+							Q684 = 0x0E7B;
+						}
+						obj Q683;
+						Q683 = createNoResObjectAt(Q684, Q66N);
+						deleteObject(usedon);
+						Q4DV(Q5NJ, this, Q683, "water");
+					} else {
+						barkTo(this, user, "That has something in it.");
+					}
+				} else {
+					barkTo(this, user, "Can't pour that in there.");
+				}
+				break;
+			case 0x103A
+			case 0x1046
+			case 0x0A1E
+				obj Q47F = getBackpack(user);
+				if (drinkType == "water") {
+					int flour;
+					Q4Q1 = getResource(flour, usedon, "flour", 0x03, 0x02);
+					if (flour > 0x00) {
+						loc location = getLocation(user);
+						returnResourcesToBank(this, 0x01, "water");
+						returnResourcesToBank(usedon, 0x01, "flour");
+						systemMessage(user, "You make some dough and put it in your backpack");
+						obj Q4N3 = createNoResObjectIn(0x103D, Q47F);
+						if (flour == 0x01) {
+							if (Q66P == 0x0A1E) {
+								setType(usedon, 0x15F8);
+								detachScript(usedon, "2590");
+							} else {
+								deleteObject(usedon);
+							}
+						}
+					} else {
+						systemMessage(user, "No flour left.");
+						if (Q66P == 0x0A1E) {
+							setType(usedon, 0x15F8);
+							detachScript(usedon, "2590");
+						} else {
+							deleteObject(usedon);
+						}
+					}
+				} else {
+					systemMessage(user, "Can't pour it there.");
+					return(0x00);
+				}
+				break;
+			default
+				systemMessage(user, "Can't pour it there.");
+				return(0x00);
+				break;
+			}
+			Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
+			if (Q4N6 == Q4N5) {
+				systemMessage(user, "Couldn't pour it there.  It was already full.");
+			} else {
+				sfx(Q66N, 0x4E, 0x00);
+			}
+		}
+		Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
+		if (Q4N6 < 0x01) {
+			if (hasObjVar(this, "emptyVersion")) {
+				removeObjVar(this, "drinkType");
+				int emptyVersion = getObjVar(this, "emptyVersion");
+				setType(this, emptyVersion);
+			} else {
+				deleteObject(this);
+			}
+		}
+	} else {
+		if (hasObjVar(this, "drinkType")) {
+			removeObjVar(this, "drinkType");
+		}
+		int Q5U8;
+		int dest;
+		switch(Q66P) {
+		case 0x099B
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				deleteObject(usedon);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "liquor");
+			}
+			break;
+		case 0x099F
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				deleteObject(usedon);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "ale");
+			}
+			break;
+		case 0x09C7
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				deleteObject(usedon);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "wine");
+			}
+			break;
+		case 0x09C8
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				deleteObject(usedon);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "cider");
+			}
+			break;
+		case 0x0FFA
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				obj Q4NP;
+				Q4NP = createNoResObjectAt(0x14E0, Q66N);
+				deleteObject(usedon);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "water");
+			}
+			break;
+		case 0x154D
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				Q5XR(usedon, 0x0E77);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "water");
+			}
+			break;
+		case 0x0E7B
+			Q4DV(Q5NJ, usedon, this, "water");
+			Q5U8 = Q5NJ[0x00];
+			dest = Q5NJ[0x01];
+			if (Q5U8 < 0x01) {
+				Q5XR(usedon, 0x0E83);
+			}
+			if (dest > 0x00) {
+				setObjVar(this, "drinkType", "water");
+			}
+			break;
+		default
+			if (getObjectFlags(usedon, 0x80)) {
+				addGlobalQuantity(this, 0x01);
+				systemMessage(user, "You fill " + getName(this) + " with water.");
+				setObjVar(this, "drinkType", "water");
+			} else {
+				return(0x00);
+			}
+			break;
+		}
+		Q5R9();
+	}
+	return(0x00);
+}
+
+function void Q5R9() {
+	string drinkType = "water";
+	if (hasObjVar(this, "drinkType")) {
+		drinkType = getObjVar(this, "drinkType");
+	}
+	int Q62A = getObjType(this);
+	switch(Q62A) {
+	case 0x0FF6
+		if (drinkType == "ale") {
+			setType(this, 0x1F95);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F97);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F99);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x09F0);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F9B);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F9D);
+		}
+		break;
+	case 0x0FF7
+		if (drinkType == "ale") {
+			setType(this, 0x1F96);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F98);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F9A);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x09F0);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F9C);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F9E);
+		}
+		break;
+	case 0x1F81
+		if (drinkType == "ale") {
+			setType(this, 0x09EE);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F7D);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F85);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x1F89);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F8D);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F91);
+		}
+		break;
+	case 0x1F82
+		if (drinkType == "ale") {
+			setType(this, 0x09EE);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F7E);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F86);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x1F8A);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F8E);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F92);
+		}
+		break;
+	case 0x1F83
+		if (drinkType == "ale") {
+			setType(this, 0x09EF);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F7F);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F87);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x1F8B);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F8F);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F93);
+		}
+		break;
+	case 0x1F84
+		if (drinkType == "ale") {
+			setType(this, 0x09EF);
+		}
+		if (drinkType == "cider") {
+			setType(this, 0x1F80);
+		}
+		if (drinkType == "liquor") {
+			setType(this, 0x1F88);
+		}
+		if (drinkType == "milk") {
+			setType(this, 0x1F8C);
+		}
+		if (drinkType == "wine") {
+			setType(this, 0x1F90);
+		}
+		if (drinkType == "water") {
+			setType(this, 0x1F94);
+		}
+		break;
+	}
+	return();
+}
+
+trigger targetloc {
+	int Q5ZI = getTileAt(place);
+	if (getTerrainFlags(Q5ZI, 0x80)) {
+		addGlobalQuantity(this, 0x01);
+		systemMessage(user, "You fill " + getName(this) + " with water.");
+		setObjVar(this, "drinkType", "water");
+		Q5R9();
+	}
+	return(0x00);
+}
+
+trigger lookedat {
+	int Q4Q1;
+	int Q62A = getObjType(this);
+	string Q5DK;
+	string name;
+	string drinkType;
+	switch(Q62A) {
+	case 0x0995
+	case 0x0996
+	case 0x0997
+	case 0x0998
+	case 0x0999
+	case 0x099A
+	case 0x09B3
+	case 0x09BF
+	case 0x09CA
+	case 0x09CB
+	case 0x0FFB
+	case 0x0FFC
+	case 0x0FFD
+	case 0x0FFE
+	case 0x0FFF
+	case 0x1000
+	case 0x1001
+	case 0x1002
+		name = getName(this);
+		if (hasObjVar(this, "drinkType")) {
+			drinkType = getObjVar(this, "drinkType");
+			barkTo(this, looker, name + " of " + drinkType);
+		} else {
+			barkTo(this, looker, name);
+		}
+		return(0x00);
+	case 0x099B
+		Q5DK = " bottle of ";
+		break;
+	case 0x099F
+		Q5DK = " bottle of ";
+		break;
+	case 0x09C7
+		Q5DK = " bottle of ";
+		break;
+	case 0x09C8
+		Q5DK = " jug of ";
+		break;
+	default
+		name = getName(this);
+		barkTo(this, looker, name);
+		return(0x00);
+		break;
+	}
+	name = getName(this);
+	if (!hasObjVar(this, "drinkType")) {
+		return(0x01);
+	}
+	drinkType = getObjVar(this, "drinkType");
+	int Q560;
+	int Q4FE;
+	string Q45L;
+	Q4Q1 = getResource(Q560, this, "water", 0x03, 0x00);
+	Q4Q1 = getResource(Q4FE, this, "water", 0x03, 0x02);
+	if ((0x05 * Q4FE) / Q560 < 0x03) {
+		Q45L = "A nearly empty";
+	}
+	if ((0x05 * Q4FE) / Q560 == 0x03) {
+		Q45L = "A half full";
+	}
+	if ((0x05 * Q4FE) / Q560 > 0x03) {
+		Q45L = "A full";
+	}
+	barkTo(this, looker, Q45L + Q5DK + drinkType + ".");
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5R9 (4 shown) ---
+[drink.m line 3]
+    1: inherits itemmanip;
+    2: 
+→   3: forward void Q5R9();
+    4: 
+    5: trigger use {
+    6: 	int Q4Q1;
+    7: 	int Q4N5;
+    8: 	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
+    9: 	if (Q4N5 > 0x00) {
+   10: 		string drinkType = "water";
+   11: 		if (hasObjVar(this, "drinkType")) {
+
+[drink.m line 429]
+  421: 				addGlobalQuantity(this, 0x01);
+  422: 				systemMessage(user, "You fill " + getName(this) + " with water.");
+  423: 				setObjVar(this, "drinkType", "water");
+  424: 			} else {
+  425: 				return(0x00);
+  426: 			}
+  427: 			break;
+  428: 		}
+→ 429: 		Q5R9();
+  430: 	}
+  431: 	return(0x00);
+  432: }
+  433: 
+  434: function void Q5R9() {
+  435: 	string drinkType = "water";
+  436: 	if (hasObjVar(this, "drinkType")) {
+  437: 		drinkType = getObjVar(this, "drinkType");
+
+[drink.m line 434]
+  426: 			}
+  427: 			break;
+  428: 		}
+  429: 		Q5R9();
+  430: 	}
+  431: 	return(0x00);
+  432: }
+  433: 
+→ 434: function void Q5R9() {
+  435: 	string drinkType = "water";
+  436: 	if (hasObjVar(this, "drinkType")) {
+  437: 		drinkType = getObjVar(this, "drinkType");
+  438: 	}
+  439: 	int Q62A = getObjType(this);
+  440: 	switch(Q62A) {
+  441: 	case 0x0FF6
+  442: 		if (drinkType == "ale") {
+
+[drink.m line 571]
+  563: }
+  564: 
+  565: trigger targetloc {
+  566: 	int Q5ZI = getTileAt(place);
+  567: 	if (getTerrainFlags(Q5ZI, 0x80)) {
+  568: 		addGlobalQuantity(this, 0x01);
+  569: 		systemMessage(user, "You fill " + getName(this) + " with water.");
+  570: 		setObjVar(this, "drinkType", "water");
+→ 571: 		Q5R9();
+  572: 	}
+  573: 	return(0x00);
+  574: }
+  575: 
+  576: trigger lookedat {
+  577: 	int Q4Q1;
+  578: 	int Q62A = getObjType(this);
+  579: 	string Q5DK;
+
+
+=== SCRIPT: duperfind.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  duperfind.Q4Z6  [function]
+  duperfind.Q4Z6:Q68D  [local/param]
+  duperfind.Q4Z6:Q65M  [local/param]
+
+--- FULL SOURCE: duperfind.m ---
+inherits sk_table;
+
+member int Q5AC;
+
+member int Q5AM;
+
+member int Q5AE;
+
+forward int Q4CB(obj it, list Q514);
+
+function int Q4Z6(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if (Q65M == 0x0EED) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4ZY(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if ((Q65M >= 0x0F78) && (Q65M <= 0x0F91)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4ZE(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if ((Q65M >= 0x1BE3) && (Q65M <= 0x1BFA)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4CA(obj Q68D) {
+	if (Q4ZY(Q68D)) {
+		Q5AM = Q5AM + getQuantity(Q68D);
+		if (Q5AM > 0x00013880) {
+			return(0x01);
+		}
+	}
+	if (Q4Z6(Q68D)) {
+		Q5AC = Q5AC + getQuantity(Q68D);
+		if (Q5AC > 0x00061A80) {
+			return(0x01);
+		}
+	}
+	if (Q4ZE(Q68D)) {
+		Q5AE = Q5AE + getQuantity(Q68D);
+		if (Q5AE > 0x2710) {
+			return(0x01);
+		}
+	}
+	if (isContainer(Q68D)) {
+		list Q4E4;
+		getContents(Q4E4, Q68D);
+		if (Q4CB(Q68D, Q4E4)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4CB(obj it, list Q514) {
+	obj Q68D;
+	int num = numInList(Q514);
+	for (int i = 0x00; i < num; i++) {
+		Q68D = Q514[i];
+		if (Q4CA(Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4BM(obj it) {
+	if (isMobile(it)) {
+		list Q4O4;
+		getEquipment(Q4O4, it);
+		obj bank = getItemAtSlot(it, 0x1D);
+		if (bank != NULL()) {
+			appendToList(Q4O4, bank);
+		}
+		if (Q4CB(it, Q4O4)) {
+			return(0x01);
+		}
+	}
+	if (isContainer(it)) {
+		list Q4E4;
+		getContents(Q4E4, it);
+		if (Q4CB(it, Q4E4)) {
+			return(0x01);
+		}
+	}
+	if (!isMobile(it)) {
+		if (Q4CA(it)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4CS(obj Q68S) {
+	int s = getRealStrength(Q68S);
+	int d = getRealDexterity(Q68S);
+	int i = getRealIntelligence(Q68S);
+	int Q5W7 = abs(s) + abs(d) + abs(i);
+	int Q5TT = abs(getStatMod(Q68S, 0x00));
+	int Q4IR = abs(getStatMod(Q68S, 0x01));
+	int Q4XV = abs(getStatMod(Q68S, 0x02));
+	int Q5W6 = Q5TT + Q4IR + Q4XV;
+	if ((s < 0x00) || (d < 0x00) || (i < 0x00) || (s > 0x69) || (d > 0x69) || (i > 0x69) || (Q5W7 > 0xEB)) {
+		return(0x01);
+	}
+	if ((Q5TT > 0x0F) || (Q4IR > 0x0F) || (Q4XV > 0x0F) || (Q5W6 > 0x28)) {
+		return(0x01);
+	}
+	int Q63R = 0x00;
+	int Q63W = 0x00;
+	for (int Q525 = 0x00; Q525 < 0x2E; Q525++) {
+		int Q4FC = getSkillLevelNoStatNoMod(Q68S, Q525);
+		int Q44X = abs(Q4FC);
+		int Q4G1 = getSkillMod(Q68S, Q525);
+		int Q44Y = abs(Q4G1);
+		if ((Q4FC < 0x00) || (Q4FC > 0x041A) || (Q44Y > 0x012C)) {
+			return(0x01);
+		}
+		Q63R = Q63R + Q44X;
+		Q63W = Q63W + Q44Y;
+	}
+	if ((Q63R > 0x1BBC) || (Q63W > 0x01F4)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger creation {
+	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
+		string Q56O;
+		int Q4QI;
+		if (Q4BM(this)) {
+			Q4QI = 0x01;
+			Q56O = "autocheck: possible duper";
+		}
+		if (Q4QI) {
+			if (getGMCallStatus()) {
+				addHelpRequestToQueue(this, 0x01, 0x00, Q56O);
+			} else {
+				int Q450 = getAccountNum(this);
+				int Q4B9 = getCharacterNum(this);
+				string name = getName(this);
+				logEntry(Q450, Q4B9, this, name, "cheating", "cheater", Q56O);
+			}
+		}
+	}
+	detachScript(this, "duperfind");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4Z6 (2 shown) ---
+[duperfind.m line 11]
+    3: member int Q5AC;
+    4: 
+    5: member int Q5AM;
+    6: 
+    7: member int Q5AE;
+    8: 
+    9: forward int Q4CB(obj it, list Q514);
+   10: 
+→  11: function int Q4Z6(obj Q68D) {
+   12: 	int Q65M = getObjType(Q68D);
+   13: 	if (Q65M == 0x0EED) {
+   14: 		return(0x01);
+   15: 	}
+   16: 	return(0x00);
+   17: }
+   18: 
+   19: function int Q4ZY(obj Q68D) {
+
+[duperfind.m line 42]
+   34: 
+   35: function int Q4CA(obj Q68D) {
+   36: 	if (Q4ZY(Q68D)) {
+   37: 		Q5AM = Q5AM + getQuantity(Q68D);
+   38: 		if (Q5AM > 0x00013880) {
+   39: 			return(0x01);
+   40: 		}
+   41: 	}
+→  42: 	if (Q4Z6(Q68D)) {
+   43: 		Q5AC = Q5AC + getQuantity(Q68D);
+   44: 		if (Q5AC > 0x00061A80) {
+   45: 			return(0x01);
+   46: 		}
+   47: 	}
+   48: 	if (Q4ZE(Q68D)) {
+   49: 		Q5AE = Q5AE + getQuantity(Q68D);
+   50: 		if (Q5AE > 0x2710) {
+

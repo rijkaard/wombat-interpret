@@ -1,0 +1,14 @@
+{
+  "build.Q4MP": "restore_tile_state",
+  "build.Q4MP:Q6A0": "elev",
+  "build.Q4JL": "show_tools_menu",
+  "build.Q4JL:Q56N": "opts",
+  "build.Q5L4": "prompt_raise_terrain",
+  "build.Q544": "prompt_lower_terrain",
+  "build.Q5RB": "prompt_elevation_filter",
+  "build.Q5RI": "prompt_terrain_filter",
+  "build.Q5RI:Q56N": "opts",
+  "build.Q5RG": "prompt_scan_area",
+  "build.Q5IA": "prompt_transition_type",
+  "build.Q5IA:Q56N": "opts"
+}

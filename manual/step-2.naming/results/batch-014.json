@@ -1,0 +1,53 @@
+{
+  "fillcontainer.Q4JX": "fill_container",
+  "fillcontainer.Q4JX:Q56F": "fill_count",
+  "fillcontainer.Q4JX:Q5E7": "rand_idx",
+  "fillcontainer.Q4JX:Q55X": "max_items",
+  "fillcontainer.Q4JX:Q4E5": "contents",
+  "fillcontainer.Q4JX:Q5JX": "item_types",
+  "fillcontainer.Q4JX:Q60E": "type_id",
+  "fillcontainer.Q4JX:Q5DB": "unlockable_types",
+  "fillcontainer.Q4JX:Q53L": "lock_level",
+
+  "fillcontainerwithfurniture.Q4JX": "fill_container",
+  "fillcontainerwithfurniture.Q4JX:Q4E2": "it",
+  "fillcontainerwithfurniture.Q4JX:Q56F": "fill_count",
+  "fillcontainerwithfurniture.Q4JX:Q5E7": "rand_idx",
+  "fillcontainerwithfurniture.Q4JX:Q55X": "max_items",
+  "fillcontainerwithfurniture.Q4JX:Q4E5": "contents",
+  "fillcontainerwithfurniture.Q4JX:Q5JX": "item_types",
+  "fillcontainerwithfurniture.Q4JX:Q60E": "type_id",
+  "fillcontainerwithfurniture.Q4JX:Q5DB": "unlockable_types",
+  "fillcontainerwithfurniture.Q4JX:Q53L": "lock_level",
+
+  "find.Q4P7": "filter_candidates",
+  "find.Q4P7:Q57R": "candidates",
+  "find.Q4P7:Q5T8": "count",
+  "find.Q4P7:Q5VU": "total",
+  "find.Q4P7:Q5OM": "script_name",
+  "find.Q4P7:Q57Q": "candidate",
+  "find.Q4P7:Q5ZB": "template_id",
+  "find.Q4P7:Q5FA": "var_name",
+  "find.Q4P7:Q578": "min_val",
+  "find.Q4P7:Q568": "max_val",
+  "find.Q4P7:Q5F9": "obj_val",
+  "find.Q4P7:Q4OW": "min_fame",
+
+  "findmobile.Q4P7": "filter_candidates",
+  "findmobile.Q4P7:Q57R": "candidates",
+  "findmobile.Q4P7:Q5T8": "count",
+  "findmobile.Q4P7:Q5VU": "total",
+  "findmobile.Q4P7:Q5OM": "script_name",
+  "findmobile.Q4P7:Q57Q": "candidate",
+  "findmobile.Q4P7:Q5ZB": "template_id",
+
+  "fixme.Q50I": "is_movable",
+  "fixme.Q50I:Q65M": "obj_type",
+
+  "gatetrvlbase.Q446": "validate_gate_target",
+  "gatetrvlbase.Q42F": "get_cast_dest",
+  "gatetrvlbase.Q42F:Q65F": "src",
+
+  "giftbag.Q4S0": "random_holiday_hue",
+  "giftbag.Q4S0:Q4DR": "hue"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "script": "wearinvis",
+    "commentary": "",
+    "renames": {
+      "wearinvis.Q53Z": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "wearlight",
+    "commentary": "",
+    "renames": {
+      "wearlight.Q53Z": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "wearprtct",
+    "commentary": "",
+    "renames": {
+      "wearprtct.Q53Z": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "wearrflct",
+    "commentary": "",
+    "renames": {
+      "wearrflct.Q53Z": { "verdict": "accept" }
+    }
+  }
+]

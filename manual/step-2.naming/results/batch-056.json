@@ -1,0 +1,39 @@
+{
+  "statfix.Q5ON": "is_allowed_script",
+  "statfix.Q5ON:Q5OQ": "script_name",
+
+  "stealing.Q4ZF": "is_unstealable",
+
+  "sumdeadtemp.Q5AA": "scatter_corpse_contents",
+  "sumdeadtemp.Q5AA:Q4E4": "contents",
+  "sumdeadtemp.Q5AA:Q61K": "item",
+  "sumdeadtemp.Q5AA:Q5NC": "rc",
+  "sumdeadtemp.Q5AF": "is_human_corpse",
+  "sumdeadtemp.Q5AF:Q68D": "corpse",
+  "sumdeadtemp.Q4SB": "get_summon_duration",
+  "sumdeadtemp.Q4SB:Q5UZ": "flags",
+
+  "swapitem.Q5XR": "change_item_type",
+  "swapitem.Q5XR:Q5G0": "item",
+  "swapitem.Q5XR:Q5G2": "old_type",
+  "swapitem.Q5XR:Q5WW": "old_script",
+  "swapitem.Q5XR:Q5WV": "new_script",
+
+  "tailor.Q4OV": "fail_tailoring",
+  "tailor.Q4OV:Q64V": "cloth_piece",
+  "tailor.Q4OV:Q66X": "skill_tier",
+  "tailor.Q4OV:Q5TD": "waste_divisor",
+  "tailor.Q4OV:Q5HM": "ruined",
+  "tailor.Q4OV:Q52N": "transfer_amt",
+  "tailor.Q4OV:Q5NK": "items",
+  "tailor.Q4OV:Q47F": "backpack",
+  "tailor.Q4OV:Q615": "material",
+  "tailor.Q4OV:Q4Q3": "rc",
+  "tailor.Q4OV:Q5MS": "remaining",
+
+  "tailorbase.Q4S6": "get_material_desc",
+  "tailorbase.Q4S6:Q69U": "count_str",
+  "tailorbase.Q4S6:Q4DO": "cloth",
+  "tailorbase.Q4S6:Q52J": "leather",
+  "tailorbase.Q4S6:Q5NE": "desc"
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "script": "wearstat",
+    "commentary": "",
+    "renames": {
+      "wearstat.Q4HX": { "verdict": "accept" },
+      "wearstat.Q53Z": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "wearstrgth",
+    "commentary": "",
+    "renames": {
+      "wearstrgth.Q4HX": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "wearweak",
+    "commentary": "",
+    "renames": {
+      "wearweak.Q4HX": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "witness",
+    "commentary": "",
+    "renames": {
+      "witness.Q49H": { "verdict": "accept" },
+      "witness.Q49H:Q4F5": { "verdict": "accept" },
+      "witness.Q49H:Q5RN": { "verdict": "accept" }
+    }
+  }
+]

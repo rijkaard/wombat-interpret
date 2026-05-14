@@ -1,0 +1,102 @@
+[
+  {
+    "script": "shipplank",
+    "commentary": "",
+    "renames": {
+      "shipplank.Q5RV": { "verdict": "accept" },
+      "shipplank.Q5S3": { "verdict": "accept" },
+      "shipplank.Q5S2": { "verdict": "accept" },
+      "shipplank.Q5SB": { "verdict": "accept" },
+      "shipplank.Q5S6": { "verdict": "accept" },
+      "shipplank.Q5RV:Q5IP": { "verdict": "accept" },
+      "shipplank.Q5RV:Q5AK": { "verdict": "accept" },
+      "shipplank.Q5S3:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5S3:Q65M": { "verdict": "accept" },
+      "shipplank.Q5S2:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5S2:Q65M": { "verdict": "accept" },
+      "shipplank.Q5SB:Q5T4": { "verdict": "accept" },
+      "shipplank.Q5SB:Q65M": { "verdict": "accept" },
+      "shipplank.Q5S6:Q5AH": { "verdict": "accept" },
+      "shipplank.Q5S6:Q57V": { "verdict": "accept" },
+      "shipplank.Q5S6:Q62I": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shipstuff",
+    "commentary": "Q5S0 computes ship gold value (component count × 220gp); 'get_base_value' is too generic for that.",
+    "renames": {
+      "shipstuff.Q5RY": { "verdict": "accept" },
+      "shipstuff.Q5SO": { "verdict": "accept" },
+      "shipstuff.Q5SM": { "verdict": "accept" },
+      "shipstuff.Q5SS": { "verdict": "accept" },
+      "shipstuff.Q5SQ": { "verdict": "accept" },
+      "shipstuff.Q5SE": { "verdict": "accept" },
+      "shipstuff.Q5SN": { "verdict": "accept" },
+      "shipstuff.Q5S0": { "verdict": "suggest", "suggestion": "calc_ship_value", "reason": "Returns getNumInMultiType * 220gp, which is the monetary value of the ship, not a generic base value." },
+      "shipstuff.Q5RY:Q5J1": { "verdict": "accept" },
+      "shipstuff.Q5RY:Q4EJ": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q5AK": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q4IE": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q58B": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q5NC": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q5CS": { "verdict": "accept" },
+      "shipstuff.Q5SO:Q5GH": { "verdict": "accept" },
+      "shipstuff.Q5SM:Q5M5": { "verdict": "accept" },
+      "shipstuff.Q5SM:Q4FX": { "verdict": "accept" },
+      "shipstuff.Q5SS:Q4IE": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q5AK": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q4IE": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q4AG": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q5N7": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q5CT": { "verdict": "accept" },
+      "shipstuff.Q5SQ:Q5NC": { "verdict": "accept" },
+      "shipstuff.Q5SE:Q5SR": { "verdict": "accept" },
+      "shipstuff.Q5SE:Q4ID": { "verdict": "accept" },
+      "shipstuff.Q5SE:Q5BF": { "verdict": "accept" },
+      "shipstuff.Q5SE:Q59C": { "verdict": "accept" },
+      "shipstuff.Q5SE:Q5AK": { "verdict": "accept" },
+      "shipstuff.Q5SN:Q62O": { "verdict": "accept" },
+      "shipstuff.Q5S0:Q65M": { "verdict": "accept" },
+      "shipstuff.Q5S0:Q59C": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shiptillerman",
+    "commentary": "",
+    "renames": {
+      "shiptillerman.Q5S1": { "verdict": "accept" },
+      "shiptillerman.Q62U": { "verdict": "accept" },
+      "shiptillerman.Q62W": { "verdict": "accept" },
+      "shiptillerman.Q62P": { "verdict": "accept" },
+      "shiptillerman.Q62T": { "verdict": "accept" },
+      "shiptillerman.Q630": { "verdict": "accept" },
+      "shiptillerman.Q62V": { "verdict": "accept" },
+      "shiptillerman.Q62X": { "verdict": "accept" },
+      "shiptillerman.Q62S": { "verdict": "accept" },
+      "shiptillerman.Q5S1:Q5HY": { "verdict": "accept" },
+      "shiptillerman.Q5S1:Q5AB": { "verdict": "accept" },
+      "shiptillerman.Q5S1:Q5NC": { "verdict": "accept" },
+      "shiptillerman.Q62U:Q5NC": { "verdict": "accept" },
+      "shiptillerman.Q62W:Q62O": { "verdict": "accept" },
+      "shiptillerman.Q62P:Q5B7": { "verdict": "accept" },
+      "shiptillerman.Q62P:Q5SG": { "verdict": "accept" },
+      "shiptillerman.Q62P:Q5NC": { "verdict": "accept" },
+      "shiptillerman.Q62T:Q58G": { "verdict": "accept" },
+      "shiptillerman.Q62T:Q4OI": { "verdict": "accept" },
+      "shiptillerman.Q62T:Q4OJ": { "verdict": "accept" },
+      "shiptillerman.Q62T:Q5NC": { "verdict": "accept" },
+      "shiptillerman.Q630:Q62O": { "verdict": "accept" },
+      "shiptillerman.Q630:Q5FV": { "verdict": "accept" },
+      "shiptillerman.Q62V:Q62O": { "verdict": "accept" },
+      "shiptillerman.Q62X:Q5J7": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "slimesplit",
+    "commentary": "",
+    "renames": {
+      "slimesplit.Q5VC": { "verdict": "accept" },
+      "slimesplit.Q5VC:Q4XB": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,1685 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+concat(str, str)
+int getCompileFlag(int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+targetLoc(obj, obj)
+attachscript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+multimessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int canExistAt(loc, int, int)
+setType(obj, int)
+int getDefaultTextHue(obj)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+int getDistanceInTiles(loc, loc)
+faceHere(obj, int)
+int isHuman(obj)
+int isPlayer(obj)
+int isDead(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+int getNotoriety(obj)
+int getKarma(obj)
+int getKarmaLevel(obj)
+int testSkill(obj, int)
+int testSkillReal(obj, int)
+int getSkillLevel(obj, int)
+setMobFlag(obj, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+systemMessage(obj, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+int isInMap(loc)
+int getTileHeight(int)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+walkTo(obj, loc, int)
+int isValid(obj)
+int isAtHome(obj)
+debugMessage(str)
+setBehavior(obj, int)
+goLoiter(obj, loc, int)
+setLoiterMode(obj, int)
+int getResource(I, obj, str, int, int)
+int isCriminal(obj)
+int isMurderer(obj)
+int isInRegionWithPrefix(S, loc)
+attack(obj, obj)
+getTargets(list, obj)
+transferResources(obj, obj, int, str)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+destroyOne(obj)
+overloadWeight(obj, int)
+
+=== SCRIPT: carpentry.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  carpentry.Q5QS  [function]
+  carpentry.Q5QR  [function]
+  carpentry.Q5QR:Q4AF  [local/param]
+
+--- FULL SOURCE: carpentry.m ---
+inherits itemmanip;
+
+member obj Q62D;
+
+member obj Q62B;
+
+member int Q5C5;
+
+member int Q697;
+
+member int Q694;
+
+member int Q512;
+
+forward void Q5QQ();
+
+forward void Q5QS();
+
+forward void Q5QR();
+
+trigger use {
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "Someone else is using that.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x00);
+		callback(this, 0x3C, 0x1B);
+	}
+	targetObj(user, this);
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	Q512 = 0x00;
+	Q62D = user;
+	Q62B = usedon;
+	int Q4Q1;
+	Q4Q1 = getResource(Q694, Q62B, "wood", 0x03, 0x02);
+	int Q62C = getObjType(Q62B);
+	switch(Q62C) {
+	case 0x1BD7
+	case 0x1BD8
+	case 0x1BD9
+	case 0x1BDA
+	case 0x1BDB
+	case 0x1BDC
+	case 0x1BDD
+	case 0x1BDE
+	case 0x1BDF
+	case 0x1BE0
+	case 0x1BE1
+	case 0x1BE2
+		if (isAtHome(usedon)) {
+			systemMessage(user, "You can't use that wood, it belongs to someone else.");
+			return(0x00);
+		}
+		if (hasObjVar(Q62B, "inUse")) {
+			barkTo(Q62B, Q62D, "Someone is using that wood.");
+			return(0x00);
+		} else {
+			setObjVar(Q62B, "inUse", 0x01);
+			attachscript(Q62B, "removeinuse");
+			callback(Q62B, 0x3C, 0x1B);
+		}
+		int Q5TE = testSkillReal(user, 0x0B);
+		if (Q5TE > 0x00) {
+			list carpentry = 0x0B56, "chairs", 0x0B7C, "tables", 0x0E42, "miscellaneous";
+			selectType(Q62D, this, 0x04, "choose a category", carpentry);
+		} else {
+			systemMessage(user, "Carpentry failed.");
+			if (hasObjVar(Q62B, "inUse")) {
+				removeObjVar(Q62B, "inUse")}
+			if (hasObjVar(this, "inUse")) {
+				removeObjVar(this, "inUse");
+			}
+			return(0x00);
+		}
+		break;
+	default
+		barkTo(Q62B, Q62D, "can't make anything from that");
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x04) {
+	switch(listindex) {
+	case 0x01
+		Q5QQ();
+		break;
+	case 0x02
+		Q5QS();
+		break;
+	case 0x03
+		Q5QR();
+		break;
+	default
+		if (hasObjVar(Q62B, "inUse")) {
+			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(Q62B, "inUse")) {
+		removeObjVar(Q62B, "inUse")}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+function void Q5QQ() {
+	list chairs = 0x0B5E, "stool takes 9 wood", 0x0A2A, "stool takes 9 wood", 0x0B5A, "chair takes 13 wood", 0x0B56, "chair takes 13 wood", 0x0B4E, "chair takes 15 wood", 0x0B52, "chair takes 15 wood", 0x0B2C, "bench takes 17 wood", 0x0B2F, "chair takes 17 wood", 0x0B33, "throne takes 19 wood";
+	selectType(Q62D, this, 0x05, "choose a chair", chairs);
+	return();
+}
+
+function void Q5QS() {
+	list tables = 0x0B34, "table takes 17 wood", 0x0B4A, "writing table takes 17 wood", 0x0B7C, "table takes 23 wood", 0x0B7D, "table takes 27 wood";
+	selectType(Q62D, this, 0x06, "choose a table", tables);
+	return();
+}
+
+function void Q5QR() {
+	list Q4AF = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
+	selectType(Q62D, this, 0x07, "choose an item", Q4AF);
+	return();
+}
+
+trigger typeselected(0x05) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x0B5E
+	case 0x0A2A
+		Q697 = 0x08;
+		break;
+	case 0x0B5A
+	case 0x0B56
+		Q697 = 0x0C;
+		break;
+	case 0x0B4E
+	case 0x0B52
+		Q697 = 0x0E;
+		break;
+	case 0x0B2C
+	case 0x0B2F
+		Q697 = 0x10;
+		break;
+	case 0x0B33
+		Q697 = 0x12;
+		break;
+	default
+		if (hasObjVar(Q62B, "inUse")) {
+			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	if (Q697 + 0x01 > Q694) {
+		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+		Q5QQ();
+		return(0x00);
+	}
+	Q512 = 0x01;
+	sfx(getLocation(this), 0x023D, 0x00);
+	systemMessage(Q62D, "Put it where?");
+	targetLoc(Q62D, this);
+	return(0x00);
+}
+
+trigger typeselected(0x06) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x0B34
+	case 0x0B4A
+		Q697 = 0x10;
+		break;
+	case 0x0B7C
+		Q697 = 0x16;
+		break;
+	case 0x0B7D
+		Q697 = 0x1A;
+		break;
+	default
+		if (hasObjVar(Q62B, "inUse")) {
+			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	if (Q697 + 0x01 > Q694) {
+		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+		Q5QS();
+		return(0x00);
+	}
+	Q512 = 0x01;
+	sfx(getLocation(this), 0x023D, 0x00);
+	systemMessage(Q62D, "Put it where?");
+	targetLoc(Q62D, this);
+	return(0x00);
+}
+
+trigger typeselected(0x07) {
+	Q5C5 = objtype;
+	switch(objtype) {
+	case 0x1B7A
+	case 0x0E7D
+	case 0x0E7E
+		Q697 = 0x08;
+		break;
+	case 0x0E3E
+		Q697 = 0x0A;
+		break;
+	case 0x0E3C
+		Q697 = 0x0C;
+		break;
+	case 0x0E42
+		Q697 = 0x0E;
+		break;
+	case 0x0A9E
+		Q697 = 0x14;
+		break;
+	case 0x0A51
+	case 0x0A53
+		Q697 = 0x18;
+		break;
+	default
+		if (hasObjVar(Q62B, "inUse")) {
+			removeObjVar(Q62B, "inUse")}
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+		break;
+	}
+	if (Q697 + 0x01 > Q694) {
+		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+		Q5QR();
+		return(0x00);
+	}
+	Q512 = 0x01;
+	sfx(getLocation(this), 0x023D, 0x00);
+	systemMessage(Q62D, "Put it where?");
+	targetLoc(Q62D, this);
+	return(0x00);
+}
+
+trigger targetloc {
+	if (!isInMap(place)) {
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+		return(0x00);
+	}
+	if (Q512) {
+		Q512 = 0x00;
+		debugMessage("before canExistAt");
+		if (canExistAt(place, getTileHeight(Q5C5), 0x00) != 0x07) {
+			debugMessage("inside canExistAt");
+			systemMessage(user, "You cannot create that there.");
+			return(0x00);
+		}
+		if (getDistanceInTiles(place, getLocation(user)) > 0x03) {
+			systemMessage(user, "That is too far away.");
+			return(0x00);
+		}
+		int Q693 = 0x00;
+		int Q4Q1 = getResource(Q693, Q62B, "wood", 0x03, 0x02);
+		if (Q693 < (Q697 + 0x01)) {
+			systemMessage(user, "You don't have enough wood to make that.");
+			return(0x00);
+		}
+		obj Q4F0 = createNoResObjectAt(Q5C5, place);
+		transferResources(Q4F0, Q62B, Q697, "wood");
+		setObjVar(Q4F0, "chopable", 0x01);
+		switch(Q5C5) {
+		case 0x0E7D
+		case 0x0E7E
+			overloadWeight(Q4F0, 0x01);
+			break;
+		case 0x0B5E
+		case 0x0A2A
+		case 0x0B5A
+		case 0x0B56
+		case 0x0B4E
+		case 0x0B52
+		case 0x0B2F
+		case 0x0B33
+			overloadWeight(Q4F0, 0x01);
+			break;
+		case 0x0B2C
+		case 0x0B34
+		case 0x0B4A
+		case 0x0B7C
+		case 0x0B7D
+			overloadWeight(Q4F0, 0x01);
+			break;
+		case 0x0E3E
+		case 0x0E3C
+		case 0x0E42
+		case 0x0A9E
+		case 0x0A51
+		case 0x0A53
+			overloadWeight(Q4F0, 0x01);
+			break;
+		default
+			break;
+		}
+		switch(Q5C5) {
+		case 0x0E7D
+		case 0x0E42
+			if (testSkill(user, 0x25)) {
+				int Q634 = getSkillLevel(user, 0x25);
+				systemMessage(user, "Your tinker skill was sufficient to make the item lockable.");
+				attachScript(Q4F0, "locked");
+				setObjVar(Q4F0, "lockLevel", (Q634 * 0x02));
+				setObjVar(Q4F0, "playerMade", 0x01);
+				obj key = createNoResObjectIn(0x100E, Q4F0);
+				list Q665 = Q4F0;
+				setObjVar(key, "whatIUnlock", Q665);
+			}
+		}
+		obj kindling = createNoResObjectAt(0x0DE1, place);
+		transferResources(kindling, Q62B, 0x01, "wood");
+		int Q695;
+		Q4Q1 = getResource(Q695, Q62B, "wood", 0x03, 0x02);
+		if (Q695 < 0x01) {
+			deleteObject(Q62B);
+		}
+	}
+	if (hasObjVar(Q62B, "inUse")) {
+		removeObjVar(Q62B, "inUse")}
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	if (Q46J(user, this)) {
+		deleteObject(this);
+	}
+	return(0x00);
+}
+
+trigger callback(0x1B) {
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5QS (4 shown) ---
+[carpentry.m line 17]
+    9: member int Q697;
+   10: 
+   11: member int Q694;
+   12: 
+   13: member int Q512;
+   14: 
+   15: forward void Q5QQ();
+   16: 
+→  17: forward void Q5QS();
+   18: 
+   19: forward void Q5QR();
+   20: 
+   21: trigger use {
+   22: 	if (hasObjVar(this, "inUse")) {
+   23: 		systemMessage(user, "Someone else is using that.");
+   24: 		return(0x00);
+   25: 	} else {
+
+[carpentry.m line 98]
+   90: }
+   91: 
+   92: trigger typeselected(0x04) {
+   93: 	switch(listindex) {
+   94: 	case 0x01
+   95: 		Q5QQ();
+   96: 		break;
+   97: 	case 0x02
+→  98: 		Q5QS();
+   99: 		break;
+  100: 	case 0x03
+  101: 		Q5QR();
+  102: 		break;
+  103: 	default
+  104: 		if (hasObjVar(Q62B, "inUse")) {
+  105: 			removeObjVar(Q62B, "inUse")}
+  106: 		if (hasObjVar(this, "inUse")) {
+
+[carpentry.m line 126]
+  118: }
+  119: 
+  120: function void Q5QQ() {
+  121: 	list chairs = 0x0B5E, "stool takes 9 wood", 0x0A2A, "stool takes 9 wood", 0x0B5A, "chair takes 13 wood", 0x0B56, "chair takes 13 wood", 0x0B4E, "chair takes 15 wood", 0x0B52, "chair takes 15 wood", 0x0B2C, "bench takes 17 wood", 0x0B2F, "chair takes 17 wood", 0x0B33, "throne takes 19 wood";
+  122: 	selectType(Q62D, this, 0x05, "choose a chair", chairs);
+  123: 	return();
+  124: }
+  125: 
+→ 126: function void Q5QS() {
+  127: 	list tables = 0x0B34, "table takes 17 wood", 0x0B4A, "writing table takes 17 wood", 0x0B7C, "table takes 23 wood", 0x0B7D, "table takes 27 wood";
+  128: 	selectType(Q62D, this, 0x06, "choose a table", tables);
+  129: 	return();
+  130: }
+  131: 
+  132: function void Q5QR() {
+  133: 	list Q4AF = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
+  134: 	selectType(Q62D, this, 0x07, "choose an item", Q4AF);
+
+[carpentry.m line 205]
+  197: 		if (hasObjVar(this, "inUse")) {
+  198: 			removeObjVar(this, "inUse");
+  199: 		}
+  200: 		return(0x00);
+  201: 		break;
+  202: 	}
+  203: 	if (Q697 + 0x01 > Q694) {
+  204: 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+→ 205: 		Q5QS();
+  206: 		return(0x00);
+  207: 	}
+  208: 	Q512 = 0x01;
+  209: 	sfx(getLocation(this), 0x023D, 0x00);
+  210: 	systemMessage(Q62D, "Put it where?");
+  211: 	targetLoc(Q62D, this);
+  212: 	return(0x00);
+  213: }
+
+
+--- CALL SITES: Q5QR (4 shown) ---
+[carpentry.m line 19]
+   11: member int Q694;
+   12: 
+   13: member int Q512;
+   14: 
+   15: forward void Q5QQ();
+   16: 
+   17: forward void Q5QS();
+   18: 
+→  19: forward void Q5QR();
+   20: 
+   21: trigger use {
+   22: 	if (hasObjVar(this, "inUse")) {
+   23: 		systemMessage(user, "Someone else is using that.");
+   24: 		return(0x00);
+   25: 	} else {
+   26: 		setObjVar(this, "inUse", 0x00);
+   27: 		callback(this, 0x3C, 0x1B);
+
+[carpentry.m line 101]
+   93: 	switch(listindex) {
+   94: 	case 0x01
+   95: 		Q5QQ();
+   96: 		break;
+   97: 	case 0x02
+   98: 		Q5QS();
+   99: 		break;
+  100: 	case 0x03
+→ 101: 		Q5QR();
+  102: 		break;
+  103: 	default
+  104: 		if (hasObjVar(Q62B, "inUse")) {
+  105: 			removeObjVar(Q62B, "inUse")}
+  106: 		if (hasObjVar(this, "inUse")) {
+  107: 			removeObjVar(this, "inUse");
+  108: 		}
+  109: 		return(0x00);
+
+[carpentry.m line 132]
+  124: }
+  125: 
+  126: function void Q5QS() {
+  127: 	list tables = 0x0B34, "table takes 17 wood", 0x0B4A, "writing table takes 17 wood", 0x0B7C, "table takes 23 wood", 0x0B7D, "table takes 27 wood";
+  128: 	selectType(Q62D, this, 0x06, "choose a table", tables);
+  129: 	return();
+  130: }
+  131: 
+→ 132: function void Q5QR() {
+  133: 	list Q4AF = 0x1B7A, "wooden shield takes 9 wood"0x0E7D, "box takes 9 wood", 0x0E7E, "small crate takes 9 wood", 0x0E3E, "crate takes 11 wood", 0x0E3C, "crate takes 13 wood", 0x0E42, "chest takes 15 wood", 0x0A9E, "shelf takes 21 wood", 0x0A51, "armoire takes 25 wood", 0x0A53, "armoire takes 25 wood";
+  134: 	selectType(Q62D, this, 0x07, "choose an item", Q4AF);
+  135: 	return();
+  136: }
+  137: 
+  138: trigger typeselected(0x05) {
+  139: 	Q5C5 = objtype;
+  140: 	switch(objtype) {
+
+[carpentry.m line 250]
+  242: 		if (hasObjVar(this, "inUse")) {
+  243: 			removeObjVar(this, "inUse");
+  244: 		}
+  245: 		return(0x00);
+  246: 		break;
+  247: 	}
+  248: 	if (Q697 + 0x01 > Q694) {
+  249: 		barkTo(Q62B, Q62D, "Not enough wood to make that.");
+→ 250: 		Q5QR();
+  251: 		return(0x00);
+  252: 	}
+  253: 	Q512 = 0x01;
+  254: 	sfx(getLocation(this), 0x023D, 0x00);
+  255: 	systemMessage(Q62D, "Put it where?");
+  256: 	targetLoc(Q62D, this);
+  257: 	return(0x00);
+  258: }
+
+
+=== SCRIPT: casting.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  casting.Q4AR  [function]
+
+--- FULL SOURCE: casting.m ---
+inherits spelskil;
+
+member obj Q5UY;
+
+function void Q4AR(obj it) {
+	setMobFlag(this, 0x02, 0x00);
+	detachScript(it, "casting");
+	return();
+}
+
+trigger creation {
+	Q5UY = getObjVar(this, "spellObj");
+	removeObjVar(this, "spellObj");
+	setMobFlag(this, 0x02, 0x01);
+	return(0x01);
+}
+
+trigger callback(0x80) {
+	list Q5A8;
+	appendToList(Q5A8, this);
+	message(Q5UY, "castspell", Q5A8);
+	Q4AR(this);
+	return(0x00);
+}
+
+trigger callback(0x82) {
+	Q4J5(this, 0x01);
+	shortcallback(this, 0x04, 0x82);
+	return(0x01);
+}
+
+trigger washit {
+	int Q4IB = (Q42S(Q5UY) - 0x01) * 0x03E8 / 0x07;
+	Q4IB = Q4IB + damamt * 0x14;
+	int Q5NC = getSkillSuccessChance(this, 0x19, Q4IB, 0x28) - random(0x00, 0x03E7);
+	if (Q5NC <= 0x00) {
+		systemMessage(this, "Your concentration is disturbed, thus ruining thy spell.");
+		Q4AR(this);
+		return(0x01);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4AR (3 shown) ---
+[casting.m line 5]
+    1: inherits spelskil;
+    2: 
+    3: member obj Q5UY;
+    4: 
+→   5: function void Q4AR(obj it) {
+    6: 	setMobFlag(this, 0x02, 0x00);
+    7: 	detachScript(it, "casting");
+    8: 	return();
+    9: }
+   10: 
+   11: trigger creation {
+   12: 	Q5UY = getObjVar(this, "spellObj");
+   13: 	removeObjVar(this, "spellObj");
+
+[casting.m line 22]
+   14: 	setMobFlag(this, 0x02, 0x01);
+   15: 	return(0x01);
+   16: }
+   17: 
+   18: trigger callback(0x80) {
+   19: 	list Q5A8;
+   20: 	appendToList(Q5A8, this);
+   21: 	message(Q5UY, "castspell", Q5A8);
+→  22: 	Q4AR(this);
+   23: 	return(0x00);
+   24: }
+   25: 
+   26: trigger callback(0x82) {
+   27: 	Q4J5(this, 0x01);
+   28: 	shortcallback(this, 0x04, 0x82);
+   29: 	return(0x01);
+   30: }
+
+[casting.m line 38]
+   30: }
+   31: 
+   32: trigger washit {
+   33: 	int Q4IB = (Q42S(Q5UY) - 0x01) * 0x03E8 / 0x07;
+   34: 	Q4IB = Q4IB + damamt * 0x14;
+   35: 	int Q5NC = getSkillSuccessChance(this, 0x19, Q4IB, 0x28) - random(0x00, 0x03E7);
+   36: 	if (Q5NC <= 0x00) {
+   37: 		systemMessage(this, "Your concentration is disturbed, thus ruining thy spell.");
+→  38: 		Q4AR(this);
+   39: 		return(0x01);
+   40: 	}
+   41: 	return(0x01);
+   42: }
+   43: 
+
+
+=== SCRIPT: cityguard.m ===
+Inherits: bountyclaim → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  cityguard.Q4K7  [function]
+  cityguard.Q4K7:Q5N7  [local/param]
+  cityguard.Q4K7:Q5N8  [local/param]
+  cityguard.Q4K7:Q5H4  [local/param]
+  cityguard.Q4K7:Q602  [local/param]
+  cityguard.Q4K7:Q4GZ  [local/param]
+  cityguard.Q4K7:Q4H0  [local/param]
+  cityguard.Q4K7:Q60O  [local/param]
+  cityguard.Q4K7:Q60R  [local/param]
+  cityguard.Q4K6  [function]
+  cityguard.Q4K6:Q5N7  [local/param]
+  cityguard.Q4K6:Q5N8  [local/param]
+  cityguard.Q4K6:Q5H4  [local/param]
+  cityguard.Q4K6:Q602  [local/param]
+  cityguard.Q4K6:Q4GZ  [local/param]
+  cityguard.Q4K6:Q4H0  [local/param]
+
+--- FULL SOURCE: cityguard.m ---
+inherits bountyclaim;
+
+member int Q57A;
+
+trigger message("armageddon") {
+	int Q52T = args[0x00];
+	if (Q52T >= 0x02) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	loc Q4VS = getLocation(this);
+	setBehavior(this, 0x02);
+	int time = random(0x0A, 0x14);
+	callback(this, time, 0x63);
+	setObjVar(this, "myGuardPost", Q4VS);
+	setLoiterMode(this, 0x01);
+	goLoiter(this, Q4VS, 0x03E8);
+	callBack(this, 0x64, 0x62);
+	return(0x00);
+}
+
+trigger callback(0x62) {
+	if (hasObjVar(this, "myGuardPost")) {
+		loc there = getObjVar(this, "myGuardPost");
+		walkTo(this, there, 0x15);
+	}
+	callBack(this, 0x64, 0x62);
+	return(0x01);
+}
+
+trigger pathnotfound(0x15) {
+	if (!hasObjVar(this, "myGuardPost")) {
+		return(0x00);
+	}
+	loc place = getObjVar(this, "myGuardPost");
+	int Q4Q1 = teleport(this, place);
+	return(0x00);
+}
+
+function void Q4K7(obj this, obj target) {
+	string Q5N7;
+	list Q5N8;
+	string Q5H4;
+	int Q602;
+	string Q4GZ;
+	int Q4H0;
+	if (!getCompileFlag(0x01)) {
+		Q4H0 = getNotoriety(target);
+	} else {
+		Q4H0 = getKarma(target);
+	}
+	Q4GZ = Q4H0;
+	int Q60O;
+	if (!getCompileFlag(0x01)) {
+		Q60O = (0x00 - (getNotoriety(target) / 0x0A));
+	} else {
+		Q60O = getKarmaLevel(target);
+	}
+	Q5N8 = "Don't do anything foolish.", "We'll be keeping an eye on thee.", "I know thy type. Break not the laws, or else suffer punishment!", "Thou hast a suspicious look about thee.", "I trust thee not, nor should anyone. Thou art a ruffian.", "Faugh, another scoundrel to keep an eye on!", "I have heard of thee--keep thee to the straight and narrow whilst here!", "If I catch thee breaking laws, thy neck will be on the line.", "Thou hast an unsavory reputation--best that thou dost not prove that thou earnst it.", "Thou art known as a criminal. Do not draw the attention of the guards with thy deeds, or risk death!", "Mine eye is on thee, scoundrel. Break not the law.", "Thou art a scofflaw, but while here thou SHALT obey the laws, or suffer.", "Look thee who crawled out from under a rock! Well, thou shalt not do anything illegal whilst I am watching thee!", "The guards well know thee and thy nefarious ways! Be sure to behave thyself!", "Scum! Stay not overlong here, for thou art not welcome!", "I hope that thou art merely visiting, for we mislike knaves mingling with our citizens.", "Thou shouldst leave this city before any decide to lynch thee.", "I should arrest thee now, before thou dost something terrible. Thou art well known as a rogue of the worst kind.";
+	int Q60R = random(0x00, 0x0C) + (Q60O / 0x02);
+	Q5N7 = Q5N8[Q60R];
+	Q5H4 = getName(target) + "! " + Q5N7;
+	Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+	faceHere(this, Q602);
+	bark(this, Q5H4);
+	setObjVar(target, "cityguardJustWarnedMe", 0x01);
+	return();
+}
+
+function void Q4K6(obj this, obj target) {
+	string Q5N7;
+	list Q5N8;
+	string Q5H4;
+	int Q602;
+	string Q4GZ;
+	int Q4H0;
+	if (!getCompileFlag(0x01)) {
+		Q4H0 = getNotoriety(target);
+	} else {
+		Q4H0 = getKarma(target);
+	}
+	Q4GZ = Q4H0;
+	Q5N8 = "Thou'rt wanted!", "Flee now before I behead thee, scum!", "How nice of thee to come to meet my blade.", "Stand back, everyone, a dastardly criminal approaches.", "Now, I shall kill thee.", "A warrant is outstanding for thy execution.", "Thou hast made a fatal mistake by showing thy filthy face.", "'Twill be a pleasure to dispatch a scoundrel such as thee.", "Beware, all, whilst I dispose of this evildoer.", "'Tis a shame that thou canst not reform, for now I shall have to kill thee.", "Thy sort is not welcome here. Thou hadst best run now.", "Get out of our city, scum!";
+	Q5N7 = Q5N8[random(0x00, 0x0B)];
+	Q5H4 = getName(target) + "! " + Q5N7;
+	Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+	faceHere(this, Q602);
+	bark(this, Q5H4);
+	walkTo(this, getLocation(target), 0x11);
+	setObjVar(this, "guyToKill", target);
+	return();
+}
+
+trigger enterrange(0x06) {
+	if (isDead(target)) {
+		return(0x01);
+	}
+	if (!isHuman(target)) {
+		return(0x01);
+	}
+	if (hasObjVar(target, "cityguardJustWarnedMe")) {
+		return(0x01);
+	}
+	if (!getCompileFlag(0x01)) {
+		if (getNotoriety(target) < (0x00 - 0x64)) {
+			bark(this, "You're evil, and must die!");
+			Q4K6(this, target);
+			return(0x01);
+		}
+		if (getNotoriety(target) < (0x00 - 0x14)) {
+			if (random(0x00, 0x0A) == 0x05) {
+				Q4K7(this, target);
+			}
+		}
+	} else {
+		if (isMurderer(target)) {
+			bark(this, "You're a murderer, and must die!");
+			Q4K6(this, target);
+			return(0x01);
+		}
+		if (isCriminal(target)) {
+			if (random(0x00, 0x0A) == 0x05) {
+				Q4K7(this, target);
+			}
+		}
+	}
+	return(0x01);
+}
+
+trigger leaverange(0x07) {
+	if (hasObjVar(target, "cityguardJustWarnedMe")) {
+		removeObjVar(target, "cityguardJustWarnedMe");
+	}
+	return(0x01);
+}
+
+trigger pathfound(0x11) {
+	if (hasObjVar(this, "guyToKill")) {
+		obj guyToKill = getObjVar(this, "guyToKill");
+		attack(this, guyToKill);
+	}
+	return(0x00);
+}
+
+trigger pathnotfound(0x11) {
+	bark(this, "Thou hast escaped me!");
+	if (hasObjVar(this, "guyToKill")) {
+		obj guyToKill = getObjVar(this, "guyToKill");
+		attack(this, guyToKill);
+	}
+	return(0x00);
+}
+
+trigger callback(0x63) {
+	int time = 0x00;
+	list Q5YQ;
+	getTargets(Q5YQ, this);
+	if (numInList(Q5YQ) > 0x00) {
+		time = random(0x1E, 0x3C);
+		callback(this, time, 0x63);
+		return(0x01);
+	}
+	string Q4D9 = "city";
+	loc Q5AH = getLocation(this);
+	int Q4YG = 0x00;
+	Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
+	if (!Q4YG) {
+		Q4D9 = "justice";
+		Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
+	}
+	if (!Q4YG) {
+		Q4D9 = "guard";
+		Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
+	}
+	if (!Q4YG) {
+		doLocAnimation(Q5AH, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		sfx(Q5AH, 0x01FE, 0x00);
+		deleteObject(this);
+	}
+	time = random(0x0A, 0x14);
+	callback(this, time, 0x63);
+	return(0x01);
+}
+
+trigger give {
+	if (!getCompileFlag(0x01)) {
+		return(0x01);
+	}
+	if (hasObjVar(givenobj, "nameVar")) {
+		if (!hasObjVar(givenobj, "controller")) {
+			int r = random(0x00, 0x03F2);
+			if (r >= 0x0A) {
+				switch((r - 0x0A) / 0x64) {
+				case 0x00
+					bark(this, "Er... thanks.");
+					break;
+				case 0x01
+					bark(this, "I really hope that wasn't intended as a bribe.");
+					break;
+				case 0x02
+					bark(this, "I'll just be keeping this.");
+					break;
+				case 0x03
+					bark(this, "How disgusting!  I'll dispose of this.");
+					break;
+				case 0x04
+					bark(this, "Er... thanks.");
+					break;
+				case 0x05
+					bark(this, "Er... thanks.");
+					break;
+				case 0x06
+					default
+					bark(this, "If this were the head of a murderer, I would check for a bounty.");
+					break;
+				}
+			} else {
+				switch(r) {
+				case 0x00
+					bark(this, "I shall place this on my mantle!");
+					break;
+				case 0x01
+					bark(this, "This tasteth like chicken.");
+					break;
+				case 0x02
+					bark(this, "This tasteth just like the juicy peach I just ate.");
+					break;
+				case 0x03
+					bark(this, "Ahh!  That was the one piece I was missing!");
+					break;
+				case 0x04
+					bark(this, "Somehow, it reminds me of mother.");
+					break;
+				case 0x05
+					bark(this, "It's a sign!  I can see Elvis in this!");
+					break;
+				case 0x07
+					bark(this, "Thanks, I was missing mine.");
+					break;
+				case 0x08
+					bark(this, "I'll put this in the lost-and-found box.");
+					break;
+				case 0x09
+					bark(this, "My family will eat well tonight!");
+					break;
+				}
+			}
+			deleteObject(givenobj);
+			return(0x00);
+		}
+		bark(this, "Ah, a head!  Let me check to see if there is a bounty on this.");
+		setObjVar(giver, "bountyGuardId", this);
+		string Q59F = getObjVar(givenobj, "nameVar");
+		setObjVar(giver, "bountyPlayerName", Q59F);
+		obj controller = getObjVar(givenobj, "controller");
+		list args;
+		appendToList(args, controller);
+		appendToList(args, giver);
+		multiMessageToLoc(getRelayLoc(controller), "takeBounty", args);
+		callback(giver, 0x0A, 0x8D);
+		deleteObject(givenobj);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4K7 (3 shown) ---
+[cityguard.m line 43]
+   35: 	if (!hasObjVar(this, "myGuardPost")) {
+   36: 		return(0x00);
+   37: 	}
+   38: 	loc place = getObjVar(this, "myGuardPost");
+   39: 	int Q4Q1 = teleport(this, place);
+   40: 	return(0x00);
+   41: }
+   42: 
+→  43: function void Q4K7(obj this, obj target) {
+   44: 	string Q5N7;
+   45: 	list Q5N8;
+   46: 	string Q5H4;
+   47: 	int Q602;
+   48: 	string Q4GZ;
+   49: 	int Q4H0;
+   50: 	if (!getCompileFlag(0x01)) {
+   51: 		Q4H0 = getNotoriety(target);
+
+[cityguard.m line 115]
+  107: 	if (!getCompileFlag(0x01)) {
+  108: 		if (getNotoriety(target) < (0x00 - 0x64)) {
+  109: 			bark(this, "You're evil, and must die!");
+  110: 			Q4K6(this, target);
+  111: 			return(0x01);
+  112: 		}
+  113: 		if (getNotoriety(target) < (0x00 - 0x14)) {
+  114: 			if (random(0x00, 0x0A) == 0x05) {
+→ 115: 				Q4K7(this, target);
+  116: 			}
+  117: 		}
+  118: 	} else {
+  119: 		if (isMurderer(target)) {
+  120: 			bark(this, "You're a murderer, and must die!");
+  121: 			Q4K6(this, target);
+  122: 			return(0x01);
+  123: 		}
+
+[cityguard.m line 126]
+  118: 	} else {
+  119: 		if (isMurderer(target)) {
+  120: 			bark(this, "You're a murderer, and must die!");
+  121: 			Q4K6(this, target);
+  122: 			return(0x01);
+  123: 		}
+  124: 		if (isCriminal(target)) {
+  125: 			if (random(0x00, 0x0A) == 0x05) {
+→ 126: 				Q4K7(this, target);
+  127: 			}
+  128: 		}
+  129: 	}
+  130: 	return(0x01);
+  131: }
+  132: 
+  133: trigger leaverange(0x07) {
+  134: 	if (hasObjVar(target, "cityguardJustWarnedMe")) {
+
+
+--- CALL SITES: Q4K6 (3 shown) ---
+[cityguard.m line 73]
+   65: 	Q5H4 = getName(target) + "! " + Q5N7;
+   66: 	Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+   67: 	faceHere(this, Q602);
+   68: 	bark(this, Q5H4);
+   69: 	setObjVar(target, "cityguardJustWarnedMe", 0x01);
+   70: 	return();
+   71: }
+   72: 
+→  73: function void Q4K6(obj this, obj target) {
+   74: 	string Q5N7;
+   75: 	list Q5N8;
+   76: 	string Q5H4;
+   77: 	int Q602;
+   78: 	string Q4GZ;
+   79: 	int Q4H0;
+   80: 	if (!getCompileFlag(0x01)) {
+   81: 		Q4H0 = getNotoriety(target);
+
+[cityguard.m line 110]
+  102: 		return(0x01);
+  103: 	}
+  104: 	if (hasObjVar(target, "cityguardJustWarnedMe")) {
+  105: 		return(0x01);
+  106: 	}
+  107: 	if (!getCompileFlag(0x01)) {
+  108: 		if (getNotoriety(target) < (0x00 - 0x64)) {
+  109: 			bark(this, "You're evil, and must die!");
+→ 110: 			Q4K6(this, target);
+  111: 			return(0x01);
+  112: 		}
+  113: 		if (getNotoriety(target) < (0x00 - 0x14)) {
+  114: 			if (random(0x00, 0x0A) == 0x05) {
+  115: 				Q4K7(this, target);
+  116: 			}
+  117: 		}
+  118: 	} else {
+
+[cityguard.m line 121]
+  113: 		if (getNotoriety(target) < (0x00 - 0x14)) {
+  114: 			if (random(0x00, 0x0A) == 0x05) {
+  115: 				Q4K7(this, target);
+  116: 			}
+  117: 		}
+  118: 	} else {
+  119: 		if (isMurderer(target)) {
+  120: 			bark(this, "You're a murderer, and must die!");
+→ 121: 			Q4K6(this, target);
+  122: 			return(0x01);
+  123: 		}
+  124: 		if (isCriminal(target)) {
+  125: 			if (random(0x00, 0x0A) == 0x05) {
+  126: 				Q4K7(this, target);
+  127: 			}
+  128: 		}
+  129: 	}
+
+
+=== SCRIPT: comcrystal.m ===
+
+Q-CODES TO NAME:
+  comcrystal.Q42O  [function]
+  comcrystal.Q431  [function]
+  comcrystal.Q42M  [function]
+
+--- FULL SOURCE: comcrystal.m ---
+member int charges;
+
+member list Q535;
+
+member int Q454;
+
+member int Q55T;
+
+function int Q42O() {
+	return(numInList(Q535));
+}
+
+function int Q431() {
+	if (charges != 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q42M() {
+	return(charges);
+}
+
+function void Q41H(obj Q4XN) {
+	int value = 0x00;
+	if (hasObjVar(Q4XN, "mybasevalue")) {
+		value = getObjVar(Q4XN, "mybasevalue");
+	}
+	int Q4AX = Q42M();
+	int Q5BE = 0x00;
+	if (Q4AX < 0x00) {
+		Q5BE = 0x03E7;
+	} else {
+		Q5BE = 0x01 * Q4AX / 0x0A;
+	}
+	Q5BE = Q5BE + 0x05;
+	if (Q5BE != value) {
+		setObjVar(Q4XN, "mybasevalue", Q5BE);
+	}
+	return();
+}
+
+function void Q43X(int newcharges) {
+	charges = newcharges;
+	Q41H(this);
+	return();
+}
+
+function void Q43Z(int newcharges) {
+	Q43X(newcharges);
+	return();
+}
+
+function int Q580(int Q463) {
+	charges = charges + Q463;
+	Q41H(this);
+	return(charges);
+}
+
+function int Q4YY(obj Q4XN) {
+	int Q5NC = hasObjVar(Q4XN, "isComCrystal");
+	return(Q5NC);
+}
+
+function void Q5RA(obj it, int status) {
+	int newType = 0x1ECD;
+	if (status) {
+		newType = 0x1ED0;
+	}
+	if (getObjType(it) != newType) {
+		setType(it, newType);
+	}
+	return();
+}
+
+function void Q5R8(obj it, int status) {
+	Q454 = status;
+	Q5RA(it, Q454);
+	return();
+}
+
+function int Q63I(obj user, obj Q4XN) {
+	if (Q454) {
+		Q5R8(Q4XN, 0x00);
+		systemMessage(user, "You turn the crystal off.");
+	} else {
+		Q5R8(Q4XN, 0x01);
+		systemMessage(user, "You turn the crystal on.");
+	}
+	return(Q454);
+}
+
+function int Q656(obj user, obj Q4XN) {
+	if (isInList(Q535, Q4XN)) {
+		systemMessage(user, "This crystal is already linked with that crystal.");
+		return(0x00);
+	}
+	appendToList(Q535, Q4XN);
+	systemMessage(user, "That crystal has been linked to this crystal.");
+	return(0x01);
+}
+
+function int Q4BE(obj Q4XN, obj user) {
+	if (!Q431()) {
+		systemMessage(user, "This crystal is out of charges.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q5QW(obj sender, obj speaker, string arg) {
+	if (!Q431()) {
+		return(0x00);
+	}
+	list Q5QZ;
+	appendToList(Q5QZ, speaker);
+	string Q5R1 = getName(speaker);
+	appendToList(Q5QZ, Q5R1);
+	int Q5UG = getDefaultTextHue(speaker);
+	appendToList(Q5QZ, Q5UG);
+	appendToList(Q5QZ, arg);
+	int num = numInList(Q535);
+	int Q4EJ;
+	for (Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		obj Q5R3 = Q535[Q4EJ];
+		multimessage(Q5R3, "comspeech", Q5QZ);
+		if (Q580((0x00 - 0x01)) == 0x00) {
+			Q63I(speaker, sender);
+			break;
+		}
+	}
+	return(Q4EJ);
+}
+
+function void Q4CR() {
+	if (hasObjVar(this, "newcharges")) {
+		int newcharges = getObjVar(this, "newcharges");
+		removeObjVar(this, "newcharges");
+		Q43X(newcharges);
+	}
+	return();
+}
+
+function string Q4S3() {
+	string name;
+	if (Q454) {
+		concat(name, "an active ");
+	} else {
+		concat(name, "an inactive ");
+	}
+	concat(name, "crystal of communication");
+	concat(name, " with ");
+	int Q4AX = Q42M();
+	if (Q4AX < 0x00) {
+		concat(name, "infinite");
+	} else {
+		name = name + Q4AX;
+	}
+	concat(name, " charges");
+	int Q5EU = Q42O();
+	if (Q5EU > 0x00) {
+		concat(name, " and ");
+		name = name + Q5EU;
+		concat(name, " links");
+	}
+	return(name);
+}
+
+function void Q5RE() {
+	string name = Q4S3();
+	setObjVar(this, "lookAtText", name);
+	return();
+}
+
+function int Q4SO(obj it) {
+	int Q65M = getObjType(it);
+	int power = 0x00 - 0x01;
+	switch(Q65M) {
+	case 0x0F25
+	case 0x0F15
+	case 0x0F23
+	case 0x0F24
+	case 0x0F2C
+		power = 0x01F4;
+		break;
+	case 0x0F0A
+	case 0x0F14
+	case 0x0F1A
+	case 0x0F1C
+	case 0x0F1D
+	case 0x0F2A
+	case 0x0F2B
+	case 0x0F18
+	case 0x0F1E
+	case 0x0F20
+	case 0x0F2D
+		power = 0x02EE;
+		break;
+	case 0x0F10
+	case 0x0F2F
+	case 0x0F11
+	case 0x0F12
+	case 0x0F19
+	case 0x0F1F
+	case 0x0F16
+	case 0x0F17
+	case 0x0F22
+	case 0x0F2E
+		power = 0x03E8;
+		break;
+	case 0x0F0F
+	case 0x0F1B
+	case 0x0F21
+		power = 0x04E2;
+		break;
+	case 0x0F26
+	case 0x0F27
+	case 0x0F28
+	case 0x0F29
+	case 0x0F30
+		power = 0x07D0;
+		break;
+	}
+	return(power);
+}
+
+function void Q442(obj it) {
+	destroyOne(it);
+	return();
+}
+
+function int Q4CL(obj it, obj user) {
+	obj Q4E2 = getTopmostContainer(it);
+	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+		return(0x00);
+	}
+	int power;
+	power = Q4SO(it);
+	if (power <= 0x00) {
+		return(0x00);
+	}
+	if (Q42M() < 0x00) {
+		systemMessage(user, "This crystal can not be recharged.");
+		return(0x00);
+	}
+	if (Q42M() >= Q55T) {
+		systemMessage(user, "This crystal is already fully charged.");
+		return(0x00);
+	}
+	int num = charges + power;
+	if (num >= Q55T) {
+		num = Q55T;
+		systemMessage(user, "You completely recharge the crystal.");
+	} else {
+		systemMessage(user, "You recharge the crystal.");
+	}
+	Q43X(num);
+	Q442(it);
+	Q5RE();
+	return(0x01);
+}
+
+trigger creation {
+	Q55T = 0x07D0;
+	Q43Z(0x01F4);
+	setObjVar(this, "isComCrystal", 0x01);
+	Q5R8(this, 0x00);
+	Q4CR();
+	Q5RE();
+	attachScript(this, "speechrelay");
+	return(0x01);
+}
+
+trigger lookedat {
+	Q5RE();
+	string name = Q4S3();
+	barkTo(this, looker, name);
+	return(0x00);
+}
+
+trigger use {
+	targetobj(user, this);
+	return(0x01);
+}
+
+trigger targetobj {
+	if (!isValid(usedon)) {
+		return(0x00);
+	}
+	if (Q4CL(usedon, user)) {
+		return(0x00);
+	}
+	if (!Q4BE(this, user)) {
+		return(0x00);
+	}
+	if (usedon == this) {
+		Q63I(user, this);
+	} else {
+		if (Q4YY(usedon)) {
+			Q656(user, usedon);
+		} else {
+			systemMessage(user, "You can not use this crystal on that.");
+		}
+	}
+	return(0x01);
+}
+
+trigger message("speechrelayed") {
+	Q4CR();
+	if (Q454) {
+		int Q527 = Q5QW(this, args[0x00], args[0x01]);
+		Q5RE();
+	}
+	return(0x00);
+}
+
+trigger message("comspeech") {
+	string Q5R1 = args[0x01];
+	int Q5R0 = args[0x02];
+	string Q5R5 = args[0x03];
+	string Q5CR;
+	obj Q4E2 = getTopmostContainer(this);
+	if ((Q4E2 != NULL())) {
+		if (isPlayer(Q4E2)) {
+			concat(Q5CR, "Crystal: ");
+		}
+	}
+	concat(Q5CR, Q5R1);
+	concat(Q5CR, " says ");
+	concat(Q5CR, Q5R5);
+	int Q5NC = 0x01;
+	if (Q4E2 == NULL()) {
+		Q5NC = superBark(this, Q5CR, Q5R0, 0x03, 0x07);
+	} else {
+		if (isPlayer(Q4E2)) {
+			Q5NC = textMessage(Q4E2, Q5CR, Q5R0, 0x03, 0x06);
+		} else {
+			Q5NC = superBark(Q4E2, Q5CR, Q5R0, 0x03, 0x07);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q42O (2 shown) ---
+[comcrystal.m line 9]
+    1: member int charges;
+    2: 
+    3: member list Q535;
+    4: 
+    5: member int Q454;
+    6: 
+    7: member int Q55T;
+    8: 
+→   9: function int Q42O() {
+   10: 	return(numInList(Q535));
+   11: }
+   12: 
+   13: function int Q431() {
+   14: 	if (charges != 0x00) {
+   15: 		return(0x01);
+   16: 	}
+   17: 	return(0x00);
+
+[comcrystal.m line 160]
+  152: 	concat(name, " with ");
+  153: 	int Q4AX = Q42M();
+  154: 	if (Q4AX < 0x00) {
+  155: 		concat(name, "infinite");
+  156: 	} else {
+  157: 		name = name + Q4AX;
+  158: 	}
+  159: 	concat(name, " charges");
+→ 160: 	int Q5EU = Q42O();
+  161: 	if (Q5EU > 0x00) {
+  162: 		concat(name, " and ");
+  163: 		name = name + Q5EU;
+  164: 		concat(name, " links");
+  165: 	}
+  166: 	return(name);
+  167: }
+  168: 
+
+
+--- CALL SITES: Q431 (3 shown) ---
+[comcrystal.m line 13]
+    5: member int Q454;
+    6: 
+    7: member int Q55T;
+    8: 
+    9: function int Q42O() {
+   10: 	return(numInList(Q535));
+   11: }
+   12: 
+→  13: function int Q431() {
+   14: 	if (charges != 0x00) {
+   15: 		return(0x01);
+   16: 	}
+   17: 	return(0x00);
+   18: }
+   19: 
+   20: function int Q42M() {
+   21: 	return(charges);
+
+[comcrystal.m line 104]
+   96: 		return(0x00);
+   97: 	}
+   98: 	appendToList(Q535, Q4XN);
+   99: 	systemMessage(user, "That crystal has been linked to this crystal.");
+  100: 	return(0x01);
+  101: }
+  102: 
+  103: function int Q4BE(obj Q4XN, obj user) {
+→ 104: 	if (!Q431()) {
+  105: 		systemMessage(user, "This crystal is out of charges.");
+  106: 		return(0x00);
+  107: 	}
+  108: 	return(0x01);
+  109: }
+  110: 
+  111: function int Q5QW(obj sender, obj speaker, string arg) {
+  112: 	if (!Q431()) {
+
+[comcrystal.m line 112]
+  104: 	if (!Q431()) {
+  105: 		systemMessage(user, "This crystal is out of charges.");
+  106: 		return(0x00);
+  107: 	}
+  108: 	return(0x01);
+  109: }
+  110: 
+  111: function int Q5QW(obj sender, obj speaker, string arg) {
+→ 112: 	if (!Q431()) {
+  113: 		return(0x00);
+  114: 	}
+  115: 	list Q5QZ;
+  116: 	appendToList(Q5QZ, speaker);
+  117: 	string Q5R1 = getName(speaker);
+  118: 	appendToList(Q5QZ, Q5R1);
+  119: 	int Q5UG = getDefaultTextHue(speaker);
+  120: 	appendToList(Q5QZ, Q5UG);
+
+
+--- CALL SITES: Q42M (5 shown) ---
+[comcrystal.m line 20]
+   12: 
+   13: function int Q431() {
+   14: 	if (charges != 0x00) {
+   15: 		return(0x01);
+   16: 	}
+   17: 	return(0x00);
+   18: }
+   19: 
+→  20: function int Q42M() {
+   21: 	return(charges);
+   22: }
+   23: 
+   24: function void Q41H(obj Q4XN) {
+   25: 	int value = 0x00;
+   26: 	if (hasObjVar(Q4XN, "mybasevalue")) {
+   27: 		value = getObjVar(Q4XN, "mybasevalue");
+   28: 	}
+
+[comcrystal.m line 29]
+   21: 	return(charges);
+   22: }
+   23: 
+   24: function void Q41H(obj Q4XN) {
+   25: 	int value = 0x00;
+   26: 	if (hasObjVar(Q4XN, "mybasevalue")) {
+   27: 		value = getObjVar(Q4XN, "mybasevalue");
+   28: 	}
+→  29: 	int Q4AX = Q42M();
+   30: 	int Q5BE = 0x00;
+   31: 	if (Q4AX < 0x00) {
+   32: 		Q5BE = 0x03E7;
+   33: 	} else {
+   34: 		Q5BE = 0x01 * Q4AX / 0x0A;
+   35: 	}
+   36: 	Q5BE = Q5BE + 0x05;
+   37: 	if (Q5BE != value) {
+
+[comcrystal.m line 153]
+  145: 	string name;
+  146: 	if (Q454) {
+  147: 		concat(name, "an active ");
+  148: 	} else {
+  149: 		concat(name, "an inactive ");
+  150: 	}
+  151: 	concat(name, "crystal of communication");
+  152: 	concat(name, " with ");
+→ 153: 	int Q4AX = Q42M();
+  154: 	if (Q4AX < 0x00) {
+  155: 		concat(name, "infinite");
+  156: 	} else {
+  157: 		name = name + Q4AX;
+  158: 	}
+  159: 	concat(name, " charges");
+  160: 	int Q5EU = Q42O();
+  161: 	if (Q5EU > 0x00) {
+
+[comcrystal.m line 242]
+  234: 	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+  235: 		return(0x00);
+  236: 	}
+  237: 	int power;
+  238: 	power = Q4SO(it);
+  239: 	if (power <= 0x00) {
+  240: 		return(0x00);
+  241: 	}
+→ 242: 	if (Q42M() < 0x00) {
+  243: 		systemMessage(user, "This crystal can not be recharged.");
+  244: 		return(0x00);
+  245: 	}
+  246: 	if (Q42M() >= Q55T) {
+  247: 		systemMessage(user, "This crystal is already fully charged.");
+  248: 		return(0x00);
+  249: 	}
+  250: 	int num = charges + power;
+
+[comcrystal.m line 246]
+  238: 	power = Q4SO(it);
+  239: 	if (power <= 0x00) {
+  240: 		return(0x00);
+  241: 	}
+  242: 	if (Q42M() < 0x00) {
+  243: 		systemMessage(user, "This crystal can not be recharged.");
+  244: 		return(0x00);
+  245: 	}
+→ 246: 	if (Q42M() >= Q55T) {
+  247: 		systemMessage(user, "This crystal is already fully charged.");
+  248: 		return(0x00);
+  249: 	}
+  250: 	int num = charges + power;
+  251: 	if (num >= Q55T) {
+  252: 		num = Q55T;
+  253: 		systemMessage(user, "You completely recharge the crystal.");
+  254: 	} else {
+

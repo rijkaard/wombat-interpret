@@ -1,0 +1,22 @@
+{
+  "spelskil.Q4SS": "get_stat_dir",
+  "spelskil.Q4SS:Q5VX": "stat",
+  "spelskil.Q43H": "apply_stat_mod",
+  "spelskil.Q43H:Q5VX": "stat",
+  "spelskil.Q43H:Q5NC": "result",
+  "spelskil.Q4T7": "get_stat_change_anim",
+  "spelskil.Q4T7:Q5VX": "stat",
+  "spelskil.Q4T7:Q4ID": "is_buff",
+  "spelskil.Q433": "has_reflection",
+  "spelskil.Q660": "cure_poison",
+  "spelskil.Q41C": "notify_spell_hit",
+  "spelskil.Q41C:Q5U8": "caster",
+  "spelskil.Q41C:Q5NM": "reflected",
+  "spelskil.Q49V": "check_target_in_range",
+  "spelskil.Q49V:Q5KD": "caster",
+  "spelskil.Q49V:Q5KC": "target",
+  "spelskil.Q49V:Q5NM": "reflected",
+  "spelskil.Q50O": "is_spellbook",
+  "spelskil.Q50O:Q4XN": "item",
+  "spelskil.Q50O:Q65M": "type"
+}

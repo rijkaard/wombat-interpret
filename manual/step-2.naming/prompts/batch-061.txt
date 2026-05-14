@@ -1,0 +1,1656 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+clearList(list)
+split(list, str)
+concat(str, str)
+targetobj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+obj NULL()
+enableBehaviors(obj)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setType(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+faceHere(obj, int)
+int isContainer(obj)
+int isRealContainer(obj)
+int isDead(obj)
+int isFreelyViewable(obj, obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+int getObjType(obj)
+int getValue(obj)
+int makeValueless(obj)
+int getWeight(obj)
+loc getLocation(obj)
+int getCanCarry(obj)
+setCurHP(obj, int)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+doDamageType(obj, obj, int, int)
+loseHP(obj, int)
+int getIntelligence(obj)
+int getSkillLevel(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+int getQuantity(obj)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+walkTo(obj, loc, int)
+int isValid(obj)
+loc getCreationLoc(obj)
+debugMessage(str)
+obj containsObjType(obj, int)
+int isMurderer(obj)
+int getMurderCount(obj)
+int openContainer(obj, obj)
+transferGeneric(obj, obj, int)
+obj createNoResObjectIn(int, obj)
+int isEditing(obj)
+int isCounselor(obj)
+int isGameMaster(obj)
+int canHold(obj, obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+
+=== SCRIPT: vendor.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  vendor.Q4RQ  [function]
+  vendor.Q4RQ:Q4FL  [local/param]
+  vendor.Q4DB  [function]
+
+--- FULL SOURCE: vendor.m ---
+forward void Q4LE();
+
+inherits globals;
+
+function void Q4LE() {
+	list args;
+	message(getBackpack(this), "checkStatus", args);
+	return();
+}
+
+function obj Q4SD() {
+	return(getObjVar(this, "owner"));
+}
+
+function void Q4CG(obj owner) {
+	if (isMurderer(owner)) {
+		int ownerMurderCount = 0x00;
+		if (hasObjVar(this, "ownerMurderCount")) {
+			ownerMurderCount = getObjVar(this, "ownerMurderCount");
+		}
+		int murderCount = getMurderCount(owner);
+		if (murderCount > ownerMurderCount) {
+			setObjVar(this, "ownerMurderCount", murderCount);
+		}
+	}
+	return();
+}
+
+trigger message("armageddon") {
+	int Q52T = args[0x00];
+	if (Q52T >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	callback(this, 0x7080, 0x90);
+	makeInvulnerable(this);
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "goldOwnerList")) {
+		list Q5Z4;
+		setObjVar(this, "goldOwnerList", Q5Z4);
+		setObjVar(this, "goldQuantityList", Q5Z4);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	attachScript(getBackpack(this), "vended");
+	if (hasObjVar(this, "owner")) {
+		bark(this, "Greetings " + getName(Q4SD()) + ", I am " + getName(this) + " and will be working for you.");
+		Q4CG(Q4SD());
+	}
+	Q4LE();
+	return(0x00);
+}
+
+trigger use {
+	if (isDead(user)) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "owner")) {
+		setObjVar(this, "owner", user);
+		bark(this, "I am now working for " + getName(user) + ".");
+		Q4CG(user);
+	}
+	barkTo(this, user, "Take a look at my goods.");
+	int Q4Q1 = openContainer(user, getBackpack(this));
+	return(0x00);
+}
+
+trigger give {
+	if (giver != Q4SD()) {
+		barkTo(this, giver, "I can only accept items from the shop owner.");
+		return(0x00);
+	}
+	Q4CG(giver);
+	if (getObjType(givenobj) == 0x0EED) {
+		int quantity = getQuantity(givenobj);
+		deleteObject(givenobj);
+		int myAccount = quantity + getObjVar(this, "myAccount");
+		setObjVar(this, "myAccount", myAccount);
+		barkTo(this, giver, "I'll take that to fund my services.");
+		return(0x01);
+	}
+	if (!canHold(this, givenobj)) {
+		barkTo(this, giver, "I can't carry anymore.");
+		return(0x00);
+	}
+	setObjVar(givenobj, "vendedOwner", giver);
+	attachScript(givenobj, "vended");
+	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
+	return(0x01);
+}
+
+function void Q5VS(obj speaker) {
+	if (speaker == Q4SD()) {
+		Q4CG(speaker);
+		barkTo(this, speaker, "You own this shop, just take what you want.");
+		return();
+	}
+	systemMessage(speaker, "Select the item you wish to buy. ");
+	targetobj(speaker, this);
+	return();
+}
+
+function obj Q64F(obj user, obj owner, int Q63R) {
+	list goldOwnerList;
+	list goldQuantityList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	getObjListVar(goldQuantityList, this, "goldQuantityList");
+	obj Q5BT = NULL();
+	for (int i = 0x00; 0x01; i++) {
+		if (i >= numInList(goldOwnerList)) {
+			return(Q5BT);
+		}
+		obj Q4FL = goldOwnerList[i];
+		if (owner == Q4FL) {
+			int Q5EB = goldQuantityList[i];
+			if (Q5EB > Q63R) {
+				setItem(goldQuantityList, Q5EB - Q63R, i);
+				Q5EB = Q63R;
+			} else {
+				removeItem(goldOwnerList, i);
+				removeItem(goldQuantityList, i);
+			}
+			obj gold = containsObjType(this, 0x0EED);
+			if (gold != NULL()) {
+				int Q63T = getQuantity(gold);
+				if (Q5EB > Q63T) {
+					debugMessage("Tried to transfer " + Q5EB + " gold from vendor with only " + Q63T + " gold.");
+					Q5EB = Q63T;
+					clearList(goldOwnerList);
+					clearList(goldQuantityList);
+				}
+				Q5BT = createNoResObjectIn(0x0EED, getBackpack(user));
+				transferGeneric(Q5BT, gold, Q5EB);
+				break;
+			}
+		}
+	}
+	setObjVar(this, "goldOwnerList", goldOwnerList);
+	setObjVar(this, "goldQuantityList", goldQuantityList);
+	return(Q5BT);
+}
+
+function void Q4DP(obj user) {
+	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
+	if (Q4TX <= 0x00) {
+		barkTo(this, user, "You are overloaded already.");
+		return();
+	}
+	obj gold = Q64F(user, user, Q4TX);
+	if (gold == NULL()) {
+		barkTo(this, user, "I am holding no gold for you.");
+		return();
+	}
+	int quantity = getQuantity(gold);
+	if (quantity >= Q4TX) {
+		barkTo(this, user, "Here is " + quantity + " gold, all you can carry.");
+	} else {
+		barkTo(this, user, "Here is " + quantity + " gold, all I've collected.");
+	}
+	return();
+}
+
+trigger oortargetobj {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	list args;
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	obj Q63O = getTopmostContainer(usedon);
+	if (Q63O == NULL()) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (Q63O != this) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (usedon == getBackpack(this)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (!hasScript(usedon, "vended")) {
+		barkTo(this, user, "This item is not for sale individually.");
+		return(0x00);
+	}
+	if (!isFreelyViewable(usedon, user)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	args = user;
+	bark(this, getName(user));
+	message(usedon, "purchase", args);
+	return(0x00);
+}
+
+trigger objaccess(0x05) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == Q4SD()) {
+		Q4CG(user);
+		return(0x00);
+	}
+	barkTo(this, user, "If you'd like to purchase an item, just say so.");
+	return(0x01);
+}
+
+trigger objaccess(0x07) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == Q4SD()) {
+		Q4CG(user);
+		return(0x00);
+	}
+	barkTo(this, user, "I can only accept items from the shop owner.");
+	return(0x01);
+}
+
+trigger objaccess(0x08) {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	if (this == usedon) {
+		return(0x01);
+	}
+	if (isRealContainer(usedon)) {
+		int Q4Q1 = openContainer(user, usedon);
+	}
+	return(0x00);
+}
+
+function int Q4TH(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list Q4E4;
+		getContents(Q4E4, item);
+		for (int i = numInList(Q4E4); i > 0x00; i--) {
+			val = val + Q4TH(Q4E4[0x00]);
+			removeItem(Q4E4, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int Q66Y = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		Q66Y = getObjVar(item, "vendedPrice");
+	}
+	if (Q66Y > val) {
+		val = Q66Y;
+	}
+	return(val);
+}
+
+function int Q4SP() {
+	int Q5MH = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+	if (hasObjVar(this, "ownerMurderCount")) {
+		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+	}
+	return(Q5MH);
+}
+
+function int Q4RQ(obj owner) {
+	list goldOwnerList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	int quantity = 0x00;
+	for (int i = 0x00; i < numInList(goldOwnerList); i++) {
+		obj Q4FL = goldOwnerList[i];
+		if (owner == Q4FL) {
+			list goldQuantityList;
+			getObjListVar(goldQuantityList, this, "goldQuantityList");
+			quantity = goldQuantityList[i];
+			break;
+		}
+	}
+	return(quantity);
+}
+
+function void Q5MO(obj user) {
+	if (!isEditing(user)) {
+		if (Q4SD() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	Q4CG(user);
+	int quantity = Q4RQ(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int Q5MH = Q4SP();
+	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+	int Q5DZ = (quantity + myAccount) / Q5MH;
+	int Q4NF = Q5DZ / 0x0C;
+	if (Q5DZ > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	} else {
+		int Q582 = Q5MH - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+function void Q4DB() {
+	bark(this, "I regret nothing!");
+	list args;
+	message(getBackpack(this), "cleanup", args);
+	makeVulnerable(this);
+	setCurHP(this, 0x00);
+	loseHP(this, 0x2710);
+	return();
+}
+
+function int Q5HG() {
+	int Q5SX = Q4SP();
+	int myAccount = getObjVar(this, "myAccount");
+	myAccount = myAccount - Q5SX;
+	if (myAccount < 0x00) {
+		obj gold = Q64F(this, Q4SD(), 0x00 - myAccount);
+		if (gold != NULL()) {
+			myAccount = myAccount + getQuantity(gold);
+			deleteObject(gold);
+		}
+		if (myAccount < 0x00) {
+			Q4DB();
+			return(0x00);
+		}
+	}
+	setObjVar(this, "myAccount", myAccount);
+	return(0x01);
+}
+
+trigger callback(0x90) {
+	callback(this, 0x7080, 0x90);
+	return(Q5HG());
+}
+
+trigger speech("*") {
+	if (!isFreelyViewable(this, speaker)) {
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	int Q5B2 = 0x00;
+	int Q453 = 0x00;
+	for (int i = 0x00; i < numInList(Q69B); i++) {
+		string Q698 = Q69B[i];
+		if (Q698 == "vendor") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesperson") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "saleswoman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "shopkeeper") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hi") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "greetings") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hello") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "yo") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hey") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hail") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == getName(this)) {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "buy") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "purchase") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "browse") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "view") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "look") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "collect") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "gold") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "get") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "status") {
+			Q453 = 0x04;
+			break;
+		}
+		if (Q698 == "info") {
+			Q453 = 0x04;
+			break;
+		}
+	}
+	if (!Q5B2) {
+		return(0x01);
+	}
+	int Q4ID = getDirectionInternal(getLocation(this), getLocation(speaker));
+	faceHere(this, Q4ID);
+	if (Q453 == 0x00) {
+		return(0x01);
+	}
+	switch(Q453) {
+	case 0x01
+		barkTo(this, speaker, "Take a look at my wares.");
+		int Q4Q1 = openContainer(speaker, getBackpack(this));
+		break;
+	case 0x02
+		Q5VS(speaker);
+		break;
+	case 0x03
+		Q4DP(speaker);
+		break;
+	case 0x04
+		Q5MO(speaker);
+		break;
+	}
+	return(0x00);
+}
+
+trigger objectloaded {
+	callback(this, 0x7080, 0x90);
+	callback(this, 0x00, 0x81);
+	return(0x01);
+}
+
+trigger callback(0x81) {
+	if (getCreationLoc(this) != getLocation(this)) {
+		int Q4Q1 = teleport(this, getCreationLoc(this));
+	}
+	Q4LE();
+	return(0x01);
+}
+
+trigger message("housedecay") {
+	Q4DB();
+	return(0x01);
+}
+
+trigger destroyed {
+	if (hasObjVar(this, "multi")) {
+		obj Q5AK = getObjVar(this, "multi");
+		if (isValid(Q5AK)) {
+			list args;
+			appendToList(args, this);
+			message(Q5AK, "vendordelete", args);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4RQ (2 shown) ---
+[vendor.m line 274]
+  266: function int Q4SP() {
+  267: 	int Q5MH = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+  268: 	if (hasObjVar(this, "ownerMurderCount")) {
+  269: 		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+  270: 	}
+  271: 	return(Q5MH);
+  272: }
+  273: 
+→ 274: function int Q4RQ(obj owner) {
+  275: 	list goldOwnerList;
+  276: 	getObjListVar(goldOwnerList, this, "goldOwnerList");
+  277: 	int quantity = 0x00;
+  278: 	for (int i = 0x00; i < numInList(goldOwnerList); i++) {
+  279: 		obj Q4FL = goldOwnerList[i];
+  280: 		if (owner == Q4FL) {
+  281: 			list goldQuantityList;
+  282: 			getObjListVar(goldQuantityList, this, "goldQuantityList");
+
+[vendor.m line 298]
+  290: function void Q5MO(obj user) {
+  291: 	if (!isEditing(user)) {
+  292: 		if (Q4SD() != user) {
+  293: 			barkTo(this, user, "Why would you care?  You don't run this shop.");
+  294: 			return();
+  295: 		}
+  296: 	}
+  297: 	Q4CG(user);
+→ 298: 	int quantity = Q4RQ(user);
+  299: 	int myAccount = getObjVar(this, "myAccount");
+  300: 	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+  301: 	int Q5MH = Q4SP();
+  302: 	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+  303: 	int Q5DZ = (quantity + myAccount) / Q5MH;
+  304: 	int Q4NF = Q5DZ / 0x0C;
+  305: 	if (Q5DZ > 0x00) {
+  306: 		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+
+
+--- CALL SITES: Q4DB (5 shown) ---
+[inscribe.m line 33]
+   25: member list Q5RM;
+   26: 
+   27: member list Q4NI;
+   28: 
+   29: member int finished;
+   30: 
+   31: forward void Q4YH(int Q5UT);
+   32: 
+→  33: forward void Q4DB();
+   34: 
+   35: function int Q65B(obj user, obj usedon) {
+   36: 	if (isAtHome(usedon)) {
+   37: 		systemMessage(user, "That scroll belongs to someone else.");
+   38: 		if (hasObjVar(usedon, "inUse")) {
+   39: 			removeObjVar(usedon, "inUse");
+   40: 		}
+   41: 		return(0x00);
+
+[inscribe.m line 258]
+  250: trigger message("canUseSkill") {
+  251: 	return(0x00);
+  252: }
+  253: 
+  254: trigger callback(0x4D) {
+  255: 	if (!finished) {
+  256: 		systemMessage(this, "You have waited too long to make your inscribe selection, your inscription attempt has timed out.")}
+  257: 	detachScript(this, "inscribe");
+→ 258: 	Q4DB();
+  259: 	return(0x00);
+  260: }
+  261: 
+  262: function void Q5M3(obj it, int Q4MY) {
+  263: 	int Q4H9 = 0x3C;
+  264: 	if (Q4MY) {
+  265: 		Q4H9 = 0x0A;
+  266: 		finished = 0x01;
+
+[inscribe.m line 326]
+  318: 		return(0x00);
+  319: 		break;
+  320: 	}
+  321: 	return(0x01);
+  322: }
+  323: 
+  324: trigger targetobj {
+  325: 	if (!Q61L(user, usedon)) {
+→ 326: 		Q4DB();
+  327: 		Q5M3(this, 0x01);
+  328: 	} else {
+  329: 		Q5M3(this, 0x00);
+  330: 	}
+  331: 	return(0x00);
+  332: }
+  333: 
+  334: function int Q4D7(obj user, int listindex, int objtype) {
+
+[inscribe.m line 375]
+  367: 	if (hasObjVar(Q56M, "inUse")) {
+  368: 		removeObjVar(Q56M, "inUse");
+  369: 	}
+  370: 	return(0x01);
+  371: }
+  372: 
+  373: trigger typeselected(0x1C) {
+  374: 	if (!Q4D7(user, listindex, objtype)) {
+→ 375: 		Q4DB();
+  376: 		Q5M3(this, 0x01);
+  377: 	} else {
+  378: 		Q5M3(this, 0x00);
+  379: 	}
+  380: 	return(0x00);
+  381: }
+  382: 
+  383: function void Q5UV(int listindex, int objtype) {
+
+[inscribe.m line 387]
+  379: 	}
+  380: 	return(0x00);
+  381: }
+  382: 
+  383: function void Q5UV(int listindex, int objtype) {
+  384: 	if (listindex != 0x00) {
+  385: 		Q4YH(objtype - 0x2080);
+  386: 	}
+→ 387: 	Q4DB();
+  388: 	Q5M3(this, 0x01);
+  389: 	return();
+  390: }
+  391: 
+  392: trigger typeselected(0x1D) {
+  393: 	Q5UV(listindex, objtype);
+  394: 	return(0x00);
+  395: }
+
+
+=== SCRIPT: virtueshield.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  virtueshield.Q4HV  [function]
+
+--- FULL SOURCE: virtueshield.m ---
+inherits sndfx;
+
+trigger callback(0x1E) {
+	bark(this, "You are unworthy of wielding me.");
+	loc where = getLocation(this);
+	doLocAnimation(where, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+	sfx(where, 0x01FE, 0x00);
+	deleteObject(this);
+	return(0x01);
+}
+
+function void Q4HV() {
+	shortcallback(this, 0x01, 0x1E);
+	return();
+}
+
+trigger message("destroyVirtueShield") {
+	Q4HV();
+	return(0x01);
+}
+
+trigger creation {
+	int Q4Q1 = makeValueless(this);
+	return(0x01);
+}
+
+trigger objectloaded {
+	int Q4Q1 = makeValueless(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4HV (4 shown) ---
+[chaosshield.m line 16]
+    8: 		if (hasScript(equippedon, "chaosguild")) {
+    9: 			return(0x01);
+   10: 		}
+   11: 	} else {
+   12: 		if (Q4SN(equippedon) >= 0x05) {
+   13: 			return(0x01);
+   14: 		}
+   15: 	}
+→  16: 	Q4HV();
+   17: 	return(0x00);
+   18: }
+   19: 
+
+[ordershield.m line 16]
+    8: 		if (hasScript(equippedon, "orderguild")) {
+    9: 			return(0x01);
+   10: 		}
+   11: 	} else {
+   12: 		if (Q4SN(equippedon) >= 0x05) {
+   13: 			return(0x01);
+   14: 		}
+   15: 	}
+→  16: 	Q4HV();
+   17: 	return(0x00);
+   18: }
+   19: 
+
+[virtueshield.m line 12]
+    4: 	bark(this, "You are unworthy of wielding me.");
+    5: 	loc where = getLocation(this);
+    6: 	doLocAnimation(where, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+    7: 	sfx(where, 0x01FE, 0x00);
+    8: 	deleteObject(this);
+    9: 	return(0x01);
+   10: }
+   11: 
+→  12: function void Q4HV() {
+   13: 	shortcallback(this, 0x01, 0x1E);
+   14: 	return();
+   15: }
+   16: 
+   17: trigger message("destroyVirtueShield") {
+   18: 	Q4HV();
+   19: 	return(0x01);
+   20: }
+
+[virtueshield.m line 18]
+   10: }
+   11: 
+   12: function void Q4HV() {
+   13: 	shortcallback(this, 0x01, 0x1E);
+   14: 	return();
+   15: }
+   16: 
+   17: trigger message("destroyVirtueShield") {
+→  18: 	Q4HV();
+   19: 	return(0x01);
+   20: }
+   21: 
+   22: trigger creation {
+   23: 	int Q4Q1 = makeValueless(this);
+   24: 	return(0x01);
+   25: }
+   26: 
+
+
+=== SCRIPT: vortexai.m ===
+Inherits: nrgyvrtxbase → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  vortexai.Q4DH  [function]
+  vortexai.Q4DH:Q68Q  [local/param]
+  vortexai.Q4DH:Q629  [local/param]
+  vortexai.Q4DH:Q61S  [local/param]
+  vortexai.Q4BQ  [function]
+  vortexai.Q4BQ:Q629  [local/param]
+  vortexai.Q4BQ:Q4XM  [local/param]
+
+--- FULL SOURCE: vortexai.m ---
+inherits nrgyvrtxbase;
+
+member list Q67L;
+
+member list Q67K;
+
+member list Q5CD;
+
+member list Q5CC;
+
+member obj Q67S;
+
+member int Q4G9;
+
+member obj trackee;
+
+forward void Q5YK();
+
+forward void Q4TV(obj victim);
+
+forward void Q4GJ(obj victim, int damage);
+
+forward void Q5GP();
+
+forward void Q4DH(int Q68Q);
+
+forward void Q4BQ();
+
+trigger creation {
+	if (random(0x00, 0x01F4) == 0x2A) {
+		setType(this, 0xDC);
+	}
+	Q67S = this;
+	loc Q4VS = getLocation(Q67S);
+	setMaxFatigue(Q67S, 0x03E7);
+	setCurFatigue(Q67S, 0x03E7);
+	enableBehaviors(Q67S);
+	getMobsInRange(Q67L, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+		setItem(Q67K, 0x01, Q5GY);
+	}
+	Q4BQ();
+	int Q68Q = 0x00;
+	Q4DH(Q68Q);
+	if (0x00 < numInList(Q67L)) {
+		callback(Q67S, 0x05, 0x2F);
+		Q5YK();
+	} else {
+		callback(Q67S, 0x05, 0x2F);
+		shortcallback(Q67S, 0x01, 0x35);
+	}
+	return(0x00);
+}
+
+function void Q4DH(int Q68Q) {
+	if (Q68Q == 0x00) {
+		if (0x00 < numInList(Q67L)) {
+			for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+				int Q61S = getObjType(Q67L[Q629]);
+				if (Q61S == 0x0335) {
+					removeItem(Q67L, Q629);
+					removeItem(Q67K, Q629);
+				}
+			}
+		}
+	} else {
+		if (0x00 < numInList(Q5CD)) {
+			for (Q629 = 0x00; Q629 < numInList(Q5CD); Q629++) {
+				Q61S = getObjType(Q5CD[Q629]);
+				if (Q61S == 0x0335) {
+					removeItem(Q5CD, Q629);
+					removeItem(Q5CC, Q629);
+				}
+			}
+		}
+	}
+	return();
+}
+
+function void Q5YK() {
+	loc Q4VS = getLocation(Q67S);
+	int Q4IK;
+	loc there;
+	Q4BQ();
+	if (0x00 == numInList(Q67L)) {
+		shortcallback(Q67S, 0x01, 0x35);
+	}
+	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+		if (isValid(Q67L[Q629])) {
+			there = getLocation(Q67L[Q629]);
+			Q4IK = getDistanceInTiles(Q4VS, there);
+			if (Q4IK == 0x00) {
+				Q4IK = 0x01;
+			}
+			int intelligence = getIntelligence(Q67L[Q629]);
+			int skill = getSkillLevel(Q67L[Q629], 0x19);
+			int Q5XO = (intelligence + skill) / Q4IK;
+			setItem(Q67K, Q5XO, Q629);
+		} else {
+			removeItem(Q67K, Q629);
+			removeItem(Q67L, Q629);
+		}
+	}
+	obj Q5KH;
+	int Q5KI;
+	int Q5KG;
+	int Q5KF;
+	obj Q5D6;
+	int Q5D7;
+	int Q5D5;
+	int Q5D1 = numInList(Q67K);
+	string Q5BB = Q5D1;
+	for (int Q4CW; Q4CW < numInList(Q67K); Q4CW++) {
+		for (int Q5D4 = 0x00; Q5D4 < Q5D1; Q5D4++) {
+			if (Q4CW < Q5D4) {
+				if ((Q67K[Q4CW]) < (Q67K[Q5D4])) {
+					if (isValid(Q67L[Q4CW])) {
+						Q5KI = Q67K[Q4CW];
+						Q5KH = Q67L[Q4CW];
+						Q5D7 = Q67K[Q5D4];
+						Q5D6 = Q67L[Q5D4];
+						setItem(Q67K, Q5D7, Q4CW);
+						setItem(Q67L, Q5D6, Q4CW);
+						setItem(Q67K, Q5KI, Q5D4);
+						setItem(Q67L, Q5KH, Q5D4);
+					}
+				}
+				if ((Q67K[Q4CW]) == (Q67K[Q5D4])) {
+					if (isValid(Q67L[Q4CW])) {
+						loc Q5JP = getLocation(Q67L[Q4CW]);
+						loc Q5JQ = getLocation(Q67L[Q5D4]);
+						int Q4IM = getDistance(Q4VS, Q5JP);
+						int Q4IN = getDistance(Q4VS, Q5JQ);
+						if (Q4IM > Q4IN) {
+							Q5KI = Q67K[Q4CW];
+							Q5KH = Q67L[Q4CW];
+							Q5D7 = Q67K[Q5D4];
+							Q5D6 = Q67L[Q5D4];
+							setItem(Q67K, Q5D7, Q4CW);
+							setItem(Q67L, Q5D6, Q4CW);
+							setItem(Q67K, Q5KI, Q5D4);
+							setItem(Q67L, Q5KH, Q5D4);
+						}
+					}
+				}
+			}
+		}
+	}
+	Q4G9 = numInList(Q67L);
+	obj Q455 = Q67L[0x00];
+	Q4TV(Q455);
+	return();
+}
+
+function void Q4TV(obj victim) {
+	loc Q4VS = getLocation(Q67S);
+	loc there = getLocation(victim);
+	trackee = victim;
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
+	if (Q5R6 < 0x01) {
+		Q5R6 = 0x01;
+		Q4GJ(victim, 0x1E);
+	} else {
+		walkTo(Q67S, there, 0x0E);
+		shortcallback(Q67S, Q5R6, 0x34);
+	}
+	return();
+}
+
+function void Q4GJ(obj victim, int damage) {
+	loc Q4VS = getLocation(Q67S);
+	sfx(Q4VS, 0x28, 0x00);
+	if (!Q50G(victim)) {
+		return();
+	}
+	doDamageType(Q67S, victim, damage, 0x02);
+	int Q5VZ = 0x00 - 0x0A;
+	int Q4NC = 0xB4;
+	for (int s = 0x00; s < 0x03; s++) {
+		int Q5NC = Q41Q(victim, s, Q5VZ, Q4NC);
+	}
+	return();
+}
+
+function void Q4BQ() {
+	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+		int Q4XM = getObjType(Q67L[Q629]);
+		if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+			removeItem(Q67L, Q629);
+			removeItem(Q67K, Q629);
+		}
+	}
+	return();
+}
+
+trigger callback(0x34) {
+	loc Q4VS = getLocation(Q67S);
+	loc there = getLocation(trackee);
+	int Q5R6 = getDistanceInTiles(Q4VS, there);
+	if (Q5R6 <= 0x01) {
+		Q4GJ(trackee, 0x0C);
+		Q5YK();
+	} else {
+		getMobsInRange(Q5CD, Q4VS, 0x06);
+		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+			setItem(Q5CC, 0x01, Q5GY);
+		}
+		int Q68Q = 0x01;
+		Q4DH(Q68Q);
+		if (0x00 < numInList(Q5CD)) {
+			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+				int Q4XM = getObjType(Q5CD[Q5CI]);
+				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+					removeItem(Q5CD, Q5CI);
+					removeItem(Q5CC, Q5CI);
+					return(0x00);
+				}
+				obj Q5C9 = Q5CD[Q5CI];
+				if (isInList(Q67L, Q5C9)) {
+					removeItem(Q5CD, Q5CI);
+					removeItem(Q5CC, Q5CI);
+				} else {
+					appendToList(Q67L, Q5C9);
+					appendToList(Q67K, 0x01);
+				}
+			}
+		}
+		if (Q4G9 == numInList(Q67L)) {
+			walkTo(Q67S, there, 0x0E);
+			shortcallback(Q67S, Q5R6, 0x34);
+			return(0x00);
+		}
+		if (numInList(Q67L) < 0x01) {
+			shortcallback(Q67S, Q5R6, 0x35);
+			return(0x00);
+		}
+		Q5YK();
+	}
+	return(0x00);
+}
+
+trigger callback(0x35) {
+	loc Q4VS = getLocation(Q67S);
+	getMobsInRange(Q5CD, Q4VS, 0x06);
+	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+		setItem(Q5CC, 0x01, Q5GY);
+	}
+	int Q68Q = 0x01;
+	Q4DH(Q68Q);
+	if (0x00 < numInList(Q5CD)) {
+		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+			int Q4XM = getObjType(Q5CD[Q5CI]);
+			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+				removeItem(Q5CD, Q5CI);
+				removeItem(Q5CC, Q5CI);
+				return(0x00);
+			}
+			obj Q5C9 = Q5CD[Q5CI];
+			if (isInList(Q67L, Q5C9)) {
+				removeItem(Q5CD, Q5CI);
+				removeItem(Q5CC, Q5CI);
+			} else {
+				appendToList(Q67L, Q5C9);
+				appendToList(Q67K, 0x01);
+			}
+		}
+		Q5YK();
+	} else {
+		callback(Q67S, 0x02, 0x35);
+	}
+	return(0x00);
+}
+
+trigger enterrange(0x04) {
+	if (!(isInList(Q67L, target))) {
+		appendToList(Q67L, target);
+		appendToList(Q67K, 0x00);
+	}
+	Q5YK();
+	return(0x01);
+}
+
+trigger enterrange(0x00) {
+	Q4GJ(target, 0x1E);
+	Q5YK();
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	loc Q4VS = getLocation(Q67S);
+	sfx(Q4VS, 0x15, 0x00);
+	shortcallback(Q67S, 0x03, 0x2F);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4DH (5 shown) ---
+[bspiritai.m line 23]
+   15: forward void Q5YK();
+   16: 
+   17: forward void Q4TV(obj victim);
+   18: 
+   19: forward void Q4GJ(obj victim, int damage);
+   20: 
+   21: forward void Q5GP();
+   22: 
+→  23: forward void Q4DH(int Q68Q);
+   24: 
+   25: forward void Q4BQ();
+   26: 
+   27: trigger creation {
+   28: 	loc Q4VS = getLocation(this);
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+
+[bspiritai.m line 39]
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+   34: 	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+   35: 		setItem(Q67K, 0x01, Q5GY);
+   36: 	}
+   37: 	Q4BQ();
+   38: 	int Q68Q = 0x00;
+→  39: 	Q4DH(Q68Q);
+   40: 	if (0x00 < numInList(Q67L)) {
+   41: 		shortcallback(this, 0x03, 0x2F);
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+   46: 	}
+   47: 	return(0x00);
+
+[bspiritai.m line 50]
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+   46: 	}
+   47: 	return(0x00);
+   48: }
+   49: 
+→  50: function void Q4DH(int Q68Q) {
+   51: 	if (Q68Q == 0x00) {
+   52: 		if (0x00 < numInList(Q67L)) {
+   53: 			for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+   54: 				int Q61S = getObjType(Q67L[Q629]);
+   55: 				if (isValid(Q67L[Q629])) {
+   56: 					if (Q61S == 0x0336) {
+   57: 						removeItem(Q67L, Q629);
+   58: 						removeItem(Q67K, Q629);
+
+[bspiritai.m line 214]
+  206: 		Q4GJ(trackee, 0x07);
+  207: 		Q5YK();
+  208: 	} else {
+  209: 		getMobsInRange(Q5CD, Q4VS, 0x06);
+  210: 		for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+  211: 			setItem(Q5CC, 0x01, Q5GY);
+  212: 		}
+  213: 		int Q68Q = 0x01;
+→ 214: 		Q4DH(Q68Q);
+  215: 		if (0x00 < numInList(Q5CD)) {
+  216: 			for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+  217: 				int Q4XM = getObjType(Q5CD[Q5CI]);
+  218: 				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  219: 					removeItem(Q5CD, Q5CI);
+  220: 					removeItem(Q5CC, Q5CI);
+  221: 					return(0x00);
+  222: 				}
+
+[bspiritai.m line 257]
+  249: 
+  250: trigger callback(0x35) {
+  251: 	loc Q4VS = getLocation(this);
+  252: 	getMobsInRange(Q5CD, Q4VS, 0x06);
+  253: 	for (int Q5GY; Q5GY < numInList(Q5CD); Q5GY++) {
+  254: 		setItem(Q5CC, 0x01, Q5GY);
+  255: 	}
+  256: 	int Q68Q = 0x01;
+→ 257: 	Q4DH(Q68Q);
+  258: 	if (0x00 < numInList(Q5CD)) {
+  259: 		for (int Q5CI; Q5CI < numInList(Q5CD); Q5CI++) {
+  260: 			int Q4XM = getObjType(Q5CD[Q5CI]);
+  261: 			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  262: 				removeItem(Q5CD, Q5CI);
+  263: 				removeItem(Q5CC, Q5CI);
+  264: 				return(0x00);
+  265: 			}
+
+
+--- CALL SITES: Q4BQ (5 shown) ---
+[bspiritai.m line 25]
+   17: forward void Q4TV(obj victim);
+   18: 
+   19: forward void Q4GJ(obj victim, int damage);
+   20: 
+   21: forward void Q5GP();
+   22: 
+   23: forward void Q4DH(int Q68Q);
+   24: 
+→  25: forward void Q4BQ();
+   26: 
+   27: trigger creation {
+   28: 	loc Q4VS = getLocation(this);
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+
+[bspiritai.m line 37]
+   29: 	sfx(Q4VS, 0x0212, 0x00);
+   30: 	setMaxFatigue(this, 0x03E7);
+   31: 	setCurFatigue(this, 0x03E7);
+   32: 	enableBehaviors(this);
+   33: 	getMobsInRange(Q67L, Q4VS, 0x06);
+   34: 	for (int Q5GY; Q5GY < numInList(Q67L); Q5GY++) {
+   35: 		setItem(Q67K, 0x01, Q5GY);
+   36: 	}
+→  37: 	Q4BQ();
+   38: 	int Q68Q = 0x00;
+   39: 	Q4DH(Q68Q);
+   40: 	if (0x00 < numInList(Q67L)) {
+   41: 		shortcallback(this, 0x03, 0x2F);
+   42: 		Q5YK();
+   43: 	} else {
+   44: 		shortcallback(this, 0x03, 0x2F);
+   45: 		shortcallback(this, 0x01, 0x35);
+
+[bspiritai.m line 83]
+   75: 	}
+   76: 	return();
+   77: }
+   78: 
+   79: function void Q5YK() {
+   80: 	loc Q4VS = getLocation(this);
+   81: 	int Q4IK;
+   82: 	loc there;
+→  83: 	Q4BQ();
+   84: 	if (0x00 == numInList(Q67L)) {
+   85: 		shortcallback(this, 0x01, 0x35);
+   86: 	}
+   87: 	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+   88: 		if (isValid(Q67L[Q629])) {
+   89: 			there = getLocation(Q67L[Q629]);
+   90: 			Q4IK = getDistanceInTiles(Q4VS, there);
+   91: 			if (Q4IK == 0x00) {
+
+[bspiritai.m line 185]
+  177: 	sfx(getLocation(this), 0x023B, 0x00);
+  178: 	if (Q50G(victim)) {
+  179: 		attachScript(victim, "poisoned");
+  180: 		setObjVar(victim, "poison_strength", 0x02);
+  181: 	}
+  182: 	return();
+  183: }
+  184: 
+→ 185: function void Q4BQ() {
+  186: 	for (int Q629 = 0x00; Q629 < numInList(Q67L); Q629++) {
+  187: 		if (isValid(Q67L[Q629])) {
+  188: 			int Q4XM = getObjType(Q67L[Q629]);
+  189: 			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
+  190: 				removeItem(Q67L, Q629);
+  191: 				removeItem(Q67K, Q629);
+  192: 			}
+  193: 		}
+
+[vortexai.m line 27]
+   19: forward void Q4TV(obj victim);
+   20: 
+   21: forward void Q4GJ(obj victim, int damage);
+   22: 
+   23: forward void Q5GP();
+   24: 
+   25: forward void Q4DH(int Q68Q);
+   26: 
+→  27: forward void Q4BQ();
+   28: 
+   29: trigger creation {
+   30: 	if (random(0x00, 0x01F4) == 0x2A) {
+   31: 		setType(this, 0xDC);
+   32: 	}
+   33: 	Q67S = this;
+   34: 	loc Q4VS = getLocation(Q67S);
+   35: 	setMaxFatigue(Q67S, 0x03E7);
+
+
+=== SCRIPT: warning.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  warning.Q4TK  [function]
+  warning.Q4TK:Q56O  [local/param]
+
+--- FULL SOURCE: warning.m ---
+inherits globals;
+
+function void Q4TK(obj it) {
+	if (!hasObjVar(it, "warn0")) {
+		string Q56O = "unknown warning";
+		setObjVar(it, "warn0", Q56O);
+	}
+	return();
+}
+
+trigger creation {
+	Q4TK(this);
+	return(0x01);
+}
+
+trigger message("warning") {
+	Q4TK(this);
+	return(0x01);
+}
+
+trigger lookedat {
+	if ((!isGameMaster(looker)) && (!isCounselor(looker))) {
+		return(0x01);
+	}
+	int Q67Z = 0x00;
+	int num = 0x00;
+	int Q4MX = 0x01;
+	string Q678;
+	string Q679;
+	string Q56O;
+	string Q681;
+	int Q680 = 0x01;
+	while (num < 0x0A) {
+		Q678 = "warn";
+		Q678 = Q678 + num;
+		if (hasObjVar(this, Q678)) {
+			Q679 = Q678 + "num";
+			if (hasObjVar(this, Q679)) {
+				Q680 = getObjVar(this, Q679);
+			} else {
+				Q680 = 0x01;
+			}
+			Q681 = getObjVar(this, Q678);
+			Q56O = Q680;
+			concat(Q56O, ": ");
+			concat(Q56O, Q681);
+			if (!Q67Z) {
+				Q67Z = 0x01;
+				barkToHued(this, looker, 0x22, "Warnings: ")}
+			barkToHued(this, looker, 0x22, Q56O)}
+		num++;
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4TK (3 shown) ---
+[warning.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function void Q4TK(obj it) {
+    4: 	if (!hasObjVar(it, "warn0")) {
+    5: 		string Q56O = "unknown warning";
+    6: 		setObjVar(it, "warn0", Q56O);
+    7: 	}
+    8: 	return();
+    9: }
+   10: 
+   11: trigger creation {
+
+[warning.m line 12]
+    4: 	if (!hasObjVar(it, "warn0")) {
+    5: 		string Q56O = "unknown warning";
+    6: 		setObjVar(it, "warn0", Q56O);
+    7: 	}
+    8: 	return();
+    9: }
+   10: 
+   11: trigger creation {
+→  12: 	Q4TK(this);
+   13: 	return(0x01);
+   14: }
+   15: 
+   16: trigger message("warning") {
+   17: 	Q4TK(this);
+   18: 	return(0x01);
+   19: }
+   20: 
+
+[warning.m line 17]
+    9: }
+   10: 
+   11: trigger creation {
+   12: 	Q4TK(this);
+   13: 	return(0x01);
+   14: }
+   15: 
+   16: trigger message("warning") {
+→  17: 	Q4TK(this);
+   18: 	return(0x01);
+   19: }
+   20: 
+   21: trigger lookedat {
+   22: 	if ((!isGameMaster(looker)) && (!isCounselor(looker))) {
+   23: 		return(0x01);
+   24: 	}
+   25: 	int Q67Z = 0x00;
+
+
+=== SCRIPT: wearagil.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearagil.Q4HX  [function]
+
+--- FULL SOURCE: wearagil.m ---
+inherits wearstat;
+
+trigger creation {
+	Q4HZ = 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearagil");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+
+
+=== SCRIPT: wearbless.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearbless.Q4HX  [function]
+
+--- FULL SOURCE: wearbless.m ---
+inherits wearstat;
+
+trigger creation {
+	Q5X6 = 0x0A;
+	Q4HZ = 0x0A;
+	Q4YI = 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearbless");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+

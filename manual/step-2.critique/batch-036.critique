@@ -1,0 +1,39 @@
+[
+  {
+    "script": "trap_switch_reset_temp",
+    "commentary": "",
+    "renames": {
+      "trap_switch_reset_temp.Q4TE": { "verdict": "accept" },
+      "trap_switch_reset_temp.Q4TE:Q5F8": { "verdict": "accept" },
+      "trap_switch_reset_temp.Q4TE:Q63F": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "trap_switch_temp",
+    "commentary": "",
+    "renames": {
+      "trap_switch_temp.Q4TE": { "verdict": "accept" },
+      "trap_switch_temp.Q4TE:Q5F8": { "verdict": "accept" },
+      "trap_switch_temp.Q4TE:Q63F": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tutwisp",
+    "commentary": "",
+    "renames": {
+      "tutwisp.Q57Z": { "verdict": "accept" },
+      "tutwisp.Q4HA": { "verdict": "accept" },
+      "tutwisp.Q4EU": { "verdict": "accept" },
+      "tutwisp.Q5JU": { "verdict": "accept" },
+      "tutwisp.Q5JU:Q58D": { "verdict": "accept" },
+      "tutwisp.Q5JU:Q4UO": { "verdict": "suggest", "suggestion": "hero_word", "reason": "It's a gendered noun inserted into prose, not a title; hero_word is more precise." }
+    }
+  },
+  {
+    "script": "userisfishing",
+    "commentary": "",
+    "renames": {
+      "userisfishing.Q5NI": { "verdict": "accept" }
+    }
+  }
+]

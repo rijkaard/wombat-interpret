@@ -1,0 +1,859 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int objtoint(obj)
+concat(str, str)
+targetObj(obj, obj)
+detachScript(obj, str)
+callback(obj, int, int)
+selectType(obj, obj, int, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+removeObjVar(obj, str)
+obj NULL()
+int canExistAt(loc, int, int)
+sfx(loc, int, int)
+int isDead(obj)
+bark(obj, str)
+loc getLocation(obj)
+int getNotoriety(obj)
+setFame(obj, int)
+setKarma(obj, int)
+int getMaxHP(obj)
+int getMaxFatigue(obj)
+int getSkillTotal(obj)
+setCurHP(obj, int)
+setCurFatigue(obj, int)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+setMobFlag(obj, int, int)
+systemMessage(obj, str)
+int getHeight(obj)
+str getName(obj)
+int isValid(obj)
+int isInArea(str, loc, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+setMurderCount(obj, int)
+setResurrectionResources(obj)
+int isEditing(obj)
+int resurrect(obj, int)
+
+=== SCRIPT: repconvert.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  repconvert.Q4DF  [function]
+
+--- FULL SOURCE: repconvert.m ---
+inherits globals;
+
+function void Q4DF() {
+	detachScript(this, "bounty");
+	detachScript(this, "bountyclaim");
+	detachScript(this, "bountymark");
+	removeObjVar(this, "killcount");
+	removeObjVar(this, "bountyKiller");
+	removeObjVar(this, "myLastKiller");
+	removeObjVar(this, "lastCriminal");
+	removeObjVar(this, "killer");
+	return();
+}
+
+trigger online {
+	Q4DF();
+	return(0x01);
+}
+
+trigger creation {
+	setKarma(this, getNotoriety(this) * 0x1770 / 0x7F);
+	int Q5VY = getRealStrength(this) + getRealDexterity(this) + getRealIntelligence(this);
+	setFame(this, (getSkillTotal(this) + (Q5VY * 0x0E)) * 0x0BB8 / 0x2710);
+	int murderCount = 0x00;
+	if (hasObjVar(this, "goodAndNeutralPlayerKills")) {
+		murderCount = getObjVar(this, "goodAndNeutralPlayerKills");
+	}
+	list killcount;
+	if (hasObjVar(this, "killcount")) {
+		getObjListVar(killcount, this, "killcount");
+		murderCount = murderCount + numInList(killcount);
+	}
+	if (murderCount > 0x04) {
+		murderCount = 0x04;
+	}
+	setMurderCount(this, murderCount);
+	setResurrectionResources(this);
+	callback(this, 0x0A, 0x04D2);
+	Q4DF();
+	return(0x00);
+}
+
+trigger callback(0x04D2) {
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4DF (3 shown) ---
+[repconvert.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function void Q4DF() {
+    4: 	detachScript(this, "bounty");
+    5: 	detachScript(this, "bountyclaim");
+    6: 	detachScript(this, "bountymark");
+    7: 	removeObjVar(this, "killcount");
+    8: 	removeObjVar(this, "bountyKiller");
+    9: 	removeObjVar(this, "myLastKiller");
+   10: 	removeObjVar(this, "lastCriminal");
+   11: 	removeObjVar(this, "killer");
+
+[repconvert.m line 16]
+    8: 	removeObjVar(this, "bountyKiller");
+    9: 	removeObjVar(this, "myLastKiller");
+   10: 	removeObjVar(this, "lastCriminal");
+   11: 	removeObjVar(this, "killer");
+   12: 	return();
+   13: }
+   14: 
+   15: trigger online {
+→  16: 	Q4DF();
+   17: 	return(0x01);
+   18: }
+   19: 
+   20: trigger creation {
+   21: 	setKarma(this, getNotoriety(this) * 0x1770 / 0x7F);
+   22: 	int Q5VY = getRealStrength(this) + getRealDexterity(this) + getRealIntelligence(this);
+   23: 	setFame(this, (getSkillTotal(this) + (Q5VY * 0x0E)) * 0x0BB8 / 0x2710);
+   24: 	int murderCount = 0x00;
+
+[repconvert.m line 39]
+   31: 		murderCount = murderCount + numInList(killcount);
+   32: 	}
+   33: 	if (murderCount > 0x04) {
+   34: 		murderCount = 0x04;
+   35: 	}
+   36: 	setMurderCount(this, murderCount);
+   37: 	setResurrectionResources(this);
+   38: 	callback(this, 0x0A, 0x04D2);
+→  39: 	Q4DF();
+   40: 	return(0x00);
+   41: }
+   42: 
+   43: trigger callback(0x04D2) {
+   44: 	return(0x00);
+   45: }
+   46: 
+
+
+=== SCRIPT: repinfo.m ===
+
+Q-CODES TO NAME:
+  repinfo.Q5KN  [function]
+  repinfo.Q5KN:Q539  [local/param]
+  repinfo.Q5KN:Q58D  [local/param]
+  repinfo.Q5KN:Q5FC  [local/param]
+  repinfo.Q5KN:Q4G3  [local/param]
+  repinfo.Q5KL  [function]
+  repinfo.Q5KL:Q676  [local/param]
+  repinfo.Q5KL:Q58D  [local/param]
+  repinfo.Q5KM  [function]
+  repinfo.Q5KM:Q676  [local/param]
+  repinfo.Q5KM:Q58D  [local/param]
+  repinfo.Q5KM:Q4G3  [local/param]
+
+--- FULL SOURCE: repinfo.m ---
+trigger use {
+	if (!hasObjVar(this, "usableByPublic")) {
+		if (!isEditing(user)) {
+			return(0x01);
+		}
+	}
+	systemMessage(user, "Who would you like the status of?");
+	targetObj(user, this);
+	return(0x00);
+}
+
+function void Q5KN(obj user, obj target, string Q539) {
+	if (!hasObjVar(target, Q539)) {
+		return();
+	}
+	string Q58D = Q539 + ": ";
+	list Q5FC;
+	getObjListVar(Q5FC, target, Q539);
+	for (int i = 0x00; i < numInList(Q5FC); i++) {
+		obj Q4G3 = Q5FC[i];
+		if (!isValid(Q5FC[i])) {
+			concat(Q58D, "(" + objtoint(Q4G3) + "), ");
+		} else {
+			concat(Q58D, getName(Q4G3) + ", ");
+		}
+	}
+	systemMessage(user, Q58D);
+	return();
+}
+
+function void Q5KL(obj user, obj target, string Q676) {
+	if (!hasObjVar(target, Q676)) {
+		return();
+	}
+	string Q58D = Q676 + ": ";
+	int val = getObjVar(target, Q676);
+	systemMessage(user, Q58D + val);
+	return();
+}
+
+function void Q5KM(obj user, obj target, string Q676) {
+	if (!hasObjVar(target, Q676)) {
+		return();
+	}
+	string Q58D = Q676 + ": ";
+	obj Q4G3 = getObjVar(target, Q676);
+	if (!isValid(Q4G3)) {
+		concat(Q58D, "(" + objtoint(Q4G3) + "), ");
+	} else {
+		concat(Q58D, getName(Q4G3) + ", ");
+	}
+	systemMessage(user, Q58D);
+	return();
+}
+
+trigger targetobj {
+	if (!hasObjVar(this, "usableByPublic")) {
+		if (!isEditing(user)) {
+			return(0x01);
+		}
+	}
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+	Q5KN(user, usedon, "aggressionVictimList");
+	Q5KN(user, usedon, "lawfullyDamaged");
+	Q5KN(user, usedon, "canReportIdList");
+	Q5KN(user, usedon, "crimeVictimList");
+	Q5KL(user, usedon, "murderCount");
+	Q5KL(user, usedon, "criminal");
+	Q5KM(user, usedon, "controller");
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5KN (5 shown) ---
+[repinfo.m line 12]
+    4: 			return(0x01);
+    5: 		}
+    6: 	}
+    7: 	systemMessage(user, "Who would you like the status of?");
+    8: 	targetObj(user, this);
+    9: 	return(0x00);
+   10: }
+   11: 
+→  12: function void Q5KN(obj user, obj target, string Q539) {
+   13: 	if (!hasObjVar(target, Q539)) {
+   14: 		return();
+   15: 	}
+   16: 	string Q58D = Q539 + ": ";
+   17: 	list Q5FC;
+   18: 	getObjListVar(Q5FC, target, Q539);
+   19: 	for (int i = 0x00; i < numInList(Q5FC); i++) {
+   20: 		obj Q4G3 = Q5FC[i];
+
+[repinfo.m line 66]
+   58: 		if (!isEditing(user)) {
+   59: 			return(0x01);
+   60: 		}
+   61: 	}
+   62: 	if (usedon == NULL()) {
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+→  66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+
+[repinfo.m line 67]
+   59: 			return(0x01);
+   60: 		}
+   61: 	}
+   62: 	if (usedon == NULL()) {
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+→  67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+[repinfo.m line 68]
+   60: 		}
+   61: 	}
+   62: 	if (usedon == NULL()) {
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+→  68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+[repinfo.m line 69]
+   61: 	}
+   62: 	if (usedon == NULL()) {
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+→  69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+
+--- CALL SITES: Q5KL (3 shown) ---
+[repinfo.m line 31]
+   23: 		} else {
+   24: 			concat(Q58D, getName(Q4G3) + ", ");
+   25: 		}
+   26: 	}
+   27: 	systemMessage(user, Q58D);
+   28: 	return();
+   29: }
+   30: 
+→  31: function void Q5KL(obj user, obj target, string Q676) {
+   32: 	if (!hasObjVar(target, Q676)) {
+   33: 		return();
+   34: 	}
+   35: 	string Q58D = Q676 + ": ";
+   36: 	int val = getObjVar(target, Q676);
+   37: 	systemMessage(user, Q58D + val);
+   38: 	return();
+   39: }
+
+[repinfo.m line 70]
+   62: 	if (usedon == NULL()) {
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+→  70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+[repinfo.m line 71]
+   63: 		return(0x00);
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+→  71: 	Q5KL(user, usedon, "criminal");
+   72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+
+--- CALL SITES: Q5KM (2 shown) ---
+[repinfo.m line 41]
+   33: 		return();
+   34: 	}
+   35: 	string Q58D = Q676 + ": ";
+   36: 	int val = getObjVar(target, Q676);
+   37: 	systemMessage(user, Q58D + val);
+   38: 	return();
+   39: }
+   40: 
+→  41: function void Q5KM(obj user, obj target, string Q676) {
+   42: 	if (!hasObjVar(target, Q676)) {
+   43: 		return();
+   44: 	}
+   45: 	string Q58D = Q676 + ": ";
+   46: 	obj Q4G3 = getObjVar(target, Q676);
+   47: 	if (!isValid(Q4G3)) {
+   48: 		concat(Q58D, "(" + objtoint(Q4G3) + "), ");
+   49: 	} else {
+
+[repinfo.m line 72]
+   64: 	}
+   65: 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
+   66: 	Q5KN(user, usedon, "aggressionVictimList");
+   67: 	Q5KN(user, usedon, "lawfullyDamaged");
+   68: 	Q5KN(user, usedon, "canReportIdList");
+   69: 	Q5KN(user, usedon, "crimeVictimList");
+   70: 	Q5KL(user, usedon, "murderCount");
+   71: 	Q5KL(user, usedon, "criminal");
+→  72: 	Q5KM(user, usedon, "controller");
+   73: 	return(0x00);
+   74: }
+   75: 
+
+
+=== SCRIPT: resdump.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  resdump.Q47U  [function]
+  resdump.Q47U:Q4XN  [local/param]
+  resdump.Q47U:Q65M  [local/param]
+  resdump.Q47U:Q5N0  [local/param]
+  resdump.Q47U:Q63R  [local/param]
+  resdump.Q47U:Q5WG  [local/param]
+  resdump.Q47U:Q5WH  [local/param]
+  resdump.Q47U:Q5WI  [local/param]
+  resdump.Q47U:Q5WJ  [local/param]
+  resdump.Q47U:Q5WK  [local/param]
+  resdump.Q47U:Q5MV  [local/param]
+  resdump.Q47U:Q56O  [local/param]
+  resdump.Q47U:Q65S  [local/param]
+  resdump.Q47U:Q5NL  [local/param]
+
+--- FULL SOURCE: resdump.m ---
+inherits globals;
+
+trigger use {
+	targetObj(user, this);
+	return(0x00);
+}
+
+function void Q47U(obj Q4XN, int Q65M) {
+	list Q5N0;
+	int Q63R;
+	int count;
+	string Q5WG;
+	string Q5WH;
+	string Q5WI;
+	string Q5WJ;
+	string Q5WK;
+	int Q5MV;
+	string Q56O = "Type ";
+	string Q65S = Q65M;
+	Q56O = Q56O + Q65S;
+	Q56O = Q56O + ":";
+	bark(Q4XN, Q56O);
+	int Q5NL = getResourcesOnObj(Q4XN, Q65M, Q5N0);
+	if (Q5NL == 0x00) {
+		bark(Q4XN, "error");
+		return();
+	}
+	Q63R = numInList(Q5N0);
+	for (count = 0x00; count < Q63R; count++) {
+		Q5WG = Q5N0[count];
+		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x00);
+		if (Q5NL == 0x00) {
+			Q5WH = "error";
+		} else {
+			Q5WH = Q5MV;
+		}
+		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x01);
+		if (Q5NL == 0x00) {
+			Q5WI = "error";
+		} else {
+			Q5WI = Q5MV;
+		}
+		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x02);
+		if (Q5NL == 0x00) {
+			Q5WJ = "error";
+		} else {
+			Q5WJ = Q5MV;
+		}
+		Q5NL = getResource(Q5MV, Q4XN, Q5WG, Q65M, 0x03);
+		if (Q5NL == 0x00) {
+			Q5WK = "error";
+		} else {
+			Q5WK = Q5MV;
+		}
+		Q56O = Q5WG;
+		Q56O = Q56O + " ";
+		Q56O = Q56O + Q5WH;
+		Q56O = Q56O + " ";
+		Q56O = Q56O + Q5WI;
+		Q56O = Q56O + " ";
+		Q56O = Q56O + Q5WJ;
+		Q56O = Q56O + " ";
+		Q56O = Q56O + Q5WK;
+		bark(Q4XN, Q56O);
+	}
+	return();
+}
+
+trigger targetobj {
+	Q47U(usedon, 0x00);
+	Q47U(usedon, 0x01);
+	Q47U(usedon, 0x02);
+	Q47U(usedon, 0x03);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q47U (5 shown) ---
+[resdump.m line 8]
+    1: inherits globals;
+    2: 
+    3: trigger use {
+    4: 	targetObj(user, this);
+    5: 	return(0x00);
+    6: }
+    7: 
+→   8: function void Q47U(obj Q4XN, int Q65M) {
+    9: 	list Q5N0;
+   10: 	int Q63R;
+   11: 	int count;
+   12: 	string Q5WG;
+   13: 	string Q5WH;
+   14: 	string Q5WI;
+   15: 	string Q5WJ;
+   16: 	string Q5WK;
+
+[resdump.m line 70]
+   62: 		Q56O = Q56O + " ";
+   63: 		Q56O = Q56O + Q5WK;
+   64: 		bark(Q4XN, Q56O);
+   65: 	}
+   66: 	return();
+   67: }
+   68: 
+   69: trigger targetobj {
+→  70: 	Q47U(usedon, 0x00);
+   71: 	Q47U(usedon, 0x01);
+   72: 	Q47U(usedon, 0x02);
+   73: 	Q47U(usedon, 0x03);
+   74: 	return(0x00);
+   75: }
+   76: 
+
+[resdump.m line 71]
+   63: 		Q56O = Q56O + Q5WK;
+   64: 		bark(Q4XN, Q56O);
+   65: 	}
+   66: 	return();
+   67: }
+   68: 
+   69: trigger targetobj {
+   70: 	Q47U(usedon, 0x00);
+→  71: 	Q47U(usedon, 0x01);
+   72: 	Q47U(usedon, 0x02);
+   73: 	Q47U(usedon, 0x03);
+   74: 	return(0x00);
+   75: }
+   76: 
+
+[resdump.m line 72]
+   64: 		bark(Q4XN, Q56O);
+   65: 	}
+   66: 	return();
+   67: }
+   68: 
+   69: trigger targetobj {
+   70: 	Q47U(usedon, 0x00);
+   71: 	Q47U(usedon, 0x01);
+→  72: 	Q47U(usedon, 0x02);
+   73: 	Q47U(usedon, 0x03);
+   74: 	return(0x00);
+   75: }
+   76: 
+
+[resdump.m line 73]
+   65: 	}
+   66: 	return();
+   67: }
+   68: 
+   69: trigger targetobj {
+   70: 	Q47U(usedon, 0x00);
+   71: 	Q47U(usedon, 0x01);
+   72: 	Q47U(usedon, 0x02);
+→  73: 	Q47U(usedon, 0x03);
+   74: 	return(0x00);
+   75: }
+   76: 
+
+
+=== SCRIPT: resmenu.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  resmenu.Q41S  [function]
+  resmenu.Q41S:Q4XW  [local/param]
+  resmenu.Q43V  [function]
+  resmenu.Q4KW  [function]
+  resmenu.Q4KW:Q59P  [local/param]
+
+--- FULL SOURCE: resmenu.m ---
+inherits spelskil;
+
+function int Q41S(int listindex, obj usedon) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	if (!isDead(usedon)) {
+		return(0x00);
+	}
+	if ((!hasObjVar(usedon, "resurrectLocation")) || (!hasObjVar(usedon, "resurrectCaster"))) {
+		return(0x00);
+	}
+	loc Q4VS = getLocation(usedon);
+	loc there = getObjVar(usedon, "resurrectLocation");
+	obj caster = getObjVar(usedon, "resurrectCaster");
+	if (Q4VS != there) {
+		systemMessage(usedon, "Thou hast wandered too far from the site of thy resurrection!");
+		return(0x00);
+	}
+	loc target = getLocation(usedon);
+	int Q4XW = getHeight(usedon);
+	if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+		systemMessage(usedon, "Thou can not be resurrected there!");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q43V(obj usedon) {
+	removeObjVar(usedon, "resurrectLocation");
+	removeObjVar(usedon, "resurrectCaster");
+	removeObjVar(usedon, "resurrectType");
+	removeObjVar(usedon, "resurrectDesc");
+	return();
+}
+
+function void Q43U(obj usedon) {
+	setMobFlag(usedon, 0x02, 0x00);
+	Q43V(usedon);
+	detachScript(usedon, "resmenu");
+	return();
+}
+
+function void Q4KW(obj usedon) {
+	string desc = getObjVar(usedon, "resurrectDesc");
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "YES - You choose to try to come back to life now.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "NO - You prefer to remain a ghost for now.");
+	selectType(usedon, this, 0x2D, desc, Q59P);
+	return();
+}
+
+trigger creation {
+	callback(this, 0xB4, 0x7E);
+	setMobFlag(this, 0x02, 0x01);
+	Q4KW(this);
+	return(0x01);
+}
+
+trigger logout {
+	Q43U(this);
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q43U(this);
+	return(0x01);
+}
+
+trigger online {
+	Q43U(this);
+	return(0x01);
+}
+
+trigger callback(0x7E) {
+	Q43U(this);
+	return(0x01);
+}
+
+trigger typeselected(0x2D) {
+	if (!Q41S(listindex, user)) {
+		Q43U(this);
+		return(0x01);
+	}
+	int Q65M = getObjVar(this, "resurrectType");
+	switch(objtype) {
+	case 0x00
+		sfx(getLocation(user), 0x0214, 0x00);
+		int Q527 = resurrect(user, 0x00);
+		if (Q65M > 0x00) {
+			setCurHP(user, 0x0A);
+			if (Q65M > 0x01) {
+				if (isInArea("heal", getLocation(this), 0x00)) {
+					setCurHP(user, getMaxHP(user));
+					setCurFatigue(user, getMaxFatigue(user));
+				}
+			}
+		}
+		callback(this, 0x00, 0x48);
+		break;
+	case 0x01
+		default
+		break;
+	}
+	Q43U(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q41S (2 shown) ---
+[resmenu.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q41S(int listindex, obj usedon) {
+    4: 	if (listindex == 0x00) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	if (!isDead(usedon)) {
+    8: 		return(0x00);
+    9: 	}
+   10: 	if ((!hasObjVar(usedon, "resurrectLocation")) || (!hasObjVar(usedon, "resurrectCaster"))) {
+   11: 		return(0x00);
+
+[resmenu.m line 83]
+   75: }
+   76: 
+   77: trigger callback(0x7E) {
+   78: 	Q43U(this);
+   79: 	return(0x01);
+   80: }
+   81: 
+   82: trigger typeselected(0x2D) {
+→  83: 	if (!Q41S(listindex, user)) {
+   84: 		Q43U(this);
+   85: 		return(0x01);
+   86: 	}
+   87: 	int Q65M = getObjVar(this, "resurrectType");
+   88: 	switch(objtype) {
+   89: 	case 0x00
+   90: 		sfx(getLocation(user), 0x0214, 0x00);
+   91: 		int Q527 = resurrect(user, 0x00);
+
+
+--- CALL SITES: Q43V (2 shown) ---
+[resmenu.m line 29]
+   21: 	int Q4XW = getHeight(usedon);
+   22: 	if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+   23: 		systemMessage(usedon, "Thou can not be resurrected there!");
+   24: 		return(0x00);
+   25: 	}
+   26: 	return(0x01);
+   27: }
+   28: 
+→  29: function void Q43V(obj usedon) {
+   30: 	removeObjVar(usedon, "resurrectLocation");
+   31: 	removeObjVar(usedon, "resurrectCaster");
+   32: 	removeObjVar(usedon, "resurrectType");
+   33: 	removeObjVar(usedon, "resurrectDesc");
+   34: 	return();
+   35: }
+   36: 
+   37: function void Q43U(obj usedon) {
+
+[resmenu.m line 39]
+   31: 	removeObjVar(usedon, "resurrectCaster");
+   32: 	removeObjVar(usedon, "resurrectType");
+   33: 	removeObjVar(usedon, "resurrectDesc");
+   34: 	return();
+   35: }
+   36: 
+   37: function void Q43U(obj usedon) {
+   38: 	setMobFlag(usedon, 0x02, 0x00);
+→  39: 	Q43V(usedon);
+   40: 	detachScript(usedon, "resmenu");
+   41: 	return();
+   42: }
+   43: 
+   44: function void Q4KW(obj usedon) {
+   45: 	string desc = getObjVar(usedon, "resurrectDesc");
+   46: 	list Q59P;
+   47: 	appendToList(Q59P, 0x00);
+
+
+--- CALL SITES: Q4KW (2 shown) ---
+[resmenu.m line 44]
+   36: 
+   37: function void Q43U(obj usedon) {
+   38: 	setMobFlag(usedon, 0x02, 0x00);
+   39: 	Q43V(usedon);
+   40: 	detachScript(usedon, "resmenu");
+   41: 	return();
+   42: }
+   43: 
+→  44: function void Q4KW(obj usedon) {
+   45: 	string desc = getObjVar(usedon, "resurrectDesc");
+   46: 	list Q59P;
+   47: 	appendToList(Q59P, 0x00);
+   48: 	appendToList(Q59P, "YES - You choose to try to come back to life now.");
+   49: 	appendToList(Q59P, 0x01);
+   50: 	appendToList(Q59P, "NO - You prefer to remain a ghost for now.");
+   51: 	selectType(usedon, this, 0x2D, desc, Q59P);
+   52: 	return();
+
+[resmenu.m line 58]
+   50: 	appendToList(Q59P, "NO - You prefer to remain a ghost for now.");
+   51: 	selectType(usedon, this, 0x2D, desc, Q59P);
+   52: 	return();
+   53: }
+   54: 
+   55: trigger creation {
+   56: 	callback(this, 0xB4, 0x7E);
+   57: 	setMobFlag(this, 0x02, 0x01);
+→  58: 	Q4KW(this);
+   59: 	return(0x01);
+   60: }
+   61: 
+   62: trigger logout {
+   63: 	Q43U(this);
+   64: 	return(0x01);
+   65: }
+   66: 
+

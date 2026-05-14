@@ -1,0 +1,32 @@
+{
+  "itemmanip.Q4ZI": "is_minable_object",
+  "itemmanip.Q4ZI:Q5HC": "obj_type",
+  "itemmanip.Q4ZJ": "is_minable_tile",
+  "itemmanip.Q4ZJ:Q5HC": "tile_type",
+  "itemmanip.Q46J": "drain_tool_life",
+  "itemmanip.Q46J:Q66L": "tool",
+
+  "jailcheck.Q4ZC": "is_in_jail",
+  "jailcheck.Q4ZC:Q4XN": "mobile",
+  "jailcheck.Q4ZC:Q51A": "jail_loc",
+  "jailcheck.Q4ZC:Q5AH": "pos",
+  "jailcheck.Q65W": "release_from_jail",
+  "jailcheck.Q65W:Q4XN": "mobile",
+  "jailcheck.Q65W:Q4U3": "dest",
+  "jailcheck.Q65W:Q527": "ok",
+
+  "key.Q4CC": "assign_key_target",
+  "key.Q4CC:Q45K": "doors",
+  "key.Q4CC:Q5TP": "multi",
+  "key.Q4CC:Q65V": "obj_str",
+  "key.Q4CC:Q669": "count",
+  "key.Q4CC:Q6A0": "i",
+  "key.Q4CC:Q65U": "door",
+  "key.Q4CD": "is_key_accessible",
+  "key.Q4CD:Q4WD": "container",
+
+  "keyring.Q51S": "update_keyring_type",
+  "keyring.Q51S:Q5NV": "keyring",
+  "keyring.Q51S:Q65M": "cur_type",
+  "keyring.Q51S:Q4E4": "contents"
+}

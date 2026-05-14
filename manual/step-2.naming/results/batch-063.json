@@ -1,0 +1,9 @@
+{
+  "wearstat.Q4HX": "on_charges_expired",
+  "wearstat.Q53Z": "use_charge",
+  "wearstrgth.Q4HX": "on_charges_expired",
+  "wearweak.Q4HX": "on_charges_expired",
+  "witness.Q49H": "try_call_guards",
+  "witness.Q49H:Q4F5": "crime_loc",
+  "witness.Q49H:Q5RN": "severity"
+}

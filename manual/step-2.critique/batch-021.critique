@@ -1,0 +1,80 @@
+[
+  {
+    "script": "multistuff",
+    "commentary": "Q58P clashes conceptually with engine getMultiType; Q58J locals need correction.",
+    "renames": {
+      "multistuff.Q593": { "verdict": "accept" },
+      "multistuff.Q592": { "verdict": "accept" },
+      "multistuff.Q59B": { "verdict": "accept" },
+      "multistuff.Q58S": { "verdict": "accept" },
+      "multistuff.Q58R": { "verdict": "accept" },
+      "multistuff.Q58V": { "verdict": "accept" },
+      "multistuff.Q58U": { "verdict": "accept" },
+      "multistuff.Q58P": { "verdict": "suggest", "suggestion": "get_structure_type", "reason": "Engine already has getMultiType; this function distinguishes house/ship/other by script, not type ID." },
+      "multistuff.Q58T": { "verdict": "accept" },
+      "multistuff.Q58Q": { "verdict": "accept" },
+      "multistuff.Q58W": { "verdict": "accept" },
+      "multistuff.Q58O": { "verdict": "accept" },
+      "multistuff.Q599": { "verdict": "accept" },
+      "multistuff.Q598": { "verdict": "accept" },
+      "multistuff.Q597": { "verdict": "accept" },
+      "multistuff.Q595": { "verdict": "accept" },
+      "multistuff.Q593:Q5HY": { "verdict": "accept" },
+      "multistuff.Q593:Q5AB": { "verdict": "accept" },
+      "multistuff.Q593:Q5NC": { "verdict": "accept" },
+      "multistuff.Q592:Q58D": { "verdict": "accept" },
+      "multistuff.Q59B:Q5ND": { "verdict": "accept" },
+      "multistuff.Q58S:Q4FW": { "verdict": "suggest", "suggestion": "decay_count", "reason": "It holds the result of getDecayCount; 'decay' alone is too vague." },
+      "multistuff.Q58W:Q68S": { "verdict": "accept" },
+      "multistuff.Q599:Q68S": { "verdict": "accept" },
+      "multistuff.Q598:Q68S": { "verdict": "accept" },
+      "multistuff.Q597:Q68S": { "verdict": "accept" },
+      "multistuff.Q595:Q68S": { "verdict": "accept" },
+      "multistuff.Q58J:Q68S": { "verdict": "suggest", "suggestion": "user", "reason": "Q68S is the player receiving the bark, consistent with how Q68S is named in every other function." },
+      "multistuff.Q58J:Q68D": { "verdict": "suggest", "suggestion": "name", "reason": "It is the structure's noun label inserted into 'This [name] is worn', not a suffix." },
+      "multistuff.Q58J:Q4FW": { "verdict": "accept" },
+      "multistuff.Q4ST:Q4H5": { "verdict": "accept" },
+      "multistuff.Q4S1:Q4H5": { "verdict": "accept" },
+      "multistuff.Q4A4:Q68S": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "nonhuman",
+    "commentary": "",
+    "renames": {
+      "nonhuman.Q4KE": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q52S": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q60V": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q56B": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q566": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q610": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q618": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q5KV": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q4AE": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q68P": { "verdict": "accept" },
+      "nonhuman.Q4KE:Q518": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "old_human",
+    "commentary": "",
+    "renames": {
+      "old_human.Q506": { "verdict": "accept" },
+      "old_human.Q506:Q5XE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "opengate",
+    "commentary": "",
+    "renames": {
+      "opengate.Q4K1": { "verdict": "accept" },
+      "opengate.Q4C6": { "verdict": "accept" },
+      "opengate.Q4ZP": { "verdict": "accept" },
+      "opengate.Q4K1:Q59P": { "verdict": "accept" },
+      "opengate.Q4ZP:Q5YU": { "verdict": "accept" },
+      "opengate.Q4ZP:Q5AW": { "verdict": "accept" },
+      "opengate.Q4ZP:Q5AD": { "verdict": "accept" },
+      "opengate.Q4ZP:Q5AT": { "verdict": "accept" }
+    }
+  }
+]

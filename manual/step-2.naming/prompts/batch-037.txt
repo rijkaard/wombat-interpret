@@ -1,0 +1,1192 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+int numInList(list)
+removeItem(list, int)
+clearList(list)
+copyList(list, list)
+int getCompileFlag(int)
+sendToNearbyPlayers(obj, int)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+callbackAdvanced(obj, int, int, int)
+message(obj, str, list)
+multimessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+int addToObjVarListSet(obj, str, any)
+obj NULL()
+callGuards(obj, loc, int)
+int teleport(obj, loc)
+int random(int, int)
+int withdrawAndDestroy(obj, int)
+int depositIntoBank(obj, obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+setType(obj, int)
+setHue(obj, int)
+int getDistanceInTiles(loc, loc)
+int getHue(obj)
+int getSex(obj)
+int isDead(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+int getAdjFame(obj)
+changeFame(obj, int)
+changeKarma(obj, int)
+int getCurHP(obj)
+doDamageType(obj, obj, int, int)
+obj getItemAtSlot(obj, int)
+int getMobFlag(obj, int)
+systemMessage(obj, str)
+setPoisoned(obj, int)
+str getName(obj)
+int isValid(obj)
+debugMessage(str)
+committedCrimeAt(obj, loc, int)
+int isMurderer(obj)
+int getMurderCount(obj)
+setMurderCount(obj, int)
+refreshAggression(obj)
+int inJusticeRegion(loc)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+int requestAddQuantity(obj, int)
+stringQuery(obj, obj, int, str, int, int, int, str)
+
+=== SCRIPT: player.m ===
+Inherits: comreceiver → guildbase → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  player.Q4UL  [function]
+  player.Q4TI  [function]
+  player.Q4TI:Q55H  [local/param]
+  player.Q4TI:Q4UE  [local/param]
+  player.Q4DD  [function]
+  player.Q4V1  [function]
+  player.Q4V1:Q5MN  [local/param]
+  player.Q4V1:Q55V  [local/param]
+  player.Q4DC  [function]
+
+--- FULL SOURCE: player.m ---
+inherits comreceiver;
+
+forward string guildName();
+
+forward string Q4UL();
+
+forward string myGuildTitle();
+
+forward void Q4TI(obj this);
+
+trigger lookedat {
+	if (hasObjVar(this, "displayGuildAbbr")) {
+		string ab = getObjVar(this, "guildAbbreviation");
+		if (hasObjVar(this, "isGuildmaster")) {
+			string x = getObjVar(this, "gmTitle");
+			ab = x + ", " + ab;
+		} else {
+			if (myGuildTitle() != " ") {
+				ab = myGuildTitle() + ", " + ab;
+			}
+		}
+		ab = "[" + ab + "]" + " " + Q4RS(Q4RR());
+		barkTo(this, looker, ab);
+	}
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q4TI(this);
+	return(0x01);
+}
+
+trigger speech("*I resign from my guild*") {
+	if (speaker != this) {
+		return(0x01);
+	}
+	Q5MP(this);
+	return(0x00);
+}
+
+function string guildName() {
+	if (!hasObjVar(this, "guildName")) {
+		list args;
+		message(this, "removedFromGuild", args);
+		return("");
+	}
+	string x = getObjVar(this, "guildName");
+	return(x);
+}
+
+function string Q4UL() {
+	if (!hasObjVar(this, "guildAbbreviation")) {
+		list args;
+		message(this, "removedFromGuild", args);
+		return("");
+	}
+	string x = getObjVar(this, "guildAbbreviation");
+	return(x);
+}
+
+function string myGuildTitle() {
+	if (!hasObjVar(this, "myGuildTitle")) {
+		return(" ");
+	}
+	string x = getObjVar(this, "myGuildTitle");
+	return(x);
+}
+
+function void Q4TI(obj this) {
+	loc Q55H = 0x00, 0x00, (0x00 - 0x50);
+	if (!hasObjVar(this, "guildstoneId")) {
+		list args;
+		message(this, "removedFromGuild", args);
+		return();
+	}
+	obj Q4UE = getObjVar(this, "guildstoneId");
+	list blah;
+	multimessage(Q4UE, "updateMyGuildInfo", blah);
+	blah = Q4UE;
+	multiMessageToLoc(Q55H, "doesMyGuildExist", blah);
+	return();
+}
+
+trigger message("updateGuildInfo") {
+	int Q4ZH = args[0x00];
+	string Q43M = args[0x01];
+	string Q43L = args[0x02];
+	int Q43N = args[0x03];
+	string Q43O = args[0x04];
+	obj Q42J = args[0x05];
+	string gmTitle = args[0x06];
+	list Q4FR;
+	sendToNearbyPlayers(this, 0x00);
+	copyList(Q4FR, args[0x07]);
+	setObjVar(this, "opposingGuilds", Q4FR);
+	if (Q42J == this) {
+		setObjVar(this, "isGuildmaster", 0x01);
+		setObjVar(this, "gmTitle", gmTitle);
+	} else {
+		removeObjVar(this, "isGuildmaster");
+		removeObjVar(this, "gmTitle");
+	}
+	if (!hasObjVar(this, "guildName")) {
+		setObjVar(this, "guildName", "unaffiliated");
+	}
+	if (Q43M != guildName()) {
+		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
+		setObjVar(this, "guildName", Q43M);
+	}
+	if (!hasObjVar(this, "guildAbbreviation")) {
+		setObjVar(this, "guildAbbreviation", guildName());
+	}
+	if (Q43L != Q4UL()) {
+		systemMessage(this, "Your guild abbreviation has changed from " + Q4UL() + " to " + Q43L + ".");
+		setObjVar(this, "guildAbbreviation", Q43L);
+	}
+	if (!hasObjVar(this, "myGuildTitle")) {
+		setObjVar(this, "myGuildTitle", " ");
+	}
+	if (Q43O != myGuildTitle()) {
+		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+		setObjVar(this, "myGuildTitle", Q43O);
+	}
+	if (Q43N != Q4RR()) {
+		systemMessage(this, "Your guild is now " + Q4RT(Q43N) + " guild.");
+	}
+	sendToNearbyPlayers(this, 0x00);
+	if (Q56L(this, Q43N)) {
+		if (Q43N != Q4RR()) {
+			message(this, "removedFromSpecialGuild", args);
+			setObjVar(this, "guildType", Q43N);
+			string Q5IV = Q4RU(Q43N);
+			if (Q5IV != "") {
+				attachScript(this, Q5IV);
+				message(this, "addedToSpecialGuild", args);
+			}
+		}
+	} else {
+		systemMessage(this, "You are no longer qualified to be a member of your guild.");
+		Q5MP(this);
+		return(0x01);
+	}
+	if (!Q4ZH) {
+		systemMessage(this, "You have been dismissed from " + guildName() + ".");
+		message(this, "removedFromGuild", args);
+	}
+	return(0x01);
+}
+
+function void Q4DD() {
+	removeObjVar(this, "guildName");
+	removeObjVar(this, "guildAbbreviation");
+	removeObjVar(this, "myGuildTitle");
+	removeObjVar(this, "guildstoneId");
+	removeObjVar(this, "displayGuildAbbr");
+	removeObjVar(this, "opposingGuilds");
+	removeObjVar(this, "guildType");
+	removeObjVar(this, "gmTitle");
+	removeObjVar(this, "isGuildmaster");
+	sendToNearbyPlayers(this, 0x00);
+	return();
+}
+
+trigger message("removedFromGuild") {
+	Q4DD();
+	return(0x01);
+}
+
+trigger message("guildMessage") {
+	string Q65L = args[0x00];
+	systemMessage(this, "Guild message: " + Q65L);
+	return(0x01);
+}
+
+trigger message("globalGuildMessage") {
+	string Q65L = args[0x00];
+	systemMessage(this, "Guild message: " + Q65L);
+	return(0x01);
+}
+
+trigger message("guildGone") {
+	systemMessage(this, "Guild message: Your guild has been disbanded!");
+	clearList(args);
+	message(this, "removedFromGuild", args);
+	return(0x01);
+}
+
+function void Q4V1() {
+	if (!hasObjVar(this, "canReportIdList")) {
+		return();
+	}
+	list canReportNameList;
+	getObjListVar(canReportNameList, this, "canReportNameList");
+	string Q5MN = canReportNameList[0x00];
+	Q5MN = "Would you like to report " + Q5MN + " as a murderer?";
+	systemMessage(this, Q5MN);
+	int Q55V = amtGoldInBank(this);
+	stringQuery(this, this, 0x21, Q5MN, 0x01, 0x02, Q55V, "Optional bounty (" + Q55V + " max)");
+	return();
+}
+
+trigger textentry(0x21) {
+	if (sender != this) {
+		return(0x00);
+	}
+	list canReportNameList;
+	getObjListVar(canReportNameList, this, "canReportNameList");
+	list canReportIdList;
+	getObjListVar(canReportIdList, this, "canReportIdList");
+	int Q4Q1;
+	list args;
+	debugMessage("button=" + button);
+	if (button == 0x01) {
+		obj player = canReportIdList[0x00];
+		string Q5IU = canReportNameList[0x00];
+		debugMessage("text='" + text + "'");
+		int Q48Z = text;
+		string Q5CA = Q48Z;
+		if (text == Q5CA) {
+			int Q55W = amtGoldInBank(this);
+			if (Q48Z > Q55W) {
+				Q48Z = Q55W;
+			}
+			if (Q48Z > 0x00) {
+				Q4Q1 = withdrawAndDestroy(this, Q48Z);
+				obj bountyInfo = createNoResObjectAt(0x01, getLocation(this));
+				setObjVar(bountyInfo, "subject", player);
+				attachScript(bountyInfo, "bountyinfo");
+				args = player, Q48Z, 0x00, Q5IU;
+				message(bountyInfo, "addBounty", args);
+				Q4Q1 = teleport(bountyInfo, getRelayLoc(player));
+				if (isValid(bountyInfo)) {
+					clearList(args);
+					message(bountyInfo, "teleported", args);
+				}
+			}
+		}
+		args = getAdjFame(this);
+		Q56V(player, "murderReport", args);
+		Q4Q1 = addToObjVarListSet(this, "recentlyReported", player);
+		callbackAdvanced(this, 0x04B0, 0x11, 0x04);
+	}
+	removeItem(canReportIdList, 0x00);
+	removeItem(canReportNameList, 0x00);
+	if (numInList(canReportIdList) > 0x00) {
+		setObjVar(this, "canReportIdList", canReportIdList);
+		setObjVar(this, "canReportNameList", canReportNameList);
+		shortCallback(this, 0x01, 0x8C);
+	} else {
+		removeObjVar(this, "canReportIdList");
+		removeObjVar(this, "canReportNameList");
+	}
+	return(0x00);
+}
+
+trigger online {
+	if (isDead(this)) {
+		shortCallback(this, 0x14, 0x8C);
+	}
+	return(0x01);
+}
+
+trigger message("refreshAggression") {
+	refreshAggression(this);
+	return(0x00);
+}
+
+trigger message("refreshCriminal") {
+	loc Q4F5 = args[0x00];
+	committedCrimeAt(this, Q4F5, 0x01E0)return(0x00);
+}
+
+trigger message("changeReputation") {
+	changeFame(this, args[0x00]);
+	changeKarma(this, args[0x01]);
+	return(0x00);
+}
+
+trigger message("murderReport") {
+	int Q67H = args[0x00];
+	int murderCount = 0x01 + getMurderCount(this);
+	if (murderCount >= 0x05) {
+		if (murderCount == 0x05) {
+			systemMessage(this, "You are now known as a murderer!");
+		}
+		int Q4UR = 0x00;
+		int Q4UT = 0x00;
+		obj Q4UP = getItemAtSlot(this, 0x0B);
+		if (Q4UP != NULL()) {
+			Q4UR = getHue(Q4UP);
+			Q4UT = getObjType(Q4UP);
+		}
+		args = this, murderCount, getSex(this), Q4UT, Q4UR, getHue(this);
+		multiMessageToLoc(getRelayLoc(this), "updateBountyDesc", args);
+	}
+	changeKarma(this, 0x00 - Q67H);
+	setMurderCount(this, murderCount);
+	callbackAdvanced(this, 0x0001C200, 0x11, 0x03);
+	return(0x00);
+}
+
+trigger sawdeath {
+	if (!getCompileFlag(0x01)) {
+		return(0x00);
+	}
+	if (this != victim) {
+		return(0x01);
+	}
+	shortCallback(this, 0x01, 0x8C);
+	return(0x00);
+}
+
+trigger callback(0x8C) {
+	if (getMobFlag(this, 0x02)) {
+		shortCallback(this, 0x01, 0x8C);
+		return(0x01);
+	}
+	Q4V1();
+	return(0x01);
+}
+
+function void Q4DC() {
+	removeObjVar(this, "bountyGuardId");
+	removeObjVar(this, "bountyPlayerName");
+	return();
+}
+
+trigger callback(0x8D) {
+	if (hasObjVar(this, "bountyGuardId")) {
+		obj Q4UF = getObjVar(this, "bountyGuardId");
+		string Q5IU = getObjVar(this, "bountyPlayerName");
+		string Q58D = "There was no bounty on " + Q5IU + ".";
+		Q4DC();
+		if (isValid(Q4UF)) {
+			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
+				bark(Q4UF, Q58D);
+				return(0x00);
+			}
+		}
+		systemMessage(this, Q58D);
+	}
+	Q4DC();
+	return(0x01);
+}
+
+trigger speech("*guards*") {
+	if (speaker == this) {
+		return(0x01);
+	}
+	if (!isMurderer(this)) {
+		return(0x01);
+	}
+	if (!inJusticeRegion(getLocation(this))) {
+		return(0x01);
+	}
+	callGuards(this, speaker, 0x03E8);
+	return(0x00);
+}
+
+trigger message("bountyInfo") {
+	obj Q5IS = args[0x00];
+	int bounty = args[0x01];
+	string Q5IU = args[0x02];
+	obj gold = createNoResObjectIn(0x0EED, this);
+	int Q4Q1 = requestAddQuantity(gold, bounty);
+	Q4Q1 = depositIntoBank(this, gold, bounty);
+	removeCallback(this, 0x8D);
+	if (hasObjVar(this, "bountyGuardId")) {
+		obj Q4UF = getObjVar(this, "bountyGuardId");
+		string Q58D = "The bounty on " + Q5IU + " was " + bounty + " gold, and has been credited to your account.";
+		changeKarma(this, 0x07D0);
+		Q4DC();
+		if (isValid(Q4UF)) {
+			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
+				bark(Q4UF, Q58D);
+				return(0x00);
+			}
+		}
+		systemMessage(this, Q58D);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4UL (5 shown) ---
+[guilded.m line 3]
+    1: forward string guildName();
+    2: 
+→   3: forward string Q4UL();
+    4: 
+    5: forward string myGuildTitle();
+    6: 
+    7: forward void Q4TI(obj this);
+    8: 
+    9: forward void cleanup(obj this);
+   10: 
+   11: member obj me;
+
+[guilded.m line 37]
+   29: function string guildName() {
+   30: 	if (!hasObjVar(me, "guildName")) {
+   31: 		cleanup(me);
+   32: 	}
+   33: 	string x = getObjVar(me, "guildName");
+   34: 	return(x);
+   35: }
+   36: 
+→  37: function string Q4UL() {
+   38: 	if (!hasObjVar(me, "guildAbbreviation")) {
+   39: 		cleanup(me);
+   40: 	}
+   41: 	string x = getObjVar(me, "guildAbbreviation");
+   42: 	return(x);
+   43: }
+   44: 
+   45: function string myGuildTitle() {
+
+[guilded.m line 82]
+   74: 	int Q4ZH = args[0x00];
+   75: 	string Q43M = args[0x01];
+   76: 	string Q43L = args[0x02];
+   77: 	string Q43O = args[0x03];
+   78: 	if (Q43M != guildName()) {
+   79: 		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
+   80: 		setObjVar(this, "guildName", Q43M);
+   81: 	}
+→  82: 	if (Q43L != Q4UL()) {
+   83: 		systemMessage(this, "Your guild abbreviation has changed from " + Q4UL() + " to " + Q43L + ".");
+   84: 		setObjVar(this, "guildAbbreviation", Q43L);
+   85: 	}
+   86: 	if (Q43O != myGuildTitle()) {
+   87: 		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+   88: 		setObjVar(this, "myGuildTitle", Q43O);
+   89: 	}
+   90: 	if (!Q4ZH) {
+
+[guilded.m line 83]
+   75: 	string Q43M = args[0x01];
+   76: 	string Q43L = args[0x02];
+   77: 	string Q43O = args[0x03];
+   78: 	if (Q43M != guildName()) {
+   79: 		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
+   80: 		setObjVar(this, "guildName", Q43M);
+   81: 	}
+   82: 	if (Q43L != Q4UL()) {
+→  83: 		systemMessage(this, "Your guild abbreviation has changed from " + Q4UL() + " to " + Q43L + ".");
+   84: 		setObjVar(this, "guildAbbreviation", Q43L);
+   85: 	}
+   86: 	if (Q43O != myGuildTitle()) {
+   87: 		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+   88: 		setObjVar(this, "myGuildTitle", Q43O);
+   89: 	}
+   90: 	if (!Q4ZH) {
+   91: 		systemMessage(this, "You have been dismissed from " + guildName() + ".");
+
+[player.m line 5]
+    1: inherits comreceiver;
+    2: 
+    3: forward string guildName();
+    4: 
+→   5: forward string Q4UL();
+    6: 
+    7: forward string myGuildTitle();
+    8: 
+    9: forward void Q4TI(obj this);
+   10: 
+   11: trigger lookedat {
+   12: 	if (hasObjVar(this, "displayGuildAbbr")) {
+   13: 		string ab = getObjVar(this, "guildAbbreviation");
+
+
+--- CALL SITES: Q4TI (5 shown) ---
+[guilded.m line 7]
+    1: forward string guildName();
+    2: 
+    3: forward string Q4UL();
+    4: 
+    5: forward string myGuildTitle();
+    6: 
+→   7: forward void Q4TI(obj this);
+    8: 
+    9: forward void cleanup(obj this);
+   10: 
+   11: member obj me;
+   12: 
+   13: trigger lookedat {
+   14: 	string ab = getObjVar(this, "guildAbbreviation");
+   15: 	if (ab == "none") {
+
+[guilded.m line 25]
+   17: 	}
+   18: 	if (hasObjVar(this, "displayGuildAbbr")) {
+   19: 		barkTo(this, looker, "[" + ab + "]");
+   20: 	}
+   21: 	return(0x01);
+   22: }
+   23: 
+   24: trigger objectloaded {
+→  25: 	Q4TI(this);
+   26: 	return(0x01);
+   27: }
+   28: 
+   29: function string guildName() {
+   30: 	if (!hasObjVar(me, "guildName")) {
+   31: 		cleanup(me);
+   32: 	}
+   33: 	string x = getObjVar(me, "guildName");
+
+[guilded.m line 58]
+   50: 	return(x);
+   51: }
+   52: 
+   53: trigger creation {
+   54: 	me = this;
+   55: 	setObjVar(this, "guildName", "unaffiliated");
+   56: 	setObjVar(this, "guildAbbreviation", "none");
+   57: 	setObjVar(this, "myGuildTitle", "");
+→  58: 	Q4TI(this);
+   59: 	return(0x01);
+   60: }
+   61: 
+   62: function void Q4TI(obj this) {
+   63: 	if (!hasObjVar(this, "guildstoneId")) {
+   64: 		cleanup(me);
+   65: 		return();
+   66: 	}
+
+[guilded.m line 62]
+   54: 	me = this;
+   55: 	setObjVar(this, "guildName", "unaffiliated");
+   56: 	setObjVar(this, "guildAbbreviation", "none");
+   57: 	setObjVar(this, "myGuildTitle", "");
+   58: 	Q4TI(this);
+   59: 	return(0x01);
+   60: }
+   61: 
+→  62: function void Q4TI(obj this) {
+   63: 	if (!hasObjVar(this, "guildstoneId")) {
+   64: 		cleanup(me);
+   65: 		return();
+   66: 	}
+   67: 	obj Q4UE = getObjVar(this, "guildstoneId");
+   68: 	list blah;
+   69: 	multimessage(Q4UE, "updateMyGuildInfo", blah);
+   70: 	return();
+
+[player.m line 9]
+    1: inherits comreceiver;
+    2: 
+    3: forward string guildName();
+    4: 
+    5: forward string Q4UL();
+    6: 
+    7: forward string myGuildTitle();
+    8: 
+→   9: forward void Q4TI(obj this);
+   10: 
+   11: trigger lookedat {
+   12: 	if (hasObjVar(this, "displayGuildAbbr")) {
+   13: 		string ab = getObjVar(this, "guildAbbreviation");
+   14: 		if (hasObjVar(this, "isGuildmaster")) {
+   15: 			string x = getObjVar(this, "gmTitle");
+   16: 			ab = x + ", " + ab;
+   17: 		} else {
+
+
+--- CALL SITES: Q4DD (2 shown) ---
+[player.m line 150]
+  142: 	}
+  143: 	if (!Q4ZH) {
+  144: 		systemMessage(this, "You have been dismissed from " + guildName() + ".");
+  145: 		message(this, "removedFromGuild", args);
+  146: 	}
+  147: 	return(0x01);
+  148: }
+  149: 
+→ 150: function void Q4DD() {
+  151: 	removeObjVar(this, "guildName");
+  152: 	removeObjVar(this, "guildAbbreviation");
+  153: 	removeObjVar(this, "myGuildTitle");
+  154: 	removeObjVar(this, "guildstoneId");
+  155: 	removeObjVar(this, "displayGuildAbbr");
+  156: 	removeObjVar(this, "opposingGuilds");
+  157: 	removeObjVar(this, "guildType");
+  158: 	removeObjVar(this, "gmTitle");
+
+[player.m line 165]
+  157: 	removeObjVar(this, "guildType");
+  158: 	removeObjVar(this, "gmTitle");
+  159: 	removeObjVar(this, "isGuildmaster");
+  160: 	sendToNearbyPlayers(this, 0x00);
+  161: 	return();
+  162: }
+  163: 
+  164: trigger message("removedFromGuild") {
+→ 165: 	Q4DD();
+  166: 	return(0x01);
+  167: }
+  168: 
+  169: trigger message("guildMessage") {
+  170: 	string Q65L = args[0x00];
+  171: 	systemMessage(this, "Guild message: " + Q65L);
+  172: 	return(0x01);
+  173: }
+
+
+--- CALL SITES: Q4V1 (2 shown) ---
+[player.m line 188]
+  180: 
+  181: trigger message("guildGone") {
+  182: 	systemMessage(this, "Guild message: Your guild has been disbanded!");
+  183: 	clearList(args);
+  184: 	message(this, "removedFromGuild", args);
+  185: 	return(0x01);
+  186: }
+  187: 
+→ 188: function void Q4V1() {
+  189: 	if (!hasObjVar(this, "canReportIdList")) {
+  190: 		return();
+  191: 	}
+  192: 	list canReportNameList;
+  193: 	getObjListVar(canReportNameList, this, "canReportNameList");
+  194: 	string Q5MN = canReportNameList[0x00];
+  195: 	Q5MN = "Would you like to report " + Q5MN + " as a murderer?";
+  196: 	systemMessage(this, Q5MN);
+
+[player.m line 318]
+  310: 	return(0x00);
+  311: }
+  312: 
+  313: trigger callback(0x8C) {
+  314: 	if (getMobFlag(this, 0x02)) {
+  315: 		shortCallback(this, 0x01, 0x8C);
+  316: 		return(0x01);
+  317: 	}
+→ 318: 	Q4V1();
+  319: 	return(0x01);
+  320: }
+  321: 
+  322: function void Q4DC() {
+  323: 	removeObjVar(this, "bountyGuardId");
+  324: 	removeObjVar(this, "bountyPlayerName");
+  325: 	return();
+  326: }
+
+
+--- CALL SITES: Q4DC (4 shown) ---
+[player.m line 322]
+  314: 	if (getMobFlag(this, 0x02)) {
+  315: 		shortCallback(this, 0x01, 0x8C);
+  316: 		return(0x01);
+  317: 	}
+  318: 	Q4V1();
+  319: 	return(0x01);
+  320: }
+  321: 
+→ 322: function void Q4DC() {
+  323: 	removeObjVar(this, "bountyGuardId");
+  324: 	removeObjVar(this, "bountyPlayerName");
+  325: 	return();
+  326: }
+  327: 
+  328: trigger callback(0x8D) {
+  329: 	if (hasObjVar(this, "bountyGuardId")) {
+  330: 		obj Q4UF = getObjVar(this, "bountyGuardId");
+
+[player.m line 333]
+  325: 	return();
+  326: }
+  327: 
+  328: trigger callback(0x8D) {
+  329: 	if (hasObjVar(this, "bountyGuardId")) {
+  330: 		obj Q4UF = getObjVar(this, "bountyGuardId");
+  331: 		string Q5IU = getObjVar(this, "bountyPlayerName");
+  332: 		string Q58D = "There was no bounty on " + Q5IU + ".";
+→ 333: 		Q4DC();
+  334: 		if (isValid(Q4UF)) {
+  335: 			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
+  336: 				bark(Q4UF, Q58D);
+  337: 				return(0x00);
+  338: 			}
+  339: 		}
+  340: 		systemMessage(this, Q58D);
+  341: 	}
+
+[player.m line 342]
+  334: 		if (isValid(Q4UF)) {
+  335: 			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
+  336: 				bark(Q4UF, Q58D);
+  337: 				return(0x00);
+  338: 			}
+  339: 		}
+  340: 		systemMessage(this, Q58D);
+  341: 	}
+→ 342: 	Q4DC();
+  343: 	return(0x01);
+  344: }
+  345: 
+  346: trigger speech("*guards*") {
+  347: 	if (speaker == this) {
+  348: 		return(0x01);
+  349: 	}
+  350: 	if (!isMurderer(this)) {
+
+[player.m line 372]
+  364: 	obj gold = createNoResObjectIn(0x0EED, this);
+  365: 	int Q4Q1 = requestAddQuantity(gold, bounty);
+  366: 	Q4Q1 = depositIntoBank(this, gold, bounty);
+  367: 	removeCallback(this, 0x8D);
+  368: 	if (hasObjVar(this, "bountyGuardId")) {
+  369: 		obj Q4UF = getObjVar(this, "bountyGuardId");
+  370: 		string Q58D = "The bounty on " + Q5IU + " was " + bounty + " gold, and has been credited to your account.";
+  371: 		changeKarma(this, 0x07D0);
+→ 372: 		Q4DC();
+  373: 		if (isValid(Q4UF)) {
+  374: 			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
+  375: 				bark(Q4UF, Q58D);
+  376: 				return(0x00);
+  377: 			}
+  378: 		}
+  379: 		systemMessage(this, Q58D);
+  380: 	}
+
+
+=== SCRIPT: poisoned.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  poisoned.Q5JB  [function]
+  poisoned.Q5JE  [function]
+
+--- FULL SOURCE: poisoned.m ---
+inherits spelskil;
+
+member int Q4R0;
+
+member int Q5JF;
+
+member int strength;
+
+member int Q42Y;
+
+member int Q4FG;
+
+function void Q5JB(obj victim, int strength) {
+	Q4FG = getCurHP(victim);
+	switch(strength) {
+	case 0x01
+		actionBark(victim, 0x21, "* You feel a bit nauseous... *", "* " + getName(victim) + " looks ill. *");
+		Q42Y = Q4FG / 0x14;
+		break;
+	case 0x02
+		actionBark(victim, 0x21, "* You feel disoriented and nauseous! *", "* " + getName(victim) + " looks extremely ill. *");
+		Q42Y = Q4FG / 0x0F;
+		Q4R0 = 0x0A;
+		break;
+	case 0x03
+		actionBark(victim, 0x21, "* You begin to feel pain throughout your body! *", "* " + getName(victim) + " stumbles around in confusion and pain. *");
+		Q42Y = Q4FG / 0x08;
+		Q4R0 = 0x0A;
+		break;
+	case 0x04
+		actionBark(victim, 0x21, "* You feel extremely weak and are in severe pain! *", "* " + getName(victim) + " is wracked with extreme pain. *");
+		Q42Y = Q4FG / 0x04;
+		Q4R0 = 0x05;
+		break;
+	case 0x05
+		actionBark(victim, 0x21, "* You are in extreme pain, and require immediate aid! *", "* " + getName(victim) + " begins to spasm uncontrollably. *");
+		Q42Y = Q4FG / 0x02;
+		Q4R0 = 0x05;
+		break;
+	}
+	return();
+}
+
+function int Q5JE(obj victim) {
+	if (isDead(this)) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "poison_strength")) {
+		setObjVar(this, "poison_strength", 0x01);
+		return(0x01);
+	}
+	if (getCurHP(this) < 0x00) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	if (!Q5JE(this)) {
+		Q660(this);
+		return(0x00);
+	}
+	strength = getObjVar(this, "poison_strength");
+	setPoisoned(this, 0x01);
+	Q4R0 = 0x0F;
+	Q5JB(this, strength);
+	Q5JF = (random(0x0A, 0x14) * strength);
+	callBack(this, Q4R0, 0x53);
+	return(0x01);
+}
+
+trigger callback(0x53) {
+	if (!Q5JE(this)) {
+		Q660(this);
+		return(0x00);
+	}
+	Q5JF--;
+	if (Q5JF < 0x01) {
+		systemMessage(this, "The poison seems to have worn off.");
+		Q660(this);
+		return(0x00);
+	}
+	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
+	if (!Q5JE(this)) {
+		Q660(this);
+		return(0x00);
+	} else {
+		if (!random(0x00, 0x02)) {
+			strength = getObjVar(this, "poison_strength");
+			Q5JB(this, strength);
+		}
+		callBack(this, Q4R0, 0x53);
+		return(0x00);
+	}
+	Q660(this);
+	return(0x00);
+}
+
+trigger ishealthy {
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5JB (3 shown) ---
+[poisoned.m line 13]
+    5: member int Q5JF;
+    6: 
+    7: member int strength;
+    8: 
+    9: member int Q42Y;
+   10: 
+   11: member int Q4FG;
+   12: 
+→  13: function void Q5JB(obj victim, int strength) {
+   14: 	Q4FG = getCurHP(victim);
+   15: 	switch(strength) {
+   16: 	case 0x01
+   17: 		actionBark(victim, 0x21, "* You feel a bit nauseous... *", "* " + getName(victim) + " looks ill. *");
+   18: 		Q42Y = Q4FG / 0x14;
+   19: 		break;
+   20: 	case 0x02
+   21: 		actionBark(victim, 0x21, "* You feel disoriented and nauseous! *", "* " + getName(victim) + " looks extremely ill. *");
+
+[poisoned.m line 66]
+   58: trigger creation {
+   59: 	if (!Q5JE(this)) {
+   60: 		Q660(this);
+   61: 		return(0x00);
+   62: 	}
+   63: 	strength = getObjVar(this, "poison_strength");
+   64: 	setPoisoned(this, 0x01);
+   65: 	Q4R0 = 0x0F;
+→  66: 	Q5JB(this, strength);
+   67: 	Q5JF = (random(0x0A, 0x14) * strength);
+   68: 	callBack(this, Q4R0, 0x53);
+   69: 	return(0x01);
+   70: }
+   71: 
+   72: trigger callback(0x53) {
+   73: 	if (!Q5JE(this)) {
+   74: 		Q660(this);
+
+[poisoned.m line 90]
+   82: 	}
+   83: 	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
+   84: 	if (!Q5JE(this)) {
+   85: 		Q660(this);
+   86: 		return(0x00);
+   87: 	} else {
+   88: 		if (!random(0x00, 0x02)) {
+   89: 			strength = getObjVar(this, "poison_strength");
+→  90: 			Q5JB(this, strength);
+   91: 		}
+   92: 		callBack(this, Q4R0, 0x53);
+   93: 		return(0x00);
+   94: 	}
+   95: 	Q660(this);
+   96: 	return(0x00);
+   97: }
+   98: 
+
+
+--- CALL SITES: Q5JE (4 shown) ---
+[poisoned.m line 44]
+   36: 		actionBark(victim, 0x21, "* You are in extreme pain, and require immediate aid! *", "* " + getName(victim) + " begins to spasm uncontrollably. *");
+   37: 		Q42Y = Q4FG / 0x02;
+   38: 		Q4R0 = 0x05;
+   39: 		break;
+   40: 	}
+   41: 	return();
+   42: }
+   43: 
+→  44: function int Q5JE(obj victim) {
+   45: 	if (isDead(this)) {
+   46: 		return(0x00);
+   47: 	}
+   48: 	if (!hasObjVar(this, "poison_strength")) {
+   49: 		setObjVar(this, "poison_strength", 0x01);
+   50: 		return(0x01);
+   51: 	}
+   52: 	if (getCurHP(this) < 0x00) {
+
+[poisoned.m line 59]
+   51: 	}
+   52: 	if (getCurHP(this) < 0x00) {
+   53: 		return(0x00);
+   54: 	}
+   55: 	return(0x01);
+   56: }
+   57: 
+   58: trigger creation {
+→  59: 	if (!Q5JE(this)) {
+   60: 		Q660(this);
+   61: 		return(0x00);
+   62: 	}
+   63: 	strength = getObjVar(this, "poison_strength");
+   64: 	setPoisoned(this, 0x01);
+   65: 	Q4R0 = 0x0F;
+   66: 	Q5JB(this, strength);
+   67: 	Q5JF = (random(0x0A, 0x14) * strength);
+
+[poisoned.m line 73]
+   65: 	Q4R0 = 0x0F;
+   66: 	Q5JB(this, strength);
+   67: 	Q5JF = (random(0x0A, 0x14) * strength);
+   68: 	callBack(this, Q4R0, 0x53);
+   69: 	return(0x01);
+   70: }
+   71: 
+   72: trigger callback(0x53) {
+→  73: 	if (!Q5JE(this)) {
+   74: 		Q660(this);
+   75: 		return(0x00);
+   76: 	}
+   77: 	Q5JF--;
+   78: 	if (Q5JF < 0x01) {
+   79: 		systemMessage(this, "The poison seems to have worn off.");
+   80: 		Q660(this);
+   81: 		return(0x00);
+
+[poisoned.m line 84]
+   76: 	}
+   77: 	Q5JF--;
+   78: 	if (Q5JF < 0x01) {
+   79: 		systemMessage(this, "The poison seems to have worn off.");
+   80: 		Q660(this);
+   81: 		return(0x00);
+   82: 	}
+   83: 	doDamageType(NULL(), this, (Q42Y + 0x02), 0x08);
+→  84: 	if (!Q5JE(this)) {
+   85: 		Q660(this);
+   86: 		return(0x00);
+   87: 	} else {
+   88: 		if (!random(0x00, 0x02)) {
+   89: 			strength = getObjVar(this, "poison_strength");
+   90: 			Q5JB(this, strength);
+   91: 		}
+   92: 		callBack(this, Q4R0, 0x53);
+
+
+=== SCRIPT: polychec.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  polychec.Q5ME  [function]
+  polychec.Q5ME:Q51J  [local/param]
+  polychec.Q5ME:Q5FK  [local/param]
+  polychec.Q5ME:Q5JI  [local/param]
+
+--- FULL SOURCE: polychec.m ---
+inherits spelskil;
+
+member int Q4MY;
+
+trigger callback(0x71) {
+	detachScript(this, "polychec");
+	return(0x01);
+}
+
+function void Q5ME(obj it) {
+	if (Q4MY) {
+		return();
+	}
+	int Q51J;
+	list Q5FK;
+	string Q53Y;
+	int Q5JI;
+	int objSlot;
+	if (hasObjVar(it, "oldBodyType")) {
+		setType(it, getObjVar(it, "oldBodyType"));
+		removeObjVar(it, "oldBodyType");
+	}
+	if (hasObjVar(it, "oldHue")) {
+		setHue(it, getObjVar(it, "oldHue"));
+		removeObjVar(it, "oldHue");
+	}
+	if (hasObjListVar(it, "notMyItems")) {
+		getObjListVar(Q5FK, it, "notMyItems");
+		removeObjVar(it, "notMyItems");
+	}
+	Q5JI = numInList(Q5FK);
+	for (int x = 0x00; x < Q5JI; x++) {
+		objSlot = getObjVar(Q5FK[x], "objSlot");
+		removeObjVar(Q5FK[x], "objSlot");
+		Q51J = equipObj(Q5FK[x], it, objSlot);
+	}
+	shortcallback(it, 0x01, 0x71);
+	Q4MY = 0x01;
+	return();
+}
+
+trigger death {
+	Q5ME(this);
+	return(0x01);
+}
+
+trigger callback(0x14) {
+	Q5ME(this);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5ME (3 shown) ---
+[polychec.m line 10]
+    2: 
+    3: member int Q4MY;
+    4: 
+    5: trigger callback(0x71) {
+    6: 	detachScript(this, "polychec");
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q5ME(obj it) {
+   11: 	if (Q4MY) {
+   12: 		return();
+   13: 	}
+   14: 	int Q51J;
+   15: 	list Q5FK;
+   16: 	string Q53Y;
+   17: 	int Q5JI;
+   18: 	int objSlot;
+
+[polychec.m line 43]
+   35: 		Q51J = equipObj(Q5FK[x], it, objSlot);
+   36: 	}
+   37: 	shortcallback(it, 0x01, 0x71);
+   38: 	Q4MY = 0x01;
+   39: 	return();
+   40: }
+   41: 
+   42: trigger death {
+→  43: 	Q5ME(this);
+   44: 	return(0x01);
+   45: }
+   46: 
+   47: trigger callback(0x14) {
+   48: 	Q5ME(this);
+   49: 	return(0x00);
+   50: }
+   51: 
+
+[polychec.m line 48]
+   40: }
+   41: 
+   42: trigger death {
+   43: 	Q5ME(this);
+   44: 	return(0x01);
+   45: }
+   46: 
+   47: trigger callback(0x14) {
+→  48: 	Q5ME(this);
+   49: 	return(0x00);
+   50: }
+   51: 
+

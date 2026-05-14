@@ -1,0 +1,11 @@
+{
+  "spelskil.Q50H": "can_target_victim",
+  "spelskil.Q50L": "can_teleport_in",
+  "spelskil.Q50M": "can_teleport_out",
+  "spelskil.Q5UM": "check_target_in_range",
+  "spelskil.Q4ZK": "is_gate",
+  "spelskil.Q4ZK:Q65M": "obj_type",
+  "spelskil.Q50G": "is_targetable_mobile",
+  "spelskil.Q50J": "is_valid_obj",
+  "spelskil.Q50F": "is_in_map"
+}

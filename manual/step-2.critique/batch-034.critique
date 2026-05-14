@@ -1,0 +1,103 @@
+[
+  {
+    "script": "telknsisbase",
+    "commentary": "",
+    "renames": {
+      "telknsisbase.Q4CU": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tilesets",
+    "commentary": "Q5XQ destination is specifically swamp water (Q5Y3), not ocean water (Q686); the proposed name omits that distinction.",
+    "renames": {
+      "tilesets.Q537": { "verdict": "accept" },
+      "tilesets.Q537:Q4AS": { "verdict": "accept" },
+      "tilesets.Q537:Q4IF": { "verdict": "accept" },
+      "tilesets.Q537:Q583": { "verdict": "accept" },
+      "tilesets.Q537:Q4U5": { "verdict": "accept" },
+      "tilesets.Q537:Q5O8": { "verdict": "accept" },
+      "tilesets.Q537:Q4Q9": { "verdict": "accept" },
+      "tilesets.Q537:Q51D": { "verdict": "accept" },
+      "tilesets.Q537:Q52C": { "verdict": "accept" },
+      "tilesets.Q537:Q5TX": { "verdict": "accept" },
+      "tilesets.Q537:Q5VK": { "verdict": "accept" },
+      "tilesets.Q537:Q5XP": { "verdict": "accept" },
+      "tilesets.Q537:Q5Y3": { "verdict": "accept" },
+      "tilesets.Q537:Q686": { "verdict": "accept" },
+      "tilesets.Q537:Q54H": { "verdict": "accept" },
+      "tilesets.Q537:Q4IQ": { "verdict": "accept" },
+      "tilesets.Q537:Q5VG": { "verdict": "accept" },
+      "tilesets.Q537:Q51C": { "verdict": "accept" },
+      "tilesets.Q537:Q4UA": { "verdict": "accept" },
+      "tilesets.Q537:Q4IP": { "verdict": "accept" },
+      "tilesets.Q537:Q45U": { "verdict": "accept" },
+      "tilesets.Q537:Q4IG": { "verdict": "accept" },
+      "tilesets.Q537:Q584": { "verdict": "accept" },
+      "tilesets.Q537:Q5O9": { "verdict": "accept" },
+      "tilesets.Q537:Q51E": { "verdict": "accept" },
+      "tilesets.Q537:Q4QA": { "verdict": "accept" },
+      "tilesets.Q537:Q4QD": { "verdict": "accept" },
+      "tilesets.Q537:Q4QE": { "verdict": "accept" },
+      "tilesets.Q537:Q4QF": { "verdict": "accept" },
+      "tilesets.Q537:Q51G": { "verdict": "accept" },
+      "tilesets.Q537:Q51I": { "verdict": "accept" },
+      "tilesets.Q537:Q585": { "verdict": "accept" },
+      "tilesets.Q537:Q586": { "verdict": "accept" },
+      "tilesets.Q537:Q587": { "verdict": "accept" },
+      "tilesets.Q537:Q588": { "verdict": "accept" },
+      "tilesets.Q537:Q589": { "verdict": "accept" },
+      "tilesets.Q537:Q5OA": { "verdict": "accept" },
+      "tilesets.Q537:Q5TY": { "verdict": "accept" },
+      "tilesets.Q537:Q5U0": { "verdict": "accept" },
+      "tilesets.Q537:Q5XQ": { "verdict": "suggest", "suggestion": "swamp_muck_to_swamp_water", "reason": "The string literal is 'Swamp Muck to Swamp Water' and the destination is the swamp_water (Q5Y3) tileset, not regular water (Q686)." },
+      "tilesets.Q537:Q647": { "verdict": "accept" },
+      "tilesets.Q537:Q4U7": { "verdict": "accept" },
+      "tilesets.Q537:Q4U6": { "verdict": "accept" },
+      "tilesets.Q537:Q4QC": { "verdict": "accept" },
+      "tilesets.Q537:Q4QB": { "verdict": "accept" },
+      "tilesets.Q537:Q51H": { "verdict": "accept" },
+      "tilesets.Q537:Q51F": { "verdict": "accept" },
+      "tilesets.Q537:Q5U2": { "verdict": "accept" },
+      "tilesets.Q537:Q5TZ": { "verdict": "accept" },
+      "tilesets.Q537:Q4U8": { "verdict": "accept" },
+      "tilesets.Q537:Q4U9": { "verdict": "accept" },
+      "tilesets.Q537:Q5OC": { "verdict": "accept" },
+      "tilesets.Q537:Q5OB": { "verdict": "accept" },
+      "tilesets.Q537:Q5U3": { "verdict": "accept" },
+      "tilesets.Q537:Q5U1": { "verdict": "accept" },
+      "tilesets.Q537:Q4NM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tinker",
+    "commentary": "Q46J manages tool durability on each use rather than performing the use action itself; wear_tool is more precise.",
+    "renames": {
+      "tinker.Q46J": { "verdict": "suggest", "suggestion": "wear_tool", "reason": "The function decrements a tool's lifeRemaining counter and returns whether it was destroyed, which describes wear/durability tracking rather than the use action itself." },
+      "tinker.Q5IH": { "verdict": "accept" },
+      "tinker.Q46J:Q66L": { "verdict": "accept" },
+      "tinker.Q5IH:Q68S": { "verdict": "accept" },
+      "tinker.Q5IH:Q56O": { "verdict": "accept" },
+      "tinker.Q5IH:Q5HA": { "verdict": "accept" },
+      "tinker.Q5IH:Q5AI": { "verdict": "accept" },
+      "tinker.Q5IH:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "torch",
+    "commentary": "",
+    "renames": {
+      "torch.Q532": { "verdict": "accept" },
+      "torch.Q659": { "verdict": "accept" },
+      "torch.Q658": { "verdict": "accept" },
+      "torch.Q49C": { "verdict": "accept" },
+      "torch.Q532:Q62A": { "verdict": "accept" },
+      "torch.Q659:Q62A": { "verdict": "accept" },
+      "torch.Q659:Q527": { "verdict": "accept" },
+      "torch.Q659:Q47F": { "verdict": "accept" },
+      "torch.Q659:Q5BO": { "verdict": "accept" },
+      "torch.Q659:Q5CB": { "verdict": "accept" },
+      "torch.Q658:Q62A": { "verdict": "accept" },
+      "torch.Q49C:Q62A": { "verdict": "accept" }
+    }
+  }
+]

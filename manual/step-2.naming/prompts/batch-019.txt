@@ -1,0 +1,835 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+shortCallback(obj, int, int)
+message(obj, str, list)
+multimessage(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+int isInObjVarListSet(obj, str, any)
+obj NULL()
+setDefaultReturn(int)
+int isMobile(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+getMobsInRange(list, loc, int)
+int isHidden(obj)
+str getName(obj)
+int isValid(obj)
+int inJusticeRegion(loc)
+
+=== SCRIPT: guarded.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  guarded.Q49I  [function]
+  guarded.Q49I:Q65M  [local/param]
+  guarded.Q49I:Q5QN  [local/param]
+  guarded.Q49I:Q44M  [local/param]
+  guarded.Q49I:Q5BU  [local/param]
+  guarded.Q59K  [function]
+  guarded.Q59K:Q57V  [local/param]
+  guarded.Q59K:Q4FI  [local/param]
+
+--- FULL SOURCE: guarded.m ---
+inherits globals;
+
+forward void Q672();
+
+trigger objectloaded {
+	if (!hasObjVar(this, "myGuards")) {
+		return(0x01);
+	}
+	list myGuards;
+	getObjListVar(myGuards, this, "myGuards");
+	int num = Q5MA(myGuards);
+	setObjVar(this, "myGuards", myGuards);
+	return(0x01);
+}
+
+function void Q41I(obj Q47S, obj corpse) {
+	if (corpse == NULL()) {
+		bark(Q47S, "CORPSE BAD (flobbitz)");
+	} else {
+		bark(Q47S, "CORPSE OK (flobbitz)");
+	}
+	return();
+}
+
+function void Q49I(int Q65M, obj user, obj Q5QN) {
+	int i;
+	obj Q44M;
+	list myGuards;
+	list Q5BU;
+	if (!hasObjVar(this, "myGuards")) {
+		return();
+	}
+	getObjListVar(myGuards, this, "myGuards");
+	for (i = 0x00; i < numInList(myGuards); i++) {
+		Q44M = myGuards[i];
+		if (isValid(Q44M)) {
+			appendToList(Q5BU, Q44M);
+		}
+	}
+	setObjVar(this, "myGuards", Q5BU);
+	if (inJusticeRegion(getLocation(this))) {
+		return();
+	}
+	for (i = 0x00; i < numInList(Q5BU); i++) {
+		Q44M = Q5BU[i];
+		setObjVar(Q44M, "guardedObjectOffender", user);
+		setObjVar(Q44M, "guardedObjectComplaint", Q65M);
+		setObjVar(Q44M, "guardedObjectSecond", Q5QN);
+		setObjVar(Q44M, "guardedObjectSender", this);
+		shortCallback(Q44M, 0x01, 0x52);
+	}
+	return();
+}
+
+trigger ooruse {
+	Q672();
+	if (isMobile(this)) {
+		return(0x01);
+	}
+	Q49I(0x00, user, NULL());
+	return(0x01);
+}
+
+function int Q59K() {
+	list Q57V;
+	obj x;
+	obj y;
+	if (!hasObjVar(this, "myGuards")) {
+		return(0x00);
+	}
+	getMobsInRange(Q57V, getLocation(this), 0x0A);
+	for (int i = 0x00; i < numInList(Q57V); i++) {
+		obj Q4FI = Q57V[i];
+		if (isInObjVarListSet(this, "myGuards", Q4FI)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+trigger enterrange(0x05) {
+	Q672();
+	if (!inJusticeRegion(getLocation(this))) {
+		if (isMobile(this)) {
+			if (Q59K()) {
+				if (!isHidden(this)) {
+					ebarkTo(this, target, "[guarded]");
+				}
+			}
+		} else {
+			if (getObjType(this) != 0x01) {
+				if (Q59K()) {
+					if (!isHidden(this)) {
+						ebarkTo(this, target, getName(this) + " looks like it is being guarded.");
+					}
+				}
+			}
+		}
+	}
+	Q49I(0x01, target, NULL());
+	return(0x01);
+}
+
+trigger gotattacked {
+	Q672();
+	Q49I(0x02, attacker, NULL());
+	return(0x01);
+}
+
+trigger washit {
+	Q672();
+	Q49I(0x02, attacker, NULL());
+	return(0x01);
+}
+
+trigger wasgotten {
+	Q672();
+	Q49I(0x02, getter, NULL());
+	return(0x01);
+}
+
+trigger death {
+	Q672();
+	Q49I(0x03, attacker, corpse);
+	return(0x01);
+}
+
+trigger lookedat {
+	Q672();
+	if (!inJusticeRegion(getLocation(this))) {
+		if (!isHidden(this)) {
+			ebarkTo(this, looker, "[guarded]");
+		}
+	}
+	return(0x01);
+}
+
+function void Q672() {
+	setDefaultReturn(0x01);
+	if (Q59K()) {
+		return();
+	}
+	removeObjVar(this, "myGuards");
+	detachScript(this, "guarded");
+	return();
+}
+
+
+--- CALL SITES: Q49I (5 shown) ---
+[guarded.m line 25]
+   17: 	if (corpse == NULL()) {
+   18: 		bark(Q47S, "CORPSE BAD (flobbitz)");
+   19: 	} else {
+   20: 		bark(Q47S, "CORPSE OK (flobbitz)");
+   21: 	}
+   22: 	return();
+   23: }
+   24: 
+→  25: function void Q49I(int Q65M, obj user, obj Q5QN) {
+   26: 	int i;
+   27: 	obj Q44M;
+   28: 	list myGuards;
+   29: 	list Q5BU;
+   30: 	if (!hasObjVar(this, "myGuards")) {
+   31: 		return();
+   32: 	}
+   33: 	getObjListVar(myGuards, this, "myGuards");
+
+[guarded.m line 60]
+   52: 	return();
+   53: }
+   54: 
+   55: trigger ooruse {
+   56: 	Q672();
+   57: 	if (isMobile(this)) {
+   58: 		return(0x01);
+   59: 	}
+→  60: 	Q49I(0x00, user, NULL());
+   61: 	return(0x01);
+   62: }
+   63: 
+   64: function int Q59K() {
+   65: 	list Q57V;
+   66: 	obj x;
+   67: 	obj y;
+   68: 	if (!hasObjVar(this, "myGuards")) {
+
+[guarded.m line 100]
+   92: 				if (Q59K()) {
+   93: 					if (!isHidden(this)) {
+   94: 						ebarkTo(this, target, getName(this) + " looks like it is being guarded.");
+   95: 					}
+   96: 				}
+   97: 			}
+   98: 		}
+   99: 	}
+→ 100: 	Q49I(0x01, target, NULL());
+  101: 	return(0x01);
+  102: }
+  103: 
+  104: trigger gotattacked {
+  105: 	Q672();
+  106: 	Q49I(0x02, attacker, NULL());
+  107: 	return(0x01);
+  108: }
+
+[guarded.m line 106]
+   98: 		}
+   99: 	}
+  100: 	Q49I(0x01, target, NULL());
+  101: 	return(0x01);
+  102: }
+  103: 
+  104: trigger gotattacked {
+  105: 	Q672();
+→ 106: 	Q49I(0x02, attacker, NULL());
+  107: 	return(0x01);
+  108: }
+  109: 
+  110: trigger washit {
+  111: 	Q672();
+  112: 	Q49I(0x02, attacker, NULL());
+  113: 	return(0x01);
+  114: }
+
+[guarded.m line 112]
+  104: trigger gotattacked {
+  105: 	Q672();
+  106: 	Q49I(0x02, attacker, NULL());
+  107: 	return(0x01);
+  108: }
+  109: 
+  110: trigger washit {
+  111: 	Q672();
+→ 112: 	Q49I(0x02, attacker, NULL());
+  113: 	return(0x01);
+  114: }
+  115: 
+  116: trigger wasgotten {
+  117: 	Q672();
+  118: 	Q49I(0x02, getter, NULL());
+  119: 	return(0x01);
+  120: }
+
+
+--- CALL SITES: Q59K (4 shown) ---
+[guarded.m line 64]
+   56: 	Q672();
+   57: 	if (isMobile(this)) {
+   58: 		return(0x01);
+   59: 	}
+   60: 	Q49I(0x00, user, NULL());
+   61: 	return(0x01);
+   62: }
+   63: 
+→  64: function int Q59K() {
+   65: 	list Q57V;
+   66: 	obj x;
+   67: 	obj y;
+   68: 	if (!hasObjVar(this, "myGuards")) {
+   69: 		return(0x00);
+   70: 	}
+   71: 	getMobsInRange(Q57V, getLocation(this), 0x0A);
+   72: 	for (int i = 0x00; i < numInList(Q57V); i++) {
+
+[guarded.m line 85]
+   77: 	}
+   78: 	return(0x00);
+   79: }
+   80: 
+   81: trigger enterrange(0x05) {
+   82: 	Q672();
+   83: 	if (!inJusticeRegion(getLocation(this))) {
+   84: 		if (isMobile(this)) {
+→  85: 			if (Q59K()) {
+   86: 				if (!isHidden(this)) {
+   87: 					ebarkTo(this, target, "[guarded]");
+   88: 				}
+   89: 			}
+   90: 		} else {
+   91: 			if (getObjType(this) != 0x01) {
+   92: 				if (Q59K()) {
+   93: 					if (!isHidden(this)) {
+
+[guarded.m line 92]
+   84: 		if (isMobile(this)) {
+   85: 			if (Q59K()) {
+   86: 				if (!isHidden(this)) {
+   87: 					ebarkTo(this, target, "[guarded]");
+   88: 				}
+   89: 			}
+   90: 		} else {
+   91: 			if (getObjType(this) != 0x01) {
+→  92: 				if (Q59K()) {
+   93: 					if (!isHidden(this)) {
+   94: 						ebarkTo(this, target, getName(this) + " looks like it is being guarded.");
+   95: 					}
+   96: 				}
+   97: 			}
+   98: 		}
+   99: 	}
+  100: 	Q49I(0x01, target, NULL());
+
+[guarded.m line 140]
+  132: 			ebarkTo(this, looker, "[guarded]");
+  133: 		}
+  134: 	}
+  135: 	return(0x01);
+  136: }
+  137: 
+  138: function void Q672() {
+  139: 	setDefaultReturn(0x01);
+→ 140: 	if (Q59K()) {
+  141: 		return();
+  142: 	}
+  143: 	removeObjVar(this, "myGuards");
+  144: 	detachScript(this, "guarded");
+  145: 	return();
+  146: }
+  147: 
+
+
+=== SCRIPT: guildbase.m ===
+Inherits: multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  guildbase.Q4RE  [function]
+  guildbase.Q4RR  [function]
+  guildbase.Q4RT  [function]
+  guildbase.Q4RT:Q65M  [local/param]
+  guildbase.Q4RT:Q65P  [local/param]
+  guildbase.Q4RS  [function]
+  guildbase.Q4RS:Q65M  [local/param]
+  guildbase.Q4RS:Q65P  [local/param]
+  guildbase.Q4RV  [function]
+  guildbase.Q4RV:Q65M  [local/param]
+  guildbase.Q4RV:Q5OM  [local/param]
+  guildbase.Q4RU  [function]
+  guildbase.Q4RU:Q65M  [local/param]
+  guildbase.Q4RU:Q5OM  [local/param]
+
+--- FULL SOURCE: guildbase.m ---
+inherits multistuff;
+
+function string Q4RE(obj player) {
+	string name;
+	if (hasObjVar(player, "origName")) {
+		name = getObjVar(player, "origName");
+	} else {
+		name = getName(player);
+	}
+	return(name);
+}
+
+function int Q4RR() {
+	if (!hasObjVar(this, "guildType")) {
+		return(0x00);
+	}
+	return(getObjVar(this, "guildType"));
+}
+
+function string Q4RT(int Q65M) {
+	string Q65P;
+	switch(Q65M) {
+	case 0x02
+		Q65P = "an order";
+		break;
+	case 0x03
+		Q65P = "a chaos";
+		break;
+	default
+		Q65P = "a standard";
+		break;
+	}
+	return(Q65P);
+}
+
+function string Q4RS(int Q65M) {
+	string Q65P;
+	switch(Q65M) {
+	case 0x02
+		Q65P = "(Order)";
+		break;
+	case 0x03
+		Q65P = "(Chaos)";
+		break;
+	default
+		Q65P = "";
+		break;
+	}
+	return(Q65P);
+}
+
+function string Q4RV(int Q65M) {
+	string Q5OM;
+	switch(Q65M) {
+	case 0x02
+		Q5OM = "orderguildstone";
+		break;
+	case 0x03
+		Q5OM = "chaosguildstone";
+		break;
+	default
+		Q5OM = "guildstone";
+		break;
+	}
+	return(Q5OM);
+}
+
+function string Q4RU(int Q65M) {
+	string Q5OM;
+	switch(Q65M) {
+	case 0x02
+		Q5OM = "orderguild";
+		break;
+	case 0x03
+		Q5OM = "chaosguild";
+		break;
+	default
+		Q5OM = "";
+		break;
+	}
+	return(Q5OM);
+}
+
+function int Q56L(obj player, int Q65M) {
+	string Q5OM = Q4RU(Q65M);
+	if (Q5OM == "") {
+		return(0x01);
+	}
+	list args;
+	if (hasScript(player, Q5OM)) {
+		message(player, "checkGuildRequirements", args);
+	} else {
+		attachScript(player, Q5OM);
+		message(player, "checkGuildRequirements", args);
+		detachScript(player, Q5OM);
+	}
+	int Q56Y = getObjVar(player, "metGuildRequirements");
+	removeObjVar(player, "metGuildRequirements");
+	return(Q56Y);
+}
+
+function void Q5MP(obj player) {
+	list args;
+	if (!hasObjVar(player, "guildstoneId")) {
+		message(player, "removedFromGuild", args);
+		return();
+	}
+	obj Q4XN = getObjVar(player, "guildstoneId");
+	list info = Q4RE(player);
+	if (Q4XN == NULL()) {
+		message(player, "removedFromGuild", args);
+		return();
+	}
+	multimessage(Q4XN, "removeFromGuild", info);
+	message(player, "removedFromGuild", args);
+	return();
+}
+
+
+--- CALL SITES: Q4RE (2 shown) ---
+[guildbase.m line 3]
+    1: inherits multistuff;
+    2: 
+→   3: function string Q4RE(obj player) {
+    4: 	string name;
+    5: 	if (hasObjVar(player, "origName")) {
+    6: 		name = getObjVar(player, "origName");
+    7: 	} else {
+    8: 		name = getName(player);
+    9: 	}
+   10: 	return(name);
+   11: }
+
+[guildbase.m line 109]
+  101: 
+  102: function void Q5MP(obj player) {
+  103: 	list args;
+  104: 	if (!hasObjVar(player, "guildstoneId")) {
+  105: 		message(player, "removedFromGuild", args);
+  106: 		return();
+  107: 	}
+  108: 	obj Q4XN = getObjVar(player, "guildstoneId");
+→ 109: 	list info = Q4RE(player);
+  110: 	if (Q4XN == NULL()) {
+  111: 		message(player, "removedFromGuild", args);
+  112: 		return();
+  113: 	}
+  114: 	multimessage(Q4XN, "removeFromGuild", info);
+  115: 	message(player, "removedFromGuild", args);
+  116: 	return();
+  117: }
+
+
+--- CALL SITES: Q4RR (5 shown) ---
+[guildbase.m line 13]
+    5: 	if (hasObjVar(player, "origName")) {
+    6: 		name = getObjVar(player, "origName");
+    7: 	} else {
+    8: 		name = getName(player);
+    9: 	}
+   10: 	return(name);
+   11: }
+   12: 
+→  13: function int Q4RR() {
+   14: 	if (!hasObjVar(this, "guildType")) {
+   15: 		return(0x00);
+   16: 	}
+   17: 	return(getObjVar(this, "guildType"));
+   18: }
+   19: 
+   20: function string Q4RT(int Q65M) {
+   21: 	string Q65P;
+
+[player.m line 22]
+   14: 		if (hasObjVar(this, "isGuildmaster")) {
+   15: 			string x = getObjVar(this, "gmTitle");
+   16: 			ab = x + ", " + ab;
+   17: 		} else {
+   18: 			if (myGuildTitle() != " ") {
+   19: 				ab = myGuildTitle() + ", " + ab;
+   20: 			}
+   21: 		}
+→  22: 		ab = "[" + ab + "]" + " " + Q4RS(Q4RR());
+   23: 		barkTo(this, looker, ab);
+   24: 	}
+   25: 	return(0x01);
+   26: }
+   27: 
+   28: trigger objectloaded {
+   29: 	Q4TI(this);
+   30: 	return(0x01);
+
+[player.m line 124]
+  116: 	}
+  117: 	if (!hasObjVar(this, "myGuildTitle")) {
+  118: 		setObjVar(this, "myGuildTitle", " ");
+  119: 	}
+  120: 	if (Q43O != myGuildTitle()) {
+  121: 		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+  122: 		setObjVar(this, "myGuildTitle", Q43O);
+  123: 	}
+→ 124: 	if (Q43N != Q4RR()) {
+  125: 		systemMessage(this, "Your guild is now " + Q4RT(Q43N) + " guild.");
+  126: 	}
+  127: 	sendToNearbyPlayers(this, 0x00);
+  128: 	if (Q56L(this, Q43N)) {
+  129: 		if (Q43N != Q4RR()) {
+  130: 			message(this, "removedFromSpecialGuild", args);
+  131: 			setObjVar(this, "guildType", Q43N);
+  132: 			string Q5IV = Q4RU(Q43N);
+
+[player.m line 129]
+  121: 		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+  122: 		setObjVar(this, "myGuildTitle", Q43O);
+  123: 	}
+  124: 	if (Q43N != Q4RR()) {
+  125: 		systemMessage(this, "Your guild is now " + Q4RT(Q43N) + " guild.");
+  126: 	}
+  127: 	sendToNearbyPlayers(this, 0x00);
+  128: 	if (Q56L(this, Q43N)) {
+→ 129: 		if (Q43N != Q4RR()) {
+  130: 			message(this, "removedFromSpecialGuild", args);
+  131: 			setObjVar(this, "guildType", Q43N);
+  132: 			string Q5IV = Q4RU(Q43N);
+  133: 			if (Q5IV != "") {
+  134: 				attachScript(this, Q5IV);
+  135: 				message(this, "addedToSpecialGuild", args);
+  136: 			}
+  137: 		}
+
+[virtueguild.m line 23]
+   15: 
+   16: function void removedFromSpecialGuild() {
+   17: 	obj Q5RU = getItemAtSlot(this, 0x02);
+   18: 	if (Q5RU != NULL()) {
+   19: 		list args;
+   20: 		message(Q5RU, "destroyVirtueShield", args);
+   21: 	}
+   22: 	setDefaultReturn(0x01);
+→  23: 	detachScript(this, Q4RU(Q4RR()));
+   24: 	return();
+   25: }
+   26: 
+   27: trigger message("removedFromGuild") {
+   28: 	removedFromSpecialGuild();
+   29: 	return(0x01);
+   30: }
+   31: 
+
+
+--- CALL SITES: Q4RT (2 shown) ---
+[guildbase.m line 20]
+   12: 
+   13: function int Q4RR() {
+   14: 	if (!hasObjVar(this, "guildType")) {
+   15: 		return(0x00);
+   16: 	}
+   17: 	return(getObjVar(this, "guildType"));
+   18: }
+   19: 
+→  20: function string Q4RT(int Q65M) {
+   21: 	string Q65P;
+   22: 	switch(Q65M) {
+   23: 	case 0x02
+   24: 		Q65P = "an order";
+   25: 		break;
+   26: 	case 0x03
+   27: 		Q65P = "a chaos";
+   28: 		break;
+
+[player.m line 125]
+  117: 	if (!hasObjVar(this, "myGuildTitle")) {
+  118: 		setObjVar(this, "myGuildTitle", " ");
+  119: 	}
+  120: 	if (Q43O != myGuildTitle()) {
+  121: 		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
+  122: 		setObjVar(this, "myGuildTitle", Q43O);
+  123: 	}
+  124: 	if (Q43N != Q4RR()) {
+→ 125: 		systemMessage(this, "Your guild is now " + Q4RT(Q43N) + " guild.");
+  126: 	}
+  127: 	sendToNearbyPlayers(this, 0x00);
+  128: 	if (Q56L(this, Q43N)) {
+  129: 		if (Q43N != Q4RR()) {
+  130: 			message(this, "removedFromSpecialGuild", args);
+  131: 			setObjVar(this, "guildType", Q43N);
+  132: 			string Q5IV = Q4RU(Q43N);
+  133: 			if (Q5IV != "") {
+
+
+--- CALL SITES: Q4RS (2 shown) ---
+[guildbase.m line 36]
+   28: 		break;
+   29: 	default
+   30: 		Q65P = "a standard";
+   31: 		break;
+   32: 	}
+   33: 	return(Q65P);
+   34: }
+   35: 
+→  36: function string Q4RS(int Q65M) {
+   37: 	string Q65P;
+   38: 	switch(Q65M) {
+   39: 	case 0x02
+   40: 		Q65P = "(Order)";
+   41: 		break;
+   42: 	case 0x03
+   43: 		Q65P = "(Chaos)";
+   44: 		break;
+
+[player.m line 22]
+   14: 		if (hasObjVar(this, "isGuildmaster")) {
+   15: 			string x = getObjVar(this, "gmTitle");
+   16: 			ab = x + ", " + ab;
+   17: 		} else {
+   18: 			if (myGuildTitle() != " ") {
+   19: 				ab = myGuildTitle() + ", " + ab;
+   20: 			}
+   21: 		}
+→  22: 		ab = "[" + ab + "]" + " " + Q4RS(Q4RR());
+   23: 		barkTo(this, looker, ab);
+   24: 	}
+   25: 	return(0x01);
+   26: }
+   27: 
+   28: trigger objectloaded {
+   29: 	Q4TI(this);
+   30: 	return(0x01);
+
+
+--- CALL SITES: Q4RV (1 shown) ---
+[guildbase.m line 52]
+   44: 		break;
+   45: 	default
+   46: 		Q65P = "";
+   47: 		break;
+   48: 	}
+   49: 	return(Q65P);
+   50: }
+   51: 
+→  52: function string Q4RV(int Q65M) {
+   53: 	string Q5OM;
+   54: 	switch(Q65M) {
+   55: 	case 0x02
+   56: 		Q5OM = "orderguildstone";
+   57: 		break;
+   58: 	case 0x03
+   59: 		Q5OM = "chaosguildstone";
+   60: 		break;
+
+
+--- CALL SITES: Q4RU (4 shown) ---
+[guildbase.m line 68]
+   60: 		break;
+   61: 	default
+   62: 		Q5OM = "guildstone";
+   63: 		break;
+   64: 	}
+   65: 	return(Q5OM);
+   66: }
+   67: 
+→  68: function string Q4RU(int Q65M) {
+   69: 	string Q5OM;
+   70: 	switch(Q65M) {
+   71: 	case 0x02
+   72: 		Q5OM = "orderguild";
+   73: 		break;
+   74: 	case 0x03
+   75: 		Q5OM = "chaosguild";
+   76: 		break;
+
+[guildbase.m line 85]
+   77: 	default
+   78: 		Q5OM = "";
+   79: 		break;
+   80: 	}
+   81: 	return(Q5OM);
+   82: }
+   83: 
+   84: function int Q56L(obj player, int Q65M) {
+→  85: 	string Q5OM = Q4RU(Q65M);
+   86: 	if (Q5OM == "") {
+   87: 		return(0x01);
+   88: 	}
+   89: 	list args;
+   90: 	if (hasScript(player, Q5OM)) {
+   91: 		message(player, "checkGuildRequirements", args);
+   92: 	} else {
+   93: 		attachScript(player, Q5OM);
+
+[player.m line 132]
+  124: 	if (Q43N != Q4RR()) {
+  125: 		systemMessage(this, "Your guild is now " + Q4RT(Q43N) + " guild.");
+  126: 	}
+  127: 	sendToNearbyPlayers(this, 0x00);
+  128: 	if (Q56L(this, Q43N)) {
+  129: 		if (Q43N != Q4RR()) {
+  130: 			message(this, "removedFromSpecialGuild", args);
+  131: 			setObjVar(this, "guildType", Q43N);
+→ 132: 			string Q5IV = Q4RU(Q43N);
+  133: 			if (Q5IV != "") {
+  134: 				attachScript(this, Q5IV);
+  135: 				message(this, "addedToSpecialGuild", args);
+  136: 			}
+  137: 		}
+  138: 	} else {
+  139: 		systemMessage(this, "You are no longer qualified to be a member of your guild.");
+  140: 		Q5MP(this);
+
+[virtueguild.m line 23]
+   15: 
+   16: function void removedFromSpecialGuild() {
+   17: 	obj Q5RU = getItemAtSlot(this, 0x02);
+   18: 	if (Q5RU != NULL()) {
+   19: 		list args;
+   20: 		message(Q5RU, "destroyVirtueShield", args);
+   21: 	}
+   22: 	setDefaultReturn(0x01);
+→  23: 	detachScript(this, Q4RU(Q4RR()));
+   24: 	return();
+   25: }
+   26: 
+   27: trigger message("removedFromGuild") {
+   28: 	removedFromSpecialGuild();
+   29: 	return(0x01);
+   30: }
+   31: 
+

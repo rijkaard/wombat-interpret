@@ -1,0 +1,51 @@
+[
+  {
+    "script": "statfix",
+    "commentary": "",
+    "renames": {
+      "statfix.Q5LY": { "verdict": "accept" },
+      "statfix.Q5ML": { "verdict": "accept" },
+      "statfix.Q5ON": { "verdict": "accept" },
+      "statfix.Q5LY:Q68S": { "verdict": "accept" },
+      "statfix.Q5ML:Q68S": { "verdict": "accept" },
+      "statfix.Q5ML:Q5W5": { "verdict": "accept" },
+      "statfix.Q5ML:Q5LU": { "verdict": "accept" },
+      "statfix.Q5ML:Q5W0": { "verdict": "accept" },
+      "statfix.Q5ML:Q5NC": { "verdict": "accept" },
+      "statfix.Q5ML:Q5NG": { "verdict": "accept" },
+      "statfix.Q5ON:Q5OQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "stealing",
+    "commentary": "",
+    "renames": {
+      "stealing.Q4ZF": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sumdeadtemp",
+    "commentary": "Q5AF checks object type against 0x2006 which is the corpse tile type, not a human-specific check — the function name overstates its specificity.",
+    "renames": {
+      "sumdeadtemp.Q5AA": { "verdict": "accept" },
+      "sumdeadtemp.Q5AF": { "verdict": "suggest", "suggestion": "is_corpse_type", "reason": "The function checks only the object type against 0x2006 (the generic corpse type), not whether it is a human corpse specifically." },
+      "sumdeadtemp.Q4SB": { "verdict": "accept" },
+      "sumdeadtemp.Q5AA:Q4E4": { "verdict": "accept" },
+      "sumdeadtemp.Q5AA:Q61K": { "verdict": "accept" },
+      "sumdeadtemp.Q5AA:Q5NC": { "verdict": "accept" },
+      "sumdeadtemp.Q5AF:Q68D": { "verdict": "accept" },
+      "sumdeadtemp.Q4SB:Q5UZ": { "verdict": "suggest", "suggestion": "flags", "reason": "The parameter is unused in the function body so the name is arbitrary, but 'flags' matches the caller's usage pattern." }
+    }
+  },
+  {
+    "script": "swapitem",
+    "commentary": "",
+    "renames": {
+      "swapitem.Q5XR": { "verdict": "accept" },
+      "swapitem.Q5XR:Q5G0": { "verdict": "accept" },
+      "swapitem.Q5XR:Q5G2": { "verdict": "accept" },
+      "swapitem.Q5XR:Q5WW": { "verdict": "accept" },
+      "swapitem.Q5XR:Q5WV": { "verdict": "accept" }
+    }
+  }
+]

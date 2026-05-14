@@ -1,0 +1,1554 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+removeSpecificItem(list, any)
+concat(str, str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int findGoodSpotNearWithElev(C, int, int, int, int, int)
+setType(obj, int)
+int isContainer(obj)
+int isInContainer(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int getFameLevel(obj)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+str getName(obj)
+int isValid(obj)
+int isAtHome(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+resetMultiCarriedDecay(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+obj createGlobalObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+destroyOne(obj)
+int canHold(obj, obj)
+getCurrentTimeStr(str)
+
+=== SCRIPT: keyring.m ===
+Inherits: add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  keyring.Q4ZG  [function]
+  keyring.Q4ZG:Q4XN  [local/param]
+  keyring.Q51U  [function]
+  keyring.Q51U:Q5NV  [local/param]
+  keyring.Q51U:Q51V  [local/param]
+  keyring.Q51U:Q4EJ  [local/param]
+  keyring.Q51U:Q51R  [local/param]
+  keyring.Q4BK  [function]
+  keyring.Q4BK:Q4XN  [local/param]
+  keyring.Q4BK:Q5OK  [local/param]
+
+--- FULL SOURCE: keyring.m ---
+inherits add_door_to_key;
+
+function void Q51S(obj Q5NV, int add) {
+	int Q65M = getObjType(Q5NV);
+	list Q4E4;
+	getContents(Q4E4, Q5NV);
+	int num = numInList(Q4E4);
+	num = num + add;
+	int newtype;
+	if (num < 0x00) {
+		newtype = 0x1011;
+	} else {
+		switch(num) {
+		case 0x00
+			newtype = 0x1011;
+			break;
+		case 0x01
+		case 0x02
+			newtype = 0x1769;
+			break;
+		case 0x03
+		case 0x04
+			newtype = 0x176A;
+			break;
+		default
+			newtype = 0x176B;
+			break;
+		}
+	}
+	if (Q65M != newtype) {
+		setType(Q5NV, newtype);
+	}
+	return;
+}
+
+function int Q4ZG(obj Q4XN) {
+	return(hasObjVar(Q4XN, "whatIUnlock"));
+}
+
+trigger use {
+	systemMessage(user, "What do you want to unlock?");
+	targetObj(user, this);
+	return(0x00);
+}
+
+function int Q51T(obj Q5NV, obj user) {
+	obj container = getItemAtSlot(user, 0x15);
+	if (container == NULL()) {
+		return(0x01);
+	}
+	if (!isContainer(container)) {
+		return(0x01);
+	}
+	list Q51V;
+	getContents(Q51V, Q5NV);
+	int num = numInList(Q51V);
+	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		obj Q51R = Q51V[Q4EJ];
+		int Q5NC = putObjContainer(Q51R, container);
+	}
+	Q51S(Q5NV, 0x00);
+	systemMessage(user, "You open the keyring.");
+	return(0x01);
+}
+
+function int Q51U(obj Q5NV, obj user, obj usedon) {
+	list Q51V;
+	getContents(Q51V, Q5NV);
+	int num = numInList(Q51V);
+	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		obj Q51R = Q51V[Q4EJ];
+		if (Q51O(Q51R, usedon)) {
+			if (Q51Q(Q51R, usedon)) {
+				barkTo(usedon, user, "You lock " + getName(usedon) + ".");
+			} else {
+				barkTo(usedon, user, "You unlock " + getName(usedon) + ".");
+			}
+			return(0x01);
+		}
+	}
+	barkTo(usedon, user, "You do not have a key for " + getName(usedon) + ".");
+	return(0x01);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (usedon == this) {
+		return(Q51T(this, user));
+	}
+	return(Q51U(this, user, usedon));
+}
+
+trigger give {
+	if (!Q4ZG(givenobj)) {
+		systemMessage(giver, "Only non-blank keys can be put on a keyring.");
+		return(0x00);
+	}
+	Q51S(this, 0x01);
+	systemMessage(giver, "You put the key on the keyring.");
+	int Q527 = putObjContainer(givenobj, this);
+	return(0x00);
+}
+
+function int Q4BK(obj Q4XN, string Q5OK) {
+	if (hasScript(Q4XN, Q5OK)) {
+		detachScript(Q4XN, Q5OK);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger objectloaded {
+	int Q5NC;
+	Q5NC = Q4BK(this, "5993");
+	Q5NC = Q4BK(this, "5994");
+	Q5NC = Q4BK(this, "5995");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4ZG (2 shown) ---
+[keyring.m line 36]
+   28: 		}
+   29: 	}
+   30: 	if (Q65M != newtype) {
+   31: 		setType(Q5NV, newtype);
+   32: 	}
+   33: 	return;
+   34: }
+   35: 
+→  36: function int Q4ZG(obj Q4XN) {
+   37: 	return(hasObjVar(Q4XN, "whatIUnlock"));
+   38: }
+   39: 
+   40: trigger use {
+   41: 	systemMessage(user, "What do you want to unlock?");
+   42: 	targetObj(user, this);
+   43: 	return(0x00);
+   44: }
+
+[keyring.m line 96]
+   88: 	}
+   89: 	if (usedon == this) {
+   90: 		return(Q51T(this, user));
+   91: 	}
+   92: 	return(Q51U(this, user, usedon));
+   93: }
+   94: 
+   95: trigger give {
+→  96: 	if (!Q4ZG(givenobj)) {
+   97: 		systemMessage(giver, "Only non-blank keys can be put on a keyring.");
+   98: 		return(0x00);
+   99: 	}
+  100: 	Q51S(this, 0x01);
+  101: 	systemMessage(giver, "You put the key on the keyring.");
+  102: 	int Q527 = putObjContainer(givenobj, this);
+  103: 	return(0x00);
+  104: }
+
+
+--- CALL SITES: Q51U (2 shown) ---
+[keyring.m line 66]
+   58: 		obj Q51R = Q51V[Q4EJ];
+   59: 		int Q5NC = putObjContainer(Q51R, container);
+   60: 	}
+   61: 	Q51S(Q5NV, 0x00);
+   62: 	systemMessage(user, "You open the keyring.");
+   63: 	return(0x01);
+   64: }
+   65: 
+→  66: function int Q51U(obj Q5NV, obj user, obj usedon) {
+   67: 	list Q51V;
+   68: 	getContents(Q51V, Q5NV);
+   69: 	int num = numInList(Q51V);
+   70: 	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+   71: 		obj Q51R = Q51V[Q4EJ];
+   72: 		if (Q51O(Q51R, usedon)) {
+   73: 			if (Q51Q(Q51R, usedon)) {
+   74: 				barkTo(usedon, user, "You lock " + getName(usedon) + ".");
+
+[keyring.m line 92]
+   84: 
+   85: trigger targetobj {
+   86: 	if (usedon == NULL()) {
+   87: 		return(0x00);
+   88: 	}
+   89: 	if (usedon == this) {
+   90: 		return(Q51T(this, user));
+   91: 	}
+→  92: 	return(Q51U(this, user, usedon));
+   93: }
+   94: 
+   95: trigger give {
+   96: 	if (!Q4ZG(givenobj)) {
+   97: 		systemMessage(giver, "Only non-blank keys can be put on a keyring.");
+   98: 		return(0x00);
+   99: 	}
+  100: 	Q51S(this, 0x01);
+
+
+--- CALL SITES: Q4BK (4 shown) ---
+[keyring.m line 106]
+   98: 		return(0x00);
+   99: 	}
+  100: 	Q51S(this, 0x01);
+  101: 	systemMessage(giver, "You put the key on the keyring.");
+  102: 	int Q527 = putObjContainer(givenobj, this);
+  103: 	return(0x00);
+  104: }
+  105: 
+→ 106: function int Q4BK(obj Q4XN, string Q5OK) {
+  107: 	if (hasScript(Q4XN, Q5OK)) {
+  108: 		detachScript(Q4XN, Q5OK);
+  109: 		return(0x01);
+  110: 	}
+  111: 	return(0x00);
+  112: }
+  113: 
+  114: trigger objectloaded {
+
+[keyring.m line 116]
+  108: 		detachScript(Q4XN, Q5OK);
+  109: 		return(0x01);
+  110: 	}
+  111: 	return(0x00);
+  112: }
+  113: 
+  114: trigger objectloaded {
+  115: 	int Q5NC;
+→ 116: 	Q5NC = Q4BK(this, "5993");
+  117: 	Q5NC = Q4BK(this, "5994");
+  118: 	Q5NC = Q4BK(this, "5995");
+  119: 	return(0x01);
+  120: }
+  121: 
+
+[keyring.m line 117]
+  109: 		return(0x01);
+  110: 	}
+  111: 	return(0x00);
+  112: }
+  113: 
+  114: trigger objectloaded {
+  115: 	int Q5NC;
+  116: 	Q5NC = Q4BK(this, "5993");
+→ 117: 	Q5NC = Q4BK(this, "5994");
+  118: 	Q5NC = Q4BK(this, "5995");
+  119: 	return(0x01);
+  120: }
+  121: 
+
+[keyring.m line 118]
+  110: 	}
+  111: 	return(0x00);
+  112: }
+  113: 
+  114: trigger objectloaded {
+  115: 	int Q5NC;
+  116: 	Q5NC = Q4BK(this, "5993");
+  117: 	Q5NC = Q4BK(this, "5994");
+→ 118: 	Q5NC = Q4BK(this, "5995");
+  119: 	return(0x01);
+  120: }
+  121: 
+
+
+=== SCRIPT: kindling.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  kindling.Q65E  [function]
+  kindling.Q65E:Q62J  [local/param]
+  kindling.Q65E:Q47F  [local/param]
+
+--- FULL SOURCE: kindling.m ---
+inherits sk_table;
+
+trigger creation {
+	callback(this, 0x02, 0x66);
+	return(0x00);
+}
+
+trigger callback(0x66) {
+	if (hasObjVar(this, "valueless")) {
+		removeObjVar(this, "valueless");
+	}
+	return(0x00);
+}
+
+function int Q65E(obj user) {
+	loc Q4VS = getLocation(user);
+	loc there = getLocation(this);
+	loc Q62J = getLocation(user);
+	obj Q47F = getBackpack(user);
+	if (isAtHome(this)) {
+		systemMessage(user, "You can't ignite that, it belongs to someone else.");
+		return(0x00);
+	}
+	if (isInContainer(this)) {
+		if (!findGoodSpotNearWithElev(Q62J, getZ(Q4VS) - 0x08, getZ(Q4VS) + 0x08, 0x02, 0x02, 0x01)) {
+			systemMessage(user, "There is not a spot nearby to place your campfire.");
+			return(0x00);
+		}
+	} else {
+		Q62J = there;
+	}
+	if (!testSkill(user, 0x0A)) {
+		barkTo(this, user, "You fail to ignite the campfire.");
+		return(0x00);
+	}
+	obj fire = createGlobalObjectAt(0x0DE3, Q62J);
+	setObjVar(fire, "campfire_burning", 0x01);
+	attachScript(fire, "campfire");
+	destroyOne(this);
+	if (!isInContainer(this)) {
+		if (canHold(Q47F, this)) {
+			int Q4Q1 = putObjContainer(this, Q47F);
+		} else {
+			deleteObject(this);
+		}
+	}
+	return(0x00);
+}
+
+trigger use {
+	return(Q65E(user));
+}
+
+trigger message("ignite") {
+	obj Q68S = args[0x00];
+	int Q527 = Q65E(Q68S);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q65E (3 shown) ---
+[kindling.m line 15]
+    7: 
+    8: trigger callback(0x66) {
+    9: 	if (hasObjVar(this, "valueless")) {
+   10: 		removeObjVar(this, "valueless");
+   11: 	}
+   12: 	return(0x00);
+   13: }
+   14: 
+→  15: function int Q65E(obj user) {
+   16: 	loc Q4VS = getLocation(user);
+   17: 	loc there = getLocation(this);
+   18: 	loc Q62J = getLocation(user);
+   19: 	obj Q47F = getBackpack(user);
+   20: 	if (isAtHome(this)) {
+   21: 		systemMessage(user, "You can't ignite that, it belongs to someone else.");
+   22: 		return(0x00);
+   23: 	}
+
+[kindling.m line 51]
+   43: 		} else {
+   44: 			deleteObject(this);
+   45: 		}
+   46: 	}
+   47: 	return(0x00);
+   48: }
+   49: 
+   50: trigger use {
+→  51: 	return(Q65E(user));
+   52: }
+   53: 
+   54: trigger message("ignite") {
+   55: 	obj Q68S = args[0x00];
+   56: 	int Q527 = Q65E(Q68S);
+   57: 	return(0x00);
+   58: }
+   59: 
+
+[kindling.m line 56]
+   48: }
+   49: 
+   50: trigger use {
+   51: 	return(Q65E(user));
+   52: }
+   53: 
+   54: trigger message("ignite") {
+   55: 	obj Q68S = args[0x00];
+→  56: 	int Q527 = Q65E(Q68S);
+   57: 	return(0x00);
+   58: }
+   59: 
+
+
+=== SCRIPT: loadreag.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  loadreag.Q4KH  [function]
+  loadreag.Q4KH:Q5LF  [local/param]
+  loadreag.Q4KH:Q5LG  [local/param]
+  loadreag.Q4KH:Q5LH  [local/param]
+  loadreag.Q4KH:Q5LI  [local/param]
+  loadreag.Q4KH:Q5LJ  [local/param]
+  loadreag.Q4KH:Q5LK  [local/param]
+  loadreag.Q4KH:Q5LL  [local/param]
+  loadreag.Q4KH:Q5LM  [local/param]
+
+--- FULL SOURCE: loadreag.m ---
+inherits spelskil;
+
+function void Q4KH(obj usedon) {
+	int dummy;
+	for (int i = 0x00; i < 0x0B; i++) {
+		obj Q5LF = requestCreateObjectIn(0x0F7A, usedon);
+		if (Q5LF == NULL()) {
+			return();
+		}
+		obj Q5LG = requestCreateObjectIn(0x0F7B, usedon);
+		if (Q5LG == NULL()) {
+			return();
+		}
+		obj Q5LH = requestCreateObjectIn(0x0F84, usedon);
+		if (Q5LH == NULL()) {
+			return();
+		}
+		obj Q5LI = requestCreateObjectIn(0x0F85, usedon);
+		if (Q5LI == NULL()) {
+			return();
+		}
+		obj Q5LJ = requestCreateObjectIn(0x0F86, usedon);
+		if (Q5LJ == NULL()) {
+			return();
+		}
+		obj Q5LK = requestCreateObjectIn(0x0F88, usedon);
+		if (Q5LK == NULL()) {
+			return();
+		}
+		obj Q5LL = requestCreateObjectIn(0x0F8C, usedon);
+		if (Q5LL == NULL()) {
+			return();
+		}
+		obj Q5LM = requestCreateObjectIn(0x0F8D, usedon);
+		if (Q5LM == NULL()) {
+			return();
+		}
+	}
+	return();
+}
+
+trigger creation {
+	Q4KH(this);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4KH (2 shown) ---
+[loadreag.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q4KH(obj usedon) {
+    4: 	int dummy;
+    5: 	for (int i = 0x00; i < 0x0B; i++) {
+    6: 		obj Q5LF = requestCreateObjectIn(0x0F7A, usedon);
+    7: 		if (Q5LF == NULL()) {
+    8: 			return();
+    9: 		}
+   10: 		obj Q5LG = requestCreateObjectIn(0x0F7B, usedon);
+   11: 		if (Q5LG == NULL()) {
+
+[loadreag.m line 43]
+   35: 		if (Q5LM == NULL()) {
+   36: 			return();
+   37: 		}
+   38: 	}
+   39: 	return();
+   40: }
+   41: 
+   42: trigger creation {
+→  43: 	Q4KH(this);
+   44: 	return(0x00);
+   45: }
+   46: 
+
+
+=== SCRIPT: loadspbk.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  loadspbk.Q4KI  [function]
+  loadspbk.Q4KI:Q4HC  [local/param]
+  loadspbk.Q4KI:Q4HD  [local/param]
+
+--- FULL SOURCE: loadspbk.m ---
+inherits spelskil;
+
+function void Q4KI(obj user, obj usedon) {
+	loc place = getLocation(usedon);
+	int Q4HC = getX(place) + 0x01;
+	int Q4HD = getY(place) + 0x01;
+	setX(place, Q4HC);
+	setY(place, Q4HD);
+	int dummy;
+	obj Q5OR = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OR, "birdi");
+	dummy = putObjContainer(Q5OR, usedon);
+	obj Q5P2 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P2, "clumsy");
+	dummy = putObjContainer(Q5P2, usedon);
+	obj Q5PD = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PD, "creatfod");
+	dummy = putObjContainer(Q5PD, usedon);
+	obj Q5PO = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PO, "feblmind");
+	dummy = putObjContainer(Q5PO, usedon);
+	obj Q5PZ = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PZ, "heal");
+	dummy = putObjContainer(Q5PZ, usedon);
+	obj Q5QA = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QA, "magarrow");
+	dummy = putObjContainer(Q5QA, usedon);
+	obj Q5QG = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QG, "nitesite");
+	dummy = putObjContainer(Q5QG, usedon);
+	obj Q5QH = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QH, "weaken");
+	dummy = putObjContainer(Q5QH, usedon);
+	obj Q5QI = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QI, "agility");
+	dummy = putObjContainer(Q5QI, usedon);
+	obj Q5OS = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OS, "cunning");
+	dummy = putObjContainer(Q5OS, usedon);
+	obj Q5OT = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OT, "cure");
+	dummy = putObjContainer(Q5OT, usedon);
+	obj Q5OU = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OU, "harm");
+	dummy = putObjContainer(Q5OU, usedon);
+	obj Q5OV = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OV, "magctrap");
+	dummy = putObjContainer(Q5OV, usedon);
+	obj Q5OW = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OW, "mguntrap");
+	dummy = putObjContainer(Q5OW, usedon);
+	obj Q5OX = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OX, "protect");
+	dummy = putObjContainer(Q5OX, usedon);
+	obj Q5OY = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OY, "strength");
+	dummy = putObjContainer(Q5OY, usedon);
+	obj Q5OZ = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5OZ, "bless");
+	dummy = putObjContainer(Q5OZ, usedon);
+	obj Q5P0 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P0, "fireball");
+	dummy = putObjContainer(Q5P0, usedon);
+	obj Q5P1 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P1, "magclock");
+	dummy = putObjContainer(Q5P1, usedon);
+	obj Q5P3 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P3, "poison");
+	dummy = putObjContainer(Q5P3, usedon);
+	obj Q5P4 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P4, "telknsis");
+	dummy = putObjContainer(Q5P4, usedon);
+	obj Q5P5 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P5, "teleport");
+	dummy = putObjContainer(Q5P5, usedon);
+	obj Q5P6 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P6, "unlock");
+	dummy = putObjContainer(Q5P6, usedon);
+	obj Q5P7 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P7, "wallston");
+	dummy = putObjContainer(Q5P7, usedon);
+	obj Q5P8 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P8, "archcure");
+	dummy = putObjContainer(Q5P8, usedon);
+	obj Q5P9 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5P9, "aprotect");
+	dummy = putObjContainer(Q5P9, usedon);
+	obj Q5PA = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PA, "curse");
+	dummy = putObjContainer(Q5PA, usedon);
+	obj Q5PB = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PB, "firefild");
+	dummy = putObjContainer(Q5PB, usedon);
+	obj Q5PC = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PC, "grtheal");
+	dummy = putObjContainer(Q5PC, usedon);
+	obj Q5PE = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PE, "lightng");
+	dummy = putObjContainer(Q5PE, usedon);
+	obj Q5PF = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PF, "manadran");
+	dummy = putObjContainer(Q5PF, usedon);
+	obj Q5PG = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PG, "recall");
+	dummy = putObjContainer(Q5PG, usedon);
+	obj Q5PH = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PH, "bldsprts");
+	dummy = putObjContainer(Q5PH, usedon);
+	obj Q5PI = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PI, "dsplfild");
+	dummy = putObjContainer(Q5PI, usedon);
+	obj Q5PJ = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PJ, "incognto");
+	dummy = putObjContainer(Q5PJ, usedon);
+	obj Q5PK = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PK, "magrflct");
+	dummy = putObjContainer(Q5PK, usedon);
+	obj Q5PL = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PL, "mindblst");
+	dummy = putObjContainer(Q5PL, usedon);
+	obj Q5PM = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PM, "paralyze");
+	dummy = putObjContainer(Q5PM, usedon);
+	obj Q5PN = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PN, "posnfild");
+	dummy = putObjContainer(Q5PN, usedon);
+	obj Q5PP = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PP, "summoncr");
+	dummy = putObjContainer(Q5PP, usedon);
+	obj Q5PQ = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PQ, "dispel");
+	dummy = putObjContainer(Q5PQ, usedon);
+	obj Q5PR = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PR, "nrgybolt");
+	dummy = putObjContainer(Q5PR, usedon);
+	obj Q5PS = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PS, "exploson");
+	dummy = putObjContainer(Q5PS, usedon);
+	obj Q5PT = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PT, "invis");
+	dummy = putObjContainer(Q5PT, usedon);
+	obj Q5PU = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PU, "mark");
+	dummy = putObjContainer(Q5PU, usedon);
+	obj Q5PV = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PV, "mascurse");
+	dummy = putObjContainer(Q5PV, usedon);
+	obj Q5PW = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PW, "parafild");
+	dummy = putObjContainer(Q5PW, usedon);
+	obj Q5PX = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PX, "reveal");
+	dummy = putObjContainer(Q5PX, usedon);
+	obj Q5PY = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5PY, "chainltg");
+	dummy = putObjContainer(Q5PY, usedon);
+	obj Q5Q0 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q0, "nrgyfild");
+	dummy = putObjContainer(Q5Q0, usedon);
+	obj Q5Q1 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q1, "flamstrk");
+	dummy = putObjContainer(Q5Q1, usedon);
+	obj Q5Q2 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q2, "gatetrvl");
+	dummy = putObjContainer(Q5Q2, usedon);
+	obj Q5Q3 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q3, "manavamp");
+	dummy = putObjContainer(Q5Q3, usedon);
+	obj Q5Q4 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q4, "massdspl");
+	dummy = putObjContainer(Q5Q4, usedon);
+	obj Q5Q5 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q5, "meteor");
+	dummy = putObjContainer(Q5Q5, usedon);
+	obj Q5Q6 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q6, "polymrph");
+	dummy = putObjContainer(Q5Q6, usedon);
+	obj Q5Q7 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q7, "earthquk");
+	dummy = putObjContainer(Q5Q7, usedon);
+	obj Q5Q8 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q8, "nrgyvrtx");
+	dummy = putObjContainer(Q5Q8, usedon);
+	obj Q5Q9 = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5Q9, "resurect");
+	dummy = putObjContainer(Q5Q9, usedon);
+	obj Q5QB = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QB, "sumaire");
+	dummy = putObjContainer(Q5QB, usedon);
+	obj Q5QC = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QC, "sumdaem");
+	dummy = putObjContainer(Q5QC, usedon);
+	obj Q5QD = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QD, "sumearth");
+	dummy = putObjContainer(Q5QD, usedon);
+	obj Q5QE = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QE, "sumfire");
+	dummy = putObjContainer(Q5QE, usedon);
+	obj Q5QF = createGlobalObjectAt(0x0EF3, place);
+	attachScript(Q5QF, "sumh2o");
+	dummy = putObjContainer(Q5QF, usedon);
+	return();
+}
+
+trigger use {
+	targetObj(user, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	Q4KI(user, usedon);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4KI (2 shown) ---
+[loadspbk.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q4KI(obj user, obj usedon) {
+    4: 	loc place = getLocation(usedon);
+    5: 	int Q4HC = getX(place) + 0x01;
+    6: 	int Q4HD = getY(place) + 0x01;
+    7: 	setX(place, Q4HC);
+    8: 	setY(place, Q4HD);
+    9: 	int dummy;
+   10: 	obj Q5OR = createGlobalObjectAt(0x0EF3, place);
+   11: 	attachScript(Q5OR, "birdi");
+
+[loadspbk.m line 211]
+  203: }
+  204: 
+  205: trigger use {
+  206: 	targetObj(user, this);
+  207: 	return(0x00);
+  208: }
+  209: 
+  210: trigger targetobj {
+→ 211: 	Q4KI(user, usedon);
+  212: 	return(0x00);
+  213: }
+  214: 
+
+
+=== SCRIPT: lock_it.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  lock_it.Q53O  [function]
+  lock_it.Q53O:Q4XN  [local/param]
+
+--- FULL SOURCE: lock_it.m ---
+inherits globals;
+
+member int lockLevel;
+
+function int lock_it(obj Q4XN, int start, int stop) {
+	if (!hasObjVar(Q4XN, "isLocked")) {
+		attachScript(Q4XN, "locked");
+		lockLevel = random(start, stop);
+		setObjVar(Q4XN, "isLocked", lockLevel);
+		setObjVar(Q4XN, "lockLevel", lockLevel);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q53O(obj Q4XN, int start, int stop) {
+	lockLevel = random(start, stop);
+	setObjVar(Q4XN, "lockLevel", lockLevel);
+	return(0x01);
+}
+
+function void Q53P(obj Q4XN) {
+	if (!hasObjVar(Q4XN, "isLocked")) {
+		int Q53R = getObjVar(Q4XN, "lockLevel");
+		setObjVar(Q4XN, "isLocked", Q53R);
+	}
+	return();
+}
+
+
+--- CALL SITES: Q53O (5 shown) ---
+[housedoor.m line 4]
+    1: inherits housestuff;
+    2: 
+    3: trigger creation {
+→   4: 	int Q53S = Q53O(this, 0x0100, 0x0100);
+    5: 	obj Q5AK = getMultiSlaveId(this);
+    6: 	setObjVar(Q5AK, "myhousedoor", this);
+    7: 	list Q5Z5;
+    8: 	if (hasObjVar(Q5AK, "myhousedoors")) {
+    9: 		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+   10: 	}
+   11: 	appendToList(Q5Z5, this);
+   12: 	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+
+[houseindoor.m line 4]
+    1: inherits housestuff;
+    2: 
+    3: trigger creation {
+→   4: 	int Q53S = Q53O(this, 0x0100, 0x0100);
+    5: 	obj Q5AK = getMultiSlaveId(this);
+    6: 	setObjVar(Q5AK, "myhousedoor", this);
+    7: 	list Q5Z5;
+    8: 	if (hasObjVar(Q5AK, "myhousedoors")) {
+    9: 		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+   10: 	}
+   11: 	appendToList(Q5Z5, this);
+   12: 	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+
+[houseindoor2.m line 4]
+    1: inherits housestuff;
+    2: 
+    3: trigger creation {
+→   4: 	int Q53S = Q53O(this, 0x0100, 0x0100);
+    5: 	obj Q5AK = getMultiSlaveId(this);
+    6: 	setObjVar(Q5AK, "myhousedoor", this);
+    7: 	list Q5Z5;
+    8: 	if (hasObjVar(Q5AK, "myhousedoors")) {
+    9: 		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+   10: 	}
+   11: 	appendToList(Q5Z5, this);
+   12: 	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+
+[lock_it.m line 16]
+    8: 		lockLevel = random(start, stop);
+    9: 		setObjVar(Q4XN, "isLocked", lockLevel);
+   10: 		setObjVar(Q4XN, "lockLevel", lockLevel);
+   11: 		return(0x01);
+   12: 	}
+   13: 	return(0x00);
+   14: }
+   15: 
+→  16: function int Q53O(obj Q4XN, int start, int stop) {
+   17: 	lockLevel = random(start, stop);
+   18: 	setObjVar(Q4XN, "lockLevel", lockLevel);
+   19: 	return(0x01);
+   20: }
+   21: 
+   22: function void Q53P(obj Q4XN) {
+   23: 	if (!hasObjVar(Q4XN, "isLocked")) {
+   24: 		int Q53R = getObjVar(Q4XN, "lockLevel");
+
+[shipplank.m line 19]
+   11: 		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+   12: 	}
+   13: 	appendToList(Q5Z5, Q5IP);
+   14: 	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+   15: 	return;
+   16: }
+   17: 
+   18: trigger creation {
+→  19: 	int Q5NC = Q53O(this, 0x0100, 0x0100);
+   20: 	Q53P(this);
+   21: 	Q49K = NULL();
+   22: 	Q49L = 0x00;
+   23: 	Q5RV(this);
+   24: 	return(0x01);
+   25: }
+   26: 
+   27: function int Q5S3(int Q5T4, int Q65M) {
+
+
+=== SCRIPT: multistuff.m ===
+Inherits: add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  multistuff.Q593  [function]
+  multistuff.Q593:Q5HY  [local/param]
+  multistuff.Q593:Q5AB  [local/param]
+  multistuff.Q593:Q5NC  [local/param]
+
+--- FULL SOURCE: multistuff.m ---
+inherits add_door_to_key;
+
+function int Q593(obj house, obj Q5HY) {
+	obj Q5AB = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		Q5AB = getObjVar(house, "myhousedoor");
+	}
+	if (Q5AB == NULL()) {
+		if (hasObjListVar(house, "myhousedoors")) {
+			list Q5Z5;
+			getObjListVar(Q5Z5, house, "myhousedoors");
+			if (numInList(Q5Z5) > 0x00) {
+				Q5AB = Q5Z5[0x00];
+			}
+		}
+	}
+	if (Q5AB == NULL()) {
+		return(0x00);
+	}
+	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
+	if (Q5NC == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4X6(obj house, obj Q5HY) {
+	return(Q593(house, Q5HY));
+}
+
+function string Q592(int num, string name, string terrain) {
+	string Q58D = "A ";
+	concat(Q58D, name);
+	concat(Q58D, " can not be created here.");
+	if (num == (0x00 - 0x09)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  A living creature is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x05)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num <= (0x00 - 0x02)) {
+		Q58D = "An internal error occured.  Please notify a game master that you received this message.");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x01)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.");
+		return(Q58D);
+	}
+	if (num == 0x00) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num > 0x00) {
+		Q58D = "";
+		return(Q58D);
+	}
+	return(Q58D);
+}
+
+function void Q59B(obj multi) {
+	if (getDecayMax(multi) == 0xFFFF) {
+		return;
+	}
+	int Q5ND = setDecayCount(multi, 0x00);
+	setObjVar(multi, "decayvisits", 0x00);
+	return;
+}
+
+function int Q58S(obj multi) {
+	int Q4FW = getDecayCount(multi);
+	if (Q4FW > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4TL(obj me) {
+	obj multi = getMultiSlaveId(me);
+	int Q4FW = getDecayCount(multi);
+	if (getDecayMax(multi) == 0xFFFF) {
+		resetMultiCarriedDecay(multi);
+		return(0x00);
+	}
+	if (Q4FW > 0x00) {
+		Q59B(multi);
+		resetMultiCarriedDecay(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58R(obj multi) {
+	return(hasObjVar(multi, "mymultiname"));
+}
+
+function string Q58N(obj multi) {
+	string name = getObjVar(multi, "mymultiname");
+	return(name);
+}
+
+function void Q58V(obj multi, string name) {
+	setObjVar(multi, "mymultiname", name);
+	return;
+}
+
+function void Q58U(obj multi) {
+	removeObjVar(multi, "mymultiname");
+	return;
+}
+
+function int Q58K(obj Q5AK, obj Q68S, string Q68D) {
+	if (Q4X6(Q5AK, Q68S)) {
+		if (Q4TL(Q5AK)) {
+			string Q5CQ = "Your ";
+			concat(Q5CQ, Q68D);
+			concat(Q5CQ, "'s age and its contents have been refreshed.");
+			systemMessage(Q68S, Q5CQ);
+			string Q5AS;
+			getCurrentTimeStr(Q5AS);
+			setObjVar(Q5AK, "refreshtime", Q5AS);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q58L(obj Q5AK, list Q68S, string Q68D) {
+	int Q52R = numInList(Q68S);
+	obj Q5HY;
+	for (int i = 0x00; i < Q52R; i++) {
+		Q5HY = Q68S[i];
+		if (Q58K(Q5AK, Q5HY, Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function void Q4D1(obj me, obj Q68S, string Q68D) {
+	obj Q5AK = getMultiSlaveId(me);
+	if (Q58S(Q5AK)) {
+		int Q527 = Q58K(Q5AK, Q68S, Q68D);
+	}
+	return();
+}
+
+function void Q58J(obj me, obj Q68S, string Q68D) {
+	string Q5XK;
+	obj multi = getMultiSlaveId(me);
+	int Q4H3 = getDecayMax(multi);
+	if (Q4H3 == 0xFFFF) {
+		Q5XK = " is ageless.";
+	} else {
+		int Q4FW = getDecayCount(multi);
+		if (Q4FW == 0x00) {
+			Q5XK = " is like new.";
+		} else {
+			if (Q4FW < (Q4H3 / 0x04)) {
+				Q5XK = " is slightly worn.";
+			} else {
+				if (Q4FW < (0x02 * Q4H3 / 0x04)) {
+					Q5XK = " is somewhat worn.";
+				} else {
+					if (Q4FW < (0x03 * Q4H3 / 0x04)) {
+						Q5XK = " is fairly worn.";
+					} else {
+						if (Q4FW < (0x13 * Q4H3 / 0x14)) {
+							Q5XK = " is greatly worn.";
+						} else {
+							Q5XK = " is in danger of collapsing.";
+						}
+					}
+				}
+			}
+		}
+	}
+	string Q5CQ = "This ";
+	concat(Q5CQ, Q68D);
+	concat(Q5CQ, Q5XK);
+	barkTo(me, Q68S, Q5CQ);
+	return();
+}
+
+function int Q58Y(obj Q5AK) {
+	list Q57V;
+	loc Q4VS = getLocation(Q5AK);
+	getMobsInRange(Q57V, Q4VS, 0x07);
+	int num = numInList(Q57V);
+	if (num > 0x00) {
+		Q4TL(Q5AK);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58P(obj multi) {
+	if (hasScript(multi, "housedecay")) {
+		return(0x00);
+	} else {
+		if (hasScript(multi, "shipdecay")) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function obj Q4YP(obj user, loc where) {
+	list Q4ND;
+	getObjectsInRange(Q4ND, where, 0x02);
+	int num = numInList(Q4ND);
+	for (int i = 0x00; i < num; i++) {
+		obj it = Q4ND[i];
+		if (isMultiComp(it)) {
+			obj multi = getMultiSlaveId(it);
+			if (Q58P(multi) == 0x00) {
+				if (Q4X6(multi, user)) {
+					return(multi);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void Q4WQ(obj house, obj it) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	appendToList(Q5AV, it);
+	setObjVar(house, "vendors", Q5AV);
+	return();
+}
+
+function int Q4WR(obj house) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	if (numInList(Q5AV) >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4WY(obj house, list Q5AV) {
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	return();
+}
+
+function void Q4X2(obj house, obj vendor) {
+	if (hasObjListVar(house, "vendors")) {
+		list Q5AV;
+		getObjListVar(Q5AV, house, "vendors");
+		removeSpecificItem(Q5AV, vendor);
+		if (numInList(Q5AV) > 0x00) {
+			setObjVar(house, "vendors", Q5AV);
+		} else {
+			removeObjVar(house, "vendors");
+		}
+	}
+	return();
+}
+
+function void Q4WS(obj house) {
+	list Q5AV;
+	Q4WY(house, Q5AV);
+	obj vendor;
+	int num = numInList(Q5AV);
+	for (int i = 0x00; i < num; i++) {
+		vendor = Q5AV[i];
+		if (isValid(vendor)) {
+			list args;
+			appendToList(args, house);
+			message(vendor, "housedecay", args);
+		}
+	}
+	removeObjVar(house, "vendors");
+	return();
+}
+
+function void Q58T(obj multi) {
+	removeObjVar(multi, "guildstone");
+	return();
+}
+
+function void Q58I(obj multi, obj Q5WA) {
+	setObjVar(multi, "guildstone", Q5WA);
+	return();
+}
+
+function int Q58Q(obj multi) {
+	return(hasObjVar(multi, "guildstone"));
+}
+
+function obj Q58M(obj multi) {
+	obj Q5WA = NULL();
+	if (hasObjVar(multi, "guildstone")) {
+		Q5WA = getObjVar(multi, "guildstone");
+	}
+	return(Q5WA);
+}
+
+function int Q58X(obj multi, obj Q5WA) {
+	if (Q58Q(multi)) {
+		return(0x00);
+	}
+	Q58I(multi, Q5WA);
+	return(0x01);
+}
+
+function int Q4ST(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myshiptype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myshiptype"));
+}
+
+function int Q4S1(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myhousetype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myhousetype"));
+}
+
+function int Q4A4(obj Q68S, int Q4OX) {
+	if (getFameLevel(Q68S) < Q4OX) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4A3(obj Q68S, int Q4X9) {
+	int Q4OX = 0x00;
+	switch(Q4X9) {
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x14
+		Q4OX = 0x02;
+		break;
+	case 0x06
+	case 0x07
+		Q4OX = 0x01;
+		break;
+	case 0x08
+	case 0x09
+	case 0x0A
+		Q4OX = 0x03;
+		break;
+	case 0x0B
+	case 0x0C
+	case 0x0D
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A6(obj Q68S, int Q5SR) {
+	int Q4OX = 0x00;
+	switch(Q5SR) {
+	case 0x00
+	case 0x01
+		Q4OX = 0x02;
+		break;
+	case 0x02
+	case 0x03
+		Q4OX = 0x03;
+		break;
+	case 0x04
+	case 0x05
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A5(obj Q68S, obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(Q4A3(Q68S, Q65M));
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(Q4A6(Q68S, Q65M));
+		}
+	}
+	return(0x01);
+}
+
+function int Q591(obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(0x00);
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function void Q58W(obj multi, obj Q68S) {
+	return();
+}
+
+function obj Q58O(obj multi) {
+	return(NULL());
+}
+
+function void Q599(obj Q68S, obj multi) {
+	return();
+}
+
+function void Q598(obj Q68S, obj multi) {
+	return();
+}
+
+function obj Q597(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q595(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q596(obj Q68S, int Q65M) {
+	switch(Q65M) {
+	case 0x00
+		return(Q595(Q68S));
+		break;
+	case 0x01
+		return(Q597(Q68S));
+		break;
+	}
+	return(NULL());
+}
+
+function int Q594(obj Q68S, int Q65M) {
+	obj multi = Q596(Q68S, Q65M);
+	if (multi != NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q590(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to buy this!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int Q58Z(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to build this!");
+			return(0x00);
+		}
+		if (!Q594(user, Q591(Q4H5))) {
+			barkTo(Q4H5, user, "You already own one of those!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q593 (5 shown) ---
+[guilddeed.m line 26]
+   18: 		return(0x00);
+   19: 	}
+   20: 	Q4UO = isAnyMultiBelow(getLocation(Q4QV));
+   21: 	myHome = Q4UO;
+   22: 	if (myHome == NULL()) {
+   23: 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or on a ship.");
+   24: 		return(0x00);
+   25: 	}
+→  26: 	if (!Q593(myHome, Q4QV)) {
+   27: 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or ship you own!");
+   28: 		return(0x00);
+   29: 	}
+   30: 	if (Q58Q(myHome)) {
+   31: 		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in a given house or ship.");
+   32: 		return(0x00);
+   33: 	}
+   34: 
+
+[multistuff.m line 3]
+    1: inherits add_door_to_key;
+    2: 
+→   3: function int Q593(obj house, obj Q5HY) {
+    4: 	obj Q5AB = NULL();
+    5: 	if (hasObjVar(house, "myhousedoor")) {
+    6: 		Q5AB = getObjVar(house, "myhousedoor");
+    7: 	}
+    8: 	if (Q5AB == NULL()) {
+    9: 		if (hasObjListVar(house, "myhousedoors")) {
+   10: 			list Q5Z5;
+   11: 			getObjListVar(Q5Z5, house, "myhousedoors");
+
+[multistuff.m line 28]
+   20: 	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
+   21: 	if (Q5NC == NULL()) {
+   22: 		return(0x00);
+   23: 	}
+   24: 	return(0x01);
+   25: }
+   26: 
+   27: function int Q4X6(obj house, obj Q5HY) {
+→  28: 	return(Q593(house, Q5HY));
+   29: }
+   30: 
+   31: function string Q592(int num, string name, string terrain) {
+   32: 	string Q58D = "A ";
+   33: 	concat(Q58D, name);
+   34: 	concat(Q58D, " can not be created here.");
+   35: 	if (num == (0x00 - 0x09)) {
+   36: 		Q58D = "A ";
+
+[pet.m line 858]
+  850: 
+  851: function void Q4LO(obj this, obj usedon, obj user) {
+  852: 	if (Q4BD(this, usedon)) {
+  853: 		copyControllerInfo(this, user);
+  854: 		Q4UH(usedon, this);
+  855: 	} else {
+  856: 		if (Q4KK(this, 0x00)) {
+  857: 			obj Q4UO = isAnyMultiBelow(getLocation(usedon));
+→ 858: 			if (!Q593(Q4UO, user)) {
+  859: 				bark(this, "Items in other people's houses or ships cannot be guarded.");
+  860: 				Q4LP(this);
+  861: 				return();
+  862: 			}
+  863: 			if (isInContainer(usedon)) {
+  864: 				bark(this, "Items in containers cannot be guarded.");
+  865: 				Q4LP(this);
+  866: 				return();
+
+[tinker.m line 213]
+  205: 				attachScript(usedon, "trap_poison");
+  206: 				systemMessage(user, "You carefully place a poison trap on " + getName(usedon) + ".");
+  207: 				break;
+  208: 			}
+  209: 			setObjVar(usedon, "trapLevel", Q52T);
+  210: 			obj Q58H = isAnyMultiBelow(getLocation(usedon));
+  211: 			int Q5H5 = 0x00;
+  212: 			if (Q58H != NULL()) {
+→ 213: 				if (Q593(Q58H, user)) {
+  214: 					Q5H5 = 0x01;
+  215: 				}
+  216: 			}
+  217: 			if (!Q5H5) {
+  218: 				copyControllerInfo(usedon, user);
+  219: 			}
+  220: 			break;
+  221: 		default
+

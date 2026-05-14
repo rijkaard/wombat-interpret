@@ -1,0 +1,21 @@
+{
+  "build.Q502": "is_source_tile",
+  "build.Q503": "is_target_tile",
+  "build.Q5IK": "place_flora",
+  "build.Q5IK:Q5H7": "coord_str",
+  "build.Q5IK:Q5DL": "adj_loc",
+  "build.Q4B4": "set_elevation_random",
+  "build.Q5L5": "raise_elevation",
+  "build.Q5L5:Q5CG": "z",
+  "build.Q545": "lower_elevation",
+  "build.Q545:Q5CG": "z",
+  "build.Q5IL": "fill_tile",
+  "build.Q4Z3": "is_flat_quad",
+  "build.Q4Z3:Q63M": "elev",
+  "build.Q4Z3:Q52M": "elev_s",
+  "build.Q4Z3:Q5NS": "elev_e",
+  "build.Q4Z3:Q48W": "elev_se",
+  "build.Q4Z3:Q52P": "loc_s",
+  "build.Q4Z3:Q5NU": "loc_e",
+  "build.Q4Z3:Q48X": "loc_se"
+}

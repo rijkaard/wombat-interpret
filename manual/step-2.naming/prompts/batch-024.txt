@@ -1,0 +1,689 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+int numInList(list)
+int isInList(list, any)
+concat(str, str)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+barkTo(obj, obj, str)
+loc getLocation(obj)
+systemMessage(obj, str)
+int isValid(obj)
+int getY(loc)
+setY(C, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int recycleMulti(obj, int)
+obj getMultiSlaveId(obj)
+int getMultiExtents(int, C, C)
+int getNumInMultiType(int)
+int areMobilesInMultiArea(int, loc)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+getCurrentTimeStr(str)
+
+=== SCRIPT: housekey.m ===
+Inherits: housestuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housekey.Q666  [function]
+  housekey.Q50T  [function]
+  housekey.Q4X7  [function]
+  housekey.Q4X7:Q667  [local/param]
+  housekey.Q4X7:Q55T  [local/param]
+  housekey.Q4X7:Q4EJ  [local/param]
+  housekey.Q4VG  [function]
+  housekey.Q51P  [function]
+  housekey.Q51P:Q667  [local/param]
+
+--- FULL SOURCE: housekey.m ---
+inherits housestuff;
+
+trigger creation {
+	setObjVar(this, "predesc", "a house key");
+	setObjVar(this, "lookAtText", "a house key");
+	return(0x01);
+}
+
+function void Q53Q(obj it) {
+	attachScript(it, "lockdown");
+	return();
+}
+
+function void Q666(obj it) {
+	detachScript(it, "lockdown");
+	return();
+}
+
+function int Q50T(obj it) {
+	return(hasScript(it, "lockdown"));
+}
+
+function int Q4X7(obj key, obj house) {
+	list Q667;
+	getObjListVar(Q667, key, "whatIUnlock");
+	list Q5Z5;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
+	}
+	int Q55T = numInList(Q5Z5);
+	for (int Q4EJ = 0x00; Q4EJ < Q55T; Q4EJ++) {
+		if (isInList(Q667, Q5Z5[Q4EJ])) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4X8(obj key, obj Q68S, obj it) {
+	loc where = getLocation(Q68S);
+	obj house = Q4YP(Q68S, where);
+	if (!isValid(house)) {
+		systemMessage(Q68S, "You are not around your house.");
+		return(0x00);
+	}
+	if (!Q4X7(key, house)) {
+		systemMessage(Q68S, "This key is not for this house.");
+		return(0x00);
+	}
+	if (Q50T(it)) {
+		Q666(it);
+		systemMessage(Q68S, "You release that locked down object.");
+	} else {
+		Q53Q(it);
+		systemMessage(Q68S, "You lock that down.");
+	}
+	return(0x01);
+}
+
+function int Q4VG(obj it) {
+	return(hasScript(it, "locked"));
+}
+
+function int Q51P(obj key, obj it) {
+	list Q667;
+	getObjListVar(Q667, key, "whatIUnlock");
+	return(isInList(Q667, it));
+}
+
+
+--- CALL SITES: Q666 (2 shown) ---
+[housekey.m line 14]
+    6: 	return(0x01);
+    7: }
+    8: 
+    9: function void Q53Q(obj it) {
+   10: 	attachScript(it, "lockdown");
+   11: 	return();
+   12: }
+   13: 
+→  14: function void Q666(obj it) {
+   15: 	detachScript(it, "lockdown");
+   16: 	return();
+   17: }
+   18: 
+   19: function int Q50T(obj it) {
+   20: 	return(hasScript(it, "lockdown"));
+   21: }
+   22: 
+
+[housekey.m line 51]
+   43: 		systemMessage(Q68S, "You are not around your house.");
+   44: 		return(0x00);
+   45: 	}
+   46: 	if (!Q4X7(key, house)) {
+   47: 		systemMessage(Q68S, "This key is not for this house.");
+   48: 		return(0x00);
+   49: 	}
+   50: 	if (Q50T(it)) {
+→  51: 		Q666(it);
+   52: 		systemMessage(Q68S, "You release that locked down object.");
+   53: 	} else {
+   54: 		Q53Q(it);
+   55: 		systemMessage(Q68S, "You lock that down.");
+   56: 	}
+   57: 	return(0x01);
+   58: }
+   59: 
+
+
+--- CALL SITES: Q50T (2 shown) ---
+[housekey.m line 19]
+   11: 	return();
+   12: }
+   13: 
+   14: function void Q666(obj it) {
+   15: 	detachScript(it, "lockdown");
+   16: 	return();
+   17: }
+   18: 
+→  19: function int Q50T(obj it) {
+   20: 	return(hasScript(it, "lockdown"));
+   21: }
+   22: 
+   23: function int Q4X7(obj key, obj house) {
+   24: 	list Q667;
+   25: 	getObjListVar(Q667, key, "whatIUnlock");
+   26: 	list Q5Z5;
+   27: 	if (hasObjVar(house, "myhousedoors")) {
+
+[housekey.m line 50]
+   42: 	if (!isValid(house)) {
+   43: 		systemMessage(Q68S, "You are not around your house.");
+   44: 		return(0x00);
+   45: 	}
+   46: 	if (!Q4X7(key, house)) {
+   47: 		systemMessage(Q68S, "This key is not for this house.");
+   48: 		return(0x00);
+   49: 	}
+→  50: 	if (Q50T(it)) {
+   51: 		Q666(it);
+   52: 		systemMessage(Q68S, "You release that locked down object.");
+   53: 	} else {
+   54: 		Q53Q(it);
+   55: 		systemMessage(Q68S, "You lock that down.");
+   56: 	}
+   57: 	return(0x01);
+   58: }
+
+
+--- CALL SITES: Q4X7 (2 shown) ---
+[housekey.m line 23]
+   15: 	detachScript(it, "lockdown");
+   16: 	return();
+   17: }
+   18: 
+   19: function int Q50T(obj it) {
+   20: 	return(hasScript(it, "lockdown"));
+   21: }
+   22: 
+→  23: function int Q4X7(obj key, obj house) {
+   24: 	list Q667;
+   25: 	getObjListVar(Q667, key, "whatIUnlock");
+   26: 	list Q5Z5;
+   27: 	if (hasObjVar(house, "myhousedoors")) {
+   28: 		getObjListVar(Q5Z5, house, "myhousedoors");
+   29: 	}
+   30: 	int Q55T = numInList(Q5Z5);
+   31: 	for (int Q4EJ = 0x00; Q4EJ < Q55T; Q4EJ++) {
+
+[housekey.m line 46]
+   38: 
+   39: function int Q4X8(obj key, obj Q68S, obj it) {
+   40: 	loc where = getLocation(Q68S);
+   41: 	obj house = Q4YP(Q68S, where);
+   42: 	if (!isValid(house)) {
+   43: 		systemMessage(Q68S, "You are not around your house.");
+   44: 		return(0x00);
+   45: 	}
+→  46: 	if (!Q4X7(key, house)) {
+   47: 		systemMessage(Q68S, "This key is not for this house.");
+   48: 		return(0x00);
+   49: 	}
+   50: 	if (Q50T(it)) {
+   51: 		Q666(it);
+   52: 		systemMessage(Q68S, "You release that locked down object.");
+   53: 	} else {
+   54: 		Q53Q(it);
+
+
+--- CALL SITES: Q4VG (1 shown) ---
+[housekey.m line 60]
+   52: 		systemMessage(Q68S, "You release that locked down object.");
+   53: 	} else {
+   54: 		Q53Q(it);
+   55: 		systemMessage(Q68S, "You lock that down.");
+   56: 	}
+   57: 	return(0x01);
+   58: }
+   59: 
+→  60: function int Q4VG(obj it) {
+   61: 	return(hasScript(it, "locked"));
+   62: }
+   63: 
+   64: function int Q51P(obj key, obj it) {
+   65: 	list Q667;
+   66: 	getObjListVar(Q667, key, "whatIUnlock");
+   67: 	return(isInList(Q667, it));
+   68: }
+
+
+--- CALL SITES: Q51P (1 shown) ---
+[housekey.m line 64]
+   56: 	}
+   57: 	return(0x01);
+   58: }
+   59: 
+   60: function int Q4VG(obj it) {
+   61: 	return(hasScript(it, "locked"));
+   62: }
+   63: 
+→  64: function int Q51P(obj key, obj it) {
+   65: 	list Q667;
+   66: 	getObjListVar(Q667, key, "whatIUnlock");
+   67: 	return(isInList(Q667, it));
+   68: }
+   69: 
+
+
+=== SCRIPT: housesign.m ===
+Inherits: housestuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housesign.Q5T6  [function]
+  housesign.Q5T6:Q4XN  [local/param]
+
+--- FULL SOURCE: housesign.m ---
+inherits housestuff;
+
+function void Q5T6(obj Q4XN) {
+	if (hasScript(Q4XN, "locked")) {
+		detachScript(Q4XN, "locked");
+	}
+	if (hasObjVar(Q4XN, "isLocked")) {
+		removeObjVar(Q4XN, "isLocked");
+	}
+	if (hasObjVar(Q4XN, "lockLevel")) {
+		removeObjVar(Q4XN, "lockLevel");
+	}
+	return();
+}
+
+trigger creation {
+	Q5T6(this);
+	obj Q5AK = getMultiSlaveId(this);
+	setObjVar(Q5AK, "myhousesign", this);
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q5T6(this);
+	return(0x01);
+}
+
+trigger use {
+	obj Q5AK = getMultiSlaveId(this);
+	if (Q4X6(Q5AK, user) || isEditing(user)) {
+		systemMessage(user, "What dost thou wish the sign to say?");
+		textEntry(this, user, 0x17, 0x00, "");
+	}
+	return(0x00);
+}
+
+trigger textentry(0x17) {
+	if (button == 0x00) {
+		return(0x00);
+	}
+	obj Q5AK = getMultiSlaveId(this);
+	if (Q4X6(Q5AK, sender) || isEditing(sender)) {
+		if (text == "") {
+			if (Q58R(Q5AK)) {
+				Q58U(Q5AK);
+				barkTo(this, sender, "I now say nothing.");
+			}
+		} else {
+			string Q5N7 = "I now say ";
+			concat(Q5N7, text);
+			concat(Q5N7, ".");
+			barkTo(this, sender, Q5N7);
+			Q58V(Q5AK, text);
+		}
+	}
+	return(0x00);
+}
+
+trigger lookedat {
+	obj Q5AK = getMultiSlaveId(this);
+	if (Q58R(Q5AK)) {
+		barkTo(this, looker, Q58N(Q5AK));
+		Q58J(this, looker, "house");
+		return(0x00);
+	}
+	Q58J(this, looker, "house");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5T6 (3 shown) ---
+[housesign.m line 3]
+    1: inherits housestuff;
+    2: 
+→   3: function void Q5T6(obj Q4XN) {
+    4: 	if (hasScript(Q4XN, "locked")) {
+    5: 		detachScript(Q4XN, "locked");
+    6: 	}
+    7: 	if (hasObjVar(Q4XN, "isLocked")) {
+    8: 		removeObjVar(Q4XN, "isLocked");
+    9: 	}
+   10: 	if (hasObjVar(Q4XN, "lockLevel")) {
+   11: 		removeObjVar(Q4XN, "lockLevel");
+
+[housesign.m line 17]
+    9: 	}
+   10: 	if (hasObjVar(Q4XN, "lockLevel")) {
+   11: 		removeObjVar(Q4XN, "lockLevel");
+   12: 	}
+   13: 	return();
+   14: }
+   15: 
+   16: trigger creation {
+→  17: 	Q5T6(this);
+   18: 	obj Q5AK = getMultiSlaveId(this);
+   19: 	setObjVar(Q5AK, "myhousesign", this);
+   20: 	return(0x01);
+   21: }
+   22: 
+   23: trigger objectloaded {
+   24: 	Q5T6(this);
+   25: 	return(0x01);
+
+[housesign.m line 24]
+   16: trigger creation {
+   17: 	Q5T6(this);
+   18: 	obj Q5AK = getMultiSlaveId(this);
+   19: 	setObjVar(Q5AK, "myhousesign", this);
+   20: 	return(0x01);
+   21: }
+   22: 
+   23: trigger objectloaded {
+→  24: 	Q5T6(this);
+   25: 	return(0x01);
+   26: }
+   27: 
+   28: trigger use {
+   29: 	obj Q5AK = getMultiSlaveId(this);
+   30: 	if (Q4X6(Q5AK, user) || isEditing(user)) {
+   31: 		systemMessage(user, "What dost thou wish the sign to say?");
+   32: 		textEntry(this, user, 0x17, 0x00, "");
+
+
+=== SCRIPT: housestuff.m ===
+Inherits: multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housestuff.Q4WW  [function]
+  housestuff.Q4WW:Q65M  [local/param]
+  housestuff.Q4X0  [function]
+
+--- FULL SOURCE: housestuff.m ---
+inherits multistuff;
+
+member int Q5NG;
+
+function int Q4WW(int Q65M, int state) {
+	return(0x64 + (Q65M * 0x02) + state);
+}
+
+function int Q4X3(obj Q5AK, int state) {
+	string Q5N7;
+	int myhousetype = getObjVar(Q5AK, "myhousetype");
+	int Q5CT = Q4WW(myhousetype, state);
+	int Q5NC = recycleMulti(Q5AK, Q5CT);
+	if (Q5NC > 0x00) {
+		setObjVar(Q5AK, "myhousestate", state);
+	}
+	return(Q5NC);
+}
+
+function obj Q4X5(int Q65M, loc place) {
+	Q5NG = (0x00 - 0x06);
+	int Q59C = Q4WW(Q65M, 0x00);
+	if (areMobilesInMultiArea(Q59C, place)) {
+		Q5NG = (0x00 - 0x09);
+		return(NULL());
+	}
+	obj Q5AK = makeMultiInstCheck(place, Q59C, 0x08, (0x00 - 0x03), Q5NG, 0x00, 0x00, 0x00);
+	if (Q5AK != NULL()) {
+		setObjVar(Q5AK, "myhousetype", Q65M);
+		setObjVar(Q5AK, "myhousestate", 0x00);
+		string Q5AS;
+		getCurrentTimeStr(Q5AS);
+		setObjVar(Q5AK, "creationtime", Q5AS);
+	}
+	return(Q5AK);
+}
+
+function int Q4X4(obj Q5AK, int Q5CX) {
+	int Q5AR = getObjVar(Q5AK, "myhousestate");
+	if (Q5CX != Q5AR) {
+		return(Q4X3(Q5AK, Q5CX));
+	}
+	return(0x00);
+}
+
+function int Q4WX(int Q65M) {
+	int Q59C = Q4WW(Q65M, 0x00);
+	return(getNumInMultiType(Q59C) * 0xC8);
+}
+
+function loc Q4X1(int Q65M, loc place) {
+	loc Q63N;
+	loc Q48Y;
+	int Q4XN = Q4WW(Q65M, 0x00);
+	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+		setY(place, getY(place) - getY(Q48Y));
+	}
+	return(place);
+}
+
+function void Q4X0(obj it) {
+	setObjVar(it, "multiDelete", 0x01);
+	return();
+}
+
+
+--- CALL SITES: Q4WW (5 shown) ---
+[housedeed.m line 136]
+  128: 	int Q65M;
+  129: 	if (!hasObjVar(this, "myhousetype")) {
+  130: 		Q65M = 0x00;
+  131: 	} else {
+  132: 		Q65M = getobjvar_int(this, "myhousetype");
+  133: 	}
+  134: 	loc Q63N;
+  135: 	loc Q48Y;
+→ 136: 	int Q4XN = Q4WW(Q65M, 0x00);
+  137: 	int Q69W = 0x00;
+  138: 	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+  139: 		Q69W = getY(Q48Y);
+  140: 	}
+  141: 	barkTo(user, user, "Where do you wish to build the house?");
+  142: 	targetlocmulti(user, this, Q4XN, 0x00, Q69W, 0x00);
+  143: 	return(0x01);
+  144: }
+
+[housestuff.m line 5]
+    1: inherits multistuff;
+    2: 
+    3: member int Q5NG;
+    4: 
+→   5: function int Q4WW(int Q65M, int state) {
+    6: 	return(0x64 + (Q65M * 0x02) + state);
+    7: }
+    8: 
+    9: function int Q4X3(obj Q5AK, int state) {
+   10: 	string Q5N7;
+   11: 	int myhousetype = getObjVar(Q5AK, "myhousetype");
+   12: 	int Q5CT = Q4WW(myhousetype, state);
+   13: 	int Q5NC = recycleMulti(Q5AK, Q5CT);
+
+[housestuff.m line 12]
+    4: 
+    5: function int Q4WW(int Q65M, int state) {
+    6: 	return(0x64 + (Q65M * 0x02) + state);
+    7: }
+    8: 
+    9: function int Q4X3(obj Q5AK, int state) {
+   10: 	string Q5N7;
+   11: 	int myhousetype = getObjVar(Q5AK, "myhousetype");
+→  12: 	int Q5CT = Q4WW(myhousetype, state);
+   13: 	int Q5NC = recycleMulti(Q5AK, Q5CT);
+   14: 	if (Q5NC > 0x00) {
+   15: 		setObjVar(Q5AK, "myhousestate", state);
+   16: 	}
+   17: 	return(Q5NC);
+   18: }
+   19: 
+   20: function obj Q4X5(int Q65M, loc place) {
+
+[housestuff.m line 22]
+   14: 	if (Q5NC > 0x00) {
+   15: 		setObjVar(Q5AK, "myhousestate", state);
+   16: 	}
+   17: 	return(Q5NC);
+   18: }
+   19: 
+   20: function obj Q4X5(int Q65M, loc place) {
+   21: 	Q5NG = (0x00 - 0x06);
+→  22: 	int Q59C = Q4WW(Q65M, 0x00);
+   23: 	if (areMobilesInMultiArea(Q59C, place)) {
+   24: 		Q5NG = (0x00 - 0x09);
+   25: 		return(NULL());
+   26: 	}
+   27: 	obj Q5AK = makeMultiInstCheck(place, Q59C, 0x08, (0x00 - 0x03), Q5NG, 0x00, 0x00, 0x00);
+   28: 	if (Q5AK != NULL()) {
+   29: 		setObjVar(Q5AK, "myhousetype", Q65M);
+   30: 		setObjVar(Q5AK, "myhousestate", 0x00);
+
+[housestuff.m line 47]
+   39: 	int Q5AR = getObjVar(Q5AK, "myhousestate");
+   40: 	if (Q5CX != Q5AR) {
+   41: 		return(Q4X3(Q5AK, Q5CX));
+   42: 	}
+   43: 	return(0x00);
+   44: }
+   45: 
+   46: function int Q4WX(int Q65M) {
+→  47: 	int Q59C = Q4WW(Q65M, 0x00);
+   48: 	return(getNumInMultiType(Q59C) * 0xC8);
+   49: }
+   50: 
+   51: function loc Q4X1(int Q65M, loc place) {
+   52: 	loc Q63N;
+   53: 	loc Q48Y;
+   54: 	int Q4XN = Q4WW(Q65M, 0x00);
+   55: 	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+
+
+--- CALL SITES: Q4X0 (5 shown) ---
+[dmill.m line 10]
+    2: 
+    3: function void Q4WV(obj Q5AO, loc Q5CV) {
+    4: 	obj Q63A;
+    5: 	if (Q5AO != NULL()) {
+    6: 		loc Q5IO;
+    7: 		Q5IO = Q5CV;
+    8: 		changeLoc(Q5IO, 0x05, 0x00 - 0x06, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x0943, Q5IO);
+→  10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x00 - 0x01, 0x00, 0x00);
+   12: 		Q63A = createGlobalObjectAt(0x0944, Q5IO);
+   13: 		Q4X0(Q63A);
+   14: 		changeLoc(Q5IO, 0x01, 0x00, 0x15);
+   15: 		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+   16: 		Q4X0(Q63A);
+   17: 		Q5IO = Q5CV;
+   18: 		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+
+[dmill.m line 13]
+    5: 	if (Q5AO != NULL()) {
+    6: 		loc Q5IO;
+    7: 		Q5IO = Q5CV;
+    8: 		changeLoc(Q5IO, 0x05, 0x00 - 0x06, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x0943, Q5IO);
+   10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x00 - 0x01, 0x00, 0x00);
+   12: 		Q63A = createGlobalObjectAt(0x0944, Q5IO);
+→  13: 		Q4X0(Q63A);
+   14: 		changeLoc(Q5IO, 0x01, 0x00, 0x15);
+   15: 		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+   16: 		Q4X0(Q63A);
+   17: 		Q5IO = Q5CV;
+   18: 		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+   19: 		Q63A = createGlobalObjectAt(0x192C, Q5IO);
+   20: 		Q4X0(Q63A);
+   21: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+
+[dmill.m line 16]
+    8: 		changeLoc(Q5IO, 0x05, 0x00 - 0x06, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x0943, Q5IO);
+   10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x00 - 0x01, 0x00, 0x00);
+   12: 		Q63A = createGlobalObjectAt(0x0944, Q5IO);
+   13: 		Q4X0(Q63A);
+   14: 		changeLoc(Q5IO, 0x01, 0x00, 0x15);
+   15: 		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+→  16: 		Q4X0(Q63A);
+   17: 		Q5IO = Q5CV;
+   18: 		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+   19: 		Q63A = createGlobalObjectAt(0x192C, Q5IO);
+   20: 		Q4X0(Q63A);
+   21: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+   22: 		Q63A = createGlobalObjectAt(0x192E, Q5IO);
+   23: 		Q4X0(Q63A);
+   24: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+
+[dmill.m line 20]
+   12: 		Q63A = createGlobalObjectAt(0x0944, Q5IO);
+   13: 		Q4X0(Q63A);
+   14: 		changeLoc(Q5IO, 0x01, 0x00, 0x15);
+   15: 		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+   16: 		Q4X0(Q63A);
+   17: 		Q5IO = Q5CV;
+   18: 		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+   19: 		Q63A = createGlobalObjectAt(0x192C, Q5IO);
+→  20: 		Q4X0(Q63A);
+   21: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+   22: 		Q63A = createGlobalObjectAt(0x192E, Q5IO);
+   23: 		Q4X0(Q63A);
+   24: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+   25: 		Q63A = createGlobalObjectAt(0x1937, Q5IO);
+   26: 		Q4X0(Q63A);
+   27: 	}
+   28: 	return();
+
+[dmill.m line 23]
+   15: 		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+   16: 		Q4X0(Q63A);
+   17: 		Q5IO = Q5CV;
+   18: 		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+   19: 		Q63A = createGlobalObjectAt(0x192C, Q5IO);
+   20: 		Q4X0(Q63A);
+   21: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+   22: 		Q63A = createGlobalObjectAt(0x192E, Q5IO);
+→  23: 		Q4X0(Q63A);
+   24: 		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+   25: 		Q63A = createGlobalObjectAt(0x1937, Q5IO);
+   26: 		Q4X0(Q63A);
+   27: 	}
+   28: 	return();
+   29: }
+   30: 
+

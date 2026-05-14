@@ -1,0 +1,19 @@
+{
+  "pet.Q4XR": "animate_ack",
+  "pet.Q4UB": "animate_eat",
+  "pet.Q4SC": "get_loyalty",
+  "pet.Q4RF": "get_boss_names",
+  "pet.Q4RF:Q60M": "names",
+  "pet.Q4RF:Q4NR": "count",
+  "pet.Q4PB": "find_name_in_text",
+  "pet.Q4PB:Q698": "word",
+  "pet.Q4BY": "check_self_target",
+  "pet.Q4BY:Q618": "cmd_idx",
+  "pet.Q4BY:Q4V9": "next_idx",
+  "pet.Q4BY:Q56K": "next_word",
+  "pet.Q4BY:Q4QI": "is_self",
+  "pet.Q4BX": "cmd_attack",
+  "pet.Q4BX:Q698": "cmd",
+  "pet.Q4BU": "cmd_friend",
+  "pet.Q4BU:Q698": "cmd"
+}

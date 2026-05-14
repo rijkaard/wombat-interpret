@@ -1,0 +1,39 @@
+{
+  "scissors.Q66C": "update_look_text",
+  "scissors.Q66C:Q664": "count",
+  "scissors.Q66C:Q69U": "count_str",
+  "scissors.Q66C:Q5C2": "look_text",
+
+  "sha_switch_hint.Q4TE": "get_toggled_type",
+  "sha_switch_hint.Q4TE:Q5F8": "obj_type",
+  "sha_switch_hint.Q4TE:Q63F": "toggled_type",
+
+  "shipdeed.Q5SF": "create_ship_key",
+  "shipdeed.Q5SF:Q4H5": "deed",
+  "shipdeed.Q5SF:Q5AO": "ship",
+  "shipdeed.Q5SF:Q51X": "key_types",
+  "shipdeed.Q5SF:Q51W": "key_type",
+  "shipdeed.Q5SF:Q47G": "container",
+  "shipdeed.Q5SF:Q5AB": "door",
+  "shipdeed.Q5SF:Q55T": "num_doors",
+  "shipdeed.Q5SF:Q4EJ": "i",
+
+  "shiphold.Q41V": "register_hold",
+  "shiphold.Q41V:Q4XN": "hold",
+
+  "shipplank.Q5RV": "register_plank",
+  "shipplank.Q5RV:Q5IP": "plank",
+  "shipplank.Q5RV:Q5AK": "ship",
+
+  "shipplank.Q5S3": "is_raised_plank_type",
+  "shipplank.Q5S3:Q5T4": "side",
+  "shipplank.Q5S3:Q65M": "obj_type",
+
+  "shipplank.Q5S2": "is_open_plank_type",
+  "shipplank.Q5S2:Q5T4": "side",
+  "shipplank.Q5S2:Q65M": "obj_type",
+
+  "shipplank.Q5SB": "get_toggled_plank_type",
+  "shipplank.Q5SB:Q5T4": "side",
+  "shipplank.Q5SB:Q65M": "obj_type"
+}

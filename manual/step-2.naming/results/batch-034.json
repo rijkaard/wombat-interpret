@@ -1,0 +1,16 @@
+{
+  "orderchaos.Q4V6": "has_order_shield",
+  "orderchaos.Q4V6:Q68S": "mobile",
+  "orderchaos.Q4VC": "has_chaos_shield",
+  "orderchaos.Q4VC:Q68S": "mobile",
+  "orderchaos.Q4ZT": "is_rival_guard",
+  "orderchaos.Q500": "is_allied_guard",
+  "orderchaos.Q4UZ": "handle_decline",
+  "packanimal.Q4SE": "get_or_create_backpack",
+  "packanimal.Q4SE:Q68D": "animal",
+  "packanimal.Q4SE:Q491": "pack",
+  "packanimal.Q4ZV": "is_authorized_owner",
+  "packanimal.Q4ZV:Q5HY": "mobile",
+  "packanimal.Q4ZV:Q48U": "boss_list",
+  "pet.Q4XQ": "animate_refuse"
+}

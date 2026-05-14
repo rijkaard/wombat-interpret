@@ -1,0 +1,43 @@
+{
+  "shipplank.Q5S6": "play_music_to_crew",
+  "shipplank.Q5S6:Q5AH": "ship_loc",
+  "shipplank.Q5S6:Q57V": "players",
+  "shipplank.Q5S6:Q62I": "player",
+
+  "shipstuff.Q5RY": "attach_naked_hack_to_crew",
+  "shipstuff.Q5RY:Q5J1": "players",
+  "shipstuff.Q5RY:Q4EJ": "i",
+
+  "shipstuff.Q5SO": "check_move_steps",
+  "shipstuff.Q5SO:Q5AK": "ship",
+  "shipstuff.Q5SO:Q4IE": "dir",
+  "shipstuff.Q5SO:Q58B": "steps",
+  "shipstuff.Q5SO:Q5NC": "result",
+  "shipstuff.Q5SO:Q5CS": "i",
+  "shipstuff.Q5SO:Q5GH": "reverse_dir",
+
+  "shipstuff.Q5SM": "resolve_move_dir",
+  "shipstuff.Q5SM:Q5M5": "rel_dir",
+  "shipstuff.Q5SM:Q4FX": "ship_dir",
+
+  "shipstuff.Q5SS": "calc_multi_index",
+  "shipstuff.Q5SS:Q4IE": "dir",
+
+  "shipstuff.Q5SQ": "rotate_ship",
+  "shipstuff.Q5SQ:Q5AK": "ship",
+  "shipstuff.Q5SQ:Q4IE": "dir",
+  "shipstuff.Q5SQ:Q4AG": "rot_type",
+  "shipstuff.Q5SQ:Q5N7": "name",
+  "shipstuff.Q5SQ:Q5CT": "multi_idx",
+  "shipstuff.Q5SQ:Q5NC": "result",
+
+  "shipstuff.Q5SE": "try_place_ship",
+  "shipstuff.Q5SE:Q5SR": "ship_type",
+  "shipstuff.Q5SE:Q4ID": "dir",
+  "shipstuff.Q5SE:Q5BF": "z_offset",
+  "shipstuff.Q5SE:Q59C": "multi_idx",
+  "shipstuff.Q5SE:Q5AK": "ship",
+
+  "shipstuff.Q5SN": "has_ship_command",
+  "shipstuff.Q5SN:Q62O": "tillerman"
+}

@@ -1,0 +1,37 @@
+{
+  "repconvert.Q4DF": "clear_rep_state",
+
+  "repinfo.Q5KN": "show_list_var",
+  "repinfo.Q5KN:Q539": "var_name",
+  "repinfo.Q5KN:Q58D": "msg",
+  "repinfo.Q5KN:Q5FC": "entries",
+  "repinfo.Q5KN:Q4G3": "entry",
+  "repinfo.Q5KL": "show_int_var",
+  "repinfo.Q5KL:Q676": "var_name",
+  "repinfo.Q5KL:Q58D": "msg",
+  "repinfo.Q5KM": "show_obj_var",
+  "repinfo.Q5KM:Q676": "var_name",
+  "repinfo.Q5KM:Q58D": "msg",
+  "repinfo.Q5KM:Q4G3": "obj_val",
+
+  "resdump.Q47U": "dump_resource_type",
+  "resdump.Q47U:Q4XN": "target",
+  "resdump.Q47U:Q65M": "res_type",
+  "resdump.Q47U:Q5N0": "res_names",
+  "resdump.Q47U:Q63R": "res_count",
+  "resdump.Q47U:Q5WG": "res_name",
+  "resdump.Q47U:Q5WH": "val0",
+  "resdump.Q47U:Q5WI": "val1",
+  "resdump.Q47U:Q5WJ": "val2",
+  "resdump.Q47U:Q5WK": "val3",
+  "resdump.Q47U:Q5MV": "res_val",
+  "resdump.Q47U:Q56O": "msg",
+  "resdump.Q47U:Q65S": "type_str",
+  "resdump.Q47U:Q5NL": "ok",
+
+  "resmenu.Q41S": "can_resurrect",
+  "resmenu.Q41S:Q4XW": "height",
+  "resmenu.Q43V": "clear_resurrect_vars",
+  "resmenu.Q4KW": "show_resurrect_menu",
+  "resmenu.Q4KW:Q59P": "options"
+}

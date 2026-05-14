@@ -1,0 +1,49 @@
+[
+  {
+    "script": "tailor",
+    "commentary": "Q5HM holds an integer count of ruined material, not a boolean; the name 'ruined' reads as a flag.",
+    "renames": {
+      "tailor.Q4OV": { "verdict": "accept" },
+      "tailor.Q4OV:Q64V": { "verdict": "accept" },
+      "tailor.Q4OV:Q66X": { "verdict": "accept" },
+      "tailor.Q4OV:Q5TD": { "verdict": "accept" },
+      "tailor.Q4OV:Q5HM": { "verdict": "suggest", "suggestion": "ruined_amt", "reason": "'ruined' looks like a boolean; this is the integer count of material destroyed on failure." },
+      "tailor.Q4OV:Q52N": { "verdict": "accept" },
+      "tailor.Q4OV:Q5NK": { "verdict": "accept" },
+      "tailor.Q4OV:Q47F": { "verdict": "accept" },
+      "tailor.Q4OV:Q615": { "verdict": "accept" },
+      "tailor.Q4OV:Q4Q3": { "verdict": "accept" },
+      "tailor.Q4OV:Q5MS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tailorbase",
+    "commentary": "",
+    "renames": {
+      "tailorbase.Q4S6": { "verdict": "accept" },
+      "tailorbase.Q4S5": { "verdict": "accept" },
+      "tailorbase.Q4S6:Q69U": { "verdict": "accept" },
+      "tailorbase.Q4S6:Q4DO": { "verdict": "accept" },
+      "tailorbase.Q4S6:Q52J": { "verdict": "accept" },
+      "tailorbase.Q4S6:Q5NE": { "verdict": "accept" },
+      "tailorbase.Q4S5:Q5KY": { "verdict": "accept" },
+      "tailorbase.Q4S5:Q5NF": { "verdict": "accept" },
+      "tailorbase.Q4S5:Q513": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "tame",
+    "commentary": "",
+    "renames": {
+      "tame.Q5LB": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "teleportbase",
+    "commentary": "",
+    "renames": {
+      "teleportbase.Q46G": { "verdict": "accept" },
+      "teleportbase.Q46G:Q5FJ": { "verdict": "accept" }
+    }
+  }
+]

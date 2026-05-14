@@ -1,0 +1,1404 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+removeSpecificItem(list, any)
+clearList(list)
+copyList(list, list)
+split(list, str)
+int getCompileFlag(int)
+callback(obj, int, int)
+callBack(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int random(int, int)
+animateMobile(obj, int, int, int, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+loc interpose(loc, loc)
+int isFacingPerson(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isNPC(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+bark(obj, str)
+loc getLocation(obj)
+int getNotoriety(obj)
+int getFame(obj)
+int getFameLevel(obj)
+str getHeShe(obj)
+int getIntelligence(obj)
+str getName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+getStaticObjectsAt(list, loc)
+debugMessage(str)
+replyTo(obj, obj, str)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+getTargets(list, obj)
+
+=== SCRIPT: human_funcs.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  human_funcs.Q4J9  [function]
+  human_funcs.Q4CH  [function]
+  human_funcs.Q4CH:Q4QI  [local/param]
+  human_funcs.Q4TQ  [function]
+  human_funcs.Q4TQ:Q563  [local/param]
+  human_funcs.Q4TQ:Q65M  [local/param]
+  human_funcs.Q4TQ:Q46X  [local/param]
+  human_funcs.Q4TQ:Q54T  [local/param]
+  human_funcs.Q4TQ:Q46Y  [local/param]
+  human_funcs.Q4TQ:Q4XO  [local/param]
+  human_funcs.Q4TQ:Q4WD  [local/param]
+  human_funcs.Q4TQ:Q4WI  [local/param]
+  human_funcs.Q4TQ:Q45N  [local/param]
+  human_funcs.Q4TQ:Q5M7  [local/param]
+  human_funcs.Q4TQ:Q5N7  [local/param]
+  human_funcs.Q4TQ:Q5N8  [local/param]
+  human_funcs.Q4TQ:Q4QK  [local/param]
+  human_funcs.Q4TQ:Q5Z4  [local/param]
+  human_funcs.Q4TQ:Q4QO  [local/param]
+  human_funcs.Q4TQ:Q4ID  [local/param]
+  human_funcs.Q4TQ:Q4TT  [local/param]
+  human_funcs.Q4BO  [function]
+  human_funcs.Q4BO:Q5YQ  [local/param]
+  human_funcs.Q4Z8  [function]
+  human_funcs.Q4Z8:Q61K  [local/param]
+  human_funcs.Q4Z8:Q60F  [local/param]
+  human_funcs.Q4Z8:Q53B  [local/param]
+  human_funcs.Q4LZ  [function]
+  human_funcs.Q4LZ:Q4QI  [local/param]
+  human_funcs.Q4LZ:Q609  [local/param]
+  human_funcs.Q4JV  [function]
+  human_funcs.Q4JV:Q5H0  [local/param]
+  human_funcs.Q4JV:Q609  [local/param]
+  human_funcs.Q4JV:Q55T  [local/param]
+  human_funcs.Q5W3  [function]
+  human_funcs.Q5W3:Q61K  [local/param]
+  human_funcs.Q5W3:Q5XE  [local/param]
+  human_funcs.Q5W3:Q5GD  [local/param]
+  human_funcs.Q5W3:Q527  [local/param]
+  human_funcs.Q5W3:Q4PZ  [local/param]
+
+--- FULL SOURCE: human_funcs.m ---
+inherits sndfx;
+
+forward void Q4J3(obj , int );
+
+forward void Q4M4(obj , int );
+
+forward int Q50K(obj , obj );
+
+forward void Q45D(obj , obj );
+
+forward void Q4M1(obj , obj , int );
+
+forward void Q4J9(obj );
+
+forward int Q4CH(obj , list );
+
+forward int Q4J8(obj , obj , string );
+
+forward string Q4TQ(obj , obj );
+
+forward int Q4BO(obj );
+
+forward int Q4Z8(obj , obj );
+
+forward int Q4ZL(string , obj );
+
+forward int Q4LZ(obj , obj );
+
+forward int Q4JV(obj , obj );
+
+forward int Q4M0(obj , obj );
+
+forward int Q5W3(obj , obj );
+
+function void Q4J3(obj this, int Q4ID) {
+	faceHere(this, Q4ID);
+	animateMobile(this, 0x20, 0x05, 0x01, 0x00, 0x03);
+	return();
+}
+
+function void Q4M4(obj this, int Q4ID) {
+	faceHere(this, Q4ID);
+	animateMobile(this, 0x21, 0x05, 0x01, 0x00, 0x01);
+	return();
+}
+
+function int Q50K(obj this, obj target) {
+	if (!isHuman(target)) {
+		return(0x00);
+	}
+	if (isNPC(target)) {
+		return(0x00);
+	}
+	if (isDead(target)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, target)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q45D(obj this, obj target) {
+	list memoryRecent;
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	}
+	removeSpecificItem(memoryRecent, target);
+	appendToList(memoryRecent, target);
+	if (0x00) {
+		bark(this, "I am remembering ");
+		bark(this, getName(target));
+	}
+	if (0x00) {
+		debugMessage("Recognizing someone from a distance.");
+	}
+	if (numInList(memoryRecent) > 0x1E) {
+		removeItem(memoryRecent, 0x00);
+	}
+	setObjVar(this, "memoryRecent", memoryRecent);
+	return();
+}
+
+function void Q4M1(obj this, obj target, int mod) {
+	if (!Q50K(this, target)) {
+		return();
+	}
+	loc Q4VS = getLocation(this);
+	loc Q60S = getLocation(target);
+	int Q603 = getDistanceInTiles(Q4VS, Q60S);
+	list memoryNotoriety;
+	list memoryRecent;
+	if (hasObjVar(this, "memoryNotoriety")) {
+		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
+	}
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	}
+	int Q4OW;
+	if (!getCompileFlag(0x01)) {
+		Q4OW = getNotoriety(target) + mod;
+	} else {
+		Q4OW = getFame(target) + mod;
+	}
+	if (Q4OW < 0x00) {
+		Q4OW = 0x00 - Q4OW;
+	}
+	list Q61Q;
+	list Q63D;
+	int Q45N;
+	int Q61D;
+	obj Q5ZK;
+	list Q5H1;
+	setItem(Q5H1, target, 0x00);
+	setItem(Q5H1, Q4OW, 0x01);
+	setItem(Q5H1, 0x00, 0x02);
+	obj Q5H0;
+	int Q55T = numInList(memoryNotoriety);
+	if (0x00) {
+		debugMessage("Updating memory of famous folks.");
+	}
+	for (int i = 0x00; i < Q55T; i++) {
+		copyList(Q61Q, memoryNotoriety[i]);
+		Q5ZK = Q61Q[0x00];
+		Q5H0 = Q5H1[0x00];
+		if (Q5ZK == Q5H0) {
+			removeItem(memoryNotoriety, i);
+			Q55T--;
+			if (0x00) {
+				debugMessage("Found this guy in notoriety memory, erasing.");
+			}
+			break;
+		}
+	}
+	for (i = 0x00; i < Q55T; i++) {
+		copyList(Q61Q, memoryNotoriety[i]);
+		Q45N = Q61Q[0x02];
+		Q61D = Q61Q[0x01];
+		Q5ZK = Q61Q[0x00];
+		Q45N++;
+		setItem(Q61Q, Q45N, 0x02);
+		setItem(memoryNotoriety, Q61Q, i);
+		if ((Q61D - Q45N) <= Q4OW) {
+			appendToList(Q63D, i);
+			if (0x00) {
+				debugMessage("Found someone to forget.");
+			}
+		}
+	}
+	if (numInList(Q63D) != 0x00) {
+		int Q548 = 0x00;
+		int Q549 = 0x0F;
+		int Q61T;
+		for (i = 0x00; i < numInList(Q63D); i++) {
+			Q61T = Q63D[i];
+			copyList(Q61Q, memoryNotoriety[Q61T]);
+			Q45N = Q61Q[0x02];
+			Q61D = Q61Q[0x01];
+			if (Q61D < Q549) {
+				Q548 = i;
+				Q549 = Q61D;
+			}
+		}
+		int Q60R = Q63D[Q548];
+		removeItem(memoryNotoriety, Q60R);
+		if (0x00) {
+			debugMessage("Removing a forgettable person.");
+		}
+		appendToList(memoryNotoriety, Q5H1);
+	} else {
+		if (numInList(memoryNotoriety) < 0x0A) {
+			appendToList(memoryNotoriety, Q5H1);
+		}
+	}
+	setObjVar(this, "memoryNotoriety", memoryNotoriety);
+	return();
+}
+
+function void Q4J9(obj this) {
+	if (!isGuard(this)) {
+		disableBehaviors(this);
+	}
+	if (0x00) {
+		bark(this, "Starting convo pause.");
+	}
+	callBack(this, 0x2D, 0x38);
+	return();
+}
+
+trigger callback(0x38) {
+	disableBehaviors(this);
+	int myLoyalty = 0x00;
+	if (hasObjVar(this, "myLoyalty")) {
+		myLoyalty = getObjVar(this, "myLoyalty");
+	}
+	if (myLoyalty < 0x01) {
+		enableBehaviors(this);
+		list Q5N8;
+		Q5N8 = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
+		if (getIntelligence(this) < 0x22) {
+			Q5N8 = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
+		}
+		if (0x00) {
+			bark(this, "Ending convo pause.");
+		}
+		if (hasObjVar(this, "lastSpokeTo")) {
+			obj Q54G = getObjVar(this, "lastSpokeTo");
+			removeObjVar(this, "lastSpokeTo");
+			if (hasObjVar(this, "wasAskedBuy")) {
+				removeObjVar(this, "wasAskedBuy");
+				return(0x00);
+			}
+			list Q5YQ;
+			getTargets(Q5YQ, this);
+			if (numInList(Q5YQ) > 0x00) {
+				return(0x00);
+			}
+			if (getDistanceInTiles(getLocation(this), getLocation(Q54G)) < 0x05) {
+				bark(this, Q5N8[random(0x00, (numInList(Q5N8) - 0x01))]);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int Q4CH(obj this, list args) {
+	int Q4QI = 0x00;
+	if (isInList(args, getName(this))) {
+		Q4QI = 0x01;
+	}
+	if (isShopkeeper(this)) {
+		if (isInList(args, "shopkeep")) {
+			Q4QI = 0x01;
+		}
+		if (isInList(args, "shopkeeper")) {
+			Q4QI = 0x01;
+		}
+		if (isInList(args, "merchant")) {
+			Q4QI = 0x01;
+		}
+		if (isInList(args, "vendor")) {
+			Q4QI = 0x01;
+		}
+		if (isInList(args, "vender")) {
+			Q4QI = 0x01;
+		}
+	}
+	if (isGuard(this)) {
+		if (isInList(args, "guard")) {
+			Q4QI = 0x01;
+		}
+	}
+	return(Q4QI);
+}
+
+function int Q4J8(obj this, obj speaker, string arg) {
+	loc Q4VS = getLocation(this);
+	loc there = getLocation(speaker);
+	int Q602 = getDirectionInternal(Q4VS, there);
+
+member int Q5M8 = Q602;
+	list args;
+	split(args, arg);
+	int Q4QI = 0x00;
+	int Q4KB = 0x01;
+	if (isDead(speaker)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, speaker)) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(this), getLocation(speaker)) > 0x05) {
+		return(0x00);
+	}
+	obj lastSpokeTo = NULL();
+	if (hasObjVar(this, "lastSpokeTo")) {
+		lastSpokeTo = getObjVar(this, "lastSpokeTo");
+		if (lastSpokeTo == speaker) {
+			Q4KB = 0x00;
+			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x06) {
+				faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+			}
+		}
+	}
+	if (!isFacingPerson(speaker, this)) {
+		if (lastSpokeTo != NULL()) {
+			if (getDistanceInTiles(getLocation(this), getLocation(speaker)) < 0x04) {
+				if (lastSpokeTo == speaker) {
+					Q4QI = 0x01;
+					Q4KB = 0x00;
+				}
+			}
+		}
+		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x02) {
+			Q4QI = 0x01;
+		}
+		if (!Q4CH(this, args)) {
+			Q4QI = 0x00;
+		}
+		if (Q4QI) {
+			faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+			if (Q4KB) {
+				replyTo(this, speaker, "@InternalConvinit");
+			}
+			Q4J9(this);
+			setObjVar(this, "lastSpokeTo", speaker);
+			return(0x01);
+		}
+		return(0x00);
+	}
+	if (!isFacingPerson(this, speaker)) {
+		if (0x00) {
+			bark(this, "We are not facing each other.");
+		}
+		string Q618;
+		int i;
+		Q4QI = 0x00;
+		if (isInList(args, getName(this))) {
+			Q4QI = 0x01;
+			if (0x00) {
+				debugMessage("Detected my name in a speech trigger.");
+			}
+		}
+		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x04) {
+			if (Q4CH(this, args)) {
+				Q4QI = 0x01;
+			}
+		}
+		if (lastSpokeTo != NULL()) {
+			if (lastSpokeTo == speaker) {
+				Q4KB = 0x00;
+				Q4QI = 0x01;
+			}
+		}
+		if (!Q4QI) {
+			return(0x00);
+		}
+		if (lastSpokeTo != NULL()) {
+			if (lastSpokeTo != speaker) {
+				if (getDistanceInTiles(getLocation(this), getLocation(lastSpokeTo)) < 0x05) {
+					int Q4ID = getDirectionInternal(getLocation(this), getLocation(lastSpokeTo));
+					faceHere(this, Q4ID);
+					string Q4OD = "Excuse me, " + getName(lastSpokeTo) + ", but " + getName(speaker) + " is calling me.";
+					bark(this, Q4OD);
+					Q4KB = 0x01;
+				}
+			}
+		}
+		if (0x00) {
+			debugMessage("Calling the convinit keyword.");
+		}
+		faceHere(this, Q602);
+		if (Q4KB) {
+			replyTo(this, speaker, "@InternalConvinit");
+		}
+		int bow = 0x00;
+		if (!getCompileFlag(0x01)) {
+			if (getNotoriety(speaker) > 0x5A) {
+				bow = 0x01;
+			}
+		} else {
+			if (getFameLevel(speaker) > 0x03) {
+				bow = 0x01;
+			}
+		}
+		if (bow) {
+			if (getSex(this) == 0x00) {
+				Q4M4(this, Q602);
+			} else {
+				Q4J3(this, Q602);
+			}
+		}
+		setObjVar(this, "lastSpokeTo", speaker);
+		Q4J9(this);
+	}
+	int Q68W = 0x01;
+	if (hasObjVar(this, "myJobLocation")) {
+		loc myJobLocation = getObjVar(this, "myJobLocation");
+		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
+			Q68W = 0x00;
+		}
+	}
+	if (isGuard(this)) {
+		Q68W = 0x00;
+	}
+	Q68W = 0x00;
+	if (isInList(args, "come")) {
+		if (Q68W) {
+			walkTo(this, getLocation(speaker), 0x05);
+			callback(this, 0x2D, 0x0C);
+		}
+	} else {
+		if (getDistanceInTiles(Q4VS, there) > 0x03) {
+			if (Q68W) {
+				walkTo(this, interpose(Q4VS, there), 0x05);
+				if (0x00) {
+					debugMessage("Walking closer to speaker.");
+				}
+			}
+		}
+	}
+	return(0x01);
+}
+
+trigger pathfound(0x05) {
+	faceHere(this, Q5M8);
+	return(0x00);
+}
+
+trigger pathnotfound(0x05) {
+	faceHere(this, Q5M8);
+	return(0x00);
+}
+
+function string Q4TQ(obj this, obj talker) {
+	int Q563;
+	int Q65M;
+	obj Q46X;
+	int Q54T;
+	string Q46Y;
+	string Q4XO;
+	loc place;
+	obj Q4WD;
+	string Q4WI;
+	int Q45N;
+	loc Q5M7;
+	string Q5N7;
+	string Q496;
+	list Q5N8;
+	int Q4QK;
+	Q563 = getIntelligence(this) / 0x0A;
+	Q4QK = getHint(this, Q563, Q65M, Q46X, Q54T, Q46Y, Q4XO, place, Q4WD, Q4WI, Q45N);
+	if ((Q4WD == this) || (Q4WD == talker)) {
+		Q4QK = 0x00;
+	}
+	if (!Q4QK) {
+		Q5N8 = "I have not heard any interesting tales lately.", "I can't tell thee much that thou dost not already know.", "I haven't heard much news that would be of interest to thee.", "I haven't heard much lately.", ",I can't tell thee much. I haven't heard anything interest ing.", "No rumors of note are circulating.", "'Tis a pity, but gossip is scarce these days.", "I have heard no rumors lately.", "The rumor mill seemeth to have taken a break lately, methinks.", "Life is dull, methinks, for I have not heard interesting rumors of late.";
+		if (Q563 < 0x04) {
+			Q5N8 = "I's not heard much lately.", "Has ye heard about the donkey accident?", "Ain't no good gossip hereabouts.", "No stories worth tellin' these days.", "Ho-hum.", "I ain't been hearin' nothin'.", "I ain't been party to no gossip lately.", "I's heard nothing that'd interest thee, I assure ye.", "I 'aven't 'eard nothin' interestin'.", "I haven't picked up anythin' new.";
+		}
+		if (Q563 > 0x06) {
+			Q5N8 = "'Tis a failing of mine, but I follow the rumors of the common folk. None seem interesting of late, however.", "Quite a shame, but I have not heard any interesting tales of late.", "No tales of folly or woe, nor indeed any of powerful magical artifacts, have reached mine ears in the last few days.", "While petty gossip is a fault, surely restrained rumormongering is not!", "Alas, no rumors bear repeating these days.", "One could wish for a livelier life, with more tales to tell.", "I cannot tell thee much, I fear. No tales of interest have crossed my path.", "No new gossip has reached mine ears, to my great regret.", "Knowing thy elevated tastes, I fear that nothing I can tell thee would be of interest.", "New rumors have been slow in coming of late. I regret that I have none to pass along to thee!";
+		}
+		Q5N7 = Q5N8[random(0x00, (numInList(Q5N8) - 0x01))];
+		return(Q5N7);
+	}
+	string Q60S;
+	string Q612;
+	Q5N8 = "Rumor has it that ", "According to tales, ", "I have heard that ", "Thou didst not hear this from me, but ", "Hast thou heard that ", "Some say that ", "According to some, ", "'Tis bandied about that ", "The word is, ", "The word is that ", "'Tis rumored that ", "'Tis said that ", "Gossip has it that ", "Tongues are wagging! They say that ", "All that rumormongerers can think about is that ", "All I hear of these days is that ", "They are saying that ";
+	Q5N7 = Q5N8[random(0x00, 0x10)];
+	if (Q4WI == "") {
+		if (random(0x00, 0x09) > Q563) {
+			Q5N7 = Q5N7 + Q46Y;
+		} else {
+			Q5N7 = Q5N7 + Q4XO;
+		}
+		Q496 = Q496 + " is ";
+	} else {
+		Q5N7 = Q5N7 + Q4WI;
+		Q5N7 = Q5N7 + " has ";
+		if (random(0x00, 0x09) > Q563) {
+			Q5N7 = Q5N7 + Q46Y;
+		} else {
+			Q5N7 = Q5N7 + Q4XO;
+		}
+		Q5N7 = Q5N7 + " and " + getHeShe(Q4WD);
+	}
+	string Q5Z4;
+	int Q4QO = getLocalizedDesc(Q496, Q5M7, place, getLocation(this));
+	if (Q4QO > 0x00) {
+		if ((Q4QO == 0x02) || (Q4QO == 0x04)) {
+			Q5Z4 = Q5Z4 + " here";
+		}
+		Q5Z4 = Q5Z4 + " in";
+		Q5Z4 = Q5Z4 + Q496;
+		if (Q4QO == 0x03) {
+			place = Q5M7;
+		}
+	}
+	Q5N7 = Q5N7 + " ";
+	loc Q4VS = getLocation(this);
+	string Q4ID = getDirection(Q4VS, place);
+	clearList(Q5N8);
+	Q5N8 = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
+	Q496 = Q5N8[random(0x00, (numInList(Q5N8) - 0x01))];
+	clearList(Q5N8);
+	Q5N8 = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
+	string Q4TT = Q5N8[random(0x00, (numInList(Q5N8) - 0x01))];
+	if (Q5Z4 != "") {
+		Q5N7 = Q5N7 + " ";
+		Q5N7 = Q5N7 + Q5Z4;
+		Q5N7 = Q5N7 + ",";
+	}
+	Q5N7 = Q5N7 + Q496 + Q4TT + " " + Q4ID + "?";
+	return(Q5N7);
+}
+
+function int Q4BO(obj this) {
+	list Q5YQ;
+	getTargets(Q5YQ, this);
+	return(numInList(Q5YQ));
+}
+
+function int Q4Z8(obj this, obj Q61K) {
+	if (hasObjVar(this, "guardList")) {
+		list Q60F;
+		getObjListVar(Q60F, this, "guardList");
+		for (int i = 0x00; i < numInList(Q60F); i++) {
+			obj Q53B = Q60F[i];
+			if (Q53B == Q61K) {
+				return(0x01);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int Q4ZL(string arg, obj this) {
+	list args;
+	split(args, arg);
+	if (numInList(args) < 0x02) {
+		if (Q4CH(this, args)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4LZ(obj this, obj target) {
+	list memoryRecent;
+	if (hasObjVar(this, "memoryRecent")) {
+		getObjListVar(memoryRecent, this, "memoryRecent");
+	} else {
+		return(0x00);
+	}
+	int Q4QI = 0x00;
+	obj Q609;
+	if (isInList(memoryRecent, target)) {
+		Q4QI = 0x01;
+		if (0x00) {
+			debugMessage("Found target in recent memory");
+		}
+	}
+	return(Q4QI);
+}
+
+function int Q4JV(obj this, obj target) {
+	list memoryNotoriety;
+	if (hasObjVar(this, "memoryNotoriety")) {
+		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
+	} else {
+		return(0x00);
+	}
+	list Q5H0;
+	obj Q609;
+	int Q55T = numInList(memoryNotoriety);
+	for (int i = 0x00; i < Q55T; i++) {
+		copyList(Q5H0, memoryNotoriety[i]);
+		Q609 = Q5H0[0x00];
+		if (target == Q609) {
+			return(0x01);
+			if (0x00) {
+				debugMessage("Found target in fame memory.");
+			}
+		}
+	}
+	return(0x00);
+}
+
+function int Q4M0(obj this, obj target) {
+	int Q4QI = Q4LZ(this, target);
+	int Q4QR = Q4JV(this, target);
+	if (Q4QI) {
+		return(0x00);
+	}
+	if (Q4QR) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q5W3(obj this, obj Q61K) {
+	list Q5XE;
+	getStaticObjectsAt(Q5XE, getLocation(Q61K));
+	if (0x00) {
+		bark(this, "Static objects at target:");
+		string debug = numInList(Q5XE);
+		bark(this, debug);
+	}
+	if (numInList(Q5XE) > 0x00) {
+		if (0x00) {
+			debugMessage("Statics at chosen item.");
+			for (int Q5GD = 0x00; Q5GD < numInList(Q5XE); Q5GD++) {
+				obj Q527 = Q5XE[Q5GD];
+				string Q4PZ = getName(Q527);
+				bark(this, Q4PZ);
+			}
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4J9 (5 shown) ---
+[human.m line 108]
+  100: 		return(0x01);
+  101: 	}
+  102: 	debugMessage("Doing recognition of speaker.");
+  103: 	if (Q4M0(this, speaker)) {
+  104: 		if (0x00) {
+  105: 			debugMessage("Internal recognition keyword called.");
+  106: 		}
+  107: 		replyTo(this, speaker, "@InternalRecognition");
+→ 108: 		Q4J9(this);
+  109: 	}
+  110: 	if (!Q4M7(this, speaker, arg)) {
+  111: 		return(0x00);
+  112: 	}
+  113: 	if (!Q4LD(this, speaker, arg)) {
+  114: 		return(0x00);
+  115: 	}
+  116: 	if (!Q4TP(this, speaker, arg)) {
+
+[human.m line 136]
+  128: 	if (!Q5TJ(this, speaker, arg)) {
+  129: 		return(0x00);
+  130: 	}
+  131: 	if (!Q5B3) {
+  132: 		if (0x00) {
+  133: 			bark(this, "Responding now.");
+  134: 		}
+  135: 		replyTo(this, speaker, arg);
+→ 136: 		Q4J9(this);
+  137: 	}
+  138: 	Q45D(this, speaker);
+  139: 	return(0x00);
+  140: }
+  141: 
+  142: trigger enterrange(0x01) {
+  143: 	if (hasObjVar(this, "StandingOnMe")) {
+  144: 		return(0x01)}
+
+[human.m line 354]
+  346: 			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+  347: 			if (getSex(this) == 0x00) {
+  348: 				Q4M4(this, Q602);
+  349: 			} else {
+  350: 				Q4J3(this, Q602);
+  351: 			}
+  352: 		}
+  353: 		replyTo(this, target, "@InternalRecognition");
+→ 354: 		Q4J9(this);
+  355: 	}
+  356: 	if (!Q5W3(this, this)) {
+  357: 		return(0x01);
+  358: 	}
+  359: 	if (hasObjVar(this, "myJobLocation")) {
+  360: 		loc myJobLocation = getObjVar(this, "myJobLocation");
+  361: 		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
+  362: 			return(0x01);
+
+[human.m line 367]
+  359: 	if (hasObjVar(this, "myJobLocation")) {
+  360: 		loc myJobLocation = getObjVar(this, "myJobLocation");
+  361: 		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
+  362: 			return(0x01);
+  363: 		}
+  364: 	}
+  365: 	if (isShopkeeper(this)) {
+  366: 		replyTo(this, target, "@InternalGreeting");
+→ 367: 		Q4J9(this);
+  368: 	}
+  369: 	return(0x01)}
+  370: 
+  371: trigger creation {
+  372: 	int Q60C = random(0x01, 0xC8);
+  373: 	int Q60J = 0x05;
+  374: 	Q60C = (Q60C * Q60J) - 0x01 + random(0x00, 0x02);
+  375: 	setDefaultTextHue(this, Q60C);
+
+[human.m line 485]
+  477: 		if (getIntelligence(this) > 0x46) {
+  478: 			Q56X = "'Tis a noble endeavor to seek to improve thyself. Perhaps if thou couldst name the particular skill thou seekest to improve?", "If thou failest to name what thou desirest me to teach, I cannot fulfill thy desire!", "'Tis a difficult task to instruct thee in mine arts, if thou dost not specify which of said arts thou seekest to master.", "If thou wouldst name the skill when thou askest, I could, perchance, aid thee.", "I presume that thou art on a quest to locate teachers of some ability. If this is indeed thy desire, name the skill as part of thy inquiry.";
+  479: 		}
+  480: 		if (getIntelligence(this) < 0x23) {
+  481: 			Q56X = "I dunno what thou wishest to learn.", "If thou dost not tell me what thou'rt wantin' to learn, well...", "'Tis hard to teach thee without the name of the skill.", "I mebbe could help thee, methinks, if thou namest what thou'rt wishin' to learn.", "If thou wantest to learn a skill, thou needest name it when thou'rt askin'.";
+  482: 		}
+  483: 		string Q60K = Q56X[random(0x00, 0x04)];
+  484: 		bark(this, Q60K);
+→ 485: 		Q4J9(this);
+  486: 		list Q5TC;
+  487: 		list Q5TA;
+  488: 		int Q5E9 = 0x00;
+  489: 		string Q59Z = "I can teach thee of ";
+  490: 		if (0x00) {
+  491: 			bark(this, "All known skill slots...");
+  492: 		}
+  493: 		for (int Q65G = 0x00; Q65G < (0x2E - 0x01); Q65G++) {
+
+
+--- CALL SITES: Q4CH (5 shown) ---
+[human_funcs.m line 15]
+    7: forward int Q50K(obj , obj );
+    8: 
+    9: forward void Q45D(obj , obj );
+   10: 
+   11: forward void Q4M1(obj , obj , int );
+   12: 
+   13: forward void Q4J9(obj );
+   14: 
+→  15: forward int Q4CH(obj , list );
+   16: 
+   17: forward int Q4J8(obj , obj , string );
+   18: 
+   19: forward string Q4TQ(obj , obj );
+   20: 
+   21: forward int Q4BO(obj );
+   22: 
+   23: forward int Q4Z8(obj , obj );
+
+[human_funcs.m line 226]
+  218: 			if (getDistanceInTiles(getLocation(this), getLocation(Q54G)) < 0x05) {
+  219: 				bark(this, Q5N8[random(0x00, (numInList(Q5N8) - 0x01))]);
+  220: 			}
+  221: 		}
+  222: 	}
+  223: 	return(0x00);
+  224: }
+  225: 
+→ 226: function int Q4CH(obj this, list args) {
+  227: 	int Q4QI = 0x00;
+  228: 	if (isInList(args, getName(this))) {
+  229: 		Q4QI = 0x01;
+  230: 	}
+  231: 	if (isShopkeeper(this)) {
+  232: 		if (isInList(args, "shopkeep")) {
+  233: 			Q4QI = 0x01;
+  234: 		}
+
+[human_funcs.m line 297]
+  289: 					Q4QI = 0x01;
+  290: 					Q4KB = 0x00;
+  291: 				}
+  292: 			}
+  293: 		}
+  294: 		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x02) {
+  295: 			Q4QI = 0x01;
+  296: 		}
+→ 297: 		if (!Q4CH(this, args)) {
+  298: 			Q4QI = 0x00;
+  299: 		}
+  300: 		if (Q4QI) {
+  301: 			faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+  302: 			if (Q4KB) {
+  303: 				replyTo(this, speaker, "@InternalConvinit");
+  304: 			}
+  305: 			Q4J9(this);
+
+[human_funcs.m line 325]
+  317: 		Q4QI = 0x00;
+  318: 		if (isInList(args, getName(this))) {
+  319: 			Q4QI = 0x01;
+  320: 			if (0x00) {
+  321: 				debugMessage("Detected my name in a speech trigger.");
+  322: 			}
+  323: 		}
+  324: 		if (getDistanceInTiles(getLocation(speaker), getLocation(this)) < 0x04) {
+→ 325: 			if (Q4CH(this, args)) {
+  326: 				Q4QI = 0x01;
+  327: 			}
+  328: 		}
+  329: 		if (lastSpokeTo != NULL()) {
+  330: 			if (lastSpokeTo == speaker) {
+  331: 				Q4KB = 0x00;
+  332: 				Q4QI = 0x01;
+  333: 			}
+
+[human_funcs.m line 522]
+  514: 	}
+  515: 	return(0x00);
+  516: }
+  517: 
+  518: function int Q4ZL(string arg, obj this) {
+  519: 	list args;
+  520: 	split(args, arg);
+  521: 	if (numInList(args) < 0x02) {
+→ 522: 		if (Q4CH(this, args)) {
+  523: 			return(0x01);
+  524: 		}
+  525: 	}
+  526: 	return(0x00);
+  527: }
+  528: 
+  529: function int Q4LZ(obj this, obj target) {
+  530: 	list memoryRecent;
+
+
+--- CALL SITES: Q4TQ (5 shown) ---
+[human.m line 2017]
+  2009: trigger convofunc("Attack") {
+  2010: 	walkTo(this, getLocation(talker), 0x09);
+  2011: 	attack(this, talker);
+  2012: 	setConvoRet("");
+  2013: 	return(0x00);
+  2014: }
+  2015: 
+  2016: trigger convofunc("getHint") {
+→ 2017: 	setConvoRet(Q4TQ(this, talker));
+  2018: 	return(0x00);
+  2019: }
+  2020: 
+  2021: function int Q4M7(obj this, obj speaker, string arg) {
+  2022: 	if (!isShopkeeper(this)) {
+  2023: 		return(0x01);
+  2024: 	}
+  2025: 	loc Q4VS = getLocation(this);
+
+[human.m line 2427]
+  2419: 				getObjListVar(Q59Q, this, "myBoss");
+  2420: 				if (!isInList(Q59Q, giver)) {
+  2421: 					stopFollowing(this);
+  2422: 				}
+  2423: 			}
+  2424: 			setDesireLevel(this, 0xC8);
+  2425: 			if (Q60Y == NULL()) {
+  2426: 				bark(this, "I thank thee.");
+→ 2427: 				bark(this, Q4TQ(this, giver));
+  2428: 				intRet(0x01);
+  2429: 				return(0x00);
+  2430: 			}
+  2431: 			replyTo(this, giver, "@InternalAcceptItem");
+  2432: 			Q58D = "Please accept ";
+  2433: 			i = getObjType(Q60Y);
+  2434: 			Q58D = Q58D + getArticle(i);
+  2435: 			Q58D = Q58D + " ";
+
+[human_funcs.m line 19]
+   11: forward void Q4M1(obj , obj , int );
+   12: 
+   13: forward void Q4J9(obj );
+   14: 
+   15: forward int Q4CH(obj , list );
+   16: 
+   17: forward int Q4J8(obj , obj , string );
+   18: 
+→  19: forward string Q4TQ(obj , obj );
+   20: 
+   21: forward int Q4BO(obj );
+   22: 
+   23: forward int Q4Z8(obj , obj );
+   24: 
+   25: forward int Q4ZL(string , obj );
+   26: 
+   27: forward int Q4LZ(obj , obj );
+
+[human_funcs.m line 415]
+  407: 	return(0x00);
+  408: }
+  409: 
+  410: trigger pathnotfound(0x05) {
+  411: 	faceHere(this, Q5M8);
+  412: 	return(0x00);
+  413: }
+  414: 
+→ 415: function string Q4TQ(obj this, obj talker) {
+  416: 	int Q563;
+  417: 	int Q65M;
+  418: 	obj Q46X;
+  419: 	int Q54T;
+  420: 	string Q46Y;
+  421: 	string Q4XO;
+  422: 	loc place;
+  423: 	obj Q4WD;
+
+[old_human.m line 1876]
+  1868: trigger convofunc("Attack") {
+  1869: 	walkTo(this, getLocation(talker), 0x09);
+  1870: 	attack(this, talker);
+  1871: 	setConvoRet("");
+  1872: 	return(0x00);
+  1873: }
+  1874: 
+  1875: trigger convofunc("getHint") {
+→ 1876: 	setConvoRet(Q4TQ(this, talker));
+  1877: 	return(0x00);
+  1878: }
+  1879: 
+  1880: function int Q4M7(obj this, obj speaker, string arg) {
+  1881: 	if (!isShopkeeper(this)) {
+  1882: 		return(0x01);
+  1883: 	}
+  1884: 	loc Q4VS = getLocation(this);
+
+
+--- CALL SITES: Q4BO (5 shown) ---
+[human.m line 81]
+   73: 	intRet(Q60J);
+   74: 	return(0x01);
+   75: }
+   76: 
+   77: trigger speech("*") {
+   78: 	if (speaker == this) {
+   79: 		return(0x00);
+   80: 	}
+→  81: 	if (Q4BO(this)) {
+   82: 		bark(this, "I am too busy fighting to deal with thee!");
+   83: 		return(0x00);
+   84: 	}
+   85: 	int Q5B3 = 0x00;
+   86: 	debugMessage("Starting stock convo trigger.");
+   87: 	if (0x00) {
+   88: 		bark(this, "Standard convo trigger executing.");
+   89: 	}
+
+[human.m line 168]
+  160: 			debugMessage("Removing personal space flag.");
+  161: 		}
+  162: 		return(0x01);
+  163: 	}
+  164: 	return(0x01);
+  165: }
+  166: 
+  167: trigger callback(0x0A) {
+→ 168: 	if (Q4BO(this)) {
+  169: 		return(0x00);
+  170: 	}
+  171: 	if (!hasObjVar(this, "StandingOnMe")) {
+  172: 		return(0x00);
+  173: 	}
+  174: 	obj Q4UN = getObjVar(this, "StandingOnMe");
+  175: 	loc Q61E = getLocation(Q4UN);
+  176: 	loc Q4VS = getLocation(this);
+
+[human_funcs.m line 21]
+   13: forward void Q4J9(obj );
+   14: 
+   15: forward int Q4CH(obj , list );
+   16: 
+   17: forward int Q4J8(obj , obj , string );
+   18: 
+   19: forward string Q4TQ(obj , obj );
+   20: 
+→  21: forward int Q4BO(obj );
+   22: 
+   23: forward int Q4Z8(obj , obj );
+   24: 
+   25: forward int Q4ZL(string , obj );
+   26: 
+   27: forward int Q4LZ(obj , obj );
+   28: 
+   29: forward int Q4JV(obj , obj );
+
+[human_funcs.m line 498]
+  490: 		Q5N7 = Q5N7 + " ";
+  491: 		Q5N7 = Q5N7 + Q5Z4;
+  492: 		Q5N7 = Q5N7 + ",";
+  493: 	}
+  494: 	Q5N7 = Q5N7 + Q496 + Q4TT + " " + Q4ID + "?";
+  495: 	return(Q5N7);
+  496: }
+  497: 
+→ 498: function int Q4BO(obj this) {
+  499: 	list Q5YQ;
+  500: 	getTargets(Q5YQ, this);
+  501: 	return(numInList(Q5YQ));
+  502: }
+  503: 
+  504: function int Q4Z8(obj this, obj Q61K) {
+  505: 	if (hasObjVar(this, "guardList")) {
+  506: 		list Q60F;
+
+[old_human.m line 58]
+   50: 	int Q4QI;
+   51: 	int i;
+   52: 	if (!Q4J8(this, speaker, arg)) {
+   53: 		if (0x00) {
+   54: 			bark(this, "Failed convo facing check");
+   55: 		}
+   56: 		return(0x01);
+   57: 	}
+→  58: 	if (Q4BO(this)) {
+   59: 		bark(this, "I am too busy fighting to deal with thee!");
+   60: 		return(0x00);
+   61: 	}
+   62: 	debugMessage("Doing recognition of speaker.");
+   63: 	if (Q4M0(this, speaker)) {
+   64: 		if (0x00) {
+   65: 			debugMessage("Internal recognition keyword called.");
+   66: 		}
+
+
+--- CALL SITES: Q4Z8 (4 shown) ---
+[human.m line 253]
+  245: 		if (0x00) {
+  246: 			bark(this, "Tried to scavenge something too heavy. :P");
+  247: 		}
+  248: 		return();
+  249: 	}
+  250: 	if (!isMoveable(Q61K, this)) {
+  251: 		return();
+  252: 	}
+→ 253: 	if (Q4Z8(this, Q61K)) {
+  254: 		return();
+  255: 	}
+  256: 	if (getObjType(Q61K) < 0x03) {
+  257: 		return();
+  258: 	}
+  259: 	if (hasObjVar(this, "ScavengeLastItemGotten")) {
+  260: 		obj Q63H = getObjVar(this, "ScavengeLastItemGotten");
+  261: 		if (hasObj(this, Q63H)) {
+
+[human_funcs.m line 23]
+   15: forward int Q4CH(obj , list );
+   16: 
+   17: forward int Q4J8(obj , obj , string );
+   18: 
+   19: forward string Q4TQ(obj , obj );
+   20: 
+   21: forward int Q4BO(obj );
+   22: 
+→  23: forward int Q4Z8(obj , obj );
+   24: 
+   25: forward int Q4ZL(string , obj );
+   26: 
+   27: forward int Q4LZ(obj , obj );
+   28: 
+   29: forward int Q4JV(obj , obj );
+   30: 
+   31: forward int Q4M0(obj , obj );
+
+[human_funcs.m line 504]
+  496: }
+  497: 
+  498: function int Q4BO(obj this) {
+  499: 	list Q5YQ;
+  500: 	getTargets(Q5YQ, this);
+  501: 	return(numInList(Q5YQ));
+  502: }
+  503: 
+→ 504: function int Q4Z8(obj this, obj Q61K) {
+  505: 	if (hasObjVar(this, "guardList")) {
+  506: 		list Q60F;
+  507: 		getObjListVar(Q60F, this, "guardList");
+  508: 		for (int i = 0x00; i < numInList(Q60F); i++) {
+  509: 			obj Q53B = Q60F[i];
+  510: 			if (Q53B == Q61K) {
+  511: 				return(0x01);
+  512: 			}
+
+[old_human.m line 199]
+  191: 		return();
+  192: 	}
+  193: 	if (getWeight(Q61K) > 0x14) {
+  194: 		if (0x00) {
+  195: 			bark(this, "Tried to scavenge something too heavy. :P");
+  196: 		}
+  197: 		return();
+  198: 	}
+→ 199: 	if (Q4Z8(this, Q61K)) {
+  200: 		return();
+  201: 	}
+  202: 	if (getObjType(Q61K) == 0x00) {
+  203: 		return();
+  204: 	}
+  205: 	if (hasObjVar(this, "ScavengeLastItemGotten")) {
+  206: 		obj Q63H = getObjVar(this, "ScavengeLastItemGotten");
+  207: 		if (hasObj(this, Q63H)) {
+
+
+--- CALL SITES: Q4LZ (3 shown) ---
+[human_funcs.m line 27]
+   19: forward string Q4TQ(obj , obj );
+   20: 
+   21: forward int Q4BO(obj );
+   22: 
+   23: forward int Q4Z8(obj , obj );
+   24: 
+   25: forward int Q4ZL(string , obj );
+   26: 
+→  27: forward int Q4LZ(obj , obj );
+   28: 
+   29: forward int Q4JV(obj , obj );
+   30: 
+   31: forward int Q4M0(obj , obj );
+   32: 
+   33: forward int Q5W3(obj , obj );
+   34: 
+   35: function void Q4J3(obj this, int Q4ID) {
+
+[human_funcs.m line 529]
+  521: 	if (numInList(args) < 0x02) {
+  522: 		if (Q4CH(this, args)) {
+  523: 			return(0x01);
+  524: 		}
+  525: 	}
+  526: 	return(0x00);
+  527: }
+  528: 
+→ 529: function int Q4LZ(obj this, obj target) {
+  530: 	list memoryRecent;
+  531: 	if (hasObjVar(this, "memoryRecent")) {
+  532: 		getObjListVar(memoryRecent, this, "memoryRecent");
+  533: 	} else {
+  534: 		return(0x00);
+  535: 	}
+  536: 	int Q4QI = 0x00;
+  537: 	obj Q609;
+
+[human_funcs.m line 571]
+  563: 				debugMessage("Found target in fame memory.");
+  564: 			}
+  565: 		}
+  566: 	}
+  567: 	return(0x00);
+  568: }
+  569: 
+  570: function int Q4M0(obj this, obj target) {
+→ 571: 	int Q4QI = Q4LZ(this, target);
+  572: 	int Q4QR = Q4JV(this, target);
+  573: 	if (Q4QI) {
+  574: 		return(0x00);
+  575: 	}
+  576: 	if (Q4QR) {
+  577: 		return(0x01);
+  578: 	}
+  579: 	return(0x00);
+
+
+--- CALL SITES: Q4JV (3 shown) ---
+[human_funcs.m line 29]
+   21: forward int Q4BO(obj );
+   22: 
+   23: forward int Q4Z8(obj , obj );
+   24: 
+   25: forward int Q4ZL(string , obj );
+   26: 
+   27: forward int Q4LZ(obj , obj );
+   28: 
+→  29: forward int Q4JV(obj , obj );
+   30: 
+   31: forward int Q4M0(obj , obj );
+   32: 
+   33: forward int Q5W3(obj , obj );
+   34: 
+   35: function void Q4J3(obj this, int Q4ID) {
+   36: 	faceHere(this, Q4ID);
+   37: 	animateMobile(this, 0x20, 0x05, 0x01, 0x00, 0x03);
+
+[human_funcs.m line 547]
+  539: 		Q4QI = 0x01;
+  540: 		if (0x00) {
+  541: 			debugMessage("Found target in recent memory");
+  542: 		}
+  543: 	}
+  544: 	return(Q4QI);
+  545: }
+  546: 
+→ 547: function int Q4JV(obj this, obj target) {
+  548: 	list memoryNotoriety;
+  549: 	if (hasObjVar(this, "memoryNotoriety")) {
+  550: 		getObjListVar(memoryNotoriety, this, "memoryNotoriety");
+  551: 	} else {
+  552: 		return(0x00);
+  553: 	}
+  554: 	list Q5H0;
+  555: 	obj Q609;
+
+[human_funcs.m line 572]
+  564: 			}
+  565: 		}
+  566: 	}
+  567: 	return(0x00);
+  568: }
+  569: 
+  570: function int Q4M0(obj this, obj target) {
+  571: 	int Q4QI = Q4LZ(this, target);
+→ 572: 	int Q4QR = Q4JV(this, target);
+  573: 	if (Q4QI) {
+  574: 		return(0x00);
+  575: 	}
+  576: 	if (Q4QR) {
+  577: 		return(0x01);
+  578: 	}
+  579: 	return(0x00);
+  580: }
+
+
+--- CALL SITES: Q5W3 (5 shown) ---
+[human.m line 241]
+  233: 	return(0x01);
+  234: }
+  235: 
+  236: function void Q4M5(obj this) {
+  237: 	list Q5XE;
+  238: 	getObjectsInRange(Q5XE, getLocation(this), 0x04);
+  239: 	int Q60R = random(0x00, numInList(Q5XE) - 0x01);
+  240: 	obj Q61K = Q5XE[Q60R];
+→ 241: 	if (!Q5W3(this, Q61K)) {
+  242: 		return();
+  243: 	}
+  244: 	if (getWeight(Q61K) > 0x14) {
+  245: 		if (0x00) {
+  246: 			bark(this, "Tried to scavenge something too heavy. :P");
+  247: 		}
+  248: 		return();
+  249: 	}
+
+[human.m line 356]
+  348: 				Q4M4(this, Q602);
+  349: 			} else {
+  350: 				Q4J3(this, Q602);
+  351: 			}
+  352: 		}
+  353: 		replyTo(this, target, "@InternalRecognition");
+  354: 		Q4J9(this);
+  355: 	}
+→ 356: 	if (!Q5W3(this, this)) {
+  357: 		return(0x01);
+  358: 	}
+  359: 	if (hasObjVar(this, "myJobLocation")) {
+  360: 		loc myJobLocation = getObjVar(this, "myJobLocation");
+  361: 		if (getDistanceInTiles(getLocation(this), myJobLocation) > 0x10) {
+  362: 			return(0x01);
+  363: 		}
+  364: 	}
+
+[human_funcs.m line 33]
+   25: forward int Q4ZL(string , obj );
+   26: 
+   27: forward int Q4LZ(obj , obj );
+   28: 
+   29: forward int Q4JV(obj , obj );
+   30: 
+   31: forward int Q4M0(obj , obj );
+   32: 
+→  33: forward int Q5W3(obj , obj );
+   34: 
+   35: function void Q4J3(obj this, int Q4ID) {
+   36: 	faceHere(this, Q4ID);
+   37: 	animateMobile(this, 0x20, 0x05, 0x01, 0x00, 0x03);
+   38: 	return();
+   39: }
+   40: 
+   41: function void Q4M4(obj this, int Q4ID) {
+
+[human_funcs.m line 582]
+  574: 		return(0x00);
+  575: 	}
+  576: 	if (Q4QR) {
+  577: 		return(0x01);
+  578: 	}
+  579: 	return(0x00);
+  580: }
+  581: 
+→ 582: function int Q5W3(obj this, obj Q61K) {
+  583: 	list Q5XE;
+  584: 	getStaticObjectsAt(Q5XE, getLocation(Q61K));
+  585: 	if (0x00) {
+  586: 		bark(this, "Static objects at target:");
+  587: 		string debug = numInList(Q5XE);
+  588: 		bark(this, debug);
+  589: 	}
+  590: 	if (numInList(Q5XE) > 0x00) {
+
+[old_human.m line 190]
+  182: 	return(0x01);
+  183: }
+  184: 
+  185: function void Q4M5(obj this) {
+  186: 	list Q5XE;
+  187: 	getObjectsInRange(Q5XE, getLocation(this), 0x0A);
+  188: 	int Q60R = random(0x00, numInList(Q5XE) - 0x01);
+  189: 	obj Q61K = Q5XE[Q60R];
+→ 190: 	if (!Q5W3(this, Q61K)) {
+  191: 		return();
+  192: 	}
+  193: 	if (getWeight(Q61K) > 0x14) {
+  194: 		if (0x00) {
+  195: 			bark(this, "Tried to scavenge something too heavy. :P");
+  196: 		}
+  197: 		return();
+  198: 	}
+

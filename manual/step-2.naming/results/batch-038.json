@@ -1,0 +1,23 @@
+{
+  "polymrphbase.Q4MV": "select_polymorph_form",
+  "polymrphbase.Q4MU": "apply_polymorph",
+  "polymrphbase.Q4MU:Q5F4": "item",
+  "polymrphbase.Q4MU:Q5FH": "removed_items",
+  "polymrphbase.Q4MU:Q51J": "success",
+  "polymrphbase.Q4MU:Q5DR": "args",
+  "potion.Q4H6": "check_and_animate_drink",
+  "prisoner.Q4SG": "rand_kidnap_headline",
+  "prisoner.Q4SG:Q5KU": "phrases",
+  "prisoner.Q4SG:Q636": "result",
+  "prisoner.Q4TB": "rand_distress_cry",
+  "prisoner.Q4TB:Q5KU": "phrases",
+  "prisoner.Q4TB:Q636": "result",
+  "prisoner.Q4TD": "rand_villain_adj",
+  "prisoner.Q4TD:Q5KU": "phrases",
+  "prisoner.Q4TD:Q636": "result",
+  "prisoner.Q4RI": "get_location_name",
+  "prisoner.Q4RI:Q5NW": "city_key",
+  "quest.Q66F": "find_candidate_npcs",
+  "quest.Q66F:Q4A9": "nearby",
+  "quest.Q66F:Q60R": "npc"
+}

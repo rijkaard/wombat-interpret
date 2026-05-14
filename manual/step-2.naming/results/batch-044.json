@@ -1,0 +1,34 @@
+{
+  "shipstuff.Q5S0": "get_base_value",
+  "shipstuff.Q5S0:Q65M": "ship_type",
+  "shipstuff.Q5S0:Q59C": "multi_type_idx",
+
+  "shiptillerman.Q5S1": "has_ship_key",
+  "shiptillerman.Q5S1:Q5HY": "mobile",
+  "shiptillerman.Q5S1:Q5AB": "door",
+  "shiptillerman.Q5S1:Q5NC": "key",
+
+  "shiptillerman.Q62U": "is_plank_deployed",
+  "shiptillerman.Q62U:Q5NC": "plank_status",
+
+  "shiptillerman.Q62W": "clear_queued_command",
+  "shiptillerman.Q62W:Q62O": "tillerman",
+
+  "shiptillerman.Q62P": "get_direction_delta",
+  "shiptillerman.Q62P:Q5B7": "target_dir",
+  "shiptillerman.Q62P:Q5SG": "ship_dir",
+  "shiptillerman.Q62P:Q5NC": "delta",
+
+  "shiptillerman.Q62T": "update_ship_dimensions",
+  "shiptillerman.Q62T:Q58G": "multi_type",
+  "shiptillerman.Q62T:Q4OI": "min_loc",
+  "shiptillerman.Q62T:Q4OJ": "max_loc",
+  "shiptillerman.Q62T:Q5NC": "result",
+
+  "shiptillerman.Q630": "pop_ship_command",
+  "shiptillerman.Q630:Q62O": "tillerman",
+  "shiptillerman.Q630:Q5FV": "cmd",
+
+  "shiptillerman.Q62V": "save_ship_command",
+  "shiptillerman.Q62V:Q62O": "tillerman"
+}

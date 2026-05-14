@@ -1,0 +1,30 @@
+[
+  {
+    "script": "wearclmsy",
+    "commentary": "",
+    "renames": {
+      "Q4HX": { "verdict": "suggest", "suggestion": "detach_self", "reason": "The function detaches this specific script from the item (self-removal), not a generic detach utility — 'detach_script' too closely mirrors the engine's detachScript and loses the self-referential meaning." }
+    }
+  },
+  {
+    "script": "wearcunn",
+    "commentary": "",
+    "renames": {
+      "Q4HX": { "verdict": "suggest", "suggestion": "detach_self", "reason": "Same pattern as wearclmsy — name should reflect self-removal rather than generic script detachment." }
+    }
+  },
+  {
+    "script": "wearcurse",
+    "commentary": "",
+    "renames": {
+      "Q4HX": { "verdict": "suggest", "suggestion": "detach_self", "reason": "Same pattern as wearclmsy — name should reflect self-removal rather than generic script detachment." }
+    }
+  },
+  {
+    "script": "wearfblmd",
+    "commentary": "",
+    "renames": {
+      "Q4HX": { "verdict": "suggest", "suggestion": "detach_self", "reason": "Same pattern as wearclmsy — name should reflect self-removal rather than generic script detachment." }
+    }
+  }
+]

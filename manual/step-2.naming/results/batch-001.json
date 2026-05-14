@@ -1,0 +1,44 @@
+{
+  "blackgate.Q5GF": "open_gate",
+
+  "blacksmith.Q4S8": "collect_metals",
+  "blacksmith.Q4S8:Q57Q": "container",
+  "blacksmith.Q4S8:Q572": "type_id",
+
+  "blacksmith.Q4A1": "can_craft",
+  "blacksmith.Q4A1:Q5NY": "row",
+  "blacksmith.Q4A1:Q55Z": "skill",
+
+  "blacksmith.Q5QT": "show_craft_menu",
+  "blacksmith.Q5QT:Q636": "title",
+  "blacksmith.Q5QT:Q5QU": "options",
+  "blacksmith.Q5QT:Q5NY": "row",
+
+  "blacksmith.Q4Y7": "register_item_recipes",
+  "blacksmith.Q4Y7:Q5NY": "row",
+  "blacksmith.Q4Y7:Q4HG": "category",
+  "blacksmith.Q4Y7:Q65O": "types",
+  "blacksmith.Q4Y7:Q4GW": "debug",
+  "blacksmith.Q4Y7:Q61Z": "temp_obj",
+  "blacksmith.Q4Y7:Q571": "metal_cost",
+
+  "blacksmith.Q4ZM": "near_anvil_and_forge",
+  "blacksmith.Q4ZM:Q46D": "has_anvil",
+  "blacksmith.Q4ZM:Q4QG": "has_forge",
+  "blacksmith.Q4ZM:Q5FD": "nearby",
+  "blacksmith.Q4ZM:Q5E6": "count",
+  "blacksmith.Q4ZM:Q620": "obj_type",
+  "blacksmith.Q4ZM:Q47R": "msg",
+
+  "bladed.Q5IH": "place_in_pack_or_drop",
+  "bladed.Q5IH:Q68S": "user",
+  "bladed.Q5IH:Q56O": "msg",
+  "bladed.Q5IH:Q5HA": "backpack",
+  "bladed.Q5IH:Q5AI": "full_msg",
+  "bladed.Q5IH:Q527": "result",
+
+  "bladed.Q4Y8": "init_fletching_table",
+  "bladed.Q4Y8:Q4DS": "cols",
+  "bladed.Q4Y8:Q65M": "item_type",
+  "bladed.Q4Y8:Q61Z": "temp_obj"
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "script": "guilded",
+    "commentary": "Q4TI sends a message to the guildstone requesting it push an update; it does not perform the sync itself.",
+    "renames": {
+      "guilded.Q4UL": { "verdict": "accept" },
+      "guilded.Q4TI": { "verdict": "suggest", "suggestion": "request_guild_update", "reason": "The function sends a multimessage to the guildstone asking it to push info; naming it 'sync' implies it performs the sync directly." },
+      "guilded.Q4TI:Q4UE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "harbormaster",
+    "commentary": "",
+    "renames": {
+      "harbormaster.Q5SK": { "verdict": "accept" },
+      "harbormaster.Q425": { "verdict": "accept" },
+      "harbormaster.Q5SK:Q5HY": { "verdict": "accept" },
+      "harbormaster.Q5SK:Q5AB": { "verdict": "accept" },
+      "harbormaster.Q5SK:Q5NC": { "verdict": "accept" },
+      "harbormaster.Q425:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "harbormastertest",
+    "commentary": "",
+    "renames": {
+      "harbormastertest.Q5SK": { "verdict": "accept" },
+      "harbormastertest.Q43Y": { "verdict": "accept" },
+      "harbormastertest.Q425": { "verdict": "accept" },
+      "harbormastertest.Q5SK:Q5HY": { "verdict": "accept" },
+      "harbormastertest.Q5SK:Q5AB": { "verdict": "accept" },
+      "harbormastertest.Q5SK:Q5NC": { "verdict": "accept" },
+      "harbormastertest.Q43Y:Q62K": { "verdict": "accept" },
+      "harbormastertest.Q43Y:Q5M7": { "verdict": "accept" },
+      "harbormastertest.Q43Y:Q47A": { "verdict": "accept" },
+      "harbormastertest.Q43Y:Q5NC": { "verdict": "accept" },
+      "harbormastertest.Q425:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "help",
+    "commentary": "Q4L8 and Q4L9 drop the _menu suffix that every other show_ function in this script uses.",
+    "renames": {
+      "help.Q689": { "verdict": "accept" },
+      "help.Q4NY": { "verdict": "accept" },
+      "help.Q4VR": { "verdict": "accept" },
+      "help.Q4NS": { "verdict": "accept" },
+      "help.Q4EH": { "verdict": "accept" },
+      "help.Q5M2": { "verdict": "accept" },
+      "help.Q4KX": { "verdict": "accept" },
+      "help.Q4KY": { "verdict": "accept" },
+      "help.Q4KZ": { "verdict": "accept" },
+      "help.Q4L0": { "verdict": "accept" },
+      "help.Q4L1": { "verdict": "accept" },
+      "help.Q4L2": { "verdict": "accept" },
+      "help.Q4L3": { "verdict": "accept" },
+      "help.Q4L4": { "verdict": "accept" },
+      "help.Q4L5": { "verdict": "accept" },
+      "help.Q4L6": { "verdict": "accept" },
+      "help.Q4L7": { "verdict": "accept" },
+      "help.Q4L8": { "verdict": "suggest", "suggestion": "show_invisible_item_menu", "reason": "All other show_ functions in this script end with _menu; this should be consistent." },
+      "help.Q4L9": { "verdict": "suggest", "suggestion": "show_skill_help_menu", "reason": "All other show_ functions in this script end with _menu; this should be consistent." },
+      "help.Q689:Q4XN": { "verdict": "accept" },
+      "help.Q4NY:Q4XN": { "verdict": "accept" },
+      "help.Q4VR:Q4XN": { "verdict": "accept" },
+      "help.Q4NS:Q4XN": { "verdict": "accept" },
+      "help.Q4NS:Q44T": { "verdict": "accept" },
+      "help.Q4EH:Q4XN": { "verdict": "accept" },
+      "help.Q4EH:Q5L3": { "verdict": "accept" },
+      "help.Q5M2:Q4XN": { "verdict": "accept" },
+      "help.Q4KX:Q4XN": { "verdict": "accept" },
+      "help.Q4KX:Q59P": { "verdict": "accept" },
+      "help.Q4KY:Q4XN": { "verdict": "accept" },
+      "help.Q4KY:Q59P": { "verdict": "accept" },
+      "help.Q4KZ:Q4XN": { "verdict": "accept" },
+      "help.Q4KZ:Q59P": { "verdict": "accept" },
+      "help.Q4L0:Q4XN": { "verdict": "accept" },
+      "help.Q4L0:Q59P": { "verdict": "accept" },
+      "help.Q4L1:Q4XN": { "verdict": "accept" },
+      "help.Q4L1:Q59P": { "verdict": "accept" },
+      "help.Q4L2:Q4XN": { "verdict": "accept" },
+      "help.Q4L2:Q59P": { "verdict": "accept" },
+      "help.Q4L3:Q4XN": { "verdict": "accept" },
+      "help.Q4L3:Q59P": { "verdict": "accept" },
+      "help.Q4L4:Q4XN": { "verdict": "accept" },
+      "help.Q4L4:Q59P": { "verdict": "accept" },
+      "help.Q4L5:Q4XN": { "verdict": "accept" },
+      "help.Q4L5:Q59P": { "verdict": "accept" },
+      "help.Q4L6:Q4XN": { "verdict": "accept" },
+      "help.Q4L6:Q59P": { "verdict": "accept" },
+      "help.Q4L7:Q4XN": { "verdict": "accept" },
+      "help.Q4L7:Q59P": { "verdict": "accept" },
+      "help.Q4L8:Q4XN": { "verdict": "accept" },
+      "help.Q4L8:Q59P": { "verdict": "accept" },
+      "help.Q4L9:Q4XN": { "verdict": "accept" },
+      "help.Q4L9:Q59P": { "verdict": "accept" }
+    }
+  }
+]

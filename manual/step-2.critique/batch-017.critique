@@ -1,0 +1,72 @@
+[
+  {
+    "script": "incogntobase",
+    "commentary": "",
+    "renames": {
+      "incogntobase.Q4V7": { "verdict": "accept" },
+      "incogntobase.Q4V7:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "info",
+    "commentary": "Q4PP is the 4th getWeaponClass out-param; mod already carries the +bonus role, making wc_bonus a duplicate and misleading.",
+    "renames": {
+      "info.Q47O": { "verdict": "accept" },
+      "info.Q47O:Q5T5": { "verdict": "accept" },
+      "info.Q47O:Q4PP": { "verdict": "suggest", "suggestion": "wc_extra", "reason": "mod is already the displayed +bonus out-param from getWeaponClass; Q4PP is the unexplained 4th component, not a second bonus." },
+      "info.Q47O:Q4E4": { "verdict": "accept" },
+      "info.Q47O:Q57X": { "verdict": "accept" },
+      "info.Q47O:Q4XG": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "inscribe",
+    "commentary": "Q4D7 is invoked after the circle is already chosen; select_circle implies this function initiates the selection rather than handling its result.",
+    "renames": {
+      "inscribe.Q65A": { "verdict": "accept" },
+      "inscribe.Q5M3": { "verdict": "accept" },
+      "inscribe.Q4D7": { "verdict": "suggest", "suggestion": "show_circle_spells", "reason": "The circle is already selected by the typeselected trigger; this function presents the spell-selection dialog for that circle." },
+      "inscribe.Q4DB": { "verdict": "accept" },
+      "inscribe.Q65A:Q66P": { "verdict": "accept" },
+      "inscribe.Q65A:Q5KZ": { "verdict": "accept" },
+      "inscribe.Q65A:Q4IA": { "verdict": "accept" },
+      "inscribe.Q65A:Q4OU": { "verdict": "accept" },
+      "inscribe.Q65A:Q5NB": { "verdict": "accept" },
+      "inscribe.Q5M3:Q4MY": { "verdict": "accept" },
+      "inscribe.Q5M3:Q4H9": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "itemmanip",
+    "commentary": "Q5XR also swaps the script attached to the object alongside the type id, which set_obj_type does not convey.",
+    "renames": {
+      "itemmanip.Q5XR": { "verdict": "suggest", "suggestion": "change_type", "reason": "The function detaches the old type-named script and attaches the new one in addition to calling setType; change_type distinguishes it from the engine-level setType." },
+      "itemmanip.Q4XA": { "verdict": "accept" },
+      "itemmanip.Q4DV": { "verdict": "accept" },
+      "itemmanip.Q50A": { "verdict": "accept" },
+      "itemmanip.Q4ZI": { "verdict": "accept" },
+      "itemmanip.Q4ZJ": { "verdict": "accept" },
+      "itemmanip.Q46J": { "verdict": "accept" },
+      "itemmanip.Q5XR:Q5G0": { "verdict": "accept" },
+      "itemmanip.Q5XR:Q5G2": { "verdict": "accept" },
+      "itemmanip.Q5XR:Q5WW": { "verdict": "accept" },
+      "itemmanip.Q5XR:Q5WV": { "verdict": "accept" },
+      "itemmanip.Q4XA:Q5N4": { "verdict": "accept" },
+      "itemmanip.Q4XA:Q5N2": { "verdict": "accept" },
+      "itemmanip.Q4XA:Q5WY": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q5NJ": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q5UB": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q4HS": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q5N4": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q4YD": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q4YB": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q55Y": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q4P9": { "verdict": "accept" },
+      "itemmanip.Q4DV:Q4P8": { "verdict": "accept" },
+      "itemmanip.Q50A:Q5HC": { "verdict": "accept" },
+      "itemmanip.Q4ZI:Q5HC": { "verdict": "accept" },
+      "itemmanip.Q4ZJ:Q5HC": { "verdict": "accept" },
+      "itemmanip.Q46J:Q66L": { "verdict": "accept" }
+    }
+  }
+]

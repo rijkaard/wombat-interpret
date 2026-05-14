@@ -1,0 +1,87 @@
+Changed renames: 55 of 1520 total
+
+"blacksmith.Q4ZM"                       "near_anvil_and_forge" → "has_anvil_and_forge"  // Returns a boolean; 'has_' follows verb_noun convention better than a bare adjective phrase.
+"bladed.Q4EN:Q4EC"                      "loc" → "pos"  // 'loc' is a built-in type keyword and cannot be used as a variable name.
+"bladed.Q4EO:Q4EC"                      "loc" → "pos"  // 'loc' is a built-in type keyword and cannot be used as a variable name.
+"bountyinfo.Q5M1"                       "schedule_callback" → "schedule_periodic_callback"  // The function sets up a repeating timed callback (called again from the callback(0x2F) trigger), so 'periodic' distinguishes it from a one-shot schedule.
+"bountymark.Q5HL"                       "penalize_stats" → "penalize_skills_stats"  // The function reduces both skill levels (all 46 skills) and real stats, so omitting skills from the name is misleading.
+"build.Q5IK:Q5DL"                       "adj_loc" → "orig_loc"  // The variable saves the current place before it is modified in-place, not an adjacent location.
+"carpentry.Q5QQ"                        "select_chair_type" → "select_chairs"  // Matches the parallel naming of select_tables and select_misc; 'select_chair_type' is verbose and inconsistent.
+"cityguard.Q4K7:Q5N7"                   "message" → "msg"  // 'message' shadows the engine API function message(obj, str, list), causing reader confusion.
+"cityguard.Q4K6:Q5N7"                   "message" → "msg"  // 'message' shadows the engine API function message(obj, str, list), causing reader confusion.
+"comcrystal.Q4SO:Q65M"                  "obj_type" → "type"  // obj_type is redundant verbosity for a local in a short switch function; type is unambiguous in scope.
+"conttest.Q4P6:Q4XN"                    "obj" → "item"  // Naming a variable obj produces the declaration obj obj; which shadows the type keyword.
+"corpse.Q4UW"                           "notify_unhealthy_access" → "apply_unhealthy_action"  // 'notify' implies messaging; the function directly calls receiveUnhealthyActionFrom, registering a criminal act against the corpse accessor.
+"detcthid.Q4JF:Q4VX"                    "mobiles" → "nearby"  // After concatList appends objects into this list it is iterated as the combined set of all nearby things, not just mobiles.
+"eat.Q4NG:Q61U"                         "food_loc" → "loc"  // Used only for the sfx call; plain 'loc' is idiomatic for a short-lived location scratch variable.
+"eat.Q4NG:Q5OD"                         "food_satiety" → "satiety_gain"  // It's the satiety amount stored on the food item that gets added to the user, not a description of the food itself.
+"fillcontainer.Q4JX:Q5DB"               "unlockable_types" → "no_lock_types"  // These are container types that skip locking entirely; 'unlockable' implies they can be unlocked, which is the opposite of the intent.
+"fillcontainerwithfurniture.Q4JX:Q5DB"  "unlockable_types" → "no_lock_types"  // Same issue as fillcontainer: these types are exempt from locking, so 'unlockable' misleads.
+"find.Q4P7:Q5VU"                        "total" → "pass_count"  // This captures the item count from the previous pass to use as the iteration bound, making 'pass_count' more precise than 'total'.
+"globals.Q4ZZ"                          "obj_loc_same_multi" → "on_same_multi_as_loc"  // Matches the verb-predicate form of sibling `on_same_multi` and makes clear the second arg is a loc, not an obj.
+"globals.Q41Y:Q5HP"                     "loc" → "where"  // `loc` shadows the built-in type keyword; `where` matches the convention used for loc params throughout globals.
+"guilded.Q4TI"                          "sync_guild_info" → "request_guild_update"  // The function sends a multimessage to the guildstone asking it to push info; naming it 'sync' implies it performs the sync directly.
+"help.Q4L8"                             "show_invisible_item_help" → "show_invisible_item_menu"  // All other show_ functions in this script end with _menu; this should be consistent.
+"help.Q4L9"                             "show_skill_help" → "show_skill_help_menu"  // All other show_ functions in this script end with _menu; this should be consistent.
+"hidesk.Q4V8"                           "any_can_see" → "can_see_any"  // canSeeObj(it, Q4CZ) tests whether 'it' sees any entry in the list; 'any_can_see' implies the inverse direction.
+"hintgivetest.Q43A:Q5UI"                "desc" → "hint_desc"  // Both functions already declare 'desc' as a separate local; 'hint_desc' avoids the collision and clarifies this is the raw description from getHint.
+"hintgivetest.Q43B:Q5UI"                "desc" → "hint_desc"  // Same collision with existing 'desc' local as in Q43A.
+"housedeed.Q4WV:Q5CV"                   "loc" → "place"  // 'loc' is a type keyword in Wombat and would shadow it; 'place' is the convention used elsewhere in this codebase for location parameters.
+"human_funcs.Q4J3"                      "bow" → "curtsy"  // Q4J3 is invoked in the else-branch for female NPCs (getSex != 0), so the animation is a curtsy, not a bow.
+"human_funcs.Q4M4"                      "curtsy" → "bow"  // Q4M4 is invoked when getSex == 0 (male), so the animation is a bow, not a curtsy.
+"human_funcs.Q4TQ:Q563"                 "int_level" → "intel_level"  // The 'int_' prefix clashes visually with the 'int' type keyword; 'intel_level' is unambiguous.
+"info.Q47O:Q4PP"                        "wc_bonus" → "wc_extra"  // mod is already the displayed +bonus out-param from getWeaponClass; Q4PP is the unexplained 4th component, not a second bonus.
+"inscribe.Q4D7"                         "select_circle" → "show_circle_spells"  // The circle is already selected by the typeselected trigger; this function presents the spell-selection dialog for that circle.
+"itemmanip.Q5XR"                        "set_obj_type" → "change_type"  // The function detaches the old type-named script and attaches the new one in addition to calling setType; change_type distinguishes it from the engine-level setType.
+"loadreag.Q4KH:Q5LL"                    "silk" → "spider_silk"  // Spider's Silk is a compound proper noun in UO; 'silk' alone is ambiguous and inconsistent with the specificity of the other reagent names in this group.
+"lock_it.Q53O:Q4XN"                     "target" → "it"  // 'target' implies external targeting semantics, but this param is just the item receiving the new lock level — 'it' is consistent with how the codebase names generic object params.
+"multistuff.Q58S:Q4FW"                  "decay" → "decay_count"  // It holds the result of getDecayCount; 'decay' alone is too vague.
+"multistuff.Q58P"                       "get_multi_type" → "get_structure_type"  // Engine already has getMultiType; this function distinguishes house/ship/other by script, not type ID.
+"pet.Q4BW:Q618"                         "name_pos" → "pos"  // This variable is dead/unused in Q4BW; 'name_pos' implies name-search semantics that belong to Q5HB, where Q618 plays that role, not here.
+"potion.Q4H6"                           "check_and_animate_drink" → "start_drink"  // Verb_noun format; the function validates the free hand then plays sfx and animation, making 'start_drink' more idiomatic than the double-verb 'check_and_animate' form.
+"shipstuff.Q5S0"                        "get_base_value" → "calc_ship_value"  // Returns getNumInMultiType * 220gp, which is the monetary value of the ship, not a generic base value.
+"spellai.Q4OB"                          "calc_rank_floor" → "get_base_floor"  // Sibling floor functions Q4GK/Q5BJ/Q4TY all follow the 'get_*_floor' pattern; 'calc_' prefix and vague 'rank' are inconsistent.
+"spellai.Q4OB:Q56J"                     "mana_rank" → "mana_pen"  // Same Q-code is named 'mana_pen' in Q4GK, Q5BJ, and Q4TY; 'mana_rank' is inconsistent.
+"spellai.Q4OB:Q52D"                     "level_rank" → "level_pen"  // Same Q-code is named 'level_pen' in Q4GK, Q5BJ, and Q4TY; 'level_rank' is inconsistent.
+"spelskil.Q4ES"                         "create_object_at" → "create_obj_at_z"  // Too close to the engine's createGlobalObjectAt; the Z-adjustment is the distinguishing behavior worth naming.
+"spelskil.Q50O"                         "is_spellbook" → "is_worn_spellbook"  // Clashes with Q505's is_spellbook; Q50O checks the equippable spellbook types used to enforce the equip-to-use requirement.
+"spelskil.Q489"                         "target_loc_harmful" → "target_friendly_loc"  // Calls superTargetLoc with flag 0x02 (beneficial), the same as Q48A for objects; proposed name says harmful which is the opposite.
+"spelskil.Q5UM"                         "check_target_in_range" → "check_visible_range"  // Clashes with Q49V's check_target_in_range; Q5UM is the simpler parameterized visibility+range check.
+"sumdeadtemp.Q5AF"                      "is_human_corpse" → "is_corpse_type"  // The function checks only the object type against 0x2006 (the generic corpse type), not whether it is a human corpse specifically.
+"tailor.Q4OV:Q5HM"                      "ruined" → "ruined_amt"  // 'ruined' looks like a boolean; this is the integer count of material destroyed on failure.
+"tilesets.Q537:Q5XQ"                    "swamp_muck_to_water" → "swamp_muck_to_swamp_water"  // The string literal is 'Swamp Muck to Swamp Water' and the destination is the swamp_water (Q5Y3) tileset, not regular water (Q686).
+"tinker.Q46J"                           "use_tool" → "wear_tool"  // The function decrements a tool's lifeRemaining counter and returns whether it was destroyed, which describes wear/durability tracking rather than the use action itself.
+"towncrier.Q67N:Q4IC"                   "index_str" → "idx"  // It is a temporary string holding the loop counter i; a short name is sufficient and index_str is over-specified for a one-line temp.
+"tutwisp.Q5JU:Q4UO"                     "hero_title" → "hero_word"  // It's a gendered noun inserted into prose, not a title; hero_word is more precise.
+"multistuff.Q58J:Q68S"                  "target" → "user"  // Q68S is the player receiving the bark, consistent with how Q68S is named in every other function.
+"multistuff.Q58J:Q68D"                  "msg_suffix" → "name"  // It is the structure's noun label inserted into 'This [name] is worn', not a suffix.
+
+────────────────────────────────────────────────────────────
+Script commentaries:
+
+  bladed: Two locals proposed as 'loc' would clash with the loc type keyword.
+  bountymark: Q5HL also strips all skill levels, not just stats; the name understates its scope but is close enough given brevity preference.
+  carpentry: Q5QQ name is inconsistent with Q5QS and Q5QR — all three should follow the same pattern.
+  cityguard: Q5N7 in both functions is proposed as 'message', which shadows the engine API function message().
+  detcthid: Q4VX is populated as mobiles but concatList makes it the combined iteration target, so 'mobiles' is misleading.
+  globals: One function name breaks the verb-predicate pattern of its sibling; one local shadows the `loc` type keyword.
+  guilded: Q4TI sends a message to the guildstone requesting it push an update; it does not perform the sync itself.
+  help: Q4L8 and Q4L9 drop the _menu suffix that every other show_ function in this script uses.
+  hidesk: Q4V8 checks if 'it' can see any member of the list, not if any member can see 'it' — the proposed name reverses the direction.
+  hintgivetest: Both Q43A and Q43B already declare a local variable named 'desc', so renaming Q5UI to 'desc' would produce a name collision in both functions.
+  housedeed: Q5CV in Q4WV is proposed as 'loc', which shadows the 'loc' type keyword; 'place' is safer and consistent with the rest of the codebase.
+  human_funcs: Q4J3 and Q4M4 names are swapped: Q4J3 (anim 0x20) is called for female NPCs, Q4M4 (anim 0x21) for males.
+  info: Q4PP is the 4th getWeaponClass out-param; mod already carries the +bonus role, making wc_bonus a duplicate and misleading.
+  inscribe: Q4D7 is invoked after the circle is already chosen; select_circle implies this function initiates the selection rather than handling its result.
+  itemmanip: Q5XR also swaps the script attached to the object alongside the type id, which set_obj_type does not convey.
+  masterguildstone: Q663 is declared but unused in both functions; names are still appropriate for future use or consistency with surrounding triggers.
+  multistuff: Q58P clashes conceptually with engine getMultiType; Q58J locals need correction.
+  remincognito: Q4EL and Q4EM are both proposed as 'result' but live in separate if-block scopes so no clash.
+  shipstuff: Q5S0 computes ship gold value (component count × 220gp); 'get_base_value' is too generic for that.
+  spellai: Q4OB uses a 'calc_' prefix and 'rank' terminology inconsistent with its three sibling floor functions; its debug locals Q56J/Q52D are named differently than the identical Q-codes in Q4GK, Q5BJ, and Q4TY.
+  spelskil: Q50O clashes with Q505 (both proposed as is_spellbook); Q489 uses flag 0x02 (beneficial) so proposed name is wrong; Q5UM clashes with Q49V.
+  sumdeadtemp: Q5AF checks object type against 0x2006 which is the corpse tile type, not a human-specific check — the function name overstates its specificity.
+  tailor: Q5HM holds an integer count of ruined material, not a boolean; the name 'ruined' reads as a flag.
+  tilesets: Q5XQ destination is specifically swamp water (Q5Y3), not ocean water (Q686); the proposed name omits that distinction.
+  tinker: Q46J manages tool durability on each use rather than performing the use action itself; wear_tool is more precise.
+  towncrier: Q4IC is a string copy of the integer loop index used only for concatenation — index_str is verbose for such a short-lived local.

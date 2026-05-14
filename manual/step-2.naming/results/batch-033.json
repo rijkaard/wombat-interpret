@@ -1,0 +1,32 @@
+{
+  "old_human.Q506": "has_scavenge_targets",
+  "old_human.Q506:Q5XE": "nearby",
+
+  "opengate.Q4K1": "prompt_moongate_confirm",
+  "opengate.Q4K1:Q59P": "options",
+  "opengate.Q4C6": "is_justice_exit",
+  "opengate.Q4ZP": "can_enter_gate",
+  "opengate.Q4ZP:Q5YU": "it_z",
+  "opengate.Q4ZP:Q5AW": "gate_z",
+  "opengate.Q4ZP:Q5AD": "gate_height",
+  "opengate.Q4ZP:Q5AT": "gate_top",
+
+  "oracle.Q5T0": "show_messages",
+  "oracle.Q5T0:Q45T": "messages",
+  "oracle.Q5T0:Q51K": "keyword",
+  "oracle.Q5T0:Q663": "entry",
+  "oracle.Q4PC": "find_message_index",
+  "oracle.Q4PC:Q51K": "keyword",
+  "oracle.Q4PC:Q4Y2": "idx",
+  "oracle.Q4PC:Q663": "entry",
+  "oracle.Q4PC:Q55K": "stored_keyword",
+  "oracle.Q4QL": "match_keyword_index",
+  "oracle.Q4QL:Q51K": "keyword",
+  "oracle.Q4QL:Q55K": "word",
+  "oracle.Q4QL:Q663": "entry",
+  "oracle.Q4QL:Q518": "j",
+  "oracle.Q5GJ": "get_message_text",
+  "oracle.Q5GJ:Q4XT": "idx",
+  "oracle.Q5GJ:Q663": "entry",
+  "oracle.Q5GJ:Q65L": "text"
+}

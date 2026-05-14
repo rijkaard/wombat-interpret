@@ -1,0 +1,24 @@
+{
+  "giftbag.Q45E": "create_gift_item",
+  "giftbag.Q45E:Q47J": "bag",
+  "giftbag.Q45E:Q65M": "type_id",
+  "giftbag.Q45E:Q4DR": "hue",
+  "giftbag.Q45E:Q5OL": "script",
+
+  "globals.Q4ZQ": "is_multi_at",
+  "globals.Q4ZR": "on_same_multi",
+  "globals.Q4ZR:Q44K": "a",
+  "globals.Q4ZR:Q44L": "b",
+  "globals.Q4ZZ": "obj_loc_same_multi",
+  "globals.Q4ZZ:Q44K": "obj",
+  "globals.Q4ZZ:Q4G3": "where",
+  "globals.Q4ZS": "is_on_multi",
+  "globals.Q4ZS:Q68S": "obj",
+  "globals.Q4SA": "get_multi_at",
+  "globals.Q4SA:Q4G3": "where",
+  "globals.Q4S9": "get_multi_of",
+  "globals.Q4BL": "check_disabled",
+  "globals.Q4BL:Q5H3": "feature_name",
+  "globals.Q4BL:Q480": "disabled",
+  "globals.Q4BL:Q5CR": "msg"
+}

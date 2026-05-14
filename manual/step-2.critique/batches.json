@@ -1,0 +1,330 @@
+[
+  {
+    "scripts": [
+      "blackgate",
+      "blacksmith",
+      "bladed",
+      "bounty"
+    ]
+  },
+  {
+    "scripts": [
+      "bountyboard",
+      "bountyclaim",
+      "bountyinfo",
+      "bountymark"
+    ]
+  },
+  {
+    "scripts": [
+      "bountymasterboard",
+      "bspiritai",
+      "build",
+      "calm"
+    ]
+  },
+  {
+    "scripts": [
+      "campfire",
+      "carpentry",
+      "casting",
+      "cityguard"
+    ]
+  },
+  {
+    "scripts": [
+      "comcrystal",
+      "comprobe",
+      "comreceiver",
+      "conttest"
+    ]
+  },
+  {
+    "scripts": [
+      "convo",
+      "cook",
+      "corpse",
+      "cow"
+    ]
+  },
+  {
+    "scripts": [
+      "daemtrap",
+      "decounselor",
+      "decounselor2",
+      "defbonus"
+    ]
+  },
+  {
+    "scripts": [
+      "detcthid",
+      "detctinv",
+      "dragonai",
+      "drink"
+    ]
+  },
+  {
+    "scripts": [
+      "duperfind",
+      "dye",
+      "earthqukbase",
+      "eat"
+    ]
+  },
+  {
+    "scripts": [
+      "escort",
+      "fillcontainer",
+      "fillcontainerwithfurniture",
+      "find"
+    ]
+  },
+  {
+    "scripts": [
+      "findmobile",
+      "fixme",
+      "gatetrvlbase",
+      "giftbag"
+    ]
+  },
+  {
+    "scripts": [
+      "globals",
+      "guard",
+      "guarded",
+      "guildbase"
+    ]
+  },
+  {
+    "scripts": [
+      "guilded",
+      "harbormaster",
+      "harbormastertest",
+      "help"
+    ]
+  },
+  {
+    "scripts": [
+      "hidesk",
+      "hintgivetest",
+      "housedeed",
+      "housekey"
+    ]
+  },
+  {
+    "scripts": [
+      "housesign",
+      "housestuff",
+      "human",
+      "human_funcs"
+    ]
+  },
+  {
+    "scripts": [
+      "humfight",
+      "identify",
+      "immunity",
+      "incite"
+    ]
+  },
+  {
+    "scripts": [
+      "incogntobase",
+      "info",
+      "inscribe",
+      "itemmanip"
+    ]
+  },
+  {
+    "scripts": [
+      "jailcheck",
+      "key",
+      "keyring",
+      "kindling"
+    ]
+  },
+  {
+    "scripts": [
+      "loadreag",
+      "loadspbk",
+      "lock_it",
+      "magepuzzle"
+    ]
+  },
+  {
+    "scripts": [
+      "magicitem",
+      "markedobject",
+      "marker",
+      "masterguildstone"
+    ]
+  },
+  {
+    "scripts": [
+      "multistuff",
+      "nonhuman",
+      "old_human",
+      "opengate"
+    ]
+  },
+  {
+    "scripts": [
+      "oracle",
+      "orderchaos",
+      "packanimal",
+      "pet"
+    ]
+  },
+  {
+    "scripts": [
+      "pkpost",
+      "platemail",
+      "player",
+      "poisoned"
+    ]
+  },
+  {
+    "scripts": [
+      "polychec",
+      "polymrphbase",
+      "potion",
+      "prisoner"
+    ]
+  },
+  {
+    "scripts": [
+      "quest",
+      "quest_general_funcs",
+      "quest_murder_victim",
+      "range"
+    ]
+  },
+  {
+    "scripts": [
+      "recallbase",
+      "remincognito",
+      "reminvis",
+      "rempara"
+    ]
+  },
+  {
+    "scripts": [
+      "repconvert",
+      "repinfo",
+      "resdump",
+      "resmenu"
+    ]
+  },
+  {
+    "scripts": [
+      "scissors",
+      "sha_switch_hint",
+      "shipdeed",
+      "shiphold"
+    ]
+  },
+  {
+    "scripts": [
+      "shipplank",
+      "shipstuff",
+      "shiptillerman",
+      "slimesplit"
+    ]
+  },
+  {
+    "scripts": [
+      "sparkler",
+      "speechrelay",
+      "spellai",
+      "spellwand"
+    ]
+  },
+  {
+    "scripts": [
+      "spellwords",
+      "spelskil",
+      "spinning",
+      "stables"
+    ]
+  },
+  {
+    "scripts": [
+      "statfix",
+      "stealing",
+      "sumdeadtemp",
+      "swapitem"
+    ]
+  },
+  {
+    "scripts": [
+      "tailor",
+      "tailorbase",
+      "tame",
+      "teleportbase"
+    ]
+  },
+  {
+    "scripts": [
+      "telknsisbase",
+      "tilesets",
+      "tinker",
+      "torch"
+    ]
+  },
+  {
+    "scripts": [
+      "towncrier",
+      "tracking",
+      "trap_globals",
+      "trap_single"
+    ]
+  },
+  {
+    "scripts": [
+      "trap_switch_reset_temp",
+      "trap_switch_temp",
+      "tutwisp",
+      "userisfishing"
+    ]
+  },
+  {
+    "scripts": [
+      "useristracking",
+      "vended",
+      "vendor",
+      "virtueshield"
+    ]
+  },
+  {
+    "scripts": [
+      "vortexai",
+      "warning",
+      "wearagil",
+      "wearbless"
+    ]
+  },
+  {
+    "scripts": [
+      "wearclmsy",
+      "wearcunn",
+      "wearcurse",
+      "wearfblmd"
+    ]
+  },
+  {
+    "scripts": [
+      "wearinvis",
+      "wearlight",
+      "wearprtct",
+      "wearrflct"
+    ]
+  },
+  {
+    "scripts": [
+      "wearstat",
+      "wearstrgth",
+      "wearweak",
+      "witness"
+    ]
+  }
+]

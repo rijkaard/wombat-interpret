@@ -1,0 +1,25 @@
+{
+  "guarded.Q49I": "notify_guards",
+  "guarded.Q49I:Q65M": "complaint",
+  "guarded.Q49I:Q5QN": "secondary",
+  "guarded.Q49I:Q44M": "guard",
+  "guarded.Q49I:Q5BU": "valid_guards",
+  "guarded.Q59K": "has_guard_nearby",
+  "guarded.Q59K:Q57V": "nearby_mobs",
+  "guarded.Q59K:Q4FI": "mob",
+
+  "guildbase.Q4RE": "get_player_name",
+  "guildbase.Q4RR": "get_guild_type",
+  "guildbase.Q4RT": "get_guild_label",
+  "guildbase.Q4RT:Q65M": "guild_type",
+  "guildbase.Q4RT:Q65P": "label",
+  "guildbase.Q4RS": "get_guild_suffix",
+  "guildbase.Q4RS:Q65M": "guild_type",
+  "guildbase.Q4RS:Q65P": "suffix",
+  "guildbase.Q4RV": "get_guildstone_script",
+  "guildbase.Q4RV:Q65M": "guild_type",
+  "guildbase.Q4RV:Q5OM": "script_name",
+  "guildbase.Q4RU": "get_guild_script",
+  "guildbase.Q4RU:Q65M": "guild_type",
+  "guildbase.Q4RU:Q5OM": "script_name"
+}

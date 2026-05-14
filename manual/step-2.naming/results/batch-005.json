@@ -1,0 +1,25 @@
+{
+  "bountymark.Q5HL": "penalize_stats",
+  "bountymark.Q5HL:Q5HY": "target",
+
+  "bountymasterboard.Q4T6": "get_display_start",
+  "bountymasterboard.Q4T6:Q4NR": "count",
+  "bountymasterboard.Q4RL": "get_bounty_count",
+  "bountymasterboard.Q66B": "update_boards",
+  "bountymasterboard.Q66B:Q4NR": "count",
+  "bountymasterboard.Q66B:Q518": "board_idx",
+
+  "bspiritai.Q4DH": "prune_corpses",
+  "bspiritai.Q4DH:Q68Q": "list_flag",
+  "bspiritai.Q4DH:Q629": "i",
+  "bspiritai.Q4DH:Q61S": "obj_type",
+  "bspiritai.Q4BQ": "remove_players",
+  "bspiritai.Q4BQ:Q629": "i",
+  "bspiritai.Q4BQ:Q4XM": "obj_type",
+
+  "build.Q4Z1": "is_excluded",
+  "build.Q4Z1:Q5H7": "place",
+  "build.Q4Z1:Q6A0": "z",
+  "build.Q50P": "is_in_bounds",
+  "build.Q50P:Q6A0": "z"
+}

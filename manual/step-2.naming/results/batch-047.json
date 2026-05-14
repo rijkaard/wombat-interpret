@@ -1,0 +1,16 @@
+{
+  "spellwand.Q5VL": "start_cast",
+  "spellwand.Q5VL:Q5A8": "args",
+  "spellwords.Q41A": "clear_cast_timeout",
+  "spellwords.Q441": "detach_spellwords",
+  "spelskil.Q4SW": "get_skill_threshold",
+  "spelskil.Q4SW:Q52T": "circle",
+  "spelskil.Q4J5": "do_cast_anim",
+  "spelskil.Q4J5:Q68O": "anim_id",
+  "spelskil.Q4J5:Q65M": "body_type",
+  "spelskil.Q501": "is_scroll",
+  "spelskil.Q501:Q5F8": "obj_type",
+  "spelskil.Q505": "is_spellbook",
+  "spelskil.Q41P": "check_mana",
+  "spelskil.Q41P:Q4EF": "mana_cost"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "script": "pkpost",
+    "commentary": "",
+    "renames": {
+      "pkpost.Q42G": { "verdict": "accept" },
+      "pkpost.Q42G:Q47Z": { "verdict": "accept" },
+      "pkpost.Q42G:Q4E4": { "verdict": "accept" },
+      "pkpost.Q42G:Q55T": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "platemail",
+    "commentary": "",
+    "renames": {
+      "platemail.Q5RL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "player",
+    "commentary": "",
+    "renames": {
+      "player.Q4UL": { "verdict": "accept" },
+      "player.Q4TI": { "verdict": "accept" },
+      "player.Q4DD": { "verdict": "accept" },
+      "player.Q4V1": { "verdict": "accept" },
+      "player.Q4DC": { "verdict": "accept" },
+      "player.Q4TI:Q55H": { "verdict": "accept" },
+      "player.Q4TI:Q4UE": { "verdict": "accept" },
+      "player.Q4V1:Q5MN": { "verdict": "accept" },
+      "player.Q4V1:Q55V": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "poisoned",
+    "commentary": "",
+    "renames": {
+      "poisoned.Q5JB": { "verdict": "accept" },
+      "poisoned.Q5JE": { "verdict": "accept" }
+    }
+  }
+]

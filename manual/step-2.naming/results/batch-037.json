@@ -1,0 +1,17 @@
+{
+  "player.Q4UL": "guild_abbrev",
+  "player.Q4TI": "sync_guild_info",
+  "player.Q4TI:Q55H": "relay_loc",
+  "player.Q4TI:Q4UE": "guildstone",
+  "player.Q4DD": "clear_guild_data",
+  "player.Q4V1": "prompt_murder_report",
+  "player.Q4V1:Q5MN": "msg",
+  "player.Q4V1:Q55V": "bank_gold",
+  "player.Q4DC": "clear_bounty_state",
+  "poisoned.Q5JB": "apply_poison_effect",
+  "poisoned.Q5JE": "check_poison_active",
+  "polychec.Q5ME": "revert_polymorph",
+  "polychec.Q5ME:Q51J": "result",
+  "polychec.Q5ME:Q5FK": "stored_items",
+  "polychec.Q5ME:Q5JI": "count"
+}

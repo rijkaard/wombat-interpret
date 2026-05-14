@@ -1,0 +1,31 @@
+{
+  "defbonus.Q424": "apply_defense_bonus",
+  "defbonus.Q424:Q4XN": "item",
+  "defbonus.Q424:Q5D0": "ac",
+  "defbonus.Q424:Q5NC": "result",
+
+  "detcthid.Q4JF": "detect_hidden",
+  "detcthid.Q4JF:Q4VV": "found",
+  "detcthid.Q4JF:Q4VX": "mobiles",
+  "detcthid.Q4JF:Q4VW": "objects",
+
+  "detctinv.Q4JG": "detect_invisible",
+  "detctinv.Q4JG:Q5VE": "skill",
+  "detctinv.Q4JG:Q4B3": "roll",
+  "detctinv.Q4JG:Q4YN": "mobiles",
+  "detctinv.Q4JG:Q4YM": "objects",
+  "detctinv.Q4JG:Q4B0": "advance_roll",
+  "detctinv.Q4JG:Q4Y0": "gain",
+
+  "dragonai.Q41B": "schedule_tick",
+  "dragonai.Q41E": "begin_breath_attack",
+  "dragonai.Q45M": "calc_breath_origin",
+  "dragonai.Q45M:Q4OS": "facing",
+
+  "drink.Q5R9": "update_visual_type",
+  "drink.Q5R9:Q62A": "type",
+
+  "duperfind.Q4Z6": "is_gold",
+  "duperfind.Q4Z6:Q68D": "item",
+  "duperfind.Q4Z6:Q65M": "type"
+}

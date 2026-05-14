@@ -1,0 +1,1060 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+removeSpecificItem(list, any)
+concat(str, str)
+int getCompileFlag(int)
+int hasScript(obj, str)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+barkTo(obj, obj, str)
+loc getLocation(obj)
+int getFameLevel(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int isValid(obj)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+resetMultiCarriedDecay(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+getCurrentTimeStr(str)
+
+=== SCRIPT: multistuff.m ===
+Inherits: add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  multistuff.Q592  [function]
+  multistuff.Q592:Q58D  [local/param]
+  multistuff.Q59B  [function]
+  multistuff.Q59B:Q5ND  [local/param]
+  multistuff.Q58S  [function]
+  multistuff.Q58S:Q4FW  [local/param]
+  multistuff.Q58R  [function]
+  multistuff.Q58V  [function]
+  multistuff.Q58U  [function]
+  multistuff.Q58P  [function]
+  multistuff.Q58T  [function]
+
+--- FULL SOURCE: multistuff.m ---
+inherits add_door_to_key;
+
+function int Q593(obj house, obj Q5HY) {
+	obj Q5AB = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		Q5AB = getObjVar(house, "myhousedoor");
+	}
+	if (Q5AB == NULL()) {
+		if (hasObjListVar(house, "myhousedoors")) {
+			list Q5Z5;
+			getObjListVar(Q5Z5, house, "myhousedoors");
+			if (numInList(Q5Z5) > 0x00) {
+				Q5AB = Q5Z5[0x00];
+			}
+		}
+	}
+	if (Q5AB == NULL()) {
+		return(0x00);
+	}
+	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
+	if (Q5NC == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4X6(obj house, obj Q5HY) {
+	return(Q593(house, Q5HY));
+}
+
+function string Q592(int num, string name, string terrain) {
+	string Q58D = "A ";
+	concat(Q58D, name);
+	concat(Q58D, " can not be created here.");
+	if (num == (0x00 - 0x09)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  A living creature is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x05)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num <= (0x00 - 0x02)) {
+		Q58D = "An internal error occured.  Please notify a game master that you received this message.");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x01)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.");
+		return(Q58D);
+	}
+	if (num == 0x00) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num > 0x00) {
+		Q58D = "";
+		return(Q58D);
+	}
+	return(Q58D);
+}
+
+function void Q59B(obj multi) {
+	if (getDecayMax(multi) == 0xFFFF) {
+		return;
+	}
+	int Q5ND = setDecayCount(multi, 0x00);
+	setObjVar(multi, "decayvisits", 0x00);
+	return;
+}
+
+function int Q58S(obj multi) {
+	int Q4FW = getDecayCount(multi);
+	if (Q4FW > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4TL(obj me) {
+	obj multi = getMultiSlaveId(me);
+	int Q4FW = getDecayCount(multi);
+	if (getDecayMax(multi) == 0xFFFF) {
+		resetMultiCarriedDecay(multi);
+		return(0x00);
+	}
+	if (Q4FW > 0x00) {
+		Q59B(multi);
+		resetMultiCarriedDecay(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58R(obj multi) {
+	return(hasObjVar(multi, "mymultiname"));
+}
+
+function string Q58N(obj multi) {
+	string name = getObjVar(multi, "mymultiname");
+	return(name);
+}
+
+function void Q58V(obj multi, string name) {
+	setObjVar(multi, "mymultiname", name);
+	return;
+}
+
+function void Q58U(obj multi) {
+	removeObjVar(multi, "mymultiname");
+	return;
+}
+
+function int Q58K(obj Q5AK, obj Q68S, string Q68D) {
+	if (Q4X6(Q5AK, Q68S)) {
+		if (Q4TL(Q5AK)) {
+			string Q5CQ = "Your ";
+			concat(Q5CQ, Q68D);
+			concat(Q5CQ, "'s age and its contents have been refreshed.");
+			systemMessage(Q68S, Q5CQ);
+			string Q5AS;
+			getCurrentTimeStr(Q5AS);
+			setObjVar(Q5AK, "refreshtime", Q5AS);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q58L(obj Q5AK, list Q68S, string Q68D) {
+	int Q52R = numInList(Q68S);
+	obj Q5HY;
+	for (int i = 0x00; i < Q52R; i++) {
+		Q5HY = Q68S[i];
+		if (Q58K(Q5AK, Q5HY, Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function void Q4D1(obj me, obj Q68S, string Q68D) {
+	obj Q5AK = getMultiSlaveId(me);
+	if (Q58S(Q5AK)) {
+		int Q527 = Q58K(Q5AK, Q68S, Q68D);
+	}
+	return();
+}
+
+function void Q58J(obj me, obj Q68S, string Q68D) {
+	string Q5XK;
+	obj multi = getMultiSlaveId(me);
+	int Q4H3 = getDecayMax(multi);
+	if (Q4H3 == 0xFFFF) {
+		Q5XK = " is ageless.";
+	} else {
+		int Q4FW = getDecayCount(multi);
+		if (Q4FW == 0x00) {
+			Q5XK = " is like new.";
+		} else {
+			if (Q4FW < (Q4H3 / 0x04)) {
+				Q5XK = " is slightly worn.";
+			} else {
+				if (Q4FW < (0x02 * Q4H3 / 0x04)) {
+					Q5XK = " is somewhat worn.";
+				} else {
+					if (Q4FW < (0x03 * Q4H3 / 0x04)) {
+						Q5XK = " is fairly worn.";
+					} else {
+						if (Q4FW < (0x13 * Q4H3 / 0x14)) {
+							Q5XK = " is greatly worn.";
+						} else {
+							Q5XK = " is in danger of collapsing.";
+						}
+					}
+				}
+			}
+		}
+	}
+	string Q5CQ = "This ";
+	concat(Q5CQ, Q68D);
+	concat(Q5CQ, Q5XK);
+	barkTo(me, Q68S, Q5CQ);
+	return();
+}
+
+function int Q58Y(obj Q5AK) {
+	list Q57V;
+	loc Q4VS = getLocation(Q5AK);
+	getMobsInRange(Q57V, Q4VS, 0x07);
+	int num = numInList(Q57V);
+	if (num > 0x00) {
+		Q4TL(Q5AK);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58P(obj multi) {
+	if (hasScript(multi, "housedecay")) {
+		return(0x00);
+	} else {
+		if (hasScript(multi, "shipdecay")) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function obj Q4YP(obj user, loc where) {
+	list Q4ND;
+	getObjectsInRange(Q4ND, where, 0x02);
+	int num = numInList(Q4ND);
+	for (int i = 0x00; i < num; i++) {
+		obj it = Q4ND[i];
+		if (isMultiComp(it)) {
+			obj multi = getMultiSlaveId(it);
+			if (Q58P(multi) == 0x00) {
+				if (Q4X6(multi, user)) {
+					return(multi);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void Q4WQ(obj house, obj it) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	appendToList(Q5AV, it);
+	setObjVar(house, "vendors", Q5AV);
+	return();
+}
+
+function int Q4WR(obj house) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	if (numInList(Q5AV) >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4WY(obj house, list Q5AV) {
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	return();
+}
+
+function void Q4X2(obj house, obj vendor) {
+	if (hasObjListVar(house, "vendors")) {
+		list Q5AV;
+		getObjListVar(Q5AV, house, "vendors");
+		removeSpecificItem(Q5AV, vendor);
+		if (numInList(Q5AV) > 0x00) {
+			setObjVar(house, "vendors", Q5AV);
+		} else {
+			removeObjVar(house, "vendors");
+		}
+	}
+	return();
+}
+
+function void Q4WS(obj house) {
+	list Q5AV;
+	Q4WY(house, Q5AV);
+	obj vendor;
+	int num = numInList(Q5AV);
+	for (int i = 0x00; i < num; i++) {
+		vendor = Q5AV[i];
+		if (isValid(vendor)) {
+			list args;
+			appendToList(args, house);
+			message(vendor, "housedecay", args);
+		}
+	}
+	removeObjVar(house, "vendors");
+	return();
+}
+
+function void Q58T(obj multi) {
+	removeObjVar(multi, "guildstone");
+	return();
+}
+
+function void Q58I(obj multi, obj Q5WA) {
+	setObjVar(multi, "guildstone", Q5WA);
+	return();
+}
+
+function int Q58Q(obj multi) {
+	return(hasObjVar(multi, "guildstone"));
+}
+
+function obj Q58M(obj multi) {
+	obj Q5WA = NULL();
+	if (hasObjVar(multi, "guildstone")) {
+		Q5WA = getObjVar(multi, "guildstone");
+	}
+	return(Q5WA);
+}
+
+function int Q58X(obj multi, obj Q5WA) {
+	if (Q58Q(multi)) {
+		return(0x00);
+	}
+	Q58I(multi, Q5WA);
+	return(0x01);
+}
+
+function int Q4ST(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myshiptype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myshiptype"));
+}
+
+function int Q4S1(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myhousetype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myhousetype"));
+}
+
+function int Q4A4(obj Q68S, int Q4OX) {
+	if (getFameLevel(Q68S) < Q4OX) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4A3(obj Q68S, int Q4X9) {
+	int Q4OX = 0x00;
+	switch(Q4X9) {
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x14
+		Q4OX = 0x02;
+		break;
+	case 0x06
+	case 0x07
+		Q4OX = 0x01;
+		break;
+	case 0x08
+	case 0x09
+	case 0x0A
+		Q4OX = 0x03;
+		break;
+	case 0x0B
+	case 0x0C
+	case 0x0D
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A6(obj Q68S, int Q5SR) {
+	int Q4OX = 0x00;
+	switch(Q5SR) {
+	case 0x00
+	case 0x01
+		Q4OX = 0x02;
+		break;
+	case 0x02
+	case 0x03
+		Q4OX = 0x03;
+		break;
+	case 0x04
+	case 0x05
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A5(obj Q68S, obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(Q4A3(Q68S, Q65M));
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(Q4A6(Q68S, Q65M));
+		}
+	}
+	return(0x01);
+}
+
+function int Q591(obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(0x00);
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function void Q58W(obj multi, obj Q68S) {
+	return();
+}
+
+function obj Q58O(obj multi) {
+	return(NULL());
+}
+
+function void Q599(obj Q68S, obj multi) {
+	return();
+}
+
+function void Q598(obj Q68S, obj multi) {
+	return();
+}
+
+function obj Q597(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q595(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q596(obj Q68S, int Q65M) {
+	switch(Q65M) {
+	case 0x00
+		return(Q595(Q68S));
+		break;
+	case 0x01
+		return(Q597(Q68S));
+		break;
+	}
+	return(NULL());
+}
+
+function int Q594(obj Q68S, int Q65M) {
+	obj multi = Q596(Q68S, Q65M);
+	if (multi != NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q590(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to buy this!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int Q58Z(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to build this!");
+			return(0x00);
+		}
+		if (!Q594(user, Q591(Q4H5))) {
+			barkTo(Q4H5, user, "You already own one of those!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q592 (4 shown) ---
+[housedeed.m line 22]
+   14: 		Q65M = 0x00;
+   15: 	} else {
+   16: 		Q65M = getobjvar_int(Q4H5, "myhousetype");
+   17: 	}
+   18: 	loc Q5CV = Q4X1(Q65M, place);
+   19: 	Q5NG = (0x00 - 0x07);
+   20: 	obj Q5AO = Q4X5(Q65M, Q5CV);
+   21: 	if (Q5AO == NULL()) {
+→  22: 		string Q58D = Q592(Q5NG, "house", "valid terrain");
+   23: 		barkTo(user, user, Q58D);
+   24: 		return(Q5AO);
+   25: 	}
+   26: 	Q4WV(Q5AO, Q5CV);
+   27: 	setObjVar(Q5AO, "mydeed", Q4H5);
+   28: 	return(Q5AO);
+   29: }
+   30: 
+
+[multistuff.m line 31]
+   23: 	}
+   24: 	return(0x01);
+   25: }
+   26: 
+   27: function int Q4X6(obj house, obj Q5HY) {
+   28: 	return(Q593(house, Q5HY));
+   29: }
+   30: 
+→  31: function string Q592(int num, string name, string terrain) {
+   32: 	string Q58D = "A ";
+   33: 	concat(Q58D, name);
+   34: 	concat(Q58D, " can not be created here.");
+   35: 	if (num == (0x00 - 0x09)) {
+   36: 		Q58D = "A ";
+   37: 		concat(Q58D, name);
+   38: 		concat(Q58D, " can not be created here.  A living creature is blocking the ");
+   39: 		concat(Q58D, name);
+
+[shipclaim.m line 41]
+   33: 		Q5AO = getObjVar(this, "shipobj");
+   34: 	}
+   35: 	Q5NG = 0x00 - 0x05;
+   36: 	int Q5NC = 0x00 - 0x01;
+   37: 	if (Q5AO != NULL()) {
+   38: 		Q5NC = canMultiExistAt(Q5AO, place, Q43W);
+   39: 	}
+   40: 	if (Q5NC <= 0x00) {
+→  41: 		string Q58D = Q592(Q5NG, "ship", "water");
+   42: 		barkTo(user, user, Q58D);
+   43: 		return(0x01);
+   44: 	}
+   45: 	int Q527 = teleport(Q5AO, place);
+   46: 	deleteObject(this);
+   47: 	return(0x01);
+   48: }
+   49: 
+
+[shipdeed.m line 70]
+   62: 	if (!hasObjVar(this, "myshiptype")) {
+   63: 		Q5SR = 0x00;
+   64: 	} else {
+   65: 		Q5SR = getObjVar(this, "myshiptype");
+   66: 	}
+   67: 	Q5NG = 0x00 - 0x05;
+   68: 	obj Q5AO = Q5SD(Q5SR, place);
+   69: 	if (Q5AO == NULL()) {
+→  70: 		string Q58D = Q592(Q5NG, "ship", "water");
+   71: 		barkTo(user, user, Q58D);
+   72: 		return(0x01);
+   73: 	}
+   74: 	transferAllResources(Q5AO, this);
+   75: 	obj Q62O = NULL();
+   76: 	if (hasObjVar(Q5AO, "myshiptillerman")) {
+   77: 		Q62O = getObjVar(Q5AO, "myshiptillerman");
+   78: 	}
+
+
+--- CALL SITES: Q59B (3 shown) ---
+[housedeed.m line 85]
+   77: 		Q45B(Q5AP, key);
+   78: 	}
+   79: 	attachScript(key, "housekey");
+   80: 	return(0x01);
+   81: }
+   82: 
+   83: function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {
+   84: 	transferAllResources(Q5AO, Q4H5);
+→  85: 	Q59B(Q5AO);
+   86: 	obj Q5AB = NULL();
+   87: 	if (hasObjVar(Q5AO, "myhousedoor")) {
+   88: 		Q5AB = getobjvar_obj(Q5AO, "myhousedoor");
+   89: 	}
+   90: 	obj Q5AP = NULL();
+   91: 	if (hasObjVar(Q5AO, "myhousesign")) {
+   92: 		Q5AP = getobjvar_obj(Q5AO, "myhousesign");
+   93: 	}
+
+[multistuff.m line 84]
+   76: 	}
+   77: 	if (num > 0x00) {
+   78: 		Q58D = "";
+   79: 		return(Q58D);
+   80: 	}
+   81: 	return(Q58D);
+   82: }
+   83: 
+→  84: function void Q59B(obj multi) {
+   85: 	if (getDecayMax(multi) == 0xFFFF) {
+   86: 		return;
+   87: 	}
+   88: 	int Q5ND = setDecayCount(multi, 0x00);
+   89: 	setObjVar(multi, "decayvisits", 0x00);
+   90: 	return;
+   91: }
+   92: 
+
+[multistuff.m line 109]
+  101: function int Q4TL(obj me) {
+  102: 	obj multi = getMultiSlaveId(me);
+  103: 	int Q4FW = getDecayCount(multi);
+  104: 	if (getDecayMax(multi) == 0xFFFF) {
+  105: 		resetMultiCarriedDecay(multi);
+  106: 		return(0x00);
+  107: 	}
+  108: 	if (Q4FW > 0x00) {
+→ 109: 		Q59B(multi);
+  110: 		resetMultiCarriedDecay(multi);
+  111: 		return(0x01);
+  112: 	}
+  113: 	return(0x00);
+  114: }
+  115: 
+  116: function int Q58R(obj multi) {
+  117: 	return(hasObjVar(multi, "mymultiname"));
+
+
+--- CALL SITES: Q58S (2 shown) ---
+[multistuff.m line 93]
+   85: 	if (getDecayMax(multi) == 0xFFFF) {
+   86: 		return;
+   87: 	}
+   88: 	int Q5ND = setDecayCount(multi, 0x00);
+   89: 	setObjVar(multi, "decayvisits", 0x00);
+   90: 	return;
+   91: }
+   92: 
+→  93: function int Q58S(obj multi) {
+   94: 	int Q4FW = getDecayCount(multi);
+   95: 	if (Q4FW > 0x00) {
+   96: 		return(0x01);
+   97: 	}
+   98: 	return(0x00);
+   99: }
+  100: 
+  101: function int Q4TL(obj me) {
+
+[multistuff.m line 165]
+  157: 			return(0x01);
+  158: 		}
+  159: 	}
+  160: 	return(0x00);
+  161: }
+  162: 
+  163: function void Q4D1(obj me, obj Q68S, string Q68D) {
+  164: 	obj Q5AK = getMultiSlaveId(me);
+→ 165: 	if (Q58S(Q5AK)) {
+  166: 		int Q527 = Q58K(Q5AK, Q68S, Q68D);
+  167: 	}
+  168: 	return();
+  169: }
+  170: 
+  171: function void Q58J(obj me, obj Q68S, string Q68D) {
+  172: 	string Q5XK;
+  173: 	obj multi = getMultiSlaveId(me);
+
+
+--- CALL SITES: Q58R (5 shown) ---
+[harbormaster.m line 35]
+   27: 	string desc = "a ship claim ticket";
+   28: 	loc Q5M7;
+   29: 	string Q47A;
+   30: 	int Q5NC = getLocalizedDesc(Q47A, Q5M7, where, where);
+   31: 	if (Q5NC) {
+   32: 		concat(desc, " from ");
+   33: 		concat(desc, Q47A);
+   34: 	}
+→  35: 	if (Q58R(ship)) {
+   36: 		concat(desc, " for the ");
+   37: 		concat(desc, Q58N(ship));
+   38: 	}
+   39: 	setObjVar(Q62K, "lookAtText", desc);
+   40: 	return();
+   41: }
+   42: 
+   43: function obj Q440(obj ship, loc where) {
+
+[housesign.m line 44]
+   36: 
+   37: trigger textentry(0x17) {
+   38: 	if (button == 0x00) {
+   39: 		return(0x00);
+   40: 	}
+   41: 	obj Q5AK = getMultiSlaveId(this);
+   42: 	if (Q4X6(Q5AK, sender) || isEditing(sender)) {
+   43: 		if (text == "") {
+→  44: 			if (Q58R(Q5AK)) {
+   45: 				Q58U(Q5AK);
+   46: 				barkTo(this, sender, "I now say nothing.");
+   47: 			}
+   48: 		} else {
+   49: 			string Q5N7 = "I now say ";
+   50: 			concat(Q5N7, text);
+   51: 			concat(Q5N7, ".");
+   52: 			barkTo(this, sender, Q5N7);
+
+[housesign.m line 61]
+   53: 			Q58V(Q5AK, text);
+   54: 		}
+   55: 	}
+   56: 	return(0x00);
+   57: }
+   58: 
+   59: trigger lookedat {
+   60: 	obj Q5AK = getMultiSlaveId(this);
+→  61: 	if (Q58R(Q5AK)) {
+   62: 		barkTo(this, looker, Q58N(Q5AK));
+   63: 		Q58J(this, looker, "house");
+   64: 		return(0x00);
+   65: 	}
+   66: 	Q58J(this, looker, "house");
+   67: 	return(0x01);
+   68: }
+   69: 
+
+[multistuff.m line 116]
+  108: 	if (Q4FW > 0x00) {
+  109: 		Q59B(multi);
+  110: 		resetMultiCarriedDecay(multi);
+  111: 		return(0x01);
+  112: 	}
+  113: 	return(0x00);
+  114: }
+  115: 
+→ 116: function int Q58R(obj multi) {
+  117: 	return(hasObjVar(multi, "mymultiname"));
+  118: }
+  119: 
+  120: function string Q58N(obj multi) {
+  121: 	string name = getObjVar(multi, "mymultiname");
+  122: 	return(name);
+  123: }
+  124: 
+
+[shiptillerman.m line 426]
+  418: 			Q58V(Q5AK, Q5B6);
+  419: 			barkTo(this, speaker, Q5N7);
+  420: 			return(0x01);
+  421: 		}
+  422: 	}
+  423: 	if (num == 0x01) {
+  424: 		Q44J = args[0x00];
+  425: 		if (Q44J == "name") {
+→ 426: 			if (Q58R(Q5AK)) {
+  427: 				Q5N7 = "This is the ";
+  428: 				concat(Q5N7, Q58N(Q5AK));
+  429: 				concat(Q5N7, ".");
+  430: 				bark(this, Q5N7);
+  431: 			} else {
+  432: 				bark(this, "Ar, this ship has no name.");
+  433: 			}
+  434: 			return(0x01);
+
+
+--- CALL SITES: Q58V (4 shown) ---
+[housesign.m line 53]
+   45: 				Q58U(Q5AK);
+   46: 				barkTo(this, sender, "I now say nothing.");
+   47: 			}
+   48: 		} else {
+   49: 			string Q5N7 = "I now say ";
+   50: 			concat(Q5N7, text);
+   51: 			concat(Q5N7, ".");
+   52: 			barkTo(this, sender, Q5N7);
+→  53: 			Q58V(Q5AK, text);
+   54: 		}
+   55: 	}
+   56: 	return(0x00);
+   57: }
+   58: 
+   59: trigger lookedat {
+   60: 	obj Q5AK = getMultiSlaveId(this);
+   61: 	if (Q58R(Q5AK)) {
+
+[multistuff.m line 125]
+  117: 	return(hasObjVar(multi, "mymultiname"));
+  118: }
+  119: 
+  120: function string Q58N(obj multi) {
+  121: 	string name = getObjVar(multi, "mymultiname");
+  122: 	return(name);
+  123: }
+  124: 
+→ 125: function void Q58V(obj multi, string name) {
+  126: 	setObjVar(multi, "mymultiname", name);
+  127: 	return;
+  128: }
+  129: 
+  130: function void Q58U(obj multi) {
+  131: 	removeObjVar(multi, "mymultiname");
+  132: 	return;
+  133: }
+
+[shiptillerman.m line 418]
+  410: 					concat(Q5B6, " ");
+  411: 				}
+  412: 				Q4G2 = args[Q4EJ];
+  413: 				concat(Q5B6, Q4G2);
+  414: 			}
+  415: 			Q5N7 = "This ship is now called the ";
+  416: 			concat(Q5N7, Q5B6);
+  417: 			concat(Q5N7, ".");
+→ 418: 			Q58V(Q5AK, Q5B6);
+  419: 			barkTo(this, speaker, Q5N7);
+  420: 			return(0x01);
+  421: 		}
+  422: 	}
+  423: 	if (num == 0x01) {
+  424: 		Q44J = args[0x00];
+  425: 		if (Q44J == "name") {
+  426: 			if (Q58R(Q5AK)) {
+
+[shiptillerman.m line 859]
+  851: 				Q58U(Q5AK);
+  852: 				barkTo(this, sender, "This ship now has no name.");
+  853: 			}
+  854: 		} else {
+  855: 			string Q5N7 = "This ship is now called the ";
+  856: 			concat(Q5N7, text);
+  857: 			concat(Q5N7, ".");
+  858: 			barkTo(this, sender, Q5N7);
+→ 859: 			Q58V(Q5AK, text);
+  860: 		}
+  861: 	}
+  862: 	return(0x00);
+  863: }
+  864: 
+
+
+--- CALL SITES: Q58U (4 shown) ---
+[housesign.m line 45]
+   37: trigger textentry(0x17) {
+   38: 	if (button == 0x00) {
+   39: 		return(0x00);
+   40: 	}
+   41: 	obj Q5AK = getMultiSlaveId(this);
+   42: 	if (Q4X6(Q5AK, sender) || isEditing(sender)) {
+   43: 		if (text == "") {
+   44: 			if (Q58R(Q5AK)) {
+→  45: 				Q58U(Q5AK);
+   46: 				barkTo(this, sender, "I now say nothing.");
+   47: 			}
+   48: 		} else {
+   49: 			string Q5N7 = "I now say ";
+   50: 			concat(Q5N7, text);
+   51: 			concat(Q5N7, ".");
+   52: 			barkTo(this, sender, Q5N7);
+   53: 			Q58V(Q5AK, text);
+
+[multistuff.m line 130]
+  122: 	return(name);
+  123: }
+  124: 
+  125: function void Q58V(obj multi, string name) {
+  126: 	setObjVar(multi, "mymultiname", name);
+  127: 	return;
+  128: }
+  129: 
+→ 130: function void Q58U(obj multi) {
+  131: 	removeObjVar(multi, "mymultiname");
+  132: 	return;
+  133: }
+  134: 
+  135: function int Q58K(obj Q5AK, obj Q68S, string Q68D) {
+  136: 	if (Q4X6(Q5AK, Q68S)) {
+  137: 		if (Q4TL(Q5AK)) {
+  138: 			string Q5CQ = "Your ";
+
+[shiptillerman.m line 500]
+  492: 		}
+  493: 		return(0x01);
+  494: 	}
+  495: 	if (num == 0x02) {
+  496: 		Q44J = args[0x00];
+  497: 		Q44K = args[0x01];
+  498: 		if ((Q44J == "remove") && (Q44K == "name")) {
+  499: 			if (Q58R(Q5AK)) {
+→ 500: 				Q58U(Q5AK);
+  501: 				bark(this, "This ship now has no name.");
+  502: 			} else {
+  503: 				bark(this, "This ship has no name.");
+  504: 			}
+  505: 			return(0x01);
+  506: 		}
+  507: 		if ((Q44J == "unfurl") && (Q44K == "sail")) {
+  508: 			Q62Y(this, 0x00);
+
+[shiptillerman.m line 851]
+  843: trigger textentry(0x18) {
+  844: 	if (button == 0x00) {
+  845: 		return(0x00);
+  846: 	}
+  847: 	obj Q5AK = getMultiSlaveId(this);
+  848: 	if (Q4X6(Q5AK, sender)) {
+  849: 		if (text == "") {
+  850: 			if (Q58R(Q5AK)) {
+→ 851: 				Q58U(Q5AK);
+  852: 				barkTo(this, sender, "This ship now has no name.");
+  853: 			}
+  854: 		} else {
+  855: 			string Q5N7 = "This ship is now called the ";
+  856: 			concat(Q5N7, text);
+  857: 			concat(Q5N7, ".");
+  858: 			barkTo(this, sender, Q5N7);
+  859: 			Q58V(Q5AK, text);
+
+
+--- CALL SITES: Q58P (2 shown) ---
+[multistuff.m line 220]
+  212: 	int num = numInList(Q57V);
+  213: 	if (num > 0x00) {
+  214: 		Q4TL(Q5AK);
+  215: 		return(0x01);
+  216: 	}
+  217: 	return(0x00);
+  218: }
+  219: 
+→ 220: function int Q58P(obj multi) {
+  221: 	if (hasScript(multi, "housedecay")) {
+  222: 		return(0x00);
+  223: 	} else {
+  224: 		if (hasScript(multi, "shipdecay")) {
+  225: 			return(0x01);
+  226: 		}
+  227: 	}
+  228: 	return(0x02);
+
+[multistuff.m line 239]
+  231: function obj Q4YP(obj user, loc where) {
+  232: 	list Q4ND;
+  233: 	getObjectsInRange(Q4ND, where, 0x02);
+  234: 	int num = numInList(Q4ND);
+  235: 	for (int i = 0x00; i < num; i++) {
+  236: 		obj it = Q4ND[i];
+  237: 		if (isMultiComp(it)) {
+  238: 			obj multi = getMultiSlaveId(it);
+→ 239: 			if (Q58P(multi) == 0x00) {
+  240: 				if (Q4X6(multi, user)) {
+  241: 					return(multi);
+  242: 				}
+  243: 			}
+  244: 		}
+  245: 	}
+  246: 	return(NULL());
+  247: }
+
+
+--- CALL SITES: Q58T (1 shown) ---
+[multistuff.m line 308]
+  300: 			appendToList(args, house);
+  301: 			message(vendor, "housedecay", args);
+  302: 		}
+  303: 	}
+  304: 	removeObjVar(house, "vendors");
+  305: 	return();
+  306: }
+  307: 
+→ 308: function void Q58T(obj multi) {
+  309: 	removeObjVar(multi, "guildstone");
+  310: 	return();
+  311: }
+  312: 
+  313: function void Q58I(obj multi, obj Q5WA) {
+  314: 	setObjVar(multi, "guildstone", Q5WA);
+  315: 	return();
+  316: }
+

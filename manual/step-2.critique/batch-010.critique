@@ -1,0 +1,61 @@
+[
+  {
+    "script": "escort",
+    "commentary": "",
+    "renames": {
+      "escort.Q4SF": { "verdict": "accept" },
+      "escort.Q4RI": { "verdict": "accept" },
+      "escort.Q4SF:Q65M": { "verdict": "accept" },
+      "escort.Q4RI:Q5NW": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "fillcontainer",
+    "commentary": "",
+    "renames": {
+      "fillcontainer.Q4JX": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q56F": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q5E7": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q55X": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q4E5": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q5JX": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q60E": { "verdict": "accept" },
+      "fillcontainer.Q4JX:Q5DB": { "verdict": "suggest", "suggestion": "no_lock_types", "reason": "These are container types that skip locking entirely; 'unlockable' implies they can be unlocked, which is the opposite of the intent." },
+      "fillcontainer.Q4JX:Q53L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "fillcontainerwithfurniture",
+    "commentary": "",
+    "renames": {
+      "fillcontainerwithfurniture.Q4JX": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q4E2": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q56F": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q5E7": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q55X": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q4E5": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q5JX": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q60E": { "verdict": "accept" },
+      "fillcontainerwithfurniture.Q4JX:Q5DB": { "verdict": "suggest", "suggestion": "no_lock_types", "reason": "Same issue as fillcontainer: these types are exempt from locking, so 'unlockable' misleads." },
+      "fillcontainerwithfurniture.Q4JX:Q53L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "find",
+    "commentary": "",
+    "renames": {
+      "find.Q4P7": { "verdict": "accept" },
+      "find.Q4P7:Q57R": { "verdict": "accept" },
+      "find.Q4P7:Q5T8": { "verdict": "accept" },
+      "find.Q4P7:Q5VU": { "verdict": "suggest", "suggestion": "pass_count", "reason": "This captures the item count from the previous pass to use as the iteration bound, making 'pass_count' more precise than 'total'." },
+      "find.Q4P7:Q5OM": { "verdict": "accept" },
+      "find.Q4P7:Q57Q": { "verdict": "accept" },
+      "find.Q4P7:Q5ZB": { "verdict": "accept" },
+      "find.Q4P7:Q5FA": { "verdict": "accept" },
+      "find.Q4P7:Q578": { "verdict": "accept" },
+      "find.Q4P7:Q568": { "verdict": "accept" },
+      "find.Q4P7:Q5F9": { "verdict": "accept" },
+      "find.Q4P7:Q4OW": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "comcrystal.Q4YY": "is_com_crystal",
+  "comcrystal.Q4YY:Q4XN": "it",
+  "comcrystal.Q4YY:Q5NC": "result",
+  "comcrystal.Q5RA": "set_crystal_type",
+  "comcrystal.Q656": "link_crystal",
+  "comcrystal.Q656:Q4XN": "target",
+  "comcrystal.Q4SO": "get_recharge_power",
+  "comcrystal.Q4SO:Q65M": "obj_type",
+  "comcrystal.Q442": "destroy_item",
+  "comprobe.Q4DU": "deliver_messages",
+  "comprobe.Q4DU:Q5T8": "count",
+  "comprobe.Q4DU:Q56S": "msg",
+  "comreceiver.Q4DQ": "request_collect",
+  "conttest.Q4P6": "fill_container",
+  "conttest.Q4P6:Q4E2": "container",
+  "conttest.Q4P6:Q65M": "count",
+  "conttest.Q4P6:Q4XN": "obj"
+}

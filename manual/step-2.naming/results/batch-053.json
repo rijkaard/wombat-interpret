@@ -1,0 +1,19 @@
+{
+  "spelskil.Q489": "target_loc_harmful",
+  "spelskil.Q489:Q68S": "caster",
+  "spelskil.Q489:Q68D": "spell",
+  "spelskil.Q554": "set_criminal",
+  "spelskil.Q554:Q68S": "mobile",
+  "spelskil.Q4RN": "get_wall_duration",
+  "spelskil.Q4RN:Q52T": "circle",
+  "spelskil.Q4YT": "is_casting",
+  "spelskil.Q4YT:Q68S": "mobile",
+  "spelskil.Q4SV": "get_cast_delay",
+  "spelskil.Q4SV:Q5US": "circle",
+  "spelskil.Q4SV:Q5UX": "spell_idx",
+  "spelskil.Q507": "is_targeting",
+  "spelskil.Q507:Q68S": "mobile",
+  "spelskil.Q4BB": "get_caster",
+  "spelskil.Q4BB:Q4WD": "container",
+  "spelskil.Q508": "is_teleporter"
+}

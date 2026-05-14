@@ -1,0 +1,1099 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+prependToList(list, any)
+int numInList(list)
+int isInList(list, any)
+clearList(list)
+copyList(list, list)
+concat(str, str)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int canExistAt(loc, int, int)
+int getDistanceInTiles(loc, loc)
+int isHumanBodyType(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isSpellbook(obj)
+int isNPC(obj)
+int isDead(obj)
+obj containedBy(obj)
+int getObjType(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+int isRiding(obj)
+int getNotoriety(obj)
+int getNotorietyLevelByNot(int)
+int getSkillSuccessChance(obj, int, int, int)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int getHeight(obj)
+int isInvisible(obj)
+setInvisible(obj, int)
+int canSeeObj(obj, obj)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+useItem(obj, obj)
+obj getLeader(obj)
+getWeaponClass(obj, I, I, I, I)
+setWeaponClass(obj, int, int, int, int)
+obj isOnAnyMulti(obj)
+obj isAnyMultiBelow(loc)
+obj createNoResObjectAt(int, loc)
+destroyOne(obj)
+int objectsNearby(list, C, int, int)
+int isHair(obj)
+int isCorpse(obj)
+int getCorpseBodyType(obj)
+int isGoldAccount(obj)
+
+=== SCRIPT: globals.m ===
+
+Q-CODES TO NAME:
+  globals.Q4BD  [function]
+  globals.Q4BD:Q48U  [local/param]
+  globals.Q426  [function]
+  globals.Q426:Q65M  [local/param]
+  globals.Q4SM  [function]
+  globals.Q4SM:Q68S  [local/param]
+  globals.Q4SM:Q5NC  [local/param]
+  globals.Q5MA  [function]
+  globals.Q5MA:Q5AG  [local/param]
+  globals.Q5MA:Q4NB  [local/param]
+  globals.Q5MA:Q4EB  [local/param]
+  globals.Q662  [function]
+  globals.Q662:Q61K  [local/param]
+  globals.Q662:Q5MG  [local/param]
+  globals.Q5RC  [function]
+  globals.Q5RC:Q4P2  [local/param]
+  globals.Q4RM  [function]
+  globals.Q4RM:Q4P2  [local/param]
+  globals.Q4RM:Q68S  [local/param]
+  globals.Q5ZJ  [function]
+  globals.Q5ZJ:Q68S  [local/param]
+  globals.Q5ZJ:Q4IA  [local/param]
+  globals.Q5ZJ:Q46N  [local/param]
+
+--- FULL SOURCE: globals.m ---
+function int isOnAnyMulti(obj Q68S) {
+	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+}
+
+function int Q4ZQ(loc where) {
+	return(isAnyMultiBelow(where) != NULL());
+}
+
+function int Q4ZR(obj Q44K, obj Q44L) {
+	return(isAnyMultiBelow(getLocation(Q44K)) == isAnyMultiBelow(getLocation(Q44L)));
+}
+
+function int Q4ZZ(obj Q44K, loc Q4G3) {
+	return(isAnyMultiBelow(getLocation(Q44K)) == isAnyMultiBelow(Q4G3));
+}
+
+function int Q4ZS(obj Q68S, obj multi) {
+	return(isAnyMultiBelow(getLocation(Q68S)) == multi);
+}
+
+function obj Q4SA(loc Q4G3) {
+	return(isAnyMultiBelow(Q4G3));
+}
+
+function obj Q4S9(obj it) {
+	return(isAnyMultiBelow(getLocation(it)));
+}
+
+function int Q4BL(obj user, string Q5H3, int Q480) {
+	if (Q480) {
+		string Q5CR;
+		Q5CR = Q5H3;
+		concat(Q5CR, " has been temporarily disabled.");
+		systemMessage(user, Q5CR);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4BD(obj pet, obj boss) {
+	list Q48U;
+	if (!hasObjListVar(pet, "myBoss")) {
+		return(0x00);
+	}
+	getObjListVar(Q48U, pet, "myBoss");
+	return(isInList(Q48U, boss));
+}
+
+function int Q41R(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (user == usedon) {
+		systemMessage(user, "Thou can not resurrect thyself.");
+		return(0x00);
+	}
+	if (isDead(user)) {
+		systemMessage(user, "The resurrecter must be alive.");
+		return(0x00);
+	}
+	if (canSeeObj(user, usedon) == 0x01) {
+		if (isPlayer(usedon)) {
+			if (!isDead(usedon)) {
+				systemMessage(user, "Target is not dead.");
+				return(0x00);
+			}
+			loc target = getLocation(usedon);
+			int Q4XW = getHeight(usedon);
+			if (0x07 != canExistAt(target, Q4XW, 0x01)) {
+				systemMessage(user, "Target can not be resurrected at that location.");
+				return(0x00);
+			}
+			loc Q671 = getLocation(user);
+			if ((getDistanceInTiles(Q671, target) > 0x01) || (!Q4ZR(user, usedon))) {
+				systemMessage(user, "Target is not close enough.");
+				return(0x00);
+			}
+			return(0x01);
+		} else {
+			systemMessage(user, "Target is not a being.");
+			return(0x00);
+		}
+	} else {
+		systemMessage(user, "Target cannot be seen.");
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void Q426(obj user, obj usedon, int Q65M, string desc) {
+	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+	setObjVar(usedon, "resurrectCaster", user);
+	setObjVar(usedon, "resurrectType", Q65M);
+	setObjVar(usedon, "resurrectDesc", desc);
+	attachScript(usedon, "resmenu");
+	return();
+}
+
+function int Q4SM(obj Q68S) {
+	int Q5NC;
+	if (hasObjVar(Q68S, "origNotoriety")) {
+		Q5NC = getObjVar(Q68S, "origNotoriety");
+	} else {
+		Q5NC = getNotoriety(Q68S);
+	}
+	return(Q5NC);
+}
+
+function int Q4SN(obj Q68S) {
+	return(getNotorietyLevelByNot(Q4SM(Q68S)));
+}
+
+function int Q5MA(list Q5AG) {
+	int Q4NB = 0x00;
+	list Q4EB;
+	copyList(Q4EB, Q5AG);
+	clearList(Q5AG);
+	obj it;
+	int num = numInList(Q4EB);
+	for (int i = 0x00; i < num; i++) {
+		it = Q4EB[i];
+		if (isInList(Q5AG, it)) {
+			Q4NB++;
+		} else {
+			appendToList(Q5AG, it);
+		}
+	}
+	return(Q4NB);
+}
+
+function void Q662(obj Q61K, int Q5MG) {
+	if (isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x00);
+	}
+	if (Q5MG) {
+		if (hasScript(Q61K, "hidesk")) {
+			detachScript(Q61K, "hidesk");
+		}
+	}
+	return();
+}
+
+function void Q661(obj Q61K) {
+	Q662(Q61K, 0x01);
+	return();
+}
+
+function void hide(obj Q61K) {
+	if (!isInvisible(Q61K)) {
+		setInvisible(Q61K, 0x01);
+	}
+	return();
+}
+
+function void Q5RC(obj Q4P2, obj caster) {
+	setObjVar(Q4P2, "caster", caster);
+	return();
+}
+
+function obj Q4RM(obj Q4P2) {
+	obj Q68S = NULL();
+	if (hasObjVar(Q4P2, "caster")) {
+		Q68S = getObjVar(Q4P2, "caster");
+	}
+	return(Q68S);
+}
+
+function int Q5ZJ(obj Q68S, int skill, int Q4IA, int Q46N) {
+	return(getSkillSuccessChance(Q68S, skill, Q4IA, Q46N) - random(0x00, 0x03E7));
+}
+
+function void Q4MN(obj Q68D, loc where) {
+	attachScript(Q68D, "teleobj");
+	list Q5Z0;
+	appendToList(Q5Z0, where);
+	message(Q68D, "teleobj", Q5Z0);
+	return();
+}
+
+function void Q581(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+	int Q5AX;
+	int Q5AY;
+	int Q5AZ;
+	int Q5B0;
+	getWeaponClass(it, Q5AX, Q5AY, Q5AZ, Q5B0);
+	Q5AX = Q5AX + Q5DU;
+	Q5AY = Q5AY + Q5DV;
+	Q5AZ = Q5AZ + Q5DW;
+	Q5B0 = Q5B0 + Q5DX;
+	setWeaponClass(it, Q5AX, Q5AY, Q5AZ, Q5B0);
+	return();
+}
+
+function void Q56V(obj recipient, string Q56R, list args) {
+	if (isValid(recipient)) {
+		message(recipient, Q56R, args);
+		return();
+	}
+	obj Q4DT = createNoResObjectAt(0x01, getLocation(this));
+	setObjVar(Q4DT, "recipient", recipient);
+	attachScript(Q4DT, "comprobe");
+	prependToList(args, Q56R);
+	message(Q4DT, "addMessage", args);
+	int Q4Q1 = teleport(Q4DT, getRelayLoc(recipient));
+	clearList(args);
+	if (isValid(Q4DT)) {
+		message(Q4DT, "teleported", args);
+	}
+	return();
+}
+
+function int isHumanBodyType(int Q65M) {
+	return((Q65M == 0x0190) || (Q65M == 0x0191));
+}
+
+function int Q4ZB(obj it) {
+	if (isCorpse(it)) {
+		int Q65M = getCorpseBodyType(it);
+		if (isHumanBodyType(Q65M)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q50D(obj victim) {
+	if (!isMobile(victim)) {
+		return(0x00);
+	}
+	int Q5YT = getObjType(victim);
+	switch(Q5YT) {
+	case 0x18
+	case 0x1A
+	case 0x32
+	case 0x38
+	case 0x03
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function void Q4HU(obj corpse) {
+	list Q4E4;
+	getContents(Q4E4, corpse);
+	int num = numInList(Q4E4);
+	for (int i = 0x00; i < num; i++) {
+		obj Q61K = Q4E4[i];
+		if (isHair(Q61K)) {
+			deleteObject(Q61K);
+		} else {
+			int Q5NC = teleport(Q61K, getLocation(corpse));
+		}
+	}
+	deleteObject(corpse);
+	return();
+}
+
+function loc Q42E(loc where) {
+	loc Q5HP;
+	list Q5HN = 0x0FE6, 0x0FE7, 0x0FE8, 0x0FE9, 0x0FEA, 0x0FEB, 0x0FEC, 0x0FED, 0x0FEE;
+	loc blah = where;
+	if (objectsNearby(Q5HN, blah, 0x06, 0x0FEA)) {
+		Q5HP = blah;
+		return(Q5HP);
+	}
+	list Q5HO = 0x120E, 0x120F, 0x1210, 0x1211, 0x1212, 0x1213, 0x1214, 0x1215, 0x1216;
+	if (objectsNearby(Q5HO, blah, 0x06, 0x1216)) {
+		Q5HP = blah;
+		return(Q5HP);
+	}
+	return(Q5HP);
+}
+
+function int Q41Y(obj user, int Q4KF, loc Q5HP) {
+	list Q4AB = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
+	list Q514;
+	int count = 0x00;
+	getObjectsInRange(Q514, Q5HP, 0x02);
+	int Q50Z = numInList(Q514);
+	int Q4AA = numInList(Q4AB);
+	for (int i = 0x00; i < Q50Z; i++) {
+		int Q513 = getObjType(Q514[i]);
+		for (int Q518 = 0x00; Q518 < Q4AA; Q518++) {
+			if (Q513 == (Q4AB[Q518])) {
+				count++;
+				if (Q4KF) {
+					useItem(user, Q514[i]);
+				}
+			}
+		}
+	}
+	return(count);
+}
+
+function void Q48E(obj Q61K) {
+	Q662(Q61K, 0x00);
+	list Q5DT;
+	message(Q61K, "uninvis", Q5DT);
+	return();
+}
+
+function void Q5RE(obj it, string desc) {
+	setObjVar(it, "lookAtText", desc);
+	return();
+}
+
+function void Q5QJ(obj it) {
+	obj container = containedBy(it);
+	if (container == NULL()) {
+		destroyOne(it);
+		return();
+	}
+	if (!isSpellbook(container)) {
+		destroyOne(it);
+	}
+	return();
+}
+
+function int Q50B(loc where) {
+	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
+}
+
+function int Q4YW(loc Q5U8, loc dest) {
+	return(Q50B(Q5U8) && (!Q50B(dest)));
+}
+
+function int Q4YX(loc Q5U8, loc dest) {
+	return((!Q50B(Q5U8)) && Q50B(dest));
+}
+
+function int Q4YV(loc Q5U8, loc dest) {
+	return(Q4YX(Q5U8, dest) || Q4YW(Q5U8, dest));
+}
+
+function int Q50C(obj it) {
+	if (isNPC(it)) {
+		switch(getObjType(it)) {
+		case 0x46
+		case 0x47
+		case 0x48
+		case 0x4B
+		case 0x4C
+		case 0x50
+		case 0x51
+		case 0x55
+		case 0x56
+		case 0x57
+		case 0x5F
+		case 0xCE
+		case 0x03E2
+		case 0x023D
+		case 0xD2
+		case 0xDA
+		case 0xDB
+			return(0x01);
+			break;
+		}
+	}
+	return(0x00);
+}
+
+function int Q4A7(obj Q68D, loc Q5U8, loc dest) {
+	if (isPlayer(Q68D)) {
+		if (Q4YX(Q5U8, dest)) {
+			if (isGoldAccount(Q68D)) {
+				return(0x01);
+			} else {
+				return(0x00);
+			}
+		} else {
+			if (Q4YW(Q5U8, dest)) {
+				if (isRiding(Q68D)) {
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (isNPC(Q68D)) {
+		if (Q50C(Q68D)) {
+			if (Q4YW(Q5U8, dest)) {
+				return(0x00);
+			} else {
+				return(0x01);
+			}
+		}
+		return(0x01);
+	}
+	return(0x01);
+}
+
+function int Q5Z1(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+	if (!Q4A7(Q68D, Q5U8, dest)) {
+		string Q56O = "You must be a registered UO Gold user to ";
+		concat(Q56O, Q4HF);
+		concat(Q56O, ".");
+		systemMessage(Q68D, Q56O);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5Z2(obj boss, loc destination) {
+	list Q57T;
+	list Q48U;
+	obj it;
+	int Q642 = 0x00;
+	getMobsInRange(Q57T, getLocation(boss), 0x19);
+	for (int i = 0x00; i < numInList(Q57T); i++) {
+		it = Q57T[i];
+		Q642 = 0x00;
+		if (hasObjListVar(it, "myBoss")) {
+			getObjListVar(Q48U, it, "myBoss");
+			if (isInList(Q48U, boss)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		} else {
+			if (isNPC(it)) {
+				if (getLeader(it) == boss) {
+					Q642 = 0x01;
+				}
+			}
+		}
+		if (Q642) {
+			if (Q5Z1(it, getLocation(it), destination, "teleport there")) {
+				int r = teleport(it, destination);
+			}
+		}
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4BD (5 shown) ---
+[globals.m line 40]
+   32: 		Q5CR = Q5H3;
+   33: 		concat(Q5CR, " has been temporarily disabled.");
+   34: 		systemMessage(user, Q5CR);
+   35: 		return(0x01);
+   36: 	}
+   37: 	return(0x00);
+   38: }
+   39: 
+→  40: function int Q4BD(obj pet, obj boss) {
+   41: 	list Q48U;
+   42: 	if (!hasObjListVar(pet, "myBoss")) {
+   43: 		return(0x00);
+   44: 	}
+   45: 	getObjListVar(Q48U, pet, "myBoss");
+   46: 	return(isInList(Q48U, boss));
+   47: }
+   48: 
+
+[horse.m line 12]
+    4: 	if (isDead(user)) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	if (!hasObjListVar(this, "myBoss")) {
+    8: 		barkTo(this, user, "That horse does not look broken! You would have to tame it to ride it.");
+    9: 		return(0x00);
+   10: 	}
+   11: 	if (hasObjListVar(this, "myBoss")) {
+→  12: 		if (!Q4BD(this, user)) {
+   13: 			barkTo(this, user, "This isn't your horse; it refuses to let you ride.");
+   14: 			return(0x00);
+   15: 		}
+   16: 		return(0x01);
+   17: 	}
+   18: 	return(0x01);
+   19: }
+   20: 
+
+[pet.m line 319]
+  311: 	}
+  312: 	myLoyalty = myLoyalty + 0x01;
+  313: 	setObjVar(this, "myLoyalty", myLoyalty);
+  314: 	Q4LJ(this);
+  315: 	return(0x01);
+  316: }
+  317: 
+  318: trigger speech("*") {
+→ 319: 	if (!Q4BD(this, speaker)) {
+  320: 		return(0x01);
+  321: 	}
+  322: 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+  323: 	if (isPet(this)) {
+  324: 		Q4XQ();
+  325: 	}
+  326: 	if (Q5HB(this, speaker, arg)) {
+  327: 		return(0x00);
+
+[pet.m line 548]
+  540: 	return(0x01);
+  541: }
+  542: 
+  543: function int Q4BT(obj this, string Q698, obj speaker, int Q4V9) {
+  544: 	if (Q698 != "follow") {
+  545: 		return(0x00);
+  546: 	}
+  547: 	if (Q4V9) {
+→ 548: 		if (Q4BD(this, speaker)) {
+  549: 			if (Q4SC() > 0x00) {
+  550: 				Q4LJ(this);
+  551: 			}
+  552: 			setObjVar(this, "petWhoFollow", speaker);
+  553: 			followNpc(this, speaker, 0x00);
+  554: 		}
+  555: 		return(0x01);
+  556: 	}
+
+[pet.m line 596]
+  588: 
+  589: function int Q4BP(obj this, string Q698, obj speaker) {
+  590: 	if (Q698 != "come") {
+  591: 		return(0x00);
+  592: 	}
+  593: 	if (0x00) {
+  594: 		bark(this, "Got order to come.");
+  595: 	}
+→ 596: 	if ((Q4BD(this, speaker)) && (Q4KK(this, 0x00))) {
+  597: 		walkTo(this, getLocation(speaker), 0x0A);
+  598: 	}
+  599: 	return(0x01);
+  600: }
+  601: 
+  602: function int Q4BR(obj this, string Q698, obj speaker) {
+  603: 	if (Q698 != "drop") {
+  604: 		return(0x00);
+
+
+--- CALL SITES: Q426 (4 shown) ---
+[globals.m line 90]
+   82: 		}
+   83: 	} else {
+   84: 		systemMessage(user, "Target cannot be seen.");
+   85: 		return(0x00);
+   86: 	}
+   87: 	return(0x00);
+   88: }
+   89: 
+→  90: function void Q426(obj user, obj usedon, int Q65M, string desc) {
+   91: 	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+   92: 	setObjVar(usedon, "resurrectCaster", user);
+   93: 	setObjVar(usedon, "resurrectType", Q65M);
+   94: 	setObjVar(usedon, "resurrectDesc", desc);
+   95: 	attachScript(usedon, "resmenu");
+   96: 	return();
+   97: }
+   98: 
+
+[healer.m line 48]
+   40: 				if (getKarmaLevel(target) < 0x00) {
+   41: 					bark(this, "Thou hast strayed from the path of virtue, but thou still deservest a second chance.");
+   42: 				}
+   43: 			}
+   44: 		}
+   45: 		animateMobile(this, 0x10, 0x07, 0x01, 0x00, 0x00);
+   46: 		doMobAnimation(this, 0x376A, 0x09, 0x20, 0x00, 0x00);
+   47: 		sfx(getLocation(this), 0x01F2, 0x00);
+→  48: 		Q426(this, target, 0x01, "It is possible for you to be resurrected here by this healer. Do you wish to try?");
+   49: 		return(0x00);
+   50: 	}
+   51: 	return(0x01);
+   52: }
+   53: 
+
+[resurectbase.m line 13]
+    5: 	if (Q41R(user, usedon)) {
+    6: 		loc Q4VS = getLocation(user);
+    7: 		loc there = getLocation(usedon);
+    8: 		faceHere(user, getDirectionInternal(Q4VS, there));
+    9: 		doMobAnimation(usedon, 0x376A, 0x09, 0x20, 0x00, 0x00);
+   10: 		sfx(there, 0x0214, 0x00);
+   11: 		int Q527 = Q41J(user, usedon, 0x00, this);
+   12: 		Q5NC = 0x01;
+→  13: 		Q426(user, usedon, 0x00, "It is possible for you to be resurrected now. Do you wish to try?");
+   14: 	}
+   15: 	Q5UQ(this);
+   16: 	return(Q5NC);
+   17: }
+   18: 
+
+[shrine.m line 38]
+   30: 			}
+   31: 		}
+   32: 		string Q5N1;
+   33: 		if (Q5XG) {
+   34: 			Q5N1 = "It is possible for you to be resurrected here at the Chaos Shrine. Do you wish to try?";
+   35: 		} else {
+   36: 			Q5N1 = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
+   37: 		}
+→  38: 		Q426(this, target, 0x01, Q5N1)return(0x01);
+   39: 	}
+   40: 	return(0x00);
+   41: }
+   42: 
+   43: trigger enterrange(0x01) {
+   44: 	int Q527 = Q447(target, Q5T1);
+   45: 	return(!Q527);
+   46: }
+
+
+--- CALL SITES: Q4SM (2 shown) ---
+[globals.m line 99]
+   91: 	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
+   92: 	setObjVar(usedon, "resurrectCaster", user);
+   93: 	setObjVar(usedon, "resurrectType", Q65M);
+   94: 	setObjVar(usedon, "resurrectDesc", desc);
+   95: 	attachScript(usedon, "resmenu");
+   96: 	return();
+   97: }
+   98: 
+→  99: function int Q4SM(obj Q68S) {
+  100: 	int Q5NC;
+  101: 	if (hasObjVar(Q68S, "origNotoriety")) {
+  102: 		Q5NC = getObjVar(Q68S, "origNotoriety");
+  103: 	} else {
+  104: 		Q5NC = getNotoriety(Q68S);
+  105: 	}
+  106: 	return(Q5NC);
+  107: }
+
+[globals.m line 110]
+  102: 		Q5NC = getObjVar(Q68S, "origNotoriety");
+  103: 	} else {
+  104: 		Q5NC = getNotoriety(Q68S);
+  105: 	}
+  106: 	return(Q5NC);
+  107: }
+  108: 
+  109: function int Q4SN(obj Q68S) {
+→ 110: 	return(getNotorietyLevelByNot(Q4SM(Q68S)));
+  111: }
+  112: 
+  113: function int Q5MA(list Q5AG) {
+  114: 	int Q4NB = 0x00;
+  115: 	list Q4EB;
+  116: 	copyList(Q4EB, Q5AG);
+  117: 	clearList(Q5AG);
+  118: 	obj it;
+
+
+--- CALL SITES: Q5MA (3 shown) ---
+[globals.m line 113]
+  105: 	}
+  106: 	return(Q5NC);
+  107: }
+  108: 
+  109: function int Q4SN(obj Q68S) {
+  110: 	return(getNotorietyLevelByNot(Q4SM(Q68S)));
+  111: }
+  112: 
+→ 113: function int Q5MA(list Q5AG) {
+  114: 	int Q4NB = 0x00;
+  115: 	list Q4EB;
+  116: 	copyList(Q4EB, Q5AG);
+  117: 	clearList(Q5AG);
+  118: 	obj it;
+  119: 	int num = numInList(Q4EB);
+  120: 	for (int i = 0x00; i < num; i++) {
+  121: 		it = Q4EB[i];
+
+[guard.m line 54]
+   46: 
+   47: member list Q5HE;
+   48: 
+   49: member int Q68M;
+   50: 	return(0x01);
+   51: }
+   52: 
+   53: trigger objectloaded {
+→  54: 	int num = Q5MA(guardList);
+   55: 	return(0x01);
+   56: }
+   57: 
+   58: function void Q4UH(obj Q4UI, obj Q607) {
+   59: 	if (!isValid(Q4UI)) {
+   60: 		return();
+   61: 	}
+   62: 	if (isInContainer(Q4UI)) {
+
+[guarded.m line 11]
+    3: forward void Q672();
+    4: 
+    5: trigger objectloaded {
+    6: 	if (!hasObjVar(this, "myGuards")) {
+    7: 		return(0x01);
+    8: 	}
+    9: 	list myGuards;
+   10: 	getObjListVar(myGuards, this, "myGuards");
+→  11: 	int num = Q5MA(myGuards);
+   12: 	setObjVar(this, "myGuards", myGuards);
+   13: 	return(0x01);
+   14: }
+   15: 
+   16: function void Q41I(obj Q47S, obj corpse) {
+   17: 	if (corpse == NULL()) {
+   18: 		bark(Q47S, "CORPSE BAD (flobbitz)");
+   19: 	} else {
+
+
+--- CALL SITES: Q662 (5 shown) ---
+[globals.m line 131]
+  123: 			Q4NB++;
+  124: 		} else {
+  125: 			appendToList(Q5AG, it);
+  126: 		}
+  127: 	}
+  128: 	return(Q4NB);
+  129: }
+  130: 
+→ 131: function void Q662(obj Q61K, int Q5MG) {
+  132: 	if (isInvisible(Q61K)) {
+  133: 		setInvisible(Q61K, 0x00);
+  134: 	}
+  135: 	if (Q5MG) {
+  136: 		if (hasScript(Q61K, "hidesk")) {
+  137: 			detachScript(Q61K, "hidesk");
+  138: 		}
+  139: 	}
+
+[globals.m line 144]
+  136: 		if (hasScript(Q61K, "hidesk")) {
+  137: 			detachScript(Q61K, "hidesk");
+  138: 		}
+  139: 	}
+  140: 	return();
+  141: }
+  142: 
+  143: function void Q661(obj Q61K) {
+→ 144: 	Q662(Q61K, 0x01);
+  145: 	return();
+  146: }
+  147: 
+  148: function void hide(obj Q61K) {
+  149: 	if (!isInvisible(Q61K)) {
+  150: 		setInvisible(Q61K, 0x01);
+  151: 	}
+  152: 	return();
+
+[globals.m line 300]
+  292: 				}
+  293: 			}
+  294: 		}
+  295: 	}
+  296: 	return(count);
+  297: }
+  298: 
+  299: function void Q48E(obj Q61K) {
+→ 300: 	Q662(Q61K, 0x00);
+  301: 	list Q5DT;
+  302: 	message(Q61K, "uninvis", Q5DT);
+  303: 	return();
+  304: }
+  305: 
+  306: function void Q5RE(obj it, string desc) {
+  307: 	setObjVar(it, "lookAtText", desc);
+  308: 	return();
+
+[hidesk.m line 21]
+   13: 
+   14: trigger callback(0x54) {
+   15: 	Q661(this);
+   16: 	return(0x00);
+   17: }
+   18: 
+   19: trigger callback(0x94) {
+   20: 	if (getLocation(this) != where) {
+→  21: 		Q662(this, 0x00);
+   22: 	} else {
+   23: 		callback(this, 0x01, 0x94);
+   24: 	}
+   25: 	return(0x01);
+   26: }
+   27: 
+   28: function int Q4V8(list them, obj it) {
+   29: 	int num = numInList(them);
+
+[hidesk.m line 81]
+   73: 		barkToHued(this, this, 0x22, "You can't seem to hide here.");
+   74: 	}
+   75: 	int test = testSkill(this, 0x15);
+   76: 	callback(this, 0x012C, 0x54);
+   77: 	return(0x00);
+   78: }
+   79: 
+   80: trigger message("uninvis") {
+→  81: 	Q662(this, 0x00);
+   82: 	return(0x01);
+   83: }
+   84: 
+
+
+--- CALL SITES: Q5RC (2 shown) ---
+[globals.m line 155]
+  147: 
+  148: function void hide(obj Q61K) {
+  149: 	if (!isInvisible(Q61K)) {
+  150: 		setInvisible(Q61K, 0x01);
+  151: 	}
+  152: 	return();
+  153: }
+  154: 
+→ 155: function void Q5RC(obj Q4P2, obj caster) {
+  156: 	setObjVar(Q4P2, "caster", caster);
+  157: 	return();
+  158: }
+  159: 
+  160: function obj Q4RM(obj Q4P2) {
+  161: 	obj Q68S = NULL();
+  162: 	if (hasObjVar(Q4P2, "caster")) {
+  163: 		Q68S = getObjVar(Q4P2, "caster");
+
+[spelskil.m line 2065]
+  2057: 	if (!canSeeLoc(user, place)) {
+  2058: 		return(0x00);
+  2059: 	}
+  2060: 	if (Q509(place, 0x03)) {
+  2061: 		return(0x00);
+  2062: 	}
+  2063: 	obj Q4EZ = Q4EQ(objtype, place);
+  2064: 	if (Q4EZ != NULL()) {
+→ 2065: 		Q5RC(Q4EZ, user);
+  2066: 		copyControllerInfo(Q4EZ, user);
+  2067: 		setObjVar(Q4EZ, "newType", Q67X);
+  2068: 		setObjVar(Q4EZ, "walltype", Q5EC);
+  2069: 		setObjVar(Q4EZ, "walldur", walldur);
+  2070: 		attachScript(Q4EZ, "crtwall");
+  2071: 		shortcallback(Q4EZ, Q4H9, 0x2E);
+  2072: 		if (!getCompileFlag(0x01)) {
+  2073: 			if (Q4UK) {
+
+
+--- CALL SITES: Q4RM (5 shown) ---
+[ef_trig.m line 6]
+    1: inherits spelskil;
+    2: 
+    3: member int Q4W8;
+    4: 
+    5: trigger message("hitsomething") {
+→   6: 	obj caster = Q4RM(this);
+    7: 	obj Q4U2 = args[0x00];
+    8: 	if (caster == Q4U2) {
+    9: 		Q4W8 = 0x01;
+   10: 	}
+   11: 	return(0x01);
+   12: }
+   13: 
+   14: function void Q41K(obj Q4P2, obj target, int Q4GH) {
+
+[ef_trig.m line 17]
+    9: 		Q4W8 = 0x01;
+   10: 	}
+   11: 	return(0x01);
+   12: }
+   13: 
+   14: function void Q41K(obj Q4P2, obj target, int Q4GH) {
+   15: 	if (Q41L(Q4P2, target)) {
+   16: 		sfx(getLocation(target), 0x0211, 0x00);
+→  17: 		obj caster = Q4RM(Q4P2);
+   18: 		if ((Q4W8) || (target == caster)) {
+   19: 			caster = NULL();
+   20: 		} else {
+   21: 			list Q5DT;
+   22: 			appendToList(Q5DT, caster);
+   23: 			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
+   24: 		}
+   25: 		Q556(target);
+
+[ff_trig.m line 6]
+    1: inherits spelskil;
+    2: 
+    3: member int Q4W8;
+    4: 
+    5: trigger message("hitsomething") {
+→   6: 	obj caster = Q4RM(this);
+    7: 	obj Q4U2 = args[0x00];
+    8: 	if (caster == Q4U2) {
+    9: 		Q4W8 = 0x01;
+   10: 	}
+   11: 	return(0x01);
+   12: }
+   13: 
+   14: trigger creation {
+
+[ff_trig.m line 22]
+   14: trigger creation {
+   15: 	shortCallback(this, 0x01, 0x2F);
+   16: 	return(0x01);
+   17: }
+   18: 
+   19: function void Q41M(obj Q4P2, obj target, int Q463) {
+   20: 	if (Q41L(Q4P2, target)) {
+   21: 		sfx(getLocation(target), 0x0208, 0x00);
+→  22: 		obj caster = Q4RM(Q4P2);
+   23: 		if ((Q4W8) || (target == caster)) {
+   24: 			caster = NULL();
+   25: 		} else {
+   26: 			list Q5DT;
+   27: 			appendToList(Q5DT, caster);
+   28: 			messageToRange(getLocation(this), 0x04, "hitsomething", Q5DT);
+   29: 		}
+   30: 		Q556(target);
+
+[globals.m line 160]
+  152: 	return();
+  153: }
+  154: 
+  155: function void Q5RC(obj Q4P2, obj caster) {
+  156: 	setObjVar(Q4P2, "caster", caster);
+  157: 	return();
+  158: }
+  159: 
+→ 160: function obj Q4RM(obj Q4P2) {
+  161: 	obj Q68S = NULL();
+  162: 	if (hasObjVar(Q4P2, "caster")) {
+  163: 		Q68S = getObjVar(Q4P2, "caster");
+  164: 	}
+  165: 	return(Q68S);
+  166: }
+  167: 
+  168: function int Q5ZJ(obj Q68S, int skill, int Q4IA, int Q46N) {
+
+
+--- CALL SITES: Q5ZJ (3 shown) ---
+[globals.m line 168]
+  160: function obj Q4RM(obj Q4P2) {
+  161: 	obj Q68S = NULL();
+  162: 	if (hasObjVar(Q4P2, "caster")) {
+  163: 		Q68S = getObjVar(Q4P2, "caster");
+  164: 	}
+  165: 	return(Q68S);
+  166: }
+  167: 
+→ 168: function int Q5ZJ(obj Q68S, int skill, int Q4IA, int Q46N) {
+  169: 	return(getSkillSuccessChance(Q68S, skill, Q4IA, Q46N) - random(0x00, 0x03E7));
+  170: }
+  171: 
+  172: function void Q4MN(obj Q68D, loc where) {
+  173: 	attachScript(Q68D, "teleobj");
+  174: 	list Q5Z0;
+  175: 	appendToList(Q5Z0, where);
+  176: 	message(Q68D, "teleobj", Q5Z0);
+
+[spelskil.m line 1186]
+  1178: 	}
+  1179: 	return(damage);
+  1180: }
+  1181: 
+  1182: function int Q4BI(obj user, obj usedon, int damage) {
+  1183: 	if (isDead(usedon)) {
+  1184: 		return(0x00);
+  1185: 	}
+→ 1186: 	if (Q5ZJ(usedon, 0x1A, Q42P(damage), 0x28) > 0x00) {
+  1187: 		systemMessage(usedon, "You feel yourself resisting magical energy!");
+  1188: 		return((damage + 0x01) / 0x02);
+  1189: 	}
+  1190: 	return(damage);
+  1191: }
+  1192: 
+  1193: function int Q4CM(obj user, obj usedon, int Q52T) {
+  1194: 	if (isDead(usedon)) {
+
+[spelskil.m line 1208]
+  1200: 	}
+  1201: 	return(0x00);
+  1202: }
+  1203: 
+  1204: function int Q4CN(obj user, obj usedon, int Q52T) {
+  1205: 	if (isDead(usedon)) {
+  1206: 		return(0x00);
+  1207: 	}
+→ 1208: 	if (Q5ZJ(usedon, 0x1A, Q42Q(Q52T), 0x28) > 0x00) {
+  1209: 		systemMessage(usedon, "You feel yourself resisting magical energy!");
+  1210: 		return(0x01);
+  1211: 	}
+  1212: 	return(0x00);
+  1213: }
+  1214: 
+  1215: function void Q5UK(obj user, obj usedon, int num, int Q5NO) {
+  1216: 	if (user == usedon) {
+

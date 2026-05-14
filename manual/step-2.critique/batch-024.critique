@@ -1,0 +1,48 @@
+[
+  {
+    "script": "polychec",
+    "commentary": "",
+    "renames": {
+      "polychec.Q5ME": { "verdict": "accept" },
+      "polychec.Q5ME:Q51J": { "verdict": "accept" },
+      "polychec.Q5ME:Q5FK": { "verdict": "accept" },
+      "polychec.Q5ME:Q5JI": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "polymrphbase",
+    "commentary": "",
+    "renames": {
+      "polymrphbase.Q4MV": { "verdict": "accept" },
+      "polymrphbase.Q4MU": { "verdict": "accept" },
+      "polymrphbase.Q4MU:Q5F4": { "verdict": "accept" },
+      "polymrphbase.Q4MU:Q5FH": { "verdict": "accept" },
+      "polymrphbase.Q4MU:Q51J": { "verdict": "accept" },
+      "polymrphbase.Q4MU:Q5DR": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "potion",
+    "commentary": "",
+    "renames": {
+      "potion.Q4H6": { "verdict": "suggest", "suggestion": "start_drink", "reason": "Verb_noun format; the function validates the free hand then plays sfx and animation, making 'start_drink' more idiomatic than the double-verb 'check_and_animate' form." }
+    }
+  },
+  {
+    "script": "prisoner",
+    "commentary": "",
+    "renames": {
+      "prisoner.Q4SG": { "verdict": "accept" },
+      "prisoner.Q4TB": { "verdict": "accept" },
+      "prisoner.Q4TD": { "verdict": "accept" },
+      "prisoner.Q4RI": { "verdict": "accept" },
+      "prisoner.Q4SG:Q5KU": { "verdict": "accept" },
+      "prisoner.Q4SG:Q636": { "verdict": "accept" },
+      "prisoner.Q4TB:Q5KU": { "verdict": "accept" },
+      "prisoner.Q4TB:Q636": { "verdict": "accept" },
+      "prisoner.Q4TD:Q5KU": { "verdict": "accept" },
+      "prisoner.Q4TD:Q636": { "verdict": "accept" },
+      "prisoner.Q4RI:Q5NW": { "verdict": "accept" }
+    }
+  }
+]

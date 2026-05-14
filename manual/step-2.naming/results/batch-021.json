@@ -1,0 +1,23 @@
+{
+  "help.Q4NY": "show_problem_prompt",
+  "help.Q4NY:Q4XN": "player",
+  "help.Q4VR": "show_request_submitted",
+  "help.Q4VR:Q4XN": "player",
+  "help.Q4NS": "end_help_session",
+  "help.Q4NS:Q4XN": "player",
+  "help.Q4NS:Q44T": "aborted",
+  "help.Q4EH": "increment_call_count",
+  "help.Q4EH:Q4XN": "player",
+  "help.Q4EH:Q5L3": "priority",
+  "help.Q5M2": "schedule_timeout",
+  "help.Q5M2:Q4XN": "player",
+  "help.Q4KX": "show_main_menu",
+  "help.Q4KX:Q4XN": "player",
+  "help.Q4KX:Q59P": "options",
+  "help.Q4KY": "show_tech_billing_menu",
+  "help.Q4KY:Q4XN": "player",
+  "help.Q4KY:Q59P": "options",
+  "help.Q4KZ": "show_general_help_menu",
+  "help.Q4KZ:Q4XN": "player",
+  "help.Q4KZ:Q59P": "options"
+}

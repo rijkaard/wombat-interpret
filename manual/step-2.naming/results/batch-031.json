@@ -1,0 +1,13 @@
+{
+  "multistuff.Q592": "get_placement_error_msg",
+  "multistuff.Q592:Q58D": "msg",
+  "multistuff.Q59B": "reset_decay",
+  "multistuff.Q59B:Q5ND": "prev_count",
+  "multistuff.Q58S": "is_decayed",
+  "multistuff.Q58S:Q4FW": "decay",
+  "multistuff.Q58R": "has_name",
+  "multistuff.Q58V": "set_name",
+  "multistuff.Q58U": "clear_name",
+  "multistuff.Q58P": "get_multi_type",
+  "multistuff.Q58T": "clear_guildstone"
+}

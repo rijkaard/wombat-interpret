@@ -1,0 +1,64 @@
+[
+  {
+    "script": "quest",
+    "commentary": "",
+    "renames": {
+      "quest.Q66F": { "verdict": "accept" },
+      "quest.Q5I7": { "verdict": "accept" },
+      "quest.Q4SI": { "verdict": "accept" },
+      "quest.Q66F:Q4A9": { "verdict": "accept" },
+      "quest.Q66F:Q60R": { "verdict": "accept" },
+      "quest.Q4SI:Q60T": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "quest_general_funcs",
+    "commentary": "",
+    "renames": {
+      "quest_general_funcs.Q4BN": { "verdict": "accept" },
+      "quest_general_funcs.Q4LW": { "verdict": "accept" },
+      "quest_general_funcs.Q4RO": { "verdict": "accept" },
+      "quest_general_funcs.Q4RP": { "verdict": "accept" },
+      "quest_general_funcs.Q57S": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP": { "verdict": "accept" },
+      "quest_general_funcs.Q4C7": { "verdict": "accept" },
+      "quest_general_funcs.Q59D": { "verdict": "accept" },
+      "quest_general_funcs.Q4LW:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4RO:Q5K7": { "verdict": "accept" },
+      "quest_general_funcs.Q4RO:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4RO:Q5DI": { "verdict": "accept" },
+      "quest_general_funcs.Q4RP:Q5N7": { "verdict": "accept" },
+      "quest_general_funcs.Q4RP:Q4D4": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q5B5": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q4QI": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q5N5": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q59W": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q4HL": { "verdict": "accept" },
+      "quest_general_funcs.Q4CP:Q4WD": { "verdict": "accept" },
+      "quest_general_funcs.Q4C7:Q58D": { "verdict": "accept" },
+      "quest_general_funcs.Q4C7:Q4WD": { "verdict": "accept" },
+      "quest_general_funcs.Q4C7:Q65M": { "verdict": "accept" },
+      "quest_general_funcs.Q59D:Q59W": { "verdict": "accept" },
+      "quest_general_funcs.Q59D:Q5LW": { "verdict": "accept" },
+      "quest_general_funcs.Q59D:Q5Y9": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "quest_murder_victim",
+    "commentary": "",
+    "renames": {
+      "quest_murder_victim.Q4F9": { "verdict": "accept" },
+      "quest_murder_victim.Q4F9:Q5LW": { "verdict": "accept" },
+      "quest_murder_victim.Q4F9:Q58D": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "range",
+    "commentary": "",
+    "renames": {
+      "range.Q5RH": { "verdict": "accept" },
+      "range.Q5RH:Q69E": { "verdict": "accept" }
+    }
+  }
+]

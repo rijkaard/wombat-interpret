@@ -1,0 +1,23 @@
+{
+  "shiptillerman.Q62X": "set_nav_point",
+  "shiptillerman.Q62X:Q5J7": "index",
+  "shiptillerman.Q62S": "get_nav_point",
+
+  "slimesplit.Q5VC": "split_slime",
+  "slimesplit.Q5VC:Q4XB": "half_hp",
+
+  "sparkler.Q52B": "launch_firework",
+  "sparkler.Q52B:Q5U8": "launch_loc",
+
+  "speechrelay.Q45F": "register_with_parent",
+  "speechrelay.Q45F:Q4E2": "parent",
+  "speechrelay.Q5MB": "unregister_from_parent",
+  "speechrelay.Q5MB:Q4E2": "parent",
+  "speechrelay.Q5MB:Q5DP": "args",
+
+  "spellai.Q4PA": "calc_percent",
+  "spellai.Q4PA:Q5HW": "percent",
+  "spellai.Q4OB": "calc_rank_floor",
+  "spellai.Q4OB:Q56J": "mana_rank",
+  "spellai.Q4OB:Q52D": "level_rank"
+}

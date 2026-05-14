@@ -1,0 +1,49 @@
+[
+  {
+    "script": "campfire",
+    "commentary": "",
+    "renames": {
+      "campfire.Q459": { "verdict": "accept" },
+      "campfire.Q5M9": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "carpentry",
+    "commentary": "Q5QQ name is inconsistent with Q5QS and Q5QR — all three should follow the same pattern.",
+    "renames": {
+      "carpentry.Q5QQ": { "verdict": "suggest", "suggestion": "select_chairs", "reason": "Matches the parallel naming of select_tables and select_misc; 'select_chair_type' is verbose and inconsistent." },
+      "carpentry.Q5QS": { "verdict": "accept" },
+      "carpentry.Q5QR": { "verdict": "accept" },
+      "carpentry.Q5QR:Q4AF": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "casting",
+    "commentary": "",
+    "renames": {
+      "casting.Q4AR": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cityguard",
+    "commentary": "Q5N7 in both functions is proposed as 'message', which shadows the engine API function message().",
+    "renames": {
+      "cityguard.Q4K7": { "verdict": "accept" },
+      "cityguard.Q4K6": { "verdict": "accept" },
+      "cityguard.Q4K7:Q5N7": { "verdict": "suggest", "suggestion": "msg", "reason": "'message' shadows the engine API function message(obj, str, list), causing reader confusion." },
+      "cityguard.Q4K7:Q5N8": { "verdict": "accept" },
+      "cityguard.Q4K7:Q5H4": { "verdict": "accept" },
+      "cityguard.Q4K7:Q602": { "verdict": "accept" },
+      "cityguard.Q4K7:Q4GZ": { "verdict": "accept" },
+      "cityguard.Q4K7:Q4H0": { "verdict": "accept" },
+      "cityguard.Q4K7:Q60O": { "verdict": "accept" },
+      "cityguard.Q4K7:Q60R": { "verdict": "accept" },
+      "cityguard.Q4K6:Q5N7": { "verdict": "suggest", "suggestion": "msg", "reason": "'message' shadows the engine API function message(obj, str, list), causing reader confusion." },
+      "cityguard.Q4K6:Q5N8": { "verdict": "accept" },
+      "cityguard.Q4K6:Q5H4": { "verdict": "accept" },
+      "cityguard.Q4K6:Q602": { "verdict": "accept" },
+      "cityguard.Q4K6:Q4GZ": { "verdict": "accept" },
+      "cityguard.Q4K6:Q4H0": { "verdict": "accept" }
+    }
+  }
+]

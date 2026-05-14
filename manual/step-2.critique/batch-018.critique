@@ -1,0 +1,60 @@
+[
+  {
+    "script": "jailcheck",
+    "commentary": "",
+    "renames": {
+      "jailcheck.Q4ZC": { "verdict": "accept" },
+      "jailcheck.Q65W": { "verdict": "accept" },
+      "jailcheck.Q4ZC:Q4XN": { "verdict": "accept" },
+      "jailcheck.Q4ZC:Q51A": { "verdict": "accept" },
+      "jailcheck.Q4ZC:Q5AH": { "verdict": "accept" },
+      "jailcheck.Q65W:Q4XN": { "verdict": "accept" },
+      "jailcheck.Q65W:Q4U3": { "verdict": "accept" },
+      "jailcheck.Q65W:Q527": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "key",
+    "commentary": "",
+    "renames": {
+      "key.Q4CC": { "verdict": "accept" },
+      "key.Q4CD": { "verdict": "accept" },
+      "key.Q4CC:Q45K": { "verdict": "accept" },
+      "key.Q4CC:Q5TP": { "verdict": "accept" },
+      "key.Q4CC:Q65V": { "verdict": "accept" },
+      "key.Q4CC:Q669": { "verdict": "accept" },
+      "key.Q4CC:Q6A0": { "verdict": "accept" },
+      "key.Q4CC:Q65U": { "verdict": "accept" },
+      "key.Q4CD:Q4WD": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "keyring",
+    "commentary": "",
+    "renames": {
+      "keyring.Q51S": { "verdict": "accept" },
+      "keyring.Q4ZG": { "verdict": "accept" },
+      "keyring.Q51U": { "verdict": "accept" },
+      "keyring.Q4BK": { "verdict": "accept" },
+      "keyring.Q51S:Q5NV": { "verdict": "accept" },
+      "keyring.Q51S:Q65M": { "verdict": "accept" },
+      "keyring.Q51S:Q4E4": { "verdict": "accept" },
+      "keyring.Q4ZG:Q4XN": { "verdict": "accept" },
+      "keyring.Q51U:Q5NV": { "verdict": "accept" },
+      "keyring.Q51U:Q51V": { "verdict": "accept" },
+      "keyring.Q51U:Q4EJ": { "verdict": "accept" },
+      "keyring.Q51U:Q51R": { "verdict": "accept" },
+      "keyring.Q4BK:Q4XN": { "verdict": "accept" },
+      "keyring.Q4BK:Q5OK": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "kindling",
+    "commentary": "",
+    "renames": {
+      "kindling.Q65E": { "verdict": "accept" },
+      "kindling.Q65E:Q62J": { "verdict": "accept" },
+      "kindling.Q65E:Q47F": { "verdict": "accept" }
+    }
+  }
+]

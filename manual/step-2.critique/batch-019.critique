@@ -1,0 +1,42 @@
+[
+  {
+    "script": "loadreag",
+    "commentary": "",
+    "renames": {
+      "loadreag.Q4KH": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LF": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LG": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LH": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LI": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LJ": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LK": { "verdict": "accept" },
+      "loadreag.Q4KH:Q5LL": { "verdict": "suggest", "suggestion": "spider_silk", "reason": "Spider's Silk is a compound proper noun in UO; 'silk' alone is ambiguous and inconsistent with the specificity of the other reagent names in this group." },
+      "loadreag.Q4KH:Q5LM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "loadspbk",
+    "commentary": "",
+    "renames": {
+      "loadspbk.Q4KI": { "verdict": "accept" },
+      "loadspbk.Q4KI:Q4HC": { "verdict": "accept" },
+      "loadspbk.Q4KI:Q4HD": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "lock_it",
+    "commentary": "",
+    "renames": {
+      "lock_it.Q53O": { "verdict": "accept" },
+      "lock_it.Q53O:Q4XN": { "verdict": "suggest", "suggestion": "it", "reason": "'target' implies external targeting semantics, but this param is just the item receiving the new lock level — 'it' is consistent with how the codebase names generic object params." },
+      "lock_it.Q53P:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "magepuzzle",
+    "commentary": "",
+    "renames": {
+      "magepuzzle.Q4KD:Q514": { "verdict": "accept" }
+    }
+  }
+]

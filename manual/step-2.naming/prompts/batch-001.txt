@@ -1,0 +1,1993 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+append(list, any)
+appendToList(list, any)
+int numInList(list)
+truncateList(list, int)
+removeItem(list, int)
+clearList(list)
+int isArrayInit(int)
+initArray(int, int, int, list)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+concat(str, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+targetObj(obj, obj)
+attachScript(obj, str)
+getcontents(list, obj)
+getContents(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int findGoodSpotNear(C, int, int, int)
+setType(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDistanceInTiles(loc, loc)
+int isMobile(obj)
+int isPlayer(obj)
+int isContainer(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+obj getTopmostContainer(obj)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int makeValueless(obj)
+loc getLocation(obj)
+addNotoriety(obj, int)
+int getNotorietyLevel(obj)
+changeKarma(obj, int)
+int getCurHP(obj)
+loseHP(obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int testSkill(obj, int)
+int getSkillLevelReal(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+obj getBackpack(obj)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+int isInMap(loc)
+getObjectsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+int isValid(obj)
+int isAtHome(obj)
+str getNameByType(int)
+int getX(loc)
+int getY(loc)
+setX(C, int)
+setY(C, int)
+debugMessage(str)
+getObjectsOfTypeIn(list, obj, int)
+int getResource(I, obj, str, int, int)
+int hasResource(obj, int)
+int canBeFreelyAggressedBy(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+int getMaxArmorClass(obj)
+int setMaxArmorClass(obj, int)
+int getAverageDamage(obj)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponSpeed(obj)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+transferResources(obj, obj, int, str)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj getChunkEgg(loc)
+int resourceTypeToId(str)
+destroyOne(obj)
+int canHold(obj, obj)
+
+=== SCRIPT: blackgate.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  blackgate.Q5GF  [function]
+
+--- FULL SOURCE: blackgate.m ---
+inherits globals;
+
+member int Q66A;
+
+member int Q5U4;
+
+member int Q63R;
+
+member int Q533;
+
+function void Q5GF(obj gate, int it) {
+	setType(gate, 0x01);
+	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x00, 0x00);
+	callback(gate, 0x01, 0x63);
+	callback(gate, 0x04, it);
+	return();
+}
+
+function void Q4DI(obj gate) {
+	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x01, 0x00);
+	setType(gate, 0x01);
+	Q66A = 0x00;
+	return();
+}
+
+trigger creation {
+	Q66A = 0x00;
+	Q5U4 = 0x00;
+	Q63R = 0x00;
+	Q533 = 0x03;
+	callback(this, 0x01, 0x60);
+	return(0x01);
+}
+
+trigger enterrange(0x09) {
+	if (isPlayer(target)) {
+		systemMessage(target, "A sense of great foreboding overtakes you.");
+	}
+	return(0x01);
+}
+
+trigger enterrange(0x00) {
+	if (Q66A) {
+		if (isMobile(target)) {
+			int Q65M = getObjType(target);
+			if (Q65M != 0x09) {
+				int Q4XB = getCurHP(target) + 0x01;
+				loseHP(target, Q4XB);
+			}
+		}
+	}
+	return(0x00);
+}
+
+trigger callback(0x61) {
+	loc there = getLocation(this);
+	int Q69L = random(0x00, 0x05) - 0x02;
+	int Q69V = random(0x00, 0x05) - 0x02;
+	setX(there, getX(there) + Q69L);
+	setY(there, getY(there) + Q69V);
+	int find = findGoodSpotNear(there, 0x04, 0x10, 0x01);
+	obj daemon = NULL();
+	if (find) {
+		daemon = createGlobalNPCAt(0x07C5, there, 0x00);
+	}
+	if (daemon != NULL()) {
+		Q63R++;
+		Q5U4++;
+	}
+	if (Q5U4 >= Q533) {
+		Q4DI(this);
+		int time = random(0x0A, 0x3C);
+		callback(this, time, 0x60);
+		Q5U4 = 0x00;
+	} else {
+		int Q5DO = random(0x01, 0x03);
+		callback(this, Q5DO, 0x61);
+	}
+	return(0x01);
+}
+
+trigger callback(0x60) {
+	Q5GF(this, 0x61);
+	return(0x01);
+}
+
+trigger callback(0x63) {
+	setType(this, 0x1FD3);
+	Q66A = 0x01;
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5GF (5 shown) ---
+[blackgate.m line 11]
+    3: member int Q66A;
+    4: 
+    5: member int Q5U4;
+    6: 
+    7: member int Q63R;
+    8: 
+    9: member int Q533;
+   10: 
+→  11: function void Q5GF(obj gate, int it) {
+   12: 	setType(gate, 0x01);
+   13: 	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x00, 0x00);
+   14: 	callback(gate, 0x01, 0x63);
+   15: 	callback(gate, 0x04, it);
+   16: 	return();
+   17: }
+   18: 
+   19: function void Q4DI(obj gate) {
+
+[blackgate.m line 83]
+   75: 	} else {
+   76: 		int Q5DO = random(0x01, 0x03);
+   77: 		callback(this, Q5DO, 0x61);
+   78: 	}
+   79: 	return(0x01);
+   80: }
+   81: 
+   82: trigger callback(0x60) {
+→  83: 	Q5GF(this, 0x61);
+   84: 	return(0x01);
+   85: }
+   86: 
+   87: trigger callback(0x63) {
+   88: 	setType(this, 0x1FD3);
+   89: 	Q66A = 0x01;
+   90: 	return(0x01);
+   91: }
+
+[magepuzzle.m line 27]
+   19: member obj Q4WF;
+   20: 
+   21: member obj Q4WG;
+   22: 
+   23: member obj Q4WH;
+   24: 
+   25: forward int Q4KD();
+   26: 
+→  27: forward void Q5GF();
+   28: 
+   29: forward void Q4EP();
+   30: 
+   31: trigger speech("Relvinian") {
+   32: 	list Q5HT;
+   33: 	setObjVar(speaker, "spokeName", 0x01);
+   34: 	getMobsAt(Q5HT, getLocation(this));
+   35: 	for (int i = 0x00; i < numInList(Q5HT); i++) {
+
+[magepuzzle.m line 87]
+   79: 	if (isValid(speaker)) {
+   80: 		removeObjVar(speaker, "spokeName");
+   81: 	}
+   82: 	return(0x00);
+   83: }
+   84: 
+   85: trigger callback(0x2F) {
+   86: 	if (Q4KD() == 0x01) {
+→  87: 		Q5GF();
+   88: 	} else {
+   89: 		Q4EP();
+   90: 	}
+   91: 	return(0x00);
+   92: }
+   93: 
+   94: function int Q4KD() {
+   95: 	list Q514;
+
+[magepuzzle.m line 150]
+  142: 		Q4WG = createGlobalObjectAt(0x1ECD, Q5HJ);
+  143: 		deleteObject(water);
+  144: 		Q4WH = createGlobalObjectAt(0x1ECD, Q5HK);
+  145: 		return(0x01);
+  146: 	}
+  147: 	return(0x00);
+  148: }
+  149: 
+→ 150: function void Q5GF() {
+  151: 	list portcullis;
+  152: 	Q5JJ = 0x33, 0x46, 0x00;
+  153: 	Q5JK = 0x33, 0x45, 0x00;
+  154: 	getObjectsAt(portcullis, Q5JJ);
+  155: 	for (int i = 0x00; i < numInList(portcullis); i++) {
+  156: 		int Q61T = getObjType(portcullis[i]);
+  157: 		if (Q61T == 0x06F6) {
+  158: 			deleteObject(portcullis[i]);
+
+
+=== SCRIPT: blacksmith.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  blacksmith.Q4S8  [function]
+  blacksmith.Q4S8:Q57Q  [local/param]
+  blacksmith.Q4S8:Q572  [local/param]
+  blacksmith.Q4A1  [function]
+  blacksmith.Q4A1:Q5NY  [local/param]
+  blacksmith.Q4A1:Q55Z  [local/param]
+  blacksmith.Q5QT  [function]
+  blacksmith.Q5QT:Q636  [local/param]
+  blacksmith.Q5QT:Q5QU  [local/param]
+  blacksmith.Q5QT:Q5NY  [local/param]
+  blacksmith.Q4Y7  [function]
+  blacksmith.Q4Y7:Q5NY  [local/param]
+  blacksmith.Q4Y7:Q4HG  [local/param]
+  blacksmith.Q4Y7:Q65O  [local/param]
+  blacksmith.Q4Y7:Q4GW  [local/param]
+  blacksmith.Q4Y7:Q61Z  [local/param]
+  blacksmith.Q4Y7:Q571  [local/param]
+  blacksmith.Q4ZM  [function]
+  blacksmith.Q4ZM:Q46D  [local/param]
+  blacksmith.Q4ZM:Q4QG  [local/param]
+  blacksmith.Q4ZM:Q5FD  [local/param]
+  blacksmith.Q4ZM:Q5E6  [local/param]
+  blacksmith.Q4ZM:Q620  [local/param]
+  blacksmith.Q4ZM:Q47R  [local/param]
+
+--- FULL SOURCE: blacksmith.m ---
+inherits itemmanip;
+
+forward void Q555();
+
+forward void cleanup();
+
+forward void Q4ER();
+
+member obj Q62D;
+
+member list Q5NZ;
+
+function void Q4S8(list metal, obj Q57Q) {
+	clearList(metal);
+	for (int Q572 = 0x1BEF; Q572 <= 0x1BF4; Q572++) {
+		getObjectsOfTypeIn(metal, Q57Q, Q572);
+	}
+	return();
+}
+
+function int Q4TF(obj Q57Q) {
+	int Q63U = 0x00;
+	list metal;
+	clearList(metal);
+	Q4S8(metal, Q57Q);
+	for (int num = numInList(metal); num > 0x00; num--) {
+		int Q56Z;
+		int Q4Q1 = getResource(Q56Z, metal[0x00], "metal", 0x03, 0x02);
+		Q63U = Q63U + Q56Z;
+		removeItem(metal, 0x00);
+	}
+	return(Q63U);
+}
+
+function void Q64G(obj Q4F0, obj Q62D, int Q571) {
+	int Q63U;
+	list metal;
+	clearList(metal);
+	Q4S8(metal, Q62D);
+	for (int num = numInList(metal); num > 0x00; num--) {
+		int Q56Z;
+		obj Q5UD = metal[0x00];
+		int Q4Q1 = getResource(Q56Z, Q5UD, "metal", 0x03, 0x02);
+		if (Q571 >= Q56Z) {
+			transferResources(Q4F0, Q5UD, Q56Z, "metal");
+			deleteObject(Q5UD);
+			removeItem(metal, 0x00);
+			Q571 = Q571 - Q56Z;
+		} else {
+			transferResources(Q4F0, Q5UD, Q571, "metal");
+			Q4Q1 = getResource(Q56Z, Q5UD, "metal", 0x03, 0x02);
+			if (Q56Z < 0x01) {
+				deleteObject(Q5UD);
+			}
+			break;
+		}
+	}
+	clearList(metal);
+	return();
+}
+
+function int Q4A1(int Q5NY, int metal, int Q55Z) {
+	if (getArrayIntElem(0x00, 0x04, Q5NY) > metal) {
+		return(0x00);
+	}
+	if (getArrayIntElem(0x00, 0x05, Q5NY) > Q55Z) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q5QT(obj user, string Q636) {
+	list Q5QU;
+	clearList(Q5QU);
+	for (int i = 0x00; i < numInList(Q5NZ); i++) {
+		int Q5NY = Q5NZ[i];
+		append(Q5QU, getArrayIntElem(0x00, 0x00, Q5NY));
+		append(Q5QU, getArrayIntElem(0x00, 0x01, Q5NY));
+		append(Q5QU, getArrayStrElem(0x00, 0x02, Q5NY));
+	}
+	selectTypeAndHue(user, this, 0x00, Q636, Q5QU);
+	return();
+}
+
+function int Q4DY(int metal, int Q55Z, int Q5VT, int Q5VN) {
+	int Q5NY = Q5VT;
+	while (Q5NY < 0x3D) {
+		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+		if (Q4HG > Q5VN) {
+			int Q4NT = numInList(Q5NZ);
+			int Q4NV = Q4DY(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
+			int Q5C8 = numInList(Q5NZ) - Q4NT;
+			if (Q5C8 > 0x01) {
+				truncateList(Q5NZ, Q4NT);
+				append(Q5NZ, Q5NY);
+			}
+			Q5NY = Q4NV;
+		} else {
+			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+				break;
+			}
+			if (Q4A1(Q5NY, metal, Q55Z)) {
+				append(Q5NZ, Q5NY);
+			}
+			Q5NY++;
+		}
+	}
+	return(Q5NY);
+}
+
+function int Q4Y7(int Q5NY, int Q4HG, list Q65O) {
+	int Q4GW = hasObjVar(this, "debugSkillInfo");
+	while (numInList(Q65O)) {
+		setArrayIntElem(0x00, 0x00, Q5NY, Q65O[0x00]);
+		setArrayIntElem(0x00, 0x03, Q5NY, Q4HG);
+		obj Q61Z = createNoResObjectAt(Q65O[0x00], getLocation(this));
+		int Q571 = 0x00;
+		int Q4Q1 = getResource(Q571, Q61Z, "metal", 0x03, 0x00);
+		setArrayIntElem(0x00, 0x04, Q5NY, Q571);
+		int val;
+		if (isReallyWeapon(Q61Z)) {
+			val = Q571 + (getWeaponSpeed(Q61Z) * getAverageDamage(Q61Z) / 0x0C);
+		} else {
+			val = Q571 + (getMaxArmorClass(Q61Z) * 0x02);
+		}
+		setArrayIntElem(0x00, 0x05, Q5NY, val);
+		string description = getNameByType(Q65O[0x00]);
+		toUpper(description, 0x00, 0x01);
+		if (Q4GW) {
+			description = description + ". $" + val + ", " + Q571 + " metal";
+		} else {
+			description = "Build " + description + ", " + Q571 + " metal.";
+		}
+		setArrayStrElem(0x00, 0x02, Q5NY, description);
+		deleteObject(Q61Z);
+		removeItem(Q65O, 0x00);
+		Q5NY++;
+	}
+	return(Q5NY);
+}
+
+function void Q4Y8() {
+	if (hasObjVar(this, "debugSkillInfo")) {
+		deleteArray(0x00);
+	}
+	if (isArrayInit(0x00)) {
+		return();
+	}
+	list Q4Y9 = 0x00, 0x01, "COL_NAME", 0x03, 0x04, 0x05;
+	initArray(0x00, 0x06, 0x3D, Q4Y9);
+	int Q5NY = 0x00;
+	Q4Y9 = 0x0FAF, 0x00, "Repair an Item", 0x00;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x13ED, 0x36, "Build Armor", 0x01;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x13EC, 0x36, "Build Ring Armor", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x13BF, 0x36, "Build Chain Armor", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x13BB, 0x13BE, 0x13BF;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x1415, 0x36, "Build Plate Armor", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x1408, 0x36, "Build Helmets", 0x03;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+	Q5NY = Q4Y7(Q5NY, 0x03, Q4Y9);
+	Q4Y9 = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x1B74, 0x36, "Build Shields", 0x01;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
+	Q5NY = Q4Y7(Q5NY, 0x01, Q4Y9);
+	Q4Y9 = 0x0F45, 0x36, "Build Weapons", 0x01;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x0F61, 0x36, "Build Blades", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x0F51, 0x1441, 0x13FF, 0x1401, 0x13B6, 0x0F5E, 0x0F61, 0x13B9;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x13FB, 0x36, "Build Axes", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x0F47, 0x0F49, 0x0F45, 0x1443, 0x0F4B, 0x13FB, 0x13B0;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x0F4D, 0x36, "Build Pole Arms", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x1403, 0x0F62, 0x1405, 0x0F4D, 0x143F;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	Q4Y9 = 0x1407, 0x36, "Build Bludgeoning Weapons", 0x02;
+	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+	Q5NY++;
+	Q4Y9 = 0x0F5C, 0x143B, 0x1407, 0x1439, 0x143D;
+	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+	debugMessage("BlackSmithing Loaded:  Allocated Rows= " + 0x3D + " Computed Rows:" + Q5NY);
+	int Q576 = 0x000F4240;
+	int Q55T = 0x00;
+	int i;
+	int val;
+	int Q577;
+	int Q567;
+	for (i = 0x01; i < Q5NY; i++) {
+		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
+			val = getArrayIntElem(0x00, 0x05, i);
+			if (Q55T < val) {
+				Q55T = val;
+				Q567 = getArrayIntElem(0x00, 0x00, i);
+			}
+			if (Q576 > val) {
+				Q576 = val;
+				Q577 = getArrayIntElem(0x00, 0x00, i);
+			}
+		}
+	}
+	debugMessage("Min Value=" + Q576 + " (" + Q577 + ") Max Value=" + Q55T + " (" + Q567 + ")");
+	int range = Q55T - Q576;
+	for (i = 0x01; i < Q5NY; i++) {
+		if (getArrayIntElem(0x00, 0x01, i) != 0x36) {
+			val = getArrayIntElem(0x00, 0x05, i);
+			int Q4IA = (val - Q576) * 0x03E8 / range;
+			setArrayIntElem(0x00, 0x05, i, Q4IA);
+		}
+	}
+	return();
+}
+
+trigger creation {
+	Q4Y8();
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q4Y8();
+	return(0x01);
+}
+
+function int Q4ZM(obj user) {
+	int Q46D = 0x00;
+	int Q4QG = 0x00;
+	list Q5FD;
+	clearList(Q5FD);
+	getObjectsInRange(Q5FD, getLocation(user), 0x03);
+	int Q5E6 = numInList(Q5FD);
+	for (int i = 0x00; i < Q5E6; i++) {
+		int Q620 = getObjType(Q5FD[i]);
+		switch(Q620) {
+		case 0x0FAF
+		case 0x0FB0
+			Q46D = 0x01;
+			break;
+		case 0x0FB1
+			Q4QG = 0x01;
+			break;
+		}
+		if (Q620 >= 0x197A) {
+			if (Q620 <= 0x19A9) {
+				Q4QG = 0x01;
+			}
+		}
+	}
+	if (!Q46D) {
+		string Q47R = "You are not near an anvil";
+		if (!Q4QG) {
+			Q47R = Q47R + " or a forge.";
+		} else {
+			Q47R = Q47R + ".";
+		}
+		systemMessage(user, Q47R);
+	} else {
+		if (!Q4QG) {
+			systemMessage(user, "You are not near a forge.");
+		}
+	}
+	return(Q46D && Q4QG);
+}
+
+trigger targetobj {
+	cleanup();
+	if (Q4BL(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	if (!Q4ZM(user)) {
+		return(0x00);
+	}
+	if (isWeapon(usedon) && hasResource(usedon, resourceTypeToId("metal"))) {
+		if (isInContainer(usedon)) {
+			obj container = getTopmostContainer(usedon);
+			if (isMobile(container)) {
+				if (container != user) {
+					systemMessage(user, "You can't work on that item.");
+					return(0x00);
+				}
+			}
+		}
+		int Q4G6 = getWeaponCurHP(usedon);
+		int Q56H = getWeaponMaxHP(usedon);
+		if ((Q56H == 0x00) || (Q4G6 >= Q56H)) {
+			systemMessage(user, "That is already in full repair.");
+			return(0x00);
+		}
+		int Q5MK = (Q56H - Q4G6) * 0x04E2 / Q56H - 0xFA;
+		int Q4Q1;
+		int success = testAndLearnSkill(user, 0x07, Q5MK, 0x32);
+		Q56H--;
+		Q4G6--;
+		if (Q4G6 < 0x01) {
+			systemMessage(user, "You destroyed the item.");
+			deleteObject(usedon);
+		} else {
+			if (success > 0x00) {
+				Q4G6 = Q56H;
+				systemMessage(user, "You repair the item.");
+			}
+			Q4Q1 = setWeaponMaxHP(usedon, Q56H);
+			Q4Q1 = setWeaponCurHP(usedon, Q4G6);
+		}
+		if (Q46J(user, this)) {
+			deleteObject(this);
+		}
+		return(0x00);
+	}
+	systemMessage(user, "You can't repair that.");
+	return(0x00);
+}
+
+trigger use {
+	if (Q4BL(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	if (hasObjVar(this, "inUse")) {
+		systemMessage(user, "That is being used by someone else.");
+		return(0x00);
+	} else {
+		setObjVar(this, "inUse", 0x00);
+		callBack(this, 0x3C, 0x1B);
+	}
+	Q62D = user;
+	systemMessage(user, "What would you like to do?");
+	loc Q66U = getLocation(user);
+	int Q4Q1;
+	list Q5FD;
+	int Q5E6;
+	int Q620;
+	int i;
+	if (Q4ZM(user)) {
+		int Q5TE = getSkillLevelReal(user, 0x07);
+		int Q56Z = Q4TF(user);
+		clearList(Q5NZ);
+		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
+		Q5QT(user, "What would you like to do?");
+	} else {
+		cleanup();
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x00) {
+	if (Q4BL(user, "The blacksmith skill", 0x00)) {
+		return(0x00);
+	}
+	removeCallback(this, 0x4A);
+	if (listindex == 0x00) {
+		cleanup();
+		return(0x00);
+	}
+	listindex--;
+	if (listindex >= numInList(Q5NZ)) {
+		cleanup();
+		return(0x00);
+	}
+	int Q5NY = Q5NZ[listindex];
+	if (Q5NY == 0x00) {
+		systemMessage(user, "Select item to repair.");
+		targetObj(user, this);
+		return(0x00);
+	}
+	clearList(Q5NZ);
+	if (getArrayIntElem(0x00, 0x01, Q5NY) != 0x36) {
+		append(Q5NZ, Q5NY);
+		shortCallback(this, 0x01, 0x4A);
+		return(0x00);
+	}
+	int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+	int Q56Z = Q4TF(user);
+	int Q5TE = getSkillLevelReal(user, 0x07);
+	int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
+	Q5QT(user, getArrayStrElem(0x00, 0x02, Q5NY));
+	return(0x00);
+}
+
+trigger callback(0x1B) {
+	cleanup();
+	return(0x00);
+}
+
+trigger callback(0x4A) {
+	int Q4Q1;
+	sfx(getLocation(this), 0x2A, 0x00);
+	int Q5L6 = random(0x00, 0x05);
+	if (Q5L6) {
+		shortCallback(this, Q5L6, 0x4A);
+	} else {
+		Q4ER();
+		if (hasObjVar(this, "inUse")) {
+			removeObjVar(this, "inUse");
+		}
+	}
+	return(0x00);
+}
+
+function void Q4ER() {
+	int Q4Q1;
+	int Q56Z = Q4TF(Q62D);
+	int Q5NY = Q5NZ[0x00];
+	int Q573 = getArrayIntElem(0x00, 0x04, Q5NY);
+	if (Q573 > Q56Z) {
+		systemMessage(Q62D, "The amount of metal changed since you started smithing the ingots.");
+		cleanup();
+		return();
+	}
+	int newType = getArrayIntElem(0x00, 0x00, Q5NY);
+	int success = testAndLearnSkill(Q62D, 0x07, getArrayIntElem(0x00, 0x05, Q5NY), 0x32);
+	obj Q4F0;
+	if (success <= 0x00) {
+		int Q570 = Q573 * (0x00 - success) / 0x03E8 + 0x01;
+		Q56Z = Q56Z - Q570;
+		Q4F0 = createNoResObjectIn(newType, Q62D);
+		Q64G(Q4F0, Q62D, Q570);
+		deleteObject(Q4F0);
+		systemMessage(Q62D, "You lost some metal.");
+		cleanup();
+		return();
+	}
+	Q4F0 = createNoResObjectAt(newType, getLocation(Q62D));
+	Q64G(Q4F0, Q62D, Q573);
+	obj Q47G = getBackpack(Q62D);
+	if (canHold(Q47G, Q4F0)) {
+		int Q4Q4 = putObjContainer(Q4F0, Q47G);
+		systemMessage(Q62D, "You create the item and put it in your backpack.");
+	} else {
+		systemMessage(Q62D, "You create the item and put it at your feet.");
+	}
+	int Q59A = 0x64;
+	if (success >= 0x0258) {
+		systemMessage(Q62D, "Due to your exceptional skill, it's quality is higher than average.");
+		Q59A = 0x78;
+	} else {
+		if (success < 0x012C) {
+			systemMessage(Q62D, "You were barely able to make this item.  It's quality is below average.");
+			Q59A = 0x50;
+		}
+	}
+	if (Q59A != 0x64) {
+		Q4Q1 = setWeaponMaxHP(Q4F0, getWeaponMaxHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setWeaponCurHP(Q4F0, getWeaponCurHP(Q4F0) * Q59A / 0x64);
+		Q4Q1 = setMaxArmorClass(Q4F0, getMaxArmorClass(Q4F0) * Q59A / 0x64);
+		int Q47C = getAverageDamage(Q4F0);
+		if (Q47C > 0x00) {
+			int Q48Q = Q47C * (Q59A - 0x64) / 0x64;
+			Q581(this, 0x00, 0x00, Q48Q, 0x00);
+		}
+	}
+	cleanup();
+	if (Q46J(Q62D, this)) {
+		deleteObject(this);
+	}
+	return();
+}
+
+function void cleanup() {
+	clearList(Q5NZ);
+	Q62D = NULL();
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4S8 (3 shown) ---
+[blacksmith.m line 13]
+    5: forward void cleanup();
+    6: 
+    7: forward void Q4ER();
+    8: 
+    9: member obj Q62D;
+   10: 
+   11: member list Q5NZ;
+   12: 
+→  13: function void Q4S8(list metal, obj Q57Q) {
+   14: 	clearList(metal);
+   15: 	for (int Q572 = 0x1BEF; Q572 <= 0x1BF4; Q572++) {
+   16: 		getObjectsOfTypeIn(metal, Q57Q, Q572);
+   17: 	}
+   18: 	return();
+   19: }
+   20: 
+   21: function int Q4TF(obj Q57Q) {
+
+[blacksmith.m line 25]
+   17: 	}
+   18: 	return();
+   19: }
+   20: 
+   21: function int Q4TF(obj Q57Q) {
+   22: 	int Q63U = 0x00;
+   23: 	list metal;
+   24: 	clearList(metal);
+→  25: 	Q4S8(metal, Q57Q);
+   26: 	for (int num = numInList(metal); num > 0x00; num--) {
+   27: 		int Q56Z;
+   28: 		int Q4Q1 = getResource(Q56Z, metal[0x00], "metal", 0x03, 0x02);
+   29: 		Q63U = Q63U + Q56Z;
+   30: 		removeItem(metal, 0x00);
+   31: 	}
+   32: 	return(Q63U);
+   33: }
+
+[blacksmith.m line 39]
+   31: 	}
+   32: 	return(Q63U);
+   33: }
+   34: 
+   35: function void Q64G(obj Q4F0, obj Q62D, int Q571) {
+   36: 	int Q63U;
+   37: 	list metal;
+   38: 	clearList(metal);
+→  39: 	Q4S8(metal, Q62D);
+   40: 	for (int num = numInList(metal); num > 0x00; num--) {
+   41: 		int Q56Z;
+   42: 		obj Q5UD = metal[0x00];
+   43: 		int Q4Q1 = getResource(Q56Z, Q5UD, "metal", 0x03, 0x02);
+   44: 		if (Q571 >= Q56Z) {
+   45: 			transferResources(Q4F0, Q5UD, Q56Z, "metal");
+   46: 			deleteObject(Q5UD);
+   47: 			removeItem(metal, 0x00);
+
+
+--- CALL SITES: Q4A1 (2 shown) ---
+[blacksmith.m line 62]
+   54: 			}
+   55: 			break;
+   56: 		}
+   57: 	}
+   58: 	clearList(metal);
+   59: 	return();
+   60: }
+   61: 
+→  62: function int Q4A1(int Q5NY, int metal, int Q55Z) {
+   63: 	if (getArrayIntElem(0x00, 0x04, Q5NY) > metal) {
+   64: 		return(0x00);
+   65: 	}
+   66: 	if (getArrayIntElem(0x00, 0x05, Q5NY) > Q55Z) {
+   67: 		return(0x00);
+   68: 	}
+   69: 	return(0x01);
+   70: }
+
+[blacksmith.m line 102]
+   94: 				truncateList(Q5NZ, Q4NT);
+   95: 				append(Q5NZ, Q5NY);
+   96: 			}
+   97: 			Q5NY = Q4NV;
+   98: 		} else {
+   99: 			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+  100: 				break;
+  101: 			}
+→ 102: 			if (Q4A1(Q5NY, metal, Q55Z)) {
+  103: 				append(Q5NZ, Q5NY);
+  104: 			}
+  105: 			Q5NY++;
+  106: 		}
+  107: 	}
+  108: 	return(Q5NY);
+  109: }
+  110: 
+
+
+--- CALL SITES: Q5QT (3 shown) ---
+[blacksmith.m line 72]
+   64: 		return(0x00);
+   65: 	}
+   66: 	if (getArrayIntElem(0x00, 0x05, Q5NY) > Q55Z) {
+   67: 		return(0x00);
+   68: 	}
+   69: 	return(0x01);
+   70: }
+   71: 
+→  72: function void Q5QT(obj user, string Q636) {
+   73: 	list Q5QU;
+   74: 	clearList(Q5QU);
+   75: 	for (int i = 0x00; i < numInList(Q5NZ); i++) {
+   76: 		int Q5NY = Q5NZ[i];
+   77: 		append(Q5QU, getArrayIntElem(0x00, 0x00, Q5NY));
+   78: 		append(Q5QU, getArrayIntElem(0x00, 0x01, Q5NY));
+   79: 		append(Q5QU, getArrayStrElem(0x00, 0x02, Q5NY));
+   80: 	}
+
+[blacksmith.m line 361]
+  353: 	int Q5E6;
+  354: 	int Q620;
+  355: 	int i;
+  356: 	if (Q4ZM(user)) {
+  357: 		int Q5TE = getSkillLevelReal(user, 0x07);
+  358: 		int Q56Z = Q4TF(user);
+  359: 		clearList(Q5NZ);
+  360: 		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
+→ 361: 		Q5QT(user, "What would you like to do?");
+  362: 	} else {
+  363: 		cleanup();
+  364: 	}
+  365: 	return(0x00);
+  366: }
+  367: 
+  368: trigger typeselected(0x00) {
+  369: 	if (Q4BL(user, "The blacksmith skill", 0x00)) {
+
+[blacksmith.m line 398]
+  390: 		append(Q5NZ, Q5NY);
+  391: 		shortCallback(this, 0x01, 0x4A);
+  392: 		return(0x00);
+  393: 	}
+  394: 	int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+  395: 	int Q56Z = Q4TF(user);
+  396: 	int Q5TE = getSkillLevelReal(user, 0x07);
+  397: 	int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
+→ 398: 	Q5QT(user, getArrayStrElem(0x00, 0x02, Q5NY));
+  399: 	return(0x00);
+  400: }
+  401: 
+  402: trigger callback(0x1B) {
+  403: 	cleanup();
+  404: 	return(0x00);
+  405: }
+  406: 
+
+
+--- CALL SITES: Q4Y7 (5 shown) ---
+[blacksmith.m line 111]
+  103: 				append(Q5NZ, Q5NY);
+  104: 			}
+  105: 			Q5NY++;
+  106: 		}
+  107: 	}
+  108: 	return(Q5NY);
+  109: }
+  110: 
+→ 111: function int Q4Y7(int Q5NY, int Q4HG, list Q65O) {
+  112: 	int Q4GW = hasObjVar(this, "debugSkillInfo");
+  113: 	while (numInList(Q65O)) {
+  114: 		setArrayIntElem(0x00, 0x00, Q5NY, Q65O[0x00]);
+  115: 		setArrayIntElem(0x00, 0x03, Q5NY, Q4HG);
+  116: 		obj Q61Z = createNoResObjectAt(Q65O[0x00], getLocation(this));
+  117: 		int Q571 = 0x00;
+  118: 		int Q4Q1 = getResource(Q571, Q61Z, "metal", 0x03, 0x00);
+  119: 		setArrayIntElem(0x00, 0x04, Q5NY, Q571);
+
+[blacksmith.m line 162]
+  154: 	Q5NY++;
+  155: 	Q4Y9 = 0x13ED, 0x36, "Build Armor", 0x01;
+  156: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  157: 	Q5NY++;
+  158: 	Q4Y9 = 0x13EC, 0x36, "Build Ring Armor", 0x02;
+  159: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  160: 	Q5NY++;
+  161: 	Q4Y9 = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
+→ 162: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  163: 	Q4Y9 = 0x13BF, 0x36, "Build Chain Armor", 0x02;
+  164: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  165: 	Q5NY++;
+  166: 	Q4Y9 = 0x13BB, 0x13BE, 0x13BF;
+  167: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  168: 	Q4Y9 = 0x1415, 0x36, "Build Plate Armor", 0x02;
+  169: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  170: 	Q5NY++;
+
+[blacksmith.m line 167]
+  159: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  160: 	Q5NY++;
+  161: 	Q4Y9 = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
+  162: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  163: 	Q4Y9 = 0x13BF, 0x36, "Build Chain Armor", 0x02;
+  164: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  165: 	Q5NY++;
+  166: 	Q4Y9 = 0x13BB, 0x13BE, 0x13BF;
+→ 167: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  168: 	Q4Y9 = 0x1415, 0x36, "Build Plate Armor", 0x02;
+  169: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  170: 	Q5NY++;
+  171: 	Q4Y9 = 0x1408, 0x36, "Build Helmets", 0x03;
+  172: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  173: 	Q5NY++;
+  174: 	Q4Y9 = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+  175: 	Q5NY = Q4Y7(Q5NY, 0x03, Q4Y9);
+
+[blacksmith.m line 175]
+  167: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  168: 	Q4Y9 = 0x1415, 0x36, "Build Plate Armor", 0x02;
+  169: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  170: 	Q5NY++;
+  171: 	Q4Y9 = 0x1408, 0x36, "Build Helmets", 0x03;
+  172: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  173: 	Q5NY++;
+  174: 	Q4Y9 = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+→ 175: 	Q5NY = Q4Y7(Q5NY, 0x03, Q4Y9);
+  176: 	Q4Y9 = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
+  177: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  178: 	Q4Y9 = 0x1B74, 0x36, "Build Shields", 0x01;
+  179: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  180: 	Q5NY++;
+  181: 	Q4Y9 = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
+  182: 	Q5NY = Q4Y7(Q5NY, 0x01, Q4Y9);
+  183: 	Q4Y9 = 0x0F45, 0x36, "Build Weapons", 0x01;
+
+[blacksmith.m line 177]
+  169: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  170: 	Q5NY++;
+  171: 	Q4Y9 = 0x1408, 0x36, "Build Helmets", 0x03;
+  172: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  173: 	Q5NY++;
+  174: 	Q4Y9 = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
+  175: 	Q5NY = Q4Y7(Q5NY, 0x03, Q4Y9);
+  176: 	Q4Y9 = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
+→ 177: 	Q5NY = Q4Y7(Q5NY, 0x02, Q4Y9);
+  178: 	Q4Y9 = 0x1B74, 0x36, "Build Shields", 0x01;
+  179: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  180: 	Q5NY++;
+  181: 	Q4Y9 = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
+  182: 	Q5NY = Q4Y7(Q5NY, 0x01, Q4Y9);
+  183: 	Q4Y9 = 0x0F45, 0x36, "Build Weapons", 0x01;
+  184: 	setArrayElems(0x00, 0x00, Q5NY, Q4Y9);
+  185: 	Q5NY++;
+
+
+--- CALL SITES: Q4ZM (3 shown) ---
+[blacksmith.m line 248]
+  240: 	return(0x01);
+  241: }
+  242: 
+  243: trigger objectloaded {
+  244: 	Q4Y8();
+  245: 	return(0x01);
+  246: }
+  247: 
+→ 248: function int Q4ZM(obj user) {
+  249: 	int Q46D = 0x00;
+  250: 	int Q4QG = 0x00;
+  251: 	list Q5FD;
+  252: 	clearList(Q5FD);
+  253: 	getObjectsInRange(Q5FD, getLocation(user), 0x03);
+  254: 	int Q5E6 = numInList(Q5FD);
+  255: 	for (int i = 0x00; i < Q5E6; i++) {
+  256: 		int Q620 = getObjType(Q5FD[i]);
+
+[blacksmith.m line 293]
+  285: 	return(Q46D && Q4QG);
+  286: }
+  287: 
+  288: trigger targetobj {
+  289: 	cleanup();
+  290: 	if (Q4BL(user, "The blacksmith skill", 0x00)) {
+  291: 		return(0x00);
+  292: 	}
+→ 293: 	if (!Q4ZM(user)) {
+  294: 		return(0x00);
+  295: 	}
+  296: 	if (isWeapon(usedon) && hasResource(usedon, resourceTypeToId("metal"))) {
+  297: 		if (isInContainer(usedon)) {
+  298: 			obj container = getTopmostContainer(usedon);
+  299: 			if (isMobile(container)) {
+  300: 				if (container != user) {
+  301: 					systemMessage(user, "You can't work on that item.");
+
+[blacksmith.m line 356]
+  348: 	Q62D = user;
+  349: 	systemMessage(user, "What would you like to do?");
+  350: 	loc Q66U = getLocation(user);
+  351: 	int Q4Q1;
+  352: 	list Q5FD;
+  353: 	int Q5E6;
+  354: 	int Q620;
+  355: 	int i;
+→ 356: 	if (Q4ZM(user)) {
+  357: 		int Q5TE = getSkillLevelReal(user, 0x07);
+  358: 		int Q56Z = Q4TF(user);
+  359: 		clearList(Q5NZ);
+  360: 		int Q5Z4 = Q4DY(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
+  361: 		Q5QT(user, "What would you like to do?");
+  362: 	} else {
+  363: 		cleanup();
+  364: 	}
+
+
+=== SCRIPT: bladed.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  bladed.Q5IH  [function]
+  bladed.Q5IH:Q68S  [local/param]
+  bladed.Q5IH:Q56O  [local/param]
+  bladed.Q5IH:Q5HA  [local/param]
+  bladed.Q5IH:Q5AI  [local/param]
+  bladed.Q5IH:Q527  [local/param]
+  bladed.Q4Y8  [function]
+  bladed.Q4Y8:Q4DS  [local/param]
+  bladed.Q4Y8:Q65M  [local/param]
+  bladed.Q4Y8:Q61Z  [local/param]
+
+--- FULL SOURCE: bladed.m ---
+inherits itemmanip;
+
+function void Q5IH(obj Q68S, obj item, string Q56O) {
+	obj Q5HA = getBackpack(Q68S);
+	string Q5AI = Q56O;
+	if (isValid(Q5HA) && canHold(Q5HA, item)) {
+		concat(Q5AI, " in your backpack.");
+		int Q527 = putObjContainer(item, Q5HA);
+	} else {
+		concat(Q5AI, " at your feet.");
+	}
+	systemMessage(Q68S, Q5AI);
+	return();
+}
+
+function void Q4Y8() {
+	deleteArray(0x01);
+	if (isArrayInit(0x01)) {
+		return();
+	}
+	list Q4DS = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+	initArray(0x01, 0x05, 0x05, Q4DS);
+	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
+	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
+	setArrayIntElem(0x01, 0x00, 0x01, 0x1BD4);
+	setArrayIntElem(0x01, 0x02, 0x01, 0x00);
+	setArrayStrElem(0x01, 0x01, 0x01, "Arrow shafts using all wood");
+	setArrayStrElem(0x01, 0x04, 0x01, "shafts");
+	setArrayIntElem(0x01, 0x00, 0x02, 0x13B2);
+	setArrayIntElem(0x01, 0x02, 0x02, 0x012C);
+	setArrayIntElem(0x01, 0x00, 0x03, 0x0F4F);
+	setArrayIntElem(0x01, 0x02, 0x03, 0x0258);
+	setArrayIntElem(0x01, 0x00, 0x04, 0x13FD);
+	setArrayIntElem(0x01, 0x02, 0x04, 0x0384);
+	for (int i = 0x00; i < 0x05; i++) {
+		int Q65M = getArrayIntElem(0x01, 0x00, i);
+		obj Q61Z = createNoResObjectAt(Q65M, getLocation(this));
+		int wood = 0x00;
+		int Q4Q1 = getResource(wood, Q61Z, "wood", 0x03, 0x00);
+		setArrayIntElem(0x01, 0x03, i, wood);
+		deleteObject(Q61Z);
+	}
+	return();
+}
+
+trigger creation {
+	Q4Y8();
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q4Y8();
+	return(0x01);
+}
+
+forward int Q4YR(obj );
+
+function void Q4IU(obj Q57Q, int Q467) {
+	if (getItemAtSlot(Q57Q, 0x19) != NULL()) {
+		return();
+	}
+	if (getObjType(Q57Q) >= 0x0190) {
+		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+	}
+	return();
+}
+
+function obj Q4EN(loc Q4EC) {
+	obj Q48G = createNoResObjectAt(random(0x122A, 0x122F), Q4EC);
+	attachScript(Q48G, "deletethis");
+	callback(Q48G, 0x01A4, 0x1B);
+	return(Q48G);
+}
+
+function obj Q4EO(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+	obj Q48M = createNoResObjectAt(Q65M, Q4EC);
+	setObjVar(Q48M, "nameVar", Q67J);
+	setObjVar(Q48M, "lookAtText", Q65P + " of " + Q67J);
+	int Q4Q1 = makeValueless(Q48M);
+	callbackAdvanced(Q48M, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	return(Q48M);
+}
+
+function void Q4JH(obj user, obj usedon) {
+	list Q514;
+	loc Q4EC;
+	string name;
+	int Q51J;
+	obj Q48M;
+	obj Q495;
+	Q4EC = getLocation(usedon);
+	name = getObjVar(usedon, "nameVar");
+	int Q4Q1;
+	switch(getObjType(usedon)) {
+	case 0x2006
+		if (!getCompileFlag(0x01)) {
+			if (getNotorietyLevel(user) >= (0x00 - 0x02)) {
+				addNotoriety(user, 0x00 - 0x0A);
+			}
+		} else {
+			if (canBeFreelyAggressedBy(usedon, user)) {
+				changeKarma(user, 0x00 - 0x1B58);
+			} else {
+				changeKarma(user, 0x00 - 0x07D0);
+			}
+			receiveUnhealthyActionFrom(usedon, user);
+		}
+		getContents(Q514, usedon);
+		for (int x = 0x00; x < numInList(Q514); x++) {
+			obj Q4FF = Q514[x];
+			int Q5TS = getEquipSlot(Q4FF);
+			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
+				Q51J = teleport(Q4FF, Q4EC);
+			}
+		}
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+		copyObjVar(Q48M, usedon, "controller");
+		deleteObject(usedon);
+		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+		break;
+	case 0x1DA0
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+		break;
+	case 0x1D9F
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
+		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
+		Q48M = Q4EO(Q4EC, 0x1CED, "heart", name);
+		Q48M = Q4EO(Q4EC, 0x1CEC, "entrails", name);
+		break;
+	case 0x1DA4
+	case 0x1DA3
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B11, "femur", name);
+		break;
+	case 0x1DA1
+	case 0x1DA2
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B12, "armbone", name);
+		break;
+	}
+	return();
+}
+
+trigger use {
+	string Q58D = "What do you want to use " + getName(this) + " on?";
+	systemMessage(user, Q58D);
+	targetObj(user, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(usedon), getLocation(user)) > 0x03) {
+		systemMessage(user, "That is too far away.");
+		return(0x00);
+	}
+	int Q4Q1;
+	int Q4QI;
+	Q4QI = 0x00;
+	if (hasObjVar(usedon, "nameVar")) {
+		Q4JH(user, usedon);
+		return(0x00);
+	}
+	if (isMobile(usedon)) {
+		int Q48L = getObjType(usedon);
+		if (Q48L != 0xCF) {
+			if (Q48L == 0xDF) {
+				ebarkTo(usedon, user, "This sheep is not yet ready to be shorn.");
+			} else {
+				ebarkTo(usedon, user, "But that's not dead!");
+			}
+			return(0x00);
+		}
+		int Q4DL;
+		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
+		if (Q4DL > 0x1D) {
+			setType(usedon, 0xDF);
+			setObjVar(usedon, "woolOnSheep", 0x01);
+			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
+			transferResources(Q617, usedon, Q4DL, "cloth");
+			Q5IH(user, Q617, "You place the wool");
+		} else {
+			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
+		}
+		return(0x00);
+	}
+	int Q615 = getObjType(usedon);
+	obj Q47G = getBackpack(user);
+	switch(Q615) {
+	case 0x1BD7
+	case 0x1BD8
+	case 0x1BD9
+	case 0x1BDA
+	case 0x1BDB
+	case 0x1BDC
+	case 0x1BDD
+	case 0x1BDE
+	case 0x1BDF
+	case 0x1BE0
+	case 0x1BE1
+	case 0x1BE2
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That wood belongs to someone else.");
+			return(0x00);
+		}
+		int Q694;
+		Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
+		if (Q694 <= 0x00) {
+			systemMessage(user, "There isn't enough wood here");
+			return(0x00);
+		}
+		list fletching;
+		clearList(fletching);
+		int Q55Z = getSkillLevelReal(user, 0x08) + 0x0190;
+		for (int i = 0x00; i < 0x05; i++) {
+			if (getArrayIntElem(0x01, 0x02, i) < Q55Z) {
+				if (getArrayIntElem(0x01, 0x03, i) <= Q694) {
+					appendToList(fletching, getArrayIntElem(0x01, 0x00, i));
+					string name = getArrayStrElem(0x01, 0x01, i);
+					if (name != "") {
+						appendToList(fletching, name);
+					}
+				}
+			}
+		}
+		setObjVar(this, "usedon", usedon);
+		selectType(user, this, 0x28, "Choose an item to make.", fletching);
+		return(0x00);
+		break;
+	case 0x09CC
+	case 0x09CD
+	case 0x09CE
+	case 0x09CF
+		int Q4PK;
+		if (isAtHome(usedon)) {
+			systemMessage(user, "You can't prepare that fish, it belongs to someone else.");
+			return(0x00);
+		}
+		obj fish = createNoResObjectAt(0x097A, getLocation(user));
+		transferResources(fish, usedon, 0x04, "fish");
+		Q5IH(user, fish, "You cut the fish into steaks and put them");
+		destroyOne(usedon);
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(usedon, "chopable")) {
+		if (Q4YR(this)) {
+			list Q5FE;
+			int Q5G8 = 0x00;
+			int Q49U = 0x00;
+			obj Q5TP;
+			getObjectsAt(Q5FE, getLocation(usedon));
+			for (int c = 0x00; c < numInList(Q5FE); c++) {
+				if (isMultiComp(Q5FE[c])) {
+					Q5G8 = 0x01;
+					Q5TP = getMultiSlaveId(Q5FE[c]);
+				}
+			}
+			if (Q5G8) {
+				if (hasObjVar(Q5TP, "myhousedoor")) {
+					obj Q5AB = getObjVar(Q5TP, "myhousedoor");
+					obj Q5NC = mobileHasObjWithListObjOfObj(user, "whatIUnlock", Q5AB);
+					if (!(Q5NC == NULL())) {
+						systemMessage(user, "Since you are the owner of the house, you can destroy the movable furniture within.");
+						Q49U = 0x01;
+					} else {
+						debugMessage("You didn't have a key.");
+					}
+				} else {
+					debugMessage("Slave doesn't have myhousedoor objVar.");
+				}
+			} else {
+				Q49U = 0x01;
+			}
+			if (hasObjVar(usedon, "trapLevel")) {
+				list Q63G = user, usedon;
+				message(usedon, "triggerTrap", Q63G);
+			}
+			if (Q49U) {
+				if (isContainer(usedon)) {
+					list Q5FF;
+					getcontents(Q5FF, usedon);
+					for (c = 0x00; c < numInList(Q5FF); c++) {
+						Q4Q1 = teleport(Q5FF[c], getLocation(usedon));
+					}
+				}
+				systemMessage(user, "You destroy the item.");
+				sfx(getLocation(usedon), 0x0139, 0x00);
+				deleteObject(usedon);
+				return(0x00);
+			} else {
+				systemMessage(user, "You can't destroy that while it is here.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You will need an axe of some sort to destroy this.");
+			return(0x00);
+		}
+	}
+	if (Q615 != 0x2006) {
+		ebarkTo(usedon, user, "Use this on corpses to carve away meat and hide.");
+		return(0x00);
+	}
+	loc Q60S = getLocation(usedon);
+	int value;
+	obj Q60X;
+	int Q5ZS = random(0x122A, 0x122F);
+	obj Q48H = createNoResObjectAt(Q5ZS, Q60S);
+	attachScript(Q48H, "deletethis");
+	callback(Q48H, 0x01A4, 0x1B);
+	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x09F1, Q60S);
+			transferResources(Q60X, usedon, value, "meat");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the meat.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You carve away some meat.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
+			transferResources(Q60X, usedon, value, "leather");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the hides.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You skin the corpse and get the hide.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
+			transferResources(Q60X, usedon, value, "fur");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the furs.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You skin the corpse and get the fur.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x1BD1, Q60S);
+			transferResources(Q60X, usedon, value, "feathers");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the feathers.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You pluck the bird and get the feathers.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "cloth", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x101F, Q60S);
+			transferResources(Q60X, usedon, value, "cloth");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the wool.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You shear the corpse and get the wool.");
+			}
+		} else {
+		}
+	}
+	if (!Q4QI) {
+		ebarkTo(usedon, user, "You see nothing useful to carve from the corpse.");
+	}
+	return(0x00);
+}
+
+function void Q54J(obj user) {
+	Q4IU(user, 0x0D);
+	shortCallback(this, 0x03, 0x6F);
+	return();
+}
+
+trigger targetloc {
+	if (getDistanceInTiles(getLocation(user), place) > 0x02) {
+		systemMessage(user, "That is too far away.");
+		return(0x00);
+	}
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	int Q62A = getObjType(this);
+	obj Q4D6;
+	int Q4Q1;
+	int Q694;
+	obj Q47F = getBackpack(user);
+	if (Q4YR(this)) {
+		if (Q50A(objtype)) {
+			if (!isEquipped(this)) {
+				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
+				return(0x00);
+			}
+			Q4D6 = getChunkEgg(place);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			if (Q694 > 0x09) {
+				setObjVar(this, "user", user);
+				setObjVar(this, "logLoc", place);
+				Q54J(user);
+				return(0x00);
+			} else {
+				systemMessage(user, "There's not enough wood here to harvest.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You can't use an axe on that.");
+		}
+	} else {
+		if (Q50A(objtype)) {
+			Q4D6 = getChunkEgg(place);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			if (Q694 > 0x00) {
+				obj kindling = createNoResObjectAt(0x0DE1, getLocation(user));
+				transferResources(kindling, Q4D6, 0x01, "wood");
+				if (canHold(user, kindling)) {
+					systemMessage(user, "You were able to knock some kindling off the tree and put it in your backpack.");
+					Q4Q1 = teleport(kindling, getLocation(user));
+				} else {
+					systemMessage(user, "You were able to knock some kindling off the tree.");
+				}
+				systemMessage(user, "An axe would probably get you more wood.");
+			} else {
+				systemMessage(user, "There's not enough wood here to harvest.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You can't use a bladed item on that.");
+		}
+	}
+	return(0x00);
+}
+
+trigger callback(0x6F) {
+	obj user = getObjVar(this, "user");
+	sfx(getLocation(user), 0x013E, 0x00);
+	if (getDistanceInTiles(getLocation(user), getObjVar(this, "logLoc")) <= 0x02) {
+		shortCallback(this, 0x02, 0x6E);
+	}
+	return(0x00);
+}
+
+trigger callback(0x6E) {
+	obj user = getObjVar(this, "user");
+	if (random(0x00, 0x02)) {
+		Q54J(user);
+		return(0x00);
+	}
+	loc place = getObjVar(this, "logLoc");
+	removeObjVar(this, "user");
+	removeObjVar(this, "logLoc");
+	obj Q4D6 = getChunkEgg(place);
+	int Q694 = 0x00;
+	int Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+	if (Q694 < 0x0A) {
+		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
+		return(0x00);
+	}
+	if (!testSkill(user, 0x2C)) {
+		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
+		returnResourcesToBank(Q4D6, 0x0A, "wood");
+		return(0x00);
+	}
+	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
+	transferResources(log, Q4D6, 0x0A, "wood");
+	Q5IH(user, log, "You put some logs");
+	returnResourcesToBank(Q4D6, 0x14, "wood");
+	return(0x00);
+}
+
+function void Q4PS(obj user) {
+	sfx(getLocation(user), 0x55, 0x00);
+	Q4IU(user, 0x21);
+	callback(this, 0x02, 0x6D);
+	return();
+}
+
+trigger typeselected(0x28) {
+	debugMessage("Typeselected: Fletching");
+	if (listindex == 0x00) {
+		removeObjVar(this, "usedon");
+		return(0x00);
+	}
+	if (!hasObjVar(this, "usedon")) {
+		return(0x00);
+	}
+	listindex--;
+	obj usedon = getObjVar(this, "usedon");
+	setObjVar(this, "arrayIndex", listindex);
+	setObjVar(this, "user", user);
+	setObjVar(this, "actionCount", 0x01 + (getArrayIntElem(0x01, 0x02, listindex) / 0xC8));
+	string Q510 = getArrayStrElem(0x01, 0x04, listindex);
+	if (Q510 == "") {
+		Q510 = getNameByType(getArrayIntElem(0x01, 0x00, listindex));
+	}
+	actionBark(user, 0x0602, "*You start carving " + Q510 + ".*", "*" + getName(user) + " starts carving " + Q510 + ".*");
+	Q4PS(user);
+	return(0x00);
+}
+
+function void cleanup() {
+	removeObjVar(this, "usedon");
+	removeObjVar(this, "arrayIndex");
+	removeObjVar(this, "user");
+	removeObjVar(this, "actionCount");
+	return();
+}
+
+trigger callback(0x6D) {
+	int actionCount = getObjVar(this, "actionCount");
+	debugMessage("ActionCount=" + actionCount);
+	actionCount--;
+	obj user = getObjVar(this, "user");
+	if (actionCount > 0x00) {
+		setObjVar(this, "actionCount", actionCount);
+		Q4PS(user);
+		return(0x00);
+	}
+	obj usedon = getObjVar(this, "usedon");
+	int arrayIndex = getObjVar(this, "arrayIndex");
+	int Q696 = 0x00;
+	int Q694 = 0x00;
+	if (isValid(usedon)) {
+		obj Q4E2 = getTopmostContainer(usedon);
+		if ((Q4E2 == NULL()) || (Q4E2 == user)) {
+			Q696 = getArrayIntElem(0x01, 0x03, arrayIndex);
+			int Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
+			if (Q694 < Q696) {
+				Q696 = 0x00;
+			}
+		}
+	}
+	if (Q696 <= 0x00) {
+		actionBark(user, 0x0602, "*You can no longer find all of the wood you were working with.*", "*" + getName(user) + " has misplaced the wood he was working with.*");
+		cleanup();
+		return(0x00);
+	}
+	int Q5BY = getArrayIntElem(0x01, 0x00, arrayIndex);
+	obj Q4EV = createNoResObjectAt(Q5BY, getLocation(user));
+	string Q5KR = "it";
+	if (Q5BY == 0x1BD4) {
+		Q696 = Q694;
+		if (Q696 > 0x01) {
+			Q5KR = "them";
+		}
+	}
+	transferResources(Q4EV, usedon, Q696, "wood");
+	if ((Q694 - Q696) <= 0x00) {
+		deleteObject(usedon);
+	}
+	int success = testAndLearnSkill(user, 0x08, getArrayIntElem(0x01, 0x02, arrayIndex), 0x50);
+	if (success <= 0x00) {
+		actionBark(user, 0x0602, "*You carve the wood away but are left with nothing.*", "*" + getName(user) + " stops carving, but is left with nothing useful.*");
+		deleteObject(Q4EV);
+		cleanup();
+		return(0x00);
+	}
+	Q5IH(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+	cleanup();
+	return(0x00);
+}
+
+function int Q4YR(obj weapon) {
+	switch(getObjType(weapon)) {
+	case 0x0F43
+	case 0x0F44
+	case 0x0F45
+	case 0x0F46
+	case 0x0F47
+	case 0x0F48
+	case 0x0F49
+	case 0x0F4A
+	case 0x0F4B
+	case 0x0F4C
+	case 0x0F4D
+	case 0x0F4E
+	case 0x13AF
+	case 0x13B0
+	case 0x13FA
+	case 0x13FB
+	case 0x143E
+	case 0x143F
+	case 0x1442
+	case 0x1443
+		return(0x01);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5IH (5 shown) ---
+[bladed.m line 3]
+    1: inherits itemmanip;
+    2: 
+→   3: function void Q5IH(obj Q68S, obj item, string Q56O) {
+    4: 	obj Q5HA = getBackpack(Q68S);
+    5: 	string Q5AI = Q56O;
+    6: 	if (isValid(Q5HA) && canHold(Q5HA, item)) {
+    7: 		concat(Q5AI, " in your backpack.");
+    8: 		int Q527 = putObjContainer(item, Q5HA);
+    9: 	} else {
+   10: 		concat(Q5AI, " at your feet.");
+   11: 	}
+
+[bladed.m line 195]
+  187: 		}
+  188: 		int Q4DL;
+  189: 		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
+  190: 		if (Q4DL > 0x1D) {
+  191: 			setType(usedon, 0xDF);
+  192: 			setObjVar(usedon, "woolOnSheep", 0x01);
+  193: 			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
+  194: 			transferResources(Q617, usedon, Q4DL, "cloth");
+→ 195: 			Q5IH(user, Q617, "You place the wool");
+  196: 		} else {
+  197: 			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
+  198: 		}
+  199: 		return(0x00);
+  200: 	}
+  201: 	int Q615 = getObjType(usedon);
+  202: 	obj Q47G = getBackpack(user);
+  203: 	switch(Q615) {
+
+[bladed.m line 255]
+  247: 	case 0x09CF
+  248: 		int Q4PK;
+  249: 		if (isAtHome(usedon)) {
+  250: 			systemMessage(user, "You can't prepare that fish, it belongs to someone else.");
+  251: 			return(0x00);
+  252: 		}
+  253: 		obj fish = createNoResObjectAt(0x097A, getLocation(user));
+  254: 		transferResources(fish, usedon, 0x04, "fish");
+→ 255: 		Q5IH(user, fish, "You cut the fish into steaks and put them");
+  256: 		destroyOne(usedon);
+  257: 		return(0x00);
+  258: 		break;
+  259: 	}
+  260: 	if (hasObjVar(usedon, "chopable")) {
+  261: 		if (Q4YR(this)) {
+  262: 			list Q5FE;
+  263: 			int Q5G8 = 0x00;
+
+[bladed.m line 502]
+  494: 	}
+  495: 	if (!testSkill(user, 0x2C)) {
+  496: 		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
+  497: 		returnResourcesToBank(Q4D6, 0x0A, "wood");
+  498: 		return(0x00);
+  499: 	}
+  500: 	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
+  501: 	transferResources(log, Q4D6, 0x0A, "wood");
+→ 502: 	Q5IH(user, log, "You put some logs");
+  503: 	returnResourcesToBank(Q4D6, 0x14, "wood");
+  504: 	return(0x00);
+  505: }
+  506: 
+  507: function void Q4PS(obj user) {
+  508: 	sfx(getLocation(user), 0x55, 0x00);
+  509: 	Q4IU(user, 0x21);
+  510: 	callback(this, 0x02, 0x6D);
+
+[bladed.m line 594]
+  586: 	}
+  587: 	int success = testAndLearnSkill(user, 0x08, getArrayIntElem(0x01, 0x02, arrayIndex), 0x50);
+  588: 	if (success <= 0x00) {
+  589: 		actionBark(user, 0x0602, "*You carve the wood away but are left with nothing.*", "*" + getName(user) + " stops carving, but is left with nothing useful.*");
+  590: 		deleteObject(Q4EV);
+  591: 		cleanup();
+  592: 		return(0x00);
+  593: 	}
+→ 594: 	Q5IH(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+  595: 	cleanup();
+  596: 	return(0x00);
+  597: }
+  598: 
+  599: function int Q4YR(obj weapon) {
+  600: 	switch(getObjType(weapon)) {
+  601: 	case 0x0F43
+  602: 	case 0x0F44
+
+
+--- CALL SITES: Q4Y8 (5 shown) ---
+[blacksmith.m line 142]
+  134: 		setArrayStrElem(0x00, 0x02, Q5NY, description);
+  135: 		deleteObject(Q61Z);
+  136: 		removeItem(Q65O, 0x00);
+  137: 		Q5NY++;
+  138: 	}
+  139: 	return(Q5NY);
+  140: }
+  141: 
+→ 142: function void Q4Y8() {
+  143: 	if (hasObjVar(this, "debugSkillInfo")) {
+  144: 		deleteArray(0x00);
+  145: 	}
+  146: 	if (isArrayInit(0x00)) {
+  147: 		return();
+  148: 	}
+  149: 	list Q4Y9 = 0x00, 0x01, "COL_NAME", 0x03, 0x04, 0x05;
+  150: 	initArray(0x00, 0x06, 0x3D, Q4Y9);
+
+[blacksmith.m line 239]
+  231: 			int Q4IA = (val - Q576) * 0x03E8 / range;
+  232: 			setArrayIntElem(0x00, 0x05, i, Q4IA);
+  233: 		}
+  234: 	}
+  235: 	return();
+  236: }
+  237: 
+  238: trigger creation {
+→ 239: 	Q4Y8();
+  240: 	return(0x01);
+  241: }
+  242: 
+  243: trigger objectloaded {
+  244: 	Q4Y8();
+  245: 	return(0x01);
+  246: }
+  247: 
+
+[blacksmith.m line 244]
+  236: }
+  237: 
+  238: trigger creation {
+  239: 	Q4Y8();
+  240: 	return(0x01);
+  241: }
+  242: 
+  243: trigger objectloaded {
+→ 244: 	Q4Y8();
+  245: 	return(0x01);
+  246: }
+  247: 
+  248: function int Q4ZM(obj user) {
+  249: 	int Q46D = 0x00;
+  250: 	int Q4QG = 0x00;
+  251: 	list Q5FD;
+  252: 	clearList(Q5FD);
+
+[bladed.m line 16]
+    8: 		int Q527 = putObjContainer(item, Q5HA);
+    9: 	} else {
+   10: 		concat(Q5AI, " at your feet.");
+   11: 	}
+   12: 	systemMessage(Q68S, Q5AI);
+   13: 	return();
+   14: }
+   15: 
+→  16: function void Q4Y8() {
+   17: 	deleteArray(0x01);
+   18: 	if (isArrayInit(0x01)) {
+   19: 		return();
+   20: 	}
+   21: 	list Q4DS = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+   22: 	initArray(0x01, 0x05, 0x05, Q4DS);
+   23: 	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
+   24: 	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
+
+[bladed.m line 47]
+   39: 		int Q4Q1 = getResource(wood, Q61Z, "wood", 0x03, 0x00);
+   40: 		setArrayIntElem(0x01, 0x03, i, wood);
+   41: 		deleteObject(Q61Z);
+   42: 	}
+   43: 	return();
+   44: }
+   45: 
+   46: trigger creation {
+→  47: 	Q4Y8();
+   48: 	return(0x01);
+   49: }
+   50: 
+   51: trigger objectloaded {
+   52: 	Q4Y8();
+   53: 	return(0x01);
+   54: }
+   55: 
+

@@ -1,0 +1,62 @@
+[
+  {
+    "script": "bountyboard",
+    "commentary": "",
+    "renames": {
+      "bountyboard.Q5M4": { "verdict": "accept" },
+      "bountyboard.Q4RW": { "verdict": "accept" },
+      "bountyboard.Q4RX": { "verdict": "accept" },
+      "bountyboard.Q4SU": { "verdict": "accept" },
+      "bountyboard.Q4RY": { "verdict": "accept" },
+      "bountyboard.Q4J2": { "verdict": "accept" },
+      "bountyboard.Q5K6": { "verdict": "accept" },
+      "bountyboard.Q4RW:Q4XG": { "verdict": "accept" },
+      "bountyboard.Q4RX:Q65M": { "verdict": "accept" },
+      "bountyboard.Q4RX:Q5Y4": { "verdict": "accept" },
+      "bountyboard.Q4SU:Q4XG": { "verdict": "accept" },
+      "bountyboard.Q4SU:Q5Y4": { "verdict": "accept" },
+      "bountyboard.Q4RY:Q5Y8": { "verdict": "accept" },
+      "bountyboard.Q4RY:Q5Y4": { "verdict": "accept" },
+      "bountyboard.Q4J2:Q5Y8": { "verdict": "accept" },
+      "bountyboard.Q4J2:Q5Y4": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q47Z": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q521": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q58D": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q4QI": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q4E4": { "verdict": "accept" },
+      "bountyboard.Q5K6:Q55T": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountyclaim",
+    "commentary": "",
+    "renames": {
+      "bountyclaim.Q55L": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q58D": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q4QI": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q47Z": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q4E4": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q55K": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q4GQ": { "verdict": "accept" },
+      "bountyclaim.Q55L:Q55T": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountyinfo",
+    "commentary": "",
+    "renames": {
+      "bountyinfo.Q5M1": { "verdict": "suggest", "suggestion": "schedule_periodic_callback", "reason": "The function sets up a repeating timed callback (called again from the callback(0x2F) trigger), so 'periodic' distinguishes it from a one-shot schedule." },
+      "bountyinfo.Q66G": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bountymark",
+    "commentary": "Q5HL also strips all skill levels, not just stats; the name understates its scope but is close enough given brevity preference.",
+    "renames": {
+      "bountymark.Q4S2": { "verdict": "accept" },
+      "bountymark.Q5HL": { "verdict": "suggest", "suggestion": "penalize_skills_stats", "reason": "The function reduces both skill levels (all 46 skills) and real stats, so omitting skills from the name is misleading." },
+      "bountymark.Q4S2:Q51M": { "verdict": "accept" },
+      "bountymark.Q5HL:Q5HY": { "verdict": "accept" }
+    }
+  }
+]

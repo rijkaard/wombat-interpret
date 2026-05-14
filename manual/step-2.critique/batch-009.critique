@@ -1,0 +1,59 @@
+[
+  {
+    "script": "duperfind",
+    "commentary": "",
+    "renames": {
+      "duperfind.Q4Z6": { "verdict": "accept" },
+      "duperfind.Q4ZY": { "verdict": "accept" },
+      "duperfind.Q4ZE": { "verdict": "accept" },
+      "duperfind.Q4CS": { "verdict": "accept" },
+      "duperfind.Q4Z6:Q68D": { "verdict": "accept" },
+      "duperfind.Q4Z6:Q65M": { "verdict": "accept" },
+      "duperfind.Q4ZY:Q68D": { "verdict": "accept" },
+      "duperfind.Q4ZY:Q65M": { "verdict": "accept" },
+      "duperfind.Q4ZE:Q68D": { "verdict": "accept" },
+      "duperfind.Q4ZE:Q65M": { "verdict": "accept" },
+      "duperfind.Q4CS:Q68S": { "verdict": "accept" },
+      "duperfind.Q4CS:Q5W7": { "verdict": "accept" },
+      "duperfind.Q4CS:Q5TT": { "verdict": "accept" },
+      "duperfind.Q4CS:Q4IR": { "verdict": "accept" },
+      "duperfind.Q4CS:Q4XV": { "verdict": "accept" },
+      "duperfind.Q4CS:Q5W6": { "verdict": "accept" },
+      "duperfind.Q4CS:Q63R": { "verdict": "accept" },
+      "duperfind.Q4CS:Q63W": { "verdict": "accept" },
+      "duperfind.Q4CS:Q525": { "verdict": "accept" },
+      "duperfind.Q4CS:Q4FC": { "verdict": "accept" },
+      "duperfind.Q4CS:Q44X": { "verdict": "accept" },
+      "duperfind.Q4CS:Q4G1": { "verdict": "accept" },
+      "duperfind.Q4CS:Q44Y": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dye",
+    "commentary": "",
+    "renames": {
+      "dye.Q49X": { "verdict": "accept" },
+      "dye.Q49X:Q66P": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "earthqukbase",
+    "commentary": "",
+    "renames": {
+      "earthqukbase.Q4JU": { "verdict": "accept" },
+      "earthqukbase.Q4JU:Q486": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "eat",
+    "commentary": "",
+    "renames": {
+      "eat.Q4NG": { "verdict": "accept" },
+      "eat.Q4NG:Q4QY": { "verdict": "accept" },
+      "eat.Q4NG:Q61U": { "verdict": "suggest", "suggestion": "loc", "reason": "Used only for the sfx call; plain 'loc' is idiomatic for a short-lived location scratch variable." },
+      "eat.Q4NG:Q5OD": { "verdict": "suggest", "suggestion": "satiety_gain", "reason": "It's the satiety amount stored on the food item that gets added to the user, not a description of the food itself." },
+      "eat.Q4NG:Q5LD": { "verdict": "accept" },
+      "eat.Q4NG:Q5CN": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "script": "scissors",
+    "commentary": "",
+    "renames": {
+      "scissors.Q66C": { "verdict": "accept" },
+      "scissors.Q66C:Q664": { "verdict": "accept" },
+      "scissors.Q66C:Q69U": { "verdict": "accept" },
+      "scissors.Q66C:Q5C2": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "sha_switch_hint",
+    "commentary": "",
+    "renames": {
+      "sha_switch_hint.Q4TE": { "verdict": "accept" },
+      "sha_switch_hint.Q4TE:Q5F8": { "verdict": "accept" },
+      "sha_switch_hint.Q4TE:Q63F": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shipdeed",
+    "commentary": "",
+    "renames": {
+      "shipdeed.Q5SF": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q4H5": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q5AO": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q51X": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q51W": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q47G": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q5AB": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q55T": { "verdict": "accept" },
+      "shipdeed.Q5SF:Q4EJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "shiphold",
+    "commentary": "",
+    "renames": {
+      "shiphold.Q41V": { "verdict": "accept" },
+      "shiphold.Q41V:Q4XN": { "verdict": "accept" }
+    }
+  }
+]

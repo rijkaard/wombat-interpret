@@ -1,0 +1,23 @@
+{
+  "torch.Q659": "ignite",
+  "torch.Q659:Q62A": "obj_type",
+  "torch.Q659:Q527": "result",
+  "torch.Q659:Q47F": "backpack",
+  "torch.Q659:Q5BO": "lit_candle",
+  "torch.Q659:Q5CB": "lit_torch",
+  "torch.Q658": "douse",
+  "torch.Q658:Q62A": "obj_type",
+  "torch.Q49C": "burn_out",
+  "torch.Q49C:Q62A": "obj_type",
+
+  "towncrier.Q67N": "list_messages",
+  "towncrier.Q67N:Q58D": "msg_text",
+  "towncrier.Q67N:Q4IC": "index_str",
+  "towncrier.Q63Z": "get_broadcast_loc",
+
+  "tracking.Q4RJ": "append_direction",
+  "tracking.Q4RJ:Q4IE": "dir",
+
+  "trap_globals.Q4DB": "clear_trap",
+  "trap_globals.Q4YA": "is_locked"
+}

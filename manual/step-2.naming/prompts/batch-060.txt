@@ -1,0 +1,1674 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+append(list, any)
+appendToList(list, any)
+int numInList(list)
+setItem(list, any, int)
+removeItem(list, int)
+clearList(list)
+split(list, str)
+removePrefix(S, str)
+targetobj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setDefaultReturn(int)
+int teleport(obj, loc)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int amtGoldInBank(obj)
+int getDirectionInternal(loc, loc)
+faceHere(obj, int)
+int isContainer(obj)
+int isRealContainer(obj)
+int isDead(obj)
+int isFreelyViewable(obj, obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+int getMoney(obj)
+int getCanCarry(obj)
+setCurHP(obj, int)
+loseHP(obj, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+systemMessage(obj, str)
+int getQuantity(obj)
+str getName(obj)
+int isValid(obj)
+loc getCreationLoc(obj)
+debugMessage(str)
+obj containsObjType(obj, int)
+scriptTrig(obj, int, obj)
+int isMurderer(obj)
+int getMurderCount(obj)
+int openContainer(obj, obj)
+transferGeneric(obj, obj, int)
+obj createNoResObjectIn(int, obj)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+int canHold(obj, obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+
+=== SCRIPT: useristracking.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  useristracking.Q4RJ  [function]
+  useristracking.Q4RJ:Q4IE  [local/param]
+
+--- FULL SOURCE: useristracking.m ---
+inherits globals;
+
+forward void Q4RJ(string , int );
+
+forward void Q47N(obj , int );
+
+trigger callback(0x50) {
+	obj trackee = getObjVar(this, "trackee");
+	if (!isValid(trackee)) {
+		systemMessage(this, "You have lost your quarry.");
+		callback(this, 0x01, 0x51);
+		return(0x00);
+	}
+	loc Q61U = getLocation(this);
+	loc Q644 = getLocation(trackee);
+	int Q4G4 = getDirectionInternal(Q61U, Q644);
+	int lastDirection;
+	if (hasObjVar(this, "lastDirection")) {
+		lastDirection = getObjVar(this, "lastDirection");
+		if (lastDirection != Q4G4) {
+			setObjVar(this, "lastDirection", Q4G4);
+			Q47N(trackee, Q4G4);
+		}
+	} else {
+		setObjVar(this, "lastDirection", Q4G4);
+		Q47N(trackee, Q4G4);
+	}
+	callback(this, 0x01, 0x50);
+	return(0x00);
+}
+
+trigger callback(0x51) {
+	removeObjVar(this, "trackee");
+	removeObjVar(this, "lastDirection");
+	detachScript(this, "useristracking");
+	return(0x00);
+}
+
+trigger speech("stop") {
+	if (speaker == this) {
+		callback(this, 0x01, 0x51);
+	}
+	return(0x00);
+}
+
+function void Q47N(obj trackee, int Q4IE) {
+	string Q47R = getName(trackee) + " is ";
+	Q4RJ(Q47R, Q4IE);
+	ebarkTo(this, this, Q47R);
+	return();
+}
+
+function void Q4RJ(string description, int Q4IE) {
+	switch(Q4IE) {
+	case 0x00
+		description = description + "to the North.";
+		break;
+	case 0x01
+		description = description + "to the Northeast.";
+		break;
+	case 0x02
+		description = description + "to the East.";
+		break;
+	case 0x03
+		description = description + "to the Southeast.";
+		break;
+	case 0x04
+		description = description + "to the South.";
+		break;
+	case 0x05
+		description = description + "to the Southwest.";
+		break;
+	case 0x06
+		description = description + "to the West.";
+		break;
+	case 0x07
+		description = description + "to the Northwest.";
+		break;
+	default
+		debugMessage("getDirection: invalid direction returned.");
+		description = description + " in some direction.";
+		break;
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4RJ (5 shown) ---
+[tracking.m line 7]
+    1: inherits sk_table;
+    2: 
+    3: member list Q5FB;
+    4: 
+    5: forward void cleanup();
+    6: 
+→   7: forward void Q4RJ(string , loc , loc );
+    8: 
+    9: trigger message("canUseSkill") {
+   10: 	return(0x00);
+   11: }
+   12: 
+   13: trigger callback(0x4D) {
+   14: 	detachScript(this, "tracking");
+   15: 	return(0x00);
+
+[tracking.m line 77]
+   69: function void cleanup() {
+   70: 	clearList(Q5FB);
+   71: 	if (hasScript(this, "useristracking")) {
+   72: 		shortCallback(this, 0x01, 0x51);
+   73: 	}
+   74: 	return();
+   75: }
+   76: 
+→  77: function void Q4RJ(string description, loc Q4VS, loc there) {
+   78: 	int Q4IE = getDirectionInternal(Q4VS, there);
+   79: 	switch(Q4IE) {
+   80: 	case 0x00
+   81: 		description = description + "to the North.";
+   82: 		break;
+   83: 	case 0x01
+   84: 		description = description + "to the Northeast.";
+   85: 		break;
+
+[useristracking.m line 3]
+    1: inherits globals;
+    2: 
+→   3: forward void Q4RJ(string , int );
+    4: 
+    5: forward void Q47N(obj , int );
+    6: 
+    7: trigger callback(0x50) {
+    8: 	obj trackee = getObjVar(this, "trackee");
+    9: 	if (!isValid(trackee)) {
+   10: 		systemMessage(this, "You have lost your quarry.");
+   11: 		callback(this, 0x01, 0x51);
+
+[useristracking.m line 48]
+   40: 	if (speaker == this) {
+   41: 		callback(this, 0x01, 0x51);
+   42: 	}
+   43: 	return(0x00);
+   44: }
+   45: 
+   46: function void Q47N(obj trackee, int Q4IE) {
+   47: 	string Q47R = getName(trackee) + " is ";
+→  48: 	Q4RJ(Q47R, Q4IE);
+   49: 	ebarkTo(this, this, Q47R);
+   50: 	return();
+   51: }
+   52: 
+   53: function void Q4RJ(string description, int Q4IE) {
+   54: 	switch(Q4IE) {
+   55: 	case 0x00
+   56: 		description = description + "to the North.";
+
+[useristracking.m line 53]
+   45: 
+   46: function void Q47N(obj trackee, int Q4IE) {
+   47: 	string Q47R = getName(trackee) + " is ";
+   48: 	Q4RJ(Q47R, Q4IE);
+   49: 	ebarkTo(this, this, Q47R);
+   50: 	return();
+   51: }
+   52: 
+→  53: function void Q4RJ(string description, int Q4IE) {
+   54: 	switch(Q4IE) {
+   55: 	case 0x00
+   56: 		description = description + "to the North.";
+   57: 		break;
+   58: 	case 0x01
+   59: 		description = description + "to the Northeast.";
+   60: 		break;
+   61: 	case 0x02
+
+
+=== SCRIPT: vended.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  vended.Q4TJ  [function]
+  vended.Q4TJ:Q63O  [local/param]
+  vended.Q4SH  [function]
+  vended.Q4YS  [function]
+
+--- FULL SOURCE: vended.m ---
+inherits globals;
+
+function obj Q4TJ() {
+	obj Q63O = getTopmostContainer(this);
+	if (Q63O == NULL()) {
+		return(NULL());
+	}
+	if (!hasScript(Q63O, "vendor")) {
+		return(NULL());
+	}
+	return(Q63O);
+}
+
+function void cleanup() {
+	if (isContainer(this)) {
+		list Q4E4;
+		getContents(Q4E4, this);
+		while (numInList(Q4E4)) {
+			list args;
+			message(Q4E4[0x00], "cleanup", args);
+			removeItem(Q4E4, 0x00);
+		}
+	}
+	removeObjVar(this, "vendedOwner");
+	removeObjVar(this, "vendedPrice");
+	removeObjVar(this, "description");
+	detachScript(this, "vended");
+	return();
+}
+
+function obj Q4SD() {
+	if (hasObjVar(this, "vendedOwner")) {
+		return(getObjVar(this, "vendedOwner"));
+	}
+	return(getObjVar(Q4TJ(), "owner"));
+}
+
+function int Q4SH() {
+	if (!hasObjVar(this, "vendedPrice")) {
+		return(0x00 - 0x01);
+	}
+	return(getObjVar(this, "vendedPrice"));
+}
+
+function int Q4YS(obj b) {
+	switch(getObjType(b)) {
+	case 0x0FEF
+	case 0x0FF0
+	case 0x0FF1
+	case 0x0FF2
+		return(0x01);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	return(0x00);
+}
+
+function int Q4Z0(obj t) {
+	if (hasObjVar(t, "isLocked")) {
+		barkTo(Q4SD(), Q4SD(), "Locked items may not be made not-for-sale.");
+		return(0x01);
+	}
+	if (isContainer(t)) {
+		if (!isRealContainer(t)) {
+			switch(getObjType(t)) {
+			case 0x0EFA
+			case 0x0E3B
+				break;
+			default
+				return(0x01);
+			}
+		} else {
+			list Q4E4;
+			getContents(Q4E4, t);
+			for (int i = numInList(Q4E4); i; i--) {
+				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
+					if (!Q4Z0(Q4E4[0x00])) {
+						barkTo(Q4SD(), Q4SD(), "To be not for sale, all contents of a container must be for sale.");
+						return(0x00);
+					}
+				}
+				removeItem(Q4E4, 0x00);
+			}
+		}
+		return(0x01);
+	}
+	if (Q4YS(t)) {
+		return(0x01);
+	}
+	obj Q47J = containedBy(t);
+	if (!isValid(Q47J)) {
+		bark(Q4SD(), "It's not in a container.");
+		return(0x00);
+	}
+	if (hasObjVar(Q47J, "vendedPrice")) {
+		return(0x01);
+	}
+	barkTo(Q4SD(), Q4SD(), "Only the following items may be made not-for-sale: books, containers, keyrings, and items in a for-sale container.");
+	return(0x00);
+}
+
+function void checkStatus() {
+	if (isContainer(this)) {
+		list Q4E4;
+		getContents(Q4E4, this);
+		while (numInList(Q4E4)) {
+			list args;
+			if (!hasScript(Q4E4[0x00], "vended")) {
+				attachScript(Q4E4[0x00], "vended");
+			}
+			message(Q4E4[0x00], "checkStatus", args);
+			removeItem(Q4E4, 0x00);
+		}
+	}
+	if (Q4SH() < 0x00) {
+		if (!Q4Z0(this)) {
+			setObjVar(this, "vendedPrice", getValue(this));
+		}
+	}
+	return();
+}
+
+trigger textentry(0x1A) {
+	if (sender != Q4SD()) {
+		return(0x00);
+	}
+	if (!isFreelyViewable(this, sender)) {
+		return(0x00);
+	}
+	if (button == 0x00) {
+		if (hasObjVar(this, "vendedPrice")) {
+			removeObjVar(this, "vendedPrice");
+		}
+		scriptTrig(this, 0x1C, Q4SD());
+		return(0x00);
+	}
+	int price = text;
+	if (price < 0x00) {
+		systemMessage(Q4SD(), "Only containers can be set to 'not for sale.'");
+	}
+	if (price > 0x000F4240) {
+		price = 0x000F4240;
+	}
+	string Q5WX = price;
+	string Q5G1 = text;
+	removePrefix(text, Q5WX);
+	if (Q5G1 == text) {
+		if (Q4Z0(this)) {
+			price = 0x00 - 0x01;
+		} else {
+			return(0x00);
+		}
+	}
+	removePrefix(text, " ");
+	removePrefix(text, " ");
+	removePrefix(text, ",");
+	removePrefix(text, " ");
+	removePrefix(text, " ");
+	if (text == "") {
+		removeObjVar(this, "description");
+	} else {
+		setObjVar(this, "description", text);
+	}
+	if (price < 0x00) {
+		if (hasObjVar(this, "vendedPrice")) {
+			removeObjVar(this, "vendedPrice");
+		}
+	} else {
+		setObjVar(this, "vendedPrice", price);
+	}
+	scriptTrig(this, 0x1C, Q4SD());
+	return(0x00);
+}
+
+trigger wasgotten {
+	if (isEditing(getter)) {
+		return(0x01);
+	}
+	if (Q4SH() == 0x00) {
+		return(0x01);
+	}
+	if (getter != Q4SD()) {
+		systemMessage(getter, "To purchase items, say 'vendor buy'.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger wasdropped {
+	if (Q4TJ() == NULL()) {
+		setDefaultReturn(0x01);
+		cleanup();
+	}
+	return(0x01);
+}
+
+trigger creation {
+	if (containedBy(this) != NULL()) {
+		if (hasScript(containedBy(this), "vendor")) {
+			return(0x00);
+		}
+	}
+	systemMessage(Q4SD(), "Type in a price and description for " + getName(this) + ": (ESC=Not for sale)");
+	textEntry(this, Q4SD(), 0x1A, 0x00, "Type in a price for " + getName(this) + ".");
+	return(0x00);
+}
+
+trigger message("checkStatus") {
+	checkStatus();
+	return(0x00);
+}
+
+trigger lookedat {
+	string Q5KK = Q4SH();
+	if (Q4SH() == 0x00) {
+		Q5KK = "FREE!";
+	}
+	if (Q4SH() < 0x00) {
+		Q5KK = "Not for sale.";
+		if (!Q4Z0(this)) {
+			setObjVar(this, "vendedPrice", getValue(this));
+			Q5KK = Q4SH();
+		}
+	}
+	string desc = "";
+	if (hasObjVar(this, "description")) {
+		desc = getObjVar(this, "description");
+		desc = desc + ".  ";
+	}
+	barkTo(this, looker, desc + "Cost:" + Q5KK);
+	return(0x01);
+}
+
+trigger give {
+	if (giver != Q4SD()) {
+		barkTo(Q4TJ(), giver, "I can only accept items from the shop owner.");
+		return(0x00);
+	}
+	setObjVar(givenobj, "vendedOwner", giver);
+	attachScript(givenobj, "vended");
+	return(0x01);
+}
+
+trigger message("cleanup") {
+	cleanup();
+	return(0x00);
+}
+
+trigger message("purchase") {
+	obj user = args[0x00];
+	int Q4Q1;
+	if (user == Q4SD()) {
+		systemMessage(user, "You take the item.");
+		Q4Q1 = putObjContainer(this, getBackpack(user));
+		cleanup();
+		return(0x00);
+	}
+	obj vendor = Q4TJ();
+	int price = Q4SH();
+	if (price < 0x00) {
+		systemMessage(user, "This item is not for sale.");
+		return(0x00);
+	}
+	if (price == 0x00) {
+		systemMessage(user, "You take " + getName(this) + ".");
+		Q4Q1 = putObjContainer(this, getBackpack(user));
+		cleanup();
+		return(0x00);
+	}
+	obj gold = NULL();
+	if (price > 0x00) {
+		if (price <= getMoney(user)) {
+			gold = transferGenericToContainer(vendor, user, 0x0EED, price);
+			systemMessage(user, "You purchase " + getName(this) + ".");
+		} else {
+			if (price <= amtGoldInBank(user)) {
+				Q4Q1 = withdrawFromBank(user, price);
+				gold = transferGenericToContainer(vendor, user, 0x0EED, price);
+				systemMessage(user, "You purchase " + getName(this) + " with the gold in your bank account.");
+			} else {
+				systemMessage(user, "You cannot afford this item.");
+				return(0x00);
+			}
+		}
+	}
+	list goldOwnerList;
+	list goldQuantityList;
+	if (hasObjListVar(vendor, "goldOwnerList")) {
+		getObjListVar(goldOwnerList, vendor, "goldOwnerList");
+		getObjListVar(goldQuantityList, vendor, "goldQuantityList");
+	}
+	for (int i = 0x00; 0x01; i++) {
+		if (i >= numInList(goldOwnerList)) {
+			append(goldOwnerList, Q4SD());
+			append(goldQuantityList, price);
+			break;
+		}
+		obj Q4FL = goldOwnerList[i];
+		if (Q4SD() == Q4FL) {
+			int Q5WE = goldQuantityList[i];
+			setItem(goldQuantityList, Q5WE + price, i);
+			break;
+		}
+	}
+	setObjVar(vendor, "goldOwnerList", goldOwnerList);
+	setObjVar(vendor, "goldQuantityList", goldQuantityList);
+	Q4Q1 = putObjContainer(this, getBackpack(user));
+	cleanup();
+	return(0x00);
+}
+
+trigger objectloaded {
+	if (hasObjVar(this, "owner")) {
+		if (!hasScript(this, "magicitem")) {
+			removeObjVar(this, "owner");
+		}
+	}
+	setObjVar(this, "vendedOwner", Q4SD());
+	if (hasObjVar(this, "price")) {
+		int price = getObjVar(this, "price");
+		setObjVar(this, "vendedPrice", price);
+		removeObjVar(this, "price");
+	}
+	if (Q4TJ() == NULL()) {
+		cleanup();
+		return(0x01);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4TJ (5 shown) ---
+[vended.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function obj Q4TJ() {
+    4: 	obj Q63O = getTopmostContainer(this);
+    5: 	if (Q63O == NULL()) {
+    6: 		return(NULL());
+    7: 	}
+    8: 	if (!hasScript(Q63O, "vendor")) {
+    9: 		return(NULL());
+   10: 	}
+   11: 	return(Q63O);
+
+[vended.m line 35]
+   27: 	detachScript(this, "vended");
+   28: 	return();
+   29: }
+   30: 
+   31: function obj Q4SD() {
+   32: 	if (hasObjVar(this, "vendedOwner")) {
+   33: 		return(getObjVar(this, "vendedOwner"));
+   34: 	}
+→  35: 	return(getObjVar(Q4TJ(), "owner"));
+   36: }
+   37: 
+   38: function int Q4SH() {
+   39: 	if (!hasObjVar(this, "vendedPrice")) {
+   40: 		return(0x00 - 0x01);
+   41: 	}
+   42: 	return(getObjVar(this, "vendedPrice"));
+   43: }
+
+[vended.m line 192]
+  184: 	if (getter != Q4SD()) {
+  185: 		systemMessage(getter, "To purchase items, say 'vendor buy'.");
+  186: 		return(0x00);
+  187: 	}
+  188: 	return(0x01);
+  189: }
+  190: 
+  191: trigger wasdropped {
+→ 192: 	if (Q4TJ() == NULL()) {
+  193: 		setDefaultReturn(0x01);
+  194: 		cleanup();
+  195: 	}
+  196: 	return(0x01);
+  197: }
+  198: 
+  199: trigger creation {
+  200: 	if (containedBy(this) != NULL()) {
+
+[vended.m line 238]
+  230: 		desc = desc + ".  ";
+  231: 	}
+  232: 	barkTo(this, looker, desc + "Cost:" + Q5KK);
+  233: 	return(0x01);
+  234: }
+  235: 
+  236: trigger give {
+  237: 	if (giver != Q4SD()) {
+→ 238: 		barkTo(Q4TJ(), giver, "I can only accept items from the shop owner.");
+  239: 		return(0x00);
+  240: 	}
+  241: 	setObjVar(givenobj, "vendedOwner", giver);
+  242: 	attachScript(givenobj, "vended");
+  243: 	return(0x01);
+  244: }
+  245: 
+  246: trigger message("cleanup") {
+
+[vended.m line 260]
+  252: 	obj user = args[0x00];
+  253: 	int Q4Q1;
+  254: 	if (user == Q4SD()) {
+  255: 		systemMessage(user, "You take the item.");
+  256: 		Q4Q1 = putObjContainer(this, getBackpack(user));
+  257: 		cleanup();
+  258: 		return(0x00);
+  259: 	}
+→ 260: 	obj vendor = Q4TJ();
+  261: 	int price = Q4SH();
+  262: 	if (price < 0x00) {
+  263: 		systemMessage(user, "This item is not for sale.");
+  264: 		return(0x00);
+  265: 	}
+  266: 	if (price == 0x00) {
+  267: 		systemMessage(user, "You take " + getName(this) + ".");
+  268: 		Q4Q1 = putObjContainer(this, getBackpack(user));
+
+
+--- CALL SITES: Q4SH (5 shown) ---
+[vended.m line 38]
+   30: 
+   31: function obj Q4SD() {
+   32: 	if (hasObjVar(this, "vendedOwner")) {
+   33: 		return(getObjVar(this, "vendedOwner"));
+   34: 	}
+   35: 	return(getObjVar(Q4TJ(), "owner"));
+   36: }
+   37: 
+→  38: function int Q4SH() {
+   39: 	if (!hasObjVar(this, "vendedPrice")) {
+   40: 		return(0x00 - 0x01);
+   41: 	}
+   42: 	return(getObjVar(this, "vendedPrice"));
+   43: }
+   44: 
+   45: function int Q4YS(obj b) {
+   46: 	switch(getObjType(b)) {
+
+[vended.m line 117]
+  109: 			list args;
+  110: 			if (!hasScript(Q4E4[0x00], "vended")) {
+  111: 				attachScript(Q4E4[0x00], "vended");
+  112: 			}
+  113: 			message(Q4E4[0x00], "checkStatus", args);
+  114: 			removeItem(Q4E4, 0x00);
+  115: 		}
+  116: 	}
+→ 117: 	if (Q4SH() < 0x00) {
+  118: 		if (!Q4Z0(this)) {
+  119: 			setObjVar(this, "vendedPrice", getValue(this));
+  120: 		}
+  121: 	}
+  122: 	return();
+  123: }
+  124: 
+  125: trigger textentry(0x1A) {
+
+[vended.m line 181]
+  173: 	scriptTrig(this, 0x1C, Q4SD());
+  174: 	return(0x00);
+  175: }
+  176: 
+  177: trigger wasgotten {
+  178: 	if (isEditing(getter)) {
+  179: 		return(0x01);
+  180: 	}
+→ 181: 	if (Q4SH() == 0x00) {
+  182: 		return(0x01);
+  183: 	}
+  184: 	if (getter != Q4SD()) {
+  185: 		systemMessage(getter, "To purchase items, say 'vendor buy'.");
+  186: 		return(0x00);
+  187: 	}
+  188: 	return(0x01);
+  189: }
+
+[vended.m line 216]
+  208: }
+  209: 
+  210: trigger message("checkStatus") {
+  211: 	checkStatus();
+  212: 	return(0x00);
+  213: }
+  214: 
+  215: trigger lookedat {
+→ 216: 	string Q5KK = Q4SH();
+  217: 	if (Q4SH() == 0x00) {
+  218: 		Q5KK = "FREE!";
+  219: 	}
+  220: 	if (Q4SH() < 0x00) {
+  221: 		Q5KK = "Not for sale.";
+  222: 		if (!Q4Z0(this)) {
+  223: 			setObjVar(this, "vendedPrice", getValue(this));
+  224: 			Q5KK = Q4SH();
+
+[vended.m line 217]
+  209: 
+  210: trigger message("checkStatus") {
+  211: 	checkStatus();
+  212: 	return(0x00);
+  213: }
+  214: 
+  215: trigger lookedat {
+  216: 	string Q5KK = Q4SH();
+→ 217: 	if (Q4SH() == 0x00) {
+  218: 		Q5KK = "FREE!";
+  219: 	}
+  220: 	if (Q4SH() < 0x00) {
+  221: 		Q5KK = "Not for sale.";
+  222: 		if (!Q4Z0(this)) {
+  223: 			setObjVar(this, "vendedPrice", getValue(this));
+  224: 			Q5KK = Q4SH();
+  225: 		}
+
+
+--- CALL SITES: Q4YS (2 shown) ---
+[vended.m line 45]
+   37: 
+   38: function int Q4SH() {
+   39: 	if (!hasObjVar(this, "vendedPrice")) {
+   40: 		return(0x00 - 0x01);
+   41: 	}
+   42: 	return(getObjVar(this, "vendedPrice"));
+   43: }
+   44: 
+→  45: function int Q4YS(obj b) {
+   46: 	switch(getObjType(b)) {
+   47: 	case 0x0FEF
+   48: 	case 0x0FF0
+   49: 	case 0x0FF1
+   50: 	case 0x0FF2
+   51: 		return(0x01);
+   52: 		break;
+   53: 	default
+
+[vended.m line 89]
+   81: 						return(0x00);
+   82: 					}
+   83: 				}
+   84: 				removeItem(Q4E4, 0x00);
+   85: 			}
+   86: 		}
+   87: 		return(0x01);
+   88: 	}
+→  89: 	if (Q4YS(t)) {
+   90: 		return(0x01);
+   91: 	}
+   92: 	obj Q47J = containedBy(t);
+   93: 	if (!isValid(Q47J)) {
+   94: 		bark(Q4SD(), "It's not in a container.");
+   95: 		return(0x00);
+   96: 	}
+   97: 	if (hasObjVar(Q47J, "vendedPrice")) {
+
+
+=== SCRIPT: vendor.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  vendor.Q4LE  [function]
+  vendor.Q4SD  [function]
+  vendor.Q4CG  [function]
+  vendor.Q64F  [function]
+  vendor.Q64F:Q63R  [local/param]
+  vendor.Q64F:Q5BT  [local/param]
+  vendor.Q64F:Q4FL  [local/param]
+  vendor.Q64F:Q5EB  [local/param]
+  vendor.Q64F:Q63T  [local/param]
+
+--- FULL SOURCE: vendor.m ---
+forward void Q4LE();
+
+inherits globals;
+
+function void Q4LE() {
+	list args;
+	message(getBackpack(this), "checkStatus", args);
+	return();
+}
+
+function obj Q4SD() {
+	return(getObjVar(this, "owner"));
+}
+
+function void Q4CG(obj owner) {
+	if (isMurderer(owner)) {
+		int ownerMurderCount = 0x00;
+		if (hasObjVar(this, "ownerMurderCount")) {
+			ownerMurderCount = getObjVar(this, "ownerMurderCount");
+		}
+		int murderCount = getMurderCount(owner);
+		if (murderCount > ownerMurderCount) {
+			setObjVar(this, "ownerMurderCount", murderCount);
+		}
+	}
+	return();
+}
+
+trigger message("armageddon") {
+	int Q52T = args[0x00];
+	if (Q52T >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+	callback(this, 0x7080, 0x90);
+	makeInvulnerable(this);
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "goldOwnerList")) {
+		list Q5Z4;
+		setObjVar(this, "goldOwnerList", Q5Z4);
+		setObjVar(this, "goldQuantityList", Q5Z4);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	if (!hasObjVar(this, "myAccount")) {
+		setObjVar(this, "myAccount", 0x03E8);
+	}
+	attachScript(getBackpack(this), "vended");
+	if (hasObjVar(this, "owner")) {
+		bark(this, "Greetings " + getName(Q4SD()) + ", I am " + getName(this) + " and will be working for you.");
+		Q4CG(Q4SD());
+	}
+	Q4LE();
+	return(0x00);
+}
+
+trigger use {
+	if (isDead(user)) {
+		return(0x00);
+	}
+	if (!hasObjVar(this, "owner")) {
+		setObjVar(this, "owner", user);
+		bark(this, "I am now working for " + getName(user) + ".");
+		Q4CG(user);
+	}
+	barkTo(this, user, "Take a look at my goods.");
+	int Q4Q1 = openContainer(user, getBackpack(this));
+	return(0x00);
+}
+
+trigger give {
+	if (giver != Q4SD()) {
+		barkTo(this, giver, "I can only accept items from the shop owner.");
+		return(0x00);
+	}
+	Q4CG(giver);
+	if (getObjType(givenobj) == 0x0EED) {
+		int quantity = getQuantity(givenobj);
+		deleteObject(givenobj);
+		int myAccount = quantity + getObjVar(this, "myAccount");
+		setObjVar(this, "myAccount", myAccount);
+		barkTo(this, giver, "I'll take that to fund my services.");
+		return(0x01);
+	}
+	if (!canHold(this, givenobj)) {
+		barkTo(this, giver, "I can't carry anymore.");
+		return(0x00);
+	}
+	setObjVar(givenobj, "vendedOwner", giver);
+	attachScript(givenobj, "vended");
+	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
+	return(0x01);
+}
+
+function void Q5VS(obj speaker) {
+	if (speaker == Q4SD()) {
+		Q4CG(speaker);
+		barkTo(this, speaker, "You own this shop, just take what you want.");
+		return();
+	}
+	systemMessage(speaker, "Select the item you wish to buy. ");
+	targetobj(speaker, this);
+	return();
+}
+
+function obj Q64F(obj user, obj owner, int Q63R) {
+	list goldOwnerList;
+	list goldQuantityList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	getObjListVar(goldQuantityList, this, "goldQuantityList");
+	obj Q5BT = NULL();
+	for (int i = 0x00; 0x01; i++) {
+		if (i >= numInList(goldOwnerList)) {
+			return(Q5BT);
+		}
+		obj Q4FL = goldOwnerList[i];
+		if (owner == Q4FL) {
+			int Q5EB = goldQuantityList[i];
+			if (Q5EB > Q63R) {
+				setItem(goldQuantityList, Q5EB - Q63R, i);
+				Q5EB = Q63R;
+			} else {
+				removeItem(goldOwnerList, i);
+				removeItem(goldQuantityList, i);
+			}
+			obj gold = containsObjType(this, 0x0EED);
+			if (gold != NULL()) {
+				int Q63T = getQuantity(gold);
+				if (Q5EB > Q63T) {
+					debugMessage("Tried to transfer " + Q5EB + " gold from vendor with only " + Q63T + " gold.");
+					Q5EB = Q63T;
+					clearList(goldOwnerList);
+					clearList(goldQuantityList);
+				}
+				Q5BT = createNoResObjectIn(0x0EED, getBackpack(user));
+				transferGeneric(Q5BT, gold, Q5EB);
+				break;
+			}
+		}
+	}
+	setObjVar(this, "goldOwnerList", goldOwnerList);
+	setObjVar(this, "goldQuantityList", goldQuantityList);
+	return(Q5BT);
+}
+
+function void Q4DP(obj user) {
+	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
+	if (Q4TX <= 0x00) {
+		barkTo(this, user, "You are overloaded already.");
+		return();
+	}
+	obj gold = Q64F(user, user, Q4TX);
+	if (gold == NULL()) {
+		barkTo(this, user, "I am holding no gold for you.");
+		return();
+	}
+	int quantity = getQuantity(gold);
+	if (quantity >= Q4TX) {
+		barkTo(this, user, "Here is " + quantity + " gold, all you can carry.");
+	} else {
+		barkTo(this, user, "Here is " + quantity + " gold, all I've collected.");
+	}
+	return();
+}
+
+trigger oortargetobj {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	list args;
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	obj Q63O = getTopmostContainer(usedon);
+	if (Q63O == NULL()) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (Q63O != this) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (usedon == getBackpack(this)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	if (!hasScript(usedon, "vended")) {
+		barkTo(this, user, "This item is not for sale individually.");
+		return(0x00);
+	}
+	if (!isFreelyViewable(usedon, user)) {
+		barkTo(this, user, "You can't buy that.");
+		return(0x00);
+	}
+	args = user;
+	bark(this, getName(user));
+	message(usedon, "purchase", args);
+	return(0x00);
+}
+
+trigger objaccess(0x05) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == Q4SD()) {
+		Q4CG(user);
+		return(0x00);
+	}
+	barkTo(this, user, "If you'd like to purchase an item, just say so.");
+	return(0x01);
+}
+
+trigger objaccess(0x07) {
+	if (isEditing(user)) {
+		return(0x00);
+	}
+	if (user == Q4SD()) {
+		Q4CG(user);
+		return(0x00);
+	}
+	barkTo(this, user, "I can only accept items from the shop owner.");
+	return(0x01);
+}
+
+trigger objaccess(0x08) {
+	if (isDead(user)) {
+		return(0x01);
+	}
+	if (this == usedon) {
+		return(0x01);
+	}
+	if (isRealContainer(usedon)) {
+		int Q4Q1 = openContainer(user, usedon);
+	}
+	return(0x00);
+}
+
+function int Q4TH(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list Q4E4;
+		getContents(Q4E4, item);
+		for (int i = numInList(Q4E4); i > 0x00; i--) {
+			val = val + Q4TH(Q4E4[0x00]);
+			removeItem(Q4E4, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int Q66Y = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		Q66Y = getObjVar(item, "vendedPrice");
+	}
+	if (Q66Y > val) {
+		val = Q66Y;
+	}
+	return(val);
+}
+
+function int Q4SP() {
+	int Q5MH = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+	if (hasObjVar(this, "ownerMurderCount")) {
+		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+	}
+	return(Q5MH);
+}
+
+function int Q4RQ(obj owner) {
+	list goldOwnerList;
+	getObjListVar(goldOwnerList, this, "goldOwnerList");
+	int quantity = 0x00;
+	for (int i = 0x00; i < numInList(goldOwnerList); i++) {
+		obj Q4FL = goldOwnerList[i];
+		if (owner == Q4FL) {
+			list goldQuantityList;
+			getObjListVar(goldQuantityList, this, "goldQuantityList");
+			quantity = goldQuantityList[i];
+			break;
+		}
+	}
+	return(quantity);
+}
+
+function void Q5MO(obj user) {
+	if (!isEditing(user)) {
+		if (Q4SD() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	Q4CG(user);
+	int quantity = Q4RQ(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int Q5MH = Q4SP();
+	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+	int Q5DZ = (quantity + myAccount) / Q5MH;
+	int Q4NF = Q5DZ / 0x0C;
+	if (Q5DZ > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	} else {
+		int Q582 = Q5MH - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+function void Q4DB() {
+	bark(this, "I regret nothing!");
+	list args;
+	message(getBackpack(this), "cleanup", args);
+	makeVulnerable(this);
+	setCurHP(this, 0x00);
+	loseHP(this, 0x2710);
+	return();
+}
+
+function int Q5HG() {
+	int Q5SX = Q4SP();
+	int myAccount = getObjVar(this, "myAccount");
+	myAccount = myAccount - Q5SX;
+	if (myAccount < 0x00) {
+		obj gold = Q64F(this, Q4SD(), 0x00 - myAccount);
+		if (gold != NULL()) {
+			myAccount = myAccount + getQuantity(gold);
+			deleteObject(gold);
+		}
+		if (myAccount < 0x00) {
+			Q4DB();
+			return(0x00);
+		}
+	}
+	setObjVar(this, "myAccount", myAccount);
+	return(0x01);
+}
+
+trigger callback(0x90) {
+	callback(this, 0x7080, 0x90);
+	return(Q5HG());
+}
+
+trigger speech("*") {
+	if (!isFreelyViewable(this, speaker)) {
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	list Q69B;
+	split(Q69B, arg);
+	int Q5B2 = 0x00;
+	int Q453 = 0x00;
+	for (int i = 0x00; i < numInList(Q69B); i++) {
+		string Q698 = Q69B[i];
+		if (Q698 == "vendor") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "salesperson") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "saleswoman") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "shopkeeper") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hi") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "greetings") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hello") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "yo") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hey") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "hail") {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == getName(this)) {
+			Q5B2 = 0x01;
+		}
+		if (Q698 == "buy") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "purchase") {
+			Q453 = 0x02;
+			break;
+		}
+		if (Q698 == "browse") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "view") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "look") {
+			Q453 = 0x01;
+			break;
+		}
+		if (Q698 == "collect") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "gold") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "get") {
+			Q453 = 0x03;
+			break;
+		}
+		if (Q698 == "status") {
+			Q453 = 0x04;
+			break;
+		}
+		if (Q698 == "info") {
+			Q453 = 0x04;
+			break;
+		}
+	}
+	if (!Q5B2) {
+		return(0x01);
+	}
+	int Q4ID = getDirectionInternal(getLocation(this), getLocation(speaker));
+	faceHere(this, Q4ID);
+	if (Q453 == 0x00) {
+		return(0x01);
+	}
+	switch(Q453) {
+	case 0x01
+		barkTo(this, speaker, "Take a look at my wares.");
+		int Q4Q1 = openContainer(speaker, getBackpack(this));
+		break;
+	case 0x02
+		Q5VS(speaker);
+		break;
+	case 0x03
+		Q4DP(speaker);
+		break;
+	case 0x04
+		Q5MO(speaker);
+		break;
+	}
+	return(0x00);
+}
+
+trigger objectloaded {
+	callback(this, 0x7080, 0x90);
+	callback(this, 0x00, 0x81);
+	return(0x01);
+}
+
+trigger callback(0x81) {
+	if (getCreationLoc(this) != getLocation(this)) {
+		int Q4Q1 = teleport(this, getCreationLoc(this));
+	}
+	Q4LE();
+	return(0x01);
+}
+
+trigger message("housedecay") {
+	Q4DB();
+	return(0x01);
+}
+
+trigger destroyed {
+	if (hasObjVar(this, "multi")) {
+		obj Q5AK = getObjVar(this, "multi");
+		if (isValid(Q5AK)) {
+			list args;
+			appendToList(args, this);
+			message(Q5AK, "vendordelete", args);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4LE (4 shown) ---
+[vendor.m line 1]
+→   1: forward void Q4LE();
+    2: 
+    3: inherits globals;
+    4: 
+    5: function void Q4LE() {
+    6: 	list args;
+    7: 	message(getBackpack(this), "checkStatus", args);
+    8: 	return();
+    9: }
+
+[vendor.m line 5]
+    1: forward void Q4LE();
+    2: 
+    3: inherits globals;
+    4: 
+→   5: function void Q4LE() {
+    6: 	list args;
+    7: 	message(getBackpack(this), "checkStatus", args);
+    8: 	return();
+    9: }
+   10: 
+   11: function obj Q4SD() {
+   12: 	return(getObjVar(this, "owner"));
+   13: }
+
+[vendor.m line 59]
+   51: 	if (!hasObjVar(this, "myAccount")) {
+   52: 		setObjVar(this, "myAccount", 0x03E8);
+   53: 	}
+   54: 	attachScript(getBackpack(this), "vended");
+   55: 	if (hasObjVar(this, "owner")) {
+   56: 		bark(this, "Greetings " + getName(Q4SD()) + ", I am " + getName(this) + " and will be working for you.");
+   57: 		Q4CG(Q4SD());
+   58: 	}
+→  59: 	Q4LE();
+   60: 	return(0x00);
+   61: }
+   62: 
+   63: trigger use {
+   64: 	if (isDead(user)) {
+   65: 		return(0x00);
+   66: 	}
+   67: 	if (!hasObjVar(this, "owner")) {
+
+[vendor.m line 474]
+  466: 	callback(this, 0x00, 0x81);
+  467: 	return(0x01);
+  468: }
+  469: 
+  470: trigger callback(0x81) {
+  471: 	if (getCreationLoc(this) != getLocation(this)) {
+  472: 		int Q4Q1 = teleport(this, getCreationLoc(this));
+  473: 	}
+→ 474: 	Q4LE();
+  475: 	return(0x01);
+  476: }
+  477: 
+  478: trigger message("housedecay") {
+  479: 	Q4DB();
+  480: 	return(0x01);
+  481: }
+  482: 
+
+
+--- CALL SITES: Q4SD (5 shown) ---
+[vended.m line 31]
+   23: 	}
+   24: 	removeObjVar(this, "vendedOwner");
+   25: 	removeObjVar(this, "vendedPrice");
+   26: 	removeObjVar(this, "description");
+   27: 	detachScript(this, "vended");
+   28: 	return();
+   29: }
+   30: 
+→  31: function obj Q4SD() {
+   32: 	if (hasObjVar(this, "vendedOwner")) {
+   33: 		return(getObjVar(this, "vendedOwner"));
+   34: 	}
+   35: 	return(getObjVar(Q4TJ(), "owner"));
+   36: }
+   37: 
+   38: function int Q4SH() {
+   39: 	if (!hasObjVar(this, "vendedPrice")) {
+
+[vended.m line 62]
+   54: 		return(0x00);
+   55: 		break;
+   56: 	}
+   57: 	return(0x00);
+   58: }
+   59: 
+   60: function int Q4Z0(obj t) {
+   61: 	if (hasObjVar(t, "isLocked")) {
+→  62: 		barkTo(Q4SD(), Q4SD(), "Locked items may not be made not-for-sale.");
+   63: 		return(0x01);
+   64: 	}
+   65: 	if (isContainer(t)) {
+   66: 		if (!isRealContainer(t)) {
+   67: 			switch(getObjType(t)) {
+   68: 			case 0x0EFA
+   69: 			case 0x0E3B
+   70: 				break;
+
+[vended.m line 62]
+   54: 		return(0x00);
+   55: 		break;
+   56: 	}
+   57: 	return(0x00);
+   58: }
+   59: 
+   60: function int Q4Z0(obj t) {
+   61: 	if (hasObjVar(t, "isLocked")) {
+→  62: 		barkTo(Q4SD(), Q4SD(), "Locked items may not be made not-for-sale.");
+   63: 		return(0x01);
+   64: 	}
+   65: 	if (isContainer(t)) {
+   66: 		if (!isRealContainer(t)) {
+   67: 			switch(getObjType(t)) {
+   68: 			case 0x0EFA
+   69: 			case 0x0E3B
+   70: 				break;
+
+[vended.m line 80]
+   72: 				return(0x01);
+   73: 			}
+   74: 		} else {
+   75: 			list Q4E4;
+   76: 			getContents(Q4E4, t);
+   77: 			for (int i = numInList(Q4E4); i; i--) {
+   78: 				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
+   79: 					if (!Q4Z0(Q4E4[0x00])) {
+→  80: 						barkTo(Q4SD(), Q4SD(), "To be not for sale, all contents of a container must be for sale.");
+   81: 						return(0x00);
+   82: 					}
+   83: 				}
+   84: 				removeItem(Q4E4, 0x00);
+   85: 			}
+   86: 		}
+   87: 		return(0x01);
+   88: 	}
+
+[vended.m line 80]
+   72: 				return(0x01);
+   73: 			}
+   74: 		} else {
+   75: 			list Q4E4;
+   76: 			getContents(Q4E4, t);
+   77: 			for (int i = numInList(Q4E4); i; i--) {
+   78: 				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
+   79: 					if (!Q4Z0(Q4E4[0x00])) {
+→  80: 						barkTo(Q4SD(), Q4SD(), "To be not for sale, all contents of a container must be for sale.");
+   81: 						return(0x00);
+   82: 					}
+   83: 				}
+   84: 				removeItem(Q4E4, 0x00);
+   85: 			}
+   86: 		}
+   87: 		return(0x01);
+   88: 	}
+
+
+--- CALL SITES: Q4CG (5 shown) ---
+[vendor.m line 15]
+    7: 	message(getBackpack(this), "checkStatus", args);
+    8: 	return();
+    9: }
+   10: 
+   11: function obj Q4SD() {
+   12: 	return(getObjVar(this, "owner"));
+   13: }
+   14: 
+→  15: function void Q4CG(obj owner) {
+   16: 	if (isMurderer(owner)) {
+   17: 		int ownerMurderCount = 0x00;
+   18: 		if (hasObjVar(this, "ownerMurderCount")) {
+   19: 			ownerMurderCount = getObjVar(this, "ownerMurderCount");
+   20: 		}
+   21: 		int murderCount = getMurderCount(owner);
+   22: 		if (murderCount > ownerMurderCount) {
+   23: 			setObjVar(this, "ownerMurderCount", murderCount);
+
+[vendor.m line 57]
+   49: 		setObjVar(this, "myAccount", 0x03E8);
+   50: 	}
+   51: 	if (!hasObjVar(this, "myAccount")) {
+   52: 		setObjVar(this, "myAccount", 0x03E8);
+   53: 	}
+   54: 	attachScript(getBackpack(this), "vended");
+   55: 	if (hasObjVar(this, "owner")) {
+   56: 		bark(this, "Greetings " + getName(Q4SD()) + ", I am " + getName(this) + " and will be working for you.");
+→  57: 		Q4CG(Q4SD());
+   58: 	}
+   59: 	Q4LE();
+   60: 	return(0x00);
+   61: }
+   62: 
+   63: trigger use {
+   64: 	if (isDead(user)) {
+   65: 		return(0x00);
+
+[vendor.m line 70]
+   62: 
+   63: trigger use {
+   64: 	if (isDead(user)) {
+   65: 		return(0x00);
+   66: 	}
+   67: 	if (!hasObjVar(this, "owner")) {
+   68: 		setObjVar(this, "owner", user);
+   69: 		bark(this, "I am now working for " + getName(user) + ".");
+→  70: 		Q4CG(user);
+   71: 	}
+   72: 	barkTo(this, user, "Take a look at my goods.");
+   73: 	int Q4Q1 = openContainer(user, getBackpack(this));
+   74: 	return(0x00);
+   75: }
+   76: 
+   77: trigger give {
+   78: 	if (giver != Q4SD()) {
+
+[vendor.m line 82]
+   74: 	return(0x00);
+   75: }
+   76: 
+   77: trigger give {
+   78: 	if (giver != Q4SD()) {
+   79: 		barkTo(this, giver, "I can only accept items from the shop owner.");
+   80: 		return(0x00);
+   81: 	}
+→  82: 	Q4CG(giver);
+   83: 	if (getObjType(givenobj) == 0x0EED) {
+   84: 		int quantity = getQuantity(givenobj);
+   85: 		deleteObject(givenobj);
+   86: 		int myAccount = quantity + getObjVar(this, "myAccount");
+   87: 		setObjVar(this, "myAccount", myAccount);
+   88: 		barkTo(this, giver, "I'll take that to fund my services.");
+   89: 		return(0x01);
+   90: 	}
+
+[vendor.m line 103]
+   95: 	setObjVar(givenobj, "vendedOwner", giver);
+   96: 	attachScript(givenobj, "vended");
+   97: 	int Q4Q1 = putObjContainer(givenobj, getBackpack(this));
+   98: 	return(0x01);
+   99: }
+  100: 
+  101: function void Q5VS(obj speaker) {
+  102: 	if (speaker == Q4SD()) {
+→ 103: 		Q4CG(speaker);
+  104: 		barkTo(this, speaker, "You own this shop, just take what you want.");
+  105: 		return();
+  106: 	}
+  107: 	systemMessage(speaker, "Select the item you wish to buy. ");
+  108: 	targetobj(speaker, this);
+  109: 	return();
+  110: }
+  111: 
+
+
+--- CALL SITES: Q64F (3 shown) ---
+[vendor.m line 112]
+  104: 		barkTo(this, speaker, "You own this shop, just take what you want.");
+  105: 		return();
+  106: 	}
+  107: 	systemMessage(speaker, "Select the item you wish to buy. ");
+  108: 	targetobj(speaker, this);
+  109: 	return();
+  110: }
+  111: 
+→ 112: function obj Q64F(obj user, obj owner, int Q63R) {
+  113: 	list goldOwnerList;
+  114: 	list goldQuantityList;
+  115: 	getObjListVar(goldOwnerList, this, "goldOwnerList");
+  116: 	getObjListVar(goldQuantityList, this, "goldQuantityList");
+  117: 	obj Q5BT = NULL();
+  118: 	for (int i = 0x00; 0x01; i++) {
+  119: 		if (i >= numInList(goldOwnerList)) {
+  120: 			return(Q5BT);
+
+[vendor.m line 158]
+  150: }
+  151: 
+  152: function void Q4DP(obj user) {
+  153: 	int Q4TX = (getCanCarry(user) - getWeight(user)) * 0x32;
+  154: 	if (Q4TX <= 0x00) {
+  155: 		barkTo(this, user, "You are overloaded already.");
+  156: 		return();
+  157: 	}
+→ 158: 	obj gold = Q64F(user, user, Q4TX);
+  159: 	if (gold == NULL()) {
+  160: 		barkTo(this, user, "I am holding no gold for you.");
+  161: 		return();
+  162: 	}
+  163: 	int quantity = getQuantity(gold);
+  164: 	if (quantity >= Q4TX) {
+  165: 		barkTo(this, user, "Here is " + quantity + " gold, all you can carry.");
+  166: 	} else {
+
+[vendor.m line 329]
+  321: 	return();
+  322: }
+  323: 
+  324: function int Q5HG() {
+  325: 	int Q5SX = Q4SP();
+  326: 	int myAccount = getObjVar(this, "myAccount");
+  327: 	myAccount = myAccount - Q5SX;
+  328: 	if (myAccount < 0x00) {
+→ 329: 		obj gold = Q64F(this, Q4SD(), 0x00 - myAccount);
+  330: 		if (gold != NULL()) {
+  331: 			myAccount = myAccount + getQuantity(gold);
+  332: 			deleteObject(gold);
+  333: 		}
+  334: 		if (myAccount < 0x00) {
+  335: 			Q4DB();
+  336: 			return(0x00);
+  337: 		}
+

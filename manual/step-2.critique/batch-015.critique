@@ -1,0 +1,84 @@
+[
+  {
+    "script": "housesign",
+    "commentary": "",
+    "renames": {
+      "housesign.Q5T6": { "verdict": "accept" },
+      "housesign.Q5T6:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housestuff",
+    "commentary": "",
+    "renames": {
+      "housestuff.Q4WW": { "verdict": "accept" },
+      "housestuff.Q4X0": { "verdict": "accept" },
+      "housestuff.Q4WW:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "human",
+    "commentary": "",
+    "renames": {
+      "human.Q4UX": { "verdict": "accept" },
+      "human.Q506": { "verdict": "accept" },
+      "human.Q4LD": { "verdict": "accept" },
+      "human.Q5LC": { "verdict": "accept" },
+      "human.Q4UX:Q52T": { "verdict": "accept" },
+      "human.Q506:Q4QI": { "verdict": "accept" },
+      "human.Q5LC:Q4OL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "human_funcs",
+    "commentary": "Q4J3 and Q4M4 names are swapped: Q4J3 (anim 0x20) is called for female NPCs, Q4M4 (anim 0x21) for males.",
+    "renames": {
+      "human_funcs.Q4J3": { "verdict": "suggest", "suggestion": "curtsy", "reason": "Q4J3 is invoked in the else-branch for female NPCs (getSex != 0), so the animation is a curtsy, not a bow." },
+      "human_funcs.Q4M4": { "verdict": "suggest", "suggestion": "bow", "reason": "Q4M4 is invoked when getSex == 0 (male), so the animation is a bow, not a curtsy." },
+      "human_funcs.Q50K": { "verdict": "accept" },
+      "human_funcs.Q45D": { "verdict": "accept" },
+      "human_funcs.Q4J9": { "verdict": "accept" },
+      "human_funcs.Q4CH": { "verdict": "accept" },
+      "human_funcs.Q4TQ": { "verdict": "accept" },
+      "human_funcs.Q4BO": { "verdict": "accept" },
+      "human_funcs.Q4Z8": { "verdict": "accept" },
+      "human_funcs.Q4LZ": { "verdict": "accept" },
+      "human_funcs.Q4JV": { "verdict": "accept" },
+      "human_funcs.Q5W3": { "verdict": "accept" },
+      "human_funcs.Q4J3:Q4ID": { "verdict": "accept" },
+      "human_funcs.Q4M4:Q4ID": { "verdict": "accept" },
+      "human_funcs.Q4CH:Q4QI": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q563": { "verdict": "suggest", "suggestion": "intel_level", "reason": "The 'int_' prefix clashes visually with the 'int' type keyword; 'intel_level' is unambiguous." },
+      "human_funcs.Q4TQ:Q65M": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q46X": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q54T": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q46Y": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4XO": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4WD": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4WI": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q45N": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q5M7": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q5N7": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q5N8": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4QK": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q5Z4": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4QO": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4ID": { "verdict": "accept" },
+      "human_funcs.Q4TQ:Q4TT": { "verdict": "accept" },
+      "human_funcs.Q4BO:Q5YQ": { "verdict": "accept" },
+      "human_funcs.Q4Z8:Q61K": { "verdict": "accept" },
+      "human_funcs.Q4Z8:Q60F": { "verdict": "accept" },
+      "human_funcs.Q4Z8:Q53B": { "verdict": "accept" },
+      "human_funcs.Q4LZ:Q4QI": { "verdict": "accept" },
+      "human_funcs.Q4LZ:Q609": { "verdict": "accept" },
+      "human_funcs.Q4JV:Q5H0": { "verdict": "accept" },
+      "human_funcs.Q4JV:Q609": { "verdict": "accept" },
+      "human_funcs.Q4JV:Q55T": { "verdict": "accept" },
+      "human_funcs.Q5W3:Q61K": { "verdict": "accept" },
+      "human_funcs.Q5W3:Q5XE": { "verdict": "accept" },
+      "human_funcs.Q5W3:Q5GD": { "verdict": "accept" },
+      "human_funcs.Q5W3:Q527": { "verdict": "accept" },
+      "human_funcs.Q5W3:Q4PZ": { "verdict": "accept" }
+    }
+  }
+]

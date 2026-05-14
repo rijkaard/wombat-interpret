@@ -1,0 +1,28 @@
+{
+  "carpentry.Q5QS": "select_tables",
+  "carpentry.Q5QR": "select_misc",
+  "carpentry.Q5QR:Q4AF": "items",
+
+  "casting.Q4AR": "end_casting",
+
+  "cityguard.Q4K7": "warn_target",
+  "cityguard.Q4K7:Q5N7": "message",
+  "cityguard.Q4K7:Q5N8": "messages",
+  "cityguard.Q4K7:Q5H4": "bark_str",
+  "cityguard.Q4K7:Q602": "dir",
+  "cityguard.Q4K7:Q4GZ": "notoriety_str",
+  "cityguard.Q4K7:Q4H0": "rep",
+  "cityguard.Q4K7:Q60O": "rep_level",
+  "cityguard.Q4K7:Q60R": "msg_index",
+  "cityguard.Q4K6": "attack_target",
+  "cityguard.Q4K6:Q5N7": "message",
+  "cityguard.Q4K6:Q5N8": "messages",
+  "cityguard.Q4K6:Q5H4": "bark_str",
+  "cityguard.Q4K6:Q602": "dir",
+  "cityguard.Q4K6:Q4GZ": "notoriety_str",
+  "cityguard.Q4K6:Q4H0": "rep",
+
+  "comcrystal.Q42O": "get_link_count",
+  "comcrystal.Q431": "has_charges",
+  "comcrystal.Q42M": "get_charges"
+}

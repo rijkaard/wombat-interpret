@@ -1,0 +1,16 @@
+{
+  "globals.Q5RE": "set_look_text",
+  "globals.Q5QJ": "destroy_if_not_in_spellbook",
+  "globals.Q50B": "is_in_lost_lands",
+  "globals.Q50C": "is_restricted_npc_type",
+  "guard.Q4UH": "add_to_guard_list",
+  "guard.Q4UH:Q4UI": "target",
+  "guard.Q4UH:Q607": "guard",
+  "guard.Q4UH:Q517": "guards",
+  "guard.Q5WC": "remove_from_guard_list",
+  "guard.Q5WC:Q4IO": "target",
+  "guard.Q4ZW": "is_patrol_active",
+  "guard.Q4ZW:Q5HY": "target",
+  "guard.Q4ZW:Q5SZ": "continue_patrol",
+  "guarded.Q41I": "debug_corpse_check"
+}

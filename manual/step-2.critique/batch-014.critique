@@ -1,0 +1,81 @@
+[
+  {
+    "script": "hidesk",
+    "commentary": "Q4V8 checks if 'it' can see any member of the list, not if any member can see 'it' — the proposed name reverses the direction.",
+    "renames": {
+      "hidesk.Q4V8": { "verdict": "suggest", "suggestion": "can_see_any", "reason": "canSeeObj(it, Q4CZ) tests whether 'it' sees any entry in the list; 'any_can_see' implies the inverse direction." },
+      "hidesk.Q4V8:Q4CZ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "hintgivetest",
+    "commentary": "Both Q43A and Q43B already declare a local variable named 'desc', so renaming Q5UI to 'desc' would produce a name collision in both functions.",
+    "renames": {
+      "hintgivetest.Q43A": { "verdict": "accept" },
+      "hintgivetest.Q43B": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q4XN": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q65M": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5MV": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q4RC": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5UI": { "verdict": "suggest", "suggestion": "hint_desc", "reason": "Both functions already declare 'desc' as a separate local; 'hint_desc' avoids the collision and clarifies this is the raw description from getHint." },
+      "hintgivetest.Q43A:Q5IY": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5J0": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q45N": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5NC": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5ND": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q5M7": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q63A": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q63B": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q4D0": { "verdict": "accept" },
+      "hintgivetest.Q43A:Q4ID": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q4XN": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q65M": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5MV": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q4RC": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5UI": { "verdict": "suggest", "suggestion": "hint_desc", "reason": "Same collision with existing 'desc' local as in Q43A." },
+      "hintgivetest.Q43B:Q5IY": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5J0": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q45N": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5NC": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5ND": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q5M7": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q63A": { "verdict": "accept" },
+      "hintgivetest.Q43B:Q63B": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housedeed",
+    "commentary": "Q5CV in Q4WV is proposed as 'loc', which shadows the 'loc' type keyword; 'place' is safer and consistent with the rest of the codebase.",
+    "renames": {
+      "housedeed.Q4WV": { "verdict": "accept" },
+      "housedeed.Q4WT": { "verdict": "accept" },
+      "housedeed.Q4WV:Q5AO": { "verdict": "accept" },
+      "housedeed.Q4WV:Q5CV": { "verdict": "suggest", "suggestion": "place", "reason": "'loc' is a type keyword in Wombat and would shadow it; 'place' is the convention used elsewhere in this codebase for location parameters." },
+      "housedeed.Q4WT:Q5AO": { "verdict": "accept" },
+      "housedeed.Q4WT:Q5AB": { "verdict": "accept" },
+      "housedeed.Q4WT:Q5AP": { "verdict": "accept" },
+      "housedeed.Q4WT:Q575": { "verdict": "accept" },
+      "housedeed.Q4WT:Q51X": { "verdict": "accept" },
+      "housedeed.Q4WT:Q51W": { "verdict": "accept" },
+      "housedeed.Q4WT:Q47G": { "verdict": "accept" },
+      "housedeed.Q4WT:Q55T": { "verdict": "accept" },
+      "housedeed.Q4WT:Q4EJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "housekey",
+    "commentary": "",
+    "renames": {
+      "housekey.Q53Q": { "verdict": "accept" },
+      "housekey.Q666": { "verdict": "accept" },
+      "housekey.Q50T": { "verdict": "accept" },
+      "housekey.Q4X7": { "verdict": "accept" },
+      "housekey.Q4VG": { "verdict": "accept" },
+      "housekey.Q51P": { "verdict": "accept" },
+      "housekey.Q4X7:Q667": { "verdict": "accept" },
+      "housekey.Q4X7:Q55T": { "verdict": "accept" },
+      "housekey.Q4X7:Q4EJ": { "verdict": "accept" },
+      "housekey.Q51P:Q667": { "verdict": "accept" }
+    }
+  }
+]

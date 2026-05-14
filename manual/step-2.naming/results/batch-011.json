@@ -1,0 +1,21 @@
+{
+  "convo.Q4E7": "do_attack",
+
+  "cook.Q4Z2": "is_cooking_surface",
+  "cook.Q4Z2:Q66P": "obj_type",
+  "cook.Q4Z2:Q4PD": "result",
+
+  "corpse.Q4RG": "get_controller",
+  "corpse.Q4UW": "notify_unhealthy_access",
+  "corpse.Q4UW:Q4ED": "body_type",
+
+  "cow.Q635": "do_attack_anim",
+
+  "daemtrap.Q4MG": "summon_daemon",
+  "daemtrap.Q4MG:Q5DR": "nearby",
+  "daemtrap.Q4MG:Q5FG": "dest_objs",
+
+  "decounselor.Q4JA": "check_counselor_renewal",
+
+  "decounselor2.Q4JA": "check_counselor_renewal"
+}

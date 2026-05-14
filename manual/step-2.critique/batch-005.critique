@@ -1,0 +1,46 @@
+[
+  {
+    "script": "comcrystal",
+    "commentary": "",
+    "renames": {
+      "comcrystal.Q42O": { "verdict": "accept" },
+      "comcrystal.Q431": { "verdict": "accept" },
+      "comcrystal.Q42M": { "verdict": "accept" },
+      "comcrystal.Q4YY": { "verdict": "accept" },
+      "comcrystal.Q5RA": { "verdict": "accept" },
+      "comcrystal.Q656": { "verdict": "accept" },
+      "comcrystal.Q4SO": { "verdict": "accept" },
+      "comcrystal.Q442": { "verdict": "accept" },
+      "comcrystal.Q4YY:Q4XN": { "verdict": "accept" },
+      "comcrystal.Q4YY:Q5NC": { "verdict": "accept" },
+      "comcrystal.Q656:Q4XN": { "verdict": "accept" },
+      "comcrystal.Q4SO:Q65M": { "verdict": "suggest", "suggestion": "type", "reason": "obj_type is redundant verbosity for a local in a short switch function; type is unambiguous in scope." }
+    }
+  },
+  {
+    "script": "comprobe",
+    "commentary": "",
+    "renames": {
+      "comprobe.Q4DU": { "verdict": "accept" },
+      "comprobe.Q4DU:Q5T8": { "verdict": "accept" },
+      "comprobe.Q4DU:Q56S": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "comreceiver",
+    "commentary": "",
+    "renames": {
+      "comreceiver.Q4DQ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "conttest",
+    "commentary": "",
+    "renames": {
+      "conttest.Q4P6": { "verdict": "accept" },
+      "conttest.Q4P6:Q4E2": { "verdict": "accept" },
+      "conttest.Q4P6:Q65M": { "verdict": "accept" },
+      "conttest.Q4P6:Q4XN": { "verdict": "suggest", "suggestion": "item", "reason": "Naming a variable obj produces the declaration obj obj; which shadows the type keyword." }
+    }
+  }
+]

@@ -1,0 +1,963 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+removeItem(list, int)
+clearList(list)
+printList(list)
+copyList(list, list)
+int objtoint(obj)
+concat(str, str)
+targetobj(obj, obj)
+attachScript(obj, str)
+callback(obj, int, int)
+message(obj, str, list)
+multimessage(obj, str, list)
+multiMessage(obj, str, list)
+multiMessageToLoc(loc, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setDefaultReturn(int)
+int teleportNoFall(obj, loc)
+deleteObjectNoFall(obj)
+setType(obj, int)
+int getDefaultTextHue(obj)
+int isPlayer(obj)
+obj getTopmostContainer(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getRelayLoc(obj)
+systemMessage(obj, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+int isInMap(loc)
+str getName(obj)
+int isValid(obj)
+obj createGlobalObjectIn(int, obj)
+destroyOne(obj)
+int isEditing(obj)
+
+=== SCRIPT: comcrystal.m ===
+
+Q-CODES TO NAME:
+  comcrystal.Q4YY  [function]
+  comcrystal.Q4YY:Q4XN  [local/param]
+  comcrystal.Q4YY:Q5NC  [local/param]
+  comcrystal.Q5RA  [function]
+  comcrystal.Q656  [function]
+  comcrystal.Q656:Q4XN  [local/param]
+  comcrystal.Q4SO  [function]
+  comcrystal.Q4SO:Q65M  [local/param]
+  comcrystal.Q442  [function]
+
+--- FULL SOURCE: comcrystal.m ---
+member int charges;
+
+member list Q535;
+
+member int Q454;
+
+member int Q55T;
+
+function int Q42O() {
+	return(numInList(Q535));
+}
+
+function int Q431() {
+	if (charges != 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q42M() {
+	return(charges);
+}
+
+function void Q41H(obj Q4XN) {
+	int value = 0x00;
+	if (hasObjVar(Q4XN, "mybasevalue")) {
+		value = getObjVar(Q4XN, "mybasevalue");
+	}
+	int Q4AX = Q42M();
+	int Q5BE = 0x00;
+	if (Q4AX < 0x00) {
+		Q5BE = 0x03E7;
+	} else {
+		Q5BE = 0x01 * Q4AX / 0x0A;
+	}
+	Q5BE = Q5BE + 0x05;
+	if (Q5BE != value) {
+		setObjVar(Q4XN, "mybasevalue", Q5BE);
+	}
+	return();
+}
+
+function void Q43X(int newcharges) {
+	charges = newcharges;
+	Q41H(this);
+	return();
+}
+
+function void Q43Z(int newcharges) {
+	Q43X(newcharges);
+	return();
+}
+
+function int Q580(int Q463) {
+	charges = charges + Q463;
+	Q41H(this);
+	return(charges);
+}
+
+function int Q4YY(obj Q4XN) {
+	int Q5NC = hasObjVar(Q4XN, "isComCrystal");
+	return(Q5NC);
+}
+
+function void Q5RA(obj it, int status) {
+	int newType = 0x1ECD;
+	if (status) {
+		newType = 0x1ED0;
+	}
+	if (getObjType(it) != newType) {
+		setType(it, newType);
+	}
+	return();
+}
+
+function void Q5R8(obj it, int status) {
+	Q454 = status;
+	Q5RA(it, Q454);
+	return();
+}
+
+function int Q63I(obj user, obj Q4XN) {
+	if (Q454) {
+		Q5R8(Q4XN, 0x00);
+		systemMessage(user, "You turn the crystal off.");
+	} else {
+		Q5R8(Q4XN, 0x01);
+		systemMessage(user, "You turn the crystal on.");
+	}
+	return(Q454);
+}
+
+function int Q656(obj user, obj Q4XN) {
+	if (isInList(Q535, Q4XN)) {
+		systemMessage(user, "This crystal is already linked with that crystal.");
+		return(0x00);
+	}
+	appendToList(Q535, Q4XN);
+	systemMessage(user, "That crystal has been linked to this crystal.");
+	return(0x01);
+}
+
+function int Q4BE(obj Q4XN, obj user) {
+	if (!Q431()) {
+		systemMessage(user, "This crystal is out of charges.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q5QW(obj sender, obj speaker, string arg) {
+	if (!Q431()) {
+		return(0x00);
+	}
+	list Q5QZ;
+	appendToList(Q5QZ, speaker);
+	string Q5R1 = getName(speaker);
+	appendToList(Q5QZ, Q5R1);
+	int Q5UG = getDefaultTextHue(speaker);
+	appendToList(Q5QZ, Q5UG);
+	appendToList(Q5QZ, arg);
+	int num = numInList(Q535);
+	int Q4EJ;
+	for (Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		obj Q5R3 = Q535[Q4EJ];
+		multimessage(Q5R3, "comspeech", Q5QZ);
+		if (Q580((0x00 - 0x01)) == 0x00) {
+			Q63I(speaker, sender);
+			break;
+		}
+	}
+	return(Q4EJ);
+}
+
+function void Q4CR() {
+	if (hasObjVar(this, "newcharges")) {
+		int newcharges = getObjVar(this, "newcharges");
+		removeObjVar(this, "newcharges");
+		Q43X(newcharges);
+	}
+	return();
+}
+
+function string Q4S3() {
+	string name;
+	if (Q454) {
+		concat(name, "an active ");
+	} else {
+		concat(name, "an inactive ");
+	}
+	concat(name, "crystal of communication");
+	concat(name, " with ");
+	int Q4AX = Q42M();
+	if (Q4AX < 0x00) {
+		concat(name, "infinite");
+	} else {
+		name = name + Q4AX;
+	}
+	concat(name, " charges");
+	int Q5EU = Q42O();
+	if (Q5EU > 0x00) {
+		concat(name, " and ");
+		name = name + Q5EU;
+		concat(name, " links");
+	}
+	return(name);
+}
+
+function void Q5RE() {
+	string name = Q4S3();
+	setObjVar(this, "lookAtText", name);
+	return();
+}
+
+function int Q4SO(obj it) {
+	int Q65M = getObjType(it);
+	int power = 0x00 - 0x01;
+	switch(Q65M) {
+	case 0x0F25
+	case 0x0F15
+	case 0x0F23
+	case 0x0F24
+	case 0x0F2C
+		power = 0x01F4;
+		break;
+	case 0x0F0A
+	case 0x0F14
+	case 0x0F1A
+	case 0x0F1C
+	case 0x0F1D
+	case 0x0F2A
+	case 0x0F2B
+	case 0x0F18
+	case 0x0F1E
+	case 0x0F20
+	case 0x0F2D
+		power = 0x02EE;
+		break;
+	case 0x0F10
+	case 0x0F2F
+	case 0x0F11
+	case 0x0F12
+	case 0x0F19
+	case 0x0F1F
+	case 0x0F16
+	case 0x0F17
+	case 0x0F22
+	case 0x0F2E
+		power = 0x03E8;
+		break;
+	case 0x0F0F
+	case 0x0F1B
+	case 0x0F21
+		power = 0x04E2;
+		break;
+	case 0x0F26
+	case 0x0F27
+	case 0x0F28
+	case 0x0F29
+	case 0x0F30
+		power = 0x07D0;
+		break;
+	}
+	return(power);
+}
+
+function void Q442(obj it) {
+	destroyOne(it);
+	return();
+}
+
+function int Q4CL(obj it, obj user) {
+	obj Q4E2 = getTopmostContainer(it);
+	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+		return(0x00);
+	}
+	int power;
+	power = Q4SO(it);
+	if (power <= 0x00) {
+		return(0x00);
+	}
+	if (Q42M() < 0x00) {
+		systemMessage(user, "This crystal can not be recharged.");
+		return(0x00);
+	}
+	if (Q42M() >= Q55T) {
+		systemMessage(user, "This crystal is already fully charged.");
+		return(0x00);
+	}
+	int num = charges + power;
+	if (num >= Q55T) {
+		num = Q55T;
+		systemMessage(user, "You completely recharge the crystal.");
+	} else {
+		systemMessage(user, "You recharge the crystal.");
+	}
+	Q43X(num);
+	Q442(it);
+	Q5RE();
+	return(0x01);
+}
+
+trigger creation {
+	Q55T = 0x07D0;
+	Q43Z(0x01F4);
+	setObjVar(this, "isComCrystal", 0x01);
+	Q5R8(this, 0x00);
+	Q4CR();
+	Q5RE();
+	attachScript(this, "speechrelay");
+	return(0x01);
+}
+
+trigger lookedat {
+	Q5RE();
+	string name = Q4S3();
+	barkTo(this, looker, name);
+	return(0x00);
+}
+
+trigger use {
+	targetobj(user, this);
+	return(0x01);
+}
+
+trigger targetobj {
+	if (!isValid(usedon)) {
+		return(0x00);
+	}
+	if (Q4CL(usedon, user)) {
+		return(0x00);
+	}
+	if (!Q4BE(this, user)) {
+		return(0x00);
+	}
+	if (usedon == this) {
+		Q63I(user, this);
+	} else {
+		if (Q4YY(usedon)) {
+			Q656(user, usedon);
+		} else {
+			systemMessage(user, "You can not use this crystal on that.");
+		}
+	}
+	return(0x01);
+}
+
+trigger message("speechrelayed") {
+	Q4CR();
+	if (Q454) {
+		int Q527 = Q5QW(this, args[0x00], args[0x01]);
+		Q5RE();
+	}
+	return(0x00);
+}
+
+trigger message("comspeech") {
+	string Q5R1 = args[0x01];
+	int Q5R0 = args[0x02];
+	string Q5R5 = args[0x03];
+	string Q5CR;
+	obj Q4E2 = getTopmostContainer(this);
+	if ((Q4E2 != NULL())) {
+		if (isPlayer(Q4E2)) {
+			concat(Q5CR, "Crystal: ");
+		}
+	}
+	concat(Q5CR, Q5R1);
+	concat(Q5CR, " says ");
+	concat(Q5CR, Q5R5);
+	int Q5NC = 0x01;
+	if (Q4E2 == NULL()) {
+		Q5NC = superBark(this, Q5CR, Q5R0, 0x03, 0x07);
+	} else {
+		if (isPlayer(Q4E2)) {
+			Q5NC = textMessage(Q4E2, Q5CR, Q5R0, 0x03, 0x06);
+		} else {
+			Q5NC = superBark(Q4E2, Q5CR, Q5R0, 0x03, 0x07);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4YY (2 shown) ---
+[comcrystal.m line 60]
+   52: }
+   53: 
+   54: function int Q580(int Q463) {
+   55: 	charges = charges + Q463;
+   56: 	Q41H(this);
+   57: 	return(charges);
+   58: }
+   59: 
+→  60: function int Q4YY(obj Q4XN) {
+   61: 	int Q5NC = hasObjVar(Q4XN, "isComCrystal");
+   62: 	return(Q5NC);
+   63: }
+   64: 
+   65: function void Q5RA(obj it, int status) {
+   66: 	int newType = 0x1ECD;
+   67: 	if (status) {
+   68: 		newType = 0x1ED0;
+
+[comcrystal.m line 299]
+  291: 		return(0x00);
+  292: 	}
+  293: 	if (!Q4BE(this, user)) {
+  294: 		return(0x00);
+  295: 	}
+  296: 	if (usedon == this) {
+  297: 		Q63I(user, this);
+  298: 	} else {
+→ 299: 		if (Q4YY(usedon)) {
+  300: 			Q656(user, usedon);
+  301: 		} else {
+  302: 			systemMessage(user, "You can not use this crystal on that.");
+  303: 		}
+  304: 	}
+  305: 	return(0x01);
+  306: }
+  307: 
+
+
+--- CALL SITES: Q5RA (2 shown) ---
+[comcrystal.m line 65]
+   57: 	return(charges);
+   58: }
+   59: 
+   60: function int Q4YY(obj Q4XN) {
+   61: 	int Q5NC = hasObjVar(Q4XN, "isComCrystal");
+   62: 	return(Q5NC);
+   63: }
+   64: 
+→  65: function void Q5RA(obj it, int status) {
+   66: 	int newType = 0x1ECD;
+   67: 	if (status) {
+   68: 		newType = 0x1ED0;
+   69: 	}
+   70: 	if (getObjType(it) != newType) {
+   71: 		setType(it, newType);
+   72: 	}
+   73: 	return();
+
+[comcrystal.m line 78]
+   70: 	if (getObjType(it) != newType) {
+   71: 		setType(it, newType);
+   72: 	}
+   73: 	return();
+   74: }
+   75: 
+   76: function void Q5R8(obj it, int status) {
+   77: 	Q454 = status;
+→  78: 	Q5RA(it, Q454);
+   79: 	return();
+   80: }
+   81: 
+   82: function int Q63I(obj user, obj Q4XN) {
+   83: 	if (Q454) {
+   84: 		Q5R8(Q4XN, 0x00);
+   85: 		systemMessage(user, "You turn the crystal off.");
+   86: 	} else {
+
+
+--- CALL SITES: Q656 (2 shown) ---
+[comcrystal.m line 93]
+   85: 		systemMessage(user, "You turn the crystal off.");
+   86: 	} else {
+   87: 		Q5R8(Q4XN, 0x01);
+   88: 		systemMessage(user, "You turn the crystal on.");
+   89: 	}
+   90: 	return(Q454);
+   91: }
+   92: 
+→  93: function int Q656(obj user, obj Q4XN) {
+   94: 	if (isInList(Q535, Q4XN)) {
+   95: 		systemMessage(user, "This crystal is already linked with that crystal.");
+   96: 		return(0x00);
+   97: 	}
+   98: 	appendToList(Q535, Q4XN);
+   99: 	systemMessage(user, "That crystal has been linked to this crystal.");
+  100: 	return(0x01);
+  101: }
+
+[comcrystal.m line 300]
+  292: 	}
+  293: 	if (!Q4BE(this, user)) {
+  294: 		return(0x00);
+  295: 	}
+  296: 	if (usedon == this) {
+  297: 		Q63I(user, this);
+  298: 	} else {
+  299: 		if (Q4YY(usedon)) {
+→ 300: 			Q656(user, usedon);
+  301: 		} else {
+  302: 			systemMessage(user, "You can not use this crystal on that.");
+  303: 		}
+  304: 	}
+  305: 	return(0x01);
+  306: }
+  307: 
+  308: trigger message("speechrelayed") {
+
+
+--- CALL SITES: Q4SO (2 shown) ---
+[comcrystal.m line 175]
+  167: }
+  168: 
+  169: function void Q5RE() {
+  170: 	string name = Q4S3();
+  171: 	setObjVar(this, "lookAtText", name);
+  172: 	return();
+  173: }
+  174: 
+→ 175: function int Q4SO(obj it) {
+  176: 	int Q65M = getObjType(it);
+  177: 	int power = 0x00 - 0x01;
+  178: 	switch(Q65M) {
+  179: 	case 0x0F25
+  180: 	case 0x0F15
+  181: 	case 0x0F23
+  182: 	case 0x0F24
+  183: 	case 0x0F2C
+
+[comcrystal.m line 238]
+  230: }
+  231: 
+  232: function int Q4CL(obj it, obj user) {
+  233: 	obj Q4E2 = getTopmostContainer(it);
+  234: 	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+  235: 		return(0x00);
+  236: 	}
+  237: 	int power;
+→ 238: 	power = Q4SO(it);
+  239: 	if (power <= 0x00) {
+  240: 		return(0x00);
+  241: 	}
+  242: 	if (Q42M() < 0x00) {
+  243: 		systemMessage(user, "This crystal can not be recharged.");
+  244: 		return(0x00);
+  245: 	}
+  246: 	if (Q42M() >= Q55T) {
+
+
+--- CALL SITES: Q442 (2 shown) ---
+[comcrystal.m line 227]
+  219: 	case 0x0F29
+  220: 	case 0x0F30
+  221: 		power = 0x07D0;
+  222: 		break;
+  223: 	}
+  224: 	return(power);
+  225: }
+  226: 
+→ 227: function void Q442(obj it) {
+  228: 	destroyOne(it);
+  229: 	return();
+  230: }
+  231: 
+  232: function int Q4CL(obj it, obj user) {
+  233: 	obj Q4E2 = getTopmostContainer(it);
+  234: 	if ((Q4E2 != NULL()) && (Q4E2 != user)) {
+  235: 		return(0x00);
+
+[comcrystal.m line 258]
+  250: 	int num = charges + power;
+  251: 	if (num >= Q55T) {
+  252: 		num = Q55T;
+  253: 		systemMessage(user, "You completely recharge the crystal.");
+  254: 	} else {
+  255: 		systemMessage(user, "You recharge the crystal.");
+  256: 	}
+  257: 	Q43X(num);
+→ 258: 	Q442(it);
+  259: 	Q5RE();
+  260: 	return(0x01);
+  261: }
+  262: 
+  263: trigger creation {
+  264: 	Q55T = 0x07D0;
+  265: 	Q43Z(0x01F4);
+  266: 	setObjVar(this, "isComCrystal", 0x01);
+
+
+=== SCRIPT: comprobe.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  comprobe.Q4DU  [function]
+  comprobe.Q4DU:Q5T8  [local/param]
+  comprobe.Q4DU:Q56S  [local/param]
+
+--- FULL SOURCE: comprobe.m ---
+inherits globals;
+
+member obj recipient;
+
+member list Q56Q;
+
+trigger decay {
+	return(0x00);
+}
+
+trigger creation {
+	recipient = getObjVar(this, "recipient");
+	removeObjVar(this, "recipient");
+	return(0x01);
+}
+
+trigger callback(0x4E) {
+	deleteObjectNoFall(this);
+	return(0x00);
+}
+
+trigger lookedat {
+	if (!isEditing(looker)) {
+		return(0x00);
+	}
+	systemMessage(looker, "Messages for " + objtoint(recipient) + ":");
+	int Q5T8 = numInList(Q56Q);
+	printList(Q56Q);
+	for (int i = 0x00; i < Q5T8; i++) {
+		string Q56S = oprlist(Q56Q[0x00], 0x00);
+		systemMessage(looker, Q56S);
+	}
+	return(0x00);
+}
+
+function void Q4DU() {
+	int Q5T8 = numInList(Q56Q);
+	for (int i = 0x00; i < Q5T8; i++) {
+		list args;
+		copyList(args, Q56Q[0x00]);
+		string Q56S = args[0x00];
+		removeItem(args, 0x00);
+		message(recipient, Q56S, args);
+		removeItem(Q56Q, 0x00);
+	}
+	deleteObjectNoFall(this);
+	return();
+}
+
+trigger message("addMessage") {
+	appendToList(Q56Q, args);
+	callback(this, 0x00278D00, 0x4E);
+	return(0x00);
+}
+
+trigger message("consolidate") {
+	if (this == sender) {
+		return(0x01);
+	}
+	obj Q5R4 = args[0x00];
+	if (recipient != Q5R4) {
+		return(0x01);
+	}
+	int Q5T8 = numInList(Q56Q);
+	for (int i = 0x00; i < Q5T8; i++) {
+		message(sender, "addMessage", Q56Q[0x00]);
+		removeItem(Q56Q, 0x00);
+	}
+	setDefaultReturn(0x01);
+	deleteObjectNoFall(this);
+	return(0x01);
+}
+
+trigger message("collect") {
+	if (recipient != sender) {
+		return(0x01);
+	}
+	if (isValid(recipient)) {
+		Q4DU();
+		return(0x01);
+	}
+	loc Q5XM = args[0x00];
+	if (!isInMap(Q5XM)) {
+		int Q4Q1 = teleportNoFall(this, Q5XM);
+	}
+	return(0x01);
+}
+
+function void teleported() {
+	loc Q4WK = getRelayLoc(recipient);
+	if (getLocation(this) == Q4WK) {
+		list args;
+		appendToList(args, recipient);
+		messageToRange(Q4WK, 0x01, "consolidate", args);
+		clearList(args);
+		multiMessage(recipient, "requestCollection", args);
+	} else {
+		if (isValid(recipient)) {
+			Q4DU();
+		} else {
+			int Q4Q1 = teleportNoFall(this, Q4WK);
+		}
+	}
+	return();
+}
+
+trigger message("teleported") {
+	teleported();
+	return(0x01);
+}
+
+trigger objectloaded {
+	teleported();
+	return(0x01);
+}
+
+trigger serverswitch {
+	teleported();
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4DU (3 shown) ---
+[comprobe.m line 36]
+   28: 	printList(Q56Q);
+   29: 	for (int i = 0x00; i < Q5T8; i++) {
+   30: 		string Q56S = oprlist(Q56Q[0x00], 0x00);
+   31: 		systemMessage(looker, Q56S);
+   32: 	}
+   33: 	return(0x00);
+   34: }
+   35: 
+→  36: function void Q4DU() {
+   37: 	int Q5T8 = numInList(Q56Q);
+   38: 	for (int i = 0x00; i < Q5T8; i++) {
+   39: 		list args;
+   40: 		copyList(args, Q56Q[0x00]);
+   41: 		string Q56S = args[0x00];
+   42: 		removeItem(args, 0x00);
+   43: 		message(recipient, Q56S, args);
+   44: 		removeItem(Q56Q, 0x00);
+
+[comprobe.m line 79]
+   71: 	return(0x01);
+   72: }
+   73: 
+   74: trigger message("collect") {
+   75: 	if (recipient != sender) {
+   76: 		return(0x01);
+   77: 	}
+   78: 	if (isValid(recipient)) {
+→  79: 		Q4DU();
+   80: 		return(0x01);
+   81: 	}
+   82: 	loc Q5XM = args[0x00];
+   83: 	if (!isInMap(Q5XM)) {
+   84: 		int Q4Q1 = teleportNoFall(this, Q5XM);
+   85: 	}
+   86: 	return(0x01);
+   87: }
+
+[comprobe.m line 99]
+   91: 	if (getLocation(this) == Q4WK) {
+   92: 		list args;
+   93: 		appendToList(args, recipient);
+   94: 		messageToRange(Q4WK, 0x01, "consolidate", args);
+   95: 		clearList(args);
+   96: 		multiMessage(recipient, "requestCollection", args);
+   97: 	} else {
+   98: 		if (isValid(recipient)) {
+→  99: 			Q4DU();
+  100: 		} else {
+  101: 			int Q4Q1 = teleportNoFall(this, Q4WK);
+  102: 		}
+  103: 	}
+  104: 	return();
+  105: }
+  106: 
+  107: trigger message("teleported") {
+
+
+=== SCRIPT: comreceiver.m ===
+Inherits: guildbase → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  comreceiver.Q4DQ  [function]
+
+--- FULL SOURCE: comreceiver.m ---
+inherits guildbase;
+
+function void Q4DQ() {
+	list args;
+	appendToList(args, getLocation(this));
+	multiMessageToLoc(getRelayLoc(this), "collect", args);
+	return();
+}
+
+trigger online {
+	Q4DQ();
+	return(0x01);
+}
+
+trigger serverswitch {
+	Q4DQ();
+	return(0x01);
+}
+
+trigger message("requestCollection") {
+	Q4DQ();
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4DQ (4 shown) ---
+[comreceiver.m line 3]
+    1: inherits guildbase;
+    2: 
+→   3: function void Q4DQ() {
+    4: 	list args;
+    5: 	appendToList(args, getLocation(this));
+    6: 	multiMessageToLoc(getRelayLoc(this), "collect", args);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger online {
+   11: 	Q4DQ();
+
+[comreceiver.m line 11]
+    3: function void Q4DQ() {
+    4: 	list args;
+    5: 	appendToList(args, getLocation(this));
+    6: 	multiMessageToLoc(getRelayLoc(this), "collect", args);
+    7: 	return();
+    8: }
+    9: 
+   10: trigger online {
+→  11: 	Q4DQ();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger serverswitch {
+   16: 	Q4DQ();
+   17: 	return(0x01);
+   18: }
+   19: 
+
+[comreceiver.m line 16]
+    8: }
+    9: 
+   10: trigger online {
+   11: 	Q4DQ();
+   12: 	return(0x01);
+   13: }
+   14: 
+   15: trigger serverswitch {
+→  16: 	Q4DQ();
+   17: 	return(0x01);
+   18: }
+   19: 
+   20: trigger message("requestCollection") {
+   21: 	Q4DQ();
+   22: 	return(0x01);
+   23: }
+   24: 
+
+[comreceiver.m line 21]
+   13: }
+   14: 
+   15: trigger serverswitch {
+   16: 	Q4DQ();
+   17: 	return(0x01);
+   18: }
+   19: 
+   20: trigger message("requestCollection") {
+→  21: 	Q4DQ();
+   22: 	return(0x01);
+   23: }
+   24: 
+
+
+=== SCRIPT: conttest.m ===
+
+Q-CODES TO NAME:
+  conttest.Q4P6  [function]
+  conttest.Q4P6:Q4E2  [local/param]
+  conttest.Q4P6:Q65M  [local/param]
+  conttest.Q4P6:Q4XN  [local/param]
+
+--- FULL SOURCE: conttest.m ---
+function int Q4P6(obj Q4E2, int Q65M) {
+	int num = 0x00;
+	obj Q4XN;
+	for (; num < Q65M; num++) {
+		Q4XN = createGlobalObjectIn(Q65M, Q4E2);
+	}
+	return(0x01);
+}
+
+trigger speech("*") {
+	int Q5NC = Q4P6(this, 0x13FA);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4P6 (2 shown) ---
+[conttest.m line 1]
+→   1: function int Q4P6(obj Q4E2, int Q65M) {
+    2: 	int num = 0x00;
+    3: 	obj Q4XN;
+    4: 	for (; num < Q65M; num++) {
+    5: 		Q4XN = createGlobalObjectIn(Q65M, Q4E2);
+    6: 	}
+    7: 	return(0x01);
+    8: }
+    9: 
+
+[conttest.m line 11]
+    3: 	obj Q4XN;
+    4: 	for (; num < Q65M; num++) {
+    5: 		Q4XN = createGlobalObjectIn(Q65M, Q4E2);
+    6: 	}
+    7: 	return(0x01);
+    8: }
+    9: 
+   10: trigger speech("*") {
+→  11: 	int Q5NC = Q4P6(this, 0x13FA);
+   12: 	return(0x01);
+   13: }
+   14: 
+

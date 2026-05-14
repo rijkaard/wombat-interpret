@@ -1,0 +1,1149 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+removeSpecificItem(list, any)
+split(list, str)
+concat(str, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+int hasScript(obj, str)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int random(int, int)
+setDefaultTextHue(obj, int)
+sfx(loc, int, int)
+int isFacingPerson(obj, obj)
+int isPlayer(obj)
+int isDead(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+loc getLocation(obj)
+int getFameLevel(obj)
+str getOrcishSyllable(int)
+str getWispishSyllable(int)
+str getLizardishSyllable(int)
+str getRattishSyllable(int)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int canSeeObj(obj, obj)
+int isValid(obj)
+getTargets(list, obj)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+resetMultiCarriedDecay(obj)
+int getDecayCount(obj)
+int getDecayMax(obj)
+int setDecayCount(obj, int)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+getCurrentTimeStr(str)
+
+=== SCRIPT: multistuff.m ===
+Inherits: add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  multistuff.Q58Q  [function]
+  multistuff.Q58W  [function]
+  multistuff.Q58W:Q68S  [local/param]
+  multistuff.Q58O  [function]
+  multistuff.Q599  [function]
+  multistuff.Q599:Q68S  [local/param]
+  multistuff.Q598  [function]
+  multistuff.Q598:Q68S  [local/param]
+  multistuff.Q597  [function]
+  multistuff.Q597:Q68S  [local/param]
+  multistuff.Q595  [function]
+  multistuff.Q595:Q68S  [local/param]
+
+--- FULL SOURCE: multistuff.m ---
+inherits add_door_to_key;
+
+function int Q593(obj house, obj Q5HY) {
+	obj Q5AB = NULL();
+	if (hasObjVar(house, "myhousedoor")) {
+		Q5AB = getObjVar(house, "myhousedoor");
+	}
+	if (Q5AB == NULL()) {
+		if (hasObjListVar(house, "myhousedoors")) {
+			list Q5Z5;
+			getObjListVar(Q5Z5, house, "myhousedoors");
+			if (numInList(Q5Z5) > 0x00) {
+				Q5AB = Q5Z5[0x00];
+			}
+		}
+	}
+	if (Q5AB == NULL()) {
+		return(0x00);
+	}
+	obj Q5NC = mobileHasObjWithListObjOfObj(Q5HY, "whatIUnlock", Q5AB);
+	if (Q5NC == NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4X6(obj house, obj Q5HY) {
+	return(Q593(house, Q5HY));
+}
+
+function string Q592(int num, string name, string terrain) {
+	string Q58D = "A ";
+	concat(Q58D, name);
+	concat(Q58D, " can not be created here.");
+	if (num == (0x00 - 0x09)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  A living creature is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x05)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num <= (0x00 - 0x02)) {
+		Q58D = "An internal error occured.  Please notify a game master that you received this message.");
+		return(Q58D);
+	}
+	if (num == (0x00 - 0x01)) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.");
+		return(Q58D);
+	}
+	if (num == 0x00) {
+		Q58D = "A ";
+		concat(Q58D, name);
+		concat(Q58D, " can not be created here.  Either something is blocking the ");
+		concat(Q58D, name);
+		concat(Q58D, " or part of the ");
+		concat(Q58D, name);
+		concat(Q58D, " would not be on ");
+		concat(Q58D, terrain);
+		concat(Q58D, ".");
+		return(Q58D);
+	}
+	if (num > 0x00) {
+		Q58D = "";
+		return(Q58D);
+	}
+	return(Q58D);
+}
+
+function void Q59B(obj multi) {
+	if (getDecayMax(multi) == 0xFFFF) {
+		return;
+	}
+	int Q5ND = setDecayCount(multi, 0x00);
+	setObjVar(multi, "decayvisits", 0x00);
+	return;
+}
+
+function int Q58S(obj multi) {
+	int Q4FW = getDecayCount(multi);
+	if (Q4FW > 0x00) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4TL(obj me) {
+	obj multi = getMultiSlaveId(me);
+	int Q4FW = getDecayCount(multi);
+	if (getDecayMax(multi) == 0xFFFF) {
+		resetMultiCarriedDecay(multi);
+		return(0x00);
+	}
+	if (Q4FW > 0x00) {
+		Q59B(multi);
+		resetMultiCarriedDecay(multi);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58R(obj multi) {
+	return(hasObjVar(multi, "mymultiname"));
+}
+
+function string Q58N(obj multi) {
+	string name = getObjVar(multi, "mymultiname");
+	return(name);
+}
+
+function void Q58V(obj multi, string name) {
+	setObjVar(multi, "mymultiname", name);
+	return;
+}
+
+function void Q58U(obj multi) {
+	removeObjVar(multi, "mymultiname");
+	return;
+}
+
+function int Q58K(obj Q5AK, obj Q68S, string Q68D) {
+	if (Q4X6(Q5AK, Q68S)) {
+		if (Q4TL(Q5AK)) {
+			string Q5CQ = "Your ";
+			concat(Q5CQ, Q68D);
+			concat(Q5CQ, "'s age and its contents have been refreshed.");
+			systemMessage(Q68S, Q5CQ);
+			string Q5AS;
+			getCurrentTimeStr(Q5AS);
+			setObjVar(Q5AK, "refreshtime", Q5AS);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q58L(obj Q5AK, list Q68S, string Q68D) {
+	int Q52R = numInList(Q68S);
+	obj Q5HY;
+	for (int i = 0x00; i < Q52R; i++) {
+		Q5HY = Q68S[i];
+		if (Q58K(Q5AK, Q5HY, Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function void Q4D1(obj me, obj Q68S, string Q68D) {
+	obj Q5AK = getMultiSlaveId(me);
+	if (Q58S(Q5AK)) {
+		int Q527 = Q58K(Q5AK, Q68S, Q68D);
+	}
+	return();
+}
+
+function void Q58J(obj me, obj Q68S, string Q68D) {
+	string Q5XK;
+	obj multi = getMultiSlaveId(me);
+	int Q4H3 = getDecayMax(multi);
+	if (Q4H3 == 0xFFFF) {
+		Q5XK = " is ageless.";
+	} else {
+		int Q4FW = getDecayCount(multi);
+		if (Q4FW == 0x00) {
+			Q5XK = " is like new.";
+		} else {
+			if (Q4FW < (Q4H3 / 0x04)) {
+				Q5XK = " is slightly worn.";
+			} else {
+				if (Q4FW < (0x02 * Q4H3 / 0x04)) {
+					Q5XK = " is somewhat worn.";
+				} else {
+					if (Q4FW < (0x03 * Q4H3 / 0x04)) {
+						Q5XK = " is fairly worn.";
+					} else {
+						if (Q4FW < (0x13 * Q4H3 / 0x14)) {
+							Q5XK = " is greatly worn.";
+						} else {
+							Q5XK = " is in danger of collapsing.";
+						}
+					}
+				}
+			}
+		}
+	}
+	string Q5CQ = "This ";
+	concat(Q5CQ, Q68D);
+	concat(Q5CQ, Q5XK);
+	barkTo(me, Q68S, Q5CQ);
+	return();
+}
+
+function int Q58Y(obj Q5AK) {
+	list Q57V;
+	loc Q4VS = getLocation(Q5AK);
+	getMobsInRange(Q57V, Q4VS, 0x07);
+	int num = numInList(Q57V);
+	if (num > 0x00) {
+		Q4TL(Q5AK);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q58P(obj multi) {
+	if (hasScript(multi, "housedecay")) {
+		return(0x00);
+	} else {
+		if (hasScript(multi, "shipdecay")) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function obj Q4YP(obj user, loc where) {
+	list Q4ND;
+	getObjectsInRange(Q4ND, where, 0x02);
+	int num = numInList(Q4ND);
+	for (int i = 0x00; i < num; i++) {
+		obj it = Q4ND[i];
+		if (isMultiComp(it)) {
+			obj multi = getMultiSlaveId(it);
+			if (Q58P(multi) == 0x00) {
+				if (Q4X6(multi, user)) {
+					return(multi);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void Q4WQ(obj house, obj it) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	appendToList(Q5AV, it);
+	setObjVar(house, "vendors", Q5AV);
+	return();
+}
+
+function int Q4WR(obj house) {
+	list Q5AV;
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	if (numInList(Q5AV) >= 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4WY(obj house, list Q5AV) {
+	if (hasObjListVar(house, "vendors")) {
+		getObjListVar(Q5AV, house, "vendors");
+	}
+	return();
+}
+
+function void Q4X2(obj house, obj vendor) {
+	if (hasObjListVar(house, "vendors")) {
+		list Q5AV;
+		getObjListVar(Q5AV, house, "vendors");
+		removeSpecificItem(Q5AV, vendor);
+		if (numInList(Q5AV) > 0x00) {
+			setObjVar(house, "vendors", Q5AV);
+		} else {
+			removeObjVar(house, "vendors");
+		}
+	}
+	return();
+}
+
+function void Q4WS(obj house) {
+	list Q5AV;
+	Q4WY(house, Q5AV);
+	obj vendor;
+	int num = numInList(Q5AV);
+	for (int i = 0x00; i < num; i++) {
+		vendor = Q5AV[i];
+		if (isValid(vendor)) {
+			list args;
+			appendToList(args, house);
+			message(vendor, "housedecay", args);
+		}
+	}
+	removeObjVar(house, "vendors");
+	return();
+}
+
+function void Q58T(obj multi) {
+	removeObjVar(multi, "guildstone");
+	return();
+}
+
+function void Q58I(obj multi, obj Q5WA) {
+	setObjVar(multi, "guildstone", Q5WA);
+	return();
+}
+
+function int Q58Q(obj multi) {
+	return(hasObjVar(multi, "guildstone"));
+}
+
+function obj Q58M(obj multi) {
+	obj Q5WA = NULL();
+	if (hasObjVar(multi, "guildstone")) {
+		Q5WA = getObjVar(multi, "guildstone");
+	}
+	return(Q5WA);
+}
+
+function int Q58X(obj multi, obj Q5WA) {
+	if (Q58Q(multi)) {
+		return(0x00);
+	}
+	Q58I(multi, Q5WA);
+	return(0x01);
+}
+
+function int Q4ST(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myshiptype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myshiptype"));
+}
+
+function int Q4S1(obj Q4H5) {
+	if (!hasObjVar(Q4H5, "myhousetype")) {
+		return(0x00 - 0x01);
+	}
+	return(getobjvar_int(Q4H5, "myhousetype"));
+}
+
+function int Q4A4(obj Q68S, int Q4OX) {
+	if (getFameLevel(Q68S) < Q4OX) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4A3(obj Q68S, int Q4X9) {
+	int Q4OX = 0x00;
+	switch(Q4X9) {
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x14
+		Q4OX = 0x02;
+		break;
+	case 0x06
+	case 0x07
+		Q4OX = 0x01;
+		break;
+	case 0x08
+	case 0x09
+	case 0x0A
+		Q4OX = 0x03;
+		break;
+	case 0x0B
+	case 0x0C
+	case 0x0D
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A6(obj Q68S, int Q5SR) {
+	int Q4OX = 0x00;
+	switch(Q5SR) {
+	case 0x00
+	case 0x01
+		Q4OX = 0x02;
+		break;
+	case 0x02
+	case 0x03
+		Q4OX = 0x03;
+		break;
+	case 0x04
+	case 0x05
+		Q4OX = 0x04;
+		break;
+	}
+	return(Q4A4(Q68S, Q4OX));
+}
+
+function int Q4A5(obj Q68S, obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(Q4A3(Q68S, Q65M));
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(Q4A6(Q68S, Q65M));
+		}
+	}
+	return(0x01);
+}
+
+function int Q591(obj Q4H5) {
+	int Q65M = Q4S1(Q4H5);
+	if (Q65M >= 0x00) {
+		return(0x00);
+	} else {
+		Q65M = Q4ST(Q4H5);
+		if (Q65M >= 0x00) {
+			return(0x01);
+		}
+	}
+	return(0x02);
+}
+
+function void Q58W(obj multi, obj Q68S) {
+	return();
+}
+
+function obj Q58O(obj multi) {
+	return(NULL());
+}
+
+function void Q599(obj Q68S, obj multi) {
+	return();
+}
+
+function void Q598(obj Q68S, obj multi) {
+	return();
+}
+
+function obj Q597(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q595(obj Q68S) {
+	return(NULL());
+}
+
+function obj Q596(obj Q68S, int Q65M) {
+	switch(Q65M) {
+	case 0x00
+		return(Q595(Q68S));
+		break;
+	case 0x01
+		return(Q597(Q68S));
+		break;
+	}
+	return(NULL());
+}
+
+function int Q594(obj Q68S, int Q65M) {
+	obj multi = Q596(Q68S, Q65M);
+	if (multi != NULL()) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q590(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to buy this!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+function int Q58Z(obj user, obj Q4H5) {
+	if (getCompileFlag(0x02)) {
+		if (!Q4A5(user, Q4H5)) {
+			barkTo(Q4H5, user, "You are not famous enough to build this!");
+			return(0x00);
+		}
+		if (!Q594(user, Q591(Q4H5))) {
+			barkTo(Q4H5, user, "You already own one of those!");
+			return(0x00);
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q58Q (3 shown) ---
+[guilddeed.m line 30]
+   22: 	if (myHome == NULL()) {
+   23: 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or on a ship.");
+   24: 		return(0x00);
+   25: 	}
+   26: 	if (!Q593(myHome, Q4QV)) {
+   27: 		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or ship you own!");
+   28: 		return(0x00);
+   29: 	}
+→  30: 	if (Q58Q(myHome)) {
+   31: 		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in a given house or ship.");
+   32: 		return(0x00);
+   33: 	}
+   34: 
+   35: member loc Q4UM = getLocation(Q4QV);
+   36: 	systemMessage(Q4QV, "Enter the name of your new guild:");
+   37: 	textEntry(this, Q4QV, 0x1B, 0x00, "");
+   38: 	return(0x00);
+
+[multistuff.m line 318]
+  310: 	return();
+  311: }
+  312: 
+  313: function void Q58I(obj multi, obj Q5WA) {
+  314: 	setObjVar(multi, "guildstone", Q5WA);
+  315: 	return();
+  316: }
+  317: 
+→ 318: function int Q58Q(obj multi) {
+  319: 	return(hasObjVar(multi, "guildstone"));
+  320: }
+  321: 
+  322: function obj Q58M(obj multi) {
+  323: 	obj Q5WA = NULL();
+  324: 	if (hasObjVar(multi, "guildstone")) {
+  325: 		Q5WA = getObjVar(multi, "guildstone");
+  326: 	}
+
+[multistuff.m line 331]
+  323: 	obj Q5WA = NULL();
+  324: 	if (hasObjVar(multi, "guildstone")) {
+  325: 		Q5WA = getObjVar(multi, "guildstone");
+  326: 	}
+  327: 	return(Q5WA);
+  328: }
+  329: 
+  330: function int Q58X(obj multi, obj Q5WA) {
+→ 331: 	if (Q58Q(multi)) {
+  332: 		return(0x00);
+  333: 	}
+  334: 	Q58I(multi, Q5WA);
+  335: 	return(0x01);
+  336: }
+  337: 
+  338: function int Q4ST(obj Q4H5) {
+  339: 	if (!hasObjVar(Q4H5, "myshiptype")) {
+
+
+--- CALL SITES: Q58W (1 shown) ---
+[multistuff.m line 434]
+  426: 		Q65M = Q4ST(Q4H5);
+  427: 		if (Q65M >= 0x00) {
+  428: 			return(0x01);
+  429: 		}
+  430: 	}
+  431: 	return(0x02);
+  432: }
+  433: 
+→ 434: function void Q58W(obj multi, obj Q68S) {
+  435: 	return();
+  436: }
+  437: 
+  438: function obj Q58O(obj multi) {
+  439: 	return(NULL());
+  440: }
+  441: 
+  442: function void Q599(obj Q68S, obj multi) {
+
+
+--- CALL SITES: Q58O (1 shown) ---
+[multistuff.m line 438]
+  430: 	}
+  431: 	return(0x02);
+  432: }
+  433: 
+  434: function void Q58W(obj multi, obj Q68S) {
+  435: 	return();
+  436: }
+  437: 
+→ 438: function obj Q58O(obj multi) {
+  439: 	return(NULL());
+  440: }
+  441: 
+  442: function void Q599(obj Q68S, obj multi) {
+  443: 	return();
+  444: }
+  445: 
+  446: function void Q598(obj Q68S, obj multi) {
+
+
+--- CALL SITES: Q599 (1 shown) ---
+[multistuff.m line 442]
+  434: function void Q58W(obj multi, obj Q68S) {
+  435: 	return();
+  436: }
+  437: 
+  438: function obj Q58O(obj multi) {
+  439: 	return(NULL());
+  440: }
+  441: 
+→ 442: function void Q599(obj Q68S, obj multi) {
+  443: 	return();
+  444: }
+  445: 
+  446: function void Q598(obj Q68S, obj multi) {
+  447: 	return();
+  448: }
+  449: 
+  450: function obj Q597(obj Q68S) {
+
+
+--- CALL SITES: Q598 (1 shown) ---
+[multistuff.m line 446]
+  438: function obj Q58O(obj multi) {
+  439: 	return(NULL());
+  440: }
+  441: 
+  442: function void Q599(obj Q68S, obj multi) {
+  443: 	return();
+  444: }
+  445: 
+→ 446: function void Q598(obj Q68S, obj multi) {
+  447: 	return();
+  448: }
+  449: 
+  450: function obj Q597(obj Q68S) {
+  451: 	return(NULL());
+  452: }
+  453: 
+  454: function obj Q595(obj Q68S) {
+
+
+--- CALL SITES: Q597 (2 shown) ---
+[multistuff.m line 450]
+  442: function void Q599(obj Q68S, obj multi) {
+  443: 	return();
+  444: }
+  445: 
+  446: function void Q598(obj Q68S, obj multi) {
+  447: 	return();
+  448: }
+  449: 
+→ 450: function obj Q597(obj Q68S) {
+  451: 	return(NULL());
+  452: }
+  453: 
+  454: function obj Q595(obj Q68S) {
+  455: 	return(NULL());
+  456: }
+  457: 
+  458: function obj Q596(obj Q68S, int Q65M) {
+
+[multistuff.m line 464]
+  456: }
+  457: 
+  458: function obj Q596(obj Q68S, int Q65M) {
+  459: 	switch(Q65M) {
+  460: 	case 0x00
+  461: 		return(Q595(Q68S));
+  462: 		break;
+  463: 	case 0x01
+→ 464: 		return(Q597(Q68S));
+  465: 		break;
+  466: 	}
+  467: 	return(NULL());
+  468: }
+  469: 
+  470: function int Q594(obj Q68S, int Q65M) {
+  471: 	obj multi = Q596(Q68S, Q65M);
+  472: 	if (multi != NULL()) {
+
+
+--- CALL SITES: Q595 (2 shown) ---
+[multistuff.m line 454]
+  446: function void Q598(obj Q68S, obj multi) {
+  447: 	return();
+  448: }
+  449: 
+  450: function obj Q597(obj Q68S) {
+  451: 	return(NULL());
+  452: }
+  453: 
+→ 454: function obj Q595(obj Q68S) {
+  455: 	return(NULL());
+  456: }
+  457: 
+  458: function obj Q596(obj Q68S, int Q65M) {
+  459: 	switch(Q65M) {
+  460: 	case 0x00
+  461: 		return(Q595(Q68S));
+  462: 		break;
+
+[multistuff.m line 461]
+  453: 
+  454: function obj Q595(obj Q68S) {
+  455: 	return(NULL());
+  456: }
+  457: 
+  458: function obj Q596(obj Q68S, int Q65M) {
+  459: 	switch(Q65M) {
+  460: 	case 0x00
+→ 461: 		return(Q595(Q68S));
+  462: 		break;
+  463: 	case 0x01
+  464: 		return(Q597(Q68S));
+  465: 		break;
+  466: 	}
+  467: 	return(NULL());
+  468: }
+  469: 
+
+
+=== SCRIPT: nonhuman.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  nonhuman.Q4KE  [function]
+  nonhuman.Q4KE:Q52S  [local/param]
+  nonhuman.Q4KE:Q60V  [local/param]
+  nonhuman.Q4KE:Q56B  [local/param]
+  nonhuman.Q4KE:Q566  [local/param]
+  nonhuman.Q4KE:Q610  [local/param]
+  nonhuman.Q4KE:Q618  [local/param]
+  nonhuman.Q4KE:Q5KV  [local/param]
+  nonhuman.Q4KE:Q4AE  [local/param]
+  nonhuman.Q4KE:Q68P  [local/param]
+  nonhuman.Q4KE:Q518  [local/param]
+
+--- FULL SOURCE: nonhuman.m ---
+inherits sndfx;
+
+trigger creation {
+	if (!hasObjVar(this, "nonHuman")) {
+		return(0x00);
+	}
+	int Q519 = getObjVar(this, "nonHuman");
+
+member int Q5U6;
+	switch(Q519) {
+	case 0x00
+		setDefaultTextHue(this, 0x22);
+		Q5U6 = 0x01B0;
+		break;
+	case 0x01
+		setDefaultTextHue(this, 0x59);
+		Q5U6 = 0x01D2;
+		break;
+	case 0x02
+		setDefaultTextHue(this, 0x3A);
+		Q5U6 = 0x01A2;
+		break;
+	case 0x03
+		setDefaultTextHue(this, 0x95);
+		Q5U6 = 0x01B6;
+		break;
+	default
+	}
+	return(0x01);
+}
+
+function void Q4KE(obj this, int Q52S) {
+	string Q60V;
+	int Q56B = random(0x02, Q52S);
+	int Q566;
+	string Q610;
+	string Q618;
+	int Q5KV;
+	int Q4AE;
+	for (int i = 0x00; i < Q56B; i++) {
+		Q618 = " ";
+		Q4AE = 0x00;
+		if (i != 0x00) {
+			Q5KV = random(0x01, 0x0F);
+			if (Q5KV < 0x0B) {
+				Q618 = " ";
+			} else {
+				Q4AE = 0x01;
+				if (Q5KV > 0x0D) {
+					Q618 = "! ";
+				} else {
+					Q618 = ". ";
+				}
+			}
+		}
+		if (random(0x00, 0x0A) < 0x03) {
+			Q566 = random(0x01, 0x05);
+		} else {
+			Q566 = random(0x01, 0x03);
+		}
+		int Q68P = 0x00;
+		if (hasObjVar(this, "nonHuman")) {
+			Q68P = getObjVar(this, "nonHuman");
+		}
+		for (int Q518 = 0x00; Q518 < Q566; Q518++) {
+			if (Q68P == 0x00) {
+				Q610 = getOrcishSyllable(random(0x00, 0x7FFF));
+			} else {
+				if (Q68P == 0x01) {
+					Q610 = getWispishSyllable(random(0x00, 0x7FFF));
+				} else {
+					if (Q68P == 0x02) {
+						Q610 = getLizardishSyllable(random(0x00, 0x7FFF));
+					} else {
+						Q610 = getRattishSyllable(random(0x00, 0x7FFF));
+					}
+				}
+			}
+			if ((Q518 == 0x00) && (Q4AE == 0x01)) {
+				toUpper(Q610, 0x00, 0x01);
+			}
+			concat(Q618, Q610);
+		}
+		concat(Q60V, Q618);
+	}
+	if (random(0x01, 0x05) == 0x01) {
+		concat(Q60V, "!");
+	} else {
+		concat(Q60V, ".");
+	}
+	toUpper(Q60V, 0x00, 0x02);
+	bark(this, Q60V);
+	sfx(getLocation(this), Q5U6, 0x00);
+	return();
+}
+
+trigger speech("*") {
+	if (!isPlayer(speaker)) {
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	if (!canSeeObj(this, speaker)) {
+		return(0x01);
+	}
+	list Q5YQ;
+	getTargets(Q5YQ, this);
+	if (numInList(Q5YQ) > 0x00) {
+		return(0x01);
+	}
+	if (!isFacingPerson(this, speaker)) {
+		return(0x01);
+	}
+	list args;
+	string Q618;
+	list Q69D;
+	split(args, arg);
+	int Q52S = numInList(args) + 0x03;
+	list Q69B = "meat", "gold", "kill", "killing", "slay", "sword", "axe", "spell", "magic", "spells", "swords", "axes", "mace", "maces", "monster", "monsters", "food", "run", "escape", "away", "help", "dead", "die", "dying", "lose", "losing", "life", "lives", "death", "ghost", "ghosts", "british", "blackthorn", "guild", "guilds", "dragon", "dragons", "game", "games", "ultima", "silly", "stupid", "dumb", "idiot", "idiots", "cheesy", "cheezy", "crazy", "dork", "jerk", "fool", "foolish", "ugly", "insult", "scum";
+	Q69D = "meat", "kill", "pound", "crush", "yum yum", "crunch", "destroy", "murder", "eat", "munch", "massacre", "food", "monster", "evil", "run", "die", "lose", "dumb", "idiot", "fool", "crazy", "jabber incomprehensibly", "dinner", "lunch", "breakfast", "fight", "battle", "doomed", "rip apart", "tear apart", "smash", "edible?", "shred", "disembowel", "ugly", "smelly", "stupid", "hideous", "smell", "tasty", "invader", "attack", "raid", "plunder", "pillage", "treasure", "loser", "lose", "scum";
+	list Q69C;
+	int Q4QI = 0x00;
+	for (int i = 0x00; i < numInList(Q69B); i++) {
+		Q618 = Q69B[i];
+		if (isInList(args, Q618)) {
+			Q4QI = 0x01;
+			appendToList(Q69D, Q618);
+			appendToList(Q69C, Q618);
+		}
+	}
+	if (Q4QI) {
+		Q4KE(this, ((Q52S / 0x02) + 0x01));
+		string Q4XX;
+		if (random(0x00, 0x01) == 0x01) {
+			Q618 = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
+		} else {
+			Q618 = Q69C[random(0x00, (numInList(Q69C) - 0x01))];
+		}
+		string Q46C = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
+		int Q60R = random(0x00, 0x05);
+		switch(Q60R) {
+		case 0x00
+			Q4XX = " Me " + Q618 + "? ";
+			break;
+		case 0x01
+			toUpper(Q618, 0x00, 0x01);
+			Q4XX = Q618 + " thee! ";
+			break;
+		case 0x02
+			toUpper(Q618, 0x00, 0x01);
+			Q4XX = Q618 + "?";
+			break;
+		case 0x03
+			toUpper(Q618, 0x00, 0x01);
+			toUpper(Q46C, 0x00, 0x01);
+			Q4XX = Q618 + "! " + Q46C + ". ";
+			break;
+		case 0x04
+			toUpper(Q618, 0x00, 0x01);
+			Q4XX = Q618 + ". ";
+			break;
+		case 0x05
+			toUpper(Q618, 0x00, 0x01);
+			toUpper(Q46C, 0x00, 0x01);
+			Q4XX = Q618 + "? " + Q46C + ". ";
+			break;
+		default
+			Q4XX = "";
+			break;
+		}
+		bark(this, Q4XX);
+		Q4KE(this, ((Q52S / 0x02) + 0x01));
+		return(0x00);
+	}
+	Q4KE(this, Q52S);
+	return(0x00);
+}
+
+trigger 0x64 enterrange(0x05) {
+	if (!isPlayer(target)) {
+		return(0x01);
+	}
+	Q4KE(this, 0x07);
+	return(0x01);
+}
+
+function void Q5LC(list Q4OL) {
+	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+	Q4KE(this, 0x03);
+	bark(this, x);
+	return();
+}
+
+trigger 0x64 death {
+	list Q4GU = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
+	Q5LC(Q4GU);
+	return(0x01);
+}
+
+trigger 0x64 killedtarget {
+	list Q58D = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
+	Q5LC(Q58D);
+	return(0x01);
+}
+
+trigger 0x64 washit {
+	list Q58D;
+	if (damamt < 0x01) {
+		Q58D = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
+		Q5LC(Q58D);
+		return(0x01);
+	}
+	if (damamt < 0x05) {
+		Q58D = "Ouch!", "Me not hurt bad!", "Thou fight bad.", "Thy blows soft!", "You bad with weapon!";
+	} else {
+		Q58D = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
+	}
+	Q5LC(Q58D);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4KE (5 shown) ---
+[nonhuman.m line 32]
+   24: 		setDefaultTextHue(this, 0x95);
+   25: 		Q5U6 = 0x01B6;
+   26: 		break;
+   27: 	default
+   28: 	}
+   29: 	return(0x01);
+   30: }
+   31: 
+→  32: function void Q4KE(obj this, int Q52S) {
+   33: 	string Q60V;
+   34: 	int Q56B = random(0x02, Q52S);
+   35: 	int Q566;
+   36: 	string Q610;
+   37: 	string Q618;
+   38: 	int Q5KV;
+   39: 	int Q4AE;
+   40: 	for (int i = 0x00; i < Q56B; i++) {
+
+[nonhuman.m line 133]
+  125: 		Q618 = Q69B[i];
+  126: 		if (isInList(args, Q618)) {
+  127: 			Q4QI = 0x01;
+  128: 			appendToList(Q69D, Q618);
+  129: 			appendToList(Q69C, Q618);
+  130: 		}
+  131: 	}
+  132: 	if (Q4QI) {
+→ 133: 		Q4KE(this, ((Q52S / 0x02) + 0x01));
+  134: 		string Q4XX;
+  135: 		if (random(0x00, 0x01) == 0x01) {
+  136: 			Q618 = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
+  137: 		} else {
+  138: 			Q618 = Q69C[random(0x00, (numInList(Q69C) - 0x01))];
+  139: 		}
+  140: 		string Q46C = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
+  141: 		int Q60R = random(0x00, 0x05);
+
+[nonhuman.m line 173]
+  165: 			toUpper(Q46C, 0x00, 0x01);
+  166: 			Q4XX = Q618 + "? " + Q46C + ". ";
+  167: 			break;
+  168: 		default
+  169: 			Q4XX = "";
+  170: 			break;
+  171: 		}
+  172: 		bark(this, Q4XX);
+→ 173: 		Q4KE(this, ((Q52S / 0x02) + 0x01));
+  174: 		return(0x00);
+  175: 	}
+  176: 	Q4KE(this, Q52S);
+  177: 	return(0x00);
+  178: }
+  179: 
+  180: trigger 0x64 enterrange(0x05) {
+  181: 	if (!isPlayer(target)) {
+
+[nonhuman.m line 176]
+  168: 		default
+  169: 			Q4XX = "";
+  170: 			break;
+  171: 		}
+  172: 		bark(this, Q4XX);
+  173: 		Q4KE(this, ((Q52S / 0x02) + 0x01));
+  174: 		return(0x00);
+  175: 	}
+→ 176: 	Q4KE(this, Q52S);
+  177: 	return(0x00);
+  178: }
+  179: 
+  180: trigger 0x64 enterrange(0x05) {
+  181: 	if (!isPlayer(target)) {
+  182: 		return(0x01);
+  183: 	}
+  184: 	Q4KE(this, 0x07);
+
+[nonhuman.m line 184]
+  176: 	Q4KE(this, Q52S);
+  177: 	return(0x00);
+  178: }
+  179: 
+  180: trigger 0x64 enterrange(0x05) {
+  181: 	if (!isPlayer(target)) {
+  182: 		return(0x01);
+  183: 	}
+→ 184: 	Q4KE(this, 0x07);
+  185: 	return(0x01);
+  186: }
+  187: 
+  188: function void Q5LC(list Q4OL) {
+  189: 	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+  190: 	Q4KE(this, 0x03);
+  191: 	bark(this, x);
+  192: 	return();
+

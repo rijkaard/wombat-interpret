@@ -1,0 +1,1139 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+int numInList(list)
+concat(str, str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+callGuards(obj, loc, int)
+int random(int, int)
+deleteObject(obj)
+int equipObj(obj, obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+sfx(loc, int, int)
+int getDistanceInTiles(loc, loc)
+int getHue(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isContainer(obj)
+int isNPC(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+obj containedBy(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+int getFame(obj)
+int getKarma(obj)
+changeKarma(obj, int)
+int getSkillTotal(obj)
+str getHeShe(obj)
+str getHimHer(obj)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+int isWeapon(obj)
+int getRealStat(obj, int)
+int getStatMod(obj, int)
+int getSkillMod(obj, int)
+int testSkill(obj, int)
+int getSkillLevel(obj, int)
+str getSkillName(int)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+doMobAnimation(obj, int, int, int, int, int)
+str getName(obj)
+str getRealName(obj)
+setRealNameFromTemplate(obj, int)
+int canSeeObj(obj, obj)
+str getNameByType(int)
+doLookAt(obj, obj)
+str getArticle(int)
+int isInArea(str, loc, int)
+int getResource(I, obj, str, int, int)
+int hasObj(obj, obj)
+int witnessCrime(loc, obj, obj, str, int, int, int)
+criminalAct(obj, obj, int, int)
+committedCrimeAt(obj, loc, int)
+int canBeFreelyAggressedBy(obj, obj)
+copyControllerInfo(obj, obj)
+int openContainer(obj, obj)
+int getCurArmorClass(obj)
+getWeaponClass(obj, I, I, I, I)
+int getWeaponCurHP(obj)
+int getWeaponMaxHP(obj)
+int getWeaponSpeed(obj)
+attack(obj, obj)
+obj createNoResObjectIn(int, obj)
+int isEditing(obj)
+int isInvulnerable(obj)
+
+=== SCRIPT: humfight.m ===
+
+Q-CODES TO NAME:
+  humfight.Q5LC  [function]
+  humfight.Q5LC:Q4OL  [local/param]
+
+--- FULL SOURCE: humfight.m ---
+function void Q5LC(list Q4OL) {
+	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+	bark(this, x);
+	return();
+}
+
+trigger 0x64 death {
+	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+	if (isShopkeeper(this)) {
+		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+	}
+	Q5LC(Q4GU);
+	return(0x01);
+}
+
+trigger 0x64 killedtarget {
+	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+	Q5LC(Q58D);
+	return(0x01);
+}
+
+trigger 0x64 washit {
+	list Q58D;
+	if (damamt < 0x01) {
+		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+		Q5LC(Q58D);
+		return(0x01);
+	}
+	if (damamt < 0x05) {
+		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+	} else {
+		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+	}
+	Q5LC(Q58D);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5LC (5 shown) ---
+[human.m line 2483]
+  2475: 	return(0x00);
+  2476: }
+  2477: 
+  2478: trigger gotattacked {
+  2479: 	Q4M1(this, attacker, 0x4B);
+  2480: 	return(0x01);
+  2481: }
+  2482: 
+→ 2483: function void Q5LC(list Q4OL) {
+  2484: 	string x = Q4OL[random(0x00, numInList(Q4OL) - 0x01)];
+  2485: 	bark(this, x);
+  2486: 	return();
+  2487: }
+  2488: 
+  2489: trigger 0x64 death {
+  2490: 	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+  2491: 	if (isShopkeeper(this)) {
+
+[human.m line 2494]
+  2486: 	return();
+  2487: }
+  2488: 
+  2489: trigger 0x64 death {
+  2490: 	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+  2491: 	if (isShopkeeper(this)) {
+  2492: 		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+  2493: 	}
+→ 2494: 	Q5LC(Q4GU);
+  2495: 	return(0x01);
+  2496: }
+  2497: 
+  2498: trigger 0x64 killedtarget {
+  2499: 	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+  2500: 	Q5LC(Q58D);
+  2501: 	return(0x01);
+  2502: }
+
+[human.m line 2500]
+  2492: 		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+  2493: 	}
+  2494: 	Q5LC(Q4GU);
+  2495: 	return(0x01);
+  2496: }
+  2497: 
+  2498: trigger 0x64 killedtarget {
+  2499: 	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+→ 2500: 	Q5LC(Q58D);
+  2501: 	return(0x01);
+  2502: }
+  2503: 
+  2504: trigger 0x64 washit {
+  2505: 	list Q58D;
+  2506: 	if (damamt < 0x01) {
+  2507: 		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+  2508: 		Q5LC(Q58D);
+
+[human.m line 2508]
+  2500: 	Q5LC(Q58D);
+  2501: 	return(0x01);
+  2502: }
+  2503: 
+  2504: trigger 0x64 washit {
+  2505: 	list Q58D;
+  2506: 	if (damamt < 0x01) {
+  2507: 		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+→ 2508: 		Q5LC(Q58D);
+  2509: 		return(0x01);
+  2510: 	}
+  2511: 	if (damamt < 0x05) {
+  2512: 		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+  2513: 	} else {
+  2514: 		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+  2515: 	}
+  2516: 	Q5LC(Q58D);
+
+[human.m line 2516]
+  2508: 		Q5LC(Q58D);
+  2509: 		return(0x01);
+  2510: 	}
+  2511: 	if (damamt < 0x05) {
+  2512: 		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+  2513: 	} else {
+  2514: 		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+  2515: 	}
+→ 2516: 	Q5LC(Q58D);
+  2517: 	return(0x01);
+  2518: }
+  2519: 
+
+
+=== SCRIPT: identify.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  identify.Q4XP  [function]
+  identify.Q4XP:Q5F3  [local/param]
+  identify.Q4XP:Q43P  [local/param]
+  identify.Q4RB  [function]
+  identify.Q4RB:Q5K9  [local/param]
+  identify.Q4RB:Q4R4  [local/param]
+  identify.Q4RB:Q5NC  [local/param]
+  identify.Q4RZ  [function]
+  identify.Q4RZ:Q4BA  [local/param]
+  identify.Q4RZ:Q5KE  [local/param]
+
+--- FULL SOURCE: identify.m ---
+inherits spelskil;
+
+function string Q4XP(obj Q5F3) {
+	string Q43P;
+	if (hasObjVar(Q5F3, "MagicItemName")) {
+		Q43P = getObjVar(Q5F3, "MagicItemName");
+	} else {
+		Q43P = "";
+	}
+	return(Q43P);
+}
+
+function string Q4RB(obj item) {
+	string Q5K9 = "";
+	string Q4R4 = "";
+	int Q5NC = 0x00;
+	int val = 0x00;
+	Q5K9 = getArticle(getObjType(item));
+	Q5NC = getResource(val, item, "magic", 0x03, 0x02);
+	if (Q5NC) {
+		if (val > 0x00) {
+			if (Q5K9 != "") {
+				Q5K9 = Q5K9 + " ";
+			}
+			Q5K9 = Q5K9 + "magic";
+		}
+	}
+	if (Q5K9 != "") {
+		Q5K9 = Q5K9 + " ";
+	}
+	Q4R4 = Q5K9 + getNameByType(getObjType(item));
+	return(Q4R4);
+}
+
+function obj Q4RZ(obj item) {
+	obj Q4BA;
+	obj Q5KE = item;
+	int first = 0x01;
+	while ((first == 0x01) || (isContainer(Q5KE))) {
+		first = 0x00;
+		Q4BA = containedBy(Q5KE);
+		if (Q4BA == NULL()) {
+			return(NULL());
+		}
+		if (isPlayer(Q4BA)) {
+			return(Q4BA);
+		}
+		if (isNPC(Q4BA)) {
+			return(Q4BA);
+		}
+		Q5KE = Q4BA;
+	}
+	return(NULL());
+}
+
+function string Q4JM(obj user, obj usedon) {
+	string name;
+	name = Q4XP(usedon);
+	if (name == "") {
+		doLookAt(user, usedon);
+		return(name);
+	} else {
+		if (hasObjVar(usedon, "charges")) {
+			int charges = getObjVar(usedon, "charges");
+			if (charges > 0x00) {
+				name = name + " with " + charges + " charges";
+			}
+		}
+		if (!(hasObjVar(usedon, "appraising"))) {
+			systemMessage(user, "It is: " + name);
+		}
+		setObjVar(usedon, "beenIdentified", 0x01);
+		setObjVar(usedon, "owner", user);
+		setObjVar(usedon, "lookAtText2", name);
+		attachScript(usedon, "magicitem");
+		removeObjVar(usedon, "appraising");
+	}
+	return(name);
+}
+
+
+--- CALL SITES: Q4XP (3 shown) ---
+[hintupdate.m line 20]
+   12: 	int Q5NC;
+   13: 	int val = 0x00;
+   14: 	string Q5K9;
+   15: 	Q5K9 = getArticle(getObjType(item));
+   16: 	if (getResource(val, item, "magic", 0x03, 0x02)) {
+   17: 		Q5MV = val;
+   18: 	}
+   19: 	Q4RC = Q4RB(item);
+→  20: 	Q5UI = Q4XP(item);
+   21: 	location = getLocation(item);
+   22: 	Q5IY = Q4RZ(item);
+   23: 	if (Q5IY != NULL()) {
+   24: 		Q5J0 = getName(Q5IY);
+   25: 	}
+   26: 	updateHint(Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+   27: 	return;
+   28: }
+
+[identify.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function string Q4XP(obj Q5F3) {
+    4: 	string Q43P;
+    5: 	if (hasObjVar(Q5F3, "MagicItemName")) {
+    6: 		Q43P = getObjVar(Q5F3, "MagicItemName");
+    7: 	} else {
+    8: 		Q43P = "";
+    9: 	}
+   10: 	return(Q43P);
+   11: }
+
+[identify.m line 58]
+   50: 		}
+   51: 		Q5KE = Q4BA;
+   52: 	}
+   53: 	return(NULL());
+   54: }
+   55: 
+   56: function string Q4JM(obj user, obj usedon) {
+   57: 	string name;
+→  58: 	name = Q4XP(usedon);
+   59: 	if (name == "") {
+   60: 		doLookAt(user, usedon);
+   61: 		return(name);
+   62: 	} else {
+   63: 		if (hasObjVar(usedon, "charges")) {
+   64: 			int charges = getObjVar(usedon, "charges");
+   65: 			if (charges > 0x00) {
+   66: 				name = name + " with " + charges + " charges";
+
+
+--- CALL SITES: Q4RB (5 shown) ---
+[appraise.m line 45]
+   37: 		name = Q4JM(user, usedon);
+   38: 	}
+   39: 	if (name == "") {
+   40: 		if (hasObjVar(usedon, "lookAtText")) {
+   41: 			debugMessage("Void name with ObjVar");
+   42: 			name = getObjVar(usedon, "lookAtText");
+   43: 		} else {
+   44: 			debugMessage("Void name no ObjVar");
+→  45: 			name = Q4RB(usedon);
+   46: 		}
+   47: 	}
+   48: 	Q496 = "It appears to be " + name + ". ";
+   49: 	if (!skillTest(user, 0x03)) {
+   50: 		concat(Q496, "You have no idea how much it might be worth.");
+   51: 		barkTo(user, user, Q496);
+   52: 		return(0x00);
+   53: 	}
+
+[hintupdate.m line 19]
+   11: 	int Q45N = 0x00;
+   12: 	int Q5NC;
+   13: 	int val = 0x00;
+   14: 	string Q5K9;
+   15: 	Q5K9 = getArticle(getObjType(item));
+   16: 	if (getResource(val, item, "magic", 0x03, 0x02)) {
+   17: 		Q5MV = val;
+   18: 	}
+→  19: 	Q4RC = Q4RB(item);
+   20: 	Q5UI = Q4XP(item);
+   21: 	location = getLocation(item);
+   22: 	Q5IY = Q4RZ(item);
+   23: 	if (Q5IY != NULL()) {
+   24: 		Q5J0 = getName(Q5IY);
+   25: 	}
+   26: 	updateHint(Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+   27: 	return;
+
+[identify.m line 13]
+    5: 	if (hasObjVar(Q5F3, "MagicItemName")) {
+    6: 		Q43P = getObjVar(Q5F3, "MagicItemName");
+    7: 	} else {
+    8: 		Q43P = "";
+    9: 	}
+   10: 	return(Q43P);
+   11: }
+   12: 
+→  13: function string Q4RB(obj item) {
+   14: 	string Q5K9 = "";
+   15: 	string Q4R4 = "";
+   16: 	int Q5NC = 0x00;
+   17: 	int val = 0x00;
+   18: 	Q5K9 = getArticle(getObjType(item));
+   19: 	Q5NC = getResource(val, item, "magic", 0x03, 0x02);
+   20: 	if (Q5NC) {
+   21: 		if (val > 0x00) {
+
+[magicitem.m line 15]
+    7: forward int Q4ZD(obj looker);
+    8: 
+    9: trigger lookedat {
+   10: 	if (hasObjVar(this, "owner")) {
+   11: 		obj Q4GA = getObjVar(this, "owner");
+   12: 		Q45W(Q4GA);
+   13: 	}
+   14: 	string name;
+→  15: 	name = Q4RB(this);
+   16: 	if (hasObjVar(this, "beenIdentified")) {
+   17: 		if (Q4ZD(looker) > 0x00) {
+   18: 			string Q54S = getObjVar(this, "MagicItemName");
+   19: 			name = Q54S;
+   20: 			if (hasObjVar(this, "charges")) {
+   21: 				int charges = getObjVar(this, "charges");
+   22: 				if (charges > 0x00) {
+   23: 					name = Q54S + "  charges: " + charges;
+
+[magicitem.m line 33]
+   25: 			}
+   26: 		}
+   27: 	}
+   28: 	barkTo(this, looker, name);
+   29: 	return(0x00);
+   30: }
+   31: 
+   32: trigger creation {
+→  33: 	setObjVar(this, "lookAtText", Q4RB(this));
+   34: 	return(0x00);
+   35: }
+   36: 
+   37: function void Q45W(obj Q4GA) {
+   38: 	if (isInList(Q5HU, Q4GA)) {
+   39: 		for (int Q623 = 0x00; Q623 < numInList(Q5HU); Q623++) {
+   40: 			obj Q67B = Q5HU[Q623];
+   41: 			if (Q4GA == Q67B) {
+
+
+--- CALL SITES: Q4RZ (2 shown) ---
+[hintupdate.m line 22]
+   14: 	string Q5K9;
+   15: 	Q5K9 = getArticle(getObjType(item));
+   16: 	if (getResource(val, item, "magic", 0x03, 0x02)) {
+   17: 		Q5MV = val;
+   18: 	}
+   19: 	Q4RC = Q4RB(item);
+   20: 	Q5UI = Q4XP(item);
+   21: 	location = getLocation(item);
+→  22: 	Q5IY = Q4RZ(item);
+   23: 	if (Q5IY != NULL()) {
+   24: 		Q5J0 = getName(Q5IY);
+   25: 	}
+   26: 	updateHint(Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+   27: 	return;
+   28: }
+   29: 
+
+[identify.m line 35]
+   27: 	}
+   28: 	if (Q5K9 != "") {
+   29: 		Q5K9 = Q5K9 + " ";
+   30: 	}
+   31: 	Q4R4 = Q5K9 + getNameByType(getObjType(item));
+   32: 	return(Q4R4);
+   33: }
+   34: 
+→  35: function obj Q4RZ(obj item) {
+   36: 	obj Q4BA;
+   37: 	obj Q5KE = item;
+   38: 	int first = 0x01;
+   39: 	while ((first == 0x01) || (isContainer(Q5KE))) {
+   40: 		first = 0x00;
+   41: 		Q4BA = containedBy(Q5KE);
+   42: 		if (Q4BA == NULL()) {
+   43: 			return(NULL());
+
+
+=== SCRIPT: immunity.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  immunity.Q434  [function]
+  immunity.Q434:Q61K  [local/param]
+  immunity.Q434:Q65M  [local/param]
+
+--- FULL SOURCE: immunity.m ---
+inherits globals;
+
+function void Q434(obj Q61K, int Q4NC, int Q65M) {
+	switch(Q65M) {
+	case 0x00
+		setObjVar(Q61K, "poisonImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(Q61K, Q4NC, 0x96)}
+		;
+		break;
+	case 0x01
+		setObjVar(Q61K, "coldImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(Q61K, Q4NC, 0x97)}
+		;
+		break;
+	case 0x02
+		setObjVar(Q61K, "fireImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(Q61K, Q4NC, 0x98)}
+		;
+		break;
+	default
+		bark(Q61K, "Invalid immunity type.");
+		break;
+	}
+	return();
+}
+
+trigger callback(0x96) {
+	removeObjVar(this, "poisonImmunity");
+	return(0x01);
+}
+
+trigger callback(0x97) {
+	removeObjVar(this, "coldImmunity");
+	return(0x01);
+}
+
+trigger callback(0x98) {
+	removeObjVar(this, "fireImmunity");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q434 (1 shown) ---
+[immunity.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function void Q434(obj Q61K, int Q4NC, int Q65M) {
+    4: 	switch(Q65M) {
+    5: 	case 0x00
+    6: 		setObjVar(Q61K, "poisonImmunity", 0x01);
+    7: 		if (Q4NC != 0x00) {
+    8: 			callback(Q61K, Q4NC, 0x96)}
+    9: 		;
+   10: 		break;
+   11: 	case 0x01
+
+
+=== SCRIPT: incite.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  incite.Q4CJ  [function]
+  incite.Q4CJ:Q5H7  [local/param]
+  incite.Q4CJ:Q525  [local/param]
+
+--- FULL SOURCE: incite.m ---
+inherits sk_table;
+
+function int Q4CJ(obj Q5H7) {
+	if (!hasObjVar(Q5H7, "myBoss")) {
+		return(0x00);
+	}
+	if (!hasObjVar(Q5H7, "myLoyalty")) {
+		return(0x00);
+	}
+	int Q525 = getObjVar(Q5H7, "myLoyalty");
+	if (Q525 < 0x01) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger creation {
+
+member int Q5VJ = 0x00;
+
+member obj attacker;
+
+member int badSound;
+
+member int goodSound;
+	return(0x00);
+}
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	detachScript(this, "incite");
+	return(0x00);
+}
+
+trigger message("useSkill") {
+	callback(this, 0x0A, 0x4D);
+	if (hasObjVar(this, "lastInstrument")) {
+		obj Q60D = getObjVar(this, "lastInstrument");
+		if (hasObj(this, Q60D)) {
+			goodSound = getObjVar(Q60D, "goodSound");
+			badSound = getObjVar(Q60D, "badSound");
+			systemMessage(this, "Whom do you wish to incite?");
+			Q5VJ = 0x02;
+			targetObj(this, this);
+			return(0x00);
+		}
+	}
+	systemMessage(this, "What instrument shall you play the music on?");
+	Q5VJ = 0x01;
+	targetObj(this, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	loc Q4VS = getLocation(user);
+	loc there = getLocation(usedon);
+	if (getDistanceInTiles(Q4VS, there) > 0x10) {
+		return(0x00);
+	}
+	if (Q5VJ == 0x01) {
+		if (!hasObjVar(usedon, "isInstrument")) {
+			systemMessage(user, "That isn't a musical instrument.");
+			Q5VJ = 0x00;
+			return(0x00);
+		}
+		setObjVar(user, "lastInstrument", usedon);
+		Q5VJ = 0x02;
+		goodSound = getObjVar(usedon, "goodSound");
+		badSound = getObjVar(usedon, "badSound");
+		systemMessage(user, "Whom do you wish to incite?");
+		targetObj(user, this);
+		return(0x00);
+	}
+	if (Q5VJ == 0x02) {
+		if (!isNPC(usedon)) {
+			if (isPlayer(usedon)) {
+				barkTo(usedon, user, "Verbal taunts might be more effective!");
+				return(0x00);
+			}
+			barkTo(usedon, user, "You can't incite that!");
+			return(0x00);
+		}
+		if (Q4CJ(usedon)) {
+			bark(this, "They are too loyal to their master to be provoked.");
+			return(0x00);
+		}
+		if (isHuman(usedon)) {
+			criminalAct(user, usedon, 0x01, 0x01);
+		}
+		if (isHuman(usedon)) {
+			if (!getCompileFlag(0x01)) {
+				removeNotoriety(user, 0x64);
+			} else {
+				changeKarma(user, 0x00 - 0x1D4C);
+			}
+			bark(usedon, "Think not that I fail to see what thou art doing!");
+			if (getCompileFlag(0x01)) {
+				committedCrimeAt(user, getLocation(usedon), 0x01E0);
+			} else {
+				criminalAct(user, usedon, 0x01, 0x19);
+				callGuards(user, getLocation(user), 0x02);
+			}
+			return(0x00);
+		}
+		if (isInvulnerable(usedon)) {
+			systemMessage(user, getName(usedon) + " isn't listening.");
+			return(0x00);
+		}
+		attacker = usedon;
+		Q5VJ = 0x03;
+		sfx(getLocation(user), goodSound, 0x00);
+		barkTo(attacker, attacker, "You hear the music and are strangely angered...");
+		string Q496 = "You play your music, inciting anger, and ";
+		concat(Q496, getHeShe(attacker));
+		concat(Q496, " begins to look furious. Whom do you wish ");
+		concat(Q496, getHimHer(attacker));
+		concat(Q496, " to attack?");
+		barkTo(attacker, user, Q496);
+		targetObj(user, this);
+		return(0x00);
+	}
+	if (Q5VJ == 0x03) {
+		if (!testSkill(user, 0x1D)) {
+			sfx(getLocation(user), badSound, 0x00);
+			barkTo(user, user, "You play rather poorly, and to no effect.");
+			return(0x00);
+		}
+		if (!testSkill(user, 0x16)) {
+			sfx(getLocation(user), badSound, 0x00);
+			barkTo(attacker, attacker, "You hear the music and realize that the musician is trying to get you angry...!");
+			barkTo(attacker, user, "Your music fails to incite enough anger.");
+			if (!getCompileFlag(0x01)) {
+				callGuards(user, getLocation(user), 0x02);
+			}
+			if (!isInArea("city", getLocation(user), 0x00)) {
+				attack(attacker, user);
+			}
+			return(0x00);
+		}
+		if (!getCompileFlag(0x01)) {
+			if ((isGuard(usedon)) || (isShopkeeper(usedon))) {
+				bark(attacker, "Thou mayst have angered me, but I am not stupid!");
+				criminalAct(user, usedon, 0x01, 0x19);
+				callGuards(user, getLocation(user), 0x02);
+				return(0x00);
+			}
+		}
+		if (isInvulnerable(usedon)) {
+			systemMessage(user, getName(usedon) + " isn't listening.");
+			return(0x00);
+		}
+		if (attacker == usedon) {
+			systemMessage(user, "You can't tell someone to attack themselves!");
+			return(0x00);
+		}
+		if (getCompileFlag(0x01)) {
+			int Q5RN = 0x00;
+			if (!canBeFreelyAggressedBy(usedon, user)) {
+				Q5RN = 0x03E8;
+			}
+			if (!canBeFreelyAggressedBy(attacker, user)) {
+				committedCrimeAt(user, getLocation(usedon), 0x01E0);
+				Q5RN = 0x03E8;
+			}
+			int Q691 = witnessCrime(getLocation(attacker), user, usedon, getName(attacker), 0x03E8, Q5RN, 0x03);
+		}
+		barkTo(attacker, attacker, "Your anger coalesces into hatred, and you move to attack!");
+		barkTo(attacker, user, "Your music succeeds, as you start a fight.");
+		if (getCompileFlag(0x01)) {
+			copyControllerInfo(attacker, user);
+			setObjVar(attacker, "controllerTimeout", 0x02 * 0x3C * 0x04);
+			callbackAdvanced(attacker, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+			if (canBeFreelyAggressedBy(usedon, user)) {
+				setObjVar(attacker, "defensive", 0x01);
+			}
+		} else {
+			if (isHuman(usedon)) {
+				criminalAct(user, usedon, 0x01, 0x0A);
+			}
+		}
+		attack(attacker, usedon);
+		if (!getCompileFlag(0x01)) {
+			list Q5HQ;
+			obj witness;
+			getMobsInRange(Q5HQ, getLocation(user), 0x0C);
+			int Q4QI = 0x00;
+			for (int i = 0x00; i < numInList(Q5HQ); i++) {
+				witness = Q5HQ[i];
+				if (canSeeObj(witness, user)) {
+					if (witness != user) {
+						if (witness != attacker) {
+							if (witness != usedon) {
+								if (isHuman(witness)) {
+									Q4QI = 0x01;
+									bark(witness, "Guards! Help!");
+								}
+							}
+						}
+					}
+				}
+			}
+			if (Q4QI) {
+				callGuards(user, getLocation(user), 0x02);
+			}
+		}
+		Q5VJ = 0x00;
+		return(0x00);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4CJ (2 shown) ---
+[incite.m line 3]
+    1: inherits sk_table;
+    2: 
+→   3: function int Q4CJ(obj Q5H7) {
+    4: 	if (!hasObjVar(Q5H7, "myBoss")) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	if (!hasObjVar(Q5H7, "myLoyalty")) {
+    8: 		return(0x00);
+    9: 	}
+   10: 	int Q525 = getObjVar(Q5H7, "myLoyalty");
+   11: 	if (Q525 < 0x01) {
+
+[incite.m line 89]
+   81: 		if (!isNPC(usedon)) {
+   82: 			if (isPlayer(usedon)) {
+   83: 				barkTo(usedon, user, "Verbal taunts might be more effective!");
+   84: 				return(0x00);
+   85: 			}
+   86: 			barkTo(usedon, user, "You can't incite that!");
+   87: 			return(0x00);
+   88: 		}
+→  89: 		if (Q4CJ(usedon)) {
+   90: 			bark(this, "They are too loyal to their master to be provoked.");
+   91: 			return(0x00);
+   92: 		}
+   93: 		if (isHuman(usedon)) {
+   94: 			criminalAct(user, usedon, 0x01, 0x01);
+   95: 		}
+   96: 		if (isHuman(usedon)) {
+   97: 			if (!getCompileFlag(0x01)) {
+
+
+=== SCRIPT: incogntobase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  incogntobase.Q4V7  [function]
+  incogntobase.Q4V7:Q65M  [local/param]
+
+--- FULL SOURCE: incogntobase.m ---
+inherits spelskil;
+
+function int Q4V7(obj it) {
+	if (isMobile(it)) {
+		int Q65M = getObjType(it);
+		if ((Q65M == 0x0190) || (Q65M == 0x0191)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q49Z(obj usedon) {
+	if (!Q50G(usedon)) {
+		return(0x00);
+	}
+	if (!Q4V7(usedon)) {
+		return(0x00);
+	}
+	if (hasScript(usedon, "remincognito")) {
+		return(0x00);
+	}
+	if (hasScript(usedon, "polychec")) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4KA(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (Q49Z(usedon)) {
+		Q5NC = 0x01;
+		int Q4NC;
+		int Q4G8;
+		loc Q4VS = getLocation(user);
+		loc there = getLocation(usedon);
+		doMobAnimation(usedon, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
+		sfx(there, 0x01EC, 0x00);
+		if (getSkillLevel(user, 0x19) < 0x0A) {
+			Q4NC = 0x06;
+		} else {
+			Q4NC = 0x06 * getSkillLevel(user, 0x19) / 0x05;
+		}
+		int Q527 = Q41J(user, usedon, 0x00, this);
+		obj Q4US = getItemAtSlot(usedon, 0x0B);
+		if (Q4US != NULL()) {
+			setObjVar(usedon, "origHairStyle", getObjType(Q4US));
+			setObjVar(usedon, "origHairColor", getHue(Q4US));
+			deleteObject(Q4US);
+		} else {
+			setObjVar(usedon, "origHairStyle", 0x00);
+		}
+		obj Q4OP = getItemAtSlot(usedon, 0x10);
+		if (Q4OP != NULL()) {
+			setObjVar(usedon, "origFacialHairStyle", getObjType(Q4OP));
+			setObjVar(usedon, "origFacialHairColor", getHue(Q4OP));
+			deleteObject(Q4OP);
+		} else {
+			setObjVar(usedon, "origFacialHairStyle", 0x00);
+		}
+		setObjVar(usedon, "origSkinColor", getHue(usedon));
+		setObjVar(usedon, "origName", getRealName(usedon));
+		int Q4RA = 0x01;
+		if (getObjType(usedon) == 0x0191) {
+			Q4RA = 0x00;
+		}
+		setRealNameFromTemplate(usedon, 0x00);
+		setPartialHue(usedon, random(0x03EA, 0x0422));
+		int Q4UT = random(0x00, 0x09);
+		if (Q4RA == 0x00 || (Q4UT != 0x00)) {
+			list Q4UU = 0x2046, 0x203B, 0x203C, 0x203D, 0x2044, 0x2045, 0x2047, 0x2048, 0x2049, 0x204A;
+			Q4UT = Q4UU[Q4UT];
+		}
+		if (Q4UT) {
+			Q4US = createNoResObjectIn(Q4UT, usedon);
+			setHue(Q4US, random(0x044E, 0x047D));
+			int Q4EL = equipObj(Q4US, usedon, 0x0B);
+		}
+		if (Q4RA == 0x01) {
+			list Q4OR = 0x00, 0x2040, 0x203E, 0x203F, 0x2041, 0x204B, 0x204C, 0x204D;
+			Q4UT = Q4OR[random(0x00, 0x07)];
+			if (Q4UT) {
+				Q4OP = createNoResObjectIn(Q4UT, usedon);
+				setHue(Q4OP, random(0x044E, 0x047D));
+				int Q4EM = equipObj(Q4OP, usedon, 0x10);
+			}
+		}
+		attachScript(usedon, "remincognito");
+		callback(usedon, Q4NC, 0x1D);
+	}
+	Q5UQ(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q4V7 (2 shown) ---
+[incogntobase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4V7(obj it) {
+    4: 	if (isMobile(it)) {
+    5: 		int Q65M = getObjType(it);
+    6: 		if ((Q65M == 0x0190) || (Q65M == 0x0191)) {
+    7: 			return(0x01);
+    8: 		}
+    9: 	}
+   10: 	return(0x00);
+   11: }
+
+[incogntobase.m line 17]
+    9: 	}
+   10: 	return(0x00);
+   11: }
+   12: 
+   13: function int Q49Z(obj usedon) {
+   14: 	if (!Q50G(usedon)) {
+   15: 		return(0x00);
+   16: 	}
+→  17: 	if (!Q4V7(usedon)) {
+   18: 		return(0x00);
+   19: 	}
+   20: 	if (hasScript(usedon, "remincognito")) {
+   21: 		return(0x00);
+   22: 	}
+   23: 	if (hasScript(usedon, "polychec")) {
+   24: 		return(0x00);
+   25: 	}
+
+
+=== SCRIPT: info.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  info.Q47O  [function]
+  info.Q47O:Q5T5  [local/param]
+  info.Q47O:Q4PP  [local/param]
+  info.Q47O:Q4E4  [local/param]
+  info.Q47O:Q57X  [local/param]
+  info.Q47O:Q4XG  [local/param]
+
+--- FULL SOURCE: info.m ---
+inherits spelskil;
+
+function void Q47O(obj usedon, obj user) {
+	if (!isEditing(user)) {
+		return();
+	}
+	systemMessage(user, getName(usedon));
+	systemMessage(user, "Loc=<" + getLocation(usedon) + ">");
+	int num;
+	int Q5T5;
+	int mod;
+	int Q4PP;
+	if (isContainer(usedon)) {
+		int Q4Q1 = openContainer(user, usedon);
+		list Q4E4;
+		getContents(Q4E4, usedon);
+		systemMessage(user, "# Items contained=" + numInList(Q4E4));
+	}
+	if (isMobile(usedon)) {
+		systemMessage(user, "Notoriety=" + getNotoriety(usedon));
+		systemMessage(user, "Fame=" + getFame(usedon));
+		systemMessage(user, "Karma=" + getKarma(usedon));
+		getWeaponClass(usedon, num, Q5T5, mod, Q4PP);
+		systemMessage(user, "NaturalWC=" + num + "d" + Q5T5 + "+" + mod);
+		int s;
+		int d;
+		int i;
+		s = getRealStat(usedon, 0x00);
+		d = getRealStat(usedon, 0x01);
+		i = getRealStat(usedon, 0x02);
+		systemMessage(user, "Stats=" + s + "s " + d + "d " + i + "i  Total=" + (s + d + i));
+		s = getStatMod(usedon, 0x00);
+		d = getStatMod(usedon, 0x01);
+		i = getStatMod(usedon, 0x02);
+		systemMessage(user, "StatMods=" + s + "s " + d + "d " + i + "i  Total=" + (s + d + i));
+		systemMessage(user, "Skill Total=" + getSkillTotal(usedon));
+		int Q57X = 0x00;
+		for (i = 0x00; i < 0x2E; i++) {
+			mod = getSkillMod(usedon, i);
+			if (mod > 0x00) {
+				Q57X = Q57X + mod;
+				systemMessage(user, "#" + i + ": " + getSkillName(i) + " mod=" + mod);
+			}
+		}
+		systemMessage(user, "Total skill mods=" + Q57X);
+	} else {
+		systemMessage(user, "Type=" + getObjType(usedon));
+		int Q4XG = getHue(usedon);
+		if (Q4XG != 0x00) {
+			systemMessage(user, "Hue=" + Q4XG);
+		}
+	}
+	systemMessage(user, "Value=" + getValue(usedon));
+	systemMessage(user, "Weight=" + getWeight(usedon));
+	if (isWeapon(usedon)) {
+		getWeaponClass(usedon, num, Q5T5, mod, Q4PP);
+		systemMessage(user, "WC=" + num + "d" + Q5T5 + "+" + mod);
+		systemMessage(user, "AC=" + getCurArmorClass(usedon));
+		systemMessage(user, "HP=(" + getWeaponCurHP(usedon) + "/" + getWeaponMaxHP(usedon) + ")");
+		systemMessage(user, "Speed=" + getWeaponSpeed(usedon));
+		systemMessage(user, "Eqpos=" + getEquipSlot(usedon));
+		return();
+	}
+	return();
+}
+
+trigger use {
+	targetObj(user, this);
+	return(0x01);
+}
+
+trigger lookedat {
+	Q47O(this, looker);
+	return(0x01);
+}
+
+trigger oortargetobj {
+	Q47O(usedon, user);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q47O (3 shown) ---
+[info.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function void Q47O(obj usedon, obj user) {
+    4: 	if (!isEditing(user)) {
+    5: 		return();
+    6: 	}
+    7: 	systemMessage(user, getName(usedon));
+    8: 	systemMessage(user, "Loc=<" + getLocation(usedon) + ">");
+    9: 	int num;
+   10: 	int Q5T5;
+   11: 	int mod;
+
+[info.m line 73]
+   65: }
+   66: 
+   67: trigger use {
+   68: 	targetObj(user, this);
+   69: 	return(0x01);
+   70: }
+   71: 
+   72: trigger lookedat {
+→  73: 	Q47O(this, looker);
+   74: 	return(0x01);
+   75: }
+   76: 
+   77: trigger oortargetobj {
+   78: 	Q47O(usedon, user);
+   79: 	return(0x00);
+   80: }
+   81: 
+
+[info.m line 78]
+   70: }
+   71: 
+   72: trigger lookedat {
+   73: 	Q47O(this, looker);
+   74: 	return(0x01);
+   75: }
+   76: 
+   77: trigger oortargetobj {
+→  78: 	Q47O(usedon, user);
+   79: 	return(0x00);
+   80: }
+   81: 
+

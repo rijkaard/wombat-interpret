@@ -1,0 +1,1039 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+attachScript(obj, str)
+callback(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int teleport(obj, loc)
+setType(obj, int)
+musicTo(obj, int)
+int getDistanceInTiles(loc, loc)
+int getFacing(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isDead(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+getPlayersInRange(list, loc, int)
+int isInMap(loc)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+int canSeeLoc(obj, loc)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setZ(C, int)
+moveDir(C, int)
+obj makeMultiInstCheck(loc, int, int, int, I, int, int, int)
+int moveMultiCheck(obj, loc, int)
+int recycleMultiCheckRotate(obj, int, int, int)
+int moveMultiMapSwitch(obj, loc, int)
+obj getMultiSlaveId(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int getMultiType(obj)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+int getNumInMultiType(int)
+int areMobilesInMultiArea(int, loc)
+getPlayersOnMulti(list, obj)
+int isEditing(obj)
+int isManifesting(obj)
+getCurrentTimeStr(str)
+
+=== SCRIPT: shipplank.m ===
+Inherits: shipstuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  shipplank.Q5S6  [function]
+  shipplank.Q5S6:Q5AH  [local/param]
+  shipplank.Q5S6:Q57V  [local/param]
+  shipplank.Q5S6:Q62I  [local/param]
+
+--- FULL SOURCE: shipplank.m ---
+inherits shipstuff;
+
+member obj Q49K;
+
+member int Q49L;
+
+function void Q5RV(obj Q5IP) {
+	obj Q5AK = getMultiSlaveId(Q5IP);
+	list Q5Z5;
+	if (hasObjVar(Q5AK, "myhousedoors")) {
+		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+	}
+	appendToList(Q5Z5, Q5IP);
+	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+	return;
+}
+
+trigger creation {
+	int Q5NC = Q53O(this, 0x0100, 0x0100);
+	Q53P(this);
+	Q49K = NULL();
+	Q49L = 0x00;
+	Q5RV(this);
+	return(0x01);
+}
+
+function int Q5S3(int Q5T4, int Q65M) {
+	switch(Q5T4) {
+	case 0x00
+		switch(Q65M) {
+		case 0x3EB2
+		case 0x3E85
+		case 0x3EB1
+		case 0x3E8A
+			return(0x01);
+		}
+		break;
+	case 0x01
+		switch(Q65M) {
+		case 0x3EB1
+		case 0x3E8A
+		case 0x3EB2
+		case 0x3E85
+			return(0x01);
+		}
+		break;
+	case 0x01
+		break;
+	}
+	return(0x00);
+}
+
+function int Q5S2(int Q5T4, int Q65M) {
+	switch(Q5T4) {
+	case 0x00
+		switch(Q65M) {
+		case 0x3ED4
+		case 0x3E84
+		case 0x3ED5
+		case 0x3E89
+			return(0x01);
+		}
+		break;
+	case 0x01
+		switch(Q65M) {
+		case 0x3ED5
+		case 0x3E89
+		case 0x3ED4
+		case 0x3E84
+			return(0x01);
+		}
+		break;
+	}
+	return(0x00);
+}
+
+function int Q5SB(int Q5T4, int Q65M) {
+	switch(Q5T4) {
+	case 0x00
+		switch(Q65M) {
+		case 0x3ED4
+			return(0x3EB2);
+		case 0x3E84
+			return(0x3E85);
+		case 0x3ED5
+			return(0x3EB1);
+		case 0x3E89
+			return(0x3E8A);
+		case 0x3EB2
+			return(0x3ED4);
+		case 0x3E85
+			return(0x3E84);
+		case 0x3EB1
+			return(0x3ED5);
+		case 0x3E8A
+			return(0x3E89);
+		}
+		break;
+	case 0x01
+		switch(Q65M) {
+		case 0x3ED5
+			return(0x3EB1);
+		case 0x3E89
+			return(0x3E8A);
+		case 0x3ED4
+			return(0x3EB2);
+		case 0x3E84
+			return(0x3E85);
+		case 0x3EB1
+			return(0x3ED5);
+		case 0x3E8A
+			return(0x3E89);
+		case 0x3EB2
+			return(0x3ED4);
+		case 0x3E85
+			return(0x3E84);
+		}
+		break;
+	}
+	return(Q65M);
+}
+
+function void Q5S9(int Q5T4, obj Q5IB) {
+	setType(Q5IB, Q5SB(Q5T4, getObjType(Q5IB)));
+	int Q4VF = hasObjVar(Q5IB, "notLockable");
+	int Q50U = Q5S2(Q5T4, getObjType(Q5IB));
+	if ((Q50U) && (!Q4VF)) {
+		int Q527 = 0x01;
+		setObjVar(Q5IB, "notLockable", Q527);
+	}
+	if ((!Q50U) && (Q4VF)) {
+		removeObjVar(Q5IB, "notLockable");
+	}
+	return;
+}
+
+function void Q5RZ(int Q5T4, obj Q5IB, int Q50S) {
+	Q5S9(Q5T4, Q5IB);
+	if ((Q50S) && (Q49K == NULL())) {
+		Q49L = Q5T4;
+		Q49K = Q5IB;
+		callback(Q5IB, 0x03, 0x55);
+	}
+	return;
+}
+
+function int Q5SA(int Q5T4, obj Q5IB, obj user) {
+	Q4D1(Q5IB, user, "ship");
+	Q662(user, 0x00);
+	int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
+	int Q50S = hasObjVar(Q5IB, "isLocked");
+	int Q50Q = isEditing(user);
+	if (Q50Q && Q50S && !Q5GC) {
+		barkTo(user, user, "That is locked, but you open it with your godly powers.");
+	} else {
+		if (Q50S && !Q5GC) {
+			barkTo(user, user, "That is locked.");
+			return(0x00);
+		}
+	}
+	if (Q5S2(Q5T4, getObjType(Q5IB))) {
+		loc Q5J4 = getLocation(Q5IB);
+		if (getDistanceInTiles(Q5J4, getLocation(user)) > 0x09) {
+			return(0x00);
+		}
+		loc Q5CP = getLocation(Q5IB);
+		setZ(Q5CP, getZ(Q5CP) + getSurfaceHeight(Q5IB));
+		if ((!Q5GC) && (getDistanceInTiles(Q5J4, getLocation(user)) > 0x01) && canSeeLoc(user, Q5CP)) {
+			int Q5NC = teleport(user, Q5CP);
+			return(0x00 - 0x01);
+		}
+		if (areObjectsOn(Q5IB)) {
+			return(0x00);
+		}
+	}
+	Q5RZ(Q5T4, Q5IB, Q50S);
+	return(0x01);
+}
+
+function void Q5RX(int Q5T4, obj Q5IB, int oldtype) {
+	if (Q5S2(Q5T4, oldtype)) {
+		Q5S9(Q5T4, Q5IB);
+	}
+	return;
+}
+
+function int Q5S8(obj Q4XN, loc place, int Q4ID, int num) {
+	int Q5NC;
+	loc Q4G3 = place;
+	setZ(Q4G3, getZ(Q4G3) + 0x0F);
+	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		if (canSeeLoc(Q4XN, Q4G3)) {
+			obj multi = Q4SA(Q4G3);
+			if ((multi == NULL()) && (dropCheck(Q4G3, Q4XN, getHeight(Q4XN)))) {
+				if (Q4EJ == 0x00) {
+					int Q4IA = getZ(Q4G3) - getZ(place);
+					if (Q4IA < 0x00) {
+						Q4IA = Q4IA * (0x00 - 0x01);
+					}
+					if (Q4IA <= 0x03) {
+						return(0x00);
+					}
+				}
+				return(teleport(Q4XN, Q4G3));
+			}
+		}
+		moveDir(Q4G3, Q4ID);
+	}
+	return(0x00);
+}
+
+function int Q5S5(int Q5T4, obj Q5IP, obj Q5HY) {
+	obj ship = getMultiSlaveId(Q5IP);
+	int Q5SH = getObjVar(ship, "myshipdir");
+	Q5SH = Q5SH * 0x02;
+	int Q5I1 = getFacing(Q5HY);
+	int Q4IA = Q5SH - Q5I1;
+	if (Q4IA < 0x00) {
+		Q4IA = 0x08 + Q4IA;
+	}
+	int Q4DX = 0x06;
+	if (Q5T4 == 0x01) {
+		Q4DX = 0x02;
+	}
+	if (Q4IA == Q4DX) {
+		loc Q4D0 = getLocation(Q5HY);
+		moveDir(Q4D0, Q5I1);
+		moveDir(Q4D0, Q5I1);
+		return(!Q5S8(Q5HY, Q4D0, Q5I1, 0x09));
+	} else {
+		if (isNPC(Q5HY)) {
+			if (!isOwnedPet(Q5HY)) {
+				return(0x00);
+			}
+		}
+	}
+	return(0x01);
+}
+
+function int Q5S7(obj Q5IP, int Q5T4, string Q677) {
+	obj ship = getMultiSlaveId(Q5IP);
+	if (Q5S2(Q5T4, getObjType(Q5IP))) {
+		setObjVar(ship, Q677, 0x01);
+		return(0x01);
+	} else {
+		setObjVar(ship, Q677, 0x00);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+function void Q5S6(obj ship) {
+	loc Q5AH = getLocation(ship);
+	list Q57V;
+	getPlayersInRange(Q57V, Q5AH, 0x07);
+	for (int i = 0x00; i < numInList(Q57V); i++) {
+		obj Q62I = Q57V[i];
+		if (isOnMulti(Q62I, ship)) {
+			musicTo(Q62I, 0x20);
+		}
+	}
+	return;
+}
+
+trigger callback(0x55) {
+	int Q5T4 = Q49L;
+	obj Q5IB = Q49K;
+	if (Q49K != NULL()) {
+		if (Q5S2(Q5T4, getObjType(Q5IB))) {
+			if (areObjectsOn(Q5IB)) {
+				callback(Q5IB, 0x03, 0x55);
+				return(0x01);
+			}
+			Q5S9(Q5T4, Q5IB);
+			string Q677 = "shiprightplank";
+			if (Q5T4) {
+				Q677 = "shipleftplank";
+			}
+			int Q527 = Q5S7(this, Q5T4, Q677);
+		}
+		Q49K = NULL();
+		Q49L = 0x00;
+	}
+	return(0x01);
+}
+
+function void Q5RW(int Q5T4, obj Q5IB, obj user) {
+	if (isDead(user) && isManifesting(user)) {
+		int Q50U = Q5S2(Q5T4, getObjType(Q5IB));
+		if (!Q50U) {
+			int Q5GC = isOnMulti(user, getMultiSlaveId(Q5IB));
+			int Q50S = hasObjVar(Q5IB, "isLocked");
+			if ((!Q5GC) && (Q50S)) {
+				barkTo(user, user, "That is locked.");
+			} else {
+				Q5RZ(Q5T4, Q5IB, Q50S);
+			}
+		}
+	}
+	return();
+}
+
+
+--- CALL SITES: Q5S6 (5 shown) ---
+[shipleftplank.m line 19]
+   11: 
+   12: trigger ooruse {
+   13: 	if (isDead(user)) {
+   14: 		Q5RW(0x00, this, user);
+   15: 		return(0x00);
+   16: 	}
+   17: 	int Q5NC = Q5SA(0x01, this, user);
+   18: 	if (!Q5S7(this, 0x01, "shipleftplank")) {
+→  19: 		Q5S6(getMultiSlaveId(this));
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+   27: 		return(0x00);
+
+[shipleftplank.m line 31]
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+   27: 		return(0x00);
+   28: 	}
+   29: 	int Q5NC = Q5SA(0x01, this, user);
+   30: 	if (!Q5S7(this, 0x01, "shipleftplank")) {
+→  31: 		Q5S6(getMultiSlaveId(this));
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger multirecycle {
+   37: 	Q5RX(0x01, this, oldtype);
+   38: 	return(0x01);
+   39: }
+
+[shipplank.m line 252]
+  244: 		return(0x01);
+  245: 	} else {
+  246: 		setObjVar(ship, Q677, 0x00);
+  247: 		return(0x00);
+  248: 	}
+  249: 	return(0x00);
+  250: }
+  251: 
+→ 252: function void Q5S6(obj ship) {
+  253: 	loc Q5AH = getLocation(ship);
+  254: 	list Q57V;
+  255: 	getPlayersInRange(Q57V, Q5AH, 0x07);
+  256: 	for (int i = 0x00; i < numInList(Q57V); i++) {
+  257: 		obj Q62I = Q57V[i];
+  258: 		if (isOnMulti(Q62I, ship)) {
+  259: 			musicTo(Q62I, 0x20);
+  260: 		}
+
+[shiprightplank.m line 19]
+   11: 
+   12: trigger ooruse {
+   13: 	if (isDead(user)) {
+   14: 		Q5RW(0x00, this, user);
+   15: 		return(0x00);
+   16: 	}
+   17: 	int Q5NC = Q5SA(0x00, this, user);
+   18: 	if (!Q5S7(this, 0x00, "shiprightplank")) {
+→  19: 		Q5S6(getMultiSlaveId(this));
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+   27: 		return(0x00);
+
+[shiprightplank.m line 31]
+   23: 
+   24: trigger use {
+   25: 	if (isDead(user)) {
+   26: 		Q5RW(0x00, this, user);
+   27: 		return(0x00);
+   28: 	}
+   29: 	int Q5NC = Q5SA(0x00, this, user);
+   30: 	if (!Q5S7(this, 0x00, "shiprightplank")) {
+→  31: 		Q5S6(getMultiSlaveId(this));
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger multirecycle {
+   37: 	Q5RX(0x00, this, oldtype);
+   38: 	return(0x01);
+   39: }
+
+
+=== SCRIPT: shipstuff.m ===
+Inherits: multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  shipstuff.Q5RY  [function]
+  shipstuff.Q5RY:Q5J1  [local/param]
+  shipstuff.Q5RY:Q4EJ  [local/param]
+  shipstuff.Q5SO  [function]
+  shipstuff.Q5SO:Q5AK  [local/param]
+  shipstuff.Q5SO:Q4IE  [local/param]
+  shipstuff.Q5SO:Q58B  [local/param]
+  shipstuff.Q5SO:Q5NC  [local/param]
+  shipstuff.Q5SO:Q5CS  [local/param]
+  shipstuff.Q5SO:Q5GH  [local/param]
+  shipstuff.Q5SM  [function]
+  shipstuff.Q5SM:Q5M5  [local/param]
+  shipstuff.Q5SM:Q4FX  [local/param]
+  shipstuff.Q5SS  [function]
+  shipstuff.Q5SS:Q4IE  [local/param]
+  shipstuff.Q5SQ  [function]
+  shipstuff.Q5SQ:Q5AK  [local/param]
+  shipstuff.Q5SQ:Q4IE  [local/param]
+  shipstuff.Q5SQ:Q4AG  [local/param]
+  shipstuff.Q5SQ:Q5N7  [local/param]
+  shipstuff.Q5SQ:Q5CT  [local/param]
+  shipstuff.Q5SQ:Q5NC  [local/param]
+  shipstuff.Q5SE  [function]
+  shipstuff.Q5SE:Q5SR  [local/param]
+  shipstuff.Q5SE:Q4ID  [local/param]
+  shipstuff.Q5SE:Q5BF  [local/param]
+  shipstuff.Q5SE:Q59C  [local/param]
+  shipstuff.Q5SE:Q5AK  [local/param]
+  shipstuff.Q5SN  [function]
+  shipstuff.Q5SN:Q62O  [local/param]
+
+--- FULL SOURCE: shipstuff.m ---
+inherits multistuff;
+
+member int Q43W;
+
+member int Q58A;
+
+member int Q5NG;
+
+member int Q65T;
+
+trigger creation {
+	if (!Q58A) {
+		Q43W = 0x03;
+		Q58A = 0x01;
+	}
+	return(0x01);
+}
+
+function void Q5RY(obj ship) {
+	list Q5J1;
+	getPlayersOnMulti(Q5J1, ship);
+	int num = numInList(Q5J1);
+	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+		obj player = Q5J1[Q4EJ];
+		attachScript(player, "shipnakedhack");
+	}
+	return();
+}
+
+function int Q5SO(obj Q5AK, int Q4IE, int Q58B) {
+	loc location;
+	int Q5NC;
+	location = getLocation(Q5AK);
+	for (int Q5CS = Q58B; Q5CS > 0x00; Q5CS--) {
+		moveDir(location, Q4IE);
+	}
+	Q5NC = moveMultiCheck(Q5AK, location, Q43W);
+	if (Q5NC <= 0x00) {
+		int Q5GH = (Q4IE + 0x04) % 0x08;
+		while ((Q5NC <= 0x00) && (Q58B > 0x01)) {
+			Q58B--;
+			moveDir(location, Q5GH);
+			Q5NC = moveMultiCheck(Q5AK, location, Q43W);
+		}
+	}
+	return(Q5NC);
+}
+
+function int Q5SM(obj ship, int Q5M5) {
+	int Q4FX = getObjVar(ship, "myshipdir");
+	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+}
+
+function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+}
+
+function int Q5SS(int myshiptype, int Q4IE) {
+	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+}
+
+function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
+	string Q5N7;
+	int myshiptype = getObjVar(Q5AK, "myshiptype");
+	int Q5CT = 0x00 + (myshiptype * 0x04) + (Q4IE * 0x01);
+	int Q5NC = recycleMultiCheckRotate(Q5AK, Q5CT, Q43W, Q4AG);
+	if (Q5NC > 0x00) {
+		setObjVar(Q5AK, "myshipdir", Q4IE);
+	}
+	return(Q5NC);
+}
+
+function obj Q5SE(int Q5SR, int Q4ID, loc place) {
+	Q5NG = (0x00 - 0x06);
+	int Q5BF = 0x00;
+	Q5BF--;
+	int Q59C = 0x00 + (Q5SR * 0x04) + (Q4ID * 0x01);
+	obj Q5AK = NULL();
+	if (areMobilesInMultiArea(Q59C, place)) {
+		Q5NG = (0x00 - 0x09);
+		return(NULL());
+	}
+	Q5AK = makeMultiInstCheck(place, Q59C, Q43W, 0x00, Q5NG, 0x00, Q5BF, Q5BF);
+	return(Q5AK);
+}
+
+function obj Q5SD(int Q5SR, loc place) {
+	obj ship;
+	int Q4IE = 0x05;
+	ship = Q5SE(Q5SR, 0x00, place);
+	if (ship != NULL()) {
+		Q4IE = 0x00;
+	}
+	if (Q4IE != 0x05) {
+		setObjVar(ship, "myshipdir", Q4IE);
+		setObjVar(ship, "myshiptype", Q5SR);
+		string Q5AS;
+		getCurrentTimeStr(Q5AS);
+		setObjVar(ship, "creationtime", Q5AS);
+	}
+	return(ship);
+}
+
+function int Q5SN(obj Q62O) {
+	return(hasObjVar(Q62O, "shipcommand"));
+}
+
+function int Q5SJ(obj ship) {
+	obj Q62O = getObjVar(ship, "myshiptillerman");
+	if (Q62O == NULL()) {
+		return(0x00);
+	}
+	return(Q5SN(Q62O));
+}
+
+function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+	int Q4ID = Q5SM(ship, Q5M5);
+	int Q58G = getMultiType(ship);
+	loc Q4OI;
+	loc Q4OJ;
+	int Q5NC = getMultiExtents(Q58G, Q4OI, Q4OJ);
+	int Q44G = getX(Q4OJ) - getX(Q4OI) + 0x01;
+	int Q44I = getY(Q4OJ) - getY(Q4OI) + 0x01;
+	loc Q5CP = getLocation(ship);
+	int Q5EE = 0x00;
+	int Q5EF = 0x00;
+	switch(Q4ID) {
+	case 0x00
+	case 0x04
+		Q5EF = Q44I;
+		break;
+	case 0x01
+	case 0x03
+	case 0x05
+	case 0x07
+		Q5EE = Q44G;
+		Q5EF = Q44I;
+		break;
+	case 0x02
+	case 0x06
+		Q5EE = Q44G;
+		break;
+	default
+		Q5EE = Q44G;
+		Q5EF = Q44I;
+		break;
+	}
+	int Q44F = 0x00;
+	int Q44H = 0x00;
+	switch(Q4ID) {
+	case 0x00
+		Q44H = 0x00;
+		break;
+	case 0x01
+		Q44F = 0x02;
+		Q44H = 0x00;
+		break;
+	case 0x02
+		Q44F = 0x02;
+		break;
+	case 0x03
+		Q44F = 0x02;
+		Q44H = 0x04;
+		break;
+	case 0x04
+		Q44H = 0x04;
+		break;
+	case 0x05
+		Q44F = 0x06;
+		Q44H = 0x04;
+		break;
+	case 0x06
+		Q44F = 0x06;
+		break;
+	case 0x07
+		Q44F = 0x06;
+		Q44H = 0x00;
+		break;
+	default
+		break;
+	}
+	for (; Q5EE > 0x00; Q5EE--) {
+		moveDir(Q5CP, Q44F);
+	}
+	for (; Q5EF > 0x00; Q5EF--) {
+		moveDir(Q5CP, Q44H);
+	}
+	if (isInMap(Q5CP)) {
+		if (hasObjVar(Q62O, "oldshipcommand")) {
+			removeObjVar(Q62O, "oldshipcommand");
+		}
+		int Q5ND = moveMultiCheck(ship, Q5CP, Q43W);
+		Q65T = 0x01;
+		return(Q5ND);
+	}
+	Q5RY(ship);
+	return(moveMultiMapSwitch(ship, Q5CP, Q43W));
+}
+
+function int Q5S0(int Q65M) {
+	int Q59C = 0x00 + (Q65M * 0x04);
+	return(getNumInMultiType(Q59C) * 0xDC);
+}
+
+
+--- CALL SITES: Q5RY (2 shown) ---
+[shipstuff.m line 19]
+   11: trigger creation {
+   12: 	if (!Q58A) {
+   13: 		Q43W = 0x03;
+   14: 		Q58A = 0x01;
+   15: 	}
+   16: 	return(0x01);
+   17: }
+   18: 
+→  19: function void Q5RY(obj ship) {
+   20: 	list Q5J1;
+   21: 	getPlayersOnMulti(Q5J1, ship);
+   22: 	int num = numInList(Q5J1);
+   23: 	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+   24: 		obj player = Q5J1[Q4EJ];
+   25: 		attachScript(player, "shipnakedhack");
+   26: 	}
+   27: 	return();
+
+[shipstuff.m line 196]
+  188: 	if (isInMap(Q5CP)) {
+  189: 		if (hasObjVar(Q62O, "oldshipcommand")) {
+  190: 			removeObjVar(Q62O, "oldshipcommand");
+  191: 		}
+  192: 		int Q5ND = moveMultiCheck(ship, Q5CP, Q43W);
+  193: 		Q65T = 0x01;
+  194: 		return(Q5ND);
+  195: 	}
+→ 196: 	Q5RY(ship);
+  197: 	return(moveMultiMapSwitch(ship, Q5CP, Q43W));
+  198: }
+  199: 
+  200: function int Q5S0(int Q65M) {
+  201: 	int Q59C = 0x00 + (Q65M * 0x04);
+  202: 	return(getNumInMultiType(Q59C) * 0xDC);
+  203: }
+  204: 
+
+
+--- CALL SITES: Q5SO (2 shown) ---
+[shipstuff.m line 30]
+   22: 	int num = numInList(Q5J1);
+   23: 	for (int Q4EJ = 0x00; Q4EJ < num; Q4EJ++) {
+   24: 		obj player = Q5J1[Q4EJ];
+   25: 		attachScript(player, "shipnakedhack");
+   26: 	}
+   27: 	return();
+   28: }
+   29: 
+→  30: function int Q5SO(obj Q5AK, int Q4IE, int Q58B) {
+   31: 	loc location;
+   32: 	int Q5NC;
+   33: 	location = getLocation(Q5AK);
+   34: 	for (int Q5CS = Q58B; Q5CS > 0x00; Q5CS--) {
+   35: 		moveDir(location, Q4IE);
+   36: 	}
+   37: 	Q5NC = moveMultiCheck(Q5AK, location, Q43W);
+   38: 	if (Q5NC <= 0x00) {
+
+[shipstuff.m line 55]
+   47: }
+   48: 
+   49: function int Q5SM(obj ship, int Q5M5) {
+   50: 	int Q4FX = getObjVar(ship, "myshipdir");
+   51: 	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+   52: }
+   53: 
+   54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+→  55: 	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+   58: function int Q5SS(int myshiptype, int Q4IE) {
+   59: 	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+   60: }
+   61: 
+   62: function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
+   63: 	string Q5N7;
+
+
+--- CALL SITES: Q5SM (3 shown) ---
+[shipstuff.m line 49]
+   41: 			Q58B--;
+   42: 			moveDir(location, Q5GH);
+   43: 			Q5NC = moveMultiCheck(Q5AK, location, Q43W);
+   44: 		}
+   45: 	}
+   46: 	return(Q5NC);
+   47: }
+   48: 
+→  49: function int Q5SM(obj ship, int Q5M5) {
+   50: 	int Q4FX = getObjVar(ship, "myshipdir");
+   51: 	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+   52: }
+   53: 
+   54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+   55: 	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+
+[shipstuff.m line 55]
+   47: }
+   48: 
+   49: function int Q5SM(obj ship, int Q5M5) {
+   50: 	int Q4FX = getObjVar(ship, "myshipdir");
+   51: 	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+   52: }
+   53: 
+   54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+→  55: 	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+   58: function int Q5SS(int myshiptype, int Q4IE) {
+   59: 	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+   60: }
+   61: 
+   62: function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
+   63: 	string Q5N7;
+
+[shipstuff.m line 117]
+  109: 	obj Q62O = getObjVar(ship, "myshiptillerman");
+  110: 	if (Q62O == NULL()) {
+  111: 		return(0x00);
+  112: 	}
+  113: 	return(Q5SN(Q62O));
+  114: }
+  115: 
+  116: function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+→ 117: 	int Q4ID = Q5SM(ship, Q5M5);
+  118: 	int Q58G = getMultiType(ship);
+  119: 	loc Q4OI;
+  120: 	loc Q4OJ;
+  121: 	int Q5NC = getMultiExtents(Q58G, Q4OI, Q4OJ);
+  122: 	int Q44G = getX(Q4OJ) - getX(Q4OI) + 0x01;
+  123: 	int Q44I = getY(Q4OJ) - getY(Q4OI) + 0x01;
+  124: 	loc Q5CP = getLocation(ship);
+  125: 	int Q5EE = 0x00;
+
+
+--- CALL SITES: Q5SS (3 shown) ---
+[shipclaim.m line 57]
+   49: 
+   50: trigger use {
+   51: 	int Q5SR;
+   52: 	if (!hasObjVar(this, "myshiptype")) {
+   53: 		Q5SR = 0x00;
+   54: 	} else {
+   55: 		Q5SR = getObjVar(this, "myshiptype");
+   56: 	}
+→  57: 	int multi = Q5SS(Q5SR, 0x00);
+   58: 	barkTo(user, user, "Where do you wish to place the ship?");
+   59: 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
+   60: 	return(0x00);
+   61: }
+   62: 
+   63: trigger creation {
+   64: 	int Q5AU = 0x00;
+   65: 	if (!hasObjVar(this, "myshiptype")) {
+
+[shipdeed.m line 100]
+   92: 		return(0x00);
+   93: 	}
+   94: 	int Q5SR;
+   95: 	if (!hasObjVar(this, "myshiptype")) {
+   96: 		Q5SR = 0x00;
+   97: 	} else {
+   98: 		Q5SR = getObjVar(this, "myshiptype");
+   99: 	}
+→ 100: 	int multi = Q5SS(Q5SR, 0x00);
+  101: 	barkTo(user, user, "Where do you wish to place the ship?");
+  102: 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
+  103: 	return(0x01);
+  104: }
+  105: 
+  106: trigger creation {
+  107: 	int Q5AU = 0x00;
+  108: 	if (!hasObjVar(this, "myshiptype")) {
+
+[shipstuff.m line 58]
+   50: 	int Q4FX = getObjVar(ship, "myshipdir");
+   51: 	return((((Q4FX * 0x02) + Q5M5) % 0x08));
+   52: }
+   53: 
+   54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+   55: 	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+→  58: function int Q5SS(int myshiptype, int Q4IE) {
+   59: 	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+   60: }
+   61: 
+   62: function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
+   63: 	string Q5N7;
+   64: 	int myshiptype = getObjVar(Q5AK, "myshiptype");
+   65: 	int Q5CT = 0x00 + (myshiptype * 0x04) + (Q4IE * 0x01);
+   66: 	int Q5NC = recycleMultiCheckRotate(Q5AK, Q5CT, Q43W, Q4AG);
+
+
+--- CALL SITES: Q5SQ (2 shown) ---
+[shipstuff.m line 62]
+   54: function int Q5SP(obj Q5AK, int Q4IE, int Q58B) {
+   55: 	return(Q5SO(Q5AK, Q5SM(Q5AK, Q4IE), Q58B));
+   56: }
+   57: 
+   58: function int Q5SS(int myshiptype, int Q4IE) {
+   59: 	return(0x00 + (myshiptype * 0x04) + (Q4IE * 0x01));
+   60: }
+   61: 
+→  62: function int Q5SQ(obj Q5AK, int Q4IE, int Q4AG) {
+   63: 	string Q5N7;
+   64: 	int myshiptype = getObjVar(Q5AK, "myshiptype");
+   65: 	int Q5CT = 0x00 + (myshiptype * 0x04) + (Q4IE * 0x01);
+   66: 	int Q5NC = recycleMultiCheckRotate(Q5AK, Q5CT, Q43W, Q4AG);
+   67: 	if (Q5NC > 0x00) {
+   68: 		setObjVar(Q5AK, "myshipdir", Q4IE);
+   69: 	}
+   70: 	return(Q5NC);
+
+[shiptillerman.m line 168]
+  160: 		Q4AG = 0x04;
+  161: 	}
+  162: 	if (Q5SG > 0x03) {
+  163: 		Q5SG = Q5SG - 0x04;
+  164: 	}
+  165: 	if (Q5SG > 0x03) {
+  166: 		Q5SG = Q5SG - 0x04;
+  167: 	}
+→ 168: 	int Q5NC = Q5SQ(ship, Q5SG, Q4AG);
+  169: 	Q62T(ship);
+  170: 	return(Q5NC);
+  171: }
+  172: 
+  173: function int Q62R(obj Q62O, int Q5WD) {
+  174: 	string Q5N7;
+  175: 	string Q63B;
+  176: 	obj ship = getMultiSlaveId(Q62O);
+
+
+--- CALL SITES: Q5SE (2 shown) ---
+[shipstuff.m line 73]
+   65: 	int Q5CT = 0x00 + (myshiptype * 0x04) + (Q4IE * 0x01);
+   66: 	int Q5NC = recycleMultiCheckRotate(Q5AK, Q5CT, Q43W, Q4AG);
+   67: 	if (Q5NC > 0x00) {
+   68: 		setObjVar(Q5AK, "myshipdir", Q4IE);
+   69: 	}
+   70: 	return(Q5NC);
+   71: }
+   72: 
+→  73: function obj Q5SE(int Q5SR, int Q4ID, loc place) {
+   74: 	Q5NG = (0x00 - 0x06);
+   75: 	int Q5BF = 0x00;
+   76: 	Q5BF--;
+   77: 	int Q59C = 0x00 + (Q5SR * 0x04) + (Q4ID * 0x01);
+   78: 	obj Q5AK = NULL();
+   79: 	if (areMobilesInMultiArea(Q59C, place)) {
+   80: 		Q5NG = (0x00 - 0x09);
+   81: 		return(NULL());
+
+[shipstuff.m line 90]
+   82: 	}
+   83: 	Q5AK = makeMultiInstCheck(place, Q59C, Q43W, 0x00, Q5NG, 0x00, Q5BF, Q5BF);
+   84: 	return(Q5AK);
+   85: }
+   86: 
+   87: function obj Q5SD(int Q5SR, loc place) {
+   88: 	obj ship;
+   89: 	int Q4IE = 0x05;
+→  90: 	ship = Q5SE(Q5SR, 0x00, place);
+   91: 	if (ship != NULL()) {
+   92: 		Q4IE = 0x00;
+   93: 	}
+   94: 	if (Q4IE != 0x05) {
+   95: 		setObjVar(ship, "myshipdir", Q4IE);
+   96: 		setObjVar(ship, "myshiptype", Q5SR);
+   97: 		string Q5AS;
+   98: 		getCurrentTimeStr(Q5AS);
+
+
+--- CALL SITES: Q5SN (2 shown) ---
+[shipstuff.m line 104]
+   96: 		setObjVar(ship, "myshiptype", Q5SR);
+   97: 		string Q5AS;
+   98: 		getCurrentTimeStr(Q5AS);
+   99: 		setObjVar(ship, "creationtime", Q5AS);
+  100: 	}
+  101: 	return(ship);
+  102: }
+  103: 
+→ 104: function int Q5SN(obj Q62O) {
+  105: 	return(hasObjVar(Q62O, "shipcommand"));
+  106: }
+  107: 
+  108: function int Q5SJ(obj ship) {
+  109: 	obj Q62O = getObjVar(ship, "myshiptillerman");
+  110: 	if (Q62O == NULL()) {
+  111: 		return(0x00);
+  112: 	}
+
+[shipstuff.m line 113]
+  105: 	return(hasObjVar(Q62O, "shipcommand"));
+  106: }
+  107: 
+  108: function int Q5SJ(obj ship) {
+  109: 	obj Q62O = getObjVar(ship, "myshiptillerman");
+  110: 	if (Q62O == NULL()) {
+  111: 		return(0x00);
+  112: 	}
+→ 113: 	return(Q5SN(Q62O));
+  114: }
+  115: 
+  116: function int Q5S4(obj ship, int Q5M5, obj Q62O) {
+  117: 	int Q4ID = Q5SM(ship, Q5M5);
+  118: 	int Q58G = getMultiType(ship);
+  119: 	loc Q4OI;
+  120: 	loc Q4OJ;
+  121: 	int Q5NC = getMultiExtents(Q58G, Q4OI, Q4OJ);
+

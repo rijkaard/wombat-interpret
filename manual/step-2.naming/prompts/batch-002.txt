@@ -1,0 +1,1940 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+clearList(list)
+int isArrayInit(int)
+initArray(int, int, int, list)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+concat(str, str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+attachScript(obj, str)
+detachScript(obj, str)
+getcontents(list, obj)
+getContents(list, obj)
+callback(obj, int, int)
+shortCallback(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setType(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDistanceInTiles(loc, loc)
+int getHue(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isContainer(obj)
+int isEquipped(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int makeValueless(obj)
+loc getLocation(obj)
+addNotoriety(obj, int)
+int getNotorietyLevel(obj)
+setNotoriety(obj, int)
+changeKarma(obj, int)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+int getSkillLevelReal(obj, int)
+int getMobFlag(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+obj getBackpack(obj)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+int isInMap(loc)
+getObjectsAt(list, loc)
+str getName(obj)
+int isValid(obj)
+int isAtHome(obj)
+str getNameByType(int)
+debugMessage(str)
+int getResource(I, obj, str, int, int)
+int isCriminal(obj)
+int canBeFreelyAggressedBy(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+transferResources(obj, obj, int, str)
+returnResourcesToBank(obj, int, str)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj getChunkEgg(loc)
+destroyOne(obj)
+obj findClosestBBoard(loc)
+obj doTakeMoney(obj, int, int)
+int canHold(obj, obj)
+
+=== SCRIPT: bladed.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  bladed.Q4IU  [function]
+  bladed.Q4IU:Q57Q  [local/param]
+  bladed.Q4IU:Q467  [local/param]
+  bladed.Q4EN  [function]
+  bladed.Q4EN:Q4EC  [local/param]
+  bladed.Q4EN:Q48G  [local/param]
+  bladed.Q4EO  [function]
+  bladed.Q4EO:Q4EC  [local/param]
+  bladed.Q4EO:Q65M  [local/param]
+  bladed.Q4EO:Q65P  [local/param]
+  bladed.Q4EO:Q67J  [local/param]
+  bladed.Q4EO:Q48M  [local/param]
+  bladed.Q4YR  [function]
+
+--- FULL SOURCE: bladed.m ---
+inherits itemmanip;
+
+function void Q5IH(obj Q68S, obj item, string Q56O) {
+	obj Q5HA = getBackpack(Q68S);
+	string Q5AI = Q56O;
+	if (isValid(Q5HA) && canHold(Q5HA, item)) {
+		concat(Q5AI, " in your backpack.");
+		int Q527 = putObjContainer(item, Q5HA);
+	} else {
+		concat(Q5AI, " at your feet.");
+	}
+	systemMessage(Q68S, Q5AI);
+	return();
+}
+
+function void Q4Y8() {
+	deleteArray(0x01);
+	if (isArrayInit(0x01)) {
+		return();
+	}
+	list Q4DS = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+	initArray(0x01, 0x05, 0x05, Q4DS);
+	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
+	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
+	setArrayIntElem(0x01, 0x00, 0x01, 0x1BD4);
+	setArrayIntElem(0x01, 0x02, 0x01, 0x00);
+	setArrayStrElem(0x01, 0x01, 0x01, "Arrow shafts using all wood");
+	setArrayStrElem(0x01, 0x04, 0x01, "shafts");
+	setArrayIntElem(0x01, 0x00, 0x02, 0x13B2);
+	setArrayIntElem(0x01, 0x02, 0x02, 0x012C);
+	setArrayIntElem(0x01, 0x00, 0x03, 0x0F4F);
+	setArrayIntElem(0x01, 0x02, 0x03, 0x0258);
+	setArrayIntElem(0x01, 0x00, 0x04, 0x13FD);
+	setArrayIntElem(0x01, 0x02, 0x04, 0x0384);
+	for (int i = 0x00; i < 0x05; i++) {
+		int Q65M = getArrayIntElem(0x01, 0x00, i);
+		obj Q61Z = createNoResObjectAt(Q65M, getLocation(this));
+		int wood = 0x00;
+		int Q4Q1 = getResource(wood, Q61Z, "wood", 0x03, 0x00);
+		setArrayIntElem(0x01, 0x03, i, wood);
+		deleteObject(Q61Z);
+	}
+	return();
+}
+
+trigger creation {
+	Q4Y8();
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q4Y8();
+	return(0x01);
+}
+
+forward int Q4YR(obj );
+
+function void Q4IU(obj Q57Q, int Q467) {
+	if (getItemAtSlot(Q57Q, 0x19) != NULL()) {
+		return();
+	}
+	if (getObjType(Q57Q) >= 0x0190) {
+		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+	}
+	return();
+}
+
+function obj Q4EN(loc Q4EC) {
+	obj Q48G = createNoResObjectAt(random(0x122A, 0x122F), Q4EC);
+	attachScript(Q48G, "deletethis");
+	callback(Q48G, 0x01A4, 0x1B);
+	return(Q48G);
+}
+
+function obj Q4EO(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+	obj Q48M = createNoResObjectAt(Q65M, Q4EC);
+	setObjVar(Q48M, "nameVar", Q67J);
+	setObjVar(Q48M, "lookAtText", Q65P + " of " + Q67J);
+	int Q4Q1 = makeValueless(Q48M);
+	callbackAdvanced(Q48M, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	return(Q48M);
+}
+
+function void Q4JH(obj user, obj usedon) {
+	list Q514;
+	loc Q4EC;
+	string name;
+	int Q51J;
+	obj Q48M;
+	obj Q495;
+	Q4EC = getLocation(usedon);
+	name = getObjVar(usedon, "nameVar");
+	int Q4Q1;
+	switch(getObjType(usedon)) {
+	case 0x2006
+		if (!getCompileFlag(0x01)) {
+			if (getNotorietyLevel(user) >= (0x00 - 0x02)) {
+				addNotoriety(user, 0x00 - 0x0A);
+			}
+		} else {
+			if (canBeFreelyAggressedBy(usedon, user)) {
+				changeKarma(user, 0x00 - 0x1B58);
+			} else {
+				changeKarma(user, 0x00 - 0x07D0);
+			}
+			receiveUnhealthyActionFrom(usedon, user);
+		}
+		getContents(Q514, usedon);
+		for (int x = 0x00; x < numInList(Q514); x++) {
+			obj Q4FF = Q514[x];
+			int Q5TS = getEquipSlot(Q4FF);
+			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
+				Q51J = teleport(Q4FF, Q4EC);
+			}
+		}
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+		copyObjVar(Q48M, usedon, "controller");
+		deleteObject(usedon);
+		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+		break;
+	case 0x1DA0
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+		break;
+	case 0x1D9F
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
+		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
+		Q48M = Q4EO(Q4EC, 0x1CED, "heart", name);
+		Q48M = Q4EO(Q4EC, 0x1CEC, "entrails", name);
+		break;
+	case 0x1DA4
+	case 0x1DA3
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B11, "femur", name);
+		break;
+	case 0x1DA1
+	case 0x1DA2
+		deleteObject(usedon);
+		Q495 = Q4EN(Q4EC);
+		Q48M = Q4EO(Q4EC, 0x1B12, "armbone", name);
+		break;
+	}
+	return();
+}
+
+trigger use {
+	string Q58D = "What do you want to use " + getName(this) + " on?";
+	systemMessage(user, Q58D);
+	targetObj(user, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(usedon), getLocation(user)) > 0x03) {
+		systemMessage(user, "That is too far away.");
+		return(0x00);
+	}
+	int Q4Q1;
+	int Q4QI;
+	Q4QI = 0x00;
+	if (hasObjVar(usedon, "nameVar")) {
+		Q4JH(user, usedon);
+		return(0x00);
+	}
+	if (isMobile(usedon)) {
+		int Q48L = getObjType(usedon);
+		if (Q48L != 0xCF) {
+			if (Q48L == 0xDF) {
+				ebarkTo(usedon, user, "This sheep is not yet ready to be shorn.");
+			} else {
+				ebarkTo(usedon, user, "But that's not dead!");
+			}
+			return(0x00);
+		}
+		int Q4DL;
+		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
+		if (Q4DL > 0x1D) {
+			setType(usedon, 0xDF);
+			setObjVar(usedon, "woolOnSheep", 0x01);
+			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
+			transferResources(Q617, usedon, Q4DL, "cloth");
+			Q5IH(user, Q617, "You place the wool");
+		} else {
+			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
+		}
+		return(0x00);
+	}
+	int Q615 = getObjType(usedon);
+	obj Q47G = getBackpack(user);
+	switch(Q615) {
+	case 0x1BD7
+	case 0x1BD8
+	case 0x1BD9
+	case 0x1BDA
+	case 0x1BDB
+	case 0x1BDC
+	case 0x1BDD
+	case 0x1BDE
+	case 0x1BDF
+	case 0x1BE0
+	case 0x1BE1
+	case 0x1BE2
+		if (isAtHome(usedon)) {
+			systemMessage(user, "That wood belongs to someone else.");
+			return(0x00);
+		}
+		int Q694;
+		Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
+		if (Q694 <= 0x00) {
+			systemMessage(user, "There isn't enough wood here");
+			return(0x00);
+		}
+		list fletching;
+		clearList(fletching);
+		int Q55Z = getSkillLevelReal(user, 0x08) + 0x0190;
+		for (int i = 0x00; i < 0x05; i++) {
+			if (getArrayIntElem(0x01, 0x02, i) < Q55Z) {
+				if (getArrayIntElem(0x01, 0x03, i) <= Q694) {
+					appendToList(fletching, getArrayIntElem(0x01, 0x00, i));
+					string name = getArrayStrElem(0x01, 0x01, i);
+					if (name != "") {
+						appendToList(fletching, name);
+					}
+				}
+			}
+		}
+		setObjVar(this, "usedon", usedon);
+		selectType(user, this, 0x28, "Choose an item to make.", fletching);
+		return(0x00);
+		break;
+	case 0x09CC
+	case 0x09CD
+	case 0x09CE
+	case 0x09CF
+		int Q4PK;
+		if (isAtHome(usedon)) {
+			systemMessage(user, "You can't prepare that fish, it belongs to someone else.");
+			return(0x00);
+		}
+		obj fish = createNoResObjectAt(0x097A, getLocation(user));
+		transferResources(fish, usedon, 0x04, "fish");
+		Q5IH(user, fish, "You cut the fish into steaks and put them");
+		destroyOne(usedon);
+		return(0x00);
+		break;
+	}
+	if (hasObjVar(usedon, "chopable")) {
+		if (Q4YR(this)) {
+			list Q5FE;
+			int Q5G8 = 0x00;
+			int Q49U = 0x00;
+			obj Q5TP;
+			getObjectsAt(Q5FE, getLocation(usedon));
+			for (int c = 0x00; c < numInList(Q5FE); c++) {
+				if (isMultiComp(Q5FE[c])) {
+					Q5G8 = 0x01;
+					Q5TP = getMultiSlaveId(Q5FE[c]);
+				}
+			}
+			if (Q5G8) {
+				if (hasObjVar(Q5TP, "myhousedoor")) {
+					obj Q5AB = getObjVar(Q5TP, "myhousedoor");
+					obj Q5NC = mobileHasObjWithListObjOfObj(user, "whatIUnlock", Q5AB);
+					if (!(Q5NC == NULL())) {
+						systemMessage(user, "Since you are the owner of the house, you can destroy the movable furniture within.");
+						Q49U = 0x01;
+					} else {
+						debugMessage("You didn't have a key.");
+					}
+				} else {
+					debugMessage("Slave doesn't have myhousedoor objVar.");
+				}
+			} else {
+				Q49U = 0x01;
+			}
+			if (hasObjVar(usedon, "trapLevel")) {
+				list Q63G = user, usedon;
+				message(usedon, "triggerTrap", Q63G);
+			}
+			if (Q49U) {
+				if (isContainer(usedon)) {
+					list Q5FF;
+					getcontents(Q5FF, usedon);
+					for (c = 0x00; c < numInList(Q5FF); c++) {
+						Q4Q1 = teleport(Q5FF[c], getLocation(usedon));
+					}
+				}
+				systemMessage(user, "You destroy the item.");
+				sfx(getLocation(usedon), 0x0139, 0x00);
+				deleteObject(usedon);
+				return(0x00);
+			} else {
+				systemMessage(user, "You can't destroy that while it is here.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You will need an axe of some sort to destroy this.");
+			return(0x00);
+		}
+	}
+	if (Q615 != 0x2006) {
+		ebarkTo(usedon, user, "Use this on corpses to carve away meat and hide.");
+		return(0x00);
+	}
+	loc Q60S = getLocation(usedon);
+	int value;
+	obj Q60X;
+	int Q5ZS = random(0x122A, 0x122F);
+	obj Q48H = createNoResObjectAt(Q5ZS, Q60S);
+	attachScript(Q48H, "deletethis");
+	callback(Q48H, 0x01A4, 0x1B);
+	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x09F1, Q60S);
+			transferResources(Q60X, usedon, value, "meat");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the meat.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You carve away some meat.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
+			transferResources(Q60X, usedon, value, "leather");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the hides.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You skin the corpse and get the hide.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
+			transferResources(Q60X, usedon, value, "fur");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the furs.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You skin the corpse and get the fur.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x1BD1, Q60S);
+			transferResources(Q60X, usedon, value, "feathers");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the feathers.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You pluck the bird and get the feathers.");
+			}
+		} else {
+		}
+	}
+	if (getResource(value, usedon, "cloth", 0x03, 0x02)) {
+		if (value > 0x00) {
+			Q4IU(user, 0x20);
+			Q60X = createNoResObjectAt(0x101F, Q60S);
+			transferResources(Q60X, usedon, value, "cloth");
+			Q4QI = 0x01;
+			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+				systemMessage(user, "You don't have anywhere to carry the wool.");
+				Q4Q1 = teleport(Q60X, getLocation(user));
+			} else {
+				systemMessage(user, "You shear the corpse and get the wool.");
+			}
+		} else {
+		}
+	}
+	if (!Q4QI) {
+		ebarkTo(usedon, user, "You see nothing useful to carve from the corpse.");
+	}
+	return(0x00);
+}
+
+function void Q54J(obj user) {
+	Q4IU(user, 0x0D);
+	shortCallback(this, 0x03, 0x6F);
+	return();
+}
+
+trigger targetloc {
+	if (getDistanceInTiles(getLocation(user), place) > 0x02) {
+		systemMessage(user, "That is too far away.");
+		return(0x00);
+	}
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	int Q62A = getObjType(this);
+	obj Q4D6;
+	int Q4Q1;
+	int Q694;
+	obj Q47F = getBackpack(user);
+	if (Q4YR(this)) {
+		if (Q50A(objtype)) {
+			if (!isEquipped(this)) {
+				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
+				return(0x00);
+			}
+			Q4D6 = getChunkEgg(place);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			if (Q694 > 0x09) {
+				setObjVar(this, "user", user);
+				setObjVar(this, "logLoc", place);
+				Q54J(user);
+				return(0x00);
+			} else {
+				systemMessage(user, "There's not enough wood here to harvest.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You can't use an axe on that.");
+		}
+	} else {
+		if (Q50A(objtype)) {
+			Q4D6 = getChunkEgg(place);
+			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+			if (Q694 > 0x00) {
+				obj kindling = createNoResObjectAt(0x0DE1, getLocation(user));
+				transferResources(kindling, Q4D6, 0x01, "wood");
+				if (canHold(user, kindling)) {
+					systemMessage(user, "You were able to knock some kindling off the tree and put it in your backpack.");
+					Q4Q1 = teleport(kindling, getLocation(user));
+				} else {
+					systemMessage(user, "You were able to knock some kindling off the tree.");
+				}
+				systemMessage(user, "An axe would probably get you more wood.");
+			} else {
+				systemMessage(user, "There's not enough wood here to harvest.");
+				return(0x00);
+			}
+		} else {
+			systemMessage(user, "You can't use a bladed item on that.");
+		}
+	}
+	return(0x00);
+}
+
+trigger callback(0x6F) {
+	obj user = getObjVar(this, "user");
+	sfx(getLocation(user), 0x013E, 0x00);
+	if (getDistanceInTiles(getLocation(user), getObjVar(this, "logLoc")) <= 0x02) {
+		shortCallback(this, 0x02, 0x6E);
+	}
+	return(0x00);
+}
+
+trigger callback(0x6E) {
+	obj user = getObjVar(this, "user");
+	if (random(0x00, 0x02)) {
+		Q54J(user);
+		return(0x00);
+	}
+	loc place = getObjVar(this, "logLoc");
+	removeObjVar(this, "user");
+	removeObjVar(this, "logLoc");
+	obj Q4D6 = getChunkEgg(place);
+	int Q694 = 0x00;
+	int Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+	if (Q694 < 0x0A) {
+		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
+		return(0x00);
+	}
+	if (!testSkill(user, 0x2C)) {
+		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
+		returnResourcesToBank(Q4D6, 0x0A, "wood");
+		return(0x00);
+	}
+	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
+	transferResources(log, Q4D6, 0x0A, "wood");
+	Q5IH(user, log, "You put some logs");
+	returnResourcesToBank(Q4D6, 0x14, "wood");
+	return(0x00);
+}
+
+function void Q4PS(obj user) {
+	sfx(getLocation(user), 0x55, 0x00);
+	Q4IU(user, 0x21);
+	callback(this, 0x02, 0x6D);
+	return();
+}
+
+trigger typeselected(0x28) {
+	debugMessage("Typeselected: Fletching");
+	if (listindex == 0x00) {
+		removeObjVar(this, "usedon");
+		return(0x00);
+	}
+	if (!hasObjVar(this, "usedon")) {
+		return(0x00);
+	}
+	listindex--;
+	obj usedon = getObjVar(this, "usedon");
+	setObjVar(this, "arrayIndex", listindex);
+	setObjVar(this, "user", user);
+	setObjVar(this, "actionCount", 0x01 + (getArrayIntElem(0x01, 0x02, listindex) / 0xC8));
+	string Q510 = getArrayStrElem(0x01, 0x04, listindex);
+	if (Q510 == "") {
+		Q510 = getNameByType(getArrayIntElem(0x01, 0x00, listindex));
+	}
+	actionBark(user, 0x0602, "*You start carving " + Q510 + ".*", "*" + getName(user) + " starts carving " + Q510 + ".*");
+	Q4PS(user);
+	return(0x00);
+}
+
+function void cleanup() {
+	removeObjVar(this, "usedon");
+	removeObjVar(this, "arrayIndex");
+	removeObjVar(this, "user");
+	removeObjVar(this, "actionCount");
+	return();
+}
+
+trigger callback(0x6D) {
+	int actionCount = getObjVar(this, "actionCount");
+	debugMessage("ActionCount=" + actionCount);
+	actionCount--;
+	obj user = getObjVar(this, "user");
+	if (actionCount > 0x00) {
+		setObjVar(this, "actionCount", actionCount);
+		Q4PS(user);
+		return(0x00);
+	}
+	obj usedon = getObjVar(this, "usedon");
+	int arrayIndex = getObjVar(this, "arrayIndex");
+	int Q696 = 0x00;
+	int Q694 = 0x00;
+	if (isValid(usedon)) {
+		obj Q4E2 = getTopmostContainer(usedon);
+		if ((Q4E2 == NULL()) || (Q4E2 == user)) {
+			Q696 = getArrayIntElem(0x01, 0x03, arrayIndex);
+			int Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
+			if (Q694 < Q696) {
+				Q696 = 0x00;
+			}
+		}
+	}
+	if (Q696 <= 0x00) {
+		actionBark(user, 0x0602, "*You can no longer find all of the wood you were working with.*", "*" + getName(user) + " has misplaced the wood he was working with.*");
+		cleanup();
+		return(0x00);
+	}
+	int Q5BY = getArrayIntElem(0x01, 0x00, arrayIndex);
+	obj Q4EV = createNoResObjectAt(Q5BY, getLocation(user));
+	string Q5KR = "it";
+	if (Q5BY == 0x1BD4) {
+		Q696 = Q694;
+		if (Q696 > 0x01) {
+			Q5KR = "them";
+		}
+	}
+	transferResources(Q4EV, usedon, Q696, "wood");
+	if ((Q694 - Q696) <= 0x00) {
+		deleteObject(usedon);
+	}
+	int success = testAndLearnSkill(user, 0x08, getArrayIntElem(0x01, 0x02, arrayIndex), 0x50);
+	if (success <= 0x00) {
+		actionBark(user, 0x0602, "*You carve the wood away but are left with nothing.*", "*" + getName(user) + " stops carving, but is left with nothing useful.*");
+		deleteObject(Q4EV);
+		cleanup();
+		return(0x00);
+	}
+	Q5IH(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+	cleanup();
+	return(0x00);
+}
+
+function int Q4YR(obj weapon) {
+	switch(getObjType(weapon)) {
+	case 0x0F43
+	case 0x0F44
+	case 0x0F45
+	case 0x0F46
+	case 0x0F47
+	case 0x0F48
+	case 0x0F49
+	case 0x0F4A
+	case 0x0F4B
+	case 0x0F4C
+	case 0x0F4D
+	case 0x0F4E
+	case 0x13AF
+	case 0x13B0
+	case 0x13FA
+	case 0x13FB
+	case 0x143E
+	case 0x143F
+	case 0x1442
+	case 0x1443
+		return(0x01);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4IU (5 shown) ---
+[bladed.m line 58]
+   50: 
+   51: trigger objectloaded {
+   52: 	Q4Y8();
+   53: 	return(0x01);
+   54: }
+   55: 
+   56: forward int Q4YR(obj );
+   57: 
+→  58: function void Q4IU(obj Q57Q, int Q467) {
+   59: 	if (getItemAtSlot(Q57Q, 0x19) != NULL()) {
+   60: 		return();
+   61: 	}
+   62: 	if (getObjType(Q57Q) >= 0x0190) {
+   63: 		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+   64: 	}
+   65: 	return();
+   66: }
+
+[bladed.m line 327]
+  319: 	int value;
+  320: 	obj Q60X;
+  321: 	int Q5ZS = random(0x122A, 0x122F);
+  322: 	obj Q48H = createNoResObjectAt(Q5ZS, Q60S);
+  323: 	attachScript(Q48H, "deletethis");
+  324: 	callback(Q48H, 0x01A4, 0x1B);
+  325: 	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
+  326: 		if (value > 0x00) {
+→ 327: 			Q4IU(user, 0x20);
+  328: 			Q60X = createNoResObjectAt(0x09F1, Q60S);
+  329: 			transferResources(Q60X, usedon, value, "meat");
+  330: 			Q4QI = 0x01;
+  331: 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+  332: 				systemMessage(user, "You don't have anywhere to carry the meat.");
+  333: 				Q4Q1 = teleport(Q60X, getLocation(user));
+  334: 			} else {
+  335: 				systemMessage(user, "You carve away some meat.");
+
+[bladed.m line 342]
+  334: 			} else {
+  335: 				systemMessage(user, "You carve away some meat.");
+  336: 			}
+  337: 		} else {
+  338: 		}
+  339: 	}
+  340: 	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
+  341: 		if (value > 0x00) {
+→ 342: 			Q4IU(user, 0x20);
+  343: 			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
+  344: 			transferResources(Q60X, usedon, value, "leather");
+  345: 			Q4QI = 0x01;
+  346: 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+  347: 				systemMessage(user, "You don't have anywhere to carry the hides.");
+  348: 				Q4Q1 = teleport(Q60X, getLocation(user));
+  349: 			} else {
+  350: 				systemMessage(user, "You skin the corpse and get the hide.");
+
+[bladed.m line 357]
+  349: 			} else {
+  350: 				systemMessage(user, "You skin the corpse and get the hide.");
+  351: 			}
+  352: 		} else {
+  353: 		}
+  354: 	}
+  355: 	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
+  356: 		if (value > 0x00) {
+→ 357: 			Q4IU(user, 0x20);
+  358: 			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
+  359: 			transferResources(Q60X, usedon, value, "fur");
+  360: 			Q4QI = 0x01;
+  361: 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+  362: 				systemMessage(user, "You don't have anywhere to carry the furs.");
+  363: 				Q4Q1 = teleport(Q60X, getLocation(user));
+  364: 			} else {
+  365: 				systemMessage(user, "You skin the corpse and get the fur.");
+
+[bladed.m line 372]
+  364: 			} else {
+  365: 				systemMessage(user, "You skin the corpse and get the fur.");
+  366: 			}
+  367: 		} else {
+  368: 		}
+  369: 	}
+  370: 	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
+  371: 		if (value > 0x00) {
+→ 372: 			Q4IU(user, 0x20);
+  373: 			Q60X = createNoResObjectAt(0x1BD1, Q60S);
+  374: 			transferResources(Q60X, usedon, value, "feathers");
+  375: 			Q4QI = 0x01;
+  376: 			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+  377: 				systemMessage(user, "You don't have anywhere to carry the feathers.");
+  378: 				Q4Q1 = teleport(Q60X, getLocation(user));
+  379: 			} else {
+  380: 				systemMessage(user, "You pluck the bird and get the feathers.");
+
+
+--- CALL SITES: Q4EN (5 shown) ---
+[bladed.m line 68]
+   60: 		return();
+   61: 	}
+   62: 	if (getObjType(Q57Q) >= 0x0190) {
+   63: 		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+   64: 	}
+   65: 	return();
+   66: }
+   67: 
+→  68: function obj Q4EN(loc Q4EC) {
+   69: 	obj Q48G = createNoResObjectAt(random(0x122A, 0x122F), Q4EC);
+   70: 	attachScript(Q48G, "deletethis");
+   71: 	callback(Q48G, 0x01A4, 0x1B);
+   72: 	return(Q48G);
+   73: }
+   74: 
+   75: function obj Q4EO(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+   76: 	obj Q48M = createNoResObjectAt(Q65M, Q4EC);
+
+[bladed.m line 116]
+  108: 		getContents(Q514, usedon);
+  109: 		for (int x = 0x00; x < numInList(Q514); x++) {
+  110: 			obj Q4FF = Q514[x];
+  111: 			int Q5TS = getEquipSlot(Q4FF);
+  112: 			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
+  113: 				Q51J = teleport(Q4FF, Q4EC);
+  114: 			}
+  115: 		}
+→ 116: 		Q495 = Q4EN(Q4EC);
+  117: 		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+  118: 		copyObjVar(Q48M, usedon, "controller");
+  119: 		deleteObject(usedon);
+  120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+  121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+  122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+
+[bladed.m line 128]
+  120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+  121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+  122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+  125: 		break;
+  126: 	case 0x1DA0
+  127: 		deleteObject(usedon);
+→ 128: 		Q495 = Q4EN(Q4EC);
+  129: 		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+  130: 		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+  131: 		break;
+  132: 	case 0x1D9F
+  133: 		deleteObject(usedon);
+  134: 		Q495 = Q4EN(Q4EC);
+  135: 		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
+  136: 		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
+
+[bladed.m line 134]
+  126: 	case 0x1DA0
+  127: 		deleteObject(usedon);
+  128: 		Q495 = Q4EN(Q4EC);
+  129: 		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+  130: 		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+  131: 		break;
+  132: 	case 0x1D9F
+  133: 		deleteObject(usedon);
+→ 134: 		Q495 = Q4EN(Q4EC);
+  135: 		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
+  136: 		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
+  137: 		Q48M = Q4EO(Q4EC, 0x1CED, "heart", name);
+  138: 		Q48M = Q4EO(Q4EC, 0x1CEC, "entrails", name);
+  139: 		break;
+  140: 	case 0x1DA4
+  141: 	case 0x1DA3
+  142: 		deleteObject(usedon);
+
+[bladed.m line 143]
+  135: 		Q48M = Q4EO(Q4EC, 0x1B17, "ribcage", name);
+  136: 		Q48M = Q4EO(Q4EC, 0x1CEE, "liver", name);
+  137: 		Q48M = Q4EO(Q4EC, 0x1CED, "heart", name);
+  138: 		Q48M = Q4EO(Q4EC, 0x1CEC, "entrails", name);
+  139: 		break;
+  140: 	case 0x1DA4
+  141: 	case 0x1DA3
+  142: 		deleteObject(usedon);
+→ 143: 		Q495 = Q4EN(Q4EC);
+  144: 		Q48M = Q4EO(Q4EC, 0x1B11, "femur", name);
+  145: 		break;
+  146: 	case 0x1DA1
+  147: 	case 0x1DA2
+  148: 		deleteObject(usedon);
+  149: 		Q495 = Q4EN(Q4EC);
+  150: 		Q48M = Q4EO(Q4EC, 0x1B12, "armbone", name);
+  151: 		break;
+
+
+--- CALL SITES: Q4EO (5 shown) ---
+[bladed.m line 75]
+   67: 
+   68: function obj Q4EN(loc Q4EC) {
+   69: 	obj Q48G = createNoResObjectAt(random(0x122A, 0x122F), Q4EC);
+   70: 	attachScript(Q48G, "deletethis");
+   71: 	callback(Q48G, 0x01A4, 0x1B);
+   72: 	return(Q48G);
+   73: }
+   74: 
+→  75: function obj Q4EO(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+   76: 	obj Q48M = createNoResObjectAt(Q65M, Q4EC);
+   77: 	setObjVar(Q48M, "nameVar", Q67J);
+   78: 	setObjVar(Q48M, "lookAtText", Q65P + " of " + Q67J);
+   79: 	int Q4Q1 = makeValueless(Q48M);
+   80: 	callbackAdvanced(Q48M, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+   81: 	return(Q48M);
+   82: }
+   83: 
+
+[bladed.m line 117]
+  109: 		for (int x = 0x00; x < numInList(Q514); x++) {
+  110: 			obj Q4FF = Q514[x];
+  111: 			int Q5TS = getEquipSlot(Q4FF);
+  112: 			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
+  113: 				Q51J = teleport(Q4FF, Q4EC);
+  114: 			}
+  115: 		}
+  116: 		Q495 = Q4EN(Q4EC);
+→ 117: 		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+  118: 		copyObjVar(Q48M, usedon, "controller");
+  119: 		deleteObject(usedon);
+  120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+  121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+  122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+  125: 		break;
+
+[bladed.m line 120]
+  112: 			if ((Q5TS != 0x0B) && (Q5TS != 0x10)) {
+  113: 				Q51J = teleport(Q4FF, Q4EC);
+  114: 			}
+  115: 		}
+  116: 		Q495 = Q4EN(Q4EC);
+  117: 		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+  118: 		copyObjVar(Q48M, usedon, "controller");
+  119: 		deleteObject(usedon);
+→ 120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+  121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+  122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+  125: 		break;
+  126: 	case 0x1DA0
+  127: 		deleteObject(usedon);
+  128: 		Q495 = Q4EN(Q4EC);
+
+[bladed.m line 121]
+  113: 				Q51J = teleport(Q4FF, Q4EC);
+  114: 			}
+  115: 		}
+  116: 		Q495 = Q4EN(Q4EC);
+  117: 		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+  118: 		copyObjVar(Q48M, usedon, "controller");
+  119: 		deleteObject(usedon);
+  120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+→ 121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+  122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+  125: 		break;
+  126: 	case 0x1DA0
+  127: 		deleteObject(usedon);
+  128: 		Q495 = Q4EN(Q4EC);
+  129: 		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+
+[bladed.m line 122]
+  114: 			}
+  115: 		}
+  116: 		Q495 = Q4EN(Q4EC);
+  117: 		Q48M = Q4EO(Q4EC, 0x1DA0, "head", name);
+  118: 		copyObjVar(Q48M, usedon, "controller");
+  119: 		deleteObject(usedon);
+  120: 		Q48M = Q4EO(Q4EC, 0x1DA1, "left arm", name);
+  121: 		Q48M = Q4EO(Q4EC, 0x1DA2, "right arm", name);
+→ 122: 		Q48M = Q4EO(Q4EC, 0x1DA3, "left leg", name);
+  123: 		Q48M = Q4EO(Q4EC, 0x1DA4, "right leg", name);
+  124: 		Q48M = Q4EO(Q4EC, 0x1D9F, "torso", name);
+  125: 		break;
+  126: 	case 0x1DA0
+  127: 		deleteObject(usedon);
+  128: 		Q495 = Q4EN(Q4EC);
+  129: 		Q48M = Q4EO(Q4EC, 0x1CF0, "brain", name);
+  130: 		Q48M = Q4EO(Q4EC, 0x1AE2, "skull", name);
+
+
+--- CALL SITES: Q4YR (4 shown) ---
+[bladed.m line 56]
+   48: 	return(0x01);
+   49: }
+   50: 
+   51: trigger objectloaded {
+   52: 	Q4Y8();
+   53: 	return(0x01);
+   54: }
+   55: 
+→  56: forward int Q4YR(obj );
+   57: 
+   58: function void Q4IU(obj Q57Q, int Q467) {
+   59: 	if (getItemAtSlot(Q57Q, 0x19) != NULL()) {
+   60: 		return();
+   61: 	}
+   62: 	if (getObjType(Q57Q) >= 0x0190) {
+   63: 		animateMobile(Q57Q, Q467, 0x14, 0x01, 0x00, 0x00);
+   64: 	}
+
+[bladed.m line 261]
+  253: 		obj fish = createNoResObjectAt(0x097A, getLocation(user));
+  254: 		transferResources(fish, usedon, 0x04, "fish");
+  255: 		Q5IH(user, fish, "You cut the fish into steaks and put them");
+  256: 		destroyOne(usedon);
+  257: 		return(0x00);
+  258: 		break;
+  259: 	}
+  260: 	if (hasObjVar(usedon, "chopable")) {
+→ 261: 		if (Q4YR(this)) {
+  262: 			list Q5FE;
+  263: 			int Q5G8 = 0x00;
+  264: 			int Q49U = 0x00;
+  265: 			obj Q5TP;
+  266: 			getObjectsAt(Q5FE, getLocation(usedon));
+  267: 			for (int c = 0x00; c < numInList(Q5FE); c++) {
+  268: 				if (isMultiComp(Q5FE[c])) {
+  269: 					Q5G8 = 0x01;
+
+[bladed.m line 425]
+  417: 	if (!isInMap(place)) {
+  418: 		return(0x00);
+  419: 	}
+  420: 	int Q62A = getObjType(this);
+  421: 	obj Q4D6;
+  422: 	int Q4Q1;
+  423: 	int Q694;
+  424: 	obj Q47F = getBackpack(user);
+→ 425: 	if (Q4YR(this)) {
+  426: 		if (Q50A(objtype)) {
+  427: 			if (!isEquipped(this)) {
+  428: 				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
+  429: 				return(0x00);
+  430: 			}
+  431: 			Q4D6 = getChunkEgg(place);
+  432: 			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
+  433: 			if (Q694 > 0x09) {
+
+[bladed.m line 599]
+  591: 		cleanup();
+  592: 		return(0x00);
+  593: 	}
+  594: 	Q5IH(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+  595: 	cleanup();
+  596: 	return(0x00);
+  597: }
+  598: 
+→ 599: function int Q4YR(obj weapon) {
+  600: 	switch(getObjType(weapon)) {
+  601: 	case 0x0F43
+  602: 	case 0x0F44
+  603: 	case 0x0F45
+  604: 	case 0x0F46
+  605: 	case 0x0F47
+  606: 	case 0x0F48
+  607: 	case 0x0F49
+
+
+=== SCRIPT: bounty.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  bounty.Q4S2  [function]
+  bounty.Q4S2:Q51M  [local/param]
+  bounty.Q45G  [function]
+  bounty.Q45G:Q51M  [local/param]
+  bounty.Q4MR  [function]
+  bounty.Q4MR:Q59P  [local/param]
+  bounty.Q4RW  [function]
+  bounty.Q4RW:Q4UP  [local/param]
+  bounty.Q4RW:Q4XG  [local/param]
+
+--- FULL SOURCE: bounty.m ---
+inherits globals;
+
+function int Q4S2(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		return(0x00);
+	}
+	list Q51M;
+	getObjListVar(Q51M, killer, "killcount");
+	return(numInList(Q51M));
+}
+
+function void Q45G(obj killer, obj victim) {
+	list Q51M;
+	if (hasObjListVar(killer, "killcount")) {
+		getObjListVar(Q51M, killer, "killcount");
+	}
+	if (!0x00) {
+		if (isInList(Q51M, getName(victim))) {
+			return();
+		}
+	}
+	if (0x00) {
+		bark(killer, "Adding victim to the bounty list.");
+	}
+	appendToList(Q51M, getName(victim));
+	setObjVar(killer, "killcount", Q51M);
+	return();
+}
+
+function void Q4MR(obj killer, obj victim) {
+	if (hasObjVar(this, "bountyKiller")) {
+		removeObjVar(this, "bountyKiller");
+	}
+	list Q59P;
+	setObjVar(victim, "myLastKiller", killer);
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "YES - You report them to Lord British's guards. This will increase the recorded murders under this person's name and may result in a bounty placed on their head.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "NO - you forgive this person for killing you and do not report them to Lord British's guards.");
+	selectType(victim, victim, 0x01, "You have been murdered! Do you wish to report this crime to Lord British's guards?", Q59P);
+	if (0x00) {
+		bark(killer, "Opening reporting menu.");
+	}
+	return();
+}
+
+trigger typeselected(0x01) {
+	if (listindex == 0x00) {
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		detachScript(this, "bounty");
+		return(0x01);
+	}
+	switch(objtype) {
+	case 0x00
+		if (!hasObjVar(this, "myLastKiller")) {
+			systemMessage(this, "An error has occurred and your murder cannot be reported.");
+			detachScript(this, "bounty");
+			return(0x01);
+		}
+		obj killer = getObjVar(this, "myLastKiller");
+		removeObjVar(this, "myLastKiller");
+		Q45G(killer, this);
+		break;
+	case 0x01
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		break;
+	default
+		systemMessage(this, "You have cancelled the bounty reporting process.");
+		break;
+	}
+	return(0x01);
+}
+
+function int Q4BG(obj killer, obj victim) {
+	int Q51M = Q4S2(killer);
+	int Q67R = Q4S2(victim);
+	if (!isPlayer(killer)) {
+		return(0x00);
+	}
+	if (!isPlayer(victim)) {
+		return(0x00);
+	}
+	if (Q51M < Q67R) {
+		if (0x00) {
+			bark(victim, "Killer's killcount lower than victim's");
+		}
+		systemMessage(victim, "You cannot report this death because the person who killed you has slain less people than you have.");
+		return(0x00);
+	}
+	if (getNotorietyLevel(victim) < (0x00 - 0x01)) {
+		if (0x00) {
+			bark(victim, "Victim's notoriety too low to report.");
+		}
+		systemMessage(victim, "You cannot report this death to Lord British's guards because your notoriety is too low.");
+		return(0x00);
+	}
+	if (isCriminal(victim)) {
+		if (0x00) {
+			bark(victim, "Victim flagged criminal");
+		}
+		systemMessage(victim, "You cannot report this death to Lord British's guards because you are flagged as a criminal because of your recent deeds.");
+		return(0x00);
+	}
+	if (!hasObjVar(victim, "lastCriminal")) {
+		if (0x00) {
+			bark(victim, "Victim doesn't have lastCriminal attached");
+		}
+		return(0x00);
+	}
+	obj Q52F = getObjVar(victim, "lastCriminal");
+	if (Q52F != killer) {
+		if (0x00) {
+			bark(victim, "Victim's last criminal doesn't match killer");
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4Y1(obj killer, obj victim) {
+	if (Q4BG(killer, victim)) {
+		shortCallback(victim, 0x01, 0x8C);
+		if (0x00) {
+			bark(victim, "Allowed to report!");
+		}
+	}
+	if (0x00) {
+		bark(killer, "Returning killcount.");
+		string Q4GQ;
+		int Q4Q1 = Q4S2(killer);
+		Q4GQ = Q4Q1;
+		bark(killer, Q4GQ);
+	}
+	return(Q4S2(killer));
+}
+
+trigger callback(0x8C) {
+	if (getMobFlag(this, 0x02)) {
+		shortCallback(this, 0x01, 0x8C);
+		return(0x01);
+	}
+	obj killer = getObjVar(this, "bountyKiller");
+	Q4MR(killer, this);
+	return(0x01);
+}
+
+function string Q4RW(obj killer) {
+	obj Q4UP = getItemAtSlot(killer, 0x0B);
+	if (Q4UP == NULL()) {
+		return("indeterminate color");
+	}
+	int Q4XG = getHue(Q4UP);
+	Q4XG = Q4XG - 0x044C;
+	switch(Q4XG) {
+	case 0x01
+	case 0x02
+	case 0x03
+		return("white");
+		break;
+	case 0x04
+	case 0x05
+	case 0x06
+		return("graying");
+		break;
+	case 0x07
+	case 0x08
+		return("black hair");
+	case 0x09
+	case 0x0A
+	case 0x0B
+		return("copper");
+		break;
+	case 0x0C
+	case 0x0D
+	case 0x0E
+	case 0x0F
+		return("brown");
+		break;
+	case 0x10
+		return("reddish brown");
+		break;
+	case 0x11
+	case 0x12
+	case 0x13
+		return("blonde");
+		break;
+	case 0x14
+	case 0x15
+	case 0x16
+		return("light brown");
+		break;
+	case 0x17
+	case 0x18
+		return("golden brown");
+		break;
+	case 0x19
+	case 0x1A
+	case 0x1B
+		return("golden");
+		break;
+	case 0x1C
+	case 0x1D
+	case 0x1E
+		return("bronze");
+		break;
+	case 0x1F
+	case 0x20
+		return("dark brown");
+		break;
+	case 0x21
+	case 0x22
+		return("sandy");
+		break;
+	case 0x23
+	case 0x24
+	case 0x25
+		return("honey-colored");
+		break;
+	case 0x26
+	case 0x27
+	case 0x28
+		return("red");
+		break;
+	case 0x29
+	case 0x2A
+	case 0x2B
+		return("nut brown");
+		break;
+	case 0x2C
+	case 0x2D
+	case 0x2E
+		return("rich brown");
+		break;
+	case 0x2F
+	case 0x30
+		return("very dark brown");
+		break;
+	}
+	return("outlandishly colored");
+}
+
+function string Q4RX(obj killer) {
+	obj Q4UP = getItemAtSlot(killer, 0x0B);
+	string Q5Y4;
+	switch(getObjType(Q4UP)) {
+	case 0x2049
+		Q5Y4 = "hair in two pigtails";
+		break;
+	case 0x2047
+		Q5Y4 = "curly hair";
+		break;
+	case 0x2046
+		Q5Y4 = "hair tied in buns";
+		break;
+	case 0x204A
+		Q5Y4 = "shaved head and topknot";
+		break;
+	case 0x203C
+		Q5Y4 = "hair worn long";
+		break;
+	case 0x2044
+		Q5Y4 = "a mohawk hairstyle";
+		break;
+	case 0x203D
+		Q5Y4 = "hair tied back";
+		break;
+	case 0x2045
+		Q5Y4 = "pageboy hair";
+		break;
+	case 0x2048
+		Q5Y4 = "receding hairline";
+		break;
+	case 0x203B
+		Q5Y4 = "hair worn short";
+		break;
+	default
+		Q5Y4 = "bald";
+		break;
+	}
+	return(Q5Y4);
+}
+
+function string Q4SU(obj killer) {
+	string Q5Y4;
+	int Q4XG = getHue(killer);
+	Q4XG = Q4XG - 0x03E8;
+	Q4XG = Q4XG - 0x8000;
+	if (0x00) {
+		string Q48R = Q4XG;
+		bark(killer, Q48R);
+	}
+	switch(Q4XG) {
+	case 0x0F
+	case 0x16
+	case 0x1D
+	case 0x1E
+	case 0x24
+	case 0x25
+		Q5Y4 = "pale";
+		break;
+	case 0x08
+	case 0x09
+	case 0x17
+	case 0x1F
+	case 0x2C
+	case 0x2D
+	case 0x01
+	case 0x02
+	case 0x10
+	case 0x11
+	case 0x12
+	case 0x2E
+		Q5Y4 = "fair";
+		break;
+	case 0x0A
+	case 0x0B
+	case 0x13
+	case 0x18
+	case 0x19
+	case 0x20
+	case 0x26
+	case 0x27
+	case 0x28
+	case 0x2F
+		Q5Y4 = "tanned";
+		break;
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x0C
+	case 0x1A
+	case 0x29
+	case 0x2A
+	case 0x30
+	case 0x38
+		Q5Y4 = "copper";
+		break;
+	case 0x06
+	case 0x07
+	case 0x0D
+	case 0x0E
+	case 0x14
+	case 0x15
+	case 0x1B
+	case 0x1C
+	case 0x21
+	case 0x22
+	case 0x23
+	case 0x2B
+	case 0x31
+	case 0x32
+	case 0x39
+		Q5Y4 = "dark";
+		break;
+	case 0x33
+	case 0x34
+	case 0x35
+		Q5Y4 = "yellow";
+		break;
+	default
+		Q5Y4 = "pimply";
+		break;
+	}
+	return(Q5Y4);
+}
+
+function string Q4RY(obj killer) {
+	list Q5Y8 = "hath murdered one too many!", "hath killed " + getHisHer(killer) + " last!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+	return(Q5Y4);
+}
+
+function string Q4J2(obj killer) {
+	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+	return(Q5Y4);
+}
+
+function obj Q5K6(obj Q47Z, obj Q521) {
+	obj Q58D;
+	obj killer;
+	obj Q4QI;
+	list Q4E4;
+	getContents(Q4E4, Q47Z);
+	int Q55T = numInList(Q4E4);
+	for (int i = 0x00; i < Q55T; i++) {
+		Q58D = Q4E4[i];
+		if (getObjType(Q58D) == 0x0EB0) {
+			if (hasObjVar(Q58D, "killer")) {
+				killer = getObjVar(Q58D, "killer");
+				if (killer == Q521) {
+					return(Q58D);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void postKillerToBB(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		detachScript(this, "bounty");
+		return();
+	}
+	list Q51M;
+	getObjListVar(Q51M, killer, "killcount");
+	obj Q47Z = findClosestBBoard(getLocation(this));
+	obj Q58D;
+	Q58D = Q5K6(Q47Z, killer);
+	if (Q58D == NULL()) {
+		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
+	}
+	setObjVar(Q58D, "killer", killer);
+	obj bank = getItemAtSlot(killer, 0x1D);
+	obj Q5NR = doTakeMoney(bank, 0x0EED, 0xC350);
+	if (Q5NR == NULL()) {
+		if (0x00) {
+			bark(killer, "NULL reward!");
+		}
+	}
+	string reward = "alas, zero";
+	if (Q5NR != NULL()) {
+		int Q48S = teleport(Q5NR, getLocation(killer));
+		int Q463;
+		int blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
+		if (0x00) {
+			reward = Q463;
+			systemMessage(killer, "Gold resource from bank:");
+			systemMessage(killer, reward);
+		}
+		transferResources(Q58D, Q5NR, Q463, "gold");
+		if (0x00) {
+			blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
+			reward = Q463;
+			systemMessage(killer, "Gold resource on gold after transfer:");
+			systemMessage(killer, reward);
+		}
+		blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+		if (0x00) {
+			reward = Q463;
+			systemMessage(killer, "Gold resource from board:");
+			systemMessage(killer, reward);
+		}
+		reward = Q463;
+		if (0x00) {
+			bark(killer, "reward!");
+			bark(killer, reward);
+		}
+		deleteObject(Q5NR);
+	}
+	string Q5Y5;
+	string Q5Y6;
+	string Q67E;
+	string Q67F;
+	switch(random(0x00, 0x05)) {
+	case 0x00
+		default
+		Q5Y5 = "Bounty for ";
+		Q5Y6 = "!";
+		break;
+	case 0x01
+		Q5Y5 = "";
+		Q5Y6 = " must die!";
+		break;
+	case 0x02
+		Q5Y5 = "A price on ";
+		Q5Y6 = "!";
+		break;
+	case 0x03
+		Q5Y5 = "";
+		Q5Y6 = " outlawed!";
+		break;
+	case 0x04
+		Q5Y5 = "Execute ";
+		Q5Y6 = "!";
+		break;
+	case 0x05
+		Q5Y5 = "WANTED: ";
+		Q5Y6 = "!";
+		break;
+	}
+	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+	int Q600 = Q4S2(killer);
+	string dead = Q600;
+	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), Q4RY(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", Q4J2(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + Q4RW(killer) + " hair", "    - " + Q4RX(killer), "    - " + Q4SU(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+	setObjVar(Q58D, "postText", postText);
+	return();
+}
+
+function void setBounty(obj killer) {
+	string Q4GQ;
+	postKillerToBB(killer);
+	attachScript(killer, "bountymark");
+	setNotoriety(killer, (0x00 - 0x7F));
+	barkTo(killer, killer, "A bounty hath been issued for thee, and thy worldly goods are hereby confiscated!");
+	obj bank = getItemAtSlot(killer, 0x1D);
+	list Q47M;
+	getContents(Q47M, bank);
+	for (int i = 0x00; i < numInList(Q47M); i++) {
+		bank = Q47M[i];
+		if (0x00) {
+			Q4GQ = "Deleting bank item: " + getName(bank);
+			systemMessage(killer, Q4GQ);
+		}
+		deleteObject(bank);
+	}
+	return();
+}
+
+function void Q4J1(obj killer, obj victim) {
+	if (Q4Y1(killer, victim) > 0x0A) {
+		setBounty(killer);
+	}
+	return();
+}
+
+trigger creation {
+	if (!hasObjVar(this, "bountyKiller")) {
+		if (0x00) {
+			bark(this, "Error attaching bounty script.");
+		}
+		detachScript(this, "bounty");
+		return(0x01);
+	}
+	obj killer = getObjVar(this, "bountyKiller");
+	Q4J1(killer, this);
+	return(0x01);
+}
+
+trigger speech("add") {
+	if (0x00) {
+		Q4J1(speaker, this);
+	}
+	return(0x01);
+}
+
+trigger speech("count") {
+	if (0x00) {
+		string Q4Q1;
+		int bar = Q4S2(this);
+		Q4Q1 = bar;
+		bark(this, Q4Q1);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4S2 (5 shown) ---
+[bounty.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function int Q4S2(obj killer) {
+    4: 	if (!hasObjListVar(killer, "killcount")) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	list Q51M;
+    8: 	getObjListVar(Q51M, killer, "killcount");
+    9: 	return(numInList(Q51M));
+   10: }
+   11: 
+
+[bounty.m line 75]
+   67: 	default
+   68: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   69: 		break;
+   70: 	}
+   71: 	return(0x01);
+   72: }
+   73: 
+   74: function int Q4BG(obj killer, obj victim) {
+→  75: 	int Q51M = Q4S2(killer);
+   76: 	int Q67R = Q4S2(victim);
+   77: 	if (!isPlayer(killer)) {
+   78: 		return(0x00);
+   79: 	}
+   80: 	if (!isPlayer(victim)) {
+   81: 		return(0x00);
+   82: 	}
+   83: 	if (Q51M < Q67R) {
+
+[bounty.m line 76]
+   68: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   69: 		break;
+   70: 	}
+   71: 	return(0x01);
+   72: }
+   73: 
+   74: function int Q4BG(obj killer, obj victim) {
+   75: 	int Q51M = Q4S2(killer);
+→  76: 	int Q67R = Q4S2(victim);
+   77: 	if (!isPlayer(killer)) {
+   78: 		return(0x00);
+   79: 	}
+   80: 	if (!isPlayer(victim)) {
+   81: 		return(0x00);
+   82: 	}
+   83: 	if (Q51M < Q67R) {
+   84: 		if (0x00) {
+
+[bounty.m line 130]
+  122: 		shortCallback(victim, 0x01, 0x8C);
+  123: 		if (0x00) {
+  124: 			bark(victim, "Allowed to report!");
+  125: 		}
+  126: 	}
+  127: 	if (0x00) {
+  128: 		bark(killer, "Returning killcount.");
+  129: 		string Q4GQ;
+→ 130: 		int Q4Q1 = Q4S2(killer);
+  131: 		Q4GQ = Q4Q1;
+  132: 		bark(killer, Q4GQ);
+  133: 	}
+  134: 	return(Q4S2(killer));
+  135: }
+  136: 
+  137: trigger callback(0x8C) {
+  138: 	if (getMobFlag(this, 0x02)) {
+
+[bounty.m line 134]
+  126: 	}
+  127: 	if (0x00) {
+  128: 		bark(killer, "Returning killcount.");
+  129: 		string Q4GQ;
+  130: 		int Q4Q1 = Q4S2(killer);
+  131: 		Q4GQ = Q4Q1;
+  132: 		bark(killer, Q4GQ);
+  133: 	}
+→ 134: 	return(Q4S2(killer));
+  135: }
+  136: 
+  137: trigger callback(0x8C) {
+  138: 	if (getMobFlag(this, 0x02)) {
+  139: 		shortCallback(this, 0x01, 0x8C);
+  140: 		return(0x01);
+  141: 	}
+  142: 	obj killer = getObjVar(this, "bountyKiller");
+
+
+--- CALL SITES: Q45G (2 shown) ---
+[bounty.m line 12]
+    4: 	if (!hasObjListVar(killer, "killcount")) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	list Q51M;
+    8: 	getObjListVar(Q51M, killer, "killcount");
+    9: 	return(numInList(Q51M));
+   10: }
+   11: 
+→  12: function void Q45G(obj killer, obj victim) {
+   13: 	list Q51M;
+   14: 	if (hasObjListVar(killer, "killcount")) {
+   15: 		getObjListVar(Q51M, killer, "killcount");
+   16: 	}
+   17: 	if (!0x00) {
+   18: 		if (isInList(Q51M, getName(victim))) {
+   19: 			return();
+   20: 		}
+
+[bounty.m line 62]
+   54: 	case 0x00
+   55: 		if (!hasObjVar(this, "myLastKiller")) {
+   56: 			systemMessage(this, "An error has occurred and your murder cannot be reported.");
+   57: 			detachScript(this, "bounty");
+   58: 			return(0x01);
+   59: 		}
+   60: 		obj killer = getObjVar(this, "myLastKiller");
+   61: 		removeObjVar(this, "myLastKiller");
+→  62: 		Q45G(killer, this);
+   63: 		break;
+   64: 	case 0x01
+   65: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   66: 		break;
+   67: 	default
+   68: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   69: 		break;
+   70: 	}
+
+
+--- CALL SITES: Q4MR (2 shown) ---
+[bounty.m line 30]
+   22: 	if (0x00) {
+   23: 		bark(killer, "Adding victim to the bounty list.");
+   24: 	}
+   25: 	appendToList(Q51M, getName(victim));
+   26: 	setObjVar(killer, "killcount", Q51M);
+   27: 	return();
+   28: }
+   29: 
+→  30: function void Q4MR(obj killer, obj victim) {
+   31: 	if (hasObjVar(this, "bountyKiller")) {
+   32: 		removeObjVar(this, "bountyKiller");
+   33: 	}
+   34: 	list Q59P;
+   35: 	setObjVar(victim, "myLastKiller", killer);
+   36: 	appendToList(Q59P, 0x00);
+   37: 	appendToList(Q59P, "YES - You report them to Lord British's guards. This will increase the recorded murders under this person's name and may result in a bounty placed on their head.");
+   38: 	appendToList(Q59P, 0x01);
+
+[bounty.m line 143]
+  135: }
+  136: 
+  137: trigger callback(0x8C) {
+  138: 	if (getMobFlag(this, 0x02)) {
+  139: 		shortCallback(this, 0x01, 0x8C);
+  140: 		return(0x01);
+  141: 	}
+  142: 	obj killer = getObjVar(this, "bountyKiller");
+→ 143: 	Q4MR(killer, this);
+  144: 	return(0x01);
+  145: }
+  146: 
+  147: function string Q4RW(obj killer) {
+  148: 	obj Q4UP = getItemAtSlot(killer, 0x0B);
+  149: 	if (Q4UP == NULL()) {
+  150: 		return("indeterminate color");
+  151: 	}
+
+
+--- CALL SITES: Q4RW (4 shown) ---
+[bounty.m line 147]
+  139: 		shortCallback(this, 0x01, 0x8C);
+  140: 		return(0x01);
+  141: 	}
+  142: 	obj killer = getObjVar(this, "bountyKiller");
+  143: 	Q4MR(killer, this);
+  144: 	return(0x01);
+  145: }
+  146: 
+→ 147: function string Q4RW(obj killer) {
+  148: 	obj Q4UP = getItemAtSlot(killer, 0x0B);
+  149: 	if (Q4UP == NULL()) {
+  150: 		return("indeterminate color");
+  151: 	}
+  152: 	int Q4XG = getHue(Q4UP);
+  153: 	Q4XG = Q4XG - 0x044C;
+  154: 	switch(Q4XG) {
+  155: 	case 0x01
+
+[bounty.m line 486]
+  478: 		Q5Y5 = "WANTED: ";
+  479: 		Q5Y6 = "!";
+  480: 		break;
+  481: 	}
+  482: 	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  483: 	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  484: 	int Q600 = Q4S2(killer);
+  485: 	string dead = Q600;
+→ 486: 	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), Q4RY(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", Q4J2(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + Q4RW(killer) + " hair", "    - " + Q4RX(killer), "    - " + Q4SU(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+  487: 	setObjVar(Q58D, "postText", postText);
+  488: 	return();
+  489: }
+  490: 
+  491: function void setBounty(obj killer) {
+  492: 	string Q4GQ;
+  493: 	postKillerToBB(killer);
+  494: 	attachScript(killer, "bountymark");
+
+[bountyboard.m line 63]
+   55: 	return(0x01);
+   56: }
+   57: 
+   58: trigger message("setBounty") {
+   59: 	postKillerToBB(args);
+   60: 	return(0x01);
+   61: }
+   62: 
+→  63: function string Q4RW(int Q4XG) {
+   64: 	if (!Q4XG) {
+   65: 		return("");
+   66: 	}
+   67: 	Q4XG = Q4XG - 0x044C;
+   68: 	switch(Q4XG) {
+   69: 	case 0x00
+   70: 		return("indeterminate color");
+   71: 		break;
+
+[bountyboard.m line 375]
+  367: 		} else {
+  368: 			Q4W4 = "him";
+  369: 			Q4W6 = "his";
+  370: 			Q4VJ = "he";
+  371: 		}
+  372: 		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+  373: 		appendToList(postText, "  A description:");
+  374: 		if (Q4UR) {
+→ 375: 			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+  376: 		}
+  377: 		appendToList(postText, "    - " + Q4RX(Q4UT));
+  378: 		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+  379: 		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+  380: 		appendToList(postText, "head, and give it to a guard");
+  381: 		appendToList(postText, "to claim your reward.");
+  382: 	} else {
+  383: 		appendToList(postText, "No information available.");
+

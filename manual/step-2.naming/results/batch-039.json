@@ -1,0 +1,25 @@
+{
+  "quest.Q5I7": "rand_quest_type",
+  "quest.Q4SI": "pick_protagonist",
+  "quest.Q4SI:Q60T": "candidate",
+
+  "quest_general_funcs.Q4BN": "is_valid_target",
+  "quest_general_funcs.Q4LW": "approach_target",
+  "quest_general_funcs.Q4LW:Q58D": "greeting",
+  "quest_general_funcs.Q4RO": "get_intro_opener",
+  "quest_general_funcs.Q4RO:Q5K7": "phrases",
+  "quest_general_funcs.Q4RO:Q58D": "opener",
+  "quest_general_funcs.Q4RO:Q5DI": "addendum",
+  "quest_general_funcs.Q4RP": "get_reward_phrase",
+  "quest_general_funcs.Q4RP:Q5N7": "phrase",
+  "quest_general_funcs.Q4RP:Q4D4": "phrases",
+  "quest_general_funcs.Q57S": "stop_and_wait",
+  "quest_general_funcs.Q4CP": "get_item_refusal_speech",
+  "quest_general_funcs.Q4CP:Q5B5": "name_words",
+  "quest_general_funcs.Q4CP:Q4QI": "matched",
+  "quest_general_funcs.Q4CP:Q5N5": "refusals",
+  "quest_general_funcs.Q4CP:Q58D": "result",
+  "quest_general_funcs.Q4CP:Q59W": "reason",
+  "quest_general_funcs.Q4CP:Q4HL": "obj_type",
+  "quest_general_funcs.Q4CP:Q4WD": "holder"
+}

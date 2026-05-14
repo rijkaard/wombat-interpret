@@ -1,0 +1,850 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+int numInList(list)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+int addToObjVarListSet(obj, str, any)
+obj NULL()
+setConvoRet(str)
+int teleport(obj, loc)
+int random(int, int)
+int putObjContainer(obj, obj)
+setType(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+faceHere(obj, int)
+int isPlayer(obj)
+int isInContainer(obj)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+doDamage(obj, obj, int)
+int testSkill(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getObjectsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+int isAtHome(obj)
+int getZ(loc)
+setCriminal(obj, int)
+receiveUnhealthyActionFrom(obj, obj)
+attack(obj, obj)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalObjectOn(obj, int)
+destroyOne(obj)
+int isCounselor(obj)
+doSCommand(obj, str)
+int canHold(obj, obj)
+int getCorpseBodyType(obj)
+
+=== SCRIPT: convo.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  convo.Q4E7  [function]
+
+--- FULL SOURCE: convo.m ---
+inherits sk_table;
+
+trigger convofunc("TalkerName") {
+	setConvoRet(getName(talker));
+	return(0x00);
+}
+
+function void Q4E7(obj attacker, obj victim) {
+	attack(attacker, victim);
+	return();
+}
+
+
+--- CALL SITES: Q4E7 (1 shown) ---
+[convo.m line 8]
+    1: inherits sk_table;
+    2: 
+    3: trigger convofunc("TalkerName") {
+    4: 	setConvoRet(getName(talker));
+    5: 	return(0x00);
+    6: }
+    7: 
+→   8: function void Q4E7(obj attacker, obj victim) {
+    9: 	attack(attacker, victim);
+   10: 	return();
+   11: }
+   12: 
+
+
+=== SCRIPT: cook.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  cook.Q4Z2  [function]
+  cook.Q4Z2:Q66P  [local/param]
+  cook.Q4Z2:Q4PD  [local/param]
+
+--- FULL SOURCE: cook.m ---
+inherits sk_table;
+
+forward void Q4E8(obj user, obj Q66M, int Q4QY, string name);
+
+function void Q4E9(obj user, obj Q66M, int Q4QY) {
+	string name = "default";
+	Q4E8(user, Q66M, Q4QY, name);
+	return();
+}
+
+function int Q4Z2(int Q66P) {
+	int Q4PD = 0x00;
+	switch(Q66P) {
+	case 0x0DE9
+	case 0x0FAC
+	case 0x0FB1
+	case 0x19AA
+	case 0x19BB
+		Q4PD = 0x01;
+		break;
+	}
+	if ((Q66P >= 0x0461) && (Q66P <= 0x0466)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x046A) && (Q66P <= 0x046F)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0475) && (Q66P <= 0x0480)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x092B) && (Q66P <= 0x0933)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0937) && (Q66P <= 0x0942)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0945) && (Q66P <= 0x0950)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0953) && (Q66P <= 0x095E)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0961) && (Q66P <= 0x096C)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x0DE3) && (Q66P <= 0x0DE8)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x12EE) && (Q66P <= 0x134D)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x197A) && (Q66P <= 0x19A9)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x19AB) && (Q66P <= 0x19B6)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x1A19) && (Q66P <= 0x1A74)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x5D7E) && (Q66P <= 0x5D93)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x343B) && (Q66P <= 0x346C)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x3547) && (Q66P <= 0x354C)) {
+		Q4PD = 0x01;
+	}
+	if ((Q66P >= 0x398C) && (Q66P <= 0x399F)) {
+		Q4PD = 0x01;
+	}
+	return(Q4PD);
+}
+
+function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
+	if (isAtHome(this)) {
+		systemMessage(user, "You can't use that, it belongs to someone else.");
+		return();
+	}
+	int Q66P = getObjType(Q66M);
+	if (Q4Z2(Q66P)) {
+		if (!testSkill(user, 0x0D)) {
+			systemMessage(user, "You burn the food to a crisp! It's ruined.");
+			destroyOne(this);
+			return();
+		}
+		if (name != "default") {
+			if (hasObjVar(this, "NAME")) {
+				removeObjVar(this, "NAME");
+				setObjVar(this, "NAME", name);
+			}
+		}
+		if (random(0x00, 0x01)) {
+			barkTo(user, user, "Looks delicious.");
+		} else {
+			barkTo(user, user, "Mmmm, smells good.");
+		}
+		obj Q47F = getBackpack(user);
+		int Q4TM;
+		obj Q5CN = createGlobalObjectOn(this, Q4QY);
+		if (!isInContainer(this)) {
+			if (canHold(Q47F, Q5CN)) {
+				Q4TM = putObjContainer(Q5CN, Q47F);
+				systemMessage(user, "You put the cooked food into your backpack.");
+			} else {
+				Q4TM = teleport(Q5CN, getLocation(user));
+				systemMessage(user, "You put the cooked food on the ground.");
+			}
+		}
+		destroyOne(this);
+	} else {
+		systemMessage(user, "You can't cook on that.");
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4Z2 (3 shown) ---
+[4157.m line 33]
+   25: 			case 0x103A
+   26: 			case 0x0A1E
+   27: 				Q5BS = createGlobalObjectOn(this, 0x103F);
+   28: 				setObjVar(Q5BS, "lookAtText", "cake mix");
+   29: 				destroyOne(this);
+   30: 				return(0x00);
+   31: 				break;
+   32: 			default
+→  33: 				if (Q4Z2(Q66P)) {
+   34: 					removeObjVar(this, "lookAtText");
+   35: 					Q4E9(user, usedon, 0x09EB);
+   36: 					return(0x00);
+   37: 				}
+   38: 				break;
+   39: 			}
+   40: 		}
+   41: 	}
+
+[cook.m line 11]
+    3: forward void Q4E8(obj user, obj Q66M, int Q4QY, string name);
+    4: 
+    5: function void Q4E9(obj user, obj Q66M, int Q4QY) {
+    6: 	string name = "default";
+    7: 	Q4E8(user, Q66M, Q4QY, name);
+    8: 	return();
+    9: }
+   10: 
+→  11: function int Q4Z2(int Q66P) {
+   12: 	int Q4PD = 0x00;
+   13: 	switch(Q66P) {
+   14: 	case 0x0DE9
+   15: 	case 0x0FAC
+   16: 	case 0x0FB1
+   17: 	case 0x19AA
+   18: 	case 0x19BB
+   19: 		Q4PD = 0x01;
+
+[cook.m line 82]
+   74: }
+   75: 
+   76: function void Q4E8(obj user, obj Q66M, int Q4QY, string name) {
+   77: 	if (isAtHome(this)) {
+   78: 		systemMessage(user, "You can't use that, it belongs to someone else.");
+   79: 		return();
+   80: 	}
+   81: 	int Q66P = getObjType(Q66M);
+→  82: 	if (Q4Z2(Q66P)) {
+   83: 		if (!testSkill(user, 0x0D)) {
+   84: 			systemMessage(user, "You burn the food to a crisp! It's ruined.");
+   85: 			destroyOne(this);
+   86: 			return();
+   87: 		}
+   88: 		if (name != "default") {
+   89: 			if (hasObjVar(this, "NAME")) {
+   90: 				removeObjVar(this, "NAME");
+
+
+=== SCRIPT: corpse.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  corpse.Q4RG  [function]
+  corpse.Q4UW  [function]
+  corpse.Q4UW:Q4ED  [local/param]
+
+--- FULL SOURCE: corpse.m ---
+inherits globals;
+
+function obj Q4RG() {
+	if (!hasObjVar(this, "controller")) {
+		return(NULL());
+	}
+	obj owner = getObjVar(this, "controller");
+	return(owner);
+}
+
+trigger use {
+	int Q4Q1 = addToObjVarListSet(this, "users", getName(user));
+	return(0x01);
+}
+
+trigger death {
+	obj Q4GR = corpse;
+	int Q4ED = getCorpseBodyType(this);
+	if ((Q4ED == 0x0190) || (Q4ED == 0x0191)) {
+		if (attacker != NULL()) {
+			setObjVar(this, "murderer", getName(attacker));
+		}
+		setObjVar(this, "nameVar", getName(Q4GR));
+	}
+	if (isPlayer(Q4GR)) {
+		setObjVar(this, "controller", Q4GR);
+		if (hasObjVar(Q4GR, "crimeVictimList")) {
+			removeObjVar(Q4GR, "crimeVictimList");
+			setCriminal(Q4GR, 0x01E0);
+			setObjVar(this, "criminal", 0x01);
+		}
+	}
+	copyObjVar(this, Q4GR, "murderCount");
+	copyObjVar(this, Q4GR, "criminal");
+	copyObjVar(this, Q4GR, "crimeVictimList");
+	copyObjVar(this, Q4GR, "lawfullyDamaged");
+	copyObjVar(this, Q4GR, "aggressionVictimList");
+	copyObjVar(this, Q4GR, "opposingGuilds");
+	copyObjVar(this, Q4GR, "guildstoneId");
+	copyObjVar(this, Q4GR, "guildType");
+	return(0x01);
+}
+
+function void Q4UW(obj user) {
+	int Q4ED = getCorpseBodyType(this);
+	if ((Q4ED == 0x0190) || (Q4ED == 0x0191)) {
+		receiveUnhealthyActionFrom(this, user);
+	}
+	return();
+}
+
+trigger objaccess(0x04) {
+	if (this == usedon) {
+		return(0x01);
+	}
+	Q4UW(user);
+	return(0x01);
+}
+
+trigger objaccess(0x08) {
+	if (this == usedon) {
+		return(0x01);
+	}
+	Q4UW(user);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4RG (1 shown) ---
+[corpse.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function obj Q4RG() {
+    4: 	if (!hasObjVar(this, "controller")) {
+    5: 		return(NULL());
+    6: 	}
+    7: 	obj owner = getObjVar(this, "controller");
+    8: 	return(owner);
+    9: }
+   10: 
+   11: trigger use {
+
+
+--- CALL SITES: Q4UW (3 shown) ---
+[corpse.m line 44]
+   36: 	copyObjVar(this, Q4GR, "lawfullyDamaged");
+   37: 	copyObjVar(this, Q4GR, "aggressionVictimList");
+   38: 	copyObjVar(this, Q4GR, "opposingGuilds");
+   39: 	copyObjVar(this, Q4GR, "guildstoneId");
+   40: 	copyObjVar(this, Q4GR, "guildType");
+   41: 	return(0x01);
+   42: }
+   43: 
+→  44: function void Q4UW(obj user) {
+   45: 	int Q4ED = getCorpseBodyType(this);
+   46: 	if ((Q4ED == 0x0190) || (Q4ED == 0x0191)) {
+   47: 		receiveUnhealthyActionFrom(this, user);
+   48: 	}
+   49: 	return();
+   50: }
+   51: 
+   52: trigger objaccess(0x04) {
+
+[corpse.m line 56]
+   48: 	}
+   49: 	return();
+   50: }
+   51: 
+   52: trigger objaccess(0x04) {
+   53: 	if (this == usedon) {
+   54: 		return(0x01);
+   55: 	}
+→  56: 	Q4UW(user);
+   57: 	return(0x01);
+   58: }
+   59: 
+   60: trigger objaccess(0x08) {
+   61: 	if (this == usedon) {
+   62: 		return(0x01);
+   63: 	}
+   64: 	Q4UW(user);
+
+[corpse.m line 64]
+   56: 	Q4UW(user);
+   57: 	return(0x01);
+   58: }
+   59: 
+   60: trigger objaccess(0x08) {
+   61: 	if (this == usedon) {
+   62: 		return(0x01);
+   63: 	}
+→  64: 	Q4UW(user);
+   65: 	return(0x01);
+   66: }
+   67: 
+
+
+=== SCRIPT: cow.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  cow.Q635  [function]
+
+--- FULL SOURCE: cow.m ---
+inherits sndfx;
+
+function void Q635(obj cow) {
+	sfx(getLocation(this), 0x79, 0x00);
+	animateMobile(this, 0x08, 0x00, 0x03, 0x00, 0x00);
+	return();
+}
+
+trigger use {
+	int Q68D = random(0x00, 0x63);
+	if (Q68D < 0x05) {
+		Q635(this);
+	} else {
+		if (Q68D < 0x14) {
+			sfx(getLocation(this), 0x78, 0x00);
+		} else {
+			if (Q68D < 0x28) {
+				sfx(getLocation(this), 0x79, 0x00);
+			}
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q635 (2 shown) ---
+[cow.m line 3]
+    1: inherits sndfx;
+    2: 
+→   3: function void Q635(obj cow) {
+    4: 	sfx(getLocation(this), 0x79, 0x00);
+    5: 	animateMobile(this, 0x08, 0x00, 0x03, 0x00, 0x00);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger use {
+   10: 	int Q68D = random(0x00, 0x63);
+   11: 	if (Q68D < 0x05) {
+
+[cow.m line 12]
+    4: 	sfx(getLocation(this), 0x79, 0x00);
+    5: 	animateMobile(this, 0x08, 0x00, 0x03, 0x00, 0x00);
+    6: 	return();
+    7: }
+    8: 
+    9: trigger use {
+   10: 	int Q68D = random(0x00, 0x63);
+   11: 	if (Q68D < 0x05) {
+→  12: 		Q635(this);
+   13: 	} else {
+   14: 		if (Q68D < 0x14) {
+   15: 			sfx(getLocation(this), 0x78, 0x00);
+   16: 		} else {
+   17: 			if (Q68D < 0x28) {
+   18: 				sfx(getLocation(this), 0x79, 0x00);
+   19: 			}
+   20: 		}
+
+
+=== SCRIPT: daemtrap.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  daemtrap.Q4MG  [function]
+  daemtrap.Q4MG:Q5DR  [local/param]
+  daemtrap.Q4MG:Q5FG  [local/param]
+
+--- FULL SOURCE: daemtrap.m ---
+inherits sndfx;
+
+member obj victim;
+
+function void Q4MG(obj user) {
+	int Q4NC;
+	loc Q4VS = getLocation(this);
+	loc there = getObjVar(this, "dest2");
+	list Q5DR;
+	faceHere(user, getDirectionInternal(Q4VS, there));
+	list Q5FG;
+	getObjectsAt(Q5FG, there);
+	if (numInList(Q5FG) == 0x00) {
+		doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
+		obj daemon = createGlobalNPCAt(0x022F, there, 0x00);
+		sfx(there, 0x0216, 0x00);
+		setType(daemon, 0x0A);
+		attachScript(daemon, "destcrea");
+		Q4NC = 0x0384;
+		callback(daemon, Q4NC, 0x08);
+		doDamage(victim, daemon, 0x00);
+		return();
+	}
+	return();
+}
+
+trigger enterrange(0x00) {
+	int Q64T = getZ(getLocation(this));
+	int Q5YP = getZ(getLocation(target));
+	if (Q64T == Q5YP) {
+		victim = target;
+		Q4MG(target);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4MG (5 shown) ---
+[daemtrap.m line 5]
+    1: inherits sndfx;
+    2: 
+    3: member obj victim;
+    4: 
+→   5: function void Q4MG(obj user) {
+    6: 	int Q4NC;
+    7: 	loc Q4VS = getLocation(this);
+    8: 	loc there = getObjVar(this, "dest2");
+    9: 	list Q5DR;
+   10: 	faceHere(user, getDirectionInternal(Q4VS, there));
+   11: 	list Q5FG;
+   12: 	getObjectsAt(Q5FG, there);
+   13: 	if (numInList(Q5FG) == 0x00) {
+
+[daemtrap.m line 33]
+   25: 	return();
+   26: }
+   27: 
+   28: trigger enterrange(0x00) {
+   29: 	int Q64T = getZ(getLocation(this));
+   30: 	int Q5YP = getZ(getLocation(target));
+   31: 	if (Q64T == Q5YP) {
+   32: 		victim = target;
+→  33: 		Q4MG(target);
+   34: 	}
+   35: 	return(0x01);
+   36: }
+   37: 
+
+[sumdaem.m line 17]
+    9: 	obj user = Q4BB(this, args);
+   10: 	if (!isValid(user)) {
+   11: 		return(0x00);
+   12: 	}
+   13: 	if (!Q5YC(user, this)) {
+   14: 		return(0x00);
+   15: 	}
+   16: 	if (Q4LT(user, getLocation(user), this)) {
+→  17: 		Q4MG(user);
+   18: 	} else {
+   19: 		Q4RD(user);
+   20: 	}
+   21: 	return(0x00);
+   22: }
+   23: 
+   24: trigger creation {
+   25: 	return(0x00);
+
+[sumdaembase.m line 3]
+    1: inherits spelskil;
+    2: 
+→   3: function int Q4MG(obj user) {
+    4: 	int Q5NC = 0x00;
+    5: 	int Q4NC;
+    6: 	loc Q4VS = getLocation(user);
+    7: 	loc there = Q5I9(user);
+    8: 	if (!isInMap(there)) {
+    9: 		Q4RD(user);
+   10: 		systemMessage(user, "There is no room to summon that here.");
+   11: 	} else {
+
+[usesdaem.m line 23]
+   15: }
+   16: 
+   17: trigger use {
+   18: 	int charges = getObjVar(this, "charges");
+   19: 	if (charges <= 0x00) {
+   20: 		systemMessage(user, "This magic item is out of charges.");
+   21: 		return(0x00);
+   22: 	}
+→  23: 	Q4MG(user);
+   24: 	charges = charges - 0x01;
+   25: 	setObjVar(this, "charges", charges);
+   26: 	returnResourcesToBank(this, 0x66, "magic");
+   27: 	if (charges <= 0x00) {
+   28: 		systemMessage(user, "This magic item is out of charges.");
+   29: 	}
+   30: 	return(0x00);
+   31: }
+
+
+=== SCRIPT: decounselor.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  decounselor.Q4JA  [function]
+
+--- FULL SOURCE: decounselor.m ---
+inherits globals;
+
+member int num;
+
+function void Q4JA(obj it) {
+	if (hasScript(it, "counokay")) {
+		detachScript(it, "decounselor");
+		return();
+	}
+	num++;
+	if (num > 0x03) {
+		systemMessage(it, "Your counselor status has been removed.");
+		doSCommand(it, "ucoun me");
+		detachScript(it, "decounselor");
+	} else {
+		systemMessage(it, "All counselors are being unmade.  You can log in " + (0x03 - num) + " more times");
+		systemMessage(it, "without renewing until your counselor status is removed.");
+		systemMessage(it, "To continue being a Counselor, please re-apply to the web page");
+		systemMessage(it, "under Help and Guidance / Playguide / Counselors.");
+	}
+	return();
+}
+
+trigger creation {
+	callback(this, 0x05, 0x7C);
+	return(0x01);
+}
+
+trigger objectloaded {
+	callback(this, 0x05, 0x7C);
+	return(0x01);
+}
+
+trigger callback(0x7C) {
+	if (!isCounselor(this)) {
+		detachScript(this, "decounselor");
+	}
+	Q4JA(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4JA (4 shown) ---
+[decounselor.m line 5]
+    1: inherits globals;
+    2: 
+    3: member int num;
+    4: 
+→   5: function void Q4JA(obj it) {
+    6: 	if (hasScript(it, "counokay")) {
+    7: 		detachScript(it, "decounselor");
+    8: 		return();
+    9: 	}
+   10: 	num++;
+   11: 	if (num > 0x03) {
+   12: 		systemMessage(it, "Your counselor status has been removed.");
+   13: 		doSCommand(it, "ucoun me");
+
+[decounselor.m line 38]
+   30: 	callback(this, 0x05, 0x7C);
+   31: 	return(0x01);
+   32: }
+   33: 
+   34: trigger callback(0x7C) {
+   35: 	if (!isCounselor(this)) {
+   36: 		detachScript(this, "decounselor");
+   37: 	}
+→  38: 	Q4JA(this);
+   39: 	return(0x01);
+   40: }
+   41: 
+
+[decounselor2.m line 5]
+    1: inherits globals;
+    2: 
+    3: member int num;
+    4: 
+→   5: function void Q4JA(obj it) {
+    6: 	if (hasScript(it, "counokay2")) {
+    7: 		detachScript(it, "decounselor2");
+    8: 		return();
+    9: 	}
+   10: 	num++;
+   11: 	if (num > 0x03) {
+   12: 		systemMessage(it, "Your counselor status has been removed.");
+   13: 		doSCommand(it, "ucoun me");
+
+[decounselor2.m line 38]
+   30: 	callback(this, 0x05, 0x7C);
+   31: 	return(0x01);
+   32: }
+   33: 
+   34: trigger callback(0x7C) {
+   35: 	if (!isCounselor(this)) {
+   36: 		detachScript(this, "decounselor2");
+   37: 	}
+→  38: 	Q4JA(this);
+   39: 	return(0x01);
+   40: }
+   41: 
+
+
+=== SCRIPT: decounselor2.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  decounselor2.Q4JA  [function]
+
+--- FULL SOURCE: decounselor2.m ---
+inherits globals;
+
+member int num;
+
+function void Q4JA(obj it) {
+	if (hasScript(it, "counokay2")) {
+		detachScript(it, "decounselor2");
+		return();
+	}
+	num++;
+	if (num > 0x03) {
+		systemMessage(it, "Your counselor status has been removed.");
+		doSCommand(it, "ucoun me");
+		detachScript(it, "decounselor2");
+	} else {
+		systemMessage(it, "All counselors are being unmade.  You can log in " + (0x03 - num) + " more times");
+		systemMessage(it, "without renewing until your counselor status is removed.");
+		systemMessage(it, "To continue being a Counselor, please re-apply to the web page");
+		systemMessage(it, "under Help and Guidance / Playguide / Counselors.");
+	}
+	return();
+}
+
+trigger creation {
+	callback(this, 0x05, 0x7C);
+	return(0x01);
+}
+
+trigger objectloaded {
+	callback(this, 0x05, 0x7C);
+	return(0x01);
+}
+
+trigger callback(0x7C) {
+	if (!isCounselor(this)) {
+		detachScript(this, "decounselor2");
+	}
+	Q4JA(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4JA (4 shown) ---
+[decounselor.m line 5]
+    1: inherits globals;
+    2: 
+    3: member int num;
+    4: 
+→   5: function void Q4JA(obj it) {
+    6: 	if (hasScript(it, "counokay")) {
+    7: 		detachScript(it, "decounselor");
+    8: 		return();
+    9: 	}
+   10: 	num++;
+   11: 	if (num > 0x03) {
+   12: 		systemMessage(it, "Your counselor status has been removed.");
+   13: 		doSCommand(it, "ucoun me");
+
+[decounselor.m line 38]
+   30: 	callback(this, 0x05, 0x7C);
+   31: 	return(0x01);
+   32: }
+   33: 
+   34: trigger callback(0x7C) {
+   35: 	if (!isCounselor(this)) {
+   36: 		detachScript(this, "decounselor");
+   37: 	}
+→  38: 	Q4JA(this);
+   39: 	return(0x01);
+   40: }
+   41: 
+
+[decounselor2.m line 5]
+    1: inherits globals;
+    2: 
+    3: member int num;
+    4: 
+→   5: function void Q4JA(obj it) {
+    6: 	if (hasScript(it, "counokay2")) {
+    7: 		detachScript(it, "decounselor2");
+    8: 		return();
+    9: 	}
+   10: 	num++;
+   11: 	if (num > 0x03) {
+   12: 		systemMessage(it, "Your counselor status has been removed.");
+   13: 		doSCommand(it, "ucoun me");
+
+[decounselor2.m line 38]
+   30: 	callback(this, 0x05, 0x7C);
+   31: 	return(0x01);
+   32: }
+   33: 
+   34: trigger callback(0x7C) {
+   35: 	if (!isCounselor(this)) {
+   36: 		detachScript(this, "decounselor2");
+   37: 	}
+→  38: 	Q4JA(this);
+   39: 	return(0x01);
+   40: }
+   41: 
+

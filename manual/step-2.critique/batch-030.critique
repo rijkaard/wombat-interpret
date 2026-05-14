@@ -1,0 +1,63 @@
+[
+  {
+    "script": "sparkler",
+    "commentary": "",
+    "renames": {
+      "sparkler.Q52B": { "verdict": "accept" },
+      "sparkler.Q52B:Q5U8": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "speechrelay",
+    "commentary": "",
+    "renames": {
+      "speechrelay.Q45F": { "verdict": "accept" },
+      "speechrelay.Q5MB": { "verdict": "accept" },
+      "speechrelay.Q45F:Q4E2": { "verdict": "accept" },
+      "speechrelay.Q5MB:Q4E2": { "verdict": "accept" },
+      "speechrelay.Q5MB:Q5DP": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spellai",
+    "commentary": "Q4OB uses a 'calc_' prefix and 'rank' terminology inconsistent with its three sibling floor functions; its debug locals Q56J/Q52D are named differently than the identical Q-codes in Q4GK, Q5BJ, and Q4TY.",
+    "renames": {
+      "spellai.Q4PA": { "verdict": "accept" },
+      "spellai.Q4OB": { "verdict": "suggest", "suggestion": "get_base_floor", "reason": "Sibling floor functions Q4GK/Q5BJ/Q4TY all follow the 'get_*_floor' pattern; 'calc_' prefix and vague 'rank' are inconsistent." },
+      "spellai.Q4GK": { "verdict": "accept" },
+      "spellai.Q5BJ": { "verdict": "accept" },
+      "spellai.Q4TY": { "verdict": "accept" },
+      "spellai.Q4AJ": { "verdict": "accept" },
+      "spellai.Q5YA": { "verdict": "accept" },
+      "spellai.Q4BF": { "verdict": "accept" },
+      "spellai.Q4PA:Q5HW": { "verdict": "accept" },
+      "spellai.Q4OB:Q56J": { "verdict": "suggest", "suggestion": "mana_pen", "reason": "Same Q-code is named 'mana_pen' in Q4GK, Q5BJ, and Q4TY; 'mana_rank' is inconsistent." },
+      "spellai.Q4OB:Q52D": { "verdict": "suggest", "suggestion": "level_pen", "reason": "Same Q-code is named 'level_pen' in Q4GK, Q5BJ, and Q4TY; 'level_rank' is inconsistent." },
+      "spellai.Q4GK:Q56J": { "verdict": "accept" },
+      "spellai.Q4GK:Q52D": { "verdict": "accept" },
+      "spellai.Q5BJ:Q56J": { "verdict": "accept" },
+      "spellai.Q5BJ:Q52D": { "verdict": "accept" },
+      "spellai.Q4TY:Q56J": { "verdict": "accept" },
+      "spellai.Q4TY:Q52D": { "verdict": "accept" },
+      "spellai.Q4AJ:Q44Z": { "verdict": "accept" },
+      "spellai.Q5YA:Q55B": { "verdict": "accept" },
+      "spellai.Q4BF:Q453": { "verdict": "accept" },
+      "spellai.Q4BF:Q4E6": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "spellwand",
+    "commentary": "",
+    "renames": {
+      "spellwand.Q4ZO": { "verdict": "accept" },
+      "spellwand.Q49T": { "verdict": "accept" },
+      "spellwand.Q5VL": { "verdict": "accept" },
+      "spellwand.Q4ZO:Q68S": { "verdict": "accept" },
+      "spellwand.Q4ZO:Q5A8": { "verdict": "accept" },
+      "spellwand.Q4ZO:Q5NC": { "verdict": "accept" },
+      "spellwand.Q49T:Q68S": { "verdict": "accept" },
+      "spellwand.Q49T:Q67Y": { "verdict": "accept" },
+      "spellwand.Q5VL:Q5A8": { "verdict": "accept" }
+    }
+  }
+]

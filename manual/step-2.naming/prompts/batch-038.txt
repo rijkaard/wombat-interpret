@@ -1,0 +1,1423 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+clearList(list)
+int getCompileFlag(int)
+int hasScript(obj, str)
+attachScript(obj, str)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setType(obj, int)
+setHue(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+str getDirection(loc, loc)
+str getDistance(loc, loc)
+int getHue(obj)
+int isHuman(obj)
+int isPlayer(obj)
+int isGuard(obj)
+int isDead(obj)
+bark(obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int isRiding(obj)
+int unRide(obj)
+addNotoriety(obj, int)
+int getNotoriety(obj)
+changeFame(obj, int)
+str getHeShe(obj)
+obj getItemAtSlot(obj, int)
+int getFreeHandSlot(obj)
+int getSkillLevel(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getNPCsInRange(list, loc, int)
+doMobAnimation(obj, int, int, int, int, int)
+setInvisible(obj, int)
+str getName(obj)
+int isValid(obj)
+str getNameByType(int)
+debugMessage(str)
+int isInArea(str, loc, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+int getLocalizedDesc(S, C, loc, loc)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+obj requestCreateObjectIn(int, obj)
+int requestAddQuantity(obj, int)
+obj findClosestBBoard(loc)
+
+=== SCRIPT: polymrphbase.m ===
+Inherits: sumdaem → sumdaembase → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  polymrphbase.Q4MV  [function]
+  polymrphbase.Q4MU  [function]
+  polymrphbase.Q4MU:Q5F4  [local/param]
+  polymrphbase.Q4MU:Q5FH  [local/param]
+  polymrphbase.Q4MU:Q51J  [local/param]
+  polymrphbase.Q4MU:Q5DR  [local/param]
+
+--- FULL SOURCE: polymrphbase.m ---
+inherits sumdaem;
+
+member int picking;
+
+member obj Q62D;
+
+forward void Q4MU(obj user, int Q4NC);
+
+function int Q43R(obj user, int newType) {
+	int Q5NC = 0x00;
+	if (Q50G(user)) {
+		if (newType >= 0x00) {
+			if (isRiding(user)) {
+				int Q52Q = unRide(user);
+			}
+			if (!(hasObjVar(Q62D, "oldBodyType"))) {
+				setObjVar(Q62D, "oldBodyType", getObjType(Q62D));
+			}
+			if (!(hasObjVar(Q62D, "oldHue"))) {
+				setObjVar(Q62D, "oldHue", getHue(Q62D));
+			}
+			setType(user, newType);
+			setHue(user, 0x00);
+			int Q4NC = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
+			if (isScroll()) {
+				Q4NC = 0x3C;
+			}
+			Q4MU(user, Q4NC);
+			Q5NC = 0x01;
+		}
+	}
+	Q5UQ(this);
+	return(Q5NC);
+}
+
+function void Q43S(obj user, int newType) {
+	Q43R(user, newType);
+	return();
+}
+
+trigger typeselected(0x1B) {
+	if (picking == 0x00) {
+		return(0x00);
+	}
+	picking = 0x00;
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	int newType = 0x00 - 0x01;
+	switch(objtype) {
+	case 0x20D8
+		newType = 0x12;
+		break;
+	case 0x20F5
+		newType = 0x1D;
+		break;
+	case 0x20DE
+		newType = 0x23;
+		break;
+	case 0x20DF
+		newType = 0x01;
+		break;
+	case 0x20E9
+		newType = 0x37;
+		break;
+	case 0x20CD
+		newType = 0x0190;
+		break;
+	case 0x20CE
+		newType = 0x0191;
+		break;
+	case 0x20CF
+		newType = 0xD3;
+		break;
+	case 0x20DB
+		newType = 0xD4;
+		break;
+	case 0x20E1
+		newType = 0xD5;
+		break;
+	case 0x20D1
+		newType = 0xD0;
+		break;
+	case 0x20D3
+		newType = 0x09;
+		break;
+	case 0x20D5
+		newType = 0xD9;
+		break;
+	case 0x20D9
+		newType = 0x04;
+		break;
+	case 0x20E0
+		newType = 0x11;
+		break;
+	case 0x20E8
+		newType = 0x33;
+		break;
+	case 0x20EA
+		newType = 0xE1;
+		break;
+	case 0x2119
+		newType = 0xD6;
+		break;
+	default
+		systemMessage(user, "Unknown body type");
+		break;
+	}
+	Q43S(Q62D, newType);
+	return(0x00);
+}
+
+function void Q4MV(obj user) {
+	list monsters = 0x20CF, "Bear, Black", 0x20DB, "Bear, Grizzly", 0x20E1, "Bear, Polar", 0x20D1, "Chicken", 0x20D3, "Daemon", 0x20D5, "Dog", 0x20D8, "Ettin", 0x20D9, "Gargoyle", 0x20F5, "Gorilla", 0x20CD, "Human, Male", 0x20CE, "Human, Female", 0x20DE, "Lizard Man", 0x20DF, "Ogre", 0x20E0, "Orc", 0x2119, "Panther", 0x20E8, "Slime", 0x20E9, "Troll", 0x20EA, "Wolf";
+	Q62D = user;
+	picking = 0x01;
+	selectType(user, this, 0x1B, "Choose a Creature", monsters);
+	return();
+}
+
+function void Q4MU(obj user, int Q4NC) {
+	obj Q5F4;
+	obj Q69F;
+	list Q5FH;
+	int Q51J;
+	if (hasScript(Q62D, "remincognito")) {
+		list Q5DR;
+		message(Q62D, "undoincognito", Q5DR);
+	}
+	for (int x = 0x01; x < 0x11; x++) {
+		Q5F4 = getItemAtSlot(Q62D, x);
+		if (isValid(Q5F4)) {
+			debugMessage("removing items");
+			Q51J = putObjContainer(Q5F4, Q62D);
+			appendToList(Q5FH, Q5F4);
+			setObjVar(Q5F4, "objSlot", x);
+			if (!Q51J) {
+				debugMessage("item stacker error");
+			}
+		}
+	}
+	setObjVar(user, "notMyItems", Q5FH);
+	attachScript(user, "polychec");
+	callback(user, Q4NC, 0x14)return();
+}
+
+
+--- CALL SITES: Q4MV (2 shown) ---
+[polymrph.m line 7]
+    1: inherits polymrphbase;
+    2: 
+    3: member int Q59T;
+    4: 
+    5: trigger use {
+    6: 	if (!hasObjVar(user, "oldBodyType")) {
+→   7: 		Q4MV(user);
+    8: 	} else {
+    9: 		Q4RD(user);
+   10: 	}
+   11: 	return(0x00);
+   12: }
+   13: 
+   14: function void Q43S(obj user, int newType) {
+   15: 	Q59T = newType;
+
+[polymrphbase.m line 113]
+  105: 	default
+  106: 		systemMessage(user, "Unknown body type");
+  107: 		break;
+  108: 	}
+  109: 	Q43S(Q62D, newType);
+  110: 	return(0x00);
+  111: }
+  112: 
+→ 113: function void Q4MV(obj user) {
+  114: 	list monsters = 0x20CF, "Bear, Black", 0x20DB, "Bear, Grizzly", 0x20E1, "Bear, Polar", 0x20D1, "Chicken", 0x20D3, "Daemon", 0x20D5, "Dog", 0x20D8, "Ettin", 0x20D9, "Gargoyle", 0x20F5, "Gorilla", 0x20CD, "Human, Male", 0x20CE, "Human, Female", 0x20DE, "Lizard Man", 0x20DF, "Ogre", 0x20E0, "Orc", 0x2119, "Panther", 0x20E8, "Slime", 0x20E9, "Troll", 0x20EA, "Wolf";
+  115: 	Q62D = user;
+  116: 	picking = 0x01;
+  117: 	selectType(user, this, 0x1B, "Choose a Creature", monsters);
+  118: 	return();
+  119: }
+  120: 
+  121: function void Q4MU(obj user, int Q4NC) {
+
+
+--- CALL SITES: Q4MU (3 shown) ---
+[polymrphbase.m line 7]
+    1: inherits sumdaem;
+    2: 
+    3: member int picking;
+    4: 
+    5: member obj Q62D;
+    6: 
+→   7: forward void Q4MU(obj user, int Q4NC);
+    8: 
+    9: function int Q43R(obj user, int newType) {
+   10: 	int Q5NC = 0x00;
+   11: 	if (Q50G(user)) {
+   12: 		if (newType >= 0x00) {
+   13: 			if (isRiding(user)) {
+   14: 				int Q52Q = unRide(user);
+   15: 			}
+
+[polymrphbase.m line 28]
+   20: 				setObjVar(Q62D, "oldHue", getHue(Q62D));
+   21: 			}
+   22: 			setType(user, newType);
+   23: 			setHue(user, 0x00);
+   24: 			int Q4NC = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
+   25: 			if (isScroll()) {
+   26: 				Q4NC = 0x3C;
+   27: 			}
+→  28: 			Q4MU(user, Q4NC);
+   29: 			Q5NC = 0x01;
+   30: 		}
+   31: 	}
+   32: 	Q5UQ(this);
+   33: 	return(Q5NC);
+   34: }
+   35: 
+   36: function void Q43S(obj user, int newType) {
+
+[polymrphbase.m line 121]
+  113: function void Q4MV(obj user) {
+  114: 	list monsters = 0x20CF, "Bear, Black", 0x20DB, "Bear, Grizzly", 0x20E1, "Bear, Polar", 0x20D1, "Chicken", 0x20D3, "Daemon", 0x20D5, "Dog", 0x20D8, "Ettin", 0x20D9, "Gargoyle", 0x20F5, "Gorilla", 0x20CD, "Human, Male", 0x20CE, "Human, Female", 0x20DE, "Lizard Man", 0x20DF, "Ogre", 0x20E0, "Orc", 0x2119, "Panther", 0x20E8, "Slime", 0x20E9, "Troll", 0x20EA, "Wolf";
+  115: 	Q62D = user;
+  116: 	picking = 0x01;
+  117: 	selectType(user, this, 0x1B, "Choose a Creature", monsters);
+  118: 	return();
+  119: }
+  120: 
+→ 121: function void Q4MU(obj user, int Q4NC) {
+  122: 	obj Q5F4;
+  123: 	obj Q69F;
+  124: 	list Q5FH;
+  125: 	int Q51J;
+  126: 	if (hasScript(Q62D, "remincognito")) {
+  127: 		list Q5DR;
+  128: 		message(Q62D, "undoincognito", Q5DR);
+  129: 	}
+
+
+=== SCRIPT: potion.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  potion.Q4H6  [function]
+
+--- FULL SOURCE: potion.m ---
+inherits spelskil;
+
+member int Q4NC;
+
+member int Q5VX;
+
+member int Q463;
+
+trigger creation {
+	if (Q4NC == 0x00) {
+		Q4NC = 0x1E;
+	}
+	if (Q463 == 0x00) {
+		Q463 = 0x0F;
+	}
+	return(0x01);
+}
+
+function int Q4H6(obj user) {
+	if (!getFreeHandSlot(user)) {
+		systemMessage(user, "You must have a free hand to drink a potion.");
+		return(0x00);
+	}
+	if (random(0x00, 0x01) == 0x01) {
+		sfx(getLocation(user), 0x30, 0x00);
+	} else {
+		sfx(getLocation(user), 0x31, 0x00);
+	}
+	animateMobile(user, 0x21, 0x02, 0x01, 0x00, 0x01);
+	return(0x01);
+}
+
+trigger use {
+	int Q53K = Q463;
+	if (hasObjVar(this, "power")) {
+		Q53K = getObjVar(this, "power");
+	}
+	if (!Q4H6(user)) {
+		return(0x00);
+	}
+	setInvisible(user, 0x00);
+	if (!Q41Q(user, Q5VX, Q53K, Q4NC)) {
+		systemMessage(user, "You are already under a similar effect.");
+	} else {
+		doMobAnimation(user, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
+		sfx(getLocation(user), Q4TA(Q5VX, Q53K), 0x00);
+		obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
+		deleteObject(this);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4H6 (5 shown) ---
+[3846.m line 11]
+    3: trigger creation {
+    4: 	if (hasObjVar(this, "power")) {
+    5: 		removeObjVar(this, "power");
+    6: 	}
+    7: 	return(0x00);
+    8: }
+    9: 
+   10: trigger use {
+→  11: 	if (!Q4H6(user)) {
+   12: 		return(0x00);
+   13: 	}
+   14: 	setInvisible(user, 0x00);
+   15: 	int Q4YJ = 0x0E;
+   16: 	doMobAnimation(user, 0x376A, 0x09, 0x20, 0x00, 0x00);
+   17: 	sfx(getLocation(user), 0x01E3, 0x00);
+   18: 	setLight(user, Q4YJ, 0x01);
+   19: 	obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
+
+[3847.m line 6]
+    1: inherits potion;
+    2: 
+    3: trigger use {
+    4: 	int power = getObjVar(this, "power");
+    5: 	int Q5K5 = (power * 0x4B);
+→   6: 	if (!Q4H6(user)) {
+    7: 		return(0x00);
+    8: 	}
+    9: 	setInvisible(user, 0x00);
+   10: 	if ((hasScript(user, "poisoned")) || (hasObjVar(user, "poison_strength"))) {
+   11: 		int poison = getObjVar(user, "poison_strength");
+   12: 		int Q5JC = (poison * 0x06D6);
+   13: 		if (((0x2710 + (Q5K5 - Q5JC)) / 0x64) > random(0x01, 0x64)) {
+   14: 			doMobAnimation(user, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
+
+[3850.m line 4]
+    1: inherits potion;
+    2: 
+    3: trigger use {
+→   4: 	if (!Q4H6(user)) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	if (Q4NQ(user) == 0x00) {
+    8: 		return(0x00);
+    9: 	}
+   10: 	setInvisible(user, 0x00);
+   11: 	int power = 0x01;
+   12: 	if (hasObjVar(this, "power")) {
+
+[3851.m line 4]
+    1: inherits potion;
+    2: 
+    3: trigger use {
+→   4: 	if (!Q4H6(user)) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	setInvisible(user, 0x00);
+    8: 	int Q4G5 = getCurFatigue(user);
+    9: 	int Q56G = getMaxFatigue(user);
+   10: 	int Q5NA = 0xFA;
+   11: 	if (hasObjVar(this, "power")) {
+   12: 		Q5NA = getObjVar(this, "power");
+
+[3852.m line 12]
+    4: 	return(0x00);
+    5: }
+    6: 
+    7: trigger use {
+    8: 	if (hasObjVar(user, "potionHealed")) {
+    9: 		barkToHued(user, user, 0x22, "You must wait 10 seconds before using another healing potion.");
+   10: 		return(0x00);
+   11: 	}
+→  12: 	if (!Q4H6(user)) {
+   13: 		return(0x00);
+   14: 	}
+   15: 	if (Q4NQ(user) == 0x00) {
+   16: 		return(0x00);
+   17: 	}
+   18: 	setInvisible(user, 0x00);
+   19: 	int power = 0x64;
+   20: 	if (hasObjVar(this, "power")) {
+
+
+=== SCRIPT: prisoner.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  prisoner.Q4SG  [function]
+  prisoner.Q4SG:Q5KU  [local/param]
+  prisoner.Q4SG:Q636  [local/param]
+  prisoner.Q4TB  [function]
+  prisoner.Q4TB:Q5KU  [local/param]
+  prisoner.Q4TB:Q636  [local/param]
+  prisoner.Q4TD  [function]
+  prisoner.Q4TD:Q5KU  [local/param]
+  prisoner.Q4TD:Q636  [local/param]
+  prisoner.Q4RI  [function]
+  prisoner.Q4RI:Q5NW  [local/param]
+
+--- FULL SOURCE: prisoner.m ---
+inherits globals;
+
+function string Q4SG() {
+	list Q5KU = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
+	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+	return(Q636);
+}
+
+function string Q4TB() {
+	list Q5KU = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+	return(Q636);
+}
+
+function string Q4TD() {
+	list Q5KU = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+	return(Q636);
+}
+
+function string Q4RI(string Q5NW) {
+	if (Q5NW == "city_yew") {
+		return("the city of Yew");
+	}
+	if (Q5NW == "city_minoc") {
+		return("the city of Minoc");
+	}
+	if (Q5NW == "city_vesper") {
+		return("the city of Vesper");
+	}
+	if (Q5NW == "city_cove") {
+		return("the village of Cove");
+	}
+	if (Q5NW == "city_britain") {
+		return("the city of Britain");
+	}
+	if (Q5NW == "city_moonglow") {
+		return("the city of Moonglow");
+	}
+	if (Q5NW == "city_magincia") {
+		return("the city of Magincia");
+	}
+	if (Q5NW == "city_ocllo") {
+		return("the island of Ocllo");
+	}
+	if (Q5NW == "city_skara") {
+		return("Skara Brae");
+	}
+	if (Q5NW == "city_trinsic") {
+		return("Trinsic");
+	}
+	if (Q5NW == "city_nujelm") {
+		return("Nujel'm");
+	}
+	if (Q5NW == "city_serphold") {
+		return("Serpent's Hold");
+	}
+	if (Q5NW == "city_jhelom") {
+		return("the city of Jhelom");
+	}
+	if (Q5NW == "city_bucden") {
+		return("Buccaneer's Den");
+	}
+	if (Q5NW == "shrine") {
+		return("any of the shrines of the Virtues");
+	}
+	if (Q5NW == "inn") {
+		return("an inn where I can rest and recover");
+	}
+	if (Q5NW == "tavern") {
+		return("a tavern where I can recover");
+	}
+	if (Q5NW == "city") {
+		return("any city");
+	}
+	return("an inn");
+}
+
+trigger creation {
+	disableBehaviors(this);
+	setObjVar(this, "isPrisoner", 0x01);
+
+member string Q5L1;
+	list Q5JS = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
+	Q5L1 = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
+
+member string Q5L2 = Q4RI(Q5L1);
+
+member string Q67O;
+	if (!hasObjVar(this, "questVillains")) {
+		Q67O = "orcs";
+	} else {
+		Q67O = getObjVar(this, "questVillains");
+	}
+	obj Q48I = findClosestBBoard(getLocation(this));
+	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+	loc Q5M7;
+	string Q496;
+	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
+	if (!Q4QX) {
+		Q496 = "the woods";
+	}
+	list postText = Q4SG(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", Q4TD() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", Q4TB();
+	setObjVar(Q58D, "postText", postText);
+	setObjVar(this, "myBoardPost", Q58D);
+	return(0x01);
+}
+
+trigger enterrange(0x08) {
+	if (hasObjVar(this, "isPrisoner")) {
+		if (!isPlayer(target)) {
+			return(0x01);
+		}
+		switch(random(0x00, 0x05)) {
+		case 0x00
+			bark(this, "HELP!");
+			break;
+		case 0x01
+			bark(this, "Help me!");
+			break;
+		case 0x02
+			bark(this, "Canst thou aid me?!");
+			break;
+		case 0x03
+			bark(this, "Help a poor prisoner!");
+			break;
+		case 0x04
+			bark(this, "Help! Please!");
+			break;
+		case 0x05
+			bark(this, "Aaah! Help me!");
+			break;
+		default
+			break;
+		}
+	}
+	return(0x01);
+}
+
+trigger enterrange(0x01) {
+	if (hasObjVar(this, "isPrisoner")) {
+		bark(this, "Quickly, I beg thee! Unlock my chains! If thou dost look at me close thou canst see them.");
+	}
+	return(0x01);
+}
+
+trigger use {
+	if (!hasObjVar(this, "isPrisoner")) {
+		callback(this, 0x64, 0x7A);
+		return(0x01);
+	}
+	if (isDead(user)) {
+		return(0x01);
+	}
+	if (hasObjVar(this, "myBoardPost")) {
+		obj Q48K = getObjVar(this, "myBoardPost");
+		deleteObject(Q48K);
+	}
+	bark(this, "*The chains are open.*");
+	removeObjVar(this, "isPrisoner");
+	followNpc(this, user, 0x00);
+	setObjVar(this, "myRescuer", user);
+	string Q58D = "I thank thee! If thou dost take me to " + Q5L2 + ", I am sure that thou wilt be rewarded!";
+	bark(this, Q58D);
+	callback(this, 0x05, 0x01);
+	return(0x00);
+}
+
+trigger speech("*") {
+	if (hasObjVar(this, "myRescuer")) {
+		obj Q4O5 = getObjVar(this, "myRescuer");
+		if (speaker == Q4O5) {
+			followNpc(this, speaker, 0x00);
+		}
+	}
+	return(0x01);
+}
+
+trigger callback(0x01) {
+	if (!isInArea(Q5L1, getLocation(this), 0x00)) {
+		callBack(this, 0x05, 0x01);
+		return(0x01);
+	}
+	if (!hasObjVar(this, "myRescuer")) {
+		enableBehaviors(this);
+		callback(this, 0xC8, 0x7A);
+		return(0x01);
+	}
+	stopFollowing(this);
+	obj Q5MW = getObjVar(this, "myRescuer");
+	string Q58D = "I thank thee, " + getName(Q5MW) + "!";
+	removeObjVar(this, "myRescuer");
+	bark(this, Q58D);
+	if (!getCompileFlag(0x01)) {
+		if (getNotoriety(Q5MW) < 0x7F) {
+			addNotoriety(Q5MW, 0x01);
+		}
+	} else {
+		changeFame(Q5MW, 0x03E8);
+	}
+	obj reward = requestCreateObjectAt(0x0EED, getLocation(Q5MW));
+	int success;
+	if (reward != NULL()) {
+		success = requestAddQuantity(reward, random(0x64, 0x01F4));
+	}
+	if (!success) {
+		bark(this, "I fear that I lied about a reward, however. I lack any funds.");
+		deleteObject(reward);
+		enableBehaviors(this);
+		callback(this, 0xC8, 0x7A);
+		return(0x01);
+	}
+	obj Q491 = getBackpack(Q5MW);
+	success = putObjContainer(reward, Q491);
+	enableBehaviors(this);
+	callback(this, 0xC8, 0x7A);
+	return(0x01);
+}
+
+trigger callback(0x7A) {
+	deleteObject(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4SG (2 shown) ---
+[prisoner.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function string Q4SG() {
+    4: 	list Q5KU = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
+    5: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+    6: 	return(Q636);
+    7: }
+    8: 
+    9: function string Q4TB() {
+   10: 	list Q5KU = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+   11: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+
+[prisoner.m line 103]
+   95: 	obj Q48I = findClosestBBoard(getLocation(this));
+   96: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   97: 	loc Q5M7;
+   98: 	string Q496;
+   99: 	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
+  100: 	if (!Q4QX) {
+  101: 		Q496 = "the woods";
+  102: 	}
+→ 103: 	list postText = Q4SG(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", Q4TD() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", Q4TB();
+  104: 	setObjVar(Q58D, "postText", postText);
+  105: 	setObjVar(this, "myBoardPost", Q58D);
+  106: 	return(0x01);
+  107: }
+  108: 
+  109: trigger enterrange(0x08) {
+  110: 	if (hasObjVar(this, "isPrisoner")) {
+  111: 		if (!isPlayer(target)) {
+
+
+--- CALL SITES: Q4TB (2 shown) ---
+[prisoner.m line 9]
+    1: inherits globals;
+    2: 
+    3: function string Q4SG() {
+    4: 	list Q5KU = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
+    5: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+    6: 	return(Q636);
+    7: }
+    8: 
+→   9: function string Q4TB() {
+   10: 	list Q5KU = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+   11: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+   12: 	return(Q636);
+   13: }
+   14: 
+   15: function string Q4TD() {
+   16: 	list Q5KU = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+   17: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+
+[prisoner.m line 103]
+   95: 	obj Q48I = findClosestBBoard(getLocation(this));
+   96: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   97: 	loc Q5M7;
+   98: 	string Q496;
+   99: 	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
+  100: 	if (!Q4QX) {
+  101: 		Q496 = "the woods";
+  102: 	}
+→ 103: 	list postText = Q4SG(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", Q4TD() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", Q4TB();
+  104: 	setObjVar(Q58D, "postText", postText);
+  105: 	setObjVar(this, "myBoardPost", Q58D);
+  106: 	return(0x01);
+  107: }
+  108: 
+  109: trigger enterrange(0x08) {
+  110: 	if (hasObjVar(this, "isPrisoner")) {
+  111: 		if (!isPlayer(target)) {
+
+
+--- CALL SITES: Q4TD (2 shown) ---
+[prisoner.m line 15]
+    7: }
+    8: 
+    9: function string Q4TB() {
+   10: 	list Q5KU = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+   11: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+   12: 	return(Q636);
+   13: }
+   14: 
+→  15: function string Q4TD() {
+   16: 	list Q5KU = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+   17: 	string Q636 = Q5KU[random(0x00, numInList(Q5KU) - 0x01)];
+   18: 	return(Q636);
+   19: }
+   20: 
+   21: function string Q4RI(string Q5NW) {
+   22: 	if (Q5NW == "city_yew") {
+   23: 		return("the city of Yew");
+
+[prisoner.m line 103]
+   95: 	obj Q48I = findClosestBBoard(getLocation(this));
+   96: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   97: 	loc Q5M7;
+   98: 	string Q496;
+   99: 	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
+  100: 	if (!Q4QX) {
+  101: 		Q496 = "the woods";
+  102: 	}
+→ 103: 	list postText = Q4SG(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", Q4TD() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", Q4TB();
+  104: 	setObjVar(Q58D, "postText", postText);
+  105: 	setObjVar(this, "myBoardPost", Q58D);
+  106: 	return(0x01);
+  107: }
+  108: 
+  109: trigger enterrange(0x08) {
+  110: 	if (hasObjVar(this, "isPrisoner")) {
+  111: 		if (!isPlayer(target)) {
+
+
+--- CALL SITES: Q4RI (5 shown) ---
+[escort.m line 13]
+    5: member string Q4O8;
+    6: 
+    7: member list Q48N;
+    8: 
+    9: member string Q4O7;
+   10: 
+   11: member int Q4DE;
+   12: 
+→  13: forward string Q4RI(string );
+   14: 
+   15: function void Q4SF(int Q65M) {
+   16: 	switch(Q65M) {
+   17: 	default
+   18: 	case 0x00
+   19: 		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
+   20: 		break;
+   21: 	case 0x01
+
+[escort.m line 57]
+   49: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   50: 	loc Q5M7;
+   51: 	string Q496;
+   52: 	string Q636;
+   53: 	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
+   54: 	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
+   55: 	list postText = Q636;
+   56: 	Q4SF(Q65M);
+→  57: 	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", Q4RI(Q4O8) + ".", "    " + getName(this);
+   58: 	string blah;
+   59: 	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
+   60: 		blah = Q48N[Q53X];
+   61: 		appendToList(postText, blah);
+   62: 	}
+   63: 	for (Q53X = 0x00; Q53X < numInList(Q5Y7); Q53X++) {
+   64: 		blah = Q5Y7[Q53X];
+   65: 		appendToList(postText, blah);
+
+[escort.m line 72]
+   64: 		blah = Q5Y7[Q53X];
+   65: 		appendToList(postText, blah);
+   66: 	}
+   67: 	setObjVar(Q58D, "postText", postText);
+   68: 	setObjVar(this, "myBoardPost", Q58D);
+   69: 	return();
+   70: }
+   71: 
+→  72: function string Q4RI(string Q5NW) {
+   73: 	if (Q5NW == "city_yew") {
+   74: 		return("the city of Yew");
+   75: 	}
+   76: 	if (Q5NW == "city_minoc") {
+   77: 		return("the city of Minoc");
+   78: 	}
+   79: 	if (Q5NW == "city_vesper") {
+   80: 		return("the city of Vesper");
+
+[escort.m line 148]
+  140: 	disableBehaviors(this);
+  141: 	setObjVar(this, "isWaitingForEscort", 0x01);
+  142: 	if (hasObjVar(this, "questEscortType")) {
+  143: 		Q65M = getObjVar(this, "questEscortType");
+  144: 	} else {
+  145: 		Q65M = random(0x00, 0x07);
+  146: 		setObjVar(this, "questEscortType", Q65M);
+  147: 	}
+→ 148: 	Q4O7 = Q4RI(Q4O8);
+  149: 	switch(Q65M) {
+  150: 	default
+  151: 	case 0x00
+  152: 	case 0x01
+  153: 	case 0x02
+  154: 	case 0x03
+  155: 	case 0x04
+  156: 	case 0x05
+
+[escort.m line 170]
+  162: 		break;
+  163: 	}
+  164: 	Q5JV(this);
+  165: 	return(0x01);
+  166: }
+  167: 
+  168: trigger 0x64 enterrange(0x01) {
+  169: 	if (hasObjVar(this, "isWaitingForEscort")) {
+→ 170: 		bark(this, "I am waiting for my escort to " + Q4RI(Q4O8) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
+  171: 	}
+  172: 	return(0x01)}
+  173: 
+  174: trigger speech("*") {
+  175: 	if (hasObjVar(this, "myEscort")) {
+  176: 		obj Q4O5 = getObjVar(this, "myEscort");
+  177: 		if (speaker == Q4O5) {
+  178: 			followNpc(this, speaker, 0x00);
+
+
+=== SCRIPT: quest.m ===
+Inherits: quest_general_funcs → human_funcs → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  quest.Q66F  [function]
+  quest.Q66F:Q4A9  [local/param]
+  quest.Q66F:Q60R  [local/param]
+
+--- FULL SOURCE: quest.m ---
+inherits quest_general_funcs;
+
+forward int Q5I7();
+
+forward obj Q4SI();
+
+forward void Q45C(obj );
+
+forward void Q5VO(obj );
+
+forward void Q5VQ(obj );
+
+forward void Q5VM(obj );
+
+forward void Q4ET(obj , int );
+
+forward int Q4SJ(obj );
+
+forward void Q66F();
+
+trigger objectloaded {
+	deleteObject(this);
+	return(0x01);
+}
+
+trigger callback(0x45) {
+	deleteObject(this);
+	return(0x01);
+}
+
+trigger creation {
+	shortcallback(this, 0x01, 0x45);
+	return(0x01);
+
+member list Q5DN;
+
+member int Q5EN = 0x00;
+	Q66F();
+	if (0x00) {
+		debugMessage("Initializing quest egg.");
+		bark(this, "Initializing quest egg.");
+	}
+	if (numInList(Q5DN) < 0x01) {
+		debugMessage("Failed to find NPCs near quest egg, aborting.");
+		bark(this, "Failed to find NPCs near quest egg, aborting.");
+		callBack(this, 0x01, 0x4F);
+		return(0x00);
+	}
+	callBack(this, 0x2710, 0x46);
+	return(0x01);
+}
+
+trigger callback(0x4F) {
+	deleteObject(this);
+	return(0x00);
+}
+
+function void Q66F() {
+	list Q4A9;
+	obj Q60R;
+	clearList(Q5DN);
+	getNPCsInRange(Q4A9, getLocation(this), 0x32);
+	for (int i = 0x00; i < numInList(Q4A9); i++) {
+		Q60R = Q4A9[i];
+		if (!hasObjVar(Q60R, "isActor")) {
+			if (isHuman(Q60R)) {
+				if (!isGuard(Q60R)) {
+					if (!hasScript(Q60R, "pet")) {
+						appendToList(Q5DN, Q60R);
+					}
+				}
+			}
+		}
+	}
+	return();
+}
+
+trigger speech("*") {
+	if (0x00) {
+		Q66F();
+		debugMessage("Adding a new quest: order.");
+		bark(this, "Adding a new quest: order.");
+		obj Q5KS = Q4SI();
+		if (Q5KS == NULL()) {
+			debugMessage("Failed to find a protagonist.");
+			bark(this, "Failed to find a protagonist.");
+			return(0x01);
+		}
+		Q45C(Q5KS);
+	}
+	return(0x01);
+}
+
+trigger callback(0x46) {
+	Q5EN++;
+	if (Q5EN > 0x05) {
+		callBack(this, 0x2710, 0x4F);
+		return(0x00);
+	}
+	if (0x00) {
+		debugMessage("Adding a new quest: interval.");
+	}
+	Q66F();
+	obj Q5KS = Q4SI();
+	Q45C(Q5KS);
+	callBack(this, 0x2710, 0x46);
+	return(0x01);
+}
+
+function void Q45C(obj Q5KS) {
+	setObjVar(Q5KS, "isActor", 0x01);
+	if (0x00) {
+		debugMessage("Selecting a quest type.");
+	}
+	switch(Q5I7()) {
+	case 0x00
+		if (0x00) {
+			debugMessage("Selected fetch quest.");
+		}
+		Q5VO(Q5KS);
+		break;
+	case 0x02
+		if (0x00) {
+			debugMessage("Selected murder quest.");
+		}
+		Q5VQ(Q5KS);
+		break;
+	case 0x01
+		if (0x00) {
+			debugMessage("Selected deliver quest.");
+		}
+		Q5VM(Q5KS);
+		break;
+	case 0x03
+		if (0x00) {
+			debugMessage("Selected mystery quest.");
+		}
+	case 0x04
+		if (0x00) {
+			debugMessage("Selected tourney quest.");
+		}
+	default
+		return();
+		break;
+	}
+	return();
+}
+
+function int Q5I7() {
+	return(random(0x00, 0x01));
+}
+
+function obj Q4SI() {
+	obj Q60T;
+	if (numInList(Q5DN) > 0x00) {
+		Q60T = Q5DN[random(0x00, numInList(Q5DN) - 0x01)];
+	}
+	if (hasObjVar(Q60T, "isActor")) {
+		if (0x00) {
+			debugMessage("Selected a protagonist who is already an actor.");
+			bark(Q60T, "I am already an actor!");
+		}
+		Q60T = NULL();
+	}
+	if (getBackpack(Q60T) == NULL()) {
+		if (0x00) {
+			debugMessage("Selected actor without a backpack.");
+		}
+		Q60T = NULL();
+	}
+	if (0x00) {
+		debugMessage("Quest protagonist selected.");
+		bark(Q60T, "I am now a quest actor!");
+	}
+	return(Q60T);
+}
+
+function void Q5VO(obj Q5KS) {
+	obj Q4WD;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x03);
+	Q511 = Q4SJ(Q5KS);
+	switch(Q5D9) {
+	default
+	case 0x00
+	case 0x01
+		break;
+	case 0x02
+	case 0x03
+		if (0x00) {
+			debugMessage("Specific item fetch attempted.");
+		}
+		Q4WD = Q4SI();
+		if (Q4WD == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			Q5VO(Q5KS);
+			return();
+		}
+		Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q4WD));
+		if (Q4P1 == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			Q5VO(Q5KS);
+		}
+		setObjVar(Q4WD, "questReward", Q4P1);
+		setObjVar(Q5KS, "questItemHolder", Q4WD);
+		if (0x00) {
+			debugMessage("Adding next leg of quest.");
+		}
+		Q45C(Q4WD);
+		break;
+	}
+	list Q5LW = "'Tis an odd hobby, but I collect ", "I cannot tell thee why, but I need ", "I have need of ", "I need to get ", "I could really use ", "I have great need of ", "I could use ", "'Tis my fondest hope to own ", "I wish to own ", "I would like ", "I badly need to get ", "I dearly wish to get ", "I dearly wish to obtain ", "I wish to obtain ", "I collect ", "I would like to have ", "I collect", "'Tis my life's work to obtain ", "I have always wished ", "I have always wanted ", "I have always desired ", "I have always dreamed of getting ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q4ET(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questFetchReason", Q59W);
+	if (0x00) {
+		debugMessage("Item type fetch quest activated.");
+	}
+	setObjVar(Q5KS, "questFetchObjType", Q511);
+	if (Q4P1 != NULL()) {
+		if (0x00) {
+			debugMessage("Specific item fetch quest activated.");
+		}
+		setObjVar(Q5KS, "questFetchObject", Q4P1);
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_fetch_asker");
+	return();
+}
+
+function void Q5VQ(obj Q5KS) {
+	obj victim = Q4SI();
+	if (victim == NULL()) {
+		if (0x00) {
+			debugMessage("Murder quest aborted for ack of a victim.");
+		}
+		Q45C(Q5KS);
+		return();
+	}
+	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q59W = Q59W + getName(victim) + Q59D();
+	int Q5D9 = random(0x02, 0x03);
+	Q4ET(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questMurderReason", Q59W);
+	if (0x00) {
+		debugMessage("Murder quest activated.");
+	}
+	setObjVar(Q5KS, "questMurderVictim", victim);
+	setObjVar(victim, "questMyMurderer", Q5KS);
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_murder_asker");
+	if (victim == NULL()) {
+		return();
+	}
+	attachScript(victim, "quest_murder_victim");
+	return();
+}
+
+function void Q5VM(obj Q5KS) {
+	obj destination;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x01);
+	Q511 = Q4SJ(Q5KS);
+	if (0x00) {
+		debugMessage("Specific item fetch attempted.");
+	}
+	destination = Q4SI();
+	if (destination == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		Q45C(Q5KS);
+		return();
+	}
+	Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q5KS));
+	if (Q4P1 == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		Q5VM(Q5KS);
+	}
+	setObjVar(Q5KS, "questItemDestination", destination);
+	if (0x00) {
+		debugMessage("Adding next leg of quest.");
+	}
+	list Q5LW = "A friend of mine needeth ", "I promised to take something to a friend... ", "I am supposed to deliver ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q4ET(destination, Q5D9);
+	setObjVar(Q5KS, "questDeliverReason", Q59W);
+	setObjVar(destination, "questDeliverObjectRec", Q4P1);
+	setObjVar(Q5KS, "questDeliverObject", Q4P1);
+	if (0x00) {
+		debugMessage("Item type deliver quest activated.");
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_deliver_asker");
+	if (destination == NULL()) {
+		return();
+	}
+	attachScript(destination, "quest_deliver_dest");
+	return();
+}
+
+function void Q4ET(obj Q5KS, int Q5D9) {
+	if (hasObjVar(Q5KS, "questReward")) {
+		return();
+	}
+	obj reward = NULL();
+	int success = 0x00;
+	switch(Q5D9) {
+	default
+	case 0x00
+		break;
+	case 0x01
+		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		if (reward != NULL()) {
+			success = requestAddQuantity(reward, random(0x64, 0x01F4));
+		}
+		if (!success) {
+			deleteObject(reward);
+			Q4ET(Q5KS, 0x00);
+			return();
+		}
+		break;
+	case 0x02
+		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		if (reward != NULL()) {
+			success = requestAddQuantity(reward, random(0x0190, 0x0320));
+		}
+		if (!success) {
+			deleteObject(reward);
+			Q4ET(Q5KS, 0x01);
+			return();
+		}
+		break;
+	case 0x03
+		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		if (reward != NULL()) {
+			success = requestAddQuantity(reward, random(0x0320, 0x05DC));
+		}
+		if (!success) {
+			deleteObject(reward);
+			Q4ET(Q5KS, 0x02);
+			return();
+		}
+		break;
+	}
+	if (reward != NULL()) {
+		success = putObjContainer(reward, this);
+	}
+	setObjVar(Q5KS, "questReward", reward);
+	return();
+}
+
+function int Q4SJ(obj Q5KS) {
+	list Q4OA = 0x0F06, 0x0F07, 0x0F08, 0x0F09, 0x0F0A, 0x0F0B, 0x0F0C, 0x0F0D, 0x0EB1, 0x0EB2, 0x0EB3, 0x0EB4, 0x0E9C, 0x0E9D, 0x0E9E, 0x0F45, 0x0F47, 0x0F43, 0x0F49, 0x0F4B, 0x13FB, 0x13B0, 0x0F4D, 0x1403, 0x0F62, 0x1405, 0x143D, 0x13B4, 0x1407, 0x0F5C, 0x143B, 0x1439, 0x1441, 0x143F, 0x13FF, 0x0F5E, 0x0F61, 0x13B8, 0x13B9, 0x13B6, 0x13F8, 0x0E89, 0x0F51, 0x0F50, 0x1401, 0x13B2, 0x0F4F, 0x13FD, 0x13DB, 0x13E2, 0x13DA, 0x13E1, 0x13D4, 0x13DC, 0x13DD, 0x1415, 0x1416, 0x1417, 0x1410, 0x1411, 0x141B, 0x1418, 0x1412, 0x1419, 0x13BF, 0x13C4, 0x13BE, 0x13C5, 0x13CB, 0x13D2, 0x13CC, 0x13D3, 0x13CE, 0x13EC, 0x13ED, 0x13F0, 0x13F1, 0x13EE, 0x13EF, 0x13EB, 0x13F2, 0x1409, 0x13BB, 0x13C0, 0x13BF, 0x1451, 0x1412, 0x1B72, 0x1B73, 0x1B74, 0x1B75, 0x1B76, 0x1B77, 0x1B78, 0x1B79, 0x1B7A, 0x1B7B, 0x0F84, 0x0F85, 0x0F86, 0x1086, 0x108B, 0x1087, 0x108A, 0x1085, 0x1088, 0x1089, 0x0F0F, 0x0F10, 0x0F11, 0x0F13, 0x0F15, 0x0F16, 0x0F18, 0x0F25, 0x0F26, 0x0FEF, 0x0FF0, 0x0FF1, 0x0FF2, 0x1F0B, 0x1545, 0x1547, 0x141B, 0x154B, 0x1549, 0x1F2D, 0x1F2E, 0x1F2F, 0x1F30, 0x1F31, 0x1F32, 0x1F33, 0x1F34, 0x1F35, 0x1F36, 0x1F37, 0x1F38, 0x1F39, 0x1F3A, 0x1F3B, 0x1F3C, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F4D, 0x1F4E, 0x1F4F, 0x1F50, 0x1F51, 0x1F52, 0x1F53, 0x1F54, 0x1F55, 0x1F56, 0x1F57, 0x1F58, 0x1F59, 0x1F5A, 0x1F5B, 0x1F5C, 0x1F5D, 0x1F5E, 0x1F5F, 0x1F60, 0x1F61, 0x1F62, 0x1F63, 0x1F64, 0x1F65, 0x1F66, 0x1F67, 0x1F68, 0x1F69, 0x1F6A, 0x1F6B, 0x1F6C;
+	int Q615 = Q4OA[random(0x00, numInList(Q4OA) - 0x01)];
+	if (getNameByType(Q615) == "") {
+		return(Q4SJ(Q5KS));
+	}
+	if (getNameByType(Q615) == "unused") {
+		return(Q4SJ(Q5KS));
+	}
+	return(Q615);
+}
+
+
+--- CALL SITES: Q66F (5 shown) ---
+[quest.m line 19]
+   11: forward void Q5VQ(obj );
+   12: 
+   13: forward void Q5VM(obj );
+   14: 
+   15: forward void Q4ET(obj , int );
+   16: 
+   17: forward int Q4SJ(obj );
+   18: 
+→  19: forward void Q66F();
+   20: 
+   21: trigger objectloaded {
+   22: 	deleteObject(this);
+   23: 	return(0x01);
+   24: }
+   25: 
+   26: trigger callback(0x45) {
+   27: 	deleteObject(this);
+
+[quest.m line 38]
+   30: 
+   31: trigger creation {
+   32: 	shortcallback(this, 0x01, 0x45);
+   33: 	return(0x01);
+   34: 
+   35: member list Q5DN;
+   36: 
+   37: member int Q5EN = 0x00;
+→  38: 	Q66F();
+   39: 	if (0x00) {
+   40: 		debugMessage("Initializing quest egg.");
+   41: 		bark(this, "Initializing quest egg.");
+   42: 	}
+   43: 	if (numInList(Q5DN) < 0x01) {
+   44: 		debugMessage("Failed to find NPCs near quest egg, aborting.");
+   45: 		bark(this, "Failed to find NPCs near quest egg, aborting.");
+   46: 		callBack(this, 0x01, 0x4F);
+
+[quest.m line 58]
+   50: 	return(0x01);
+   51: }
+   52: 
+   53: trigger callback(0x4F) {
+   54: 	deleteObject(this);
+   55: 	return(0x00);
+   56: }
+   57: 
+→  58: function void Q66F() {
+   59: 	list Q4A9;
+   60: 	obj Q60R;
+   61: 	clearList(Q5DN);
+   62: 	getNPCsInRange(Q4A9, getLocation(this), 0x32);
+   63: 	for (int i = 0x00; i < numInList(Q4A9); i++) {
+   64: 		Q60R = Q4A9[i];
+   65: 		if (!hasObjVar(Q60R, "isActor")) {
+   66: 			if (isHuman(Q60R)) {
+
+[quest.m line 80]
+   72: 			}
+   73: 		}
+   74: 	}
+   75: 	return();
+   76: }
+   77: 
+   78: trigger speech("*") {
+   79: 	if (0x00) {
+→  80: 		Q66F();
+   81: 		debugMessage("Adding a new quest: order.");
+   82: 		bark(this, "Adding a new quest: order.");
+   83: 		obj Q5KS = Q4SI();
+   84: 		if (Q5KS == NULL()) {
+   85: 			debugMessage("Failed to find a protagonist.");
+   86: 			bark(this, "Failed to find a protagonist.");
+   87: 			return(0x01);
+   88: 		}
+
+[quest.m line 103]
+   95: 	Q5EN++;
+   96: 	if (Q5EN > 0x05) {
+   97: 		callBack(this, 0x2710, 0x4F);
+   98: 		return(0x00);
+   99: 	}
+  100: 	if (0x00) {
+  101: 		debugMessage("Adding a new quest: interval.");
+  102: 	}
+→ 103: 	Q66F();
+  104: 	obj Q5KS = Q4SI();
+  105: 	Q45C(Q5KS);
+  106: 	callBack(this, 0x2710, 0x46);
+  107: 	return(0x01);
+  108: }
+  109: 
+  110: function void Q45C(obj Q5KS) {
+  111: 	setObjVar(Q5KS, "isActor", 0x01);
+

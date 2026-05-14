@@ -1,0 +1,1209 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+clearList(list)
+int getCompileFlag(int)
+targetObj(obj, obj)
+detachScript(obj, str)
+getContents(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+selectHue(obj, obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setHue(obj, int)
+sfx(loc, int, int)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+int isMobile(obj)
+int isContainer(obj)
+int isNPC(obj)
+int isGuard(obj)
+int isDead(obj)
+bark(obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+addNotoriety(obj, int)
+int getNotoriety(obj)
+changeFame(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+addFatigue(obj, int)
+obj getItemAtSlot(obj, int)
+int getSatiety(obj)
+int getRealStrength(obj)
+int getRealDexterity(obj)
+int getRealIntelligence(obj)
+int getStatMod(obj, int)
+int getSkillMod(obj, int)
+addSatiety(obj, int)
+int getSkillLevelNoStatNoMod(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+int getQuantity(obj)
+str getName(obj)
+int isValid(obj)
+int isAtHome(obj)
+int isInArea(str, loc, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+obj createGlobalObjectOn(obj, int)
+obj createNoResObjectIn(int, obj)
+obj requestCreateObjectAt(int, loc)
+int requestAddQuantity(obj, int)
+destroyOne(obj)
+obj findClosestBBoard(loc)
+int isEditing(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int getGMCallStatus()
+logEntry(int, int, obj, str, str, str, str)
+int getAccountNum(obj)
+int getCharacterNum(obj)
+int abs(int)
+
+=== SCRIPT: duperfind.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  duperfind.Q4ZY  [function]
+  duperfind.Q4ZY:Q68D  [local/param]
+  duperfind.Q4ZY:Q65M  [local/param]
+  duperfind.Q4ZE  [function]
+  duperfind.Q4ZE:Q68D  [local/param]
+  duperfind.Q4ZE:Q65M  [local/param]
+  duperfind.Q4CS  [function]
+  duperfind.Q4CS:Q68S  [local/param]
+  duperfind.Q4CS:Q5W7  [local/param]
+  duperfind.Q4CS:Q5TT  [local/param]
+  duperfind.Q4CS:Q4IR  [local/param]
+  duperfind.Q4CS:Q4XV  [local/param]
+  duperfind.Q4CS:Q5W6  [local/param]
+  duperfind.Q4CS:Q63R  [local/param]
+  duperfind.Q4CS:Q63W  [local/param]
+  duperfind.Q4CS:Q525  [local/param]
+  duperfind.Q4CS:Q4FC  [local/param]
+  duperfind.Q4CS:Q44X  [local/param]
+  duperfind.Q4CS:Q4G1  [local/param]
+  duperfind.Q4CS:Q44Y  [local/param]
+
+--- FULL SOURCE: duperfind.m ---
+inherits sk_table;
+
+member int Q5AC;
+
+member int Q5AM;
+
+member int Q5AE;
+
+forward int Q4CB(obj it, list Q514);
+
+function int Q4Z6(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if (Q65M == 0x0EED) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4ZY(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if ((Q65M >= 0x0F78) && (Q65M <= 0x0F91)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4ZE(obj Q68D) {
+	int Q65M = getObjType(Q68D);
+	if ((Q65M >= 0x1BE3) && (Q65M <= 0x1BFA)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+function int Q4CA(obj Q68D) {
+	if (Q4ZY(Q68D)) {
+		Q5AM = Q5AM + getQuantity(Q68D);
+		if (Q5AM > 0x00013880) {
+			return(0x01);
+		}
+	}
+	if (Q4Z6(Q68D)) {
+		Q5AC = Q5AC + getQuantity(Q68D);
+		if (Q5AC > 0x00061A80) {
+			return(0x01);
+		}
+	}
+	if (Q4ZE(Q68D)) {
+		Q5AE = Q5AE + getQuantity(Q68D);
+		if (Q5AE > 0x2710) {
+			return(0x01);
+		}
+	}
+	if (isContainer(Q68D)) {
+		list Q4E4;
+		getContents(Q4E4, Q68D);
+		if (Q4CB(Q68D, Q4E4)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4CB(obj it, list Q514) {
+	obj Q68D;
+	int num = numInList(Q514);
+	for (int i = 0x00; i < num; i++) {
+		Q68D = Q514[i];
+		if (Q4CA(Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4BM(obj it) {
+	if (isMobile(it)) {
+		list Q4O4;
+		getEquipment(Q4O4, it);
+		obj bank = getItemAtSlot(it, 0x1D);
+		if (bank != NULL()) {
+			appendToList(Q4O4, bank);
+		}
+		if (Q4CB(it, Q4O4)) {
+			return(0x01);
+		}
+	}
+	if (isContainer(it)) {
+		list Q4E4;
+		getContents(Q4E4, it);
+		if (Q4CB(it, Q4E4)) {
+			return(0x01);
+		}
+	}
+	if (!isMobile(it)) {
+		if (Q4CA(it)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4CS(obj Q68S) {
+	int s = getRealStrength(Q68S);
+	int d = getRealDexterity(Q68S);
+	int i = getRealIntelligence(Q68S);
+	int Q5W7 = abs(s) + abs(d) + abs(i);
+	int Q5TT = abs(getStatMod(Q68S, 0x00));
+	int Q4IR = abs(getStatMod(Q68S, 0x01));
+	int Q4XV = abs(getStatMod(Q68S, 0x02));
+	int Q5W6 = Q5TT + Q4IR + Q4XV;
+	if ((s < 0x00) || (d < 0x00) || (i < 0x00) || (s > 0x69) || (d > 0x69) || (i > 0x69) || (Q5W7 > 0xEB)) {
+		return(0x01);
+	}
+	if ((Q5TT > 0x0F) || (Q4IR > 0x0F) || (Q4XV > 0x0F) || (Q5W6 > 0x28)) {
+		return(0x01);
+	}
+	int Q63R = 0x00;
+	int Q63W = 0x00;
+	for (int Q525 = 0x00; Q525 < 0x2E; Q525++) {
+		int Q4FC = getSkillLevelNoStatNoMod(Q68S, Q525);
+		int Q44X = abs(Q4FC);
+		int Q4G1 = getSkillMod(Q68S, Q525);
+		int Q44Y = abs(Q4G1);
+		if ((Q4FC < 0x00) || (Q4FC > 0x041A) || (Q44Y > 0x012C)) {
+			return(0x01);
+		}
+		Q63R = Q63R + Q44X;
+		Q63W = Q63W + Q44Y;
+	}
+	if ((Q63R > 0x1BBC) || (Q63W > 0x01F4)) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger creation {
+	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
+		string Q56O;
+		int Q4QI;
+		if (Q4BM(this)) {
+			Q4QI = 0x01;
+			Q56O = "autocheck: possible duper";
+		}
+		if (Q4QI) {
+			if (getGMCallStatus()) {
+				addHelpRequestToQueue(this, 0x01, 0x00, Q56O);
+			} else {
+				int Q450 = getAccountNum(this);
+				int Q4B9 = getCharacterNum(this);
+				string name = getName(this);
+				logEntry(Q450, Q4B9, this, name, "cheating", "cheater", Q56O);
+			}
+		}
+	}
+	detachScript(this, "duperfind");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4ZY (2 shown) ---
+[duperfind.m line 19]
+   11: function int Q4Z6(obj Q68D) {
+   12: 	int Q65M = getObjType(Q68D);
+   13: 	if (Q65M == 0x0EED) {
+   14: 		return(0x01);
+   15: 	}
+   16: 	return(0x00);
+   17: }
+   18: 
+→  19: function int Q4ZY(obj Q68D) {
+   20: 	int Q65M = getObjType(Q68D);
+   21: 	if ((Q65M >= 0x0F78) && (Q65M <= 0x0F91)) {
+   22: 		return(0x01);
+   23: 	}
+   24: 	return(0x00);
+   25: }
+   26: 
+   27: function int Q4ZE(obj Q68D) {
+
+[duperfind.m line 36]
+   28: 	int Q65M = getObjType(Q68D);
+   29: 	if ((Q65M >= 0x1BE3) && (Q65M <= 0x1BFA)) {
+   30: 		return(0x01);
+   31: 	}
+   32: 	return(0x00);
+   33: }
+   34: 
+   35: function int Q4CA(obj Q68D) {
+→  36: 	if (Q4ZY(Q68D)) {
+   37: 		Q5AM = Q5AM + getQuantity(Q68D);
+   38: 		if (Q5AM > 0x00013880) {
+   39: 			return(0x01);
+   40: 		}
+   41: 	}
+   42: 	if (Q4Z6(Q68D)) {
+   43: 		Q5AC = Q5AC + getQuantity(Q68D);
+   44: 		if (Q5AC > 0x00061A80) {
+
+
+--- CALL SITES: Q4ZE (2 shown) ---
+[duperfind.m line 27]
+   19: function int Q4ZY(obj Q68D) {
+   20: 	int Q65M = getObjType(Q68D);
+   21: 	if ((Q65M >= 0x0F78) && (Q65M <= 0x0F91)) {
+   22: 		return(0x01);
+   23: 	}
+   24: 	return(0x00);
+   25: }
+   26: 
+→  27: function int Q4ZE(obj Q68D) {
+   28: 	int Q65M = getObjType(Q68D);
+   29: 	if ((Q65M >= 0x1BE3) && (Q65M <= 0x1BFA)) {
+   30: 		return(0x01);
+   31: 	}
+   32: 	return(0x00);
+   33: }
+   34: 
+   35: function int Q4CA(obj Q68D) {
+
+[duperfind.m line 48]
+   40: 		}
+   41: 	}
+   42: 	if (Q4Z6(Q68D)) {
+   43: 		Q5AC = Q5AC + getQuantity(Q68D);
+   44: 		if (Q5AC > 0x00061A80) {
+   45: 			return(0x01);
+   46: 		}
+   47: 	}
+→  48: 	if (Q4ZE(Q68D)) {
+   49: 		Q5AE = Q5AE + getQuantity(Q68D);
+   50: 		if (Q5AE > 0x2710) {
+   51: 			return(0x01);
+   52: 		}
+   53: 	}
+   54: 	if (isContainer(Q68D)) {
+   55: 		list Q4E4;
+   56: 		getContents(Q4E4, Q68D);
+
+
+--- CALL SITES: Q4CS (1 shown) ---
+[duperfind.m line 103]
+   95: 	if (!isMobile(it)) {
+   96: 		if (Q4CA(it)) {
+   97: 			return(0x01);
+   98: 		}
+   99: 	}
+  100: 	return(0x00);
+  101: }
+  102: 
+→ 103: function int Q4CS(obj Q68S) {
+  104: 	int s = getRealStrength(Q68S);
+  105: 	int d = getRealDexterity(Q68S);
+  106: 	int i = getRealIntelligence(Q68S);
+  107: 	int Q5W7 = abs(s) + abs(d) + abs(i);
+  108: 	int Q5TT = abs(getStatMod(Q68S, 0x00));
+  109: 	int Q4IR = abs(getStatMod(Q68S, 0x01));
+  110: 	int Q4XV = abs(getStatMod(Q68S, 0x02));
+  111: 	int Q5W6 = Q5TT + Q4IR + Q4XV;
+
+
+=== SCRIPT: dye.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  dye.Q49X  [function]
+  dye.Q49X:Q66P  [local/param]
+
+--- FULL SOURCE: dye.m ---
+inherits globals;
+
+member obj Q66O;
+
+function int Q49X(obj it) {
+	int Q66P = getObjType(it);
+	if (Q66P == 0x0FAB) {
+		return(0x01);
+	}
+	return(0x00);
+}
+
+trigger creation {
+	setObjVar(this, "usesLeft", 0x19);
+	return(0x01);
+}
+
+trigger use {
+	Q66O = NULL();
+	systemMessage(user, "Select the dye tub to use the dyes on.");
+	targetObj(user, this);
+	return(0x00);
+}
+
+trigger targetobj {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if (Q49X(usedon)) {
+		Q66O = usedon;
+		selectHue(user, this, 0x00, 0x0FAB);
+	} else {
+		Q66O = NULL();
+		systemMessage(user, "Use that on a dye tub.");
+	}
+	return(0x00);
+}
+
+trigger hueselected(0x00) {
+	if (!Q49X(Q66O)) {
+		Q66O = NULL();
+		return(0x00);
+	}
+	if (objhue < 0x02) {
+		objhue = 0x02;
+	}
+	if (objhue > 0x03E9) {
+		objhue = 0x03E9;
+	}
+	setHue(Q66O, objhue);
+	Q66O = NULL();
+	int usesLeft = getObjVar(this, "usesLeft");
+	if (usesLeft == 0x01) {
+		systemMessage(user, "You used up the dye.");
+		deleteObject(this);
+	} else {
+		setObjVar(this, "usesLeft", usesLeft - 0x01);
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q49X (3 shown) ---
+[dye.m line 5]
+    1: inherits globals;
+    2: 
+    3: member obj Q66O;
+    4: 
+→   5: function int Q49X(obj it) {
+    6: 	int Q66P = getObjType(it);
+    7: 	if (Q66P == 0x0FAB) {
+    8: 		return(0x01);
+    9: 	}
+   10: 	return(0x00);
+   11: }
+   12: 
+   13: trigger creation {
+
+[dye.m line 29]
+   21: 	targetObj(user, this);
+   22: 	return(0x00);
+   23: }
+   24: 
+   25: trigger targetobj {
+   26: 	if (usedon == NULL()) {
+   27: 		return(0x00);
+   28: 	}
+→  29: 	if (Q49X(usedon)) {
+   30: 		Q66O = usedon;
+   31: 		selectHue(user, this, 0x00, 0x0FAB);
+   32: 	} else {
+   33: 		Q66O = NULL();
+   34: 		systemMessage(user, "Use that on a dye tub.");
+   35: 	}
+   36: 	return(0x00);
+   37: }
+
+[dye.m line 40]
+   32: 	} else {
+   33: 		Q66O = NULL();
+   34: 		systemMessage(user, "Use that on a dye tub.");
+   35: 	}
+   36: 	return(0x00);
+   37: }
+   38: 
+   39: trigger hueselected(0x00) {
+→  40: 	if (!Q49X(Q66O)) {
+   41: 		Q66O = NULL();
+   42: 		return(0x00);
+   43: 	}
+   44: 	if (objhue < 0x02) {
+   45: 		objhue = 0x02;
+   46: 	}
+   47: 	if (objhue > 0x03E9) {
+   48: 		objhue = 0x03E9;
+
+
+=== SCRIPT: earthqukbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  earthqukbase.Q4JU  [function]
+  earthqukbase.Q4JU:Q486  [local/param]
+
+--- FULL SOURCE: earthqukbase.m ---
+inherits spelskil;
+
+member int count;
+
+member list Q488;
+
+function void Q4JU(obj Q486) {
+	return();
+}
+
+function int Q50E(obj caster, obj victim) {
+	if (!Q50H(caster, victim)) {
+		return(0x00);
+	}
+	if (isGuard(victim)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4JK(obj user) {
+	int Q5NC = 0x00;
+	loc Q4VS = getLocation(user);
+	count = 0x00;
+	sfx(Q4VS, 0x020D, 0x00);
+	clearList(Q488);
+	list Q5KB;
+	getMobsInRange(Q5KB, Q4VS, 0x0A);
+	for (int Q61N = 0x00; Q61N < numInList(Q5KB); Q61N++) {
+		obj victim = Q5KB[Q61N];
+		if (Q50G(victim)) {
+			if (Q50E(user, victim)) {
+				appendToList(Q488, victim);
+			}
+		}
+	}
+	obj Q68A;
+	int Q45Y;
+	int Q527;
+	for (Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+		Q5NC = 0x01;
+		Q68A = Q488[Q61N];
+		Q45Y = getCurHP(Q68A) - (getMaxHP(Q68A) / 0x02);
+		if (isNPC(Q68A)) {
+			Q45Y = Q45Y / 0x04;
+		}
+		disableBehaviors(Q68A);
+		Q4JU(Q68A);
+		Q5UK(user, Q68A, 0x01, 0x00);
+		if (Q45Y > 0x00) {
+			Q527 = Q428(this, Q45Y, user, Q68A, 0x08, 0x00);
+			Q5NC = 0x01;
+		}
+	}
+	shortcallback(this, 0x02, 0x36);
+	Q5UQ(this);
+	return(0x01);
+}
+
+trigger callback(0x36) {
+	obj Q692;
+	if (count < 0x03) {
+		for (int Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+			Q692 = Q488[Q61N];
+			if (isValid(Q692)) {
+				Q4JU(Q692);
+			}
+		}
+		shortcallback(this, 0x02, 0x36);
+		count++;
+		return(0x00);
+	} else {
+		for (Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+			Q692 = Q488[Q61N];
+			if (isValid(Q692)) {
+				enableBehaviors(Q692);
+			}
+		}
+	}
+	Q5UQ(this);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4JU (3 shown) ---
+[earthqukbase.m line 7]
+    1: inherits spelskil;
+    2: 
+    3: member int count;
+    4: 
+    5: member list Q488;
+    6: 
+→   7: function void Q4JU(obj Q486) {
+    8: 	return();
+    9: }
+   10: 
+   11: function int Q50E(obj caster, obj victim) {
+   12: 	if (!Q50H(caster, victim)) {
+   13: 		return(0x00);
+   14: 	}
+   15: 	if (isGuard(victim)) {
+
+[earthqukbase.m line 48]
+   40: 	for (Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+   41: 		Q5NC = 0x01;
+   42: 		Q68A = Q488[Q61N];
+   43: 		Q45Y = getCurHP(Q68A) - (getMaxHP(Q68A) / 0x02);
+   44: 		if (isNPC(Q68A)) {
+   45: 			Q45Y = Q45Y / 0x04;
+   46: 		}
+   47: 		disableBehaviors(Q68A);
+→  48: 		Q4JU(Q68A);
+   49: 		Q5UK(user, Q68A, 0x01, 0x00);
+   50: 		if (Q45Y > 0x00) {
+   51: 			Q527 = Q428(this, Q45Y, user, Q68A, 0x08, 0x00);
+   52: 			Q5NC = 0x01;
+   53: 		}
+   54: 	}
+   55: 	shortcallback(this, 0x02, 0x36);
+   56: 	Q5UQ(this);
+
+[earthqukbase.m line 66]
+   58: }
+   59: 
+   60: trigger callback(0x36) {
+   61: 	obj Q692;
+   62: 	if (count < 0x03) {
+   63: 		for (int Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+   64: 			Q692 = Q488[Q61N];
+   65: 			if (isValid(Q692)) {
+→  66: 				Q4JU(Q692);
+   67: 			}
+   68: 		}
+   69: 		shortcallback(this, 0x02, 0x36);
+   70: 		count++;
+   71: 		return(0x00);
+   72: 	} else {
+   73: 		for (Q61N = 0x00; Q61N < numInList(Q488); Q61N++) {
+   74: 			Q692 = Q488[Q61N];
+
+
+=== SCRIPT: eat.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  eat.Q4NG  [function]
+  eat.Q4NG:Q4QY  [local/param]
+  eat.Q4NG:Q61U  [local/param]
+  eat.Q4NG:Q5OD  [local/param]
+  eat.Q4NG:Q5LD  [local/param]
+  eat.Q4NG:Q5CN  [local/param]
+
+--- FULL SOURCE: eat.m ---
+inherits itemmanip;
+
+function void Q4NG(obj user, int Q4QY) {
+	if (isAtHome(this)) {
+		systemMessage(user, "You can't eat that, it belongs to someone else.");
+		return();
+	}
+	loc Q61U = getLocation(this);
+	int Q5OD = getObjVar(this, "satiety");
+	int satiety = getSatiety(user);
+	if (satiety > 0x18) {
+		systemMessage(user, "You are simply too full to eat any more!");
+		return();
+	}
+	addSatiety(user, Q5OD);
+	addFatigue(user, Q5OD);
+	if (satiety < 0x05) {
+		systemMessage(user, "You eat the food, but are still extremely hungry.");
+	}
+	if ((satiety >= 0x05) && (satiety < 0x0A)) {
+		systemMessage(user, "You eat the food, and begin to feel more satiated.");
+	}
+	if ((satiety >= 0x0A) && (satiety < 0x14)) {
+		systemMessage(user, "After eating the food, you feel much less hungry.");
+	}
+	if ((satiety >= 0x14) && (satiety < 0x18)) {
+		systemMessage(user, "You feel quite full after consuming the food.");
+	}
+	if (satiety >= 0x18) {
+		systemMessage(user, "You manage to eat the food, but you are stuffed!");
+	}
+	int Q5LD = random(0x01, 0x03);
+	if (Q5LD == 0x01) {
+		sfx(Q61U, 0x3A, 0x00);
+	}
+	if (Q5LD == 0x02) {
+		sfx(Q61U, 0x3B, 0x00);
+	}
+	if (Q5LD == 0x03) {
+		sfx(Q61U, 0x3C, 0x00);
+	}
+	if (Q4QY != 0x00) {
+		obj Q5CN = createGlobalObjectOn(this, Q4QY);
+		destroyOne(this);
+	} else {
+		destroyOne(this);
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4NG (5 shown) ---
+[2416.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "I_am_food", 0x01);
+    5: 	setObjVar(this, "satiety", 0x09);
+    6: 	return(0x00);
+    7: }
+    8: 
+    9: trigger use {
+→  10: 	Q4NG(user, 0x00);
+   11: 	return(0x00);
+   12: }
+   13: 
+
+[2417.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "I_am_food", 0x01);
+    5: 	setObjVar(this, "satiety", 0x09);
+    6: 	return(0x01);
+    7: }
+    8: 
+    9: trigger use {
+→  10: 	Q4NG(user, 0x00);
+   11: 	return(0x01);
+   12: }
+   13: 
+
+[2418.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "I_am_food", 0x01);
+    5: 	setObjVar(this, "satiety", 0x09);
+    6: 	return(0x01);
+    7: }
+    8: 
+    9: trigger use {
+→  10: 	Q4NG(user, 0x00);
+   11: 	return(0x01);
+   12: }
+   13: 
+
+[2419.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "I_am_food", 0x01);
+    5: 	setObjVar(this, "satiety", 0x09);
+    6: 	return(0x01);
+    7: }
+    8: 
+    9: trigger use {
+→  10: 	Q4NG(user, 0x00);
+   11: 	return(0x01);
+   12: }
+   13: 
+
+[2422.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "I_am_food", 0x01);
+    5: 	setObjVar(this, "satiety", 0x03);
+    6: 	return(0x01);
+    7: }
+    8: 
+    9: trigger use {
+→  10: 	Q4NG(user, 0x00);
+   11: 	return(0x01);
+   12: }
+   13: 
+
+
+=== SCRIPT: escort.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  escort.Q4SF  [function]
+  escort.Q4SF:Q65M  [local/param]
+  escort.Q4RI  [function]
+  escort.Q4RI:Q5NW  [local/param]
+
+--- FULL SOURCE: escort.m ---
+inherits globals;
+
+member int Q65M;
+
+member string Q4O8;
+
+member list Q48N;
+
+member string Q4O7;
+
+member int Q4DE;
+
+forward string Q4RI(string );
+
+function void Q4SF(int Q65M) {
+	switch(Q65M) {
+	default
+	case 0x00
+		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
+		break;
+	case 0x01
+		Q48N = "  'Tis a terrible thing", "to be a parent with an", "ungrateful child! Yet such", "is my situation.", "  Because of the poor", "behavior and lack of", "character of this offspring", "of mine, I am obliged to", "foster them away from", "home.", "  So now I am in need of", "an able escort of good", "character who might serve", "as role model, and who can", "ensure that my child", "reaches their destination", "safely.", "  I shall let my child", "post their whereabouts so", "that thou mayst meet with", "them and arrange terms.           ---";
+		break;
+	case 0x02
+		Q48N = "  I am so happy! I am to", "be married, and my life", "will finally be complete!", "  Alas, I am no warrior,", "and the wedding is not to", "take place here. I am in", "need of an escort, for the", "roads are treacherous and", "my future spouse would be", "sad indeed to hear that", "an ettin ate me before the", "wedding.";
+		break;
+	case 0x03
+		Q48N = "  Wizard seeks escort to a", "conference.";
+		break;
+	case 0x04
+		Q48N = "  Reputable merchant seeks", "able warriors to serve as", "mercantile escort. Pay is", "scale; we prefer to hire", "experienced mercenaries.";
+		break;
+	case 0x05
+		Q48N = "  I am one of Lord British's", "couriers, and I seek an able", "warrior to escort me safely,", "as the message I carry is of", "utmost importance to the", "realm!";
+		break;
+	case 0x06
+		Q48N = "  'Tis a bit of a problem to", "admit it, but our normally", "trustworthy household guard", "seem to have broken his leg!", "  If thou art able with a", "weapon, we are pleased to take", "applications for his", "replacement, to serve as", "guard and escort on our", "forthcoming journey.";
+		break;
+	case 0x07
+		Q48N = "  I've always wished for", "adventure! Now I can have it", "at last!", "  My weaponsmaster in school", "always said I was a dab hand", "with a blade, and I am afire", "with the love of adventure!", "  Plus I have money.", "  So if you are willing to", "hire on as my bodyguard and", "join me as we seek the deepest", "depths of the Abyss, and", "as we conquer dragons with", "the rapid flick of our sharp", "swords, disregarding all", "danger and ignorant of fear,", "seek me out!", "  Cowards need not apply!";
+		break;
+	}
+	return();
+}
+
+function void Q5JV(obj this) {
+	list Q5ZN;
+	obj Q48I = findClosestBBoard(getLocation(this));
+	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+	loc Q5M7;
+	string Q496;
+	string Q636;
+	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
+	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
+	list postText = Q636;
+	Q4SF(Q65M);
+	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", Q4RI(Q4O8) + ".", "    " + getName(this);
+	string blah;
+	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
+		blah = Q48N[Q53X];
+		appendToList(postText, blah);
+	}
+	for (Q53X = 0x00; Q53X < numInList(Q5Y7); Q53X++) {
+		blah = Q5Y7[Q53X];
+		appendToList(postText, blah);
+	}
+	setObjVar(Q58D, "postText", postText);
+	setObjVar(this, "myBoardPost", Q58D);
+	return();
+}
+
+function string Q4RI(string Q5NW) {
+	if (Q5NW == "city_yew") {
+		return("the city of Yew");
+	}
+	if (Q5NW == "city_minoc") {
+		return("the city of Minoc");
+	}
+	if (Q5NW == "city_vesper") {
+		return("the city of Vesper");
+	}
+	if (Q5NW == "city_cove") {
+		return("the village of Cove");
+	}
+	if (Q5NW == "city_britain") {
+		return("the city of Britain");
+	}
+	if (Q5NW == "city_moonglow") {
+		return("the city of Moonglow");
+	}
+	if (Q5NW == "city_magincia") {
+		return("the city of Magincia");
+	}
+	if (Q5NW == "city_ocllo") {
+		return("the island of Ocllo");
+	}
+	if (Q5NW == "city_skara") {
+		return("Skara Brae");
+	}
+	if (Q5NW == "city_trinsic") {
+		return("Trinsic");
+	}
+	if (Q5NW == "city_nujelm") {
+		return("Nujel'm");
+	}
+	if (Q5NW == "city_serphold") {
+		return("Serpent's Hold");
+	}
+	if (Q5NW == "city_jhelom") {
+		return("the city of Jhelom");
+	}
+	if (Q5NW == "city_bucden") {
+		return("Buccaneer's Den");
+	}
+	if (Q5NW == "dungn") {
+		return("a dungeon");
+	}
+	return("somewhere");
+}
+
+function string Q5I5(obj this) {
+	list Q5JT = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
+	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	if (isInArea(dest, getLocation(this), 0x00)) {
+		dest = Q5I5(this);
+	}
+	return(dest);
+}
+
+function string Q5I6(obj this) {
+	list Q5JT = "dungn";
+	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	if (isInArea(dest, getLocation(this), 0x00)) {
+		dest = Q5I5(this);
+	}
+	return(dest);
+}
+
+trigger creation {
+	disableBehaviors(this);
+	setObjVar(this, "isWaitingForEscort", 0x01);
+	if (hasObjVar(this, "questEscortType")) {
+		Q65M = getObjVar(this, "questEscortType");
+	} else {
+		Q65M = random(0x00, 0x07);
+		setObjVar(this, "questEscortType", Q65M);
+	}
+	Q4O7 = Q4RI(Q4O8);
+	switch(Q65M) {
+	default
+	case 0x00
+	case 0x01
+	case 0x02
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x06
+		Q4O8 = Q5I5(this);
+		break;
+	case 0x07
+		Q4O8 = Q5I6(this);
+		break;
+	}
+	Q5JV(this);
+	return(0x01);
+}
+
+trigger 0x64 enterrange(0x01) {
+	if (hasObjVar(this, "isWaitingForEscort")) {
+		bark(this, "I am waiting for my escort to " + Q4RI(Q4O8) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
+	}
+	return(0x01)}
+
+trigger speech("*") {
+	if (hasObjVar(this, "myEscort")) {
+		obj Q4O5 = getObjVar(this, "myEscort");
+		if (speaker == Q4O5) {
+			followNpc(this, speaker, 0x00);
+			string Q58D = "Lead on! Payment will be made when we arrive in " + Q4RI(Q4O8) + ".";
+			bark(this, Q58D);
+		}
+	}
+	return(0x01);
+}
+
+trigger speech("I will take thee") {
+	if (getDistanceInTiles(getLocation(speaker), getLocation(this)) > 0x03) {
+		return(0x01);
+	}
+	if (!hasObjVar(this, "isWaitingForEscort")) {
+		if (hasObjVar(this, "myEscort")) {
+			bark(this, "I am already being led!");
+		} else {
+			bark(this, "I am sorry, but I do not wish to go anywhere.");
+			callback(this, 0x64, 0x7A);
+		}
+		return(0x01);
+	}
+	if (isDead(speaker)) {
+		return(0x01);
+	}
+	if (hasObjVar(this, "myBoardPost")) {
+		obj Q58F = getObjVar(this, "myBoardPost");
+		deleteObject(Q58F);
+	}
+	string Q58D = "Lead on! Payment will be made when we arrive in " + Q4RI(Q4O8) + ".";
+	bark(this, Q58D);
+	removeObjVar(this, "isWaitingForEscort");
+	followNpc(this, speaker, 0x00);
+	setObjVar(this, "myEscort", speaker);
+	callback(this, 0x05, 0x01);
+	return(0x00);
+}
+
+trigger callback(0x01) {
+	if (!hasObjVar(this, "myEscort")) {
+		enableBehaviors(this);
+		callback(this, 0x64, 0x7A);
+		return(0x01);
+	}
+	obj escort = getObjVar(this, "myEscort");
+	if (!isInArea(Q4O8, getLocation(this), 0x00)) {
+		Q4DE = Q4DE + 0x01;
+		if (Q4DE > 0x06) {
+			Q4DE = 0x00;
+			if (getDistanceInTiles(getLocation(this), getLocation(escort)) > 0x1E) {
+				bark(this, "My escort seems to have abandoned me!");
+				enableBehaviors(this);
+				callback(this, 0x64, 0x7A);
+				return(0x01);
+			}
+		}
+		callback(this, 0x05, 0x01);
+		return(0x01);
+	}
+	stopFollowing(this);
+	removeObjVar(this, "myEscort");
+	string Q58D = "We have arrived! I thank thee, " + getName(escort) + "! I have no further need of thy services. Here is thy pay.";
+	bark(this, Q58D);
+	if (!getCompileFlag(0x01)) {
+		if (getNotoriety(escort) < 0x7F) {
+			addNotoriety(escort, 0x01);
+		}
+	} else {
+		changeFame(escort, 0x03E8);
+	}
+	obj reward = requestCreateObjectAt(0x0EED, getLocation(escort));
+	int success;
+	if (reward != NULL()) {
+		success = requestAddQuantity(reward, random(0x64, 0x01F4));
+	}
+	if (!success) {
+		bark(this, "I fear that I lied about a reward, however. I lack any funds.");
+		deleteObject(reward);
+		enableBehaviors(this);
+		callback(this, 0x64, 0x7A);
+		return(0x01);
+	}
+	obj Q491 = getBackpack(escort);
+	success = putObjContainer(reward, Q491);
+	enableBehaviors(this);
+	callback(this, 0xC8, 0x7A);
+	return(0x01);
+}
+
+trigger callback(0x7A) {
+	deleteObject(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4SF (2 shown) ---
+[escort.m line 15]
+    7: member list Q48N;
+    8: 
+    9: member string Q4O7;
+   10: 
+   11: member int Q4DE;
+   12: 
+   13: forward string Q4RI(string );
+   14: 
+→  15: function void Q4SF(int Q65M) {
+   16: 	switch(Q65M) {
+   17: 	default
+   18: 	case 0x00
+   19: 		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
+   20: 		break;
+   21: 	case 0x01
+   22: 		Q48N = "  'Tis a terrible thing", "to be a parent with an", "ungrateful child! Yet such", "is my situation.", "  Because of the poor", "behavior and lack of", "character of this offspring", "of mine, I am obliged to", "foster them away from", "home.", "  So now I am in need of", "an able escort of good", "character who might serve", "as role model, and who can", "ensure that my child", "reaches their destination", "safely.", "  I shall let my child", "post their whereabouts so", "that thou mayst meet with", "them and arrange terms.           ---";
+   23: 		break;
+
+[escort.m line 56]
+   48: 	obj Q48I = findClosestBBoard(getLocation(this));
+   49: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   50: 	loc Q5M7;
+   51: 	string Q496;
+   52: 	string Q636;
+   53: 	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
+   54: 	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
+   55: 	list postText = Q636;
+→  56: 	Q4SF(Q65M);
+   57: 	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", Q4RI(Q4O8) + ".", "    " + getName(this);
+   58: 	string blah;
+   59: 	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
+   60: 		blah = Q48N[Q53X];
+   61: 		appendToList(postText, blah);
+   62: 	}
+   63: 	for (Q53X = 0x00; Q53X < numInList(Q5Y7); Q53X++) {
+   64: 		blah = Q5Y7[Q53X];
+
+
+--- CALL SITES: Q4RI (5 shown) ---
+[escort.m line 13]
+    5: member string Q4O8;
+    6: 
+    7: member list Q48N;
+    8: 
+    9: member string Q4O7;
+   10: 
+   11: member int Q4DE;
+   12: 
+→  13: forward string Q4RI(string );
+   14: 
+   15: function void Q4SF(int Q65M) {
+   16: 	switch(Q65M) {
+   17: 	default
+   18: 	case 0x00
+   19: 		Q48N = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
+   20: 		break;
+   21: 	case 0x01
+
+[escort.m line 57]
+   49: 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
+   50: 	loc Q5M7;
+   51: 	string Q496;
+   52: 	string Q636;
+   53: 	list Q5JR = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
+   54: 	Q636 = Q5JR[random(0x00, numInList(Q5JR) - 0x01)];
+   55: 	list postText = Q636;
+   56: 	Q4SF(Q65M);
+→  57: 	list Q5Y7 = "  I can be found", getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", Q4RI(Q4O8) + ".", "    " + getName(this);
+   58: 	string blah;
+   59: 	for (int Q53X = 0x00; Q53X < numInList(Q48N); Q53X++) {
+   60: 		blah = Q48N[Q53X];
+   61: 		appendToList(postText, blah);
+   62: 	}
+   63: 	for (Q53X = 0x00; Q53X < numInList(Q5Y7); Q53X++) {
+   64: 		blah = Q5Y7[Q53X];
+   65: 		appendToList(postText, blah);
+
+[escort.m line 72]
+   64: 		blah = Q5Y7[Q53X];
+   65: 		appendToList(postText, blah);
+   66: 	}
+   67: 	setObjVar(Q58D, "postText", postText);
+   68: 	setObjVar(this, "myBoardPost", Q58D);
+   69: 	return();
+   70: }
+   71: 
+→  72: function string Q4RI(string Q5NW) {
+   73: 	if (Q5NW == "city_yew") {
+   74: 		return("the city of Yew");
+   75: 	}
+   76: 	if (Q5NW == "city_minoc") {
+   77: 		return("the city of Minoc");
+   78: 	}
+   79: 	if (Q5NW == "city_vesper") {
+   80: 		return("the city of Vesper");
+
+[escort.m line 148]
+  140: 	disableBehaviors(this);
+  141: 	setObjVar(this, "isWaitingForEscort", 0x01);
+  142: 	if (hasObjVar(this, "questEscortType")) {
+  143: 		Q65M = getObjVar(this, "questEscortType");
+  144: 	} else {
+  145: 		Q65M = random(0x00, 0x07);
+  146: 		setObjVar(this, "questEscortType", Q65M);
+  147: 	}
+→ 148: 	Q4O7 = Q4RI(Q4O8);
+  149: 	switch(Q65M) {
+  150: 	default
+  151: 	case 0x00
+  152: 	case 0x01
+  153: 	case 0x02
+  154: 	case 0x03
+  155: 	case 0x04
+  156: 	case 0x05
+
+[escort.m line 170]
+  162: 		break;
+  163: 	}
+  164: 	Q5JV(this);
+  165: 	return(0x01);
+  166: }
+  167: 
+  168: trigger 0x64 enterrange(0x01) {
+  169: 	if (hasObjVar(this, "isWaitingForEscort")) {
+→ 170: 		bark(this, "I am waiting for my escort to " + Q4RI(Q4O8) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
+  171: 	}
+  172: 	return(0x01)}
+  173: 
+  174: trigger speech("*") {
+  175: 	if (hasObjVar(this, "myEscort")) {
+  176: 		obj Q4O5 = getObjVar(this, "myEscort");
+  177: 		if (speaker == Q4O5) {
+  178: 			followNpc(this, speaker, 0x00);
+

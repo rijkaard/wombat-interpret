@@ -1,0 +1,47 @@
+[
+  {
+    "script": "detcthid",
+    "commentary": "Q4VX is populated as mobiles but concatList makes it the combined iteration target, so 'mobiles' is misleading.",
+    "renames": {
+      "detcthid.Q4JF": { "verdict": "accept" },
+      "detcthid.Q4JF:Q4VV": { "verdict": "accept" },
+      "detcthid.Q4JF:Q4VX": {
+        "verdict": "suggest",
+        "suggestion": "nearby",
+        "reason": "After concatList appends objects into this list it is iterated as the combined set of all nearby things, not just mobiles."
+      },
+      "detcthid.Q4JF:Q4VW": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "detctinv",
+    "commentary": "",
+    "renames": {
+      "detctinv.Q4JG": { "verdict": "accept" },
+      "detctinv.Q4JG:Q5VE": { "verdict": "accept" },
+      "detctinv.Q4JG:Q4B3": { "verdict": "accept" },
+      "detctinv.Q4JG:Q4YN": { "verdict": "accept" },
+      "detctinv.Q4JG:Q4YM": { "verdict": "accept" },
+      "detctinv.Q4JG:Q4B0": { "verdict": "accept" },
+      "detctinv.Q4JG:Q4Y0": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "dragonai",
+    "commentary": "",
+    "renames": {
+      "dragonai.Q41B": { "verdict": "accept" },
+      "dragonai.Q41E": { "verdict": "accept" },
+      "dragonai.Q45M": { "verdict": "accept" },
+      "dragonai.Q45M:Q4OS": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "drink",
+    "commentary": "",
+    "renames": {
+      "drink.Q5R9": { "verdict": "accept" },
+      "drink.Q5R9:Q62A": { "verdict": "accept" }
+    }
+  }
+]

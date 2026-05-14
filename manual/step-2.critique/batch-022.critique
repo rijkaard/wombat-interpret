@@ -1,0 +1,93 @@
+[
+  {
+    "script": "oracle",
+    "commentary": "",
+    "renames": {
+      "oracle.Q5T0": { "verdict": "accept" },
+      "oracle.Q4PC": { "verdict": "accept" },
+      "oracle.Q4QL": { "verdict": "accept" },
+      "oracle.Q5GJ": { "verdict": "accept" },
+      "oracle.Q5T0:Q45T": { "verdict": "accept" },
+      "oracle.Q5T0:Q51K": { "verdict": "accept" },
+      "oracle.Q5T0:Q663": { "verdict": "accept" },
+      "oracle.Q4PC:Q51K": { "verdict": "accept" },
+      "oracle.Q4PC:Q4Y2": { "verdict": "accept" },
+      "oracle.Q4PC:Q663": { "verdict": "accept" },
+      "oracle.Q4PC:Q55K": { "verdict": "accept" },
+      "oracle.Q4QL:Q51K": { "verdict": "accept" },
+      "oracle.Q4QL:Q55K": { "verdict": "accept" },
+      "oracle.Q4QL:Q663": { "verdict": "accept" },
+      "oracle.Q4QL:Q518": { "verdict": "accept" },
+      "oracle.Q5GJ:Q4XT": { "verdict": "accept" },
+      "oracle.Q5GJ:Q663": { "verdict": "accept" },
+      "oracle.Q5GJ:Q65L": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "orderchaos",
+    "commentary": "",
+    "renames": {
+      "orderchaos.Q4V6": { "verdict": "accept" },
+      "orderchaos.Q4VC": { "verdict": "accept" },
+      "orderchaos.Q4ZT": { "verdict": "accept" },
+      "orderchaos.Q500": { "verdict": "accept" },
+      "orderchaos.Q4UZ": { "verdict": "accept" },
+      "orderchaos.Q4V6:Q68S": { "verdict": "accept" },
+      "orderchaos.Q4VC:Q68S": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "packanimal",
+    "commentary": "",
+    "renames": {
+      "packanimal.Q4SE": { "verdict": "accept" },
+      "packanimal.Q4ZV": { "verdict": "accept" },
+      "packanimal.Q4SE:Q68D": { "verdict": "accept" },
+      "packanimal.Q4SE:Q491": { "verdict": "accept" },
+      "packanimal.Q4ZV:Q5HY": { "verdict": "accept" },
+      "packanimal.Q4ZV:Q48U": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "pet",
+    "commentary": "",
+    "renames": {
+      "pet.Q4XQ": { "verdict": "accept" },
+      "pet.Q4XR": { "verdict": "accept" },
+      "pet.Q4UB": { "verdict": "accept" },
+      "pet.Q4SC": { "verdict": "accept" },
+      "pet.Q4RF": { "verdict": "accept" },
+      "pet.Q4PB": { "verdict": "accept" },
+      "pet.Q4BY": { "verdict": "accept" },
+      "pet.Q4BX": { "verdict": "accept" },
+      "pet.Q4BU": { "verdict": "accept" },
+      "pet.Q4BS": { "verdict": "accept" },
+      "pet.Q4C5": { "verdict": "accept" },
+      "pet.Q458": { "verdict": "accept" },
+      "pet.Q4BW": { "verdict": "accept" },
+      "pet.Q65I": { "verdict": "accept" },
+      "pet.Q4ZX": { "verdict": "accept" },
+      "pet.Q4RF:Q60M": { "verdict": "accept" },
+      "pet.Q4RF:Q4NR": { "verdict": "accept" },
+      "pet.Q4PB:Q698": { "verdict": "accept" },
+      "pet.Q4BY:Q618": { "verdict": "accept" },
+      "pet.Q4BY:Q4V9": { "verdict": "accept" },
+      "pet.Q4BY:Q56K": { "verdict": "accept" },
+      "pet.Q4BY:Q4QI": { "verdict": "accept" },
+      "pet.Q4BX:Q698": { "verdict": "accept" },
+      "pet.Q4BU:Q698": { "verdict": "accept" },
+      "pet.Q4BS:Q698": { "verdict": "accept" },
+      "pet.Q4C5:Q698": { "verdict": "accept" },
+      "pet.Q458:Q5CJ": { "verdict": "accept" },
+      "pet.Q4BW:Q4QI": { "verdict": "accept" },
+      "pet.Q4BW:Q618": { "verdict": "suggest", "suggestion": "pos", "reason": "This variable is dead/unused in Q4BW; 'name_pos' implies name-search semantics that belong to Q5HB, where Q618 plays that role, not here." },
+      "pet.Q4BW:Q698": { "verdict": "accept" },
+      "pet.Q4BW:Q4W5": { "verdict": "accept" },
+      "pet.Q4ZX:Q518": { "verdict": "accept" },
+      "pet.Q4ZX:Q4NH": { "verdict": "accept" },
+      "pet.Q4ZX:Q5KO": { "verdict": "accept" },
+      "pet.Q4ZX:Q4Q7": { "verdict": "accept" },
+      "pet.Q4ZX:Q5KP": { "verdict": "accept" }
+    }
+  }
+]

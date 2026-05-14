@@ -1,0 +1,1693 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+split(list, str)
+concat(str, str)
+int getCompileFlag(int)
+targetlocmulti(obj, obj, int, int, int, int)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+obj NULL()
+int random(int, int)
+deleteObject(obj)
+str getDirection(loc, loc)
+bark(obj, str)
+barkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+loc getLocation(obj)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+int getSkillLevel(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+systemMessageHued(obj, int, str)
+getObjectsInRangeWithFlags(list, loc, int, int)
+int isInMap(loc)
+str getName(obj)
+int canSeeObj(obj, obj)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+moveDir(C, int)
+str objToStr(obj)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+getTargets(list, obj)
+getAttackers(list, obj)
+int getNumTargets(obj)
+int getNumAttackers(obj)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+transferAllResources(obj, obj)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+textEntry(obj, obj, int, int, str)
+webBrowse(obj, str)
+fixBank(obj)
+addHelpRequestToQueue(obj, int, int, str)
+int getGMCallStatus()
+
+=== SCRIPT: help.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  help.Q4L8  [function]
+  help.Q4L8:Q4XN  [local/param]
+  help.Q4L8:Q59P  [local/param]
+  help.Q4L9  [function]
+  help.Q4L9:Q4XN  [local/param]
+  help.Q4L9:Q59P  [local/param]
+
+--- FULL SOURCE: help.m ---
+inherits globals;
+
+function void Q689(obj Q4XN) {
+	systemMessageHued(Q4XN, 0x35, "Please wait for your web browser to start...");
+	return();
+}
+
+function void Q4NY(obj Q4XN) {
+	systemMessageHued(Q4XN, 0x35, "Please enter a description of your problem:");
+	return();
+}
+
+function void Q4VR(obj Q4XN) {
+	systemMessageHued(Q4XN, 0x35, "Your help request has been entered.");
+	systemMessageHued(Q4XN, 0x35, "The next available game master will respond as soon as possible.");
+	return();
+}
+
+forward void Q4NS(obj Q4XN, int Q44T);
+
+forward void Q457(obj Q4XN, int Q5L3, string Q65M, string text);
+
+forward void Q4CY(obj Q4XN, int num, int Q65M);
+
+forward void Q5M2(obj Q4XN);
+
+forward void Q4KX(obj Q4XN);
+
+forward void Q4KY(obj Q4XN);
+
+forward void Q4KZ(obj Q4XN);
+
+forward void Q4L0(obj Q4XN);
+
+forward void Q4L1(obj Q4XN);
+
+forward void Q4L2(obj Q4XN);
+
+forward void Q4L3(obj Q4XN);
+
+forward void Q4L4(obj Q4XN);
+
+forward void Q4L5(obj Q4XN);
+
+forward void Q4L6(obj Q4XN);
+
+forward void Q4L7(obj Q4XN);
+
+forward void Q4L8(obj Q4XN);
+
+forward void Q4L9(obj Q4XN);
+
+function void Q4NS(obj Q4XN, int Q44T) {
+	if (Q44T) {
+		systemMessageHued(Q4XN, 0x35, "Help request aborted.");
+	}
+	detachScript(Q4XN, "help");
+	return();
+}
+
+function int Q42K(obj it) {
+	if (!getGMCallStatus()) {
+		systemMessageHued(this, 0x35, "We are sorry, but currently a GM is unavailable to answer your call.  Our in-game support hours are 2:00pm-12:00am CST, although we are monitoring the servers for problems during these off peak times.  Please try again during these times.");
+		Q4NS(this, 0x00);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4EH(obj Q4XN, int Q5L3) {
+	if (Q5L3 == 0x01) {
+		int num = 0x00;
+		if (hasObjVar(Q4XN, "calls")) {
+			num = getObjVar(Q4XN, "calls");
+		}
+		num = num + 0x01;
+		setObjVar(Q4XN, "calls", num);
+	}
+	return();
+}
+
+function void Q457(obj Q4XN, int Q5L3, string Q65M, string text) {
+	string Q5LV = Q65M;
+	concat(Q5LV, ": ");
+	string Q4EA;
+	loc Q4XS = getLocation(Q4XN);
+	Q4EA = "(";
+	Q4EA = Q4EA + getX(Q4XS);
+	concat(Q4EA, " ");
+	Q4EA = Q4EA + getY(Q4XS);
+	concat(Q4EA, " ");
+	Q4EA = Q4EA + getZ(Q4XS);
+	concat(Q4EA, ") ");
+	concat(Q5LV, Q4EA);
+	concat(Q5LV, text);
+	addHelpRequestToQueue(Q4XN, Q5L3, 0x00, Q5LV);
+	Q4EH(Q4XN, Q5L3);
+	return();
+}
+
+function void Q4CY(obj Q4XN, int num, int Q65M) {
+	if ((num == 0x00) || (!isValid(Q4XN))) {
+		Q4NS(this, Q65M);
+	}
+	return();
+}
+
+function void Q5M2(obj Q4XN) {
+	callback(Q4XN, 0x78, 0x70);
+	return();
+}
+
+trigger callback(0x70) {
+	Q4NS(this, 0x01);
+	return(0x00);
+}
+
+trigger creation {
+	Q4CY(this, 0x01, 0x00);
+	Q5M2(this);
+	Q4KX(this);
+	return(0x01);
+}
+
+function void Q4KX(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "CHARACTER IS PHYSICALLY STUCK:  This type of call can only be handled by a Game Master.  Game Master hours are 2:00pm to 12:00am CST.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "ANOTHER PLAYER IS HARASSING ME:  Again, the only way for us to verify this kind of issue directly is for you to call a Game Master.  If the harassment occurs outside of Game Master hours, please send a message to our e-mail support.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "CHARACTER CAN NOT CONTINUE: If your character is suffering from an error which is considered drastic and is preventing you from continuing within the game, please page a Game Master during the posted hours or write to our e-mail support.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "CONTINUE:  If your choice was not listed here, select this option.");
+	appendToList(Q59P, 0x04);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x64, "Please remember, Game Masters are only available to help with the following types of calls:  character cannot move, you are being harassed, or your character cannot continue.  Please choose the area in which you require assistance from below.", Q59P);
+	return();
+}
+
+function void Q4KY(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "TECHNICAL SUPPORT:  Sound or video problems, client crashes, lag, latency, or other technical issues.  You may try to resolve these issues through our web page trouble-shooter, email, or you may speak to a technical support representative directly.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "BILLING ISSUES:  If you cannot log into the game, if you believe your billing statement is in error, or just have general billing questions.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "PREVIOUS:  If the option you need was not listed above.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "CONTINUE: If the option you need was not listed above, nor on the previous menu.");
+	appendToList(Q59P, 0x04);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x65, "Please select from the following options:", Q59P);
+	return();
+}
+
+function void Q4KZ(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "GENERAL HINTS / GAMEPLAY QUESTIONS:  If you need a hint or just a push in the right direction, select this option.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "REQUEST LATEST GAME INFORMATION:  We continuously update all new information regarding Ultima Online, plus any information about upcoming updates on our web page.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "BUG SUBMISSION / LOST ITEMS:  You may submit any bugs which have adversely, or even beneficially, affected your character to our web page.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "PREVIOUS:  If the option you need was not listed above.");
+	appendToList(Q59P, 0x04);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x66, "Please select from the following options:", Q59P);
+	return();
+}
+
+function void Q4L0(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "PHONE SUPPORT:  For information on phone support, choose this option.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "E-MAIL SUPPORT:  For information on e-mail technical support, choose this option.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "WEB SUPPORT:  Our web page has a full line of technical support issues currently known.  Please visit http://www.owo.com for the complete listing.  Select this option to automatically open your web browser to our support issues.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "Select this option to return to the main page.");
+	appendToList(Q59P, 0x04);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x67, "Technical support is considered to be sound/video problems, client crashes, lag, latency, or other technical issues.  If you have lost items or stats within the game, this is not a technical support issue, please return to the Main Menu.", Q59P);
+	return();
+}
+
+function void Q4L1(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "Select this option to return to the main page.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "Select this option to return to the previous menu.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x68, "Phone support can be reached at (512) 434-HELP.  Our technicians will be available to help you from 10:00am to 7:00pm CST.  We shut our phones down at 1:00pm to let your hard working technicians eat lunch.", Q59P);
+	return();
+}
+
+function void Q4L2(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "Select this option to return to the main page.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "Select this option to return to the previous menu.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x69, "E-mail support can be reach by e-mailing:  support@owo.com.  Please give our representatives four working days when answering your e-mail request.", Q59P);
+	return();
+}
+
+function void Q4L3(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "If you were not able to find the information you needed through the web page, you may also try to call (512) 434-HELP.  A representative will be available to help you from 10:00am to 7:00pm CST (M-F).  We do break from 1:00pm to 2:00pm for lunch.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "Select this option to open your browser to the registration site.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "Select this option to return to the main menu.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6A, "Most billing inquiries are able to be answered through our billing web page.  To see the status of your account, you may either open your browser and go to:  http://ultima-registration.com , or you may select the option below to open your browser.", Q59P);
+	return();
+}
+
+function void Q4L4(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "If you were not able to find the information you needed through the web page, you may also write our e-mail support at:  support@owo.com");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "Would you like some information within the game?  Page a counselor.  Counselors are players, just like you, that have volunteered to avail their knowledge to other players.  There is no guarantee that a counselor will be in the game at this time as they are volunteer support.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "Select this option to open your browser to the online guide.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "Select this option to return to the main menu.");
+	appendToList(Q59P, 0x04);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6B, "Many of the gameplay questions that you may have are answered on our website.  To manually go to this address, you may open your browser to:  http://www.owo.com/guide/index.html", Q59P);
+	return();
+}
+
+function void Q4L5(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "ITEMS:  If you have lost an item, cannot use an item, have a problem with an item, or have general item questions.  Select this option.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "SKILLS AND STATS:  Information about how to increase skills or stats, questions as to why they go up or down, or things that might influence stats or skills.  Select this option.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6C, "Help for problems with your character.", Q59P);
+	return();
+}
+
+function void Q4L6(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "SUBMIT:  Submit a bug report.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "You see the item, but you cannot use it, equip it, or unequip it; even though it is on your person.");
+	appendToList(Q59P, 0x02);
+	appendToList(Q59P, "You cannot see the item, but others can see it, even though it is on your person.");
+	appendToList(Q59P, 0x03);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6D, "If you have lost items in the game, we are sorry.  Items can be lost to decay, theft, and rarely bugs.  We do not replace lost items within the game no matter how they were lost.  We encourage you to submit a bug report.", Q59P);
+	return();
+}
+
+function void Q4L7(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6E, "Try the following suggestions if you can see the item but you cannot use it.  1) Try to log out of the game and back in.  This often fixes the problem.  2) Try to enter a dungeon and exit it.  This can also solve the problem.", Q59P);
+	return();
+}
+
+function void Q4L8(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "DONE");
+	selectType(Q4XN, Q4XN, 0x6F, "Help with items that you cannot see, but others can see.  1) Try to log out of the game and back in.  This often fixes the problem.  2) Try to enter a dungeon and exit it.  This can also solve the problem.", Q59P);
+	return();
+}
+
+function void Q4L9(obj Q4XN) {
+	list Q59P;
+	appendToList(Q59P, 0x00);
+	appendToList(Q59P, "To visit the web site and see the skill documentation, select this option.");
+	appendToList(Q59P, 0x01);
+	appendToList(Q59P, "If your character is losing skill or attribute points quickly, say 10 points an hour, you may have a corrupted character.  Select this option to call a Game Master.");
+	selectType(Q4XN, Q4XN, 0x70, "Ultima Online does have things which lower skills as well as raise them.  Skill atrophy occurs when a skill is used very little or when you have reached the pinnacle of the skills.  Sometimes a skill might be lowered so that another skill can raise.", Q59P);
+	return();
+}
+
+trigger typeselected(0x64) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		if (Q42K(this)) {
+			Q4NY(this);
+			textEntry(this, this, 0x01, 0x00, "");
+		}
+		break;
+	case 0x01
+		if (Q42K(this)) {
+			Q4NY(this);
+			textEntry(this, this, 0x02, 0x00, "");
+		}
+		break;
+	case 0x02
+		Q4L5(this);
+		break;
+	case 0x03
+		Q4KY(this);
+		break;
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x65) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4L0(this);
+		break;
+	case 0x01
+		Q4L3(this);
+		break;
+	case 0x02
+		Q4KX(this);
+		break;
+	case 0x03
+		Q4KZ(this);
+		break;
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x66) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4L4(this);
+		break;
+	case 0x01
+		Q689(this);
+		webBrowse(this, "http://update.owo.com/");
+		Q4NS(this, 0x00);
+		break;
+	case 0x02
+		Q689(this);
+		webBrowse(this, "http://www.owo.com/help/tech/bugs/bus_main.html");
+		Q4NS(this, 0x00);
+		break;
+	case 0x03
+		Q4KY(this);
+		break;
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x67) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4L1(this);
+		break;
+	case 0x01
+		Q4L2(this);
+		break;
+	case 0x02
+		Q689(this);
+		webBrowse(this, "http://www.owo.com/help/index.html");
+		Q4NS(this, 0x00);
+		break;
+	case 0x03
+		Q4KX(this);
+		break;
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x68) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4KX(this);
+		break;
+	case 0x01
+		Q4L0(this);
+		break;
+	case 0x02
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x69) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4KX(this);
+		break;
+	case 0x01
+		Q4L0(this);
+		break;
+	case 0x02
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6A) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x01
+		Q689(this);
+		webBrowse(this, "http://ultima-registration.com");
+		Q4NS(this, 0x00);
+		break;
+	case 0x02
+		Q4KX(this);
+		break;
+	case 0x00
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6B) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4L2(this);
+		break;
+	case 0x01
+		Q4NY(this);
+		textEntry(this, this, 0x03, 0x00, "");
+		break;
+	case 0x02
+		Q689(this);
+		webBrowse(this, "http://www.owo.com/guide/index.html");
+		Q4NS(this, 0x00);
+		break;
+	case 0x03
+		Q4KX(this);
+		break;
+	case 0x04
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6C) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q4L6(this);
+		break;
+	case 0x01
+		Q4L9(this);
+		break;
+	case 0x02
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6D) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q689(this);
+		webBrowse(this, "http://www.owo.com/help/tech/bugs/bus_main.html");
+		Q4NS(this, 0x00);
+		break;
+	case 0x01
+		Q4L7(this);
+		break;
+	case 0x02
+		Q4L8(this);
+		break;
+	case 0x03
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6E) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		if (Q42K(this)) {
+			Q4NY(this);
+			textEntry(this, this, 0x04, 0x00, "");
+		}
+		break;
+	case 0x01
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x6F) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		if (Q42K(this)) {
+			Q4NY(this);
+			textEntry(this, this, 0x05, 0x00, "");
+		}
+		break;
+	case 0x01
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger typeselected(0x70) {
+	Q4CY(this, listindex, 0x01);
+	Q5M2(this);
+	switch(objtype) {
+	case 0x00
+		Q689(this);
+		webBrowse(this, "http://www.owo.com/guide/skills/main.html");
+		Q4NS(this, 0x00);
+		break;
+	case 0x01
+		if (Q42K(this)) {
+			Q4NY(this);
+			textEntry(this, this, 0x06, 0x00, "");
+		}
+		break;
+	case 0x02
+		default
+		Q4NS(this, 0x01);
+		break;
+	}
+	return(0x00);
+}
+
+trigger textentry(0x01) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x01, "Stuck", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+trigger textentry(0x02) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x01, "Harassment", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+trigger textentry(0x03) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x00, "", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+trigger textentry(0x04) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x01, "Unusable item", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+trigger textentry(0x05) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x01, "Invisible item", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+trigger textentry(0x06) {
+	Q4CY(this, button, 0x01);
+	Q4VR(this);
+	Q457(this, 0x01, "Stat/Skill Problem", text)Q4NS(this, 0x00);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4L8 (3 shown) ---
+[help.m line 49]
+   41: forward void Q4L4(obj Q4XN);
+   42: 
+   43: forward void Q4L5(obj Q4XN);
+   44: 
+   45: forward void Q4L6(obj Q4XN);
+   46: 
+   47: forward void Q4L7(obj Q4XN);
+   48: 
+→  49: forward void Q4L8(obj Q4XN);
+   50: 
+   51: forward void Q4L9(obj Q4XN);
+   52: 
+   53: function void Q4NS(obj Q4XN, int Q44T) {
+   54: 	if (Q44T) {
+   55: 		systemMessageHued(Q4XN, 0x35, "Help request aborted.");
+   56: 	}
+   57: 	detachScript(Q4XN, "help");
+
+[help.m line 279]
+  271: 	appendToList(Q59P, 0x00);
+  272: 	appendToList(Q59P, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
+  273: 	appendToList(Q59P, 0x01);
+  274: 	appendToList(Q59P, "DONE");
+  275: 	selectType(Q4XN, Q4XN, 0x6E, "Try the following suggestions if you can see the item but you cannot use it.  1) Try to log out of the game and back in.  This often fixes the problem.  2) Try to enter a dungeon and exit it.  This can also solve the problem.", Q59P);
+  276: 	return();
+  277: }
+  278: 
+→ 279: function void Q4L8(obj Q4XN) {
+  280: 	list Q59P;
+  281: 	appendToList(Q59P, 0x00);
+  282: 	appendToList(Q59P, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
+  283: 	appendToList(Q59P, 0x01);
+  284: 	appendToList(Q59P, "DONE");
+  285: 	selectType(Q4XN, Q4XN, 0x6F, "Help with items that you cannot see, but others can see.  1) Try to log out of the game and back in.  This often fixes the problem.  2) Try to enter a dungeon and exit it.  This can also solve the problem.", Q59P);
+  286: 	return();
+  287: }
+
+[help.m line 522]
+  514: 		Q689(this);
+  515: 		webBrowse(this, "http://www.owo.com/help/tech/bugs/bus_main.html");
+  516: 		Q4NS(this, 0x00);
+  517: 		break;
+  518: 	case 0x01
+  519: 		Q4L7(this);
+  520: 		break;
+  521: 	case 0x02
+→ 522: 		Q4L8(this);
+  523: 		break;
+  524: 	case 0x03
+  525: 		default
+  526: 		Q4NS(this, 0x01);
+  527: 		break;
+  528: 	}
+  529: 	return(0x00);
+  530: }
+
+
+--- CALL SITES: Q4L9 (3 shown) ---
+[help.m line 51]
+   43: forward void Q4L5(obj Q4XN);
+   44: 
+   45: forward void Q4L6(obj Q4XN);
+   46: 
+   47: forward void Q4L7(obj Q4XN);
+   48: 
+   49: forward void Q4L8(obj Q4XN);
+   50: 
+→  51: forward void Q4L9(obj Q4XN);
+   52: 
+   53: function void Q4NS(obj Q4XN, int Q44T) {
+   54: 	if (Q44T) {
+   55: 		systemMessageHued(Q4XN, 0x35, "Help request aborted.");
+   56: 	}
+   57: 	detachScript(Q4XN, "help");
+   58: 	return();
+   59: }
+
+[help.m line 289]
+  281: 	appendToList(Q59P, 0x00);
+  282: 	appendToList(Q59P, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
+  283: 	appendToList(Q59P, 0x01);
+  284: 	appendToList(Q59P, "DONE");
+  285: 	selectType(Q4XN, Q4XN, 0x6F, "Help with items that you cannot see, but others can see.  1) Try to log out of the game and back in.  This often fixes the problem.  2) Try to enter a dungeon and exit it.  This can also solve the problem.", Q59P);
+  286: 	return();
+  287: }
+  288: 
+→ 289: function void Q4L9(obj Q4XN) {
+  290: 	list Q59P;
+  291: 	appendToList(Q59P, 0x00);
+  292: 	appendToList(Q59P, "To visit the web site and see the skill documentation, select this option.");
+  293: 	appendToList(Q59P, 0x01);
+  294: 	appendToList(Q59P, "If your character is losing skill or attribute points quickly, say 10 points an hour, you may have a corrupted character.  Select this option to call a Game Master.");
+  295: 	selectType(Q4XN, Q4XN, 0x70, "Ultima Online does have things which lower skills as well as raise them.  Skill atrophy occurs when a skill is used very little or when you have reached the pinnacle of the skills.  Sometimes a skill might be lowered so that another skill can raise.", Q59P);
+  296: 	return();
+  297: }
+
+[help.m line 499]
+  491: trigger typeselected(0x6C) {
+  492: 	Q4CY(this, listindex, 0x01);
+  493: 	Q5M2(this);
+  494: 	switch(objtype) {
+  495: 	case 0x00
+  496: 		Q4L6(this);
+  497: 		break;
+  498: 	case 0x01
+→ 499: 		Q4L9(this);
+  500: 		break;
+  501: 	case 0x02
+  502: 		default
+  503: 		Q4NS(this, 0x01);
+  504: 		break;
+  505: 	}
+  506: 	return(0x00);
+  507: }
+
+
+=== SCRIPT: hidesk.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  hidesk.Q4V8  [function]
+  hidesk.Q4V8:Q4CZ  [local/param]
+
+--- FULL SOURCE: hidesk.m ---
+inherits spelskil;
+
+member loc where;
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	detachScript(this, "hidesk");
+	return(0x00);
+}
+
+trigger callback(0x54) {
+	Q661(this);
+	return(0x00);
+}
+
+trigger callback(0x94) {
+	if (getLocation(this) != where) {
+		Q662(this, 0x00);
+	} else {
+		callback(this, 0x01, 0x94);
+	}
+	return(0x01);
+}
+
+function int Q4V8(list them, obj it) {
+	int num = numInList(them);
+	for (int i = 0x00; i < num; i++) {
+		obj Q4CZ = them[i];
+		if (canSeeObj(it, Q4CZ)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q49Y(obj it) {
+	int Q5ES = getNumTargets(it) + getNumAttackers(it);
+	list Q475;
+	list Q473;
+	getTargets(Q475, it);
+	getAttackers(Q473, it);
+	if (Q4V8(Q475, it)) {
+		return(0x00);
+	}
+	if (Q4V8(Q473, it)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+trigger message("useSkill") {
+	callback(this, 0x0A, 0x4D);
+	if (!Q49Y(this)) {
+		barkToHued(this, this, 0x22, "You can't seem to hide right now.");
+		return(0x00);
+	}
+	loc Q4VS = getLocation(this);
+	int Q5KA = getSkillLevel(this, 0x15);
+	list Q5FP;
+	getObjectsInRangeWithFlags(Q5FP, Q4VS, 0x02, 0x40);
+	int Q5FO = numInList(Q5FP);
+	int Q4VY = Q5KA + Q5FO;
+	int Q4B2 = random(0x01, 0x64);
+	if (Q4B2 <= Q4VY) {
+		where = getLocation(this);
+		callback(this, 0x01, 0x94);
+		hide(this);
+		barkToHued(this, this, 0x01F4, "You have hidden yourself well.");
+	} else {
+		barkToHued(this, this, 0x22, "You can't seem to hide here.");
+	}
+	int test = testSkill(this, 0x15);
+	callback(this, 0x012C, 0x54);
+	return(0x00);
+}
+
+trigger message("uninvis") {
+	Q662(this, 0x00);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4V8 (3 shown) ---
+[hidesk.m line 28]
+   20: 	if (getLocation(this) != where) {
+   21: 		Q662(this, 0x00);
+   22: 	} else {
+   23: 		callback(this, 0x01, 0x94);
+   24: 	}
+   25: 	return(0x01);
+   26: }
+   27: 
+→  28: function int Q4V8(list them, obj it) {
+   29: 	int num = numInList(them);
+   30: 	for (int i = 0x00; i < num; i++) {
+   31: 		obj Q4CZ = them[i];
+   32: 		if (canSeeObj(it, Q4CZ)) {
+   33: 			return(0x01);
+   34: 		}
+   35: 	}
+   36: 	return(0x00);
+
+[hidesk.m line 45]
+   37: }
+   38: 
+   39: function int Q49Y(obj it) {
+   40: 	int Q5ES = getNumTargets(it) + getNumAttackers(it);
+   41: 	list Q475;
+   42: 	list Q473;
+   43: 	getTargets(Q475, it);
+   44: 	getAttackers(Q473, it);
+→  45: 	if (Q4V8(Q475, it)) {
+   46: 		return(0x00);
+   47: 	}
+   48: 	if (Q4V8(Q473, it)) {
+   49: 		return(0x00);
+   50: 	}
+   51: 	return(0x01);
+   52: }
+   53: 
+
+[hidesk.m line 48]
+   40: 	int Q5ES = getNumTargets(it) + getNumAttackers(it);
+   41: 	list Q475;
+   42: 	list Q473;
+   43: 	getTargets(Q475, it);
+   44: 	getAttackers(Q473, it);
+   45: 	if (Q4V8(Q475, it)) {
+   46: 		return(0x00);
+   47: 	}
+→  48: 	if (Q4V8(Q473, it)) {
+   49: 		return(0x00);
+   50: 	}
+   51: 	return(0x01);
+   52: }
+   53: 
+   54: trigger message("useSkill") {
+   55: 	callback(this, 0x0A, 0x4D);
+   56: 	if (!Q49Y(this)) {
+
+
+=== SCRIPT: hintgivetest.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  hintgivetest.Q43A  [function]
+  hintgivetest.Q43A:Q4XN  [local/param]
+  hintgivetest.Q43A:Q65M  [local/param]
+  hintgivetest.Q43A:Q5MV  [local/param]
+  hintgivetest.Q43A:Q4RC  [local/param]
+  hintgivetest.Q43A:Q5UI  [local/param]
+  hintgivetest.Q43A:Q5IY  [local/param]
+  hintgivetest.Q43A:Q5J0  [local/param]
+  hintgivetest.Q43A:Q45N  [local/param]
+  hintgivetest.Q43A:Q5NC  [local/param]
+  hintgivetest.Q43A:Q5ND  [local/param]
+  hintgivetest.Q43A:Q5M7  [local/param]
+  hintgivetest.Q43A:Q63A  [local/param]
+  hintgivetest.Q43A:Q63B  [local/param]
+  hintgivetest.Q43A:Q4D0  [local/param]
+  hintgivetest.Q43A:Q4ID  [local/param]
+  hintgivetest.Q43B  [function]
+  hintgivetest.Q43B:Q4XN  [local/param]
+  hintgivetest.Q43B:Q65M  [local/param]
+  hintgivetest.Q43B:Q5MV  [local/param]
+  hintgivetest.Q43B:Q4RC  [local/param]
+  hintgivetest.Q43B:Q5UI  [local/param]
+  hintgivetest.Q43B:Q5IY  [local/param]
+  hintgivetest.Q43B:Q5J0  [local/param]
+  hintgivetest.Q43B:Q45N  [local/param]
+  hintgivetest.Q43B:Q5NC  [local/param]
+  hintgivetest.Q43B:Q5ND  [local/param]
+  hintgivetest.Q43B:Q5M7  [local/param]
+  hintgivetest.Q43B:Q63A  [local/param]
+  hintgivetest.Q43B:Q63B  [local/param]
+
+--- FULL SOURCE: hintgivetest.m ---
+inherits globals;
+
+function string Q43A(obj this) {
+	obj Q4XN;
+	int Q65M;
+	int Q5MV;
+	string Q4RC;
+	string Q5UI;
+	loc location;
+	obj Q5IY;
+	string Q5J0;
+	int Q45N;
+	int Q5NC;
+	int Q5ND;
+	string desc;
+	loc Q5M7;
+	Q5NC = getHint(this, 0x03, Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+	if (Q5NC) {
+		string Q63A;
+		string Q63B;
+		Q63A = "I have heard rumors that ";
+		if (Q5J0 == "") {
+			Q63A = Q63A + Q4RC;
+			Q63A = Q63A + " is ";
+		} else {
+			Q63A = Q63A + Q5J0;
+			Q63A = Q63A + " has ";
+			Q63A = Q63A + Q4RC;
+		}
+		desc = "";
+		Q5ND = getLocalizedDesc(Q63B, Q5M7, location, getLocation(this));
+		loc Q4D0 = location;
+		if (Q5ND > 0x00) {
+			if ((Q5ND == 0x02) || (Q5ND == 0x04)) {
+				desc = desc + "here ";
+			}
+			desc = desc + "in ";
+			desc = desc + Q63B;
+			if (Q5ND == 0x03) {
+				Q4D0 = Q5M7;
+			}
+		}
+		if (desc != "") {
+			Q63A = Q63A + " ";
+			Q63A = Q63A + desc;
+			Q63A = Q63A + ", ";
+		}
+		loc Q4VS = getLocation(this);
+		string Q4ID = getDirection(Q4VS, Q4D0);
+		Q63A = Q63A + Q4ID;
+		Q63A = Q63A + ".";
+	} else {
+		Q63A = "I have heard no rumors.";
+	}
+	return(Q63A);
+}
+
+function string Q43B(obj this) {
+	obj Q4XN;
+	int Q65M;
+	int Q5MV;
+	string Q4RC;
+	string Q5UI;
+	loc location;
+	obj Q5IY;
+	string Q5J0;
+	int Q45N;
+	int Q5NC;
+	int Q5ND;
+	string desc;
+	loc Q5M7;
+	Q5NC = getHint(this, 0x03, Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+	if (Q5NC) {
+		string Q63A;
+		string Q63B;
+		Q63A = objToStr(Q4XN);
+		Q63A = Q63A + " ";
+		Q63B = Q5MV;
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63A = Q63A + Q4RC;
+		Q63A = Q63A + " ";
+		Q63A = Q63A + Q5UI;
+		Q63A = Q63A + " ";
+		Q63B = getX(location);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63B = getY(location);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63B = getZ(location);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63B = objToStr(Q5IY);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63A = Q63A + Q5J0;
+		Q63A = Q63A + " ";
+		Q63B = Q45N;
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		desc = "";
+		Q5ND = getLocalizedDesc(Q63B, Q5M7, location, getLocation(this));
+		if (Q5ND > 0x00) {
+			if (Q5ND == 0x02) {
+				desc = desc + "here ";
+			}
+			desc = desc + "in ";
+			desc = desc + Q63B;
+		}
+		Q63A = Q63A + "+";
+		Q63A = Q63A + desc;
+		Q63A = Q63A + "+ ";
+		Q63B = getX(Q5M7);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63B = getY(Q5M7);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+		Q63B = getZ(Q5M7);
+		Q63A = Q63A + Q63B;
+		Q63A = Q63A + " ";
+	} else {
+		Q63A = "None";
+	}
+	return(Q63A);
+}
+
+trigger speech("*") {
+	list args;
+	split(args, arg);
+	string Q698;
+	string hint;
+	int Q55T = numInList(args);
+	int i;
+	for (i = 0x00; i < Q55T; i++) {
+		Q698 = args[i];
+		if (Q698 == "hint") {
+			hint = Q43A(this);
+			bark(this, hint);
+			return(0x01);
+		}
+		if (Q698 == "hinttest") {
+			hint = Q43B(this);
+			bark(this, hint);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q43A (2 shown) ---
+[hintgivetest.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function string Q43A(obj this) {
+    4: 	obj Q4XN;
+    5: 	int Q65M;
+    6: 	int Q5MV;
+    7: 	string Q4RC;
+    8: 	string Q5UI;
+    9: 	loc location;
+   10: 	obj Q5IY;
+   11: 	string Q5J0;
+
+[hintgivetest.m line 139]
+  131: 	split(args, arg);
+  132: 	string Q698;
+  133: 	string hint;
+  134: 	int Q55T = numInList(args);
+  135: 	int i;
+  136: 	for (i = 0x00; i < Q55T; i++) {
+  137: 		Q698 = args[i];
+  138: 		if (Q698 == "hint") {
+→ 139: 			hint = Q43A(this);
+  140: 			bark(this, hint);
+  141: 			return(0x01);
+  142: 		}
+  143: 		if (Q698 == "hinttest") {
+  144: 			hint = Q43B(this);
+  145: 			bark(this, hint);
+  146: 			return(0x01);
+  147: 		}
+
+
+--- CALL SITES: Q43B (2 shown) ---
+[hintgivetest.m line 58]
+   50: 		Q63A = Q63A + Q4ID;
+   51: 		Q63A = Q63A + ".";
+   52: 	} else {
+   53: 		Q63A = "I have heard no rumors.";
+   54: 	}
+   55: 	return(Q63A);
+   56: }
+   57: 
+→  58: function string Q43B(obj this) {
+   59: 	obj Q4XN;
+   60: 	int Q65M;
+   61: 	int Q5MV;
+   62: 	string Q4RC;
+   63: 	string Q5UI;
+   64: 	loc location;
+   65: 	obj Q5IY;
+   66: 	string Q5J0;
+
+[hintgivetest.m line 144]
+  136: 	for (i = 0x00; i < Q55T; i++) {
+  137: 		Q698 = args[i];
+  138: 		if (Q698 == "hint") {
+  139: 			hint = Q43A(this);
+  140: 			bark(this, hint);
+  141: 			return(0x01);
+  142: 		}
+  143: 		if (Q698 == "hinttest") {
+→ 144: 			hint = Q43B(this);
+  145: 			bark(this, hint);
+  146: 			return(0x01);
+  147: 		}
+  148: 	}
+  149: 	return(0x00);
+  150: }
+  151: 
+
+
+=== SCRIPT: housedeed.m ===
+Inherits: housestuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housedeed.Q4WV  [function]
+  housedeed.Q4WV:Q5AO  [local/param]
+  housedeed.Q4WV:Q5CV  [local/param]
+  housedeed.Q4WT  [function]
+  housedeed.Q4WT:Q5AO  [local/param]
+  housedeed.Q4WT:Q5AB  [local/param]
+  housedeed.Q4WT:Q5AP  [local/param]
+  housedeed.Q4WT:Q575  [local/param]
+  housedeed.Q4WT:Q51X  [local/param]
+  housedeed.Q4WT:Q51W  [local/param]
+  housedeed.Q4WT:Q47G  [local/param]
+  housedeed.Q4WT:Q55T  [local/param]
+  housedeed.Q4WT:Q4EJ  [local/param]
+
+--- FULL SOURCE: housedeed.m ---
+inherits housestuff;
+
+function void Q4WV(obj Q5AO, loc Q5CV) {
+	return();
+}
+
+function obj Q4WU(obj Q4H5, obj user, loc place) {
+	int Q65M;
+	if (!isHousingOkay(place, 0x01)) {
+		barkTo(user, user, "Housing can not be created in this area.");
+		return(NULL());
+	}
+	if (!hasObjVar(Q4H5, "myhousetype")) {
+		Q65M = 0x00;
+	} else {
+		Q65M = getobjvar_int(Q4H5, "myhousetype");
+	}
+	loc Q5CV = Q4X1(Q65M, place);
+	Q5NG = (0x00 - 0x07);
+	obj Q5AO = Q4X5(Q65M, Q5CV);
+	if (Q5AO == NULL()) {
+		string Q58D = Q592(Q5NG, "house", "valid terrain");
+		barkTo(user, user, Q58D);
+		return(Q5AO);
+	}
+	Q4WV(Q5AO, Q5CV);
+	setObjVar(Q5AO, "mydeed", Q4H5);
+	return(Q5AO);
+}
+
+function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+	loc Q575 = getLocation(user);
+	loc Q4VS = getLocation(Q5AB);
+	moveDir(Q4VS, 0x04);
+	list Q51X = 0x100E, 0x100F, 0x1010, 0x1013;
+	int num = random(0x00, (numInList(Q51X) - 0x01));
+	int Q51W = Q51X[num];
+	obj key = NULL();
+	obj Q47G = NULL();
+	if (bank) {
+		fixBank(user);
+		Q47G = getItemAtSlot(user, 0x1D);
+		if (Q47G == NULL()) {
+			Q47G = getBackpack(user);
+			bank = 0x00;
+		}
+	} else {
+		Q47G = getBackpack(user);
+	}
+	if (Q47G == NULL()) {
+		key = createGlobalObjectAt(Q51W, Q575);
+		barkTo(user, user, "A house key is now at my feet.");
+	} else {
+		key = createGlobalObjectIn(Q51W, Q47G);
+		if (bank) {
+			barkTo(user, user, "A house key is now in my safety deposit box.");
+		} else {
+			barkTo(user, user, "A house key is now in my backpack.");
+		}
+	}
+	if (key == NULL()) {
+		bark(user, "Ack, a key could not be created!");
+		deleteObject(Q5AO);
+		return(0x00);
+	}
+	attachScript(key, "key");
+	list Q5Z5;
+	if (hasObjVar(Q5AO, "myhousedoors")) {
+		getObjListVar(Q5Z5, Q5AO, "myhousedoors");
+	}
+	int Q55T = numInList(Q5Z5);
+	for (int Q4EJ = 0x00; Q4EJ < Q55T; Q4EJ++) {
+		Q5AB = Q5Z5[Q4EJ];
+		Q45B(Q5AB, key);
+	}
+	if (Q5AP != NULL()) {
+		Q45B(Q5AP, key);
+	}
+	attachScript(key, "housekey");
+	return(0x01);
+}
+
+function int Q4WZ(obj Q5AO, obj Q4H5, obj user) {
+	transferAllResources(Q5AO, Q4H5);
+	Q59B(Q5AO);
+	obj Q5AB = NULL();
+	if (hasObjVar(Q5AO, "myhousedoor")) {
+		Q5AB = getobjvar_obj(Q5AO, "myhousedoor");
+	}
+	obj Q5AP = NULL();
+	if (hasObjVar(Q5AO, "myhousesign")) {
+		Q5AP = getobjvar_obj(Q5AO, "myhousesign");
+	}
+	string Q4F8 = getName(user);
+	if (Q5AP != NULL()) {
+		setObjVar(Q5AP, "creatorId", user);
+		setObjVar(Q5AP, "creatorName", Q4F8);
+	} else {
+		setObjVar(Q5AO, "creatorId", user);
+		setObjVar(Q5AO, "creatorName", Q4F8);
+	}
+	int Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x00);
+	Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x01);
+	if (Q5AO != NULL()) {
+		deleteObject(Q4H5);
+	}
+	return(0x01);
+}
+
+trigger targetloc {
+	if (!isInMap(place)) {
+		return(0x00);
+	}
+	if (!Q58Z(user, this)) {
+		return(0x00);
+	}
+	obj Q5AO = Q4WU(this, user, place);
+	if (Q5AO != NULL()) {
+		int Q5ND = Q4WZ(Q5AO, this, user);
+	}
+	return(0x01);
+}
+
+trigger use {
+	if (!Q58Z(user, this)) {
+		return(0x00);
+	}
+	int Q65M;
+	if (!hasObjVar(this, "myhousetype")) {
+		Q65M = 0x00;
+	} else {
+		Q65M = getobjvar_int(this, "myhousetype");
+	}
+	loc Q63N;
+	loc Q48Y;
+	int Q4XN = Q4WW(Q65M, 0x00);
+	int Q69W = 0x00;
+	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+		Q69W = getY(Q48Y);
+	}
+	barkTo(user, user, "Where do you wish to build the house?");
+	targetlocmulti(user, this, Q4XN, 0x00, Q69W, 0x00);
+	return(0x01);
+}
+
+trigger creation {
+	int Q5AU = 0x00;
+	if (!hasObjVar(this, "myhousetype")) {
+		setObjVar(this, "myhousetype", Q5AU);
+	} else {
+		Q5AU = getobjvar_int(this, "myhousetype");
+	}
+	setObjVar(this, "mybasevalue", Q4WX(Q5AU));
+	return(0x01);
+}
+
+trigger canbuy {
+	if (!getCompileFlag(0x02)) {
+		return(0x01);
+	}
+	if (!Q590(buyer, this)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4WV (5 shown) ---
+[dmill.m line 3]
+    1: inherits housedeed;
+    2: 
+→   3: function void Q4WV(obj Q5AO, loc Q5CV) {
+    4: 	obj Q63A;
+    5: 	if (Q5AO != NULL()) {
+    6: 		loc Q5IO;
+    7: 		Q5IO = Q5CV;
+    8: 		changeLoc(Q5IO, 0x05, 0x00 - 0x06, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x0943, Q5IO);
+   10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x00 - 0x01, 0x00, 0x00);
+
+[dsmith.m line 3]
+    1: inherits housedeed;
+    2: 
+→   3: function void Q4WV(obj Q5AO, loc Q5CV) {
+    4: 	obj Q63A;
+    5: 	loc Q5IO;
+    6: 	if (Q5AO != NULL()) {
+    7: 		Q5IO = Q5CV;
+    8: 		changeLoc(Q5IO, 0x03, 0x02, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x197A, Q5IO);
+   10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x01, 0x00, 0x00);
+
+[dtailor.m line 3]
+    1: inherits housedeed;
+    2: 
+→   3: function void Q4WV(obj Q5AO, loc Q5CV) {
+    4: 	obj Q63A;
+    5: 	loc Q5IO;
+    6: 	if (Q5AO != NULL()) {
+    7: 		Q5IO = Q5CV;
+    8: 		changeLoc(Q5IO, 0x05, 0x02, 0x07);
+    9: 		Q63A = createGlobalObjectAt(0x1061, Q5IO);
+   10: 		Q4X0(Q63A);
+   11: 		changeLoc(Q5IO, 0x01, 0x00, 0x00);
+
+[housedeed.m line 3]
+    1: inherits housestuff;
+    2: 
+→   3: function void Q4WV(obj Q5AO, loc Q5CV) {
+    4: 	return();
+    5: }
+    6: 
+    7: function obj Q4WU(obj Q4H5, obj user, loc place) {
+    8: 	int Q65M;
+    9: 	if (!isHousingOkay(place, 0x01)) {
+   10: 		barkTo(user, user, "Housing can not be created in this area.");
+   11: 		return(NULL());
+
+[housedeed.m line 26]
+   18: 	loc Q5CV = Q4X1(Q65M, place);
+   19: 	Q5NG = (0x00 - 0x07);
+   20: 	obj Q5AO = Q4X5(Q65M, Q5CV);
+   21: 	if (Q5AO == NULL()) {
+   22: 		string Q58D = Q592(Q5NG, "house", "valid terrain");
+   23: 		barkTo(user, user, Q58D);
+   24: 		return(Q5AO);
+   25: 	}
+→  26: 	Q4WV(Q5AO, Q5CV);
+   27: 	setObjVar(Q5AO, "mydeed", Q4H5);
+   28: 	return(Q5AO);
+   29: }
+   30: 
+   31: function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+   32: 	loc Q575 = getLocation(user);
+   33: 	loc Q4VS = getLocation(Q5AB);
+   34: 	moveDir(Q4VS, 0x04);
+
+
+--- CALL SITES: Q4WT (3 shown) ---
+[housedeed.m line 31]
+   23: 		barkTo(user, user, Q58D);
+   24: 		return(Q5AO);
+   25: 	}
+   26: 	Q4WV(Q5AO, Q5CV);
+   27: 	setObjVar(Q5AO, "mydeed", Q4H5);
+   28: 	return(Q5AO);
+   29: }
+   30: 
+→  31: function int Q4WT(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+   32: 	loc Q575 = getLocation(user);
+   33: 	loc Q4VS = getLocation(Q5AB);
+   34: 	moveDir(Q4VS, 0x04);
+   35: 	list Q51X = 0x100E, 0x100F, 0x1010, 0x1013;
+   36: 	int num = random(0x00, (numInList(Q51X) - 0x01));
+   37: 	int Q51W = Q51X[num];
+   38: 	obj key = NULL();
+   39: 	obj Q47G = NULL();
+
+[housedeed.m line 102]
+   94: 	string Q4F8 = getName(user);
+   95: 	if (Q5AP != NULL()) {
+   96: 		setObjVar(Q5AP, "creatorId", user);
+   97: 		setObjVar(Q5AP, "creatorName", Q4F8);
+   98: 	} else {
+   99: 		setObjVar(Q5AO, "creatorId", user);
+  100: 		setObjVar(Q5AO, "creatorName", Q4F8);
+  101: 	}
+→ 102: 	int Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x00);
+  103: 	Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x01);
+  104: 	if (Q5AO != NULL()) {
+  105: 		deleteObject(Q4H5);
+  106: 	}
+  107: 	return(0x01);
+  108: }
+  109: 
+  110: trigger targetloc {
+
+[housedeed.m line 103]
+   95: 	if (Q5AP != NULL()) {
+   96: 		setObjVar(Q5AP, "creatorId", user);
+   97: 		setObjVar(Q5AP, "creatorName", Q4F8);
+   98: 	} else {
+   99: 		setObjVar(Q5AO, "creatorId", user);
+  100: 		setObjVar(Q5AO, "creatorName", Q4F8);
+  101: 	}
+  102: 	int Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x00);
+→ 103: 	Q5NC = Q4WT(user, Q5AO, Q5AB, Q5AP, 0x01);
+  104: 	if (Q5AO != NULL()) {
+  105: 		deleteObject(Q4H5);
+  106: 	}
+  107: 	return(0x01);
+  108: }
+  109: 
+  110: trigger targetloc {
+  111: 	if (!isInMap(place)) {
+
+
+=== SCRIPT: housekey.m ===
+Inherits: housestuff → multistuff → add_door_to_key → lock_it → globals
+
+Q-CODES TO NAME:
+  housekey.Q53Q  [function]
+
+--- FULL SOURCE: housekey.m ---
+inherits housestuff;
+
+trigger creation {
+	setObjVar(this, "predesc", "a house key");
+	setObjVar(this, "lookAtText", "a house key");
+	return(0x01);
+}
+
+function void Q53Q(obj it) {
+	attachScript(it, "lockdown");
+	return();
+}
+
+function void Q666(obj it) {
+	detachScript(it, "lockdown");
+	return();
+}
+
+function int Q50T(obj it) {
+	return(hasScript(it, "lockdown"));
+}
+
+function int Q4X7(obj key, obj house) {
+	list Q667;
+	getObjListVar(Q667, key, "whatIUnlock");
+	list Q5Z5;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
+	}
+	int Q55T = numInList(Q5Z5);
+	for (int Q4EJ = 0x00; Q4EJ < Q55T; Q4EJ++) {
+		if (isInList(Q667, Q5Z5[Q4EJ])) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+function int Q4X8(obj key, obj Q68S, obj it) {
+	loc where = getLocation(Q68S);
+	obj house = Q4YP(Q68S, where);
+	if (!isValid(house)) {
+		systemMessage(Q68S, "You are not around your house.");
+		return(0x00);
+	}
+	if (!Q4X7(key, house)) {
+		systemMessage(Q68S, "This key is not for this house.");
+		return(0x00);
+	}
+	if (Q50T(it)) {
+		Q666(it);
+		systemMessage(Q68S, "You release that locked down object.");
+	} else {
+		Q53Q(it);
+		systemMessage(Q68S, "You lock that down.");
+	}
+	return(0x01);
+}
+
+function int Q4VG(obj it) {
+	return(hasScript(it, "locked"));
+}
+
+function int Q51P(obj key, obj it) {
+	list Q667;
+	getObjListVar(Q667, key, "whatIUnlock");
+	return(isInList(Q667, it));
+}
+
+
+--- CALL SITES: Q53Q (2 shown) ---
+[housekey.m line 9]
+    1: inherits housestuff;
+    2: 
+    3: trigger creation {
+    4: 	setObjVar(this, "predesc", "a house key");
+    5: 	setObjVar(this, "lookAtText", "a house key");
+    6: 	return(0x01);
+    7: }
+    8: 
+→   9: function void Q53Q(obj it) {
+   10: 	attachScript(it, "lockdown");
+   11: 	return();
+   12: }
+   13: 
+   14: function void Q666(obj it) {
+   15: 	detachScript(it, "lockdown");
+   16: 	return();
+   17: }
+
+[housekey.m line 54]
+   46: 	if (!Q4X7(key, house)) {
+   47: 		systemMessage(Q68S, "This key is not for this house.");
+   48: 		return(0x00);
+   49: 	}
+   50: 	if (Q50T(it)) {
+   51: 		Q666(it);
+   52: 		systemMessage(Q68S, "You release that locked down object.");
+   53: 	} else {
+→  54: 		Q53Q(it);
+   55: 		systemMessage(Q68S, "You lock that down.");
+   56: 	}
+   57: 	return(0x01);
+   58: }
+   59: 
+   60: function int Q4VG(obj it) {
+   61: 	return(hasScript(it, "locked"));
+   62: }
+

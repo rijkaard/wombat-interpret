@@ -1,0 +1,1362 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+removeSpecificItem(list, any)
+clearList(list)
+printList(list)
+int hasScript(obj, str)
+attachscript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+shortCallback(obj, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+multiMessageToLoc(loc, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int equipObj(obj, obj, int)
+setType(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+faceHere(obj, int)
+int isInContainer(obj)
+obj containedBy(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getMasterObjLoc(int)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+int getSkillLevel(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+int getQuantity(obj)
+str getName(obj)
+debugMessage(str)
+str objToStr(obj)
+obj requestCreateObjectAt(int, loc)
+destroyOne(obj)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+int canHold(obj, obj)
+
+=== SCRIPT: torch.m ===
+Inherits: itemmanip → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  torch.Q659  [function]
+  torch.Q659:Q62A  [local/param]
+  torch.Q659:Q527  [local/param]
+  torch.Q659:Q47F  [local/param]
+  torch.Q659:Q5BO  [local/param]
+  torch.Q659:Q5CB  [local/param]
+  torch.Q658  [function]
+  torch.Q658:Q62A  [local/param]
+  torch.Q49C  [function]
+  torch.Q49C:Q62A  [local/param]
+
+--- FULL SOURCE: torch.m ---
+inherits itemmanip;
+
+forward void Q49C();
+
+forward void Q63J(obj user);
+
+function int Q532() {
+	int Q62A = getObjType(this);
+	switch(Q62A) {
+	case 0x0A28
+	case 0x0F64
+	case 0x0F6B
+		setObjVar(this, "burning", 0x00);
+		break;
+	case 0x0A18
+	case 0x0A1D
+	case 0x0A25
+		setObjVar(this, "fuel", 0x64);
+		setObjVar(this, "burning", 0x00);
+		break;
+	case 0x0B1A
+	case 0x0A0F
+	case 0x0A15
+	case 0x0A1A
+	case 0x0A22
+	case 0x0A12
+		setObjVar(this, "fuel", 0x64);
+		setObjVar(this, "burning", 0x01);
+		callback(this, 0x1E, 0x39);
+		break;
+	case 0x0A26
+	case 0x0A27
+	case 0x0A29
+	case 0x1853
+	case 0x1857
+	case 0x1849
+	case 0x184D
+		setObjVar(this, "burning", 0x00);
+		break;
+	case 0x0B1A
+	case 0x0B1D
+	case 0x0B26
+	case 0x1854
+	case 0x1858
+	case 0x184A
+	case 0x184E
+		setObjVar(this, "burning", 0x01);
+		break;
+	}
+	return(0x01);
+}
+
+function int Q659(obj user) {
+	int Q62A = getObjType(this);
+	if (hasObjVar(this, "fuel")) {
+		int fuel = getObjVar(this, "fuel");
+	}
+	switch(Q62A) {
+	case 0x0A26
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x0B1A);
+		break;
+	case 0x0A27
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x0B1D);
+		break;
+	case 0x0A29
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x0B26);
+		break;
+	case 0x1853
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x1854);
+		break;
+	case 0x1857
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x1858);
+		break;
+	case 0x1849
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x184A);
+		break;
+	case 0x184D
+		setObjVar(this, "burning", 0x01);
+		setType(this, 0x184E);
+		break;
+	case 0x0A28
+		int Q527;
+		obj Q47F = getBackpack(user);
+		obj Q5BO = requestCreateObjectAt(0x0A0F, getLocation(user));
+		setObjVar(this, "fuel", 0x64);
+		setObjVar(Q5BO, "burning", 0x01);
+		attachscript(Q5BO, "torch");
+		callback(Q5BO, 0x1E, 0x39);
+		if (!isInContainer(this)) {
+			Q527 = teleport(Q5BO, getLocation(this));
+			if (getQuantity(this) > 0x01) {
+				destroyOne(this);
+				if (canHold(Q47F, this)) {
+					systemMessage(user, "You put the remaining unlit candles into your backpack.");
+					Q527 = putObjContainer(this, Q47F);
+				} else {
+					systemMessage(user, "You put the remaining unlit candles at your feet.");
+					Q527 = teleport(this, getLocation(user));
+				}
+			}
+		} else {
+			destroyOne(this);
+			if (getItemAtSlot(user, 0x02) != NULL()) {
+				systemMessage(user, "You cannot hold the candle, so it has been placed at your feet.");
+			} else {
+				Q527 = equipObj(Q5BO, user, 0x02);
+				systemMessage(user, "You put the candle in your left hand.");
+			}
+		}
+		if (getQuantity(this) == 0x01) {
+			destroyOne(this);
+		}
+		break;
+	case 0x0F64
+	case 0x0F6B
+		Q47F = getBackpack(user);
+		obj Q5CB = requestCreateObjectAt(0x0A12, getLocation(user));
+		setObjVar(this, "fuel", 0x64);
+		setObjVar(Q5CB, "burning", 0x01);
+		attachscript(Q5CB, "torch");
+		callback(Q5CB, 0x1E, 0x39);
+		if (!isInContainer(this)) {
+			Q527 = teleport(Q5CB, getLocation(this));
+			if (getQuantity(this) > 0x01) {
+				destroyOne(this);
+				if (canHold(Q47F, this)) {
+					systemMessage(user, "You put the remaining unlit torches into your backpack.");
+					Q527 = putObjContainer(this, Q47F);
+				} else {
+					systemMessage(user, "You put the remaining unlit torches at your feet.");
+					Q527 = teleport(this, getLocation(user));
+				}
+			}
+		} else {
+			destroyOne(this);
+			if (getItemAtSlot(user, 0x02) != NULL()) {
+				systemMessage(user, "You cannot hold the torch, so it has been placed at your feet.");
+			} else {
+				Q527 = equipObj(Q5CB, user, 0x02);
+				systemMessage(user, "You put the torch in your left hand.");
+			}
+		}
+		if (getQuantity(this) == 0x01) {
+			destroyOne(this);
+		}
+		break;
+	case 0x0A18
+	case 0x0A1D
+	case 0x0A25
+		if (fuel > 0x00) {
+			setObjVar(this, "burning", 0x01);
+			callback(this, 0x1E, 0x39);
+			setType(this, Q62A - 0x03);
+		} else {
+			systemMessage(user, "The lantern is out of fuel.");
+		}
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	sfx(getLocation(this), 0x47, 0x00);
+	return(0x01);
+}
+
+function int Q658(obj user) {
+	int Q62A = getObjType(this);
+	if (hasObjVar(this, "fuel")) {
+		int fuel = getObjVar(this, "fuel");
+	}
+	switch(Q62A) {
+	case 0x0B1A
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A26);
+		break;
+	case 0x0B1D
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A27);
+		break;
+	case 0x0B26
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A29);
+		break;
+	case 0x1854
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x1853);
+		break;
+	case 0x1858
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x1857);
+		break;
+	case 0x184A
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x1849);
+		break;
+	case 0x184E
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x184D);
+		break;
+	case 0x0A0F
+		systemMessage(user, "You blow out the candle, and discard it.");
+		destroyOne(this);
+		break;
+	case 0x0A12
+		systemMessage(user, "You douse the torch, and discard it.");
+		destroyOne(this);
+		break;
+	case 0x0A15
+	case 0x0A1A
+	case 0x0A22
+		setObjVar(this, "burning", 0x00);
+		setType(this, Q62A + 0x03);
+		break;
+	default
+		return(0x00);
+		break;
+	}
+	sfx(getLocation(this), 0x47, 0x00);
+	return(0x01);
+}
+
+function void Q63J(obj user) {
+	if (!Q659(user)) {
+		int Q527 = Q658(user);
+	}
+	return();
+}
+
+function void Q49C() {
+	int Q62A = getObjType(this);
+	switch(Q62A) {
+	case 0x0A0F
+	case 0x0A28
+	case 0x0A12
+		deleteObject(this);
+	case 0x0A15
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A18);
+		break;
+	case 0x0A1A
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A1D);
+		break;
+	case 0x0A22
+		setObjVar(this, "burning", 0x00);
+		setType(this, 0x0A25);
+		break;
+	}
+	return();
+}
+
+trigger creation {
+	return(Q532());
+}
+
+trigger use {
+	Q63J(user);
+	return(0x01);
+}
+
+trigger callback(0x39) {
+	int burning = getObjVar(this, "burning");
+	if (burning == 0x01) {
+		int fuel = getObjVar(this, "fuel");
+		setObjVar(this, "fuel", fuel - 0x01);
+		if (fuel - 0x01 > 0x00) {
+			callback(this, 0x1E, 0x39);
+		} else {
+			Q49C();
+		}
+	}
+	return(0x01);
+}
+
+trigger wasdropped {
+	int Q62A = getObjType(this);
+	int Q4Q1;
+	obj container;
+	int burning = getObjVar(this, "burning");
+	if (burning == 0x01) {
+		container = containedBy(this);
+		obj Q4O2;
+		if (container != NULL()) {
+			Q4O2 = getItemAtSlot(dropper, 0x01);
+			if (Q4O2 == this) {
+				return(0x01);
+			}
+			Q4O2 = getItemAtSlot(dropper, 0x02);
+			if (Q4O2 == this) {
+				return(0x01);
+			}
+			Q63J(dropper);
+		}
+	}
+	return(0x01);
+}
+
+trigger message("ignite") {
+	obj Q68S = args[0x00];
+	int Q527 = Q659(Q68S);
+	return(0x00);
+}
+
+trigger message("douse") {
+	obj Q68S = args[0x00];
+	int Q527 = Q658(Q68S);
+	return(0x00);
+}
+
+trigger message("toggle") {
+	obj Q68S = args[0x00];
+	Q63J(Q68S);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q659 (3 shown) ---
+[torch.m line 53]
+   45: 	case 0x184A
+   46: 	case 0x184E
+   47: 		setObjVar(this, "burning", 0x01);
+   48: 		break;
+   49: 	}
+   50: 	return(0x01);
+   51: }
+   52: 
+→  53: function int Q659(obj user) {
+   54: 	int Q62A = getObjType(this);
+   55: 	if (hasObjVar(this, "fuel")) {
+   56: 		int fuel = getObjVar(this, "fuel");
+   57: 	}
+   58: 	switch(Q62A) {
+   59: 	case 0x0A26
+   60: 		setObjVar(this, "burning", 0x01);
+   61: 		setType(this, 0x0B1A);
+
+[torch.m line 229]
+  221: 		return(0x00);
+  222: 		break;
+  223: 	}
+  224: 	sfx(getLocation(this), 0x47, 0x00);
+  225: 	return(0x01);
+  226: }
+  227: 
+  228: function void Q63J(obj user) {
+→ 229: 	if (!Q659(user)) {
+  230: 		int Q527 = Q658(user);
+  231: 	}
+  232: 	return();
+  233: }
+  234: 
+  235: function void Q49C() {
+  236: 	int Q62A = getObjType(this);
+  237: 	switch(Q62A) {
+
+[torch.m line 306]
+  298: 			Q63J(dropper);
+  299: 		}
+  300: 	}
+  301: 	return(0x01);
+  302: }
+  303: 
+  304: trigger message("ignite") {
+  305: 	obj Q68S = args[0x00];
+→ 306: 	int Q527 = Q659(Q68S);
+  307: 	return(0x00);
+  308: }
+  309: 
+  310: trigger message("douse") {
+  311: 	obj Q68S = args[0x00];
+  312: 	int Q527 = Q658(Q68S);
+  313: 	return(0x00);
+  314: }
+
+
+--- CALL SITES: Q658 (3 shown) ---
+[torch.m line 172]
+  164: 	default
+  165: 		return(0x00);
+  166: 		break;
+  167: 	}
+  168: 	sfx(getLocation(this), 0x47, 0x00);
+  169: 	return(0x01);
+  170: }
+  171: 
+→ 172: function int Q658(obj user) {
+  173: 	int Q62A = getObjType(this);
+  174: 	if (hasObjVar(this, "fuel")) {
+  175: 		int fuel = getObjVar(this, "fuel");
+  176: 	}
+  177: 	switch(Q62A) {
+  178: 	case 0x0B1A
+  179: 		setObjVar(this, "burning", 0x00);
+  180: 		setType(this, 0x0A26);
+
+[torch.m line 230]
+  222: 		break;
+  223: 	}
+  224: 	sfx(getLocation(this), 0x47, 0x00);
+  225: 	return(0x01);
+  226: }
+  227: 
+  228: function void Q63J(obj user) {
+  229: 	if (!Q659(user)) {
+→ 230: 		int Q527 = Q658(user);
+  231: 	}
+  232: 	return();
+  233: }
+  234: 
+  235: function void Q49C() {
+  236: 	int Q62A = getObjType(this);
+  237: 	switch(Q62A) {
+  238: 	case 0x0A0F
+
+[torch.m line 312]
+  304: trigger message("ignite") {
+  305: 	obj Q68S = args[0x00];
+  306: 	int Q527 = Q659(Q68S);
+  307: 	return(0x00);
+  308: }
+  309: 
+  310: trigger message("douse") {
+  311: 	obj Q68S = args[0x00];
+→ 312: 	int Q527 = Q658(Q68S);
+  313: 	return(0x00);
+  314: }
+  315: 
+  316: trigger message("toggle") {
+  317: 	obj Q68S = args[0x00];
+  318: 	Q63J(Q68S);
+  319: 	return(0x00);
+  320: }
+
+
+--- CALL SITES: Q49C (3 shown) ---
+[torch.m line 3]
+    1: inherits itemmanip;
+    2: 
+→   3: forward void Q49C();
+    4: 
+    5: forward void Q63J(obj user);
+    6: 
+    7: function int Q532() {
+    8: 	int Q62A = getObjType(this);
+    9: 	switch(Q62A) {
+   10: 	case 0x0A28
+   11: 	case 0x0F64
+
+[torch.m line 235]
+  227: 
+  228: function void Q63J(obj user) {
+  229: 	if (!Q659(user)) {
+  230: 		int Q527 = Q658(user);
+  231: 	}
+  232: 	return();
+  233: }
+  234: 
+→ 235: function void Q49C() {
+  236: 	int Q62A = getObjType(this);
+  237: 	switch(Q62A) {
+  238: 	case 0x0A0F
+  239: 	case 0x0A28
+  240: 	case 0x0A12
+  241: 		deleteObject(this);
+  242: 	case 0x0A15
+  243: 		setObjVar(this, "burning", 0x00);
+
+[torch.m line 275]
+  267: trigger callback(0x39) {
+  268: 	int burning = getObjVar(this, "burning");
+  269: 	if (burning == 0x01) {
+  270: 		int fuel = getObjVar(this, "fuel");
+  271: 		setObjVar(this, "fuel", fuel - 0x01);
+  272: 		if (fuel - 0x01 > 0x00) {
+  273: 			callback(this, 0x1E, 0x39);
+  274: 		} else {
+→ 275: 			Q49C();
+  276: 		}
+  277: 	}
+  278: 	return(0x01);
+  279: }
+  280: 
+  281: trigger wasdropped {
+  282: 	int Q62A = getObjType(this);
+  283: 	int Q4Q1;
+
+
+=== SCRIPT: towncrier.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  towncrier.Q67N  [function]
+  towncrier.Q67N:Q58D  [local/param]
+  towncrier.Q67N:Q4IC  [local/param]
+  towncrier.Q63Z  [function]
+
+--- FULL SOURCE: towncrier.m ---
+inherits globals;
+
+member obj gm;
+
+member obj Q4F4;
+
+member list Q63X;
+
+trigger 0x0190 enterrange(0x05) {
+	if (numInList(Q63X) < 0x01) {
+		return(0x01);
+	}
+	string Q65L = Q63X[random(0x00, numInList(Q63X) - 0x01)];
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
+	bark(this, "Hear ye! Hear ye!");
+	bark(this, Q65L);
+	return(0x01);
+}
+
+trigger speech("news") {
+	if (numInList(Q63X) < 0x01) {
+		bark(this, "I have no news for thee at this time.");
+		return(0x01);
+	}
+	string Q65L = Q63X[random(0x00, numInList(Q63X) - 0x01)];
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+	bark(this, "Some of the latest news!");
+	bark(this, Q65L);
+	return(0x01);
+}
+
+function void Q67N() {
+	string Q58D;
+	string Q4IC;
+	systemMessage(gm, "TOWN CRIER MESSAGES");
+	for (int i = 0x00; i < numInList(Q63X); i++) {
+		Q4IC = i;
+		Q58D = Q63X[i];
+		systemMessage(gm, Q4IC + ": " + Q58D);
+	}
+	return;
+}
+
+trigger textentry(0x26) {
+	if (sender != gm) {
+		return(0x00);
+	}
+	if (button == 0x00) {
+		systemMessage(gm, "Message entry cancelled.");
+		return(0x00);
+	}
+	string Q58D = "The text '" + text + "' has been added to this town crier.";
+	systemMessage(gm, Q58D);
+	appendToList(Q63X, text);
+	return(0x00);
+}
+
+function loc Q63Z() {
+	return(getMasterObjLoc(0x02));
+}
+
+trigger textentry(0x25) {
+	if (sender != gm) {
+		return(0x00);
+	}
+	if (button == 0x00) {
+		systemMessage(gm, "Message entry cancelled.");
+		return(0x00);
+	}
+	string Q58D = "The text '" + text + "' has been added to town criers.";
+	systemMessage(gm, Q58D);
+	list Q638;
+	appendToList(Q638, text);
+	multiMessageToLoc(Q63Z(), "towncrieraddmessage", Q638);
+	return(0x00);
+}
+
+trigger textentry(0x27) {
+	if (sender != gm) {
+		return(0x00);
+	}
+	if (button == 0x00) {
+		systemMessage(gm, "Message removal cancelled.");
+		return(0x00);
+	}
+	int Q4Y2 = text;
+	if ((Q4Y2 < 0x00) || (Q4Y2 > numInList(Q63X) - 0x01)) {
+		systemMessage(gm, "You have entered an invalid index number.");
+	}
+	string Q58D = Q63X[Q4Y2];
+	string Q61F = "Removing index #" + text + ", message text reading '" + Q58D + "' from all town criers.");
+	systemMessage(gm, Q61F);
+	list args;
+	appendToList(args, Q58D);
+	multiMessageToLoc(Q63Z(), "towncrierremovemessage", args);
+	return(0x00);
+}
+
+trigger message("towncrieraddmessage") {
+	string text = args[0x00];
+	appendToList(Q63X, text);
+	return(0x00);
+}
+
+trigger message("towncrierremovemessage") {
+	string text = args[0x00];
+	removeSpecificItem(Q63X, text);
+	return(0x00);
+}
+
+trigger use {
+	if (!isEditing(user)) {
+		return(0x01);
+	}
+	Q4F4 = this;
+	gm = user;
+	list Q56N;
+	appendToList(Q56N, 0x00);
+	appendToList(Q56N, "View current town crier messages.");
+	appendToList(Q56N, 0x01);
+	appendToList(Q56N, "Add a message to the town criers.");
+	appendToList(Q56N, 0x02);
+	appendToList(Q56N, "Delete a message from the town criers.");
+	appendToList(Q56N, 0x03);
+	appendToList(Q56N, "Add a message to this town crier ONLY.");
+	selectType(gm, Q4F4, 0x3C, "TOWN CRIER CONTROL MENU", Q56N);
+	return(0x00);
+}
+
+trigger typeselected(0x3C) {
+	if (user != gm) {
+		return(0x00);
+	}
+	if (listindex == 0x00) {
+		barkTo(gm, gm, "Town crier update cancelled.");
+		return(0x01);
+	}
+	switch(objtype) {
+	case 0x00
+		Q67N();
+		break;
+	case 0x01
+		systemMessage(gm, "Type in the message you wish to add: ");
+		textEntry(Q4F4, gm, 0x25, 0x00, "");
+		return(0x00);
+		break;
+	case 0x02
+		systemMessage(gm, "Enter the number of the message you wish to remove: ");
+		textEntry(Q4F4, gm, 0x27, 0x00, "");
+		return(0x00);
+		break;
+	case 0x03
+		systemMessage(gm, "Type in the message you wish to add: ");
+		textEntry(Q4F4, gm, 0x26, 0x00, "");
+		return(0x00);
+		break;
+	default
+		break;
+	}
+	return(0x01);
+}
+
+function void Q63Y(obj it) {
+	list Q638;
+	appendToList(Q638, it);
+	multiMessageToLoc(Q63Z(), "towncrieradd", Q638);
+	return();
+}
+
+function void Q640(obj it) {
+	list Q638;
+	appendToList(Q638, it);
+	multiMessageToLoc(Q63Z(), "towncrierremove", Q638);
+	return();
+}
+
+trigger creation {
+	Q63Y(this);
+	return(0x01);
+}
+
+trigger objectloaded {
+	Q63Y(this);
+	return(0x01);
+}
+
+trigger destroyed {
+	Q640(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q67N (2 shown) ---
+[towncrier.m line 32]
+   24: 	}
+   25: 	string Q65L = Q63X[random(0x00, numInList(Q63X) - 0x01)];
+   26: 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
+   27: 	bark(this, "Some of the latest news!");
+   28: 	bark(this, Q65L);
+   29: 	return(0x01);
+   30: }
+   31: 
+→  32: function void Q67N() {
+   33: 	string Q58D;
+   34: 	string Q4IC;
+   35: 	systemMessage(gm, "TOWN CRIER MESSAGES");
+   36: 	for (int i = 0x00; i < numInList(Q63X); i++) {
+   37: 		Q4IC = i;
+   38: 		Q58D = Q63X[i];
+   39: 		systemMessage(gm, Q4IC + ": " + Q58D);
+   40: 	}
+
+[towncrier.m line 140]
+  132: 		return(0x00);
+  133: 	}
+  134: 	if (listindex == 0x00) {
+  135: 		barkTo(gm, gm, "Town crier update cancelled.");
+  136: 		return(0x01);
+  137: 	}
+  138: 	switch(objtype) {
+  139: 	case 0x00
+→ 140: 		Q67N();
+  141: 		break;
+  142: 	case 0x01
+  143: 		systemMessage(gm, "Type in the message you wish to add: ");
+  144: 		textEntry(Q4F4, gm, 0x25, 0x00, "");
+  145: 		return(0x00);
+  146: 		break;
+  147: 	case 0x02
+  148: 		systemMessage(gm, "Enter the number of the message you wish to remove: ");
+
+
+--- CALL SITES: Q63Z (5 shown) ---
+[towncrier.m line 58]
+   50: 		return(0x00);
+   51: 	}
+   52: 	string Q58D = "The text '" + text + "' has been added to this town crier.";
+   53: 	systemMessage(gm, Q58D);
+   54: 	appendToList(Q63X, text);
+   55: 	return(0x00);
+   56: }
+   57: 
+→  58: function loc Q63Z() {
+   59: 	return(getMasterObjLoc(0x02));
+   60: }
+   61: 
+   62: trigger textentry(0x25) {
+   63: 	if (sender != gm) {
+   64: 		return(0x00);
+   65: 	}
+   66: 	if (button == 0x00) {
+
+[towncrier.m line 74]
+   66: 	if (button == 0x00) {
+   67: 		systemMessage(gm, "Message entry cancelled.");
+   68: 		return(0x00);
+   69: 	}
+   70: 	string Q58D = "The text '" + text + "' has been added to town criers.";
+   71: 	systemMessage(gm, Q58D);
+   72: 	list Q638;
+   73: 	appendToList(Q638, text);
+→  74: 	multiMessageToLoc(Q63Z(), "towncrieraddmessage", Q638);
+   75: 	return(0x00);
+   76: }
+   77: 
+   78: trigger textentry(0x27) {
+   79: 	if (sender != gm) {
+   80: 		return(0x00);
+   81: 	}
+   82: 	if (button == 0x00) {
+
+[towncrier.m line 95]
+   87: 	if ((Q4Y2 < 0x00) || (Q4Y2 > numInList(Q63X) - 0x01)) {
+   88: 		systemMessage(gm, "You have entered an invalid index number.");
+   89: 	}
+   90: 	string Q58D = Q63X[Q4Y2];
+   91: 	string Q61F = "Removing index #" + text + ", message text reading '" + Q58D + "' from all town criers.");
+   92: 	systemMessage(gm, Q61F);
+   93: 	list args;
+   94: 	appendToList(args, Q58D);
+→  95: 	multiMessageToLoc(Q63Z(), "towncrierremovemessage", args);
+   96: 	return(0x00);
+   97: }
+   98: 
+   99: trigger message("towncrieraddmessage") {
+  100: 	string text = args[0x00];
+  101: 	appendToList(Q63X, text);
+  102: 	return(0x00);
+  103: }
+
+[towncrier.m line 166]
+  158: 		break;
+  159: 	}
+  160: 	return(0x01);
+  161: }
+  162: 
+  163: function void Q63Y(obj it) {
+  164: 	list Q638;
+  165: 	appendToList(Q638, it);
+→ 166: 	multiMessageToLoc(Q63Z(), "towncrieradd", Q638);
+  167: 	return();
+  168: }
+  169: 
+  170: function void Q640(obj it) {
+  171: 	list Q638;
+  172: 	appendToList(Q638, it);
+  173: 	multiMessageToLoc(Q63Z(), "towncrierremove", Q638);
+  174: 	return();
+
+[towncrier.m line 173]
+  165: 	appendToList(Q638, it);
+  166: 	multiMessageToLoc(Q63Z(), "towncrieradd", Q638);
+  167: 	return();
+  168: }
+  169: 
+  170: function void Q640(obj it) {
+  171: 	list Q638;
+  172: 	appendToList(Q638, it);
+→ 173: 	multiMessageToLoc(Q63Z(), "towncrierremove", Q638);
+  174: 	return();
+  175: }
+  176: 
+  177: trigger creation {
+  178: 	Q63Y(this);
+  179: 	return(0x01);
+  180: }
+  181: 
+
+
+=== SCRIPT: tracking.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  tracking.Q4RJ  [function]
+  tracking.Q4RJ:Q4IE  [local/param]
+
+--- FULL SOURCE: tracking.m ---
+inherits sk_table;
+
+member list Q5FB;
+
+forward void cleanup();
+
+forward void Q4RJ(string , loc , loc );
+
+trigger message("canUseSkill") {
+	return(0x00);
+}
+
+trigger callback(0x4D) {
+	detachScript(this, "tracking");
+	return(0x00);
+}
+
+trigger message("useSkill") {
+	clearList(Q5FB);
+	callback(this, 0x0A, 0x4D);
+	int Q4Q1;
+	Q4Q1 = testSkill(this, 0x26);
+	int Q5TE = getSkillLevel(this, 0x26);
+	if (Q5TE == 0x00) {
+		systemMessage(this, "Tracking failed.");
+		return(0x00);
+	}
+	loc Q66U = getLocation(this);
+	loc Q469;
+	list Q57U;
+	int Q61W;
+	list Q643 = 0x2122, "Animals", 0x20D8, "Creatures", 0x2106, "People";
+	selectType(this, this, 0x25, "What do you wish to track?", Q643);
+	cleanup();
+	return(0x00);
+}
+
+trigger typeselected(0x25) {
+	trackingTypeSelected(Q5FB, this, listindex, objtype, getLocation(this));
+	return(0x00);
+}
+
+trigger typeselected(0x29) {
+	if (listindex == 0x00) {
+		debugMessage("Selecttype aborted");
+		cleanup();
+		return(0x00);
+	}
+	if (0x00) {
+		printList(Q5FB);
+		obj Q4XN;
+		string Q5WR;
+		for (int i = 0x00; i < numInList(Q5FB); i++) {
+			Q4XN = Q5FB[i];
+			Q5WR = objToStr(Q4XN);
+			debugMessage("" + Q5WR + " " + getObjType(Q4XN) + " " + getName(Q4XN));
+		}
+		debugMessage("listindex = " + (listindex - 0x01));
+		debugMessage("yes, I put it up after adding the clearlist");
+	}
+	obj trackee = Q5FB[listindex - 0x01];
+	attachscript(this, "useristracking");
+	setObjVar(this, "trackee", trackee);
+	callback(this, 0x01, 0x50);
+	callback(this, 0x96, 0x51);
+	return(0x00);
+}
+
+function void cleanup() {
+	clearList(Q5FB);
+	if (hasScript(this, "useristracking")) {
+		shortCallback(this, 0x01, 0x51);
+	}
+	return();
+}
+
+function void Q4RJ(string description, loc Q4VS, loc there) {
+	int Q4IE = getDirectionInternal(Q4VS, there);
+	switch(Q4IE) {
+	case 0x00
+		description = description + "to the North.";
+		break;
+	case 0x01
+		description = description + "to the Northeast.";
+		break;
+	case 0x02
+		description = description + "to the East.";
+		break;
+	case 0x03
+		description = description + "to the Southeast.";
+		break;
+	case 0x04
+		description = description + "to the South.";
+		break;
+	case 0x05
+		description = description + "to the Southwest.";
+		break;
+	case 0x06
+		description = description + "to the West.";
+		break;
+	case 0x07
+		description = description + "to the Northwest.";
+		break;
+	default
+		debugMessage("getDirection: invalid direction returned.");
+		description = description + " in some direction.";
+		break;
+	}
+	return();
+}
+
+
+--- CALL SITES: Q4RJ (5 shown) ---
+[tracking.m line 7]
+    1: inherits sk_table;
+    2: 
+    3: member list Q5FB;
+    4: 
+    5: forward void cleanup();
+    6: 
+→   7: forward void Q4RJ(string , loc , loc );
+    8: 
+    9: trigger message("canUseSkill") {
+   10: 	return(0x00);
+   11: }
+   12: 
+   13: trigger callback(0x4D) {
+   14: 	detachScript(this, "tracking");
+   15: 	return(0x00);
+
+[tracking.m line 77]
+   69: function void cleanup() {
+   70: 	clearList(Q5FB);
+   71: 	if (hasScript(this, "useristracking")) {
+   72: 		shortCallback(this, 0x01, 0x51);
+   73: 	}
+   74: 	return();
+   75: }
+   76: 
+→  77: function void Q4RJ(string description, loc Q4VS, loc there) {
+   78: 	int Q4IE = getDirectionInternal(Q4VS, there);
+   79: 	switch(Q4IE) {
+   80: 	case 0x00
+   81: 		description = description + "to the North.";
+   82: 		break;
+   83: 	case 0x01
+   84: 		description = description + "to the Northeast.";
+   85: 		break;
+
+[useristracking.m line 3]
+    1: inherits globals;
+    2: 
+→   3: forward void Q4RJ(string , int );
+    4: 
+    5: forward void Q47N(obj , int );
+    6: 
+    7: trigger callback(0x50) {
+    8: 	obj trackee = getObjVar(this, "trackee");
+    9: 	if (!isValid(trackee)) {
+   10: 		systemMessage(this, "You have lost your quarry.");
+   11: 		callback(this, 0x01, 0x51);
+
+[useristracking.m line 48]
+   40: 	if (speaker == this) {
+   41: 		callback(this, 0x01, 0x51);
+   42: 	}
+   43: 	return(0x00);
+   44: }
+   45: 
+   46: function void Q47N(obj trackee, int Q4IE) {
+   47: 	string Q47R = getName(trackee) + " is ";
+→  48: 	Q4RJ(Q47R, Q4IE);
+   49: 	ebarkTo(this, this, Q47R);
+   50: 	return();
+   51: }
+   52: 
+   53: function void Q4RJ(string description, int Q4IE) {
+   54: 	switch(Q4IE) {
+   55: 	case 0x00
+   56: 		description = description + "to the North.";
+
+[useristracking.m line 53]
+   45: 
+   46: function void Q47N(obj trackee, int Q4IE) {
+   47: 	string Q47R = getName(trackee) + " is ";
+   48: 	Q4RJ(Q47R, Q4IE);
+   49: 	ebarkTo(this, this, Q47R);
+   50: 	return();
+   51: }
+   52: 
+→  53: function void Q4RJ(string description, int Q4IE) {
+   54: 	switch(Q4IE) {
+   55: 	case 0x00
+   56: 		description = description + "to the North.";
+   57: 		break;
+   58: 	case 0x01
+   59: 		description = description + "to the Northeast.";
+   60: 		break;
+   61: 	case 0x02
+
+
+=== SCRIPT: trap_globals.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  trap_globals.Q4DB  [function]
+  trap_globals.Q4YA  [function]
+
+--- FULL SOURCE: trap_globals.m ---
+inherits globals;
+
+forward void Q4DB();
+
+forward int Q4YA(obj , obj );
+
+function void Q4DB() {
+	removeObjVar(this, "trapLevel");
+	removeObjVar(this, "trapType");
+	return();
+}
+
+function int Q4YA(obj user, obj this) {
+	int locked = 0x00;
+	if (hasObjVar(this, "isLocked")) {
+		locked = getObjVar(this, "isLocked");
+	}
+	return(locked);
+}
+
+trigger creation {
+	setObjVar(this, "isTrap", 0x01);
+	return(0x00);
+}
+
+trigger use {
+	list Q63G;
+	Q63G = user, this;
+	if (!hasObjVar(this, "disabled")) {
+		message(this, "triggerTrap", Q63G);
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4DB (5 shown) ---
+[inscribe.m line 33]
+   25: member list Q5RM;
+   26: 
+   27: member list Q4NI;
+   28: 
+   29: member int finished;
+   30: 
+   31: forward void Q4YH(int Q5UT);
+   32: 
+→  33: forward void Q4DB();
+   34: 
+   35: function int Q65B(obj user, obj usedon) {
+   36: 	if (isAtHome(usedon)) {
+   37: 		systemMessage(user, "That scroll belongs to someone else.");
+   38: 		if (hasObjVar(usedon, "inUse")) {
+   39: 			removeObjVar(usedon, "inUse");
+   40: 		}
+   41: 		return(0x00);
+
+[inscribe.m line 258]
+  250: trigger message("canUseSkill") {
+  251: 	return(0x00);
+  252: }
+  253: 
+  254: trigger callback(0x4D) {
+  255: 	if (!finished) {
+  256: 		systemMessage(this, "You have waited too long to make your inscribe selection, your inscription attempt has timed out.")}
+  257: 	detachScript(this, "inscribe");
+→ 258: 	Q4DB();
+  259: 	return(0x00);
+  260: }
+  261: 
+  262: function void Q5M3(obj it, int Q4MY) {
+  263: 	int Q4H9 = 0x3C;
+  264: 	if (Q4MY) {
+  265: 		Q4H9 = 0x0A;
+  266: 		finished = 0x01;
+
+[inscribe.m line 326]
+  318: 		return(0x00);
+  319: 		break;
+  320: 	}
+  321: 	return(0x01);
+  322: }
+  323: 
+  324: trigger targetobj {
+  325: 	if (!Q61L(user, usedon)) {
+→ 326: 		Q4DB();
+  327: 		Q5M3(this, 0x01);
+  328: 	} else {
+  329: 		Q5M3(this, 0x00);
+  330: 	}
+  331: 	return(0x00);
+  332: }
+  333: 
+  334: function int Q4D7(obj user, int listindex, int objtype) {
+
+[inscribe.m line 375]
+  367: 	if (hasObjVar(Q56M, "inUse")) {
+  368: 		removeObjVar(Q56M, "inUse");
+  369: 	}
+  370: 	return(0x01);
+  371: }
+  372: 
+  373: trigger typeselected(0x1C) {
+  374: 	if (!Q4D7(user, listindex, objtype)) {
+→ 375: 		Q4DB();
+  376: 		Q5M3(this, 0x01);
+  377: 	} else {
+  378: 		Q5M3(this, 0x00);
+  379: 	}
+  380: 	return(0x00);
+  381: }
+  382: 
+  383: function void Q5UV(int listindex, int objtype) {
+
+[inscribe.m line 387]
+  379: 	}
+  380: 	return(0x00);
+  381: }
+  382: 
+  383: function void Q5UV(int listindex, int objtype) {
+  384: 	if (listindex != 0x00) {
+  385: 		Q4YH(objtype - 0x2080);
+  386: 	}
+→ 387: 	Q4DB();
+  388: 	Q5M3(this, 0x01);
+  389: 	return();
+  390: }
+  391: 
+  392: trigger typeselected(0x1D) {
+  393: 	Q5UV(listindex, objtype);
+  394: 	return(0x00);
+  395: }
+
+
+--- CALL SITES: Q4YA (5 shown) ---
+[trap_dart.m line 18]
+   10: 	Q4DB();
+   11: 	detachScript(this, "trap_dart");
+   12: 	return(0x00);
+   13: }
+   14: 
+   15: trigger message("triggerTrap") {
+   16: 	obj user;
+   17: 	user = args[0x00];
+→  18: 	if (Q4YA(user, this) > 0x00) {
+   19: 		return(0x01);
+   20: 	}
+   21: 	barkTo(this, user, "A dart imbeds itself into your flesh.");
+   22: 	int Q52T = 0x01;
+   23: 	if (hasObjVar(this, "trapLevel")) {
+   24: 		Q52T = getObjVar(this, "trapLevel");
+   25: 	}
+   26: 	int damage = random(0x05, 0x0F) * Q52T;
+
+[trap_explosion.m line 18]
+   10: 	Q4DB();
+   11: 	detachScript(this, "trap_explosion");
+   12: 	return(0x00);
+   13: }
+   14: 
+   15: trigger message("triggerTrap") {
+   16: 	obj user;
+   17: 	user = args[0x00];
+→  18: 	if (Q4YA(user, this) > 0x00) {
+   19: 		return(0x01);
+   20: 	}
+   21: 	barkTo(this, user, "You set off a trap!");
+   22: 	int Q52T = 0x01;
+   23: 	if (hasObjVar(this, "trapLevel")) {
+   24: 		Q52T = getObjVar(this, "trapLevel");
+   25: 	}
+   26: 	int damage = random(0x0A, 0x1E) * Q52T;
+
+[trap_globals.m line 5]
+    1: inherits globals;
+    2: 
+    3: forward void Q4DB();
+    4: 
+→   5: forward int Q4YA(obj , obj );
+    6: 
+    7: function void Q4DB() {
+    8: 	removeObjVar(this, "trapLevel");
+    9: 	removeObjVar(this, "trapType");
+   10: 	return();
+   11: }
+   12: 
+   13: function int Q4YA(obj user, obj this) {
+
+[trap_globals.m line 13]
+    5: forward int Q4YA(obj , obj );
+    6: 
+    7: function void Q4DB() {
+    8: 	removeObjVar(this, "trapLevel");
+    9: 	removeObjVar(this, "trapType");
+   10: 	return();
+   11: }
+   12: 
+→  13: function int Q4YA(obj user, obj this) {
+   14: 	int locked = 0x00;
+   15: 	if (hasObjVar(this, "isLocked")) {
+   16: 		locked = getObjVar(this, "isLocked");
+   17: 	}
+   18: 	return(locked);
+   19: }
+   20: 
+   21: trigger creation {
+
+[trap_poison.m line 17]
+    9: trigger message("removeTrap") {
+   10: 	Q4DB();
+   11: 	detachScript(this, "trap_poison");
+   12: 	return(0x00);
+   13: }
+   14: 
+   15: trigger message("triggerTrap") {
+   16: 	obj user = args[0x00];
+→  17: 	if (Q4YA(user, this) > 0x00) {
+   18: 		return(0x01);
+   19: 	}
+   20: 	barkTo(this, user, "A cloud of green gas engulfs your body!");
+   21: 	int Q52T = 0x01;
+   22: 	if (hasObjVar(this, "trapLevel")) {
+   23: 		Q52T = getObjVar(this, "trapLevel");
+   24: 	}
+   25: 	setObjVar(user, "poison_strength", Q52T);
+

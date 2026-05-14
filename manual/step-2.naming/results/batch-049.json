@@ -1,0 +1,19 @@
+{
+  "spelskil.Q4SL": "get_spell_reagents",
+  "spelskil.Q4SL:Q5LQ": "reagents",
+  "spelskil.Q4SL:Q5UT": "spell_index",
+  "spelskil.Q4T5": "get_spell_words",
+  "spelskil.Q4T5:Q5UT": "spell_index",
+  "spelskil.Q4T0": "get_spell_name",
+  "spelskil.Q4T0:Q5UT": "spell_index",
+  "spelskil.Q4SQ": "get_spell_script_name",
+  "spelskil.Q4SQ:Q5UT": "spell_index",
+  "spelskil.Q4T1": "get_spell_circle",
+  "spelskil.Q4T3": "get_scroll_objtype",
+  "spelskil.Q4T3:Q5NC": "objtype",
+  "spelskil.Q4NQ": "can_drink_potion",
+  "spelskil.Q558": "setup_follower",
+  "spelskil.Q558:Q487": "creature",
+  "spelskil.Q558:Q54B": "loyalty",
+  "spelskil.Q558:Q5DC": "is_pet"
+}

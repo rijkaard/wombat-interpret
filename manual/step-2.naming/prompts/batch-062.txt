@@ -1,0 +1,1047 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+int isEquipped(obj)
+obj containedBy(obj)
+addSkillLevel(obj, int, int)
+loseSkillLevel(obj, int, int)
+setInvisible(obj, int)
+int getLightVal(obj)
+setLight(obj, int, int)
+int getResource(I, obj, str, int, int)
+returnResourcesToBank(obj, int, str)
+
+=== SCRIPT: wearclmsy.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearclmsy.Q4HX  [function]
+
+--- FULL SOURCE: wearclmsy.m ---
+inherits wearstat;
+
+trigger creation {
+	Q4HZ = 0x00 - 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearclmsy");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+
+
+=== SCRIPT: wearcunn.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearcunn.Q4HX  [function]
+
+--- FULL SOURCE: wearcunn.m ---
+inherits wearstat;
+
+trigger creation {
+	Q4YI = 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearcunn");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+
+
+=== SCRIPT: wearcurse.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearcurse.Q4HX  [function]
+
+--- FULL SOURCE: wearcurse.m ---
+inherits wearstat;
+
+trigger creation {
+	Q5X6 = 0x00 - 0x0A;
+	Q4HZ = 0x00 - 0x0A;
+	Q4YI = 0x00 - 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearcurse");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+
+
+=== SCRIPT: wearfblmd.m ===
+Inherits: wearstat → spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearfblmd.Q4HX  [function]
+
+--- FULL SOURCE: wearfblmd.m ---
+inherits wearstat;
+
+trigger creation {
+	Q4YI = 0x00 - 0x0A;
+	return(0x01);
+}
+
+function void Q4HX(obj it) {
+	detachScript(it, "wearfblmd");
+	return();
+}
+
+
+--- CALL SITES: Q4HX (5 shown) ---
+[wearagil.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearagil");
+   10: 	return();
+   11: }
+   12: 
+
+[wearbless.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x0A;
+    5: 	Q4HZ = 0x0A;
+    6: 	Q4YI = 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearbless");
+   12: 	return();
+   13: }
+   14: 
+
+[wearclmsy.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4HZ = 0x00 - 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearclmsy");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcunn.m line 8]
+    1: inherits wearstat;
+    2: 
+    3: trigger creation {
+    4: 	Q4YI = 0x0A;
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q4HX(obj it) {
+    9: 	detachScript(it, "wearcunn");
+   10: 	return();
+   11: }
+   12: 
+
+[wearcurse.m line 10]
+    2: 
+    3: trigger creation {
+    4: 	Q5X6 = 0x00 - 0x0A;
+    5: 	Q4HZ = 0x00 - 0x0A;
+    6: 	Q4YI = 0x00 - 0x0A;
+    7: 	return(0x01);
+    8: }
+    9: 
+→  10: function void Q4HX(obj it) {
+   11: 	detachScript(it, "wearcurse");
+   12: 	return();
+   13: }
+   14: 
+
+
+=== SCRIPT: wearinvis.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearinvis.Q53Z  [function]
+
+--- FULL SOURCE: wearinvis.m ---
+inherits spelskil;
+
+trigger creation {
+	shortcallback(this, 0x01, 0x2F);
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x03;
+	setObjVar(this, "charges", charges);
+	return(0x01);
+}
+
+function int Q53Z() {
+	int charges = getObjVar(this, "charges");
+	returnResourcesToBank(this, 0x03, "magic");
+	if (charges <= 0x00) {
+		removeObjVar(this, "charges");
+	} else {
+		setObjVar(this, "charges", charges - 0x01);
+	}
+	return(charges);
+}
+
+trigger equip {
+	if (Q53Z()) {
+		setInvisible(equippedon, 0x01);
+	} else {
+		detachScript(this, "wearinvis");
+	}
+	return(0x01);
+}
+
+trigger unequip {
+	setInvisible(unequippedfrom, 0x00);
+	return(0x01);
+}
+
+trigger time("min:*0") {
+	if (isEquipped(this)) {
+		if (!Q53Z()) {
+			setInvisible(containedBy(this), 0x00);
+			detachScript(this, "wearinvis");
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q53Z (5 shown) ---
+[wearinvis.m line 16]
+    8: trigger callback(0x2F) {
+    9: 	int Q54U;
+   10: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   11: 	int charges = Q54U / 0x03;
+   12: 	setObjVar(this, "charges", charges);
+   13: 	return(0x01);
+   14: }
+   15: 
+→  16: function int Q53Z() {
+   17: 	int charges = getObjVar(this, "charges");
+   18: 	returnResourcesToBank(this, 0x03, "magic");
+   19: 	if (charges <= 0x00) {
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+
+[wearinvis.m line 28]
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+   25: }
+   26: 
+   27: trigger equip {
+→  28: 	if (Q53Z()) {
+   29: 		setInvisible(equippedon, 0x01);
+   30: 	} else {
+   31: 		detachScript(this, "wearinvis");
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger unequip {
+
+[wearinvis.m line 43]
+   35: 
+   36: trigger unequip {
+   37: 	setInvisible(unequippedfrom, 0x00);
+   38: 	return(0x01);
+   39: }
+   40: 
+   41: trigger time("min:*0") {
+   42: 	if (isEquipped(this)) {
+→  43: 		if (!Q53Z()) {
+   44: 			setInvisible(containedBy(this), 0x00);
+   45: 			detachScript(this, "wearinvis");
+   46: 		}
+   47: 	}
+   48: 	return(0x01);
+   49: }
+   50: 
+
+[wearlight.m line 18]
+   10: trigger callback(0x2F) {
+   11: 	int Q54U;
+   12: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   13: 	int charges = Q54U / 0x03;
+   14: 	setObjVar(this, "charges", charges);
+   15: 	return(0x01);
+   16: }
+   17: 
+→  18: function int Q53Z() {
+   19: 	int charges = getObjVar(this, "charges");
+   20: 	returnResourcesToBank(this, 0x03, "magic");
+   21: 	if (charges <= 0x00) {
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+
+[wearlight.m line 30]
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+   27: }
+   28: 
+   29: trigger equip {
+→  30: 	if (Q53Z()) {
+   31: 		Q5FY = getLightVal(equippedon);
+   32: 		setLight(equippedon, 0x0F, 0x01);
+   33: 	} else {
+   34: 		setLight(equippedon, Q5FY, 0x01);
+   35: 		detachScript(this, "wearlight");
+   36: 	}
+   37: 	return(0x01);
+   38: }
+
+
+=== SCRIPT: wearlight.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearlight.Q53Z  [function]
+
+--- FULL SOURCE: wearlight.m ---
+inherits spelskil;
+
+member int Q5FY;
+
+trigger creation {
+	shortcallback(this, 0x01, 0x2F);
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x03;
+	setObjVar(this, "charges", charges);
+	return(0x01);
+}
+
+function int Q53Z() {
+	int charges = getObjVar(this, "charges");
+	returnResourcesToBank(this, 0x03, "magic");
+	if (charges <= 0x00) {
+		removeObjVar(this, "charges");
+	} else {
+		setObjVar(this, "charges", charges - 0x01);
+	}
+	return(charges);
+}
+
+trigger equip {
+	if (Q53Z()) {
+		Q5FY = getLightVal(equippedon);
+		setLight(equippedon, 0x0F, 0x01);
+	} else {
+		setLight(equippedon, Q5FY, 0x01);
+		detachScript(this, "wearlight");
+	}
+	return(0x01);
+}
+
+trigger unequip {
+	setLight(unequippedfrom, Q5FY, 0x01);
+	return(0x01);
+}
+
+trigger time("min:*0") {
+	if (isEquipped(this)) {
+		if (!Q53Z()) {
+			setLight(containedBy(this), Q5FY, 0x01);
+			detachScript(this, "wearlight");
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q53Z (5 shown) ---
+[wearinvis.m line 16]
+    8: trigger callback(0x2F) {
+    9: 	int Q54U;
+   10: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   11: 	int charges = Q54U / 0x03;
+   12: 	setObjVar(this, "charges", charges);
+   13: 	return(0x01);
+   14: }
+   15: 
+→  16: function int Q53Z() {
+   17: 	int charges = getObjVar(this, "charges");
+   18: 	returnResourcesToBank(this, 0x03, "magic");
+   19: 	if (charges <= 0x00) {
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+
+[wearinvis.m line 28]
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+   25: }
+   26: 
+   27: trigger equip {
+→  28: 	if (Q53Z()) {
+   29: 		setInvisible(equippedon, 0x01);
+   30: 	} else {
+   31: 		detachScript(this, "wearinvis");
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger unequip {
+
+[wearinvis.m line 43]
+   35: 
+   36: trigger unequip {
+   37: 	setInvisible(unequippedfrom, 0x00);
+   38: 	return(0x01);
+   39: }
+   40: 
+   41: trigger time("min:*0") {
+   42: 	if (isEquipped(this)) {
+→  43: 		if (!Q53Z()) {
+   44: 			setInvisible(containedBy(this), 0x00);
+   45: 			detachScript(this, "wearinvis");
+   46: 		}
+   47: 	}
+   48: 	return(0x01);
+   49: }
+   50: 
+
+[wearlight.m line 18]
+   10: trigger callback(0x2F) {
+   11: 	int Q54U;
+   12: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   13: 	int charges = Q54U / 0x03;
+   14: 	setObjVar(this, "charges", charges);
+   15: 	return(0x01);
+   16: }
+   17: 
+→  18: function int Q53Z() {
+   19: 	int charges = getObjVar(this, "charges");
+   20: 	returnResourcesToBank(this, 0x03, "magic");
+   21: 	if (charges <= 0x00) {
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+
+[wearlight.m line 30]
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+   27: }
+   28: 
+   29: trigger equip {
+→  30: 	if (Q53Z()) {
+   31: 		Q5FY = getLightVal(equippedon);
+   32: 		setLight(equippedon, 0x0F, 0x01);
+   33: 	} else {
+   34: 		setLight(equippedon, Q5FY, 0x01);
+   35: 		detachScript(this, "wearlight");
+   36: 	}
+   37: 	return(0x01);
+   38: }
+
+
+=== SCRIPT: wearprtct.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearprtct.Q53Z  [function]
+
+--- FULL SOURCE: wearprtct.m ---
+inherits spelskil;
+
+trigger creation {
+	shortcallback(this, 0x01, 0x2F);
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x03;
+	setObjVar(this, "charges", charges);
+	return(0x01);
+}
+
+function int Q53Z() {
+	int charges = getObjVar(this, "charges");
+	returnResourcesToBank(this, 0x03, "magic");
+	if (charges <= 0x00) {
+		removeObjVar(this, "charges");
+	} else {
+		setObjVar(this, "charges", charges - 0x01);
+	}
+	return(charges);
+}
+
+trigger equip {
+	if (Q53Z()) {
+		addSkillLevel(equippedon, 0x05, 0x64);
+	} else {
+		detachScript(this, "wearprtct");
+	}
+	return(0x01);
+}
+
+trigger unequip {
+	loseSkillLevel(unequippedfrom, 0x05, 0x64);
+	return(0x01);
+}
+
+trigger time("min:*0") {
+	if (isEquipped(this)) {
+		if (!Q53Z()) {
+			loseSkillLevel(containedBy(this), 0x05, 0x64);
+			detachScript(this, "wearprtct");
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q53Z (5 shown) ---
+[wearinvis.m line 16]
+    8: trigger callback(0x2F) {
+    9: 	int Q54U;
+   10: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   11: 	int charges = Q54U / 0x03;
+   12: 	setObjVar(this, "charges", charges);
+   13: 	return(0x01);
+   14: }
+   15: 
+→  16: function int Q53Z() {
+   17: 	int charges = getObjVar(this, "charges");
+   18: 	returnResourcesToBank(this, 0x03, "magic");
+   19: 	if (charges <= 0x00) {
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+
+[wearinvis.m line 28]
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+   25: }
+   26: 
+   27: trigger equip {
+→  28: 	if (Q53Z()) {
+   29: 		setInvisible(equippedon, 0x01);
+   30: 	} else {
+   31: 		detachScript(this, "wearinvis");
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger unequip {
+
+[wearinvis.m line 43]
+   35: 
+   36: trigger unequip {
+   37: 	setInvisible(unequippedfrom, 0x00);
+   38: 	return(0x01);
+   39: }
+   40: 
+   41: trigger time("min:*0") {
+   42: 	if (isEquipped(this)) {
+→  43: 		if (!Q53Z()) {
+   44: 			setInvisible(containedBy(this), 0x00);
+   45: 			detachScript(this, "wearinvis");
+   46: 		}
+   47: 	}
+   48: 	return(0x01);
+   49: }
+   50: 
+
+[wearlight.m line 18]
+   10: trigger callback(0x2F) {
+   11: 	int Q54U;
+   12: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   13: 	int charges = Q54U / 0x03;
+   14: 	setObjVar(this, "charges", charges);
+   15: 	return(0x01);
+   16: }
+   17: 
+→  18: function int Q53Z() {
+   19: 	int charges = getObjVar(this, "charges");
+   20: 	returnResourcesToBank(this, 0x03, "magic");
+   21: 	if (charges <= 0x00) {
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+
+[wearlight.m line 30]
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+   27: }
+   28: 
+   29: trigger equip {
+→  30: 	if (Q53Z()) {
+   31: 		Q5FY = getLightVal(equippedon);
+   32: 		setLight(equippedon, 0x0F, 0x01);
+   33: 	} else {
+   34: 		setLight(equippedon, Q5FY, 0x01);
+   35: 		detachScript(this, "wearlight");
+   36: 	}
+   37: 	return(0x01);
+   38: }
+
+
+=== SCRIPT: wearrflct.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  wearrflct.Q53Z  [function]
+
+--- FULL SOURCE: wearrflct.m ---
+inherits spelskil;
+
+trigger creation {
+	shortcallback(this, 0x01, 0x2F);
+	return(0x01);
+}
+
+trigger callback(0x2F) {
+	int Q54U;
+	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+	int charges = Q54U / 0x03;
+	setObjVar(this, "charges", charges);
+	return(0x01);
+}
+
+function int Q53Z() {
+	int charges = getObjVar(this, "charges");
+	returnResourcesToBank(this, 0x03, "magic");
+	if (charges <= 0x00) {
+		removeObjVar(this, "charges");
+	} else {
+		setObjVar(this, "charges", charges - 0x01);
+	}
+	return(charges);
+}
+
+trigger equip {
+	if (equippedon == NULL()) {
+		return(0x01);
+	}
+	if (Q53Z()) {
+		attachScript(equippedon, "reflctor");
+	} else {
+		detachScript(this, "wearrflct");
+	}
+	return(0x01);
+}
+
+trigger unequip {
+	detachScript(unequippedfrom, "reflctor");
+	return(0x01);
+}
+
+trigger time("min:**") {
+	if (isEquipped(this)) {
+		obj Q4E2 = containedBy(this);
+		if (Q4E2 == NULL()) {
+			return(0x01);
+		}
+		if (!Q53Z()) {
+			detachScript(Q4E2, "reflctor");
+			detachScript(this, "wearrflct");
+		} else {
+			attachScript(Q4E2, "reflctor");
+		}
+	}
+	return(0x01);
+}
+
+
+--- CALL SITES: Q53Z (5 shown) ---
+[wearinvis.m line 16]
+    8: trigger callback(0x2F) {
+    9: 	int Q54U;
+   10: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   11: 	int charges = Q54U / 0x03;
+   12: 	setObjVar(this, "charges", charges);
+   13: 	return(0x01);
+   14: }
+   15: 
+→  16: function int Q53Z() {
+   17: 	int charges = getObjVar(this, "charges");
+   18: 	returnResourcesToBank(this, 0x03, "magic");
+   19: 	if (charges <= 0x00) {
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+
+[wearinvis.m line 28]
+   20: 		removeObjVar(this, "charges");
+   21: 	} else {
+   22: 		setObjVar(this, "charges", charges - 0x01);
+   23: 	}
+   24: 	return(charges);
+   25: }
+   26: 
+   27: trigger equip {
+→  28: 	if (Q53Z()) {
+   29: 		setInvisible(equippedon, 0x01);
+   30: 	} else {
+   31: 		detachScript(this, "wearinvis");
+   32: 	}
+   33: 	return(0x01);
+   34: }
+   35: 
+   36: trigger unequip {
+
+[wearinvis.m line 43]
+   35: 
+   36: trigger unequip {
+   37: 	setInvisible(unequippedfrom, 0x00);
+   38: 	return(0x01);
+   39: }
+   40: 
+   41: trigger time("min:*0") {
+   42: 	if (isEquipped(this)) {
+→  43: 		if (!Q53Z()) {
+   44: 			setInvisible(containedBy(this), 0x00);
+   45: 			detachScript(this, "wearinvis");
+   46: 		}
+   47: 	}
+   48: 	return(0x01);
+   49: }
+   50: 
+
+[wearlight.m line 18]
+   10: trigger callback(0x2F) {
+   11: 	int Q54U;
+   12: 	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
+   13: 	int charges = Q54U / 0x03;
+   14: 	setObjVar(this, "charges", charges);
+   15: 	return(0x01);
+   16: }
+   17: 
+→  18: function int Q53Z() {
+   19: 	int charges = getObjVar(this, "charges");
+   20: 	returnResourcesToBank(this, 0x03, "magic");
+   21: 	if (charges <= 0x00) {
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+
+[wearlight.m line 30]
+   22: 		removeObjVar(this, "charges");
+   23: 	} else {
+   24: 		setObjVar(this, "charges", charges - 0x01);
+   25: 	}
+   26: 	return(charges);
+   27: }
+   28: 
+   29: trigger equip {
+→  30: 	if (Q53Z()) {
+   31: 		Q5FY = getLightVal(equippedon);
+   32: 		setLight(equippedon, 0x0F, 0x01);
+   33: 	} else {
+   34: 		setLight(equippedon, Q5FY, 0x01);
+   35: 		detachScript(this, "wearlight");
+   36: 	}
+   37: 	return(0x01);
+   38: }
+

@@ -1,0 +1,58 @@
+[
+  {
+    "script": "repconvert",
+    "commentary": "",
+    "renames": {
+      "repconvert.Q4DF": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "repinfo",
+    "commentary": "",
+    "renames": {
+      "repinfo.Q5KN": { "verdict": "accept" },
+      "repinfo.Q5KL": { "verdict": "accept" },
+      "repinfo.Q5KM": { "verdict": "accept" },
+      "repinfo.Q5KN:Q539": { "verdict": "accept" },
+      "repinfo.Q5KN:Q58D": { "verdict": "accept" },
+      "repinfo.Q5KN:Q5FC": { "verdict": "accept" },
+      "repinfo.Q5KN:Q4G3": { "verdict": "accept" },
+      "repinfo.Q5KL:Q676": { "verdict": "accept" },
+      "repinfo.Q5KL:Q58D": { "verdict": "accept" },
+      "repinfo.Q5KM:Q676": { "verdict": "accept" },
+      "repinfo.Q5KM:Q58D": { "verdict": "accept" },
+      "repinfo.Q5KM:Q4G3": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "resdump",
+    "commentary": "",
+    "renames": {
+      "resdump.Q47U": { "verdict": "accept" },
+      "resdump.Q47U:Q4XN": { "verdict": "accept" },
+      "resdump.Q47U:Q65M": { "verdict": "accept" },
+      "resdump.Q47U:Q5N0": { "verdict": "accept" },
+      "resdump.Q47U:Q63R": { "verdict": "accept" },
+      "resdump.Q47U:Q5WG": { "verdict": "accept" },
+      "resdump.Q47U:Q5WH": { "verdict": "accept" },
+      "resdump.Q47U:Q5WI": { "verdict": "accept" },
+      "resdump.Q47U:Q5WJ": { "verdict": "accept" },
+      "resdump.Q47U:Q5WK": { "verdict": "accept" },
+      "resdump.Q47U:Q5MV": { "verdict": "accept" },
+      "resdump.Q47U:Q56O": { "verdict": "accept" },
+      "resdump.Q47U:Q65S": { "verdict": "accept" },
+      "resdump.Q47U:Q5NL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "resmenu",
+    "commentary": "",
+    "renames": {
+      "resmenu.Q41S": { "verdict": "accept" },
+      "resmenu.Q43V": { "verdict": "accept" },
+      "resmenu.Q4KW": { "verdict": "accept" },
+      "resmenu.Q41S:Q4XW": { "verdict": "accept" },
+      "resmenu.Q4KW:Q59P": { "verdict": "accept" }
+    }
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "script": "bountymasterboard",
+    "commentary": "",
+    "renames": {
+      "bountymasterboard.Q4T6": { "verdict": "accept" },
+      "bountymasterboard.Q4RL": { "verdict": "accept" },
+      "bountymasterboard.Q66B": { "verdict": "accept" },
+      "bountymasterboard.Q4T6:Q4NR": { "verdict": "accept" },
+      "bountymasterboard.Q66B:Q4NR": { "verdict": "accept" },
+      "bountymasterboard.Q66B:Q518": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bspiritai",
+    "commentary": "",
+    "renames": {
+      "bspiritai.Q4DH": { "verdict": "accept" },
+      "bspiritai.Q4BQ": { "verdict": "accept" },
+      "bspiritai.Q4DH:Q68Q": { "verdict": "accept" },
+      "bspiritai.Q4DH:Q629": { "verdict": "accept" },
+      "bspiritai.Q4DH:Q61S": { "verdict": "accept" },
+      "bspiritai.Q4BQ:Q629": { "verdict": "accept" },
+      "bspiritai.Q4BQ:Q4XM": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "build",
+    "commentary": "",
+    "renames": {
+      "build.Q4Z1": { "verdict": "accept" },
+      "build.Q50P": { "verdict": "accept" },
+      "build.Q502": { "verdict": "accept" },
+      "build.Q503": { "verdict": "accept" },
+      "build.Q5IK": { "verdict": "accept" },
+      "build.Q4B4": { "verdict": "accept" },
+      "build.Q5L5": { "verdict": "accept" },
+      "build.Q545": { "verdict": "accept" },
+      "build.Q5IL": { "verdict": "accept" },
+      "build.Q4Z3": { "verdict": "accept" },
+      "build.Q4MP": { "verdict": "accept" },
+      "build.Q4JL": { "verdict": "accept" },
+      "build.Q5L4": { "verdict": "accept" },
+      "build.Q544": { "verdict": "accept" },
+      "build.Q5RB": { "verdict": "accept" },
+      "build.Q5RI": { "verdict": "accept" },
+      "build.Q5RG": { "verdict": "accept" },
+      "build.Q5IA": { "verdict": "accept" },
+      "build.Q479": { "verdict": "accept" },
+      "build.Q5I8": { "verdict": "accept" },
+      "build.Q4B5": { "verdict": "accept" },
+      "build.Q5ZH": { "verdict": "accept" },
+      "build.Q4Z1:Q5H7": { "verdict": "accept" },
+      "build.Q4Z1:Q6A0": { "verdict": "accept" },
+      "build.Q50P:Q6A0": { "verdict": "accept" },
+      "build.Q5IK:Q5H7": { "verdict": "accept" },
+      "build.Q5IK:Q5DL": { "verdict": "suggest", "suggestion": "orig_loc", "reason": "The variable saves the current place before it is modified in-place, not an adjacent location." },
+      "build.Q5L5:Q5CG": { "verdict": "accept" },
+      "build.Q545:Q5CG": { "verdict": "accept" },
+      "build.Q4Z3:Q63M": { "verdict": "accept" },
+      "build.Q4Z3:Q52M": { "verdict": "accept" },
+      "build.Q4Z3:Q5NS": { "verdict": "accept" },
+      "build.Q4Z3:Q48W": { "verdict": "accept" },
+      "build.Q4Z3:Q52P": { "verdict": "accept" },
+      "build.Q4Z3:Q5NU": { "verdict": "accept" },
+      "build.Q4Z3:Q48X": { "verdict": "accept" },
+      "build.Q4MP:Q6A0": { "verdict": "accept" },
+      "build.Q4JL:Q56N": { "verdict": "accept" },
+      "build.Q5RI:Q56N": { "verdict": "accept" },
+      "build.Q5IA:Q56N": { "verdict": "accept" },
+      "build.Q479:Q56N": { "verdict": "accept" },
+      "build.Q5I8:Q56N": { "verdict": "accept" },
+      "build.Q5ZH:Q56N": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "calm",
+    "commentary": "",
+    "renames": {
+      "calm.Q4J4": { "verdict": "accept" },
+      "calm.Q4J4:Q5J1": { "verdict": "accept" },
+      "calm.Q4J4:Q5XF": { "verdict": "accept" },
+      "calm.Q4J4:Q5Z4": { "verdict": "accept" }
+    }
+  }
+]

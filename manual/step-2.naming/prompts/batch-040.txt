@@ -1,0 +1,1318 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+int numInList(list)
+int isInList(list, any)
+split(list, str)
+toUpper(S, int, int)
+detachScript(obj, str)
+callback(obj, int, int)
+callBack(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+str getobjvar_str(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int equipObj(obj, obj, int)
+setHue(obj, int)
+setPartialHue(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+str getDistance(loc, loc)
+loc interpose(loc, loc)
+faceHere(obj, int)
+int isMobile(obj)
+int isPlayer(obj)
+int isDead(obj)
+obj containedBy(obj)
+bark(obj, str)
+loc getLocation(obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+handleHealthGain(obj)
+str getHeShe(obj)
+obj getItemAtSlot(obj, int)
+setMobFlag(obj, int, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+setInvisible(obj, int)
+str getName(obj)
+setRealName(obj, str)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+str getNameByType(int)
+debugMessage(str)
+processTriggerCmds(obj, str)
+int changeRange(obj, int, int, int)
+int hasObj(obj, obj)
+getTargets(list, obj)
+obj createGlobalObjectIn(int, obj)
+obj createNoResObjectIn(int, obj)
+int getEncumbrance(obj)
+
+=== SCRIPT: quest_general_funcs.m ===
+Inherits: human_funcs → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  quest_general_funcs.Q4C7  [function]
+  quest_general_funcs.Q4C7:Q58D  [local/param]
+  quest_general_funcs.Q4C7:Q4WD  [local/param]
+  quest_general_funcs.Q4C7:Q65M  [local/param]
+  quest_general_funcs.Q59D  [function]
+  quest_general_funcs.Q59D:Q59W  [local/param]
+  quest_general_funcs.Q59D:Q5LW  [local/param]
+  quest_general_funcs.Q59D:Q5Y9  [local/param]
+
+--- FULL SOURCE: quest_general_funcs.m ---
+inherits human_funcs;
+
+forward int Q4BN(obj , obj );
+
+forward void Q4LW(obj , obj );
+
+forward string Q4RO(obj );
+
+forward string Q4RP(obj );
+
+forward void Q57S(obj );
+
+forward string Q4CO(obj , list );
+
+forward string Q4CP(obj , list );
+
+forward string Q4CI(obj , list );
+
+forward string Q4C7(obj , list );
+
+forward string Q4BJ(obj , list );
+
+forward void Q4MC(obj , obj , int );
+
+forward string Q59D();
+
+function int Q4BN(obj this, obj target) {
+	if (!isPlayer(target)) {
+		return(0x00);
+	}
+	if (isDead(target)) {
+		return(0x00);
+	}
+	if (!canSeeObj(this, target)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4LW(obj this, obj target) {
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
+	string Q58D = getName(target) + "!";
+	bark(this, Q58D);
+	setObjVar(this, "questTarget", target);
+	walkTo(this, interpose(getLocation(this), getLocation(target)), 0x13);
+	return();
+}
+
+trigger pathfound(0x13) {
+	if (!hasObjVar(this, "questTarget")) {
+		return(0x01);
+	}
+	obj target = getObjVar(this, "questTarget");
+	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
+	string Q58D = getObjVar(this, "questIntroMessage");
+	bark(this, Q58D);
+	removeObjVar(this, "questTarget");
+	Q57S(this);
+	return(0x01);
+}
+
+function string Q4RO(obj target) {
+	list Q5K7 = "Thou dost look like a likely sort. ", "Thou hast the look of an adventurer to thee. ", "I am in need of aid, and thou hast the look of an adventurer. ", "Mightest thou be able to help me? ", "Mightest thou be able to aid me? ", "Mightest thou be able to assist me? ", "I am in need of assistance! ", "I am in need of aid! ", "I am in need of help! ", "Dost thou suppose thou canst help me? ", "Dost thou suppose thou canst assist me? ", "Dost thou suppose thou canst aid me? ", "Couldst thou help me? ", "Couldst thou aid me? ", "Couldst thou assist me? ", "Thou seemst to be one who relishes a difficult task... ", "Surely thou wilt help me! ", "Surely thou wilt aid me! ", "Surely thou wilt assist me!", "Hmm, if thou hast a moment... ", "Couldst thou spare some of thy time? ", "If thou couldst find the time... ";
+	string Q58D = Q5K7[random(0x00, (numInList(Q5K7) - 0x01))];
+	if ((getNotoriety(target) > 0x64) || (getNotoriety(target) < (0x00 - 0x64))) {
+		Q5K7 = "I have heard of thy deeds. ", "Thy name precedes thee. ", "I have heard of thee. ", "I have heard of thy deeds. ", "I recognized thy face, for oft thou art mentioned by folk. ", "I recognized thee from descriptions and tales of thy doings. ", "Thou'rt the sort of powerful person who can best help me. ", "Thou'rt well-known as the sort of person who can help me. ", "Thy deeds make thee the best to be able to aid me. ", "I hope that my poor problem is not beneath thee. ", "My small problem may be beneath thy notice, but... ", "Given thy prowess, I am sure that thou canst solve my problem. ", "Given what thou hast accomplished, I am sure that thou canst help me. ";
+		string Q5DI = Q5K7[random(0x00, numInList(Q5K7) - 0x01)];
+		Q58D = Q58D + Q5DI;
+	}
+	return(Q58D);
+}
+
+function string Q4RP(obj this) {
+	string Q5N7;
+	list Q4D4;
+	obj reward;
+	reward = getObjVar(this, "questReward");
+	if (reward == NULL()) {
+		Q4D4 = "Alas, I have naught to offer thee in payment save rumors.", "Sadly, all I can offer thee in return is rumors.", "Rumors and news are all I can offer in payment.", "I have no reward to give thee, though.", "I have nothing to offer thee as a reward save rumors.", "I wish that I had aught to entice thee with, but all I can offer is rumors.", "Sadly, rumors and news are all I have to give thee in return.";
+		Q5N7 = Q4D4[random(0x00, numInList(Q4D4) - 0x01)];
+		return(Q5N7);
+	}
+	Q4D4 = "I can pay thee.", "I can reward thee.", "I have some small payment to offer.", "I have some small reward to give.", "I can give thee a reward.", "I can give thee some payment.", "I can offer thee a small reward.", "I can offer thee some small payment.";
+	Q5N7 = Q4D4[random(0x00, numInList(Q4D4) - 0x01)];
+	Q4D4 = " As reward, I have ", " I can give thee ", " I would give thee ", " I could give thee ", " I might give thee ", " As reward, mayhap I have ", " Mayhap I can give thee ", " Mayhap I would give thee ", " Mayhap I could give thee ";
+	Q5N7 = Q4D4[random(0x00, numInList(Q4D4) - 0x01)];
+	Q5N7 = Q5N7 + getName(reward) + ".";
+	return(Q5N7);
+}
+
+function void Q57S(obj this) {
+	disableBehaviors(this);
+	callBack(this, 0x2D, 0x38);
+	return();
+}
+
+trigger callback(0x38) {
+	disableBehaviors(this);
+	int myLoyalty = 0x00;
+	if (hasObjVar(this, "myLoyalty")) {
+		myLoyalty = getObjVar(this, "myLoyalty");
+	}
+	if (myLoyalty < 0x01) {
+		enableBehaviors(this);
+		if (hasObjVar(this, "lastSpokeTo")) {
+			obj Q54G = getObjVar(this, "lastSpokeTo");
+			removeObjVar(this, "lastSpokeTo");
+			if (hasObjVar(this, "wasAskedBuy")) {
+				removeObjVar(this, "wasAskedBuy");
+				return(0x00);
+			}
+			list Q5YQ;
+			getTargets(Q5YQ, this);
+			if (numInList(Q5YQ) > 0x00) {
+				return(0x00);
+			}
+		}
+	}
+	return(0x00);
+}
+
+function string Q4CO(obj this, list args) {
+	string Q58D;
+	int Q4QI;
+	string name;
+	list Q4CV = "payment", "reward", "pay", "give";
+	int i;
+	if (!hasObjVar(this, "questReward")) {
+		return(Q58D);
+	}
+	Q4QI = 0x00;
+	for (i = 0x00; i < numInList(Q4CV); i++) {
+		name = Q4CV[i];
+		if (isInList(args, name)) {
+			Q4QI = 0x01;
+		}
+	}
+	if (Q4QI) {
+		Q58D = Q4RP(this) + " ";
+	}
+	return(Q58D);
+}
+
+function string Q4CP(obj this, list args) {
+	obj reward;
+	string name;
+	list Q5B5;
+	int Q4QI = 0x00;
+	list Q5N5;
+	int i;
+	string Q58D;
+	if (!hasObjVar(this, "questReward")) {
+		return(Q58D);
+	}
+	reward = getObjVar(this, "questReward");
+	name = getName(reward);
+	split(Q5B5, name);
+	for (i = 0x00; i < numInList(Q5B5); i++) {
+		name = Q5B5[i];
+		if (isInList(args, name)) {
+			Q4QI = 0x01;
+		}
+	}
+	if (Q4QI) {
+		Q5N5 = "Ah! I shan't give thee ", "Thou canst not have the ", "I will not simply give thee the ", "I shan't just give thee the ", "What? Nay, I will not just give thee ", "Ah! I will not simply hand thee ";
+		Q58D = Q5N5[random(0x00, numInList(Q5N5) - 0x01)];
+		Q58D = Q58D + getName(reward) + " lest thou dost as I ask." + " ";
+		string Q59W = getObjVar(this, "questFetchReason");
+		int Q4HL = getObjVar(this, "questFetchObjType");
+		Q58D = Q58D + Q59W + getNameByType(Q4HL) + ". ";
+		if (hasObjVar(this, "questItemHolder")) {
+			obj Q4WD = getObjVar(this, "questItemHolder");
+			if (Q4WD != NULL()) {
+				Q58D = Q58D + getName(Q4WD) + " hath one, I hear. ";
+			}
+		}
+	}
+	return(Q58D);
+}
+
+function string Q4CI(obj this, list args) {
+	int Q65M;
+	int Q4QI = 0x00;
+	string name;
+	list Q5B5;
+	int i;
+	obj Q4WD;
+	string Q58D;
+	if (!hasObjVar(this, "questFetchObjType")) {
+		return(Q58D);
+	}
+	Q65M = getObjVar(this, "questFetchObjType");
+	Q4QI = 0x00;
+	name = getNameByType(Q65M);
+	split(Q5B5, name);
+	for (i = 0x00; i < numInList(Q5B5); i++) {
+		name = Q5B5[i];
+		if (isInList(args, name)) {
+			Q4QI = 0x01;
+		}
+	}
+	if (Q4QI) {
+		name = getObjVar(this, "questFetchReason");
+		if (hasObjVar(this, "questItemHolder")) {
+			Q4WD = getObjVar(this, "questItemHolder");
+			name = getName(Q4WD);
+			Q58D = getNameByType(Q65M) + "s? Hast thou spoken to " + name + "? " + Q4RP(this);
+		} else {
+			Q58D = getNameByType(Q65M) + "s? " + name + "one. " + Q4RP(this);
+		}
+		toUpper(Q58D, 0x00, 0x01);
+		Q58D = Q58D + " ";
+	}
+	return(Q58D);
+}
+
+function string Q4C7(obj this, list args) {
+	string Q58D;
+	obj Q4WD;
+	int Q65M;
+	string name;
+	if (!hasObjVar(this, "questItemHolder")) {
+		return(Q58D);
+	}
+	if (!hasObjVar(this, "questFetchObjType")) {
+		return(Q58D);
+	}
+	Q4WD = getObjVar(this, "questItemHolder");
+	Q65M = getObjVar(this, "questFetchObjType");
+	name = getName(Q4WD);
+	if (isInList(args, name)) {
+		Q58D = "Yes, " + getName(Q4WD) + " hath my " + getNameByType(Q65M) + " and " + getHeShe(Q4WD) + " is " + getDirection(getLocation(this), getLocation(Q4WD)) + ".";
+		toUpper(Q58D, 0x00, 0x01);
+		if (getDistance(getLocation(this), getLocation(Q4WD)) == "right here") {
+			Q58D = Q58D + " Just turn around and look.";
+		} else {
+			if (getDistance(getLocation(this), getLocation(Q4WD)) == "a long journey") {
+				Q58D = Q58D + " Just turn around and look.";
+			} else {
+				Q58D = Q58D + getHeShe(Q4WD) + " is " + getDistance(getLocation(this), getLocation(Q4WD)) + " from here.";
+				toUpper(Q58D, 0x00, 0x01);
+			}
+		}
+	}
+	return(Q58D);
+}
+
+function string Q4CF(obj this, list args) {
+	string Q58D;
+	if (!hasObjVar(this, "questMurderVictim")) {
+		return(Q58D);
+	}
+	if (!hasObjVar(this, "questMurderReason")) {
+		return(Q58D);
+	}
+	obj victim = getObjVar(this, "questMurderVictim");
+	if (!isInList(args, getName(victim))) {
+		return(Q58D);
+	}
+	Q58D = getName(victim) + "? Aye" + Q59D();
+	return(Q58D);
+}
+
+function string Q4BJ(obj this, list args) {
+	string name;
+	string Q69A;
+	list Q5B5;
+	string Q58D;
+	obj Q61K;
+	string Q59W;
+	obj Q59I;
+	int Q65M = 0x00;
+	if (hasObjVar(this, "questDeliverObject")) {
+		Q61K = getObjVar(this, "questDeliverObject");
+		Q59W = getObjVar(this, "questDeliverReason");
+		Q59I = getObjVar(this, "questItemDestination");
+		Q65M = 0x01;
+	}
+	if (hasObjVar(this, "questDeliverObjectRec")) {
+		Q61K = getObjVar(this, "questDeliverObjectRec");
+	}
+	if (Q61K == NULL()) {
+		return(Q58D);
+	}
+	name = getName(Q61K);
+	split(Q5B5, name);
+	int Q4QI = 0x00;
+	for (int i = 0x00; i < numInList(Q5B5); i++) {
+		Q69A = Q5B5[i];
+		if (isInList(args, Q69A)) {
+			Q4QI = 0x01;
+		}
+	}
+	if (!Q4QI) {
+		return(Q58D);
+	}
+	Q58D = "Ah, " + name + ". ";
+	if (Q65M) {
+		Q58D = Q58D + Q59W + name + ". Couldst thou take this one to " + getName(Q59I) + "? " + Q4RP(Q59I);
+	} else {
+		Q58D = Q58D + "I am expecting one delivered.";
+	}
+	return(Q58D);
+}
+
+trigger speech("*") {
+	list args;
+	string Q58D;
+	split(args, arg);
+	if (isInList(args, "quest")) {
+		if (hasObjVar(this, "questIntroMessage")) {
+			string Q5N5 = getObjVar(this, "questIntroMessage");
+			bark(this, Q5N5);
+			Q57S(this);
+			return(0x00);
+		}
+	}
+	Q58D = Q58D + Q4CO(this, args);
+	Q58D = Q58D + Q4CP(this, args);
+	Q58D = Q58D + Q4CI(this, args);
+	Q58D = Q58D + Q4C7(this, args);
+	Q58D = Q58D + Q4CF(this, args);
+	Q58D = Q58D + Q4BJ(this, args);
+	if (Q58D != "") {
+		bark(this, Q58D);
+		Q57S(this);
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function void Q4MC(obj this, obj giver, int Q4TZ) {
+	list Q5N5 = "I shall tell all of thy deed.", "Thy reputation shall be cemented by what I shall tell!", "I thank thee kindly!", "I cannot tell thee how much this helps me!", "I thank thee indeed!", "I confess I never expected thee to aid me!", "I admit that I never expected thee to help me!", "Thou'rt amazing! I thank thee.", "My gratitude hath no bounds!", "I shall tell all my friends of thee!", "My thanks.", "I owe thee many thanks.", "Thou hast accomplished what I sought!", "From the bottom of my heart, I thank thee.";
+	string Q58D = Q5N5[random(0x00, numInList(Q5N5) - 0x01)];
+	Q58D = Q58D + " ";
+	if (Q4TZ) {
+		addNotoriety(giver, 0x01);
+	} else {
+		removeNotoriety(giver, 0x01);
+	}
+	obj reward = getObjVar(this, "questReward");
+	if (reward == NULL()) {
+		Q58D = Q58D + "I have no item to give thee, only news... " + Q4TQ(this, giver);
+	} else {
+		if (!hasObj(this, reward)) {
+			Q58D = Q58D + " Alas, the reward I was to give thee has been lost! + But... " + Q4TQ(this, giver);
+		} else {
+			if (giveItem(giver, reward) == NULL()) {
+				int Q4TR = teleport(reward, getLocation(giver));
+			}
+			Q58D = Q58D + " Please accept this " + getName(reward) + " as a reward.";
+		}
+	}
+	bark(this, Q58D);
+	Q57S(this);
+	return();
+}
+
+function string Q59D() {
+	string Q59W;
+	list Q5LW;
+	if (random(0x00, 0x01)) {
+		Q5LW = ", someone nobody shall miss", ", whom even their mother disliketh", ", well-known as scum", ", a scab upon the face of the earth", ", who clearly deserveth to die", ", who is unworthy of thy blade, perhaps... but worthy of someone's", ". I am not the sort to dirty my hands", ", but I have standing in this town and dare not jeopardize it", "; I fear I cannot do it myself", "; I dare not do it myself", "; suspicion would fall 'pon me were I to do it myself", "; all would suspect me immediately";
+		Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	}
+	Q5LW = ". I'd like thee to kill them.", ". Thou shouldst kill them for me.", " and I'd like thee to kill them.", " and thou'rt a good choice for the murderer.", ". Thou mightest be a good choice for the murderer.", ". Kill them for me.";
+	string Q5Y9 = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q59W = Q59W + Q5Y9;
+	return(Q59W);
+}
+
+
+--- CALL SITES: Q4C7 (3 shown) ---
+[quest_general_funcs.m line 19]
+   11: forward void Q57S(obj );
+   12: 
+   13: forward string Q4CO(obj , list );
+   14: 
+   15: forward string Q4CP(obj , list );
+   16: 
+   17: forward string Q4CI(obj , list );
+   18: 
+→  19: forward string Q4C7(obj , list );
+   20: 
+   21: forward string Q4BJ(obj , list );
+   22: 
+   23: forward void Q4MC(obj , obj , int );
+   24: 
+   25: forward string Q59D();
+   26: 
+   27: function int Q4BN(obj this, obj target) {
+
+[quest_general_funcs.m line 217]
+  209: 			Q58D = getNameByType(Q65M) + "s? " + name + "one. " + Q4RP(this);
+  210: 		}
+  211: 		toUpper(Q58D, 0x00, 0x01);
+  212: 		Q58D = Q58D + " ";
+  213: 	}
+  214: 	return(Q58D);
+  215: }
+  216: 
+→ 217: function string Q4C7(obj this, list args) {
+  218: 	string Q58D;
+  219: 	obj Q4WD;
+  220: 	int Q65M;
+  221: 	string name;
+  222: 	if (!hasObjVar(this, "questItemHolder")) {
+  223: 		return(Q58D);
+  224: 	}
+  225: 	if (!hasObjVar(this, "questFetchObjType")) {
+
+[quest_general_funcs.m line 321]
+  313: 			bark(this, Q5N5);
+  314: 			Q57S(this);
+  315: 			return(0x00);
+  316: 		}
+  317: 	}
+  318: 	Q58D = Q58D + Q4CO(this, args);
+  319: 	Q58D = Q58D + Q4CP(this, args);
+  320: 	Q58D = Q58D + Q4CI(this, args);
+→ 321: 	Q58D = Q58D + Q4C7(this, args);
+  322: 	Q58D = Q58D + Q4CF(this, args);
+  323: 	Q58D = Q58D + Q4BJ(this, args);
+  324: 	if (Q58D != "") {
+  325: 		bark(this, Q58D);
+  326: 		Q57S(this);
+  327: 		return(0x00);
+  328: 	}
+  329: 	return(0x01);
+
+
+--- CALL SITES: Q59D (5 shown) ---
+[quest.m line 249]
+  241: 		if (0x00) {
+  242: 			debugMessage("Murder quest aborted for ack of a victim.");
+  243: 		}
+  244: 		Q45C(Q5KS);
+  245: 		return();
+  246: 	}
+  247: 	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
+  248: 	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+→ 249: 	Q59W = Q59W + getName(victim) + Q59D();
+  250: 	int Q5D9 = random(0x02, 0x03);
+  251: 	Q4ET(Q5KS, Q5D9);
+  252: 	setObjVar(Q5KS, "questMurderReason", Q59W);
+  253: 	if (0x00) {
+  254: 		debugMessage("Murder quest activated.");
+  255: 	}
+  256: 	setObjVar(Q5KS, "questMurderVictim", victim);
+  257: 	setObjVar(victim, "questMyMurderer", Q5KS);
+
+[quest_general_funcs.m line 25]
+   17: forward string Q4CI(obj , list );
+   18: 
+   19: forward string Q4C7(obj , list );
+   20: 
+   21: forward string Q4BJ(obj , list );
+   22: 
+   23: forward void Q4MC(obj , obj , int );
+   24: 
+→  25: forward string Q59D();
+   26: 
+   27: function int Q4BN(obj this, obj target) {
+   28: 	if (!isPlayer(target)) {
+   29: 		return(0x00);
+   30: 	}
+   31: 	if (isDead(target)) {
+   32: 		return(0x00);
+   33: 	}
+
+[quest_general_funcs.m line 260]
+  252: 	}
+  253: 	if (!hasObjVar(this, "questMurderReason")) {
+  254: 		return(Q58D);
+  255: 	}
+  256: 	obj victim = getObjVar(this, "questMurderVictim");
+  257: 	if (!isInList(args, getName(victim))) {
+  258: 		return(Q58D);
+  259: 	}
+→ 260: 	Q58D = getName(victim) + "? Aye" + Q59D();
+  261: 	return(Q58D);
+  262: }
+  263: 
+  264: function string Q4BJ(obj this, list args) {
+  265: 	string name;
+  266: 	string Q69A;
+  267: 	list Q5B5;
+  268: 	string Q58D;
+
+[quest_general_funcs.m line 359]
+  351: 			Q58D = Q58D + " Please accept this " + getName(reward) + " as a reward.";
+  352: 		}
+  353: 	}
+  354: 	bark(this, Q58D);
+  355: 	Q57S(this);
+  356: 	return();
+  357: }
+  358: 
+→ 359: function string Q59D() {
+  360: 	string Q59W;
+  361: 	list Q5LW;
+  362: 	if (random(0x00, 0x01)) {
+  363: 		Q5LW = ", someone nobody shall miss", ", whom even their mother disliketh", ", well-known as scum", ", a scab upon the face of the earth", ", who clearly deserveth to die", ", who is unworthy of thy blade, perhaps... but worthy of someone's", ". I am not the sort to dirty my hands", ", but I have standing in this town and dare not jeopardize it", "; I fear I cannot do it myself", "; I dare not do it myself", "; suspicion would fall 'pon me were I to do it myself", "; all would suspect me immediately";
+  364: 		Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+  365: 	}
+  366: 	Q5LW = ". I'd like thee to kill them.", ". Thou shouldst kill them for me.", " and I'd like thee to kill them.", " and thou'rt a good choice for the murderer.", ". Thou mightest be a good choice for the murderer.", ". Kill them for me.";
+  367: 	string Q5Y9 = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+
+[quest_murder_asker.m line 37]
+   29: }
+   30: 
+   31: trigger give {
+   32: 	if (!hasObjVar(givenobj, "questMurderObjTag")) {
+   33: 		return(0x01);
+   34: 	}
+   35: 	obj head = getObjVar(givenobj, "questMurderObjTag");
+   36: 	if (head != Q5A3) {
+→  37: 		string Q58D = "This is not the head of mine enemy! " + Q59W + Q59D() + Q4RP(this);
+   38: 		bark(this, Q58D);
+   39: 		return(0x00);
+   40: 	}
+   41: 	Q4MC(this, giver, 0x00);
+   42: 	removeObjVar(this, "questMurderVictim");
+   43: 	removeObjVar(this, "questMurderReason");
+   44: 	deleteObject(givenobj);
+   45: 	detachScript(this, "quest_murder_asker");
+
+
+=== SCRIPT: quest_murder_victim.m ===
+Inherits: quest_general_funcs → human_funcs → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  quest_murder_victim.Q4F9  [function]
+  quest_murder_victim.Q4F9:Q5LW  [local/param]
+  quest_murder_victim.Q4F9:Q58D  [local/param]
+
+--- FULL SOURCE: quest_murder_victim.m ---
+inherits quest_general_funcs;
+
+trigger creation {
+	if (!hasObjVar(this, "questMyMurderer")) {
+		debugMessage("Attempted to set up murder quest without telling the victim who wants him dead.");
+		detachScript(this, "quest_murder_victim");
+		return(0x00);
+	}
+
+member obj Q59S = getObjVar(this, "questMyMurderer");
+	return(0x01);
+}
+
+function string Q4F9() {
+	list Q5LW = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
+	string Q58D;
+	Q58D = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	return(getName(Q59S) + Q58D);
+}
+
+trigger 0xC8 enterrange(0x05) {
+	string Q58D;
+	if (!Q4BN(this, target)) {
+		return(0x01);
+	}
+	Q58D = Q4RO(target) + Q4F9();
+	setObjVar(this, "questIntroMessage", Q58D);
+	setObjVar(this, "questTarget", target);
+	Q4LW(this, target);
+	return(0x01);
+}
+
+trigger speech("*") {
+	list args;
+	string killer = getName(Q59S);
+	split(args, arg);
+	if (!isInList(args, killer)) {
+		return(0x01);
+	}
+	bark(this, Q4F9());
+	return(0x00);
+}
+
+trigger death {
+	obj head;
+	bark(this, "You lop off the head!");
+	head = createGlobalObjectIn(0x1DA0, this);
+	setObjVar(head, "questMurderObjTag", this);
+	string Q4VM = "the head of " + getName(this);
+	setObjVar(head, "lookAtText", Q4VM);
+	if (giveItem(attacker, head) == NULL()) {
+		int Q4TR = teleport(head, getLocation(attacker));
+	}
+	return(0x00);
+}
+
+
+--- CALL SITES: Q4F9 (3 shown) ---
+[quest_murder_victim.m line 14]
+    6: 		detachScript(this, "quest_murder_victim");
+    7: 		return(0x00);
+    8: 	}
+    9: 
+   10: member obj Q59S = getObjVar(this, "questMyMurderer");
+   11: 	return(0x01);
+   12: }
+   13: 
+→  14: function string Q4F9() {
+   15: 	list Q5LW = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
+   16: 	string Q58D;
+   17: 	Q58D = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+   18: 	return(getName(Q59S) + Q58D);
+   19: }
+   20: 
+   21: trigger 0xC8 enterrange(0x05) {
+   22: 	string Q58D;
+
+[quest_murder_victim.m line 26]
+   18: 	return(getName(Q59S) + Q58D);
+   19: }
+   20: 
+   21: trigger 0xC8 enterrange(0x05) {
+   22: 	string Q58D;
+   23: 	if (!Q4BN(this, target)) {
+   24: 		return(0x01);
+   25: 	}
+→  26: 	Q58D = Q4RO(target) + Q4F9();
+   27: 	setObjVar(this, "questIntroMessage", Q58D);
+   28: 	setObjVar(this, "questTarget", target);
+   29: 	Q4LW(this, target);
+   30: 	return(0x01);
+   31: }
+   32: 
+   33: trigger speech("*") {
+   34: 	list args;
+
+[quest_murder_victim.m line 40]
+   32: 
+   33: trigger speech("*") {
+   34: 	list args;
+   35: 	string killer = getName(Q59S);
+   36: 	split(args, arg);
+   37: 	if (!isInList(args, killer)) {
+   38: 		return(0x01);
+   39: 	}
+→  40: 	bark(this, Q4F9());
+   41: 	return(0x00);
+   42: }
+   43: 
+   44: trigger death {
+   45: 	obj head;
+   46: 	bark(this, "You lop off the head!");
+   47: 	head = createGlobalObjectIn(0x1DA0, this);
+   48: 	setObjVar(head, "questMurderObjTag", this);
+
+
+=== SCRIPT: range.m ===
+
+Q-CODES TO NAME:
+  range.Q5RH  [function]
+  range.Q5RH:Q69E  [local/param]
+
+--- FULL SOURCE: range.m ---
+trigger enterrange(0x03) {
+	int actret = 0x01;
+	if (isPlayer(target)) {
+		if (hasObjVar(this, "actret")) {
+			actret = getobjvar_int(this, "actret");
+		}
+		if (hasObjVar(this, "acttext")) {
+			string acttext = getobjvar_str(this, "acttext");
+			bark(this, acttext);
+		}
+		processTriggerCmds(this, "a");
+	}
+	return(actret);
+}
+
+trigger leaverange(0x03) {
+	int deactret = 0x01;
+	if (isPlayer(target)) {
+		if (hasObjVar(this, "deactret")) {
+			deactret = getobjvar_int(this, "deactret");
+		}
+		if (hasObjVar(this, "deacttext")) {
+			string deacttext = getobjvar_str(this, "deacttext");
+			bark(this, deacttext);
+		}
+		processTriggerCmds(this, "d");
+	}
+	return(deactret);
+}
+
+function void Q5RH(obj this) {
+	int Q69E;
+	if (hasObjVar(this, "act")) {
+		int act = getobjvar_int(this, "act");
+		Q69E = changeRange(this, 0x00, 0x03, act);
+	}
+	if (hasObjVar(this, "deact")) {
+		int deact = getobjvar_int(this, "deact");
+		Q69E = changeRange(this, 0x01, 0x03, deact);
+	}
+	return;
+}
+
+trigger creation {
+	Q5RH(this);
+	return(0x00);
+}
+
+trigger objectloaded {
+	Q5RH(this);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5RH (3 shown) ---
+[range.m line 31]
+   23: 			string deacttext = getobjvar_str(this, "deacttext");
+   24: 			bark(this, deacttext);
+   25: 		}
+   26: 		processTriggerCmds(this, "d");
+   27: 	}
+   28: 	return(deactret);
+   29: }
+   30: 
+→  31: function void Q5RH(obj this) {
+   32: 	int Q69E;
+   33: 	if (hasObjVar(this, "act")) {
+   34: 		int act = getobjvar_int(this, "act");
+   35: 		Q69E = changeRange(this, 0x00, 0x03, act);
+   36: 	}
+   37: 	if (hasObjVar(this, "deact")) {
+   38: 		int deact = getobjvar_int(this, "deact");
+   39: 		Q69E = changeRange(this, 0x01, 0x03, deact);
+
+[range.m line 45]
+   37: 	if (hasObjVar(this, "deact")) {
+   38: 		int deact = getobjvar_int(this, "deact");
+   39: 		Q69E = changeRange(this, 0x01, 0x03, deact);
+   40: 	}
+   41: 	return;
+   42: }
+   43: 
+   44: trigger creation {
+→  45: 	Q5RH(this);
+   46: 	return(0x00);
+   47: }
+   48: 
+   49: trigger objectloaded {
+   50: 	Q5RH(this);
+   51: 	return(0x00);
+   52: }
+   53: 
+
+[range.m line 50]
+   42: }
+   43: 
+   44: trigger creation {
+   45: 	Q5RH(this);
+   46: 	return(0x00);
+   47: }
+   48: 
+   49: trigger objectloaded {
+→  50: 	Q5RH(this);
+   51: 	return(0x00);
+   52: }
+   53: 
+
+
+=== SCRIPT: recallbase.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  recallbase.Q43T  [function]
+
+--- FULL SOURCE: recallbase.m ---
+inherits spelskil;
+
+member loc Q5G6;
+
+member obj caster;
+
+function int Q43T(obj user, obj usedon) {
+	if (usedon == NULL()) {
+		return(0x00);
+	}
+	if ((containedBy(usedon) == NULL()) && (canSeeObj(user, usedon) != 0x01)) {
+		bark(user, "I cannot see that object.");
+		return(0x00);
+	}
+	if (isMobile(usedon)) {
+		bark(user, "I cannot recall from that object.");
+		return(0x00);
+	}
+	if (!hasObjVar(usedon, "markLoc")) {
+		bark(user, "I cannot recall from that object.");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int Q4LY(obj user, obj usedon) {
+	int Q5NC = 0x00;
+	if (Q43T(user, usedon)) {
+		loc Q55E = getObjVar(usedon, "markLoc");
+		Q5G6 = getLocation(user);
+		caster = user;
+		sfx(Q55E, 0x01FC, 0x00);
+		int Q4OU = 0x00;
+		if (getEncumbrance(caster) > 0x64) {
+			systemMessage(caster, "Thou art too encumbered to move.");
+			Q4OU = 0x01;
+		}
+		if (!Q4OU && (!Q50M(Q5G6) || !Q50L(Q55E))) {
+			systemMessage(caster, "You can not teleport into that area.");
+			Q4OU = 0x01;
+		}
+		if (!Q4OU) {
+			Q4MN(user, Q55E);
+			Q5NC = 0x01;
+		}
+	}
+	Q5UQ(this);
+	return(Q5NC);
+}
+
+
+--- CALL SITES: Q43T (3 shown) ---
+[recall.m line 22]
+   14: 	targetObj(user, this);
+   15: 	return(0x00);
+   16: }
+   17: 
+   18: trigger targetobj {
+   19: 	if (!Q4C8(user, this)) {
+   20: 		return(0x01);
+   21: 	}
+→  22: 	if (!Q43T(user, usedon)) {
+   23: 		return(0x00);
+   24: 	}
+   25: 	Q48E(user);
+   26: 	if (hasObjVar(usedon, "markLoc")) {
+   27: 		if (!Q5YC(user, this)) {
+   28: 			return(0x00);
+   29: 		}
+   30: 		if (Q4LT(user, getLocation(usedon), this)) {
+
+[recallbase.m line 7]
+    1: inherits spelskil;
+    2: 
+    3: member loc Q5G6;
+    4: 
+    5: member obj caster;
+    6: 
+→   7: function int Q43T(obj user, obj usedon) {
+    8: 	if (usedon == NULL()) {
+    9: 		return(0x00);
+   10: 	}
+   11: 	if ((containedBy(usedon) == NULL()) && (canSeeObj(user, usedon) != 0x01)) {
+   12: 		bark(user, "I cannot see that object.");
+   13: 		return(0x00);
+   14: 	}
+   15: 	if (isMobile(usedon)) {
+
+[recallbase.m line 28]
+   20: 		bark(user, "I cannot recall from that object.");
+   21: 		return(0x00);
+   22: 	}
+   23: 	return(0x01);
+   24: }
+   25: 
+   26: function int Q4LY(obj user, obj usedon) {
+   27: 	int Q5NC = 0x00;
+→  28: 	if (Q43T(user, usedon)) {
+   29: 		loc Q55E = getObjVar(usedon, "markLoc");
+   30: 		Q5G6 = getLocation(user);
+   31: 		caster = user;
+   32: 		sfx(Q55E, 0x01FC, 0x00);
+   33: 		int Q4OU = 0x00;
+   34: 		if (getEncumbrance(caster) > 0x64) {
+   35: 			systemMessage(caster, "Thou art too encumbered to move.");
+   36: 			Q4OU = 0x01;
+
+
+=== SCRIPT: remincognito.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  remincognito.Q448  [function]
+  remincognito.Q448:Q5TM  [local/param]
+  remincognito.Q448:Q4UT  [local/param]
+  remincognito.Q448:Q4UQ  [local/param]
+  remincognito.Q448:Q4US  [local/param]
+  remincognito.Q448:Q4EL  [local/param]
+  remincognito.Q448:Q4OQ  [local/param]
+  remincognito.Q448:Q4OO  [local/param]
+  remincognito.Q448:Q4OP  [local/param]
+  remincognito.Q448:Q4EM  [local/param]
+
+--- FULL SOURCE: remincognito.m ---
+inherits globals;
+
+function void Q448() {
+	if (hasObjVar(this, "origName")) {
+		string s = getObjVar(this, "origName");
+		removeObjVar(this, "origName");
+		setRealName(this, s);
+	}
+	if (hasObjVar(this, "origSkinColor")) {
+		int Q5TM = getObjVar(this, "origSkinColor");
+		removeObjVar(this, "origSkinColor");
+		setPartialHue(this, Q5TM);
+	}
+	if (hasObjVar(this, "origHairStyle")) {
+		int Q4UT = getObjVar(this, "origHairStyle");
+		removeObjVar(this, "origHairStyle");
+		int Q4UQ = 0x00;
+		if (hasObjVar(this, "origHairColor")) {
+			Q4UQ = getObjVar(this, "origHairColor");
+			removeObjVar(this, "origHairColor");
+		}
+		obj Q4US = getItemAtSlot(this, 0x0B);
+		if (Q4US != NULL()) {
+			deleteObject(Q4US);
+		}
+		if (Q4UT) {
+			Q4US = createNoResObjectIn(Q4UT, this);
+			setHue(Q4US, Q4UQ);
+			int Q4EL = equipObj(Q4US, this, 0x0B);
+		}
+	}
+	if (hasObjVar(this, "origFacialHairStyle")) {
+		int Q4OQ = getObjVar(this, "origFacialHairStyle");
+		removeObjVar(this, "origFacialHairStyle");
+		int Q4OO = 0x00;
+		if (hasObjVar(this, "origFacialHairColor")) {
+			Q4OO = getObjVar(this, "origFacialHairColor");
+			removeObjVar(this, "origFacialHairColor");
+		}
+		obj Q4OP = getItemAtSlot(this, 0x10);
+		if (Q4OP != NULL()) {
+			deleteObject(Q4OP);
+		}
+		if (Q4OQ) {
+			Q4OP = createNoResObjectIn(Q4OQ, this);
+			setHue(Q4OP, Q4OO);
+			int Q4EM = equipObj(Q4OP, this, 0x10);
+		}
+	}
+	detachScript(this, "remincognito");
+	return();
+}
+
+trigger callback(0x1D) {
+	Q448();
+	return(0x01);
+}
+
+trigger message("undoincognito") {
+	Q448();
+	return(0x01);
+}
+
+
+--- CALL SITES: Q448 (3 shown) ---
+[remincognito.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function void Q448() {
+    4: 	if (hasObjVar(this, "origName")) {
+    5: 		string s = getObjVar(this, "origName");
+    6: 		removeObjVar(this, "origName");
+    7: 		setRealName(this, s);
+    8: 	}
+    9: 	if (hasObjVar(this, "origSkinColor")) {
+   10: 		int Q5TM = getObjVar(this, "origSkinColor");
+   11: 		removeObjVar(this, "origSkinColor");
+
+[remincognito.m line 55]
+   47: 			int Q4EM = equipObj(Q4OP, this, 0x10);
+   48: 		}
+   49: 	}
+   50: 	detachScript(this, "remincognito");
+   51: 	return();
+   52: }
+   53: 
+   54: trigger callback(0x1D) {
+→  55: 	Q448();
+   56: 	return(0x01);
+   57: }
+   58: 
+   59: trigger message("undoincognito") {
+   60: 	Q448();
+   61: 	return(0x01);
+   62: }
+   63: 
+
+[remincognito.m line 60]
+   52: }
+   53: 
+   54: trigger callback(0x1D) {
+   55: 	Q448();
+   56: 	return(0x01);
+   57: }
+   58: 
+   59: trigger message("undoincognito") {
+→  60: 	Q448();
+   61: 	return(0x01);
+   62: }
+   63: 
+
+
+=== SCRIPT: reminvis.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  reminvis.Q5MC  [function]
+  reminvis.Q5MC:Q4XN  [local/param]
+
+--- FULL SOURCE: reminvis.m ---
+inherits spelskil;
+
+member loc where;
+
+trigger creation {
+	where = getLocation(this);
+	callback(this, 0x01, 0x94);
+	return(0x01);
+}
+
+function void Q5MC(obj Q4XN) {
+	setInvisible(Q4XN, 0x00);
+	detachScript(Q4XN, "reminvis");
+	return();
+}
+
+trigger callback(0x94) {
+	if (getLocation(this) != where) {
+		Q5MC(this);
+	} else {
+		callback(this, 0x01, 0x94);
+	}
+	return(0x00);
+}
+
+trigger callback(0x1F) {
+	Q5MC(this);
+	return(0x00);
+}
+
+trigger message("uninvis") {
+	Q5MC(this);
+	return(0x01);
+}
+
+
+--- CALL SITES: Q5MC (4 shown) ---
+[reminvis.m line 11]
+    3: member loc where;
+    4: 
+    5: trigger creation {
+    6: 	where = getLocation(this);
+    7: 	callback(this, 0x01, 0x94);
+    8: 	return(0x01);
+    9: }
+   10: 
+→  11: function void Q5MC(obj Q4XN) {
+   12: 	setInvisible(Q4XN, 0x00);
+   13: 	detachScript(Q4XN, "reminvis");
+   14: 	return();
+   15: }
+   16: 
+   17: trigger callback(0x94) {
+   18: 	if (getLocation(this) != where) {
+   19: 		Q5MC(this);
+
+[reminvis.m line 19]
+   11: function void Q5MC(obj Q4XN) {
+   12: 	setInvisible(Q4XN, 0x00);
+   13: 	detachScript(Q4XN, "reminvis");
+   14: 	return();
+   15: }
+   16: 
+   17: trigger callback(0x94) {
+   18: 	if (getLocation(this) != where) {
+→  19: 		Q5MC(this);
+   20: 	} else {
+   21: 		callback(this, 0x01, 0x94);
+   22: 	}
+   23: 	return(0x00);
+   24: }
+   25: 
+   26: trigger callback(0x1F) {
+   27: 	Q5MC(this);
+
+[reminvis.m line 27]
+   19: 		Q5MC(this);
+   20: 	} else {
+   21: 		callback(this, 0x01, 0x94);
+   22: 	}
+   23: 	return(0x00);
+   24: }
+   25: 
+   26: trigger callback(0x1F) {
+→  27: 	Q5MC(this);
+   28: 	return(0x00);
+   29: }
+   30: 
+   31: trigger message("uninvis") {
+   32: 	Q5MC(this);
+   33: 	return(0x01);
+   34: }
+   35: 
+
+[reminvis.m line 32]
+   24: }
+   25: 
+   26: trigger callback(0x1F) {
+   27: 	Q5MC(this);
+   28: 	return(0x00);
+   29: }
+   30: 
+   31: trigger message("uninvis") {
+→  32: 	Q5MC(this);
+   33: 	return(0x01);
+   34: }
+   35: 
+
+
+=== SCRIPT: rempara.m ===
+Inherits: spelskil → sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  rempara.Q5MD  [function]
+  rempara.Q5MD:Q4XN  [local/param]
+
+--- FULL SOURCE: rempara.m ---
+inherits spelskil;
+
+trigger creation {
+	systemMessage(this, "You can not move!");
+	return(0x01);
+}
+
+function void Q5MD(obj Q4XN) {
+	setMobFlag(Q4XN, 0x02, 0x00);
+	systemMessage(Q4XN, "You can move!");
+	detachScript(Q4XN, "rempara");
+	handleHealthGain(this);
+	return();
+}
+
+trigger callback(0x0D) {
+	Q5MD(this);
+	return(0x00);
+}
+
+trigger washit {
+	Q5MD(this);
+	return(0x00);
+}
+
+trigger ishealthy {
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5MD (3 shown) ---
+[rempara.m line 8]
+    1: inherits spelskil;
+    2: 
+    3: trigger creation {
+    4: 	systemMessage(this, "You can not move!");
+    5: 	return(0x01);
+    6: }
+    7: 
+→   8: function void Q5MD(obj Q4XN) {
+    9: 	setMobFlag(Q4XN, 0x02, 0x00);
+   10: 	systemMessage(Q4XN, "You can move!");
+   11: 	detachScript(Q4XN, "rempara");
+   12: 	handleHealthGain(this);
+   13: 	return();
+   14: }
+   15: 
+   16: trigger callback(0x0D) {
+
+[rempara.m line 17]
+    9: 	setMobFlag(Q4XN, 0x02, 0x00);
+   10: 	systemMessage(Q4XN, "You can move!");
+   11: 	detachScript(Q4XN, "rempara");
+   12: 	handleHealthGain(this);
+   13: 	return();
+   14: }
+   15: 
+   16: trigger callback(0x0D) {
+→  17: 	Q5MD(this);
+   18: 	return(0x00);
+   19: }
+   20: 
+   21: trigger washit {
+   22: 	Q5MD(this);
+   23: 	return(0x00);
+   24: }
+   25: 
+
+[rempara.m line 22]
+   14: }
+   15: 
+   16: trigger callback(0x0D) {
+   17: 	Q5MD(this);
+   18: 	return(0x00);
+   19: }
+   20: 
+   21: trigger washit {
+→  22: 	Q5MD(this);
+   23: 	return(0x00);
+   24: }
+   25: 
+   26: trigger ishealthy {
+   27: 	return(0x00);
+   28: }
+   29: 
+

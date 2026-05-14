@@ -1,0 +1,17 @@
+{
+  "vendor.Q4RQ": "get_gold_held_for",
+  "vendor.Q4RQ:Q4FL": "entry",
+  "vendor.Q4DB": "self_destruct",
+  "virtueshield.Q4HV": "schedule_destroy",
+  "vortexai.Q4DH": "filter_target_list",
+  "vortexai.Q4DH:Q68Q": "which_list",
+  "vortexai.Q4DH:Q629": "i",
+  "vortexai.Q4DH:Q61S": "obj_type",
+  "vortexai.Q4BQ": "remove_mounts_from_targets",
+  "vortexai.Q4BQ:Q629": "i",
+  "vortexai.Q4BQ:Q4XM": "obj_type",
+  "warning.Q4TK": "init_warning",
+  "warning.Q4TK:Q56O": "default_msg",
+  "wearagil.Q4HX": "detach_self",
+  "wearbless.Q4HX": "detach_self"
+}

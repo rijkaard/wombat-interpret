@@ -1,0 +1,44 @@
+[
+  {
+    "script": "humfight",
+    "commentary": "",
+    "renames": {
+      "humfight.Q5LC": { "verdict": "accept" },
+      "humfight.Q5LC:Q4OL": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "identify",
+    "commentary": "",
+    "renames": {
+      "identify.Q4XP": { "verdict": "accept" },
+      "identify.Q4RB": { "verdict": "accept" },
+      "identify.Q4RZ": { "verdict": "accept" },
+      "identify.Q4XP:Q5F3": { "verdict": "accept" },
+      "identify.Q4XP:Q43P": { "verdict": "accept" },
+      "identify.Q4RB:Q5K9": { "verdict": "accept" },
+      "identify.Q4RB:Q4R4": { "verdict": "accept" },
+      "identify.Q4RB:Q5NC": { "verdict": "accept" },
+      "identify.Q4RZ:Q4BA": { "verdict": "accept" },
+      "identify.Q4RZ:Q5KE": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "immunity",
+    "commentary": "",
+    "renames": {
+      "immunity.Q434": { "verdict": "accept" },
+      "immunity.Q434:Q61K": { "verdict": "accept" },
+      "immunity.Q434:Q65M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "incite",
+    "commentary": "",
+    "renames": {
+      "incite.Q4CJ": { "verdict": "accept" },
+      "incite.Q4CJ:Q5H7": { "verdict": "accept" },
+      "incite.Q4CJ:Q525": { "verdict": "accept" }
+    }
+  }
+]

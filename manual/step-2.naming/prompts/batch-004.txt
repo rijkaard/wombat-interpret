@@ -1,0 +1,1453 @@
+You are naming obfuscated Wombat script functions for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Functions: use verb_noun format describing what the function DOES (e.g. get_owner, collect_metals_from_container)
+- Params/locals: short but clear within the function's context (e.g. item, count, target_mobile, i)
+- Don't repeat the script name in the name unless necessary for clarity
+- Be concise — prefer "count" over "item_count" when context is unambiguous
+- Only suggest names for the Q-codes listed in the OUTPUT section
+
+OUTPUT: a single JSON object mapping export keys to snake_case names. Example:
+{
+  "alchemy.Q4P5": "brew_potion",
+  "alchemy.Q4P5:Q4NO": "potion_keg",
+  "alchemy.Q4P5:Q47F": "backpack"
+}
+
+Keys:
+  "script.Q"          → function or member
+  "script.fnQ:localQ" → param or local within that function's body
+
+ENGINE API (built-in functions):
+appendToList(list, any)
+int numInList(list)
+removeItem(list, int)
+printList(list)
+copyList(list, list)
+int objtoint(obj)
+int wordWrap(list, str, int)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+shortCallback(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+message(obj, str, list)
+multiMessageToLoc(loc, str, list)
+messageToRange(loc, int, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setDefaultReturn(int)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+deleteObjectNoFall(obj)
+sfx(loc, int, int)
+int isPlayer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+loc getMasterObjLoc(int)
+int getNotorietyLevel(obj)
+int getRealStat(obj, int)
+int modifyRealStat(obj, int, int)
+int getSkillLevel(obj, int)
+loseSkillLevel(obj, int, int)
+obj giveItem(obj, obj)
+str getName(obj)
+debugMessage(str)
+int getResource(I, obj, str, int, int)
+transferResources(obj, obj, int, str)
+obj createGlobalObjectIn(int, obj)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj findClosestBBoard(loc)
+setPostTime(obj)
+int isEditing(obj)
+
+=== SCRIPT: bountyboard.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  bountyboard.Q4SU  [function]
+  bountyboard.Q4SU:Q4XG  [local/param]
+  bountyboard.Q4SU:Q5Y4  [local/param]
+  bountyboard.Q4RY  [function]
+  bountyboard.Q4RY:Q5Y8  [local/param]
+  bountyboard.Q4RY:Q5Y4  [local/param]
+  bountyboard.Q4J2  [function]
+  bountyboard.Q4J2:Q5Y8  [local/param]
+  bountyboard.Q4J2:Q5Y4  [local/param]
+  bountyboard.Q5K6  [function]
+  bountyboard.Q5K6:Q47Z  [local/param]
+  bountyboard.Q5K6:Q521  [local/param]
+  bountyboard.Q5K6:Q58D  [local/param]
+  bountyboard.Q5K6:Q4QI  [local/param]
+  bountyboard.Q5K6:Q4E4  [local/param]
+  bountyboard.Q5K6:Q55T  [local/param]
+
+--- FULL SOURCE: bountyboard.m ---
+inherits globals;
+
+member list Q4GP;
+
+function void Q5M4() {
+	list args;
+	multiMessageToLoc(getMasterObjLoc(0x00), "registerBoard", args);
+	return();
+}
+
+trigger callback(0x2F) {
+	Q5M4();
+	return(0x01);
+}
+
+trigger objectloaded {
+	callback(this, 0x01, 0x2F);
+	list Q4E4;
+	getContents(Q4E4, this);
+	for (int i = numInList(Q4E4); i; i--) {
+		deleteObject(Q4E4[0x00]);
+		removeItem(Q4E4, 0x00);
+	}
+	return(0x00);
+}
+
+trigger creation {
+	Q5M4();
+	return(0x01);
+}
+
+trigger lookedat {
+	list Q4E4;
+	getContents(Q4E4, this);
+	int count = 0x00;
+	for (int i = numInList(Q4E4); i; i--) {
+		if (hasObjVar(Q4E4[0x00], "killer")) {
+			count++;
+		}
+		removeItem(Q4E4, 0x00);
+	}
+	barkTo(this, looker, "a bounty board with " + count + " posted bounties");
+	return(0x00);
+}
+
+forward void postKillerToBB(list args);
+
+trigger message("clearBounties") {
+	list Q4E4;
+	getContents(Q4E4, this);
+	for (int i = numInList(Q4E4); i; i--) {
+		deleteObject(Q4E4[0x00]);
+		removeItem(Q4E4, 0x00);
+	}
+	return(0x01);
+}
+
+trigger message("setBounty") {
+	postKillerToBB(args);
+	return(0x01);
+}
+
+function string Q4RW(int Q4XG) {
+	if (!Q4XG) {
+		return("");
+	}
+	Q4XG = Q4XG - 0x044C;
+	switch(Q4XG) {
+	case 0x00
+		return("indeterminate color");
+		break;
+	case 0x01
+	case 0x02
+	case 0x03
+		return("white");
+		break;
+	case 0x04
+	case 0x05
+	case 0x06
+		return("graying");
+		break;
+	case 0x07
+	case 0x08
+		return("black hair");
+	case 0x09
+	case 0x0A
+	case 0x0B
+		return("copper");
+		break;
+	case 0x0C
+	case 0x0D
+	case 0x0E
+	case 0x0F
+		return("brown");
+		break;
+	case 0x10
+		return("reddish brown");
+		break;
+	case 0x11
+	case 0x12
+	case 0x13
+		return("blonde");
+		break;
+	case 0x14
+	case 0x15
+	case 0x16
+		return("light brown");
+		break;
+	case 0x17
+	case 0x18
+		return("golden brown");
+		break;
+	case 0x19
+	case 0x1A
+	case 0x1B
+		return("golden");
+		break;
+	case 0x1C
+	case 0x1D
+	case 0x1E
+		return("bronze");
+		break;
+	case 0x1F
+	case 0x20
+		return("dark brown");
+		break;
+	case 0x21
+	case 0x22
+		return("sandy");
+		break;
+	case 0x23
+	case 0x24
+	case 0x25
+		return("honey-colored");
+		break;
+	case 0x26
+	case 0x27
+	case 0x28
+		return("red");
+		break;
+	case 0x29
+	case 0x2A
+	case 0x2B
+		return("nut brown");
+		break;
+	case 0x2C
+	case 0x2D
+	case 0x2E
+		return("rich brown");
+		break;
+	case 0x2F
+	case 0x30
+		return("very dark brown");
+		break;
+	}
+	return("outlandishly colored");
+}
+
+function string Q4RX(int Q65M) {
+	string Q5Y4;
+	switch(Q65M) {
+	case 0x2049
+		Q5Y4 = "hair in two pigtails";
+		break;
+	case 0x2047
+		Q5Y4 = "curly hair";
+		break;
+	case 0x2046
+		Q5Y4 = "hair tied in buns";
+		break;
+	case 0x204A
+		Q5Y4 = "shaved head and topknot";
+		break;
+	case 0x203C
+		Q5Y4 = "hair worn long";
+		break;
+	case 0x2044
+		Q5Y4 = "a mohawk hairstyle";
+		break;
+	case 0x203D
+		Q5Y4 = "hair tied back";
+		break;
+	case 0x2045
+		Q5Y4 = "pageboy hair";
+		break;
+	case 0x2048
+		Q5Y4 = "receding hairline";
+		break;
+	case 0x203B
+		Q5Y4 = "hair worn short";
+		break;
+	default
+		Q5Y4 = "bald";
+		break;
+	}
+	return(Q5Y4);
+}
+
+function string Q4SU(int Q4XG) {
+	string Q5Y4;
+	Q4XG = Q4XG - 0x03E8;
+	Q4XG = Q4XG - 0x8000;
+	switch(Q4XG) {
+	case 0x0F
+	case 0x16
+	case 0x1D
+	case 0x1E
+	case 0x24
+	case 0x25
+		Q5Y4 = "pale";
+		break;
+	case 0x08
+	case 0x09
+	case 0x17
+	case 0x1F
+	case 0x2C
+	case 0x2D
+	case 0x01
+	case 0x02
+	case 0x10
+	case 0x11
+	case 0x12
+	case 0x2E
+		Q5Y4 = "fair";
+		break;
+	case 0x0A
+	case 0x0B
+	case 0x13
+	case 0x18
+	case 0x19
+	case 0x20
+	case 0x26
+	case 0x27
+	case 0x28
+	case 0x2F
+		Q5Y4 = "tanned";
+		break;
+	case 0x03
+	case 0x04
+	case 0x05
+	case 0x0C
+	case 0x1A
+	case 0x29
+	case 0x2A
+	case 0x30
+	case 0x38
+		Q5Y4 = "copper";
+		break;
+	case 0x06
+	case 0x07
+	case 0x0D
+	case 0x0E
+	case 0x14
+	case 0x15
+	case 0x1B
+	case 0x1C
+	case 0x21
+	case 0x22
+	case 0x23
+	case 0x2B
+	case 0x31
+	case 0x32
+	case 0x39
+		Q5Y4 = "dark";
+		break;
+	case 0x33
+	case 0x34
+	case 0x35
+		Q5Y4 = "yellow";
+		break;
+	default
+		Q5Y4 = "deathly";
+		break;
+	}
+	return(Q5Y4);
+}
+
+function string Q4RY(int murderCount) {
+	list Q5Y8 = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+	return(Q5Y4);
+}
+
+function string Q4J2(int bounty) {
+	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+	return(Q5Y4);
+}
+
+function obj Q5K6(obj Q47Z, obj Q521) {
+	obj Q58D;
+	obj killer;
+	obj Q4QI;
+	list Q4E4;
+	getContents(Q4E4, Q47Z);
+	int Q55T = numInList(Q4E4);
+	for (int i = 0x00; i < Q55T; i++) {
+		Q58D = Q4E4[i];
+		if (getObjType(Q58D) == 0x0EB0) {
+			if (hasObjVar(Q58D, "killer")) {
+				killer = getObjVar(Q58D, "killer");
+				if (killer == Q521) {
+					return(Q58D);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+function void postKillerToBB(list args) {
+	debugMessage("postKillerToBB:  args=");
+	printList(args);
+	obj killer = args[0x00];
+	int bounty = args[0x01];
+	string Q522 = args[0x02];
+	list postText = Q522 + ":  " + bounty + "gold.                      ";
+	if (numInList(args) > 0x03) {
+		int murderCount = oprlist(args[0x03], 0x00);
+		int Q5RO = oprlist(args[0x03], 0x01);
+		int Q4UT = oprlist(args[0x03], 0x02);
+		int Q4UR = oprlist(args[0x03], 0x03);
+		int Q5TN = oprlist(args[0x03], 0x04);
+		obj Q58D = Q5K6(this, killer);
+		if (Q58D == NULL()) {
+			Q58D = createNoResObjectIn(0x0EB0, this);
+		}
+		setObjVar(Q58D, "killer", killer);
+		string Q5Y5;
+		string Q5Y6;
+		string Q67E;
+		string Q67F;
+		switch(random(0x00, 0x05)) {
+		case 0x00
+			default
+			Q5Y5 = "Bounty for ";
+			Q5Y6 = "!";
+			break;
+		case 0x01
+			Q5Y5 = "";
+			Q5Y6 = " must die!";
+			break;
+		case 0x02
+			Q5Y5 = "A price on ";
+			Q5Y6 = "!";
+			break;
+		case 0x03
+			Q5Y5 = "";
+			Q5Y6 = " outlawed!";
+			break;
+		case 0x04
+			Q5Y5 = "Execute ";
+			Q5Y6 = "!";
+			break;
+		case 0x05
+			Q5Y5 = "WANTED: ";
+			Q5Y6 = "!";
+			break;
+		}
+		string Q4W4;
+		string Q4W6;
+		string Q4VJ;
+		if (Q5RO) {
+			Q4W4 = "her";
+			Q4W6 = "her";
+			Q4VJ = "she";
+		} else {
+			Q4W4 = "him";
+			Q4W6 = "his";
+			Q4VJ = "he";
+		}
+		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+		appendToList(postText, "  A description:");
+		if (Q4UR) {
+			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+		}
+		appendToList(postText, "    - " + Q4RX(Q4UT));
+		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+		appendToList(postText, "head, and give it to a guard");
+		appendToList(postText, "to claim your reward.");
+	} else {
+		appendToList(postText, "No information available.");
+	}
+	setObjVar(Q58D, "postText", postText);
+	setPostTime(Q58D);
+	return();
+}
+
+
+--- CALL SITES: Q4SU (4 shown) ---
+[bounty.m line 283]
+  275: 		break;
+  276: 	default
+  277: 		Q5Y4 = "bald";
+  278: 		break;
+  279: 	}
+  280: 	return(Q5Y4);
+  281: }
+  282: 
+→ 283: function string Q4SU(obj killer) {
+  284: 	string Q5Y4;
+  285: 	int Q4XG = getHue(killer);
+  286: 	Q4XG = Q4XG - 0x03E8;
+  287: 	Q4XG = Q4XG - 0x8000;
+  288: 	if (0x00) {
+  289: 		string Q48R = Q4XG;
+  290: 		bark(killer, Q48R);
+  291: 	}
+
+[bounty.m line 486]
+  478: 		Q5Y5 = "WANTED: ";
+  479: 		Q5Y6 = "!";
+  480: 		break;
+  481: 	}
+  482: 	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  483: 	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  484: 	int Q600 = Q4S2(killer);
+  485: 	string dead = Q600;
+→ 486: 	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), Q4RY(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", Q4J2(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + Q4RW(killer) + " hair", "    - " + Q4RX(killer), "    - " + Q4SU(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+  487: 	setObjVar(Q58D, "postText", postText);
+  488: 	return();
+  489: }
+  490: 
+  491: function void setBounty(obj killer) {
+  492: 	string Q4GQ;
+  493: 	postKillerToBB(killer);
+  494: 	attachScript(killer, "bountymark");
+
+[bountyboard.m line 199]
+  191: 		break;
+  192: 	default
+  193: 		Q5Y4 = "bald";
+  194: 		break;
+  195: 	}
+  196: 	return(Q5Y4);
+  197: }
+  198: 
+→ 199: function string Q4SU(int Q4XG) {
+  200: 	string Q5Y4;
+  201: 	Q4XG = Q4XG - 0x03E8;
+  202: 	Q4XG = Q4XG - 0x8000;
+  203: 	switch(Q4XG) {
+  204: 	case 0x0F
+  205: 	case 0x16
+  206: 	case 0x1D
+  207: 	case 0x1E
+
+[bountyboard.m line 378]
+  370: 			Q4VJ = "he";
+  371: 		}
+  372: 		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+  373: 		appendToList(postText, "  A description:");
+  374: 		if (Q4UR) {
+  375: 			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+  376: 		}
+  377: 		appendToList(postText, "    - " + Q4RX(Q4UT));
+→ 378: 		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+  379: 		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+  380: 		appendToList(postText, "head, and give it to a guard");
+  381: 		appendToList(postText, "to claim your reward.");
+  382: 	} else {
+  383: 		appendToList(postText, "No information available.");
+  384: 	}
+  385: 	setObjVar(Q58D, "postText", postText);
+  386: 	setPostTime(Q58D);
+
+
+--- CALL SITES: Q4RY (4 shown) ---
+[bounty.m line 367]
+  359: 		break;
+  360: 	default
+  361: 		Q5Y4 = "pimply";
+  362: 		break;
+  363: 	}
+  364: 	return(Q5Y4);
+  365: }
+  366: 
+→ 367: function string Q4RY(obj killer) {
+  368: 	list Q5Y8 = "hath murdered one too many!", "hath killed " + getHisHer(killer) + " last!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+  369: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  370: 	return(Q5Y4);
+  371: }
+  372: 
+  373: function string Q4J2(obj killer) {
+  374: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  375: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+
+[bounty.m line 486]
+  478: 		Q5Y5 = "WANTED: ";
+  479: 		Q5Y6 = "!";
+  480: 		break;
+  481: 	}
+  482: 	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  483: 	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  484: 	int Q600 = Q4S2(killer);
+  485: 	string dead = Q600;
+→ 486: 	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), Q4RY(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", Q4J2(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + Q4RW(killer) + " hair", "    - " + Q4RX(killer), "    - " + Q4SU(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+  487: 	setObjVar(Q58D, "postText", postText);
+  488: 	return();
+  489: }
+  490: 
+  491: function void setBounty(obj killer) {
+  492: 	string Q4GQ;
+  493: 	postKillerToBB(killer);
+  494: 	attachScript(killer, "bountymark");
+
+[bountyboard.m line 278]
+  270: 		break;
+  271: 	default
+  272: 		Q5Y4 = "deathly";
+  273: 		break;
+  274: 	}
+  275: 	return(Q5Y4);
+  276: }
+  277: 
+→ 278: function string Q4RY(int murderCount) {
+  279: 	list Q5Y8 = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+  280: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  281: 	return(Q5Y4);
+  282: }
+  283: 
+  284: function string Q4J2(int bounty) {
+  285: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  286: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+
+[bountyboard.m line 372]
+  364: 			Q4W4 = "her";
+  365: 			Q4W6 = "her";
+  366: 			Q4VJ = "she";
+  367: 		} else {
+  368: 			Q4W4 = "him";
+  369: 			Q4W6 = "his";
+  370: 			Q4VJ = "he";
+  371: 		}
+→ 372: 		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+  373: 		appendToList(postText, "  A description:");
+  374: 		if (Q4UR) {
+  375: 			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+  376: 		}
+  377: 		appendToList(postText, "    - " + Q4RX(Q4UT));
+  378: 		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+  379: 		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+  380: 		appendToList(postText, "head, and give it to a guard");
+
+
+--- CALL SITES: Q4J2 (4 shown) ---
+[bounty.m line 373]
+  365: }
+  366: 
+  367: function string Q4RY(obj killer) {
+  368: 	list Q5Y8 = "hath murdered one too many!", "hath killed " + getHisHer(killer) + " last!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+  369: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  370: 	return(Q5Y4);
+  371: }
+  372: 
+→ 373: function string Q4J2(obj killer) {
+  374: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  375: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  376: 	return(Q5Y4);
+  377: }
+  378: 
+  379: function obj Q5K6(obj Q47Z, obj Q521) {
+  380: 	obj Q58D;
+  381: 	obj killer;
+
+[bounty.m line 486]
+  478: 		Q5Y5 = "WANTED: ";
+  479: 		Q5Y6 = "!";
+  480: 		break;
+  481: 	}
+  482: 	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  483: 	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
+  484: 	int Q600 = Q4S2(killer);
+  485: 	string dead = Q600;
+→ 486: 	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), Q4RY(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", Q4J2(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + Q4RW(killer) + " hair", "    - " + Q4RX(killer), "    - " + Q4SU(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+  487: 	setObjVar(Q58D, "postText", postText);
+  488: 	return();
+  489: }
+  490: 
+  491: function void setBounty(obj killer) {
+  492: 	string Q4GQ;
+  493: 	postKillerToBB(killer);
+  494: 	attachScript(killer, "bountymark");
+
+[bountyboard.m line 284]
+  276: }
+  277: 
+  278: function string Q4RY(int murderCount) {
+  279: 	list Q5Y8 = "hath murdered one too many!", "shall not slay again!", "hath slain too many!", "cannot continue to kill!", "must be stopped.", "is a bloodthirsty monster.", "is a killer of the worst sort.", "hath no conscience!", "hath cowardly slain many.", "must die for all our sakes.", "sheds innocent blood!", "must fall to preserve us.", "must be taken care of.", "is a thug and must die.", "cannot be redeemed.", "is a shameless butcher.", "is a callous monster.", "is a cruel, casual killer.";
+  280: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  281: 	return(Q5Y4);
+  282: }
+  283: 
+→ 284: function string Q4J2(int bounty) {
+  285: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  286: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  287: 	return(Q5Y4);
+  288: }
+  289: 
+  290: function obj Q5K6(obj Q47Z, obj Q521) {
+  291: 	obj Q58D;
+  292: 	obj killer;
+
+[bountyboard.m line 372]
+  364: 			Q4W4 = "her";
+  365: 			Q4W6 = "her";
+  366: 			Q4VJ = "she";
+  367: 		} else {
+  368: 			Q4W4 = "him";
+  369: 			Q4W6 = "his";
+  370: 			Q4VJ = "he";
+  371: 		}
+→ 372: 		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + Q4RY(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + Q4J2(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+  373: 		appendToList(postText, "  A description:");
+  374: 		if (Q4UR) {
+  375: 			appendToList(postText, "    - " + Q4RW(Q4UR) + " hair");
+  376: 		}
+  377: 		appendToList(postText, "    - " + Q4RX(Q4UT));
+  378: 		appendToList(postText, "    - " + Q4SU(Q5TN) + " skin");
+  379: 		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+  380: 		appendToList(postText, "head, and give it to a guard");
+
+
+--- CALL SITES: Q5K6 (4 shown) ---
+[bounty.m line 379]
+  371: }
+  372: 
+  373: function string Q4J2(obj killer) {
+  374: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  375: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  376: 	return(Q5Y4);
+  377: }
+  378: 
+→ 379: function obj Q5K6(obj Q47Z, obj Q521) {
+  380: 	obj Q58D;
+  381: 	obj killer;
+  382: 	obj Q4QI;
+  383: 	list Q4E4;
+  384: 	getContents(Q4E4, Q47Z);
+  385: 	int Q55T = numInList(Q4E4);
+  386: 	for (int i = 0x00; i < Q55T; i++) {
+  387: 		Q58D = Q4E4[i];
+
+[bounty.m line 409]
+  401: 	if (!hasObjListVar(killer, "killcount")) {
+  402: 		detachScript(this, "bounty");
+  403: 		return();
+  404: 	}
+  405: 	list Q51M;
+  406: 	getObjListVar(Q51M, killer, "killcount");
+  407: 	obj Q47Z = findClosestBBoard(getLocation(this));
+  408: 	obj Q58D;
+→ 409: 	Q58D = Q5K6(Q47Z, killer);
+  410: 	if (Q58D == NULL()) {
+  411: 		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
+  412: 	}
+  413: 	setObjVar(Q58D, "killer", killer);
+  414: 	obj bank = getItemAtSlot(killer, 0x1D);
+  415: 	obj Q5NR = doTakeMoney(bank, 0x0EED, 0xC350);
+  416: 	if (Q5NR == NULL()) {
+  417: 		if (0x00) {
+
+[bountyboard.m line 290]
+  282: }
+  283: 
+  284: function string Q4J2(int bounty) {
+  285: 	list Q5Y8 = "  A bounty is hereby offered", "  Lord British sets a price", "  Claim the reward! 'Tis", "  Lord Blackthorn set a price", "  The Paladins set a price", "  The Merchants set a price", "  Lord British's bounty ";
+  286: 	string Q5Y4 = Q5Y8[random(0x00, numInList(Q5Y8) - 0x01)];
+  287: 	return(Q5Y4);
+  288: }
+  289: 
+→ 290: function obj Q5K6(obj Q47Z, obj Q521) {
+  291: 	obj Q58D;
+  292: 	obj killer;
+  293: 	obj Q4QI;
+  294: 	list Q4E4;
+  295: 	getContents(Q4E4, Q47Z);
+  296: 	int Q55T = numInList(Q4E4);
+  297: 	for (int i = 0x00; i < Q55T; i++) {
+  298: 		Q58D = Q4E4[i];
+
+[bountyboard.m line 324]
+  316: 	string Q522 = args[0x02];
+  317: 	list postText = Q522 + ":  " + bounty + "gold.                      ";
+  318: 	if (numInList(args) > 0x03) {
+  319: 		int murderCount = oprlist(args[0x03], 0x00);
+  320: 		int Q5RO = oprlist(args[0x03], 0x01);
+  321: 		int Q4UT = oprlist(args[0x03], 0x02);
+  322: 		int Q4UR = oprlist(args[0x03], 0x03);
+  323: 		int Q5TN = oprlist(args[0x03], 0x04);
+→ 324: 		obj Q58D = Q5K6(this, killer);
+  325: 		if (Q58D == NULL()) {
+  326: 			Q58D = createNoResObjectIn(0x0EB0, this);
+  327: 		}
+  328: 		setObjVar(Q58D, "killer", killer);
+  329: 		string Q5Y5;
+  330: 		string Q5Y6;
+  331: 		string Q67E;
+  332: 		string Q67F;
+
+
+=== SCRIPT: bountyclaim.m ===
+Inherits: sndfx → sk_table → globals
+
+Q-CODES TO NAME:
+  bountyclaim.Q55L  [function]
+  bountyclaim.Q55L:Q58D  [local/param]
+  bountyclaim.Q55L:Q4QI  [local/param]
+  bountyclaim.Q55L:Q47Z  [local/param]
+  bountyclaim.Q55L:Q4E4  [local/param]
+  bountyclaim.Q55L:Q55K  [local/param]
+  bountyclaim.Q55L:Q4GQ  [local/param]
+  bountyclaim.Q55L:Q55T  [local/param]
+
+--- FULL SOURCE: bountyclaim.m ---
+inherits sndfx;
+
+function obj Q55L(obj guard, obj killer) {
+	obj Q58D;
+	obj Q4QI;
+	obj Q47Z = findClosestBBoard(getLocation(guard));
+	list Q4E4;
+	int Q55K = 0x00;
+	int blah;
+	string Q4GQ;
+	int Q463;
+	getContents(Q4E4, Q47Z);
+	int Q55T = numInList(Q4E4);
+	for (int i = 0x00; i < Q55T; i++) {
+		Q58D = Q4E4[i];
+		if (getObjType(Q58D) == 0x0EB0) {
+			if (0x00) {
+				blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+				Q4GQ = Q463;
+				bark(guard, "Message has " + Q4GQ + " gold reward.");
+			}
+			if (hasObjVar(Q58D, "killer")) {
+				Q4QI = getObjVar(Q58D, "killer");
+				if (killer == Q4QI) {
+					if (0x00) {
+						bark(guard, "Posting for " + getName(killer) + " found!");
+						blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+						Q4GQ = Q463;
+						bark(guard, "Message has " + Q4GQ + " gold reward.");
+					}
+					return(Q58D);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+trigger give {
+	if (getObjType(givenobj) != 0x1DA0) {
+		return(0x01);
+	}
+	if (!hasObjVar(givenobj, "bountyObjID")) {
+		bark(this, "'Tis a decapitated head. How disgusting.");
+		return(0x00);
+	}
+	if (!hasObjVar(givenobj, "bountyClaimant")) {
+		bark(this, "'Tis a decapitated head. How disgusting.");
+		return(0x00);
+	}
+	obj killer = getObjVar(givenobj, "bountyObjID");
+	obj Q4DA = getObjVar(givenobj, "bountyClaimant");
+	obj Q58D = Q55L(this, killer);
+	if (Q58D == NULL()) {
+		bark(this, "There is indeed a price on this head, but not here. Travel on, my friend, to a precinct of the guards that will pay thee.");
+		return(0x00);
+	}
+	if (getNotorietyLevel(giver) < 0x01) {
+		bark(this, "We only accept bounty hunting from honorable folk! Away with thee!");
+		return(0x00);
+	}
+	if (giver != Q4DA) {
+		bark(this, "I had heard that this scum was taken care of. But thou didst not do the deed, and thus shall not get the reward!");
+		deleteObject(Q58D);
+		return(0x00);
+	}
+	deleteObject(givenobj);
+	int Q463;
+	string Q4GQ;
+	int blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+	Q4GQ = Q463;
+	obj reward = createNoResObjectAt(0x0EED, getLocation(giver));
+	transferResources(reward, Q58D, Q463, "gold");
+	if (giveItem(giver, reward) == NULL()) {
+		int Q4TR = teleport(reward, getLocation(giver));
+	}
+	string Q65L = "The reward is " + Q463 + " gold pieces. Here you go!");
+	bark(this, Q65L);
+	deleteObject(Q58D);
+	sfx(getLocation(giver), 0x35, 0x00);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q55L (2 shown) ---
+[bountyclaim.m line 3]
+    1: inherits sndfx;
+    2: 
+→   3: function obj Q55L(obj guard, obj killer) {
+    4: 	obj Q58D;
+    5: 	obj Q4QI;
+    6: 	obj Q47Z = findClosestBBoard(getLocation(guard));
+    7: 	list Q4E4;
+    8: 	int Q55K = 0x00;
+    9: 	int blah;
+   10: 	string Q4GQ;
+   11: 	int Q463;
+
+[bountyclaim.m line 53]
+   45: 		return(0x00);
+   46: 	}
+   47: 	if (!hasObjVar(givenobj, "bountyClaimant")) {
+   48: 		bark(this, "'Tis a decapitated head. How disgusting.");
+   49: 		return(0x00);
+   50: 	}
+   51: 	obj killer = getObjVar(givenobj, "bountyObjID");
+   52: 	obj Q4DA = getObjVar(givenobj, "bountyClaimant");
+→  53: 	obj Q58D = Q55L(this, killer);
+   54: 	if (Q58D == NULL()) {
+   55: 		bark(this, "There is indeed a price on this head, but not here. Travel on, my friend, to a precinct of the guards that will pay thee.");
+   56: 		return(0x00);
+   57: 	}
+   58: 	if (getNotorietyLevel(giver) < 0x01) {
+   59: 		bark(this, "We only accept bounty hunting from honorable folk! Away with thee!");
+   60: 		return(0x00);
+   61: 	}
+
+
+=== SCRIPT: bountyinfo.m ===
+Inherits: globals
+
+Q-CODES TO NAME:
+  bountyinfo.Q5M1  [function]
+  bountyinfo.Q66G  [function]
+
+--- FULL SOURCE: bountyinfo.m ---
+inherits globals;
+
+member obj subject;
+
+member int bounty;
+
+member int Q454;
+
+member string Q5XI;
+
+member list Q5XH;
+
+trigger decay {
+	return(0x00);
+}
+
+function void Q5M1() {
+	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
+	return();
+}
+
+function void Q66G() {
+	if (!Q454) {
+		return();
+	}
+	list args = subject, bounty, Q5XI;
+	if (numInList(Q5XH) > 0x00) {
+		appendToList(args, Q5XH);
+	}
+	messageToRange(getMasterObjLoc(0x00), 0x01, "updateBounty", args);
+	return();
+}
+
+trigger lookedat {
+	if (!isEditing(looker)) {
+		return(0x00);
+	}
+	string Q452 = "(active)";
+	if (!Q454) {
+		Q452 = "(inactive)";
+	}
+	string Q520 = "???";
+	if (numInList(Q5XH) > 0x00) {
+		int Q523 = Q5XH[0x00];
+		Q520 = Q523;
+	}
+	barkTo(this, looker, "Bounty for " + Q5XI + " (" + objtoint(subject) + ") with " + Q520 + " kills and " + bounty + " gold. " + Q452);
+	return(0x00);
+}
+
+trigger creation {
+	subject = getObjVar(this, "subject");
+	removeObjVar(this, "subject");
+	return(0x01);
+}
+
+trigger destroyed {
+	if (subject == NULL()) {
+		return(0x01);
+	}
+	Q66G();
+	return(0x01);
+}
+
+function void Q5QV(obj recipient) {
+	list args = subject, bounty, Q5XI;
+	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
+	Q56V(recipient, "bountyInfo", args);
+	return();
+}
+
+trigger message("setBountyActivity") {
+	if (subject != oprlist(args, 0x00)) {
+		return(0x01);
+	}
+	Q454 = oprlist(args, 0x01);
+	Q5M1();
+	Q66G();
+	return(0x01);
+}
+
+trigger message("addBounty") {
+	debugMessage("addBounty args=");
+	printList(args);
+	if (subject != oprlist(args, 0x00)) {
+		return(0x01);
+	}
+	bounty = bounty + oprlist(args, 0x01);
+	if (args[0x02]) {
+		Q454 = 0x01;
+	}
+	if (Q5XI == "") {
+		Q5XI = args[0x03];
+	}
+	if (numInList(Q5XH) == 0x00) {
+		if (numInList(args) > 0x04) {
+			copyList(Q5XH, args[0x04]);
+		}
+	}
+	Q5M1();
+	return(0x00);
+}
+
+trigger message("updateBountyDesc") {
+	if (subject != oprlist(args, 0x00)) {
+		return(0x01);
+	}
+	removeItem(args, 0x00);
+	Q5XH = args;
+	Q454 = 0x01;
+	Q66G();
+	return(0x01);
+}
+
+trigger message("consolidateBounty") {
+	if (this == sender) {
+		return(0x01);
+	}
+	if (subject != oprlist(args, 0x00)) {
+		return(0x01);
+	}
+	args = subject, bounty, Q454, "", Q5XH;
+	message(sender, "addBounty", args);
+	setDefaultReturn(0x01);
+	subject = NULL();
+	deleteObjectNoFall(this);
+	return(0x01);
+}
+
+trigger message("takeBounty") {
+	if (!Q454) {
+		return(0x01);
+	}
+	if (subject != oprlist(args, 0x00)) {
+		return(0x01);
+	}
+	bark(this, "(" + objtoint(args[0x01]) + ") is collecting this bounty for " + Q5XI);
+	Q5QV(args[0x01]);
+	setDefaultReturn(0x01);
+	bounty = 0x00;
+	deleteObjectNoFall(this);
+	return(0x00);
+}
+
+function void teleported() {
+	list args = subject;
+	messageToRange(getLocation(this), 0x01, "consolidateBounty", args);
+	Q66G();
+	callback(this, random(0x0E10, 0x0FA0), 0x2F);
+	return();
+}
+
+trigger message("teleported") {
+	teleported();
+	return(0x00);
+}
+
+trigger serverswitch {
+	teleported();
+	return(0x00);
+}
+
+trigger callback(0x2F) {
+	Q66G();
+	callback(this, random(0x0E10, 0x0FA0), 0x2F);
+	return(0x01);
+}
+
+trigger objectloaded {
+	callback(this, 0x01, 0x2F);
+	return(0x00);
+}
+
+
+--- CALL SITES: Q5M1 (3 shown) ---
+[bountyinfo.m line 17]
+    9: member string Q5XI;
+   10: 
+   11: member list Q5XH;
+   12: 
+   13: trigger decay {
+   14: 	return(0x00);
+   15: }
+   16: 
+→  17: function void Q5M1() {
+   18: 	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
+   19: 	return();
+   20: }
+   21: 
+   22: function void Q66G() {
+   23: 	if (!Q454) {
+   24: 		return();
+   25: 	}
+
+[bountyinfo.m line 77]
+   69: 	return();
+   70: }
+   71: 
+   72: trigger message("setBountyActivity") {
+   73: 	if (subject != oprlist(args, 0x00)) {
+   74: 		return(0x01);
+   75: 	}
+   76: 	Q454 = oprlist(args, 0x01);
+→  77: 	Q5M1();
+   78: 	Q66G();
+   79: 	return(0x01);
+   80: }
+   81: 
+   82: trigger message("addBounty") {
+   83: 	debugMessage("addBounty args=");
+   84: 	printList(args);
+   85: 	if (subject != oprlist(args, 0x00)) {
+
+[bountyinfo.m line 100]
+   92: 	if (Q5XI == "") {
+   93: 		Q5XI = args[0x03];
+   94: 	}
+   95: 	if (numInList(Q5XH) == 0x00) {
+   96: 		if (numInList(args) > 0x04) {
+   97: 			copyList(Q5XH, args[0x04]);
+   98: 		}
+   99: 	}
+→ 100: 	Q5M1();
+  101: 	return(0x00);
+  102: }
+  103: 
+  104: trigger message("updateBountyDesc") {
+  105: 	if (subject != oprlist(args, 0x00)) {
+  106: 		return(0x01);
+  107: 	}
+  108: 	removeItem(args, 0x00);
+
+
+--- CALL SITES: Q66G (5 shown) ---
+[bountyinfo.m line 22]
+   14: 	return(0x00);
+   15: }
+   16: 
+   17: function void Q5M1() {
+   18: 	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
+   19: 	return();
+   20: }
+   21: 
+→  22: function void Q66G() {
+   23: 	if (!Q454) {
+   24: 		return();
+   25: 	}
+   26: 	list args = subject, bounty, Q5XI;
+   27: 	if (numInList(Q5XH) > 0x00) {
+   28: 		appendToList(args, Q5XH);
+   29: 	}
+   30: 	messageToRange(getMasterObjLoc(0x00), 0x01, "updateBounty", args);
+
+[bountyinfo.m line 61]
+   53: 	removeObjVar(this, "subject");
+   54: 	return(0x01);
+   55: }
+   56: 
+   57: trigger destroyed {
+   58: 	if (subject == NULL()) {
+   59: 		return(0x01);
+   60: 	}
+→  61: 	Q66G();
+   62: 	return(0x01);
+   63: }
+   64: 
+   65: function void Q5QV(obj recipient) {
+   66: 	list args = subject, bounty, Q5XI;
+   67: 	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
+   68: 	Q56V(recipient, "bountyInfo", args);
+   69: 	return();
+
+[bountyinfo.m line 78]
+   70: }
+   71: 
+   72: trigger message("setBountyActivity") {
+   73: 	if (subject != oprlist(args, 0x00)) {
+   74: 		return(0x01);
+   75: 	}
+   76: 	Q454 = oprlist(args, 0x01);
+   77: 	Q5M1();
+→  78: 	Q66G();
+   79: 	return(0x01);
+   80: }
+   81: 
+   82: trigger message("addBounty") {
+   83: 	debugMessage("addBounty args=");
+   84: 	printList(args);
+   85: 	if (subject != oprlist(args, 0x00)) {
+   86: 		return(0x01);
+
+[bountyinfo.m line 111]
+  103: 
+  104: trigger message("updateBountyDesc") {
+  105: 	if (subject != oprlist(args, 0x00)) {
+  106: 		return(0x01);
+  107: 	}
+  108: 	removeItem(args, 0x00);
+  109: 	Q5XH = args;
+  110: 	Q454 = 0x01;
+→ 111: 	Q66G();
+  112: 	return(0x01);
+  113: }
+  114: 
+  115: trigger message("consolidateBounty") {
+  116: 	if (this == sender) {
+  117: 		return(0x01);
+  118: 	}
+  119: 	if (subject != oprlist(args, 0x00)) {
+
+[bountyinfo.m line 148]
+  140: 	bounty = 0x00;
+  141: 	deleteObjectNoFall(this);
+  142: 	return(0x00);
+  143: }
+  144: 
+  145: function void teleported() {
+  146: 	list args = subject;
+  147: 	messageToRange(getLocation(this), 0x01, "consolidateBounty", args);
+→ 148: 	Q66G();
+  149: 	callback(this, random(0x0E10, 0x0FA0), 0x2F);
+  150: 	return();
+  151: }
+  152: 
+  153: trigger message("teleported") {
+  154: 	teleported();
+  155: 	return(0x00);
+  156: }
+
+
+=== SCRIPT: bountymark.m ===
+Inherits: sk_table → globals
+
+Q-CODES TO NAME:
+  bountymark.Q4S2  [function]
+  bountymark.Q4S2:Q51M  [local/param]
+
+--- FULL SOURCE: bountymark.m ---
+inherits sk_table;
+
+trigger creation {
+	if (0x00) {
+		bark(this, "I am now bounty hunted!");
+	}
+	return(0x01);
+}
+
+function int Q4S2(obj killer) {
+	if (!hasObjListVar(killer, "killcount")) {
+		return(0x00);
+	}
+	list Q51M;
+	getObjListVar(Q51M, killer, "killcount");
+	return(numInList(Q51M));
+}
+
+trigger time("hour:12") {
+	if (!hasObjListVar(this, "killcount")) {
+		return(0x01);
+	}
+	list Q51M;
+	getObjListVar(Q51M, this, "killcount");
+	removeObjVar(this, "killcount");
+	removeItem(Q51M, 0x01);
+	if (numInList(Q51M) > 0x00) {
+		setObjVar(this, "killcount", Q51M);
+	}
+	if (0x00) {
+		bark(this, "Reducing bounty count.");
+	}
+	return(0x01);
+}
+
+function void Q5HL(obj Q5HY) {
+	if (0x00) {
+		bark(Q5HY, "Penalizing stats.");
+	}
+	for (int i = 0x00; i < 0x2E; i++) {
+		loseSkillLevel(Q5HY, i, (getSkillLevel(Q5HY, i) / 0x0A));
+	}
+	int Q4Q1;
+	for (i = 0x00; i < 0x03; i++) {
+		Q4Q1 = modifyRealStat(Q5HY, i, (0x00 - getRealStat(Q5HY, i) / 0x0A));
+	}
+	removeObjVar(Q5HY, "killcount");
+	return();
+}
+
+trigger death {
+	if (!isPlayer(attacker)) {
+		return(0x01);
+	}
+	if (getNotorietyLevel(attacker) < 0x01) {
+		if (0x00) {
+			bark(this, "Killer must be above neutral to collect bounty.");
+		}
+		return(0x01);
+	}
+	if (Q4S2(attacker) >= Q4S2(this)) {
+		if (0x00) {
+			bark(this, "You have a higher killcount than the victim and cannot claim the bounty.");
+		}
+		return(0x01);
+	}
+	obj head;
+	barkTo(attacker, attacker, "As you kill them, you realize there is a bounty on their head! You take the head as evidence of your victory.");
+	head = createGlobalObjectIn(0x1DA0, this);
+	string Q65L = "the head of " + getName(this);
+	setObjVar(head, "lookAtText", Q65L);
+	if (giveItem(attacker, head) == NULL()) {
+		int Q4TR = teleport(head, getLocation(attacker));
+	}
+	setObjVar(head, "bountyObjID", this);
+	setObjVar(head, "bountyClaimant", attacker);
+	Q5HL(this);
+	shortCallback(this, 0x7F, 0x01);
+	return(0x01);
+}
+
+trigger callback(0x7F) {
+	detachScript(this, "bountymark");
+	return(0x01);
+}
+
+
+--- CALL SITES: Q4S2 (5 shown) ---
+[bounty.m line 3]
+    1: inherits globals;
+    2: 
+→   3: function int Q4S2(obj killer) {
+    4: 	if (!hasObjListVar(killer, "killcount")) {
+    5: 		return(0x00);
+    6: 	}
+    7: 	list Q51M;
+    8: 	getObjListVar(Q51M, killer, "killcount");
+    9: 	return(numInList(Q51M));
+   10: }
+   11: 
+
+[bounty.m line 75]
+   67: 	default
+   68: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   69: 		break;
+   70: 	}
+   71: 	return(0x01);
+   72: }
+   73: 
+   74: function int Q4BG(obj killer, obj victim) {
+→  75: 	int Q51M = Q4S2(killer);
+   76: 	int Q67R = Q4S2(victim);
+   77: 	if (!isPlayer(killer)) {
+   78: 		return(0x00);
+   79: 	}
+   80: 	if (!isPlayer(victim)) {
+   81: 		return(0x00);
+   82: 	}
+   83: 	if (Q51M < Q67R) {
+
+[bounty.m line 76]
+   68: 		systemMessage(this, "You have cancelled the bounty reporting process.");
+   69: 		break;
+   70: 	}
+   71: 	return(0x01);
+   72: }
+   73: 
+   74: function int Q4BG(obj killer, obj victim) {
+   75: 	int Q51M = Q4S2(killer);
+→  76: 	int Q67R = Q4S2(victim);
+   77: 	if (!isPlayer(killer)) {
+   78: 		return(0x00);
+   79: 	}
+   80: 	if (!isPlayer(victim)) {
+   81: 		return(0x00);
+   82: 	}
+   83: 	if (Q51M < Q67R) {
+   84: 		if (0x00) {
+
+[bounty.m line 130]
+  122: 		shortCallback(victim, 0x01, 0x8C);
+  123: 		if (0x00) {
+  124: 			bark(victim, "Allowed to report!");
+  125: 		}
+  126: 	}
+  127: 	if (0x00) {
+  128: 		bark(killer, "Returning killcount.");
+  129: 		string Q4GQ;
+→ 130: 		int Q4Q1 = Q4S2(killer);
+  131: 		Q4GQ = Q4Q1;
+  132: 		bark(killer, Q4GQ);
+  133: 	}
+  134: 	return(Q4S2(killer));
+  135: }
+  136: 
+  137: trigger callback(0x8C) {
+  138: 	if (getMobFlag(this, 0x02)) {
+
+[bounty.m line 134]
+  126: 	}
+  127: 	if (0x00) {
+  128: 		bark(killer, "Returning killcount.");
+  129: 		string Q4GQ;
+  130: 		int Q4Q1 = Q4S2(killer);
+  131: 		Q4GQ = Q4Q1;
+  132: 		bark(killer, Q4GQ);
+  133: 	}
+→ 134: 	return(Q4S2(killer));
+  135: }
+  136: 
+  137: trigger callback(0x8C) {
+  138: 	if (getMobFlag(this, 0x02)) {
+  139: 		shortCallback(this, 0x01, 0x8C);
+  140: 		return(0x01);
+  141: 	}
+  142: 	obj killer = getObjVar(this, "bountyKiller");
+

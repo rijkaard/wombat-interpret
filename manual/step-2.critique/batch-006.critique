@@ -1,0 +1,34 @@
+[
+  {
+    "script": "convo",
+    "commentary": "",
+    "renames": {
+      "convo.Q4E7": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cook",
+    "commentary": "",
+    "renames": {
+      "cook.Q4Z2": { "verdict": "accept" },
+      "cook.Q4Z2:Q66P": { "verdict": "accept" },
+      "cook.Q4Z2:Q4PD": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "corpse",
+    "commentary": "",
+    "renames": {
+      "corpse.Q4RG": { "verdict": "accept" },
+      "corpse.Q4UW": { "verdict": "suggest", "suggestion": "apply_unhealthy_action", "reason": "'notify' implies messaging; the function directly calls receiveUnhealthyActionFrom, registering a criminal act against the corpse accessor." },
+      "corpse.Q4UW:Q4ED": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "cow",
+    "commentary": "",
+    "renames": {
+      "cow.Q635": { "verdict": "accept" }
+    }
+  }
+]

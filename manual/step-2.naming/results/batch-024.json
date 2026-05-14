@@ -1,0 +1,16 @@
+{
+  "housekey.Q666": "release_lockdown",
+  "housekey.Q50T": "is_locked_down",
+  "housekey.Q4X7": "key_matches_house",
+  "housekey.Q4X7:Q667": "unlocks",
+  "housekey.Q4X7:Q55T": "door_count",
+  "housekey.Q4X7:Q4EJ": "i",
+  "housekey.Q4VG": "is_locked",
+  "housekey.Q51P": "key_unlocks_item",
+  "housekey.Q51P:Q667": "unlocks",
+  "housesign.Q5T6": "clear_lock",
+  "housesign.Q5T6:Q4XN": "it",
+  "housestuff.Q4WW": "get_multi_type_id",
+  "housestuff.Q4WW:Q65M": "house_type",
+  "housestuff.Q4X0": "mark_for_multi_delete"
+}

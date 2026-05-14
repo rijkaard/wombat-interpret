@@ -1,0 +1,39 @@
+[
+  {
+    "script": "magicitem",
+    "commentary": "",
+    "renames": {
+      "magicitem.Q45W:Q623": { "verdict": "accept" },
+      "magicitem.Q45W:Q67B": { "verdict": "accept" },
+      "magicitem.Q4ZD:Q623": { "verdict": "accept" },
+      "magicitem.Q4ZD:Q67B": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "markedobject",
+    "commentary": "",
+    "renames": {
+      "markedobject.Q4RH:Q4NJ": { "verdict": "accept" },
+      "markedobject.Q4RH:Q5AH": { "verdict": "accept" },
+      "markedobject.Q4TG:Q4NJ": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "marker",
+    "commentary": "",
+    "renames": {
+      "marker.Q42N:Q4D0": { "verdict": "accept" },
+      "marker.Q42N:Q5M7": { "verdict": "accept" },
+      "marker.Q42N:Q5NC": { "verdict": "accept" },
+      "marker.Q430:Q4XN": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "masterguildstone",
+    "commentary": "Q663 is declared but unused in both functions; names are still appropriate for future use or consistency with surrounding triggers.",
+    "renames": {
+      "masterguildstone.Q66E:Q663": { "verdict": "accept" },
+      "masterguildstone.Q4II:Q663": { "verdict": "accept" }
+    }
+  }
+]

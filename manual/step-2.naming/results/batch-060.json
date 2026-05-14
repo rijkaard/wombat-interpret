@@ -1,0 +1,19 @@
+{
+  "useristracking.Q4RJ": "append_direction",
+  "useristracking.Q4RJ:Q4IE": "direction",
+
+  "vended.Q4TJ": "get_vendor",
+  "vended.Q4TJ:Q63O": "container",
+  "vended.Q4SH": "get_price",
+  "vended.Q4YS": "is_keyring",
+
+  "vendor.Q4LE": "check_inventory",
+  "vendor.Q4SD": "get_owner",
+  "vendor.Q4CG": "update_murder_count",
+  "vendor.Q64F": "withdraw_gold",
+  "vendor.Q64F:Q63R": "limit",
+  "vendor.Q64F:Q5BT": "result",
+  "vendor.Q64F:Q4FL": "list_owner",
+  "vendor.Q64F:Q5EB": "amount",
+  "vendor.Q64F:Q63T": "available"
+}

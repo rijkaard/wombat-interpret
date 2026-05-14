@@ -1,0 +1,16 @@
+{
+  "build.Q479": "select_embankment_type",
+  "build.Q479:Q56N": "opts",
+  "build.Q5I8": "select_statics_type",
+  "build.Q5I8:Q56N": "opts",
+  "build.Q4B5": "prompt_set_elevation",
+  "build.Q5ZH": "select_fill_type",
+  "build.Q5ZH:Q56N": "opts",
+  "calm.Q4J4": "apply_calm",
+  "calm.Q4J4:Q5J1": "players",
+  "calm.Q4J4:Q5XF": "targets",
+  "calm.Q4J4:Q5Z4": "target",
+  "campfire.Q459": "register_camper",
+  "campfire.Q5M9": "unregister_camper",
+  "carpentry.Q5QQ": "select_chair_type"
+}

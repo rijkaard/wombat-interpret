@@ -1,0 +1,35 @@
+{
+  "trap_single.Q64S": "apply_trap_effect",
+  "trap_single.Q64S:Q443": "effect_type",
+  "trap_single.Q64S:Q673": "p1",
+  "trap_single.Q64S:Q674": "p2",
+  "trap_single.Q64S:Q675": "p3",
+  "trap_single.Q64S:Q67D": "target",
+  "trap_single.Q64S:Q65C": "msg",
+  "trap_single.Q64S:Q4I3": "num_dice",
+  "trap_single.Q64S:Q4I4": "die_size",
+  "trap_single.Q64S:Q4I2": "multiplier",
+  "trap_single.Q64S:Q43C": "new_mana",
+  "trap_single.Q64S:Q43J": "new_fatigue",
+  "trap_single.Q64S:Q437": "x",
+  "trap_single.Q64S:Q438": "y",
+  "trap_single.Q64S:Q439": "z",
+  "trap_single.Q64S:Q648": "dest",
+
+  "trap_switch_reset_temp.Q4TE": "get_toggled_type",
+  "trap_switch_reset_temp.Q4TE:Q5F8": "obj_type",
+  "trap_switch_reset_temp.Q4TE:Q63F": "toggled_type",
+
+  "trap_switch_temp.Q4TE": "get_toggled_type",
+  "trap_switch_temp.Q4TE:Q5F8": "obj_type",
+  "trap_switch_temp.Q4TE:Q63F": "toggled_type",
+
+  "tutwisp.Q57Z": "set_hint_text",
+  "tutwisp.Q4HA": "destroy_wisp",
+  "tutwisp.Q4EU": "spawn_wisp",
+  "tutwisp.Q5JU": "create_board_post",
+  "tutwisp.Q5JU:Q58D": "post",
+  "tutwisp.Q5JU:Q4UO": "hero_title",
+
+  "userisfishing.Q5NI": "restore_pole"
+}

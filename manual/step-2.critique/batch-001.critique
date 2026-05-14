@@ -1,0 +1,103 @@
+[
+  {
+    "script": "blackgate",
+    "commentary": "",
+    "renames": {
+      "blackgate.Q5GF": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "blacksmith",
+    "commentary": "",
+    "renames": {
+      "blacksmith.Q4S8": { "verdict": "accept" },
+      "blacksmith.Q4A1": { "verdict": "accept" },
+      "blacksmith.Q5QT": { "verdict": "accept" },
+      "blacksmith.Q4Y7": { "verdict": "accept" },
+      "blacksmith.Q4ZM": { "verdict": "suggest", "suggestion": "has_anvil_and_forge", "reason": "Returns a boolean; 'has_' follows verb_noun convention better than a bare adjective phrase." },
+      "blacksmith.Q4S8:Q57Q": { "verdict": "accept" },
+      "blacksmith.Q4S8:Q572": { "verdict": "accept" },
+      "blacksmith.Q4A1:Q5NY": { "verdict": "accept" },
+      "blacksmith.Q4A1:Q55Z": { "verdict": "accept" },
+      "blacksmith.Q5QT:Q636": { "verdict": "accept" },
+      "blacksmith.Q5QT:Q5QU": { "verdict": "accept" },
+      "blacksmith.Q5QT:Q5NY": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q5NY": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q4HG": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q65O": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q4GW": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q61Z": { "verdict": "accept" },
+      "blacksmith.Q4Y7:Q571": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q46D": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q4QG": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q5FD": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q5E6": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q620": { "verdict": "accept" },
+      "blacksmith.Q4ZM:Q47R": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bladed",
+    "commentary": "Two locals proposed as 'loc' would clash with the loc type keyword.",
+    "renames": {
+      "bladed.Q5IH": { "verdict": "accept" },
+      "bladed.Q4Y8": { "verdict": "accept" },
+      "bladed.Q4IU": { "verdict": "accept" },
+      "bladed.Q4EN": { "verdict": "accept" },
+      "bladed.Q4EO": { "verdict": "accept" },
+      "bladed.Q4YR": { "verdict": "accept" },
+      "bladed.Q5IH:Q68S": { "verdict": "accept" },
+      "bladed.Q5IH:Q56O": { "verdict": "accept" },
+      "bladed.Q5IH:Q5HA": { "verdict": "accept" },
+      "bladed.Q5IH:Q5AI": { "verdict": "accept" },
+      "bladed.Q5IH:Q527": { "verdict": "accept" },
+      "bladed.Q4Y8:Q4DS": { "verdict": "accept" },
+      "bladed.Q4Y8:Q65M": { "verdict": "accept" },
+      "bladed.Q4Y8:Q61Z": { "verdict": "accept" },
+      "bladed.Q4IU:Q57Q": { "verdict": "accept" },
+      "bladed.Q4IU:Q467": { "verdict": "accept" },
+      "bladed.Q4EN:Q4EC": { "verdict": "suggest", "suggestion": "pos", "reason": "'loc' is a built-in type keyword and cannot be used as a variable name." },
+      "bladed.Q4EN:Q48G": { "verdict": "accept" },
+      "bladed.Q4EO:Q4EC": { "verdict": "suggest", "suggestion": "pos", "reason": "'loc' is a built-in type keyword and cannot be used as a variable name." },
+      "bladed.Q4EO:Q65M": { "verdict": "accept" },
+      "bladed.Q4EO:Q65P": { "verdict": "accept" },
+      "bladed.Q4EO:Q67J": { "verdict": "accept" },
+      "bladed.Q4EO:Q48M": { "verdict": "accept" }
+    }
+  },
+  {
+    "script": "bounty",
+    "commentary": "",
+    "renames": {
+      "bounty.Q4S2": { "verdict": "accept" },
+      "bounty.Q45G": { "verdict": "accept" },
+      "bounty.Q4MR": { "verdict": "accept" },
+      "bounty.Q4RW": { "verdict": "accept" },
+      "bounty.Q4RX": { "verdict": "accept" },
+      "bounty.Q4SU": { "verdict": "accept" },
+      "bounty.Q4RY": { "verdict": "accept" },
+      "bounty.Q4J2": { "verdict": "accept" },
+      "bounty.Q5K6": { "verdict": "accept" },
+      "bounty.Q4S2:Q51M": { "verdict": "accept" },
+      "bounty.Q45G:Q51M": { "verdict": "accept" },
+      "bounty.Q4MR:Q59P": { "verdict": "accept" },
+      "bounty.Q4RW:Q4UP": { "verdict": "accept" },
+      "bounty.Q4RW:Q4XG": { "verdict": "accept" },
+      "bounty.Q4RX:Q4UP": { "verdict": "accept" },
+      "bounty.Q4RX:Q5Y4": { "verdict": "accept" },
+      "bounty.Q4SU:Q5Y4": { "verdict": "accept" },
+      "bounty.Q4SU:Q4XG": { "verdict": "accept" },
+      "bounty.Q4SU:Q48R": { "verdict": "accept" },
+      "bounty.Q4RY:Q5Y8": { "verdict": "accept" },
+      "bounty.Q4RY:Q5Y4": { "verdict": "accept" },
+      "bounty.Q4J2:Q5Y8": { "verdict": "accept" },
+      "bounty.Q4J2:Q5Y4": { "verdict": "accept" },
+      "bounty.Q5K6:Q47Z": { "verdict": "accept" },
+      "bounty.Q5K6:Q521": { "verdict": "accept" },
+      "bounty.Q5K6:Q58D": { "verdict": "accept" },
+      "bounty.Q5K6:Q4QI": { "verdict": "accept" },
+      "bounty.Q5K6:Q4E4": { "verdict": "accept" },
+      "bounty.Q5K6:Q55T": { "verdict": "accept" }
+    }
+  }
+]
