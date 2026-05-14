@@ -2,34 +2,34 @@ inherits globals;
 
 trigger message("teleobj") {
 	loc where = args[0x00];
-	int Q4VQ = getHeight(this);
-	int Q58C = 0x01;
+	int height = getHeight(this);
+	int movement_type = 0x01;
 	if (isMobile(this)) {
-		Q58C = getMovementType(this);
+		movement_type = getMovementType(this);
 	}
-	obj Q5R2 = createNoResObjectAt(0x01, getLocation(this));
-	attachScript(Q5R2, "telecheck");
-	list Q5Z0;
-	appendToList(Q5Z0, this);
-	appendToList(Q5Z0, where);
-	appendToList(Q5Z0, Q4VQ);
-	appendToList(Q5Z0, Q58C);
-	message(Q5R2, "telecheck", Q5Z0);
+	obj probe = createNoResObjectAt(0x01, getLocation(this));
+	attachScript(probe, "telecheck");
+	list args;
+	appendToList(args, this);
+	appendToList(args, where);
+	appendToList(args, height);
+	appendToList(args, movement_type);
+	message(probe, "telecheck", args);
 	return(0x01);
 }
 
 trigger message("telereply") {
-	int Q5FT = args[0x00];
+	int ok = args[0x00];
 	loc where = args[0x01];
 	if (isPlayer(this)) {
 		if (isDead(this)) {
-			Q5FT = 0x00;
+			ok = 0x00;
 		}
 	}
-	if (Q5FT) {
-		Q5FT = teleport(this, where);
+	if (ok) {
+		ok = teleport(this, where);
 	}
-	if (!Q5FT) {
+	if (!ok) {
 		if (isPlayer(this)) {
 			systemMessage(this, "Something is blocking the location.");
 		}

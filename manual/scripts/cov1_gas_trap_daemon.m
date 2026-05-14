@@ -13,92 +13,92 @@ trigger creation {
 }
 
 trigger message("flipped") {
-	list Q5XW;
-	int Q5Y1 = 0x1092;
-	int Q5XT = 0x1091;
-	loc Q5XY = 0x1531, 0x0753, 0x0D;
-	loc Q5Y0 = 0x1532, 0x0753, 0x0D;
-	loc Q5XZ = 0x1533, 0x0753, 0x0D;
-	loc Q5XV = 0x1534, 0x0753, 0x0D;
-	loc Q5XU = 0x1535, 0x0753, 0x0D;
-	getObjectsAt(Q5XW, Q5XY);
+	list objs;
+	int type_up = 0x1092;
+	int type_down = 0x1091;
+	loc loc_switch_1 = 0x1531, 0x0753, 0x0D;
+	loc loc_switch_2 = 0x1532, 0x0753, 0x0D;
+	loc loc_switch_3 = 0x1533, 0x0753, 0x0D;
+	loc loc_switch_4 = 0x1534, 0x0753, 0x0D;
+	loc loc_switch_5 = 0x1535, 0x0753, 0x0D;
+	getObjectsAt(objs, loc_switch_1);
 	if (hasObjVar(this, "working")) {
 		removeObjVar(this, "working");
 		shortCallback(this, 0x01, 0x24);
 		return(0x00);
 	}
-	for (int i = 0x00; i < numInList(Q5XW); i++) {
-		if (hasScript(Q5XW[i], "cov1_gas_trap_switch")) {
-			if (getObjType(Q5XW[i]) == Q5Y1) {
+	for (int i = 0x00; i < numInList(objs); i++) {
+		if (hasScript(objs[i], "cov1_gas_trap_switch")) {
+			if (getObjType(objs[i]) == type_up) {
 				if (hasObjVar(this, "covSwitchOneDown")) {
 					removeObjVar(this, "covSwitchOneDown");
 				}
 			}
-			if (getObjType(Q5XW[i]) == Q5XT) {
+			if (getObjType(objs[i]) == type_down) {
 				if (!hasObjVar(this, "covSwitchOneDown")) {
 					setObjVar(this, "covSwitchOneDown", 0x01);
 				}
 			}
 		}
 	}
-	clearList(Q5XW);
-	getObjectsAt(Q5XW, Q5Y0);
-	for (i = 0x00; i < numInList(Q5XW); i++) {
-		if (hasScript(Q5XW[i], "cov1_gas_trap_switch")) {
-			if (getObjType(Q5XW[i]) == Q5Y1) {
+	clearList(objs);
+	getObjectsAt(objs, loc_switch_2);
+	for (i = 0x00; i < numInList(objs); i++) {
+		if (hasScript(objs[i], "cov1_gas_trap_switch")) {
+			if (getObjType(objs[i]) == type_up) {
 				if (hasObjVar(this, "covSwitchTwoDown")) {
 					removeObjVar(this, "covSwitchTwoDown");
 				}
 			}
-			if (getObjType(Q5XW[i]) == Q5XT) {
+			if (getObjType(objs[i]) == type_down) {
 				if (!hasObjVar(this, "covSwitchTwoDown")) {
 					setObjVar(this, "covSwitchTwoDown", 0x01);
 				}
 			}
 		}
 	}
-	clearList(Q5XW);
-	getObjectsAt(Q5XW, Q5XZ);
-	for (i = 0x00; i < numInList(Q5XW); i++) {
-		if (hasScript(Q5XW[i], "cov1_gas_trap_switch")) {
-			if (getObjType(Q5XW[i]) == Q5Y1) {
+	clearList(objs);
+	getObjectsAt(objs, loc_switch_3);
+	for (i = 0x00; i < numInList(objs); i++) {
+		if (hasScript(objs[i], "cov1_gas_trap_switch")) {
+			if (getObjType(objs[i]) == type_up) {
 				if (hasObjVar(this, "covSwitchThreeDown")) {
 					removeObjVar(this, "covSwitchThreeDown");
 				}
 			}
-			if (getObjType(Q5XW[i]) == Q5XT) {
+			if (getObjType(objs[i]) == type_down) {
 				if (!hasObjVar(this, "covSwitchThreeDown")) {
 					setObjVar(this, "covSwitchThreeDown", 0x01);
 				}
 			}
 		}
 	}
-	clearList(Q5XW);
-	getObjectsAt(Q5XW, Q5XV);
-	for (i = 0x00; i < numInList(Q5XW); i++) {
-		if (hasScript(Q5XW[i], "cov1_gas_trap_switch")) {
-			if (getObjType(Q5XW[i]) == Q5Y1) {
+	clearList(objs);
+	getObjectsAt(objs, loc_switch_4);
+	for (i = 0x00; i < numInList(objs); i++) {
+		if (hasScript(objs[i], "cov1_gas_trap_switch")) {
+			if (getObjType(objs[i]) == type_up) {
 				if (hasObjVar(this, "covSwitchFourDown")) {
 					removeObjVar(this, "covSwitchFourDown");
 				}
 			}
-			if (getObjType(Q5XW[i]) == Q5XT) {
+			if (getObjType(objs[i]) == type_down) {
 				if (!hasObjVar(this, "covSwitchFourDown")) {
 					setObjVar(this, "covSwitchFourDown", 0x01);
 				}
 			}
 		}
 	}
-	clearList(Q5XW);
-	getObjectsAt(Q5XW, Q5XU);
-	for (i = 0x00; i < numInList(Q5XW); i++) {
-		if (hasScript(Q5XW[i], "cov1_gas_trap_switch")) {
-			if (getObjType(Q5XW[i]) == Q5Y1) {
+	clearList(objs);
+	getObjectsAt(objs, loc_switch_5);
+	for (i = 0x00; i < numInList(objs); i++) {
+		if (hasScript(objs[i], "cov1_gas_trap_switch")) {
+			if (getObjType(objs[i]) == type_up) {
 				if (hasObjVar(this, "covSwitchFiveDown")) {
 					removeObjVar(this, "covSwitchFiveDown");
 				}
 			}
-			if (getObjType(Q5XW[i]) == Q5XT) {
+			if (getObjType(objs[i]) == type_down) {
 				if (!hasObjVar(this, "covSwitchFiveDown")) {
 					setObjVar(this, "covSwitchFiveDown", 0x01);
 				}

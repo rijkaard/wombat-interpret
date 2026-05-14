@@ -26,9 +26,9 @@ function void summon_daemon(obj user) {
 }
 
 trigger enterrange(0x00) {
-	int Q64T = getZ(getLocation(this));
-	int Q5YP = getZ(getLocation(target));
-	if (Q64T == Q5YP) {
+	int trap_z = getZ(getLocation(this));
+	int target_z = getZ(getLocation(target));
+	if (trap_z == target_z) {
 		victim = target;
 		summon_daemon(target);
 	}

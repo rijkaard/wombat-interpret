@@ -1,7 +1,7 @@
 trigger creation {
 	disableBehaviors(this);
 
-member int Q485 = 0x00;
+member int walking = 0x00;
 	return(0x01);
 }
 

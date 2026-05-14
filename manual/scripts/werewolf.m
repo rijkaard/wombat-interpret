@@ -2,7 +2,7 @@ inherits sndfx;
 
 trigger ooruse {
 
-member obj Q646 = user;
+member obj user = user;
 	setObjVar(user, "oldBodyType", getObjType(user));
 	setObjVar(user, "oldHue", getHue(user));
 	setType(user, 0x3B);

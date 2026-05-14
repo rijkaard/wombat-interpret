@@ -17,8 +17,8 @@ trigger objectloaded {
 }
 
 trigger callback(0x24) {
-	list Q5DQ;
-	messageToRange(getLocation(this), 0x03, "switchType", Q5DQ);
+	list args;
+	messageToRange(getLocation(this), 0x03, "switchType", args);
 	callback(this, 0x02, 0x24);
 	return(0x00);
 }

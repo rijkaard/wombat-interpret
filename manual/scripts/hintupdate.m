@@ -1,28 +1,28 @@
 inherits identify;
 
-function void hintupdate(int Q65M, obj item) {
-	obj Q4XN = item;
-	int Q5MV = 0x00;
-	string Q4RC = "";
-	string Q5UI = "";
+function void hintupdate(int hint_type, obj item) {
+	obj item_obj = item;
+	int magic_val = 0x00;
+	string description = "";
+	string magic_name = "";
 	loc location;
-	obj Q5IY = NULL();
-	string Q5J0 = "";
-	int Q45N = 0x00;
-	int Q5NC;
+	obj owner = NULL();
+	string owner_name = "";
+	int flags = 0x00;
+	int unused;
 	int val = 0x00;
-	string Q5K9;
-	Q5K9 = getArticle(getObjType(item));
+	string article;
+	article = getArticle(getObjType(item));
 	if (getResource(val, item, "magic", 0x03, 0x02)) {
-		Q5MV = val;
+		magic_val = val;
 	}
-	Q4RC = get_display_name(item);
-	Q5UI = get_magic_name(item);
+	description = get_display_name(item);
+	magic_name = get_magic_name(item);
 	location = getLocation(item);
-	Q5IY = find_owner(item);
-	if (Q5IY != NULL()) {
-		Q5J0 = getName(Q5IY);
+	owner = find_owner(item);
+	if (owner != NULL()) {
+		owner_name = getName(owner);
 	}
-	updateHint(Q65M, Q4XN, Q5MV, Q4RC, Q5UI, location, Q5IY, Q5J0, Q45N);
+	updateHint(hint_type, item_obj, magic_val, description, magic_name, location, owner, owner_name, flags);
 	return;
 }

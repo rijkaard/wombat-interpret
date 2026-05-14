@@ -2,16 +2,16 @@ trigger enterrange(0x01) {
 	if (isDead(target)) {
 		return(0x01);
 	}
-	string Q58D;
+	string msg;
 	if (hasObjVar(this, "TrapMessageRange")) {
 		int range = getObjVar(this, "TrapMessageRange");
 		if (hasObjVar(this, "TrapTheMessage")) {
-			Q58D = getObjVar(this, "TrapTheMessage");
+			msg = getObjVar(this, "TrapTheMessage");
 		} else {
-			Q58D = "blah";
+			msg = "blah";
 		}
-		list Q4OK = target, Q58D;
-		messageToRange(getLocation(this), range, "TRAP", Q4OK);
+		list msg_args = target, msg;
+		messageToRange(getLocation(this), range, "TRAP", msg_args);
 	}
 	return(0x01);
 }

@@ -19,11 +19,11 @@ trigger message("triggerTrap") {
 		return(0x01);
 	}
 	barkTo(this, user, "You set off a trap!");
-	int Q52T = 0x01;
+	int trap_level = 0x01;
 	if (hasObjVar(this, "trapLevel")) {
-		Q52T = getObjVar(this, "trapLevel");
+		trap_level = getObjVar(this, "trapLevel");
 	}
-	int damage = random(0x0A, 0x1E) * Q52T;
+	int damage = random(0x0A, 0x1E) * trap_level;
 	doDamageType(this, user, damage, 0x04);
 	doMobAnimation(user, 0x36BD, 0x14, 0x0A, 0x00, 0x00);
 	sfx(getLocation(user), 0x0207, 0x00);

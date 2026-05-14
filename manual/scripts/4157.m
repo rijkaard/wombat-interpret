@@ -10,27 +10,27 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	obj Q5BS;
+	int used_on_type = getObjType(usedon);
+	obj new_obj;
 	if (hasObjVar(this, "lookAtText")) {
 		string name;
 		name = getObjVar(this, "lookAtText");
 		if (name == "sweet dough") {
-			switch(Q66P) {
+			switch(used_on_type) {
 			case 0x09EC
-				Q5BS = createGlobalObjectOn(this, 0x103F);
+				new_obj = createGlobalObjectOn(this, 0x103F);
 				destroyOne(this);
 				return(0x00);
 				break;
 			case 0x103A
 			case 0x0A1E
-				Q5BS = createGlobalObjectOn(this, 0x103F);
-				setObjVar(Q5BS, "lookAtText", "cake mix");
+				new_obj = createGlobalObjectOn(this, 0x103F);
+				setObjVar(new_obj, "lookAtText", "cake mix");
 				destroyOne(this);
 				return(0x00);
 				break;
 			default
-				if (is_cooking_surface(Q66P)) {
+				if (is_cooking_surface(used_on_type)) {
 					removeObjVar(this, "lookAtText");
 					cook_item_default(user, usedon, 0x09EB);
 					return(0x00);
@@ -39,34 +39,34 @@ trigger targetobj {
 			}
 		}
 	}
-	string Q5C2;
-	switch(Q66P) {
+	string look_at_text;
+	switch(used_on_type) {
 	case 0x0994
 	case 0x172D
-		Q5C2 = "unbaked fruit pie";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked fruit pie";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
 	case 0x09D2
 	case 0x172C
-		Q5C2 = "unbaked peach cobbler";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked peach cobbler";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
 	case 0x09D0
-		Q5C2 = "unbaked apple pie";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked apple pie";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
 	case 0x09C0
 	case 0x09C1
-		Q5BS = createGlobalObjectOn(this, 0x1083);
+		new_obj = createGlobalObjectOn(this, 0x1083);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
@@ -76,16 +76,16 @@ trigger targetobj {
 	case 0x09B8
 	case 0x1044
 	case 0x097B
-		Q5C2 = "unbaked meat pie";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked meat pie";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
 	case 0x09B5
-		Q5C2 = "unbaked quiche";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked quiche";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
@@ -96,16 +96,16 @@ trigger targetobj {
 		break;
 	case 0x0C6B
 	case 0x0C6C
-		Q5C2 = "unbaked pumpkin pie";
-		Q5BS = createGlobalObjectOn(this, 0x1042);
-		setObjVar(Q5BS, "lookAtText", Q5C2);
+		look_at_text = "unbaked pumpkin pie";
+		new_obj = createGlobalObjectOn(this, 0x1042);
+		setObjVar(new_obj, "lookAtText", look_at_text);
 		destroyOne(usedon);
 		destroyOne(this);
 		break;
 	default
 		break;
 	}
-	int Q65M = 0x103A + random(0x01, 0x02);
-	cook_item_default(user, usedon, Q65M);
+	int result_type = 0x103A + random(0x01, 0x02);
+	cook_item_default(user, usedon, result_type);
 	return(0x00);
 }

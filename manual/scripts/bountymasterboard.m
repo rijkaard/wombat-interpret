@@ -30,14 +30,14 @@ function int get_bounty_count() {
 
 trigger lookedat {
 	int start = get_display_start();
-	int Q4NR = get_bounty_count();
-	int Q55T = 0x00;
-	int Q576 = 0x00;
-	if (Q4NR > 0x00) {
-		Q55T = oprlist(bounty_list[Q4NR - 0x01], 0x01);
-		Q576 = oprlist(bounty_list[start], 0x01);
+	int count = get_bounty_count();
+	int max_bounty = 0x00;
+	int min_bounty = 0x00;
+	if (count > 0x00) {
+		max_bounty = oprlist(bounty_list[count - 0x01], 0x01);
+		min_bounty = oprlist(bounty_list[start], 0x01);
 	}
-	barkTo(this, looker, "" + Q4NR + " bounties starting at #" + start + " and ranging from " + Q576 + " to " + Q55T + " are posted on " + numInList(registered_board_list) + " bounty boards.");
+	barkTo(this, looker, "" + count + " bounties starting at #" + start + " and ranging from " + min_bounty + " to " + max_bounty + " are posted on " + numInList(registered_board_list) + " bounty boards.");
 	return(0x00);
 }
 
@@ -68,14 +68,14 @@ trigger message("registerBoard") {
 
 function int addBounty(list args) {
 	int bounty = args[0x01];
-	int Q5T8 = numInList(bounty_list);
-	for (int i = 0x00; i < Q5T8; i++) {
-		int Q4FD = oprlist(bounty_list[i], 0x01);
-		if (bounty <= Q4FD) {
+	int count = numInList(bounty_list);
+	for (int i = 0x00; i < count; i++) {
+		int cur_bounty = oprlist(bounty_list[i], 0x01);
+		if (bounty <= cur_bounty) {
 			break;
 		}
 	}
-	if (Q5T8 >= 0x32) {
+	if (count >= 0x32) {
 		if (i <= 0x00) {
 			return(0x00 - 0x01);
 		}
@@ -89,38 +89,38 @@ function int addBounty(list args) {
 trigger message("updateBounty") {
 	obj subject = args[0x00];
 	int bounty = args[0x01];
-	int Q5T8 = numInList(bounty_list);
+	int count = numInList(bounty_list);
 	string name = args[0x02];
 	debugMessage("Bounty updating:  " + bounty + " gold for " + name + ".");
-	for (int i = 0x00; i < Q5T8; i++) {
-		obj Q4FO = oprlist(bounty_list[i], 0x00);
-		if (Q4FO == subject) {
+	for (int i = 0x00; i < count; i++) {
+		obj entry_obj = oprlist(bounty_list[i], 0x00);
+		if (entry_obj == subject) {
 			break;
 		}
 	}
-	int Q45H;
+	int new_idx;
 	int start;
-	if (i == Q5T8) {
+	if (i == count) {
 		if (bounty == 0x00) {
 			return(0x01);
 		}
-		Q45H = addBounty(args);
+		new_idx = addBounty(args);
 		start = get_display_start();
-		if (Q45H < start) {
+		if (new_idx < start) {
 			return(0x01);
 		}
 		update_boards(start, get_bounty_count());
 	} else {
-		int Q5FW = oprlist(bounty_list[i], 0x01);
-		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
-		if (Q5FW == bounty) {
+		int old_bounty = oprlist(bounty_list[i], 0x01);
+		debugMessage("updating existing bounty from " + old_bounty + " to " + bounty + ".");
+		if (old_bounty == bounty) {
 			return(0x01);
 		}
 		removeItem(bounty_list, i);
 		if (bounty > 0x00) {
-			Q45H = addBounty(args);
-			if (i < Q45H) {
-				i = Q45H;
+			new_idx = addBounty(args);
+			if (i < new_idx) {
+				i = new_idx;
 			}
 		}
 		start = get_display_start();

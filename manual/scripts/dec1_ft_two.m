@@ -6,10 +6,10 @@ trigger creation {
 }
 
 trigger enterrange(0x00) {
-	loc Q4PU = 0x1435, 0x0257, 0x00;
-	list Q5DQ;
+	loc range_loc = 0x1435, 0x0257, 0x00;
+	list args;
 	sfx(getLocation(this), 0x0122, 0x00);
-	messageToRange(Q4PU, 0x0A, "fs_disarm", Q5DQ);
+	messageToRange(range_loc, 0x0A, "fs_disarm", args);
 	callback(this, 0x02, 0x23);
 	setType(this, 0x1123);
 	callback(this, 0x1E, 0x24);
@@ -22,8 +22,8 @@ trigger callback(0x23) {
 }
 
 trigger callback(0x24) {
-	loc Q4PU = 0x1435, 0x0257, 0x00;
-	list Q5DQ;
-	messageToRange(Q4PU, 0x0A, "fs_reload", Q5DQ);
+	loc range_loc = 0x1435, 0x0257, 0x00;
+	list args;
+	messageToRange(range_loc, 0x0A, "fs_reload", args);
 	return(0x00);
 }

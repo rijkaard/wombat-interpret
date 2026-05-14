@@ -6,9 +6,9 @@ trigger creation {
 }
 
 trigger callback(0x2F) {
-	int Q54U;
-	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
-	int charges = Q54U / 0x01;
+	int magic_val;
+	int result = getResource(magic_val, this, "magic", 0x03, 0x02);
+	int charges = magic_val / 0x01;
 	setObjVar(this, "charges", charges);
 	return(0x00);
 }
@@ -36,7 +36,7 @@ trigger oortargetobj {
 		systemMessage(user, "You can't see that object well enough to identify it.");
 		return(0x00);
 	}
-	string Q527 = identify_item(user, usedon);
+	string item_name = identify_item(user, usedon);
 	charges = charges - 0x01;
 	setObjVar(this, "charges", charges);
 	returnResourcesToBank(this, 0x0F, "magic");

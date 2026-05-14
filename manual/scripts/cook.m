@@ -2,7 +2,7 @@ inherits sk_table;
 
 forward void cook_item(obj user, obj Q66M, int Q4QY, string name);
 
-function void cook_item_default(obj user, obj Q66M, int Q4QY) {
+function void cook_item_default(obj user, obj ingredient, int result_type) {
 	string name = "default";
 	cook_item(user, ingredient, result_type, name);
 	return();
@@ -73,7 +73,7 @@ function int is_cooking_surface(int obj_type) {
 	return(result);
 }
 
-function void cook_item(obj user, obj Q66M, int Q4QY, string name) {
+function void cook_item(obj user, obj ingredient, int result_type, string name) {
 	if (isAtHome(this)) {
 		systemMessage(user, "You can't use that, it belongs to someone else.");
 		return();

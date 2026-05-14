@@ -43,7 +43,7 @@ trigger use {
 	return(0x00);
 }
 
-function int open_keyring(obj Q5NV, obj user) {
+function int open_keyring(obj keyring, obj user) {
 	obj container = getItemAtSlot(user, 0x15);
 	if (container == NULL()) {
 		return(0x01);
@@ -99,7 +99,7 @@ trigger give {
 	}
 	update_keyring_type(this, 0x01);
 	systemMessage(giver, "You put the key on the keyring.");
-	int Q527 = putObjContainer(givenobj, this);
+	int result = putObjContainer(givenobj, this);
 	return(0x00);
 }
 
@@ -112,9 +112,9 @@ function int detach_if_present(obj target, string script_name) {
 }
 
 trigger objectloaded {
-	int Q5NC;
-	Q5NC = detach_if_present(this, "5993");
-	Q5NC = detach_if_present(this, "5994");
-	Q5NC = detach_if_present(this, "5995");
+	int result;
+	result = detach_if_present(this, "5993");
+	result = detach_if_present(this, "5994");
+	result = detach_if_present(this, "5995");
 	return(0x01);
 }

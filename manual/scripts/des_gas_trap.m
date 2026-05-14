@@ -31,10 +31,10 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x24) {
-	list Q67I;
+	list mobs;
 	int damage;
-	getMobsInRange(Q67I, user_loc, 0x03);
-	if (numInList(Q67I) == 0x00) {
+	getMobsInRange(mobs, user_loc, 0x03);
+	if (numInList(mobs) == 0x00) {
 		if (hasObjVar(this, "working")) {
 			removeObjVar(this, "working");
 		}
@@ -43,12 +43,12 @@ trigger callback(0x24) {
 	doLocAnimation(user_loc, 0x11A7, 0x05, 0x17, 0x00, 0x00);
 	sfx(user_loc, 0x0230, 0x00);
 	callback(this, 0x01, 0x24);
-	clearList(Q67I);
-	getMobsInRange(Q67I, user_loc, 0x02);
-	if (numInList(Q67I) > 0x00) {
-		for (int i = 0x00; i < numInList(Q67I); i++) {
+	clearList(mobs);
+	getMobsInRange(mobs, user_loc, 0x02);
+	if (numInList(mobs) > 0x00) {
+		for (int i = 0x00; i < numInList(mobs); i++) {
 			damage = random(0x02, 0x08);
-			loseHP(Q67I[i], damage);
+			loseHP(mobs[i], damage);
 		}
 	}
 	return(0x01);

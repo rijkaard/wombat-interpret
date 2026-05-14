@@ -12,8 +12,8 @@ trigger creation {
 
 trigger time("hour:**") {
 	if ((getDay() != creation_day) && (getHour() == creation_hour) && (hasObjVar(this, "usedDespiseLevelOneAnkh"))) {
-		int Q4VO = getObjVar(this, "usedDespiseLevelOneAnkh");
-		if (Q4VO == 0x04) {
+		int ankh_use_val = getObjVar(this, "usedDespiseLevelOneAnkh");
+		if (ankh_use_val == 0x04) {
 			setCurHP(this, getMaxHP(this));
 			setCurMana(this, getMaxMana(this));
 			setCurFatigue(this, getMaxFatigue(this));

@@ -13,14 +13,14 @@ trigger targetobj {
 	}
 	systemMessage(user, "Targetobj called");
 	setObjVar(this, "ObjSelected", 0x01);
-	loc Q5YL = getLocation(usedon);
-	int Q4QH = getTileHeight(0x0FB1);
-	setZ(Q5YL, getZ(Q5YL) + getHeight(usedon));
-	int Q4OF = canExistAt(Q5YL, Q4QH, 0x01);
-	obj Q4EX;
-	if (Q4OF == 0x07) {
-		Q4EX = requestCreateObjectAt(0x0FB1, Q5YL);
-		if (Q4EX != NULL()) {
+	loc target_loc = getLocation(usedon);
+	int forge_height = getTileHeight(0x0FB1);
+	setZ(target_loc, getZ(target_loc) + getHeight(usedon));
+	int can_exist = canExistAt(target_loc, forge_height, 0x01);
+	obj forge;
+	if (can_exist == 0x07) {
+		forge = requestCreateObjectAt(0x0FB1, target_loc);
+		if (forge != NULL()) {
 			deleteObject(this);
 		} else {
 			systemMessage(user, "Can't create an forge there.");
@@ -39,12 +39,12 @@ trigger targetloc {
 	}
 	systemMessage(user, "Targetloc called");
 	if (!(hasObjVar(this, "ObjSelected"))) {
-		int Q4VQ = getTileHeight(0x0FB1);
-		int Q4OF = canExistAt(place, Q4VQ, 0x01);
-		obj Q4EX;
-		if (Q4OF == 0x07) {
-			Q4EX = requestCreateObjectAt(0x0FB1, place);
-			if (Q4EX != NULL()) {
+		int tile_height = getTileHeight(0x0FB1);
+		int can_exist = canExistAt(place, tile_height, 0x01);
+		obj forge;
+		if (can_exist == 0x07) {
+			forge = requestCreateObjectAt(0x0FB1, place);
+			if (forge != NULL()) {
 				deleteObject(this);
 			} else {
 				systemMessage(user, "Can't create an forge there.");

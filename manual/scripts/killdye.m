@@ -1,6 +1,6 @@
 trigger creation {
-	int Q642 = getObjType(this);
-	if (Q642 == 0x0FA9) {
+	int obj_type = getObjType(this);
+	if (obj_type == 0x0FA9) {
 		deleteObject(this);
 	}
 	return(0x01);

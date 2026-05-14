@@ -17,13 +17,13 @@ trigger creation {
 		return(0x01);
 	}
 
-member string Q59W = getObjVar(this, "questDeliverReason");
+member string reason = getObjVar(this, "questDeliverReason");
 
-member obj Q59U;
+member obj deliver_obj;
 
-member obj Q59I;
-	Q59U = getObjVar(this, "questDeliverObject");
-	Q59I = getObjVar(this, "questItemDestination");
+member obj destination;
+	deliver_obj = getObjVar(this, "questDeliverObject");
+	destination = getObjVar(this, "questItemDestination");
 	return(0x01);
 }
 
@@ -64,7 +64,7 @@ trigger speech("*") {
 	bark(this, "I thank thee! In that case, I wash my hands of the task. Here is the item.");
 	setObjVar(Q59U, "valueless", 0x01);
 	if (giveItem(speaker, Q59U) == NULL()) {
-		int Q4TR = teleport(Q59U, getLocation(speaker));
+		int teleport_result = teleport(Q59U, getLocation(speaker));
 	}
 	removeObjVar(this, "questDeliverObject");
 	removeObjVar(this, "questItemDestination");

@@ -4,30 +4,30 @@ trigger use {
 }
 
 trigger targetobj {
-	int Q5NC = isMultiComp(usedon);
-	loc Q5FR;
-	int Q63B;
-	string Q63C;
-	string Q5N7;
-	if (Q5NC) {
-		Q63B = getObjType(usedon);
-		Q63C = Q63B;
-		Q5N7 = Q5N7 + Q63C;
-		Q5N7 = Q5N7 + " ";
-		Q5N7 = Q5N7 + " ";
-		Q5FR = getMultiComponentOffset(usedon);
-		Q63B = getX(Q5FR);
-		Q63C = Q63B;
-		Q5N7 = Q5N7 + Q63C;
-		Q5N7 = Q5N7 + " ";
-		Q63B = getY(Q5FR);
-		Q63C = Q63B;
-		Q5N7 = Q5N7 + Q63C;
-		Q5N7 = Q5N7 + " ";
-		Q63B = getZ(Q5FR);
-		Q63C = Q63B;
-		Q5N7 = Q5N7 + Q63C;
-		barkTo(usedon, user, Q5N7);
+	int is_multi = isMultiComp(usedon);
+	loc offset;
+	int val;
+	string s;
+	string msg;
+	if (is_multi) {
+		val = getObjType(usedon);
+		s = val;
+		msg = msg + s;
+		msg = msg + " ";
+		msg = msg + " ";
+		offset = getMultiComponentOffset(usedon);
+		val = getX(offset);
+		s = val;
+		msg = msg + s;
+		msg = msg + " ";
+		val = getY(offset);
+		s = val;
+		msg = msg + s;
+		msg = msg + " ";
+		val = getZ(offset);
+		s = val;
+		msg = msg + s;
+		barkTo(usedon, user, msg);
 	}
 	return(0x01);
 }

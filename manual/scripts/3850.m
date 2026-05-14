@@ -18,7 +18,7 @@ trigger use {
 		setObjVar(user, "poison_strength", power);
 		attachScript(user, "poisoned");
 	}
-	obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
+	obj empty_bottle = createGlobalObjectOn(this, 0x0F0E);
 	destroyOne(this);
 	return(0x00);
 }

@@ -2,10 +2,10 @@ inherits globals;
 
 trigger use {
 	loc trapLocation = 0x1491, 0x02B3, 0x00;
-	list Q5DQ;
+	list args;
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		messageToRange(trapLocation, 0x0B, "disarm", Q5DQ);
+		messageToRange(trapLocation, 0x0B, "disarm", args);
 		setType(this, 0x1091);
 		callback(this, 0x02, 0x24);
 	}

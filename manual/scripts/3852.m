@@ -20,10 +20,10 @@ trigger use {
 	if (hasObjVar(this, "power")) {
 		power = getObjVar(this, "power");
 	}
-	int Q5MJ = random(power / 0x1E, power / 0x0A);
-	addHP(user, Q5MJ);
-	systemMessage(user, "" + Q5MJ + " points of damage have been healed.");
-	obj Q4NN = createGlobalObjectAt(0x0F0E, getLocation(this));
+	int heal_amount = random(power / 0x1E, power / 0x0A);
+	addHP(user, heal_amount);
+	systemMessage(user, "" + heal_amount + " points of damage have been healed.");
+	obj empty_bottle = createGlobalObjectAt(0x0F0E, getLocation(this));
 	setObjVar(user, "potionHealed", 0x01);
 	attachScript(user, "potiontime");
 	callback(user, 0x0A, 0x57);

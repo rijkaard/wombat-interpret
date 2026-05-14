@@ -1,7 +1,7 @@
 inherits shipplank;
 
 trigger creation {
-	int Q5NC = set_plank_state_var(this, 0x00, "shiprightplank");
+	int result = set_plank_state_var(this, 0x00, "shiprightplank");
 	return(0x01);
 }
 
@@ -14,7 +14,7 @@ trigger ooruse {
 		handle_ghost_plank_use(0x00, this, user);
 		return(0x00);
 	}
-	int Q5NC = handle_plank_use(0x00, this, user);
+	int result = handle_plank_use(0x00, this, user);
 	if (!set_plank_state_var(this, 0x00, "shiprightplank")) {
 		play_music_to_crew(getMultiSlaveId(this));
 	}
@@ -26,7 +26,7 @@ trigger use {
 		handle_ghost_plank_use(0x00, this, user);
 		return(0x00);
 	}
-	int Q5NC = handle_plank_use(0x00, this, user);
+	int result = handle_plank_use(0x00, this, user);
 	if (!set_plank_state_var(this, 0x00, "shiprightplank")) {
 		play_music_to_crew(getMultiSlaveId(this));
 	}

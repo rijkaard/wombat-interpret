@@ -46,7 +46,7 @@ function int apply_meteor_swarm(obj user, loc place) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_circle_damage(0x02, this, caster, meteor_targets, 0x04);
+	int hit = apply_circle_damage(0x02, this, caster, meteor_targets, 0x04);
 	schedule_cleanup(this);
 	return(0x00);
 }

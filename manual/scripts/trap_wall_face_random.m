@@ -1,26 +1,26 @@
 trigger time("min:**") {
-	int Q62A = getObjType(this);
-	loc Q61U = getLocation(this);
+	int obj_type = getObjType(this);
+	loc loc = getLocation(this);
 	obj target;
-	list Q67G;
-	int Q4GH;
+	list mobs;
+	int dmg;
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		switch(Q62A) {
+		switch(obj_type) {
 		case 0x10FC
-			doLocAnimation(Q61U, 0x10FE, 0x02, 0x20, 0x00, 0x00);
+			doLocAnimation(loc, 0x10FE, 0x02, 0x20, 0x00, 0x00);
 			break;
 		case 0x1110
-			doLocAnimation(Q61U, 0x1111, 0x02, 0x20, 0x00, 0x00);
+			doLocAnimation(loc, 0x1111, 0x02, 0x20, 0x00, 0x00);
 			break;
 		default
 			break;
 		}
-		getMobsInRange(Q67G, getLocation(this), 0x01);
-		if (numInList(Q67G) != 0x00) {
-			target = Q67G[0x00];
-			Q4GH = dice(0x03, 0x0F);
-			loseHP(target, Q4GH);
+		getMobsInRange(mobs, getLocation(this), 0x01);
+		if (numInList(mobs) != 0x00) {
+			target = mobs[0x00];
+			dmg = dice(0x03, 0x0F);
+			loseHP(target, dmg);
 		}
 	}
 	if (hasObjVar(this, "working")) {

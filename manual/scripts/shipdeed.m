@@ -1,7 +1,7 @@
 inherits shipstuff;
 
 function int create_ship_key(obj deed, obj user, obj ship, int bank) {
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
 	int num = random(0x00, (numInList(key_types) - 0x01));
 	int key_type = key_types[num];
@@ -18,7 +18,7 @@ function int create_ship_key(obj deed, obj user, obj ship, int bank) {
 	}
 	obj key = NULL();
 	if (container == NULL()) {
-		key = createGlobalObjectAt(key_type, Q4VS);
+		key = createGlobalObjectAt(key_type, user_loc);
 		barkTo(user, user, "A ship's key is now at my feet.");
 	} else {
 		key = createGlobalObjectIn(key_type, container);
@@ -34,14 +34,14 @@ function int create_ship_key(obj deed, obj user, obj ship, int bank) {
 	}
 	attachScript(key, "key");
 	attachScript(key, "shipkey");
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(ship, "myhousedoors")) {
-		getObjListVar(Q5Z5, ship, "myhousedoors");
+		getObjListVar(doors, ship, "myhousedoors");
 	}
 	obj door;
-	int num_doors = numInList(Q5Z5);
+	int num_doors = numInList(doors);
 	for (int i = 0x00; i < num_doors; i++) {
-		door = Q5Z5[i];
+		door = doors[i];
 		attach_lockable_to_key(door, key);
 	}
 	return(0x01);
@@ -54,35 +54,35 @@ trigger targetloc {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	int Q5SR;
+	int ship_type;
 	if (getDistanceInTiles(place, getLocation(user)) > 0x06) {
 		barkTo(user, user, "That location is too far away.");
 		return(0x01);
 	}
 	if (!hasObjVar(this, "myshiptype")) {
-		Q5SR = 0x00;
+		ship_type = 0x00;
 	} else {
-		Q5SR = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
 	placement_elev = 0x00 - 0x05;
-	obj Q5AO = create_ship_at(Q5SR, place);
-	if (Q5AO == NULL()) {
-		string Q58D = get_placement_error_msg(placement_elev, "ship", "water");
-		barkTo(user, user, Q58D);
+	obj ship = create_ship_at(ship_type, place);
+	if (ship == NULL()) {
+		string error_msg = get_placement_error_msg(placement_elev, "ship", "water");
+		barkTo(user, user, error_msg);
 		return(0x01);
 	}
-	transferAllResources(Q5AO, this);
-	obj Q62O = NULL();
-	if (hasObjVar(Q5AO, "myshiptillerman")) {
-		Q62O = getObjVar(Q5AO, "myshiptillerman");
+	transferAllResources(ship, this);
+	obj tillerman = NULL();
+	if (hasObjVar(ship, "myshiptillerman")) {
+		tillerman = getObjVar(ship, "myshiptillerman");
 	}
-	if (Q62O != NULL()) {
-		setObjVar(Q62O, "creatorId", user);
-		string Q4F8 = getName(user);
-		setObjVar(Q62O, "creatorName", Q4F8);
+	if (tillerman != NULL()) {
+		setObjVar(tillerman, "creatorId", user);
+		string creator_name = getName(user);
+		setObjVar(tillerman, "creatorName", creator_name);
 	}
-	int Q5NC = create_ship_key(this, user, Q5AO, 0x00);
-	Q5NC = create_ship_key(this, user, Q5AO, 0x01);
+	int key_result = create_ship_key(this, user, ship, 0x00);
+	key_result = create_ship_key(this, user, ship, 0x01);
 	deleteObject(this);
 	return(0x01);
 }
@@ -91,26 +91,26 @@ trigger use {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	int Q5SR;
+	int ship_type;
 	if (!hasObjVar(this, "myshiptype")) {
-		Q5SR = 0x00;
+		ship_type = 0x00;
 	} else {
-		Q5SR = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	int multi = calc_multi_index(Q5SR, 0x00);
+	int multi = calc_multi_index(ship_type, 0x00);
 	barkTo(user, user, "Where do you wish to place the ship?");
 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
 	return(0x01);
 }
 
 trigger creation {
-	int Q5AU = 0x00;
+	int ship_type = 0x00;
 	if (!hasObjVar(this, "myshiptype")) {
-		setObjVar(this, "myshiptype", Q5AU);
+		setObjVar(this, "myshiptype", ship_type);
 	} else {
-		Q5AU = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	setObjVar(this, "mybasevalue", calc_ship_value(Q5AU));
+	setObjVar(this, "mybasevalue", calc_ship_value(ship_type));
 	return(0x01);
 }
 

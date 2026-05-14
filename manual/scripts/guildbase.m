@@ -81,7 +81,7 @@ function string get_guild_script(int guild_type) {
 	return(script_name);
 }
 
-function int check_guild_requirements(obj player, int Q65M) {
+function int check_guild_requirements(obj player, int guild_type) {
 	string script_name = get_guild_script(guild_type);
 	if (script_name == "") {
 		return(0x01);

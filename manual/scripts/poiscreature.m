@@ -1,8 +1,8 @@
 inherits spelskil;
 
 trigger mobishitting {
-	int Q4AY = (getSkillLevel(this, 0x1E) / 0x04);
-	if (random(0x00, 0x64) < Q4AY) {
+	int poison_chance = (getSkillLevel(this, 0x1E) / 0x04);
+	if (random(0x00, 0x64) < poison_chance) {
 		int strength = (getObjVar(this, "poison_hit_strength"));
 		if ((!hasObjVar(victim, "poison_strength")) && (!hasScript(victim, "poisoned"))) {
 			switch(strength) {

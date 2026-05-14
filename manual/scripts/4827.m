@@ -1,7 +1,7 @@
 inherits globals;
 
 trigger use {
-	int Q68J;
+	int unused;
 	setType(this, 0x12DC);
 	setType(this, 0x12DD);
 	detachScript(this, "4827");

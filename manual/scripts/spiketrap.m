@@ -66,11 +66,11 @@ trigger message("activate") {
 			break;
 		}
 		sfx(user_loc, 0x022C, 0x00);
-		list Q64R;
-		getMobsInRange(Q64R, user_loc, 0x01);
-		int Q5E4 = numInList(Q64R);
-		for (int i = 0x00; i < Q5E4; i++) {
-			obj victim = Q64R[i];
+		list mobs;
+		getMobsInRange(mobs, user_loc, 0x01);
+		int mob_count = numInList(mobs);
+		for (int i = 0x00; i < mob_count; i++) {
+			obj victim = mobs[i];
 			loseHP(victim, dice(0x01, 0x06) * 0x06);
 		}
 		shortcallback(this, 0x04, 0x23);

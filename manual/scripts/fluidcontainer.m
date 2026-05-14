@@ -1,10 +1,10 @@
 inherits drink;
 
 trigger creation {
-	int Q4Q1;
-	int Q462;
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int ret;
+	int qty;
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x099B
 		setObjVar(this, "drinkType", "liqour");
 		break;
@@ -158,9 +158,9 @@ trigger creation {
 		setObjVar(this, "emptyVersion", 0x0FF7);
 		break;
 	default
-		setObjVar(this, "emptyVersion", Q62A);
-		Q4Q1 = getResource(Q462, this, "water", 0x03, 0x02);
-		returnResourcesToBank(this, Q462, "water");
+		setObjVar(this, "emptyVersion", obj_type);
+		ret = getResource(qty, this, "water", 0x03, 0x02);
+		returnResourcesToBank(this, qty, "water");
 		return(0x00);
 		break;
 	}

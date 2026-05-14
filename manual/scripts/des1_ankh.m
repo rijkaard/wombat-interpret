@@ -1,27 +1,27 @@
 inherits globals;
 
 trigger enterrange(0x03) {
-	string Q5ZO = "An overwhelming sense of peace fills you.");
-	barkTo(this, target, Q5ZO);
+	string peace_msg = "An overwhelming sense of peace fills you.");
+	barkTo(this, target, peace_msg);
 	return(0x01);
 }
 
 trigger use {
-	int Q5L8 = random(0x01, 0x04);
-	string Q4H1 = Q5L8;
+	int roll = random(0x01, 0x04);
+	string roll_str = roll;
 	if (!hasObjVar(user, "usedDespiseLvlOneAnkh")) {
-		setObjVar(user, "usedDespiseLvlOneAnkh", Q5L8);
+		setObjVar(user, "usedDespiseLvlOneAnkh", roll);
 		attachScript(user, "des1_ankh_user");
 		doLocAnimation(getLocation(user), 0x373A, 0x01, 0x10, 0x00, 0x00);
-		if ((Q5L8 == 0x01) || (Q5L8 == 0x04)) {
+		if ((roll == 0x01) || (roll == 0x04)) {
 			setCurHP(user, getMaxHP(user));
 			barkTo(user, user, "A sense of warmth fills your body!");
 		}
-		if ((Q5L8 == 0x02) || (Q5L8 == 0x04)) {
+		if ((roll == 0x02) || (roll == 0x04)) {
 			setCurMana(user, getMaxMana(user));
 			barkTo(user, user, "A feeling of power surges through your veins!");
 		}
-		if ((Q5L8 == 0x03) || (Q5L8 == 0x04)) {
+		if ((roll == 0x03) || (roll == 0x04)) {
 			setCurFatigue(user, getMaxFatigue(user));
 			barkTo(user, user, "You feel as though you've slept for days!");
 		}

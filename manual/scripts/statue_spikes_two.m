@@ -20,9 +20,9 @@ trigger enterrange(0x01) {
 		return(0x01);
 	}
 	if (!hasObjVar(this, "disarmed")) {
-		loc Q61U - getLocation(this);
-		sfx(Q61U, 0x022D, 0x00);
-		doLocAnimation(Q61U, 0x1109, 0x01, 0x10, 0x00, 0x00);
+		loc trap_loc - getLocation(this);
+		sfx(trap_loc, 0x022D, 0x00);
+		doLocAnimation(trap_loc, 0x1109, 0x01, 0x10, 0x00, 0x00);
 	}
 	return(0x01);
 }
@@ -32,9 +32,9 @@ trigger enterrange(0x00) {
 		return(0x01);
 	}
 	if (!hasObjVar(this, "disarmed")) {
-		loc Q61U - getLocation(this);
-		sfx(Q61U, 0x022D, 0x00);
-		doLocAnimation(Q61U, 0x1109, 0x01, 0x10, 0x00, 0x00);
+		loc pos - getLocation(this);
+		sfx(pos, 0x022D, 0x00);
+		doLocAnimation(pos, 0x1109, 0x01, 0x10, 0x00, 0x00);
 		loseHP(target, dice(0x0A, 0x05));
 	}
 	return(0x01);

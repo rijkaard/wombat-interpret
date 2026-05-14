@@ -84,14 +84,14 @@ trigger typeselected(0x2D) {
 		cancel_resurrection_menu(this);
 		return(0x01);
 	}
-	int Q65M = getObjVar(this, "resurrectType");
+	int resurrect_type = getObjVar(this, "resurrectType");
 	switch(objtype) {
 	case 0x00
 		sfx(getLocation(user), 0x0214, 0x00);
-		int Q527 = resurrect(user, 0x00);
-		if (Q65M > 0x00) {
+		int result = resurrect(user, 0x00);
+		if (resurrect_type > 0x00) {
 			setCurHP(user, 0x0A);
-			if (Q65M > 0x01) {
+			if (resurrect_type > 0x01) {
 				if (isInArea("heal", getLocation(this), 0x00)) {
 					setCurHP(user, getMaxHP(user));
 					setCurFatigue(user, getMaxFatigue(user));

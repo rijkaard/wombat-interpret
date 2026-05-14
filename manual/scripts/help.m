@@ -79,7 +79,7 @@ function void increment_call_count(obj player, int priority) {
 	return();
 }
 
-function void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text) {
+function void submit_help_request(obj player, int call_type, string category, string text) {
 	string message = category;
 	concat(message, ": ");
 	string loc_str;

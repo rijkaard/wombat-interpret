@@ -17,18 +17,18 @@ trigger callback(0x24) {
 
 trigger enterrange(0x01) {
 	if (!hasObjVar(this, "disarmed")) {
-		loc Q61U - getLocation(this);
-		sfx(Q61U, 0x022D, 0x00);
-		doLocAnimation(Q61U, 0x11A1, 0x01, 0x0E, 0x00, 0x00);
+		loc loc - getLocation(this);
+		sfx(loc, 0x022D, 0x00);
+		doLocAnimation(loc, 0x11A1, 0x01, 0x0E, 0x00, 0x00);
 	}
 	return(0x01);
 }
 
 trigger enterrange(0x00) {
 	if (!hasObjVar(this, "disarmed")) {
-		loc Q61U - getLocation(this);
-		sfx(Q61U, 0x022D, 0x00);
-		doLocAnimation(Q61U, 0x11A1, 0x01, 0x0E, 0x00, 0x00);
+		loc loc - getLocation(this);
+		sfx(loc, 0x022D, 0x00);
+		doLocAnimation(loc, 0x11A1, 0x01, 0x0E, 0x00, 0x00);
 		loseHP(target, dice(0x0A, 0x05));
 	}
 	return(0x01);

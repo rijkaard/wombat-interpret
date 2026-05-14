@@ -63,17 +63,17 @@ trigger message("speechrelay") {
 		list transmitList;
 		clearList(transmitList);
 		getObjListVar(transmitList, this, "transmitList");
-		int Q515 = 0x00;
+		int removed_count = 0x00;
 		for (int i = 0x00; i < numInList(transmitList); i++) {
 			if (containedBy(transmitList[i]) == this) {
 				message(transmitList[i], "speechrelay", args);
 			} else {
 				removeItem(transmitList, i);
-				Q515++;
+				removed_count++;
 				i--;
 			}
 		}
-		if (Q515) {
+		if (removed_count) {
 			if (numInList(transmitList) == 0x00) {
 				unregister_from_parent();
 				removeObjVar(this, "transmitList");

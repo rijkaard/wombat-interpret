@@ -9,13 +9,13 @@ trigger creation {
 }
 
 trigger use {
-	loc Q4N2 = 0x14A4, 0x0227, 0x00;
-	list Q5DQ;
-	int Q5I4;
+	loc range_loc = 0x14A4, 0x0227, 0x00;
+	list args;
+	int flag;
 	if (!hasObjVar(this, "working")) {
-		setObjVar(this, "working", Q5I4);
+		setObjVar(this, "working", flag);
 		sfx(getLocation(this), 0x4A, 0x00);
-		messageToRange(Q4N2, 0x01, "unlocked", Q5DQ);
+		messageToRange(range_loc, 0x01, "unlocked", args);
 		setType(this, 0x108D);
 		callback(this, 0x01, 0x27);
 	}

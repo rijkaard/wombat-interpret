@@ -20,9 +20,9 @@ trigger oortargetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x03) {
+	if (getDistanceInTiles(user_loc, there) > 0x03) {
 		systemMessage(user, "You are too far away to tell much about it.");
 		return(0x00);
 	}
@@ -38,172 +38,172 @@ trigger oortargetobj {
 		systemMessage(user, "You are not certain...");
 		return(0x00);
 	}
-	int Q65K = 0x00;
-	int Q4GH = getAverageDamage(usedon);
-	int Q44Z = getCurArmorClass(usedon);
-	int Q5TO = isSlashing(usedon);
-	int Q5IC = isPiercing(usedon);
-	int Q47X = isBashing(usedon);
+	int two_handed = 0x00;
+	int avg_dmg = getAverageDamage(usedon);
+	int armor_class = getCurArmorClass(usedon);
+	int slashing = isSlashing(usedon);
+	int piercing = isPiercing(usedon);
+	int bashing = isBashing(usedon);
 	int range = getWeaponRange(usedon);
 	int ranged = isRanged(usedon);
 	int poison = hasScript(usedon, "poisweap");
 	if (getWeaponHandedness(usedon) == 0x04) {
-		Q65K = 0x01;
+		two_handed = 0x01;
 	} else {
-		Q65K = 0x00;
+		two_handed = 0x00;
 	}
 	string weapon = getWeaponName(usedon);
 	string damage = "";
-	string Q65M = "";
-	string Q5LE = "";
-	string Q5KT = "";
-	if (Q4GH) {
-		if (Q4GH < 0x03) {
+	string hit_clause = "";
+	string range_clause = "";
+	string armor_desc = "";
+	if (avg_dmg) {
+		if (avg_dmg < 0x03) {
 			damage = "might scratch your opponent slightly";
 		}
-		if (Q4GH > 0x02) {
+		if (avg_dmg > 0x02) {
 			damage = "would do minimal damage";
 		}
-		if (Q4GH > 0x05) {
+		if (avg_dmg > 0x05) {
 			damage = "would do some damage";
 		}
-		if (Q4GH > 0x0A) {
+		if (avg_dmg > 0x0A) {
 			damage = "would probably hurt your opponent a fair amount";
 		}
-		if (Q4GH > 0x0F) {
+		if (avg_dmg > 0x0F) {
 			damage = "would inflict quite a lot of damage and pain";
 		}
-		if (Q4GH > 0x14) {
+		if (avg_dmg > 0x14) {
 			damage = "would be a superior weapon";
 		}
-		if (Q4GH > 0x19) {
+		if (avg_dmg > 0x19) {
 			damage = "would be extraordinarily deadly";
 		}
-		Q65M = " when you hit someone with it";
-		if (Q5IC) {
-			Q65M = " when you stabbed ";
+		hit_clause = " when you hit someone with it";
+		if (piercing) {
+			hit_clause = " when you stabbed ";
 			if (ranged) {
-				Q65M = " when you shot someone ";
+				hit_clause = " when you shot someone ";
 			}
-			if (Q5TO) {
-				concat(Q65M, "or slashed ");
+			if (slashing) {
+				concat(hit_clause, "or slashed ");
 			}
-			if (Q47X) {
-				concat(Q65M, "or bashed ");
+			if (bashing) {
+				concat(hit_clause, "or bashed ");
 			}
-			concat(Q65M, "with it");
+			concat(hit_clause, "with it");
 		}
-		if (Q5TO) {
-			Q65M = " when you slashed ";
-			if (Q5IC) {
-				concat(Q65M, "or stabbed ");
+		if (slashing) {
+			hit_clause = " when you slashed ";
+			if (piercing) {
+				concat(hit_clause, "or stabbed ");
 			}
-			if (Q47X) {
-				concat(Q65M, "or bashed ");
+			if (bashing) {
+				concat(hit_clause, "or bashed ");
 			}
-			concat(Q65M, "with it");
+			concat(hit_clause, "with it");
 		}
-		if ((Q47X) && (range > 0x02)) {
-			Q65M = "";
+		if ((bashing) && (range > 0x02)) {
+			hit_clause = "";
 		}
-		if ((Q47X) && (range < 0x03)) {
-			Q65M = " when you bashed ";
-			if (Q5TO) {
-				concat(Q65M, "or slashed ");
+		if ((bashing) && (range < 0x03)) {
+			hit_clause = " when you bashed ";
+			if (slashing) {
+				concat(hit_clause, "or slashed ");
 			}
-			if (Q5IC) {
-				concat(Q65M, "or stabbed ");
+			if (piercing) {
+				concat(hit_clause, "or stabbed ");
 			}
-			concat(Q65M, "with it");
+			concat(hit_clause, "with it");
 		}
-		if ((Q65K == 0x01) && (range < 0x03)) {
-			concat(Q65M, " twohanded");
+		if ((two_handed == 0x01) && (range < 0x03)) {
+			concat(hit_clause, " twohanded");
 		}
-		Q5LE = " at short range";
+		range_clause = " at short range";
 		if (ranged) {
-			Q5LE = "";
+			range_clause = "";
 		}
 		if (range == 0x02) {
-			Q5LE = ", and it has a good reach";
+			range_clause = ", and it has a good reach";
 		}
 		if ((range > 0x02) && (!ranged)) {
-			Q5LE = " at long range";
+			range_clause = " at long range";
 		}
 	} else {
-		if (Q44Z < 0x01) {
-			Q5KT = "offers no defense against attackers";
+		if (armor_class < 0x01) {
+			armor_desc = "offers no defense against attackers";
 		}
-		if (Q44Z > 0x00) {
-			Q5KT = "provides almost no protection";
+		if (armor_class > 0x00) {
+			armor_desc = "provides almost no protection";
 		}
-		if (Q44Z > 0x05) {
-			Q5KT = "provides very little protection";
+		if (armor_class > 0x05) {
+			armor_desc = "provides very little protection";
 		}
-		if (Q44Z > 0x0A) {
-			Q5KT = "offers some protection against blows";
+		if (armor_class > 0x0A) {
+			armor_desc = "offers some protection against blows";
 		}
-		if (Q44Z > 0x0F) {
-			Q5KT = "serves as sturdy protection";
+		if (armor_class > 0x0F) {
+			armor_desc = "serves as sturdy protection";
 		}
-		if (Q44Z > 0x14) {
-			Q5KT = "is a superior defense against attack";
+		if (armor_class > 0x14) {
+			armor_desc = "is a superior defense against attack";
 		}
-		if (Q44Z > 0x19) {
-			Q5KT = "offers excellent protection";
+		if (armor_class > 0x19) {
+			armor_desc = "offers excellent protection";
 		}
-		if (Q44Z > 0x1E) {
-			Q5KT = "is superbly crafted to provide maximum protection";
+		if (armor_class > 0x1E) {
+			armor_desc = "is superbly crafted to provide maximum protection";
 		}
 	}
-	string Q5ZQ = "This " + weapon + " " + Q5KT + damage + Q65M + Q5LE + ".";
-	if ((Q44Z == 0x00) && (Q4GH == 0x00)) {
-		Q5ZQ = "This so-called ";
-		concat(Q5ZQ, weapon);
-		concat(Q5ZQ, " is useless.");
+	string msg = "This " + weapon + " " + armor_desc + damage + hit_clause + range_clause + ".";
+	if ((armor_class == 0x00) && (avg_dmg == 0x00)) {
+		msg = "This so-called ";
+		concat(msg, weapon);
+		concat(msg, " is useless.");
 	}
 	if (getWeaponMinStr(usedon) > getStrength(user)) {
-		concat(Q5ZQ, " It is too heavy for you, though. ");
+		concat(msg, " It is too heavy for you, though. ");
 	}
-	int Q48B = getWeaponMaxHP(usedon);
-	int Q4FV = getWeaponCurHP(usedon);
-	concat(Q5ZQ, "  It looks ");
-	int Q61C = 0x0A * Q4FV / Q48B;
-	switch(Q61C) {
+	int max_hp = getWeaponMaxHP(usedon);
+	int cur_hp = getWeaponCurHP(usedon);
+	concat(msg, "  It looks ");
+	int condition = 0x0A * cur_hp / max_hp;
+	switch(condition) {
 	default
 	case 0x01
-		concat(Q5ZQ, "like it is about to fall apart.");
+		concat(msg, "like it is about to fall apart.");
 		break;
 	case 0x02
-		concat(Q5ZQ, "rather flimsy and not at all trustworthy.");
+		concat(msg, "rather flimsy and not at all trustworthy.");
 		break;
 	case 0x03
-		concat(Q5ZQ, "somewhat badly damaged.");
+		concat(msg, "somewhat badly damaged.");
 		break;
 	case 0x04
-		concat(Q5ZQ, "rather battered.");
+		concat(msg, "rather battered.");
 		break;
 	case 0x05
-		concat(Q5ZQ, "like it has been well-used.");
+		concat(msg, "like it has been well-used.");
 		break;
 	case 0x06
-		concat(Q5ZQ, "to have suffered some wear and tear.");
+		concat(msg, "to have suffered some wear and tear.");
 		break;
 	case 0x07
-		concat(Q5ZQ, "to be in fairly good condition.");
+		concat(msg, "to be in fairly good condition.");
 		break;
 	case 0x08
-		concat(Q5ZQ, "barely used, with just a few nicks and scratches.");
+		concat(msg, "barely used, with just a few nicks and scratches.");
 		break;
 	case 0x09
-		concat(Q5ZQ, "almost new.");
+		concat(msg, "almost new.");
 		break;
 	case 0x0A
-		concat(Q5ZQ, "brand-new.");
+		concat(msg, "brand-new.");
 		break;
 	}
 	if (poison) {
-		concat(Q5ZQ, " It appears to have poison smeared on it.");
+		concat(msg, " It appears to have poison smeared on it.");
 	}
-	systemMessage(user, Q5ZQ);
+	systemMessage(user, msg);
 	return(0x00);
 }

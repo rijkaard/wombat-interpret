@@ -7,9 +7,9 @@ trigger creation {
 }
 
 trigger callback(0x2F) {
-	int Q54U;
-	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
-	int charges = Q54U / 0x0F;
+	int raw_magic;
+	int result = getResource(raw_magic, this, "magic", 0x03, 0x02);
+	int charges = raw_magic / 0x0F;
 	setObjVar(this, "charges", charges);
 	return(0x01);
 }
@@ -19,20 +19,20 @@ trigger ishitting {
 	if (charges <= 0x00) {
 		return(0x01);
 	}
-	obj Q68V = getTopmostContainer(this);
+	obj wielder = getTopmostContainer(this);
 	if (charges > 0x00) {
 		if (hasScript(victim, "reflctor")) {
 			doMobAnimation(victim, 0x37B9, 0x0A, 0x05, 0x00, 0x00);
-			cast_lightning(victim, Q68V, 0x01);
+			cast_lightning(victim, wielder, 0x01);
 			detachScript(victim, "reflctor");
 		} else {
-			cast_lightning(Q68V, victim, 0x00);
+			cast_lightning(wielder, victim, 0x00);
 		}
 		charges = charges - 0x01;
 		setObjVar(this, "charges", charges);
 		returnResourcesToBank(this, 0x0F, "magic");
 	} else {
-		systemMessage(Q68V, "This magic item is out of charges.");
+		systemMessage(wielder, "This magic item is out of charges.");
 	}
 	return(0x01);
 }

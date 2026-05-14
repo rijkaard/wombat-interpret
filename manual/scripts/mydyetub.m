@@ -11,10 +11,10 @@ trigger targetobj {
 		systemMessage(user, "Can't Dye clothing that is being worn.");
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	int Q61R = getHue(this);
-	loc Q66R = getLocation(usedon);
-	switch(Q66P) {
+	int obj_type = getObjType(usedon);
+	int hue = getHue(this);
+	loc item_loc = getLocation(usedon);
+	switch(obj_type) {
 	case 0x101F
 	case 0x0DF8
 	case 0x0DF9
@@ -98,8 +98,8 @@ trigger targetobj {
 	case 0x171C
 	case 0x1B74
 	case 0x1B75
-		sfx(Q66R, 0x25, 0x00);
-		setHue(usedon, Q61R);
+		sfx(item_loc, 0x25, 0x00);
+		setHue(usedon, hue);
 		break;
 	}
 	return(0x00);

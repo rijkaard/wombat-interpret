@@ -132,7 +132,7 @@ function void clear_name(obj multi) {
 	return;
 }
 
-function int refresh_decay_if_key_holder(obj Q5AK, obj Q68S, string Q68D) {
+function int refresh_decay_if_key_holder(obj house, obj mobile, string name) {
 	if (has_house_key(house, mobile)) {
 		if (reset_decay_if_active(house)) {
 			string msg = "Your ";
@@ -148,7 +148,7 @@ function int refresh_decay_if_key_holder(obj Q5AK, obj Q68S, string Q68D) {
 	return(0x00);
 }
 
-function int refresh_decay_for_key_holders(obj Q5AK, list Q68S, string Q68D) {
+function int refresh_decay_for_key_holders(obj house, list mobiles, string type_name) {
 	int count = numInList(mobiles);
 	obj mobile;
 	for (int i = 0x00; i < count; i++) {
@@ -160,7 +160,7 @@ function int refresh_decay_for_key_holders(obj Q5AK, list Q68S, string Q68D) {
 	return(0x00);
 }
 
-function void try_refresh_decay_on_use(obj me, obj Q68S, string Q68D) {
+function void try_refresh_decay_on_use(obj me, obj mobile, string type_name) {
 	obj multi = getMultiSlaveId(me);
 	if (is_decayed(multi)) {
 		int refreshed = refresh_decay_if_key_holder(multi, mobile, type_name);
@@ -205,7 +205,7 @@ function void bark_decay_status(obj me, obj user, string name) {
 	return();
 }
 
-function int reset_decay_if_mobs_nearby(obj Q5AK) {
+function int reset_decay_if_mobs_nearby(obj multi) {
 	list mobs;
 	loc where = getLocation(multi);
 	getMobsInRange(mobs, where, 0x07);
@@ -267,7 +267,7 @@ function int house_can_add_vendor(obj house) {
 	return(0x01);
 }
 
-function void get_house_vendors(obj house, list Q5AV) {
+function void get_house_vendors(obj house, list vendors) {
 	if (hasObjListVar(house, "vendors")) {
 		getObjListVar(vendors, house, "vendors");
 	}
@@ -310,7 +310,7 @@ function void clear_guildstone(obj multi) {
 	return();
 }
 
-function void set_guildstone(obj multi, obj Q5WA) {
+function void set_guildstone(obj multi, obj guildstone) {
 	setObjVar(multi, "guildstone", guildstone);
 	return();
 }
@@ -327,7 +327,7 @@ function obj get_guildstone(obj multi) {
 	return(guildstone);
 }
 
-function int try_set_guildstone(obj multi, obj Q5WA) {
+function int try_set_guildstone(obj multi, obj guildstone) {
 	if (has_guildstone(multi)) {
 		return(0x00);
 	}
@@ -349,14 +349,14 @@ function int get_house_type(obj house) {
 	return(getobjvar_int(house, "myhousetype"));
 }
 
-function int meets_fame_requirement(obj mobile, int Q4OX) {
+function int meets_fame_requirement(obj mobile, int required_level) {
 	if (getFameLevel(mobile) < required_level) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int check_house_fame_requirement(obj Q68S, int Q4X9) {
+function int check_house_fame_requirement(obj mobile, int house_type) {
 	int required_level = 0x00;
 	switch(house_type) {
 	case 0x00
@@ -386,7 +386,7 @@ function int check_house_fame_requirement(obj Q68S, int Q4X9) {
 	return(meets_fame_requirement(mobile, required_level));
 }
 
-function int check_ship_fame_requirement(obj Q68S, int Q5SR) {
+function int check_ship_fame_requirement(obj mobile, int ship_type) {
 	int required_level = 0x00;
 	switch(ship_type) {
 	case 0x00
@@ -405,7 +405,7 @@ function int check_ship_fame_requirement(obj Q68S, int Q5SR) {
 	return(meets_fame_requirement(mobile, required_level));
 }
 
-function int check_fame_for_deed(obj Q68S, obj Q4H5) {
+function int check_fame_for_deed(obj mobile, obj deed) {
 	int type = get_house_type(deed);
 	if (type >= 0x00) {
 		return(check_house_fame_requirement(mobile, type));
@@ -418,7 +418,7 @@ function int check_fame_for_deed(obj Q68S, obj Q4H5) {
 	return(0x01);
 }
 
-function int get_multi_category(obj Q4H5) {
+function int get_multi_category(obj deed) {
 	int type = get_house_type(deed);
 	if (type >= 0x00) {
 		return(0x00);
@@ -455,7 +455,7 @@ function obj get_owned_house(obj user) {
 	return(NULL());
 }
 
-function obj get_owned_multi_by_type(obj Q68S, int Q65M) {
+function obj get_owned_multi_by_type(obj user, int type) {
 	switch(type) {
 	case 0x00
 		return(get_owned_house(user));
@@ -467,7 +467,7 @@ function obj get_owned_multi_by_type(obj Q68S, int Q65M) {
 	return(NULL());
 }
 
-function int can_own_multi_of_type(obj Q68S, int Q65M) {
+function int can_own_multi_of_type(obj user, int type) {
 	obj multi = get_owned_multi_by_type(user, type);
 	if (multi != NULL()) {
 		return(0x00);
@@ -475,7 +475,7 @@ function int can_own_multi_of_type(obj Q68S, int Q65M) {
 	return(0x01);
 }
 
-function int check_deed_buy_allowed(obj user, obj Q4H5) {
+function int check_deed_buy_allowed(obj user, obj deed) {
 	if (getCompileFlag(0x02)) {
 		if (!check_fame_for_deed(user, deed)) {
 			barkTo(deed, user, "You are not famous enough to buy this!");
@@ -485,7 +485,7 @@ function int check_deed_buy_allowed(obj user, obj Q4H5) {
 	return(0x01);
 }
 
-function int check_deed_place_allowed(obj user, obj Q4H5) {
+function int check_deed_place_allowed(obj user, obj deed) {
 	if (getCompileFlag(0x02)) {
 		if (!check_fame_for_deed(user, deed)) {
 			barkTo(deed, user, "You are not famous enough to build this!");

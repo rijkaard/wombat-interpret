@@ -2,7 +2,7 @@ inherits sk_table;
 
 trigger creation {
 
-member int Q5VJ = 0x00;
+member int state = 0x00;
 
 member int badSound;
 
@@ -22,10 +22,10 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	callback(this, 0x0A, 0x4D);
 	if (hasObjVar(this, "lastInstrument")) {
-		obj Q60D = getObjVar(this, "lastInstrument");
-		if (hasObj(this, Q60D)) {
-			goodSound = getObjVar(Q60D, "goodSound");
-			badSound = getObjVar(Q60D, "badSound");
+		obj instrument = getObjVar(this, "lastInstrument");
+		if (hasObj(this, instrument)) {
+			goodSound = getObjVar(instrument, "goodSound");
+			badSound = getObjVar(instrument, "badSound");
 			systemMessage(this, "Whom do you wish to entice?");
 			Q5VJ = 0x02;
 			targetObj(this, this);
@@ -42,21 +42,21 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q603;
+	int max_range;
 	switch(Q5VJ) {
 	case 0x01
-		Q603 = 0x02;
+		max_range = 0x02;
 		break;
 	case 0x02
-		Q603 = 0x10;
+		max_range = 0x10;
 		break;
 	default
-		Q603 = 0x00;
+		max_range = 0x00;
 		break;
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > Q603) {
+	if (getDistanceInTiles(user_loc, there) > max_range) {
 		systemMessage(user, "You cannot do that at such a distance!");
 		return(0x00);
 	}

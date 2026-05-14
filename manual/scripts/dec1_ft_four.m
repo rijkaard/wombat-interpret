@@ -6,10 +6,10 @@ trigger creation {
 }
 
 trigger enterrange(0x00) {
-	loc Q4D3 = 0x1431, 0x0257, 0x00;
-	list Q5DQ;
-	messageToRange(Q4D3, 0x01, "chest_unlocked", Q5DQ);
-	messageToRange(getLocation(this), 0x03, "wall_trap_check", Q5DQ);
+	loc chest_loc = 0x1431, 0x0257, 0x00;
+	list args;
+	messageToRange(chest_loc, 0x01, "chest_unlocked", args);
+	messageToRange(getLocation(this), 0x03, "wall_trap_check", args);
 	callback(this, 0x02, 0x23);
 	setType(this, 0x1123);
 	callback(this, 0x1E, 0x24);
@@ -22,8 +22,8 @@ trigger callback(0x23) {
 }
 
 trigger callback(0x24) {
-	loc Q4D3 = 0x1431, 0x0257, 0x00;
-	list Q5DQ;
-	messageToRange(Q4D3, 0x01, "chest_locked", Q5DQ);
+	loc chest_loc = 0x1431, 0x0257, 0x00;
+	list args;
+	messageToRange(chest_loc, 0x01, "chest_locked", args);
 	return(0x00);
 }

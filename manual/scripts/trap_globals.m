@@ -24,10 +24,10 @@ trigger creation {
 }
 
 trigger use {
-	list Q63G;
-	Q63G = user, this;
+	list args;
+	args = user, this;
 	if (!hasObjVar(this, "disabled")) {
-		message(this, "triggerTrap", Q63G);
+		message(this, "triggerTrap", args);
 	}
 	return(0x01);
 }

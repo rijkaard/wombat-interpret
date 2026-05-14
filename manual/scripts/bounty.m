@@ -402,106 +402,106 @@ function void postKillerToBB(obj killer) {
 		detachScript(this, "bounty");
 		return();
 	}
-	list Q51M;
-	getObjListVar(Q51M, killer, "killcount");
-	obj Q47Z = findClosestBBoard(getLocation(this));
-	obj Q58D;
-	Q58D = find_post_for_killer(Q47Z, killer);
-	if (Q58D == NULL()) {
-		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
+	list kill_list;
+	getObjListVar(kill_list, killer, "killcount");
+	obj bboard = findClosestBBoard(getLocation(this));
+	obj parchment;
+	parchment = find_post_for_killer(bboard, killer);
+	if (parchment == NULL()) {
+		parchment = createNoResObjectIn(0x0EB0, bboard);
 	}
-	setObjVar(Q58D, "killer", killer);
+	setObjVar(parchment, "killer", killer);
 	obj bank = getItemAtSlot(killer, 0x1D);
-	obj Q5NR = doTakeMoney(bank, 0x0EED, 0xC350);
-	if (Q5NR == NULL()) {
+	obj gold = doTakeMoney(bank, 0x0EED, 0xC350);
+	if (gold == NULL()) {
 		if (0x00) {
 			bark(killer, "NULL reward!");
 		}
 	}
 	string reward = "alas, zero";
-	if (Q5NR != NULL()) {
-		int Q48S = teleport(Q5NR, getLocation(killer));
-		int Q463;
-		int blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
+	if (gold != NULL()) {
+		int tp_result = teleport(gold, getLocation(killer));
+		int gold_amount;
+		int blah = getResource(gold_amount, gold, "gold", 0x03, 0x02);
 		if (0x00) {
-			reward = Q463;
+			reward = gold_amount;
 			systemMessage(killer, "Gold resource from bank:");
 			systemMessage(killer, reward);
 		}
-		transferResources(Q58D, Q5NR, Q463, "gold");
+		transferResources(parchment, gold, gold_amount, "gold");
 		if (0x00) {
-			blah = getResource(Q463, Q5NR, "gold", 0x03, 0x02);
-			reward = Q463;
+			blah = getResource(gold_amount, gold, "gold", 0x03, 0x02);
+			reward = gold_amount;
 			systemMessage(killer, "Gold resource on gold after transfer:");
 			systemMessage(killer, reward);
 		}
-		blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
+		blah = getResource(gold_amount, parchment, "gold", 0x03, 0x02);
 		if (0x00) {
-			reward = Q463;
+			reward = gold_amount;
 			systemMessage(killer, "Gold resource from board:");
 			systemMessage(killer, reward);
 		}
-		reward = Q463;
+		reward = gold_amount;
 		if (0x00) {
 			bark(killer, "reward!");
 			bark(killer, reward);
 		}
-		deleteObject(Q5NR);
+		deleteObject(gold);
 	}
-	string Q5Y5;
-	string Q5Y6;
-	string Q67E;
-	string Q67F;
+	string title_prefix;
+	string title_suffix;
+	string victim_name_a;
+	string victim_name_b;
 	switch(random(0x00, 0x05)) {
 	case 0x00
 		default
-		Q5Y5 = "Bounty for ";
-		Q5Y6 = "!";
+		title_prefix = "Bounty for ";
+		title_suffix = "!";
 		break;
 	case 0x01
-		Q5Y5 = "";
-		Q5Y6 = " must die!";
+		title_prefix = "";
+		title_suffix = " must die!";
 		break;
 	case 0x02
-		Q5Y5 = "A price on ";
-		Q5Y6 = "!";
+		title_prefix = "A price on ";
+		title_suffix = "!";
 		break;
 	case 0x03
-		Q5Y5 = "";
-		Q5Y6 = " outlawed!";
+		title_prefix = "";
+		title_suffix = " outlawed!";
 		break;
 	case 0x04
-		Q5Y5 = "Execute ";
-		Q5Y6 = "!";
+		title_prefix = "Execute ";
+		title_suffix = "!";
 		break;
 	case 0x05
-		Q5Y5 = "WANTED: ";
-		Q5Y6 = "!";
+		title_prefix = "WANTED: ";
+		title_suffix = "!";
 		break;
 	}
-	Q67E = Q51M[random(0x00, numInList(Q51M) - 0x01)];
-	Q67F = Q51M[random(0x00, numInList(Q51M) - 0x01)];
-	int Q600 = get_kill_count(killer);
-	string dead = Q600;
-	list postText = Q5Y5 + getName(killer) + Q5Y6, "  The foul scum known as", getName(killer), rand_accusation(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + Q67E + " and ", Q67F + ".", rand_preamble(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + get_hair_color(killer) + " hair", "    - " + get_hair_style(killer), "    - " + get_skin_tone(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
-	setObjVar(Q58D, "postText", postText);
+	victim_name_a = kill_list[random(0x00, numInList(kill_list) - 0x01)];
+	victim_name_b = kill_list[random(0x00, numInList(kill_list) - 0x01)];
+	int kill_count = get_kill_count(killer);
+	string dead = kill_count;
+	list postText = title_prefix + getName(killer) + title_suffix, "  The foul scum known as", getName(killer), rand_accusation(killer), "For " + getHeShe(killer) + " is guilty of " + dead, "murders, among them those", "of " + victim_name_a + " and ", victim_name_b + ".", rand_preamble(killer), "of " + reward + " gold pieces", "for " + getHisHer(killer) + " head!", "  A description:", "    - " + get_hair_color(killer) + " hair", "    - " + get_hair_style(killer), "    - " + get_skin_tone(killer) + " skin", "  If you kill " + getHimHer(killer) + ", bring the", "head to a guard here in this", "city to claim your reward.";
+	setObjVar(parchment, "postText", postText);
 	return();
 }
 
 function void setBounty(obj killer) {
-	string Q4GQ;
+	string debug_msg;
 	postKillerToBB(killer);
 	attachScript(killer, "bountymark");
 	setNotoriety(killer, (0x00 - 0x7F));
 	barkTo(killer, killer, "A bounty hath been issued for thee, and thy worldly goods are hereby confiscated!");
 	obj bank = getItemAtSlot(killer, 0x1D);
-	list Q47M;
-	getContents(Q47M, bank);
-	for (int i = 0x00; i < numInList(Q47M); i++) {
-		bank = Q47M[i];
+	list bank_contents;
+	getContents(bank_contents, bank);
+	for (int i = 0x00; i < numInList(bank_contents); i++) {
+		bank = bank_contents[i];
 		if (0x00) {
-			Q4GQ = "Deleting bank item: " + getName(bank);
-			systemMessage(killer, Q4GQ);
+			debug_msg = "Deleting bank item: " + getName(bank);
+			systemMessage(killer, debug_msg);
 		}
 		deleteObject(bank);
 	}
@@ -537,10 +537,10 @@ trigger speech("add") {
 
 trigger speech("count") {
 	if (0x00) {
-		string Q4Q1;
+		string kill_count_str;
 		int bar = get_kill_count(this);
-		Q4Q1 = bar;
-		bark(this, Q4Q1);
+		kill_count_str = bar;
+		bark(this, kill_count_str);
 	}
 	return(0x01);
 }

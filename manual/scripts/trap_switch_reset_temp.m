@@ -18,11 +18,11 @@ function int get_toggled_type(int obj_type) {
 }
 
 trigger use {
-	int Q5F8 = getObjType(this);
+	int current_type = getObjType(this);
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		int Q63F = get_toggled_type(getObjType(this));
-		setType(this, Q63F);
+		int toggled_type = get_toggled_type(getObjType(this));
+		setType(this, toggled_type);
 		callback(this, 0x05, 0x24);
 	}
 	return(0x01);
@@ -32,7 +32,7 @@ trigger callback(0x24) {
 	if (hasObjVar(this, "working")) {
 		removeObjVar(this, "working");
 	}
-	int Q63F = get_toggled_type(getObjType(this));
-	setType(this, Q63F);
+	int toggle_id = get_toggled_type(getObjType(this));
+	setType(this, toggle_id);
 	return(0x00);
 }

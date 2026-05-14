@@ -1,22 +1,22 @@
 inherits globals;
 
 trigger message("wall_trap_check") {
-	list Q67G;
+	list mobs;
 	if (!hasObjVar(this, "disarmed")) {
 		setType(this, 0x10F6);
 		callback(this, 0x05, 0x24);
-		getMobsInRange(Q67G, getLocation(this), 0x03);
-		for (int i = 0x00; i < numInList(Q67G); i++) {
-			loseHP(Q67G[i], dice(0x14, 0x05));
+		getMobsInRange(mobs, getLocation(this), 0x03);
+		for (int i = 0x00; i < numInList(mobs); i++) {
+			loseHP(mobs[i], dice(0x14, 0x05));
 		}
 	}
 	return(0x00);
 }
 
 trigger message("wall_trap_two_disarm") {
-	int Q5DQ;
+	int val;
 	if (!hasObjVar(this, "disarmed")) {
-		setObjVar(this, "disarmed", Q5DQ);
+		setObjVar(this, "disarmed", val);
 	}
 	return(0x00);
 }
@@ -29,14 +29,14 @@ trigger message("wall_trap_two_reload") {
 }
 
 trigger callback(0x24) {
-	list Q67G;
-	getMobsInRange(Q67G, getLocation(this), 0x03);
-	if (numInList(Q67G) == 0x00) {
+	list mobs;
+	getMobsInRange(mobs, getLocation(this), 0x03);
+	if (numInList(mobs) == 0x00) {
 		setType(this, 0x10F5);
 		return(0x00);
 	}
-	for (int i = 0x00; i < numInList(Q67G); i++) {
-		loseHP(Q67G[i], dice(0x14, 0x05));
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		loseHP(mobs[i], dice(0x14, 0x05));
 	}
 	callback(this, 0x05, 0x24);
 	return(0x00);

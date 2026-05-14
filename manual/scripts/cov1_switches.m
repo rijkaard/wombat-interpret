@@ -1,8 +1,8 @@
 inherits globals;
 
 trigger use {
-	list Q5DQ;
-	messageToRange(getLocation(this), 0x0C, "switch", Q5DQ);
+	list args;
+	messageToRange(getLocation(this), 0x0C, "switch", args);
 	return(0x00);
 }
 

@@ -54,37 +54,37 @@ trigger creation {
 
 member obj gm;
 
-member int Q542;
+member int elev_min;
 
-member int Q4W0;
+member int elev_max;
 
-member loc Q5VR;
+member loc scan_start;
 
-member loc Q4NU;
+member loc scan_end;
 
-member list Q5ZF;
+member list tile_filter;
 
-member int Q5W4;
+member int flora_type;
 
-member list Q5ZG;
+member list random_tiles;
 
-member list Q64K;
+member list transition_table;
 
-member int Q4NL;
+member int elev_target;
 
-member int Q4NK;
+member int elev_fudge;
 
-member list Q65Y;
+member list undo_history;
 
-member list Q5RF;
+member list mountain_tiles;
 
-member list Q5RJ;
-	Q542 = 0x00 - 0x7F;
-	Q4W0 = 0x7F;
-	Q5VR = 0x00, 0x00, 0x00;
-	Q4NU = 0x00, 0x00, 0x00;
-	Q5ZF = "None";
-	Q64K = "None";
+member list water_tiles;
+	elev_min = 0x00 - 0x7F;
+	elev_max = 0x7F;
+	scan_start = 0x00, 0x00, 0x00;
+	scan_end = 0x00, 0x00, 0x00;
+	tile_filter = "None";
+	transition_table = "None";
 	return(0x01);
 }
 
@@ -531,7 +531,7 @@ function void restore_tile_state(int c, loc place) {
 	return();
 }
 
-function void run_terrain_scan(int Q65M) {
+function void run_terrain_scan(int mode) {
 	int start_x = getX(Q5VR);
 	int start_y = getY(Q5VR);
 	int end_x = getX(Q4NU);
@@ -786,20 +786,20 @@ trigger textentry(0x02) {
 		prompt_scan_area();
 		return(0x00);
 	}
-	string Q69G = t[0x00];
-	string Q69P = t[0x01];
-	string Q69I = t[0x02];
-	string Q69R = t[0x03];
-	int Q69N;
-	int Q69O;
-	int Q69Y;
-	int Q69Z;
-	Q69N = Q69G;
-	Q69O = Q69I;
-	Q69Y = Q69P;
-	Q69Z = Q69R;
-	Q5VR = Q69N, Q69Y, 0x00;
-	Q4NU = Q69O, Q69Z, 0x00;
+	string start_x_str = t[0x00];
+	string start_y_str = t[0x01];
+	string end_x_str = t[0x02];
+	string end_y_str = t[0x03];
+	int start_x;
+	int end_x;
+	int start_y;
+	int end_y;
+	start_x = start_x_str;
+	end_x = end_x_str;
+	start_y = start_y_str;
+	end_y = end_y_str;
+	Q5VR = start_x, start_y, 0x00;
+	Q4NU = end_x, end_y, 0x00;
 	show_tools_menu(gm);
 	return(0x00);
 }
@@ -934,10 +934,10 @@ trigger textentry(0x03) {
 		prompt_set_elevation();
 		return(0x00);
 	}
-	string Q69G = t[0x00];
-	string Q69P = t[0x01];
-	Q4NL = Q69G;
-	Q4NK = Q69P;
+	string elev_str = t[0x00];
+	string fudge_str = t[0x01];
+	Q4NL = elev_str;
+	Q4NK = fudge_str;
 	run_terrain_scan(0x02);
 	show_tools_menu(gm);
 	return(0x00);

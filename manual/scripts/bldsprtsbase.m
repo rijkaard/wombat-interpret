@@ -4,7 +4,7 @@ member loc summon_loc;
 
 member obj caster;
 
-function obj summon_spirit(loc location, obj Q5UY, obj caster) {
+function obj summon_spirit(loc location, obj spell, obj caster) {
 	obj spirit = createGlobalNPCAt(0x023E, location, 0x00);
 	if (spirit != NULL()) {
 		copyControllerInfo(spirit, caster);

@@ -32,41 +32,41 @@ function int is_bolt(obj item) {
 	return(0x00);
 }
 
-function int Q4CA(obj Q68D) {
-	if (is_reagent(Q68D)) {
-		reagent_total = reagent_total + getQuantity(Q68D);
+function int Q4CA(obj item) {
+	if (is_reagent(item)) {
+		reagent_total = reagent_total + getQuantity(item);
 		if (reagent_total > 0x00013880) {
 			return(0x01);
 		}
 	}
-	if (is_gold(Q68D)) {
-		gold_total = gold_total + getQuantity(Q68D);
+	if (is_gold(item)) {
+		gold_total = gold_total + getQuantity(item);
 		if (gold_total > 0x00061A80) {
 			return(0x01);
 		}
 	}
-	if (is_bolt(Q68D)) {
-		item_total = item_total + getQuantity(Q68D);
+	if (is_bolt(item)) {
+		item_total = item_total + getQuantity(item);
 		if (item_total > 0x2710) {
 			return(0x01);
 		}
 	}
-	if (isContainer(Q68D)) {
-		list Q4E4;
-		getContents(Q4E4, Q68D);
-		if (Q4CB(Q68D, Q4E4)) {
+	if (isContainer(item)) {
+		list contents;
+		getContents(contents, item);
+		if (Q4CB(item, contents)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q4CB(obj it, list Q514) {
-	obj Q68D;
-	int num = numInList(Q514);
+function int Q4CB(obj it, list items) {
+	obj item;
+	int num = numInList(items);
 	for (int i = 0x00; i < num; i++) {
-		Q68D = Q514[i];
-		if (Q4CA(Q68D)) {
+		item = items[i];
+		if (Q4CA(item)) {
 			return(0x01);
 		}
 	}
@@ -75,20 +75,20 @@ function int Q4CB(obj it, list Q514) {
 
 function int Q4BM(obj it) {
 	if (isMobile(it)) {
-		list Q4O4;
-		getEquipment(Q4O4, it);
+		list equip;
+		getEquipment(equip, it);
 		obj bank = getItemAtSlot(it, 0x1D);
 		if (bank != NULL()) {
-			appendToList(Q4O4, bank);
+			appendToList(equip, bank);
 		}
-		if (Q4CB(it, Q4O4)) {
+		if (Q4CB(it, equip)) {
 			return(0x01);
 		}
 	}
 	if (isContainer(it)) {
-		list Q4E4;
-		getContents(Q4E4, it);
-		if (Q4CB(it, Q4E4)) {
+		list contents;
+		getContents(contents, it);
+		if (Q4CB(it, contents)) {
 			return(0x01);
 		}
 	}
@@ -136,20 +136,20 @@ function int has_illegal_stats(obj mobile) {
 
 trigger creation {
 	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
-		string Q56O;
-		int Q4QI;
+		string reason;
+		int flagged;
 		if (Q4BM(this)) {
-			Q4QI = 0x01;
-			Q56O = "autocheck: possible duper";
+			flagged = 0x01;
+			reason = "autocheck: possible duper";
 		}
-		if (Q4QI) {
+		if (flagged) {
 			if (getGMCallStatus()) {
-				addHelpRequestToQueue(this, 0x01, 0x00, Q56O);
+				addHelpRequestToQueue(this, 0x01, 0x00, reason);
 			} else {
-				int Q450 = getAccountNum(this);
-				int Q4B9 = getCharacterNum(this);
+				int account_num = getAccountNum(this);
+				int char_num = getCharacterNum(this);
 				string name = getName(this);
-				logEntry(Q450, Q4B9, this, name, "cheating", "cheater", Q56O);
+				logEntry(account_num, char_num, this, name, "cheating", "cheater", reason);
 			}
 		}
 	}

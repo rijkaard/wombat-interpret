@@ -4,25 +4,25 @@ trigger creation {
 	if (!hasObjVar(this, "nonHuman")) {
 		return(0x00);
 	}
-	int Q519 = getObjVar(this, "nonHuman");
+	int nonhuman_type = getObjVar(this, "nonHuman");
 
-member int Q5U6;
-	switch(Q519) {
+member int sfx_id;
+	switch(nonhuman_type) {
 	case 0x00
 		setDefaultTextHue(this, 0x22);
-		Q5U6 = 0x01B0;
+		sfx_id = 0x01B0;
 		break;
 	case 0x01
 		setDefaultTextHue(this, 0x59);
-		Q5U6 = 0x01D2;
+		sfx_id = 0x01D2;
 		break;
 	case 0x02
 		setDefaultTextHue(this, 0x3A);
-		Q5U6 = 0x01A2;
+		sfx_id = 0x01A2;
 		break;
 	case 0x03
 		setDefaultTextHue(this, 0x95);
-		Q5U6 = 0x01B6;
+		sfx_id = 0x01B6;
 		break;
 	default
 	}
@@ -104,76 +104,76 @@ trigger speech("*") {
 	if (!canSeeObj(this, speaker)) {
 		return(0x01);
 	}
-	list Q5YQ;
-	getTargets(Q5YQ, this);
-	if (numInList(Q5YQ) > 0x00) {
+	list targets;
+	getTargets(targets, this);
+	if (numInList(targets) > 0x00) {
 		return(0x01);
 	}
 	if (!isFacingPerson(this, speaker)) {
 		return(0x01);
 	}
 	list args;
-	string Q618;
-	list Q69D;
+	string word;
+	list response_words;
 	split(args, arg);
-	int Q52S = numInList(args) + 0x03;
-	list Q69B = "meat", "gold", "kill", "killing", "slay", "sword", "axe", "spell", "magic", "spells", "swords", "axes", "mace", "maces", "monster", "monsters", "food", "run", "escape", "away", "help", "dead", "die", "dying", "lose", "losing", "life", "lives", "death", "ghost", "ghosts", "british", "blackthorn", "guild", "guilds", "dragon", "dragons", "game", "games", "ultima", "silly", "stupid", "dumb", "idiot", "idiots", "cheesy", "cheezy", "crazy", "dork", "jerk", "fool", "foolish", "ugly", "insult", "scum";
-	Q69D = "meat", "kill", "pound", "crush", "yum yum", "crunch", "destroy", "murder", "eat", "munch", "massacre", "food", "monster", "evil", "run", "die", "lose", "dumb", "idiot", "fool", "crazy", "jabber incomprehensibly", "dinner", "lunch", "breakfast", "fight", "battle", "doomed", "rip apart", "tear apart", "smash", "edible?", "shred", "disembowel", "ugly", "smelly", "stupid", "hideous", "smell", "tasty", "invader", "attack", "raid", "plunder", "pillage", "treasure", "loser", "lose", "scum";
-	list Q69C;
-	int Q4QI = 0x00;
-	for (int i = 0x00; i < numInList(Q69B); i++) {
-		Q618 = Q69B[i];
-		if (isInList(args, Q618)) {
-			Q4QI = 0x01;
-			appendToList(Q69D, Q618);
-			appendToList(Q69C, Q618);
+	int max_words = numInList(args) + 0x03;
+	list trigger_words = "meat", "gold", "kill", "killing", "slay", "sword", "axe", "spell", "magic", "spells", "swords", "axes", "mace", "maces", "monster", "monsters", "food", "run", "escape", "away", "help", "dead", "die", "dying", "lose", "losing", "life", "lives", "death", "ghost", "ghosts", "british", "blackthorn", "guild", "guilds", "dragon", "dragons", "game", "games", "ultima", "silly", "stupid", "dumb", "idiot", "idiots", "cheesy", "cheezy", "crazy", "dork", "jerk", "fool", "foolish", "ugly", "insult", "scum";
+	response_words = "meat", "kill", "pound", "crush", "yum yum", "crunch", "destroy", "murder", "eat", "munch", "massacre", "food", "monster", "evil", "run", "die", "lose", "dumb", "idiot", "fool", "crazy", "jabber incomprehensibly", "dinner", "lunch", "breakfast", "fight", "battle", "doomed", "rip apart", "tear apart", "smash", "edible?", "shred", "disembowel", "ugly", "smelly", "stupid", "hideous", "smell", "tasty", "invader", "attack", "raid", "plunder", "pillage", "treasure", "loser", "lose", "scum";
+	list matched_words;
+	int found = 0x00;
+	for (int i = 0x00; i < numInList(trigger_words); i++) {
+		word = trigger_words[i];
+		if (isInList(args, word)) {
+			found = 0x01;
+			appendToList(response_words, word);
+			appendToList(matched_words, word);
 		}
 	}
-	if (Q4QI) {
-		bark_random_speech(this, ((Q52S / 0x02) + 0x01));
-		string Q4XX;
+	if (found) {
+		bark_random_speech(this, ((max_words / 0x02) + 0x01));
+		string phrase;
 		if (random(0x00, 0x01) == 0x01) {
-			Q618 = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
+			word = response_words[random(0x00, (numInList(response_words) - 0x01))];
 		} else {
-			Q618 = Q69C[random(0x00, (numInList(Q69C) - 0x01))];
+			word = matched_words[random(0x00, (numInList(matched_words) - 0x01))];
 		}
-		string Q46C = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
-		int Q60R = random(0x00, 0x05);
-		switch(Q60R) {
+		string word2 = response_words[random(0x00, (numInList(response_words) - 0x01))];
+		int bark_fmt = random(0x00, 0x05);
+		switch(bark_fmt) {
 		case 0x00
-			Q4XX = " Me " + Q618 + "? ";
+			phrase = " Me " + word + "? ";
 			break;
 		case 0x01
-			toUpper(Q618, 0x00, 0x01);
-			Q4XX = Q618 + " thee! ";
+			toUpper(word, 0x00, 0x01);
+			phrase = word + " thee! ";
 			break;
 		case 0x02
-			toUpper(Q618, 0x00, 0x01);
-			Q4XX = Q618 + "?";
+			toUpper(word, 0x00, 0x01);
+			phrase = word + "?";
 			break;
 		case 0x03
-			toUpper(Q618, 0x00, 0x01);
-			toUpper(Q46C, 0x00, 0x01);
-			Q4XX = Q618 + "! " + Q46C + ". ";
+			toUpper(word, 0x00, 0x01);
+			toUpper(word2, 0x00, 0x01);
+			phrase = word + "! " + word2 + ". ";
 			break;
 		case 0x04
-			toUpper(Q618, 0x00, 0x01);
-			Q4XX = Q618 + ". ";
+			toUpper(word, 0x00, 0x01);
+			phrase = word + ". ";
 			break;
 		case 0x05
-			toUpper(Q618, 0x00, 0x01);
-			toUpper(Q46C, 0x00, 0x01);
-			Q4XX = Q618 + "? " + Q46C + ". ";
+			toUpper(word, 0x00, 0x01);
+			toUpper(word2, 0x00, 0x01);
+			phrase = word + "? " + word2 + ". ";
 			break;
 		default
-			Q4XX = "";
+			phrase = "";
 			break;
 		}
-		bark(this, Q4XX);
-		bark_random_speech(this, ((Q52S / 0x02) + 0x01));
+		bark(this, phrase);
+		bark_random_speech(this, ((max_words / 0x02) + 0x01));
 		return(0x00);
 	}
-	bark_random_speech(this, Q52S);
+	bark_random_speech(this, max_words);
 	return(0x00);
 }
 
@@ -185,7 +185,7 @@ trigger 0x64 enterrange(0x05) {
 	return(0x01);
 }
 
-function void bark_nonhuman_speech(list Q4OL) {
+function void bark_nonhuman_speech(list phrases) {
 	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
 	bark_random_speech(this, 0x03);
 	bark(this, x);

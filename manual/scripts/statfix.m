@@ -32,30 +32,30 @@ function int reset_stat_mods(obj target) {
 	return(changed);
 }
 
-function int fixStats(obj Q68S) {
-	list Q4O3;
-	loc Q5AH = getLocation(Q68S);
-	int Q5TS;
+function int fixStats(obj mob) {
+	list equipped;
+	loc mob_loc = getLocation(mob);
+	int slot;
 	obj item;
-	int Q5NC;
-	int Q5NG;
-	for (Q5TS = 0x01; Q5TS < 0x1A; Q5TS++) {
-		item = getItemAtSlot(Q68S, Q5TS);
-		append(Q4O3, item);
+	int discard;
+	int fixed;
+	for (slot = 0x01; slot < 0x1A; slot++) {
+		item = getItemAtSlot(mob, slot);
+		append(equipped, item);
 		if (item != NULL()) {
-			Q5NC = teleport(item, Q5AH);
+			discard = teleport(item, mob_loc);
 		}
 	}
-	Q5NG = reset_stat_mods(Q68S);
-	int Q52R = numInList(Q4O3) + 0x01;
-	for (Q5TS = 0x01; Q5TS < Q52R; Q5TS++) {
-		item = Q4O3[Q5TS - 0x01];
+	fixed = reset_stat_mods(mob);
+	int count = numInList(equipped) + 0x01;
+	for (slot = 0x01; slot < count; slot++) {
+		item = equipped[slot - 0x01];
 		if (item != NULL()) {
-			Q5NC = equipObj(item, Q68S, Q5TS);
+			discard = equipObj(item, mob, slot);
 		}
 	}
-	setNaturalAC(Q68S, 0x00);
-	return(Q5NG);
+	setNaturalAC(mob, 0x00);
+	return(fixed);
 }
 
 function void fix_and_detach(obj it) {

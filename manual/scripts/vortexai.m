@@ -31,17 +31,17 @@ trigger creation {
 		setType(this, 0xDC);
 	}
 	self_obj = this;
-	loc Q4VS = getLocation(self_obj);
+	loc self_loc = getLocation(self_obj);
 	setMaxFatigue(self_obj, 0x03E7);
 	setCurFatigue(self_obj, 0x03E7);
 	enableBehaviors(self_obj);
-	getMobsInRange(target_list, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(target_list); Q5GY++) {
-		setItem(target_scores, 0x01, Q5GY);
+	getMobsInRange(target_list, self_loc, 0x06);
+	for (int i; i < numInList(target_list); i++) {
+		setItem(target_scores, 0x01, i);
 	}
 	remove_mounts_from_targets();
-	int Q68Q = 0x00;
-	filter_target_list(Q68Q);
+	int use_secondary = 0x00;
+	filter_target_list(use_secondary);
 	if (0x00 < numInList(target_list)) {
 		callback(self_obj, 0x05, 0x2F);
 		select_and_pursue_target();
@@ -194,44 +194,44 @@ function void remove_mounts_from_targets() {
 }
 
 trigger callback(0x34) {
-	loc Q4VS = getLocation(self_obj);
+	loc self_loc = getLocation(self_obj);
 	loc there = getLocation(trackee);
-	int Q5R6 = getDistanceInTiles(Q4VS, there);
-	if (Q5R6 <= 0x01) {
+	int dist = getDistanceInTiles(self_loc, there);
+	if (dist <= 0x01) {
 		strike_target(trackee, 0x0C);
 		select_and_pursue_target();
 	} else {
-		getMobsInRange(nearby_mobs, Q4VS, 0x06);
-		for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
-			setItem(nearby_scores, 0x01, Q5GY);
+		getMobsInRange(nearby_mobs, self_loc, 0x06);
+		for (int i; i < numInList(nearby_mobs); i++) {
+			setItem(nearby_scores, 0x01, i);
 		}
-		int Q68Q = 0x01;
-		filter_target_list(Q68Q);
+		int list_flag = 0x01;
+		filter_target_list(list_flag);
 		if (0x00 < numInList(nearby_mobs)) {
-			for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
-				int Q4XM = getObjType(nearby_mobs[Q5CI]);
-				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-					removeItem(nearby_mobs, Q5CI);
-					removeItem(nearby_scores, Q5CI);
+			for (int i; i < numInList(nearby_mobs); i++) {
+				int mob_type = getObjType(nearby_mobs[i]);
+				if ((mob_type == 0x0192) || (mob_type == 0x0193)) {
+					removeItem(nearby_mobs, i);
+					removeItem(nearby_scores, i);
 					return(0x00);
 				}
-				obj Q5C9 = nearby_mobs[Q5CI];
-				if (isInList(target_list, Q5C9)) {
-					removeItem(nearby_mobs, Q5CI);
-					removeItem(nearby_scores, Q5CI);
+				obj mob = nearby_mobs[i];
+				if (isInList(target_list, mob)) {
+					removeItem(nearby_mobs, i);
+					removeItem(nearby_scores, i);
 				} else {
-					appendToList(target_list, Q5C9);
+					appendToList(target_list, mob);
 					appendToList(target_scores, 0x01);
 				}
 			}
 		}
 		if (prev_target_count == numInList(target_list)) {
 			walkTo(self_obj, there, 0x0E);
-			shortcallback(self_obj, Q5R6, 0x34);
+			shortcallback(self_obj, dist, 0x34);
 			return(0x00);
 		}
 		if (numInList(target_list) < 0x01) {
-			shortcallback(self_obj, Q5R6, 0x35);
+			shortcallback(self_obj, dist, 0x35);
 			return(0x00);
 		}
 		select_and_pursue_target();
@@ -240,27 +240,27 @@ trigger callback(0x34) {
 }
 
 trigger callback(0x35) {
-	loc Q4VS = getLocation(self_obj);
-	getMobsInRange(nearby_mobs, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
-		setItem(nearby_scores, 0x01, Q5GY);
+	loc self_loc = getLocation(self_obj);
+	getMobsInRange(nearby_mobs, self_loc, 0x06);
+	for (int i; i < numInList(nearby_mobs); i++) {
+		setItem(nearby_scores, 0x01, i);
 	}
-	int Q68Q = 0x01;
-	filter_target_list(Q68Q);
+	int list_mode = 0x01;
+	filter_target_list(list_mode);
 	if (0x00 < numInList(nearby_mobs)) {
-		for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
-			int Q4XM = getObjType(nearby_mobs[Q5CI]);
-			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-				removeItem(nearby_mobs, Q5CI);
-				removeItem(nearby_scores, Q5CI);
+		for (int i; i < numInList(nearby_mobs); i++) {
+			int mob_type = getObjType(nearby_mobs[i]);
+			if ((mob_type == 0x0192) || (mob_type == 0x0193)) {
+				removeItem(nearby_mobs, i);
+				removeItem(nearby_scores, i);
 				return(0x00);
 			}
-			obj Q5C9 = nearby_mobs[Q5CI];
-			if (isInList(target_list, Q5C9)) {
-				removeItem(nearby_mobs, Q5CI);
-				removeItem(nearby_scores, Q5CI);
+			obj mob = nearby_mobs[i];
+			if (isInList(target_list, mob)) {
+				removeItem(nearby_mobs, i);
+				removeItem(nearby_scores, i);
 			} else {
-				appendToList(target_list, Q5C9);
+				appendToList(target_list, mob);
 				appendToList(target_scores, 0x01);
 			}
 		}
@@ -287,8 +287,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc Q4VS = getLocation(self_obj);
-	sfx(Q4VS, 0x15, 0x00);
+	loc self_loc = getLocation(self_obj);
+	sfx(self_loc, 0x15, 0x00);
 	shortcallback(self_obj, 0x03, 0x2F);
 	return(0x00);
 }

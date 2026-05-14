@@ -4,12 +4,12 @@ trigger enterrange(0x00) {
 	if (isDead(target)) {
 		return(0x01);
 	}
-	int Q5A2 = getObjType(this);
+	int plate_type = getObjType(this);
 	if (hasObjVar(this, "working")) {
 		return(0x01);
 	}
 	setObjVar(this, "working", 0x01);
-	switch(Q5A2) {
+	switch(plate_type) {
 	case 0x01
 		setType(this, 0x1122);
 		setObjVar(this, "plateDown", 0x01);
@@ -28,13 +28,13 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x24) {
-	int Q5A2 = getObjType(this);
+	int tile_type = getObjType(this);
 	if (!hasObjVar(this, "working")) {
 		setType(this, 0x01);
 		removeObjVar(this, "plateDown");
 		return(0x00);
 	}
-	switch(Q5A2) {
+	switch(tile_type) {
 	case 0x01
 		setType(this, 0x1122);
 		shortcallback(this, 0x01, 0x24);

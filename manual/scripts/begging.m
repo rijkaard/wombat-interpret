@@ -41,17 +41,17 @@ trigger targetobj {
 		barkTo(usedon, user, "There is little chance of getting money from that!");
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x04) {
-		int Q66P = getObjType(usedon);
-		if (Q66P == 0x0190) {
+	if (getDistanceInTiles(user_loc, there) > 0x04) {
+		int npc_type = getObjType(usedon);
+		if (npc_type == 0x0190) {
 			systemMessage(this, "You are too far away to beg from him.");
 		}
-		if (Q66P == 0x0191) {
+		if (npc_type == 0x0191) {
 			systemMessage(this, "You are too far away to beg from her.");
 		}
-		if ((Q66P != 0x0190) && (Q66P != 0x0190)) {
+		if ((npc_type != 0x0190) && (npc_type != 0x0190)) {
 			systemMessage(this, "That's too far away.  You couldn't beg from it anyway.");
 		}
 		return(0x00);

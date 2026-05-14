@@ -24,24 +24,24 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x04) {
+	if (getDistanceInTiles(user_loc, there) > 0x04) {
 		systemMessage(user, "You need to be closer to the water to fish!");
 		return(0x00);
 	}
-	list Q5W2;
-	getStaticObjectsAt(Q5W2, getLocation(usedon));
-	if (numInList(Q5W2) > 0x01) {
+	list statics;
+	getStaticObjectsAt(statics, getLocation(usedon));
+	if (numInList(statics) > 0x01) {
 		systemMessage(user, "You can't reach the water there.");
 		return(0x00);
 	}
 	int t = getObjType(usedon);
-	int Q4QI = 0x00;
+	int is_water = 0x00;
 	if (isInList(water_tile_types, t)) {
-		Q4QI = 0x01;
+		is_water = 0x01;
 	}
-	if (!Q4QI) {
+	if (!is_water) {
 		systemMessage(user, "You need water to fish in!");
 		return(0x00);
 	}
@@ -58,33 +58,33 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = place;
-	if (getDistanceInTiles(Q4VS, there) > 0x04) {
+	if (getDistanceInTiles(user_loc, there) > 0x04) {
 		systemMessage(user, "You need to be closer to the water to fish!");
 		return(0x00);
 	}
-	list Q5W2;
+	list statics;
 	int t;
-	int Q4QI = 0x00;
-	getStaticObjectsAt(Q5W2, place);
-	if (numInList(Q5W2) > 0x01) {
+	int is_water = 0x00;
+	getStaticObjectsAt(statics, place);
+	if (numInList(statics) > 0x01) {
 		systemMessage(user, "You can't reach the water there.");
 		return(0x00);
 	}
-	for (int i = 0x00; i < numInList(Q5W2); i++) {
-		t = Q5W2[i];
+	for (int i = 0x00; i < numInList(statics); i++) {
+		t = statics[i];
 		if (isInList(water_tile_types, t)) {
-			Q4QI = 0x01;
+			is_water = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!is_water) {
 		t = getTileAt(place);
 		if ((t > 0xA7) && (t < 0xAC)) {
-			Q4QI = 0x01;
+			is_water = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!is_water) {
 		systemMessage(user, "You need water to fish in!");
 		return(0x00);
 	}

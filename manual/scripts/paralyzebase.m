@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_paralyze(obj user, obj usedon, int Q5NM) {
+function int apply_paralyze(obj user, obj usedon, int reverse) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		if (!getMobFlag(usedon, 0x02)) {

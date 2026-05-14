@@ -4,18 +4,18 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	int Q5SR;
+	int ship_type;
 	if (getDistanceInTiles(place, getLocation(user)) > 0x0F) {
 		bark(user, "That location is too far away.");
 		return(0x01);
 	}
 	if (!hasObjVar(this, "myshiptype")) {
-		Q5SR = 0x00;
+		ship_type = 0x00;
 	} else {
-		Q5SR = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	obj Q5AO = create_ship_at(Q5SR, place);
-	if (Q5AO != NULL()) {
+	obj ship = create_ship_at(ship_type, place);
+	if (ship != NULL()) {
 		deleteObject(this);
 		return(0x01);
 	} else {

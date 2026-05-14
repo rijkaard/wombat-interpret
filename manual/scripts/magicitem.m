@@ -8,19 +8,19 @@ forward int has_seen_item(obj looker);
 
 trigger lookedat {
 	if (hasObjVar(this, "owner")) {
-		obj Q4GA = getObjVar(this, "owner");
-		track_looker(Q4GA);
+		obj owner = getObjVar(this, "owner");
+		track_looker(owner);
 	}
 	string name;
 	name = get_display_name(this);
 	if (hasObjVar(this, "beenIdentified")) {
 		if (has_seen_item(looker) > 0x00) {
-			string Q54S = getObjVar(this, "MagicItemName");
-			name = Q54S;
+			string magic_item_name = getObjVar(this, "MagicItemName");
+			name = magic_item_name;
 			if (hasObjVar(this, "charges")) {
 				int charges = getObjVar(this, "charges");
 				if (charges > 0x00) {
-					name = Q54S + "  charges: " + charges;
+					name = magic_item_name + "  charges: " + charges;
 				}
 			}
 		}
@@ -34,7 +34,7 @@ trigger creation {
 	return(0x00);
 }
 
-function void track_looker(obj Q4GA) {
+function void track_looker(obj owner) {
 	if (isInList(seen_by, player)) {
 		for (int i = 0x00; i < numInList(seen_by); i++) {
 			obj item = seen_by[i];

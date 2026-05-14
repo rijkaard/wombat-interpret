@@ -52,7 +52,7 @@ trigger use {
 }
 
 trigger message("ignite") {
-	obj Q68S = args[0x00];
-	int Q527 = ignite(Q68S);
+	obj user = args[0x00];
+	int result = ignite(user);
 	return(0x00);
 }

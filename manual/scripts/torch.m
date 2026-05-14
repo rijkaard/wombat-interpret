@@ -279,20 +279,20 @@ trigger callback(0x39) {
 }
 
 trigger wasdropped {
-	int Q62A = getObjType(this);
-	int Q4Q1;
+	int item_type = getObjType(this);
+	int result;
 	obj container;
 	int burning = getObjVar(this, "burning");
 	if (burning == 0x01) {
 		container = containedBy(this);
-		obj Q4O2;
+		obj slot_item;
 		if (container != NULL()) {
-			Q4O2 = getItemAtSlot(dropper, 0x01);
-			if (Q4O2 == this) {
+			slot_item = getItemAtSlot(dropper, 0x01);
+			if (slot_item == this) {
 				return(0x01);
 			}
-			Q4O2 = getItemAtSlot(dropper, 0x02);
-			if (Q4O2 == this) {
+			slot_item = getItemAtSlot(dropper, 0x02);
+			if (slot_item == this) {
 				return(0x01);
 			}
 			toggle_light(dropper);
@@ -302,19 +302,19 @@ trigger wasdropped {
 }
 
 trigger message("ignite") {
-	obj Q68S = args[0x00];
-	int Q527 = ignite(Q68S);
+	obj user = args[0x00];
+	int result = ignite(user);
 	return(0x00);
 }
 
 trigger message("douse") {
-	obj Q68S = args[0x00];
-	int Q527 = douse(Q68S);
+	obj user = args[0x00];
+	int result = douse(user);
 	return(0x00);
 }
 
 trigger message("toggle") {
-	obj Q68S = args[0x00];
-	toggle_light(Q68S);
+	obj user = args[0x00];
+	toggle_light(user);
 	return(0x00);
 }

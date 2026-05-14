@@ -52,8 +52,8 @@ trigger pathfound(0x13) {
 	}
 	obj target = getObjVar(this, "questTarget");
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
-	string Q58D = getObjVar(this, "questIntroMessage");
-	bark(this, Q58D);
+	string intro_msg = getObjVar(this, "questIntroMessage");
+	bark(this, intro_msg);
 	removeObjVar(this, "questTarget");
 	stop_and_wait(this);
 	return(0x01);
@@ -103,15 +103,15 @@ trigger callback(0x38) {
 	if (myLoyalty < 0x01) {
 		enableBehaviors(this);
 		if (hasObjVar(this, "lastSpokeTo")) {
-			obj Q54G = getObjVar(this, "lastSpokeTo");
+			obj last_spoke_to = getObjVar(this, "lastSpokeTo");
 			removeObjVar(this, "lastSpokeTo");
 			if (hasObjVar(this, "wasAskedBuy")) {
 				removeObjVar(this, "wasAskedBuy");
 				return(0x00);
 			}
-			list Q5YQ;
-			getTargets(Q5YQ, this);
-			if (numInList(Q5YQ) > 0x00) {
+			list targets;
+			getTargets(targets, this);
+			if (numInList(targets) > 0x00) {
 				return(0x00);
 			}
 		}
@@ -305,31 +305,31 @@ function string build_delivery_object_response(obj this, list args) {
 
 trigger speech("*") {
 	list args;
-	string Q58D;
+	string response;
 	split(args, arg);
 	if (isInList(args, "quest")) {
 		if (hasObjVar(this, "questIntroMessage")) {
-			string Q5N5 = getObjVar(this, "questIntroMessage");
-			bark(this, Q5N5);
+			string intro_msg = getObjVar(this, "questIntroMessage");
+			bark(this, intro_msg);
 			stop_and_wait(this);
 			return(0x00);
 		}
 	}
-	Q58D = Q58D + build_reward_response(this, args);
-	Q58D = Q58D + get_item_refusal_speech(this, args);
-	Q58D = Q58D + build_fetch_item_response(this, args);
-	Q58D = Q58D + get_holder_location_reply(this, args);
-	Q58D = Q58D + build_murder_victim_response(this, args);
-	Q58D = Q58D + build_delivery_object_response(this, args);
-	if (Q58D != "") {
-		bark(this, Q58D);
+	response = response + build_reward_response(this, args);
+	response = response + get_item_refusal_speech(this, args);
+	response = response + build_fetch_item_response(this, args);
+	response = response + get_holder_location_reply(this, args);
+	response = response + build_murder_victim_response(this, args);
+	response = response + build_delivery_object_response(this, args);
+	if (response != "") {
+		bark(this, response);
 		stop_and_wait(this);
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function void complete_quest_and_reward(obj this, obj giver, int Q4TZ) {
+function void complete_quest_and_reward(obj this, obj giver, int grant_notoriety) {
 	list thanks_phrases = "I shall tell all of thy deed.", "Thy reputation shall be cemented by what I shall tell!", "I thank thee kindly!", "I cannot tell thee how much this helps me!", "I thank thee indeed!", "I confess I never expected thee to aid me!", "I admit that I never expected thee to help me!", "Thou'rt amazing! I thank thee.", "My gratitude hath no bounds!", "I shall tell all my friends of thee!", "My thanks.", "I owe thee many thanks.", "Thou hast accomplished what I sought!", "From the bottom of my heart, I thank thee.";
 	string response = thanks_phrases[random(0x00, numInList(thanks_phrases) - 0x01)];
 	response = response + " ";

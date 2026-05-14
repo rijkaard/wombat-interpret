@@ -25,18 +25,18 @@ forward void prune_corpses(int Q68Q);
 forward void remove_players();
 
 trigger creation {
-	loc Q4VS = getLocation(this);
-	sfx(Q4VS, 0x0212, 0x00);
+	loc my_loc = getLocation(this);
+	sfx(my_loc, 0x0212, 0x00);
 	setMaxFatigue(this, 0x03E7);
 	setCurFatigue(this, 0x03E7);
 	enableBehaviors(this);
-	getMobsInRange(target_list, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(target_list); Q5GY++) {
-		setItem(target_score_list, 0x01, Q5GY);
+	getMobsInRange(target_list, my_loc, 0x06);
+	for (int i; i < numInList(target_list); i++) {
+		setItem(target_score_list, 0x01, i);
 	}
 	remove_players();
-	int Q68Q = 0x00;
-	prune_corpses(Q68Q);
+	int mode = 0x00;
+	prune_corpses(mode);
 	if (0x00 < numInList(target_list)) {
 		shortcallback(this, 0x03, 0x2F);
 		select_and_pursue();
@@ -196,79 +196,79 @@ function void remove_players() {
 }
 
 trigger callback(0x34) {
-	loc Q4VS = getLocation(this);
+	loc my_loc = getLocation(this);
 	loc there = getLocation(trackee);
-	int Q5R6 = getDistanceInTiles(Q4VS, there);
-	if (Q5R6 <= 0x01) {
+	int dist = getDistanceInTiles(my_loc, there);
+	if (dist <= 0x01) {
 		if (!isValid(trackee)) {
 			return(0x00);
 		}
 		apply_spirit_attack(trackee, 0x07);
 		select_and_pursue();
 	} else {
-		getMobsInRange(nearby_mob_list, Q4VS, 0x06);
-		for (int Q5GY; Q5GY < numInList(nearby_mob_list); Q5GY++) {
-			setItem(nearby_score_list, 0x01, Q5GY);
+		getMobsInRange(nearby_mob_list, my_loc, 0x06);
+		for (int i; i < numInList(nearby_mob_list); i++) {
+			setItem(nearby_score_list, 0x01, i);
 		}
-		int Q68Q = 0x01;
-		prune_corpses(Q68Q);
+		int mode = 0x01;
+		prune_corpses(mode);
 		if (0x00 < numInList(nearby_mob_list)) {
-			for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
-				int Q4XM = getObjType(nearby_mob_list[Q5CI]);
-				if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-					removeItem(nearby_mob_list, Q5CI);
-					removeItem(nearby_score_list, Q5CI);
+			for (int j; j < numInList(nearby_mob_list); j++) {
+				int obj_type = getObjType(nearby_mob_list[j]);
+				if ((obj_type == 0x0192) || (obj_type == 0x0193)) {
+					removeItem(nearby_mob_list, j);
+					removeItem(nearby_score_list, j);
 					return(0x00);
 				}
-				obj Q5C9 = nearby_mob_list[Q5CI];
-				if (isInList(target_list, Q5C9)) {
-					removeItem(nearby_mob_list, Q5CI);
-					removeItem(nearby_score_list, Q5CI);
+				obj mob = nearby_mob_list[j];
+				if (isInList(target_list, mob)) {
+					removeItem(nearby_mob_list, j);
+					removeItem(nearby_score_list, j);
 				} else {
-					appendToList(target_list, Q5C9);
+					appendToList(target_list, mob);
 					appendToList(target_score_list, 0x01);
 				}
 			}
 		}
 		if (prev_target_count == numInList(target_list)) {
 			walkTo(this, there, 0x0F);
-			sfx(Q4VS, 0x023A, 0x00);
-			shortcallback(this, Q5R6, 0x34);
+			sfx(my_loc, 0x023A, 0x00);
+			shortcallback(this, dist, 0x34);
 			return(0x00);
 		}
 		if (numInList(target_list) < 0x01) {
-			sfx(Q4VS, 0x023A, 0x00);
-			shortcallback(this, Q5R6, 0x35);
+			sfx(my_loc, 0x023A, 0x00);
+			shortcallback(this, dist, 0x35);
 			return(0x00);
 		}
 		select_and_pursue();
 	}
-	sfx(Q4VS, 0x023A, 0x00);
+	sfx(my_loc, 0x023A, 0x00);
 	return(0x00);
 }
 
 trigger callback(0x35) {
-	loc Q4VS = getLocation(this);
-	getMobsInRange(nearby_mob_list, Q4VS, 0x06);
-	for (int Q5GY; Q5GY < numInList(nearby_mob_list); Q5GY++) {
-		setItem(nearby_score_list, 0x01, Q5GY);
+	loc my_loc = getLocation(this);
+	getMobsInRange(nearby_mob_list, my_loc, 0x06);
+	for (int i; i < numInList(nearby_mob_list); i++) {
+		setItem(nearby_score_list, 0x01, i);
 	}
-	int Q68Q = 0x01;
-	prune_corpses(Q68Q);
+	int mode = 0x01;
+	prune_corpses(mode);
 	if (0x00 < numInList(nearby_mob_list)) {
-		for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
-			int Q4XM = getObjType(nearby_mob_list[Q5CI]);
-			if ((Q4XM == 0x0192) || (Q4XM == 0x0193)) {
-				removeItem(nearby_mob_list, Q5CI);
-				removeItem(nearby_score_list, Q5CI);
+		for (int j; j < numInList(nearby_mob_list); j++) {
+			int obj_type = getObjType(nearby_mob_list[j]);
+			if ((obj_type == 0x0192) || (obj_type == 0x0193)) {
+				removeItem(nearby_mob_list, j);
+				removeItem(nearby_score_list, j);
 				return(0x00);
 			}
-			obj Q5C9 = nearby_mob_list[Q5CI];
-			if (isInList(target_list, Q5C9)) {
-				removeItem(nearby_mob_list, Q5CI);
-				removeItem(nearby_score_list, Q5CI);
+			obj mob = nearby_mob_list[j];
+			if (isInList(target_list, mob)) {
+				removeItem(nearby_mob_list, j);
+				removeItem(nearby_score_list, j);
 			} else {
-				appendToList(target_list, Q5C9);
+				appendToList(target_list, mob);
 				appendToList(target_score_list, 0x01);
 			}
 		}
@@ -276,7 +276,7 @@ trigger callback(0x35) {
 	} else {
 		shortcallback(this, 0x02, 0x35);
 	}
-	sfx(Q4VS, 0x023A, 0x00);
+	sfx(my_loc, 0x023A, 0x00);
 	return(0x00);
 }
 
@@ -298,8 +298,8 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc Q4VS = getLocation(this);
-	sfx(Q4VS, 0x023A, 0x00);
+	loc my_loc = getLocation(this);
+	sfx(my_loc, 0x023A, 0x00);
 	shortcallback(this, 0x03, 0x2F);
 	return(0x00);
 }

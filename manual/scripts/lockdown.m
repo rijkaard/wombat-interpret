@@ -7,11 +7,11 @@ trigger wasgotten {
 
 trigger decay {
 	loc where = getLocation(this);
-	list Q4ND;
-	getObjectsInRange(Q4ND, where, 0x01);
-	int num = numInList(Q4ND);
+	list nearby;
+	getObjectsInRange(nearby, where, 0x01);
+	int num = numInList(nearby);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q4ND[i];
+		obj it = nearby[i];
 		if (isMultiComp(it)) {
 			return(0x00);
 		}

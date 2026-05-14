@@ -22,16 +22,16 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	list Q60H = 0x14EB, 0x14EC, 0x14ED, 0x14EE;
-	int Q4QI = 0x00;
+	list valid_map_types = 0x14EB, 0x14EC, 0x14ED, 0x14EE;
+	int is_map = 0x00;
 	for (int i = 0x00; i < 0x04; i++) {
-		int Q615 = getObjType(usedon);
-		int Q60Q = Q60H[i];
-		if (Q615 == Q60Q) {
-			Q4QI = 0x01;
+		int obj_type = getObjType(usedon);
+		int valid_type = valid_map_types[i];
+		if (obj_type == valid_type) {
+			is_map = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!is_map) {
 		barkTo(usedon, user, "This is not a map.");
 		return(0x00);
 	}
@@ -40,8 +40,8 @@ trigger targetobj {
 		return(0x00);
 	}
 	target_map = usedon;
-	list Q55C = 0x196F, "A map of the local environs.", 0x1970, "A map suitable for cities.", 0x1971, "A moderately sized sea chart.", 0x1972, "A map of the world.";
-	selectType(user, this, 0x1A, "Attempt what scale of map?", Q55C);
+	list scale_choices = 0x196F, "A map of the local environs.", 0x1970, "A map suitable for cities.", 0x1971, "A moderately sized sea chart.", 0x1972, "A map of the world.";
+	selectType(user, this, 0x1A, "Attempt what scale of map?", scale_choices);
 	return(0x00);
 }
 
@@ -69,67 +69,67 @@ trigger typeselected(0x1A) {
 		}
 		return(0x00);
 	}
-	int Q4OH;
-	int Q5OG;
+	int half_extent;
+	int scale;
 	int skill = getSkillLevel(this, 0x0C);
-	loc Q5ZU = getLocation(this);
+	loc origin = getLocation(this);
 	switch(objtype) {
 	case 0x196F
-		Q5OG = 0x04;
+		scale = 0x04;
 		break;
 	case 0x1970
-		Q5OG = 0x08;
+		scale = 0x08;
 		break;
 	case 0x1971
-		Q5OG = 0x14;
+		scale = 0x14;
 		break;
 	case 0x1972
-		Q5OG = 0x28;
-		Q5ZU = 0x0580, 0x0680, 0x00;
+		scale = 0x28;
+		origin = 0x0580, 0x0680, 0x00;
 		break;
 	default
-		Q5OG = 0x01;
+		scale = 0x01;
 		break;
 	}
 	if (skill < 0x0A) {
 		skill = 0x0A;
 	}
-	Q4OH = ((skill * Q5OG) / 0x02) + 0x40;
-	int Q5T8 = Q4OH / 0x02;
-	if (Q5OG > 0x0A) {
-		Q5T8 = Q5T8 - (Q5T8 / 0x03);
+	half_extent = ((skill * scale) / 0x02) + 0x40;
+	int half_size = half_extent / 0x02;
+	if (scale > 0x0A) {
+		half_size = half_size - (half_size / 0x03);
 	}
-	if (Q5T8 < 0xC8) {
-		Q5T8 = 0xC8;
+	if (half_size < 0xC8) {
+		half_size = 0xC8;
 	}
-	if (Q5T8 > 0x0190) {
-		Q5T8 = 0x0190;
+	if (half_size > 0x0190) {
+		half_size = 0x0190;
 	}
-	if (Q5T8 > Q4OH) {
-		Q4OH = Q5T8;
+	if (half_size > half_extent) {
+		half_extent = half_size;
 	}
-	int Q69M = Q5T8;
-	int Q69X = Q5T8;
-	int Q4AV = getX(Q5ZU);
-	int Q4AW = getY(Q5ZU);
-	int Q69G = Q4AV - Q4OH;
-	int Q69P = Q4AW - Q4OH;
-	int Q69I = Q4AV + Q4OH;
-	int Q69R = Q4AW + Q4OH;
-	if (Q69G < 0x00) {
-		Q69G = 0x00;
+	int disp_w = half_size;
+	int disp_h = half_size;
+	int cx = getX(origin);
+	int cy = getY(origin);
+	int min_x = cx - half_extent;
+	int min_y = cy - half_extent;
+	int max_x = cx + half_extent;
+	int max_y = cy + half_extent;
+	if (min_x < 0x00) {
+		min_x = 0x00;
 	}
-	if (Q69I > 0x13FF) {
-		Q69I = 0x144F;
+	if (max_x > 0x13FF) {
+		max_x = 0x144F;
 	}
-	if (Q69P < 0x00) {
-		Q69P = 0x00;
+	if (min_y < 0x00) {
+		min_y = 0x00;
 	}
-	if (Q69R > 0x0FFF) {
-		Q69R = 0x0FFF;
+	if (max_y > 0x0FFF) {
+		max_y = 0x0FFF;
 	}
 	clear_map_vars(target_map);
-	setMapProperties(target_map, 0x00, Q69G, Q69P, Q69I, Q69R, Q69M, Q69X);
+	setMapProperties(target_map, 0x00, min_x, min_y, max_x, max_y, disp_w, disp_h);
 	setObjVar(target_map, "wasHandMade", 0x01);
 	barkTo(target_map, this, "With great care, thou dost make a chart of the geography.");
 	return(0x00);

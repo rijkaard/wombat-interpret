@@ -57,14 +57,14 @@ trigger message("useSkill") {
 		barkToHued(this, this, 0x22, "You can't seem to hide right now.");
 		return(0x00);
 	}
-	loc Q4VS = getLocation(this);
-	int Q5KA = getSkillLevel(this, 0x15);
-	list Q5FP;
-	getObjectsInRangeWithFlags(Q5FP, Q4VS, 0x02, 0x40);
-	int Q5FO = numInList(Q5FP);
-	int Q4VY = Q5KA + Q5FO;
-	int Q4B2 = random(0x01, 0x64);
-	if (Q4B2 <= Q4VY) {
+	loc here = getLocation(this);
+	int skill = getSkillLevel(this, 0x15);
+	list nearby;
+	getObjectsInRangeWithFlags(nearby, here, 0x02, 0x40);
+	int nearby_count = numInList(nearby);
+	int roll_threshold = skill + nearby_count;
+	int roll = random(0x01, 0x64);
+	if (roll <= roll_threshold) {
 		where = getLocation(this);
 		callback(this, 0x01, 0x94);
 		hide(this);

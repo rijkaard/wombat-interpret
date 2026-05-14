@@ -165,9 +165,9 @@ member int petRefuseSfx = 0x00;
 
 function int isOwnedPet(obj it) {
 	if (hasObjListVar(this, "myBoss")) {
-		list Q4TN;
-		getObjListVar(Q4TN, this, "myBoss");
-		if (numInList(Q4TN) > 0x00) {
+		list boss_list;
+		getObjListVar(boss_list, this, "myBoss");
+		if (numInList(boss_list) > 0x00) {
 			return(0x01);
 		}
 	}
@@ -175,9 +175,9 @@ function int isOwnedPet(obj it) {
 }
 
 trigger message("armageddon") {
-	int Q52T = args[0x00];
+	int flag = args[0x00];
 	if (isOwnedPet(this)) {
-		if (Q52T >= 0x01) {
+		if (flag >= 0x01) {
 			return(0x00);
 		}
 	}
@@ -185,13 +185,13 @@ trigger message("armageddon") {
 }
 
 trigger creation {
-	string Q498;
+	string msg;
 	if (0x00) {
 		bark(this, "Debug mode activated on pet/hireling script.");
 	}
 	if (!init_pet_sounds()) {
-		Q498 = "Failed to attach sounds to a pet/hireling named: " + getName(this);
-		debugMessage(Q498);
+		msg = "Failed to attach sounds to a pet/hireling named: " + getName(this);
+		debugMessage(msg);
 		return(0x01);
 	}
 	if (0x00) {
@@ -201,15 +201,15 @@ trigger creation {
 	}
 	if (hasObjListVar(this, "myBoss")) {
 		suppress_behaviors(this);
-		list Q4TN;
-		getObjListVar(Q4TN, this, "myBoss");
-		obj blah = Q4TN[0x00];
+		list boss_list;
+		getObjListVar(boss_list, this, "myBoss");
+		obj blah = boss_list[0x00];
 		if (!getCompileFlag(0x01)) {
 			setNotoriety(this, getNotoriety(blah));
 		}
 		if (0x00) {
-			Q498 = "Successfully found boss " + get_boss_names() + ".";
-			bark(this, Q498);
+			msg = "Successfully found boss " + get_boss_names() + ".";
+			bark(this, msg);
 		}
 	}
 	return(0x01);
@@ -294,7 +294,7 @@ trigger lookedat {
 	return(0x01);
 }
 
-function int check_loyalty(obj this, int Q57Y) {
+function int check_loyalty(obj this, int difficulty) {
 	int myLoyalty;
 	string debug;
 	myLoyalty = get_loyalty();
@@ -453,7 +453,7 @@ function int cmd_attack(obj this, string cmd, obj speaker) {
 	return(0x01);
 }
 
-function int handle_guard_command(obj this, string Q698, obj speaker, int Q4V9) {
+function int handle_guard_command(obj this, string cmd, obj speaker, int is_me) {
 	if (cmd != "guard") {
 		return(0x00);
 	}
@@ -495,7 +495,7 @@ function int cmd_friend(obj this, string cmd, obj speaker) {
 	return(0x01);
 }
 
-function int handle_patrol_command(obj this, string Q698, obj speaker) {
+function int handle_patrol_command(obj this, string cmd, obj speaker) {
 	int is_patrolling = 0x00;
 	if (cmd != "patrol") {
 		return(0x00);
@@ -527,7 +527,7 @@ function int handle_patrol_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_stay_command(obj this, string Q698, obj speaker) {
+function int handle_stay_command(obj this, string cmd, obj speaker) {
 	if (cmd != "stay") {
 		return(0x00);
 	}
@@ -540,7 +540,7 @@ function int handle_stay_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_follow_command(obj this, string Q698, obj speaker, int Q4V9) {
+function int handle_follow_command(obj this, string cmd, obj speaker, int is_me) {
 	if (cmd != "follow") {
 		return(0x00);
 	}
@@ -586,7 +586,7 @@ function int cmd_fetch(obj this, string cmd, obj speaker) {
 	return(0x01);
 }
 
-function int handle_come_command(obj this, string Q698, obj speaker) {
+function int handle_come_command(obj this, string cmd, obj speaker) {
 	if (cmd != "come") {
 		return(0x00);
 	}
@@ -599,7 +599,7 @@ function int handle_come_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_drop_command(obj this, string Q698, obj speaker) {
+function int handle_drop_command(obj this, string cmd, obj speaker) {
 	if (cmd != "drop") {
 		return(0x00);
 	}
@@ -617,7 +617,7 @@ function int handle_drop_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_report_command(obj this, string Q698, obj speaker) {
+function int handle_report_command(obj this, string cmd, obj speaker) {
 	if (cmd != "report") {
 		return(0x00);
 	}
@@ -634,7 +634,7 @@ function int handle_report_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_release_command(obj this, string Q698, obj speaker) {
+function int handle_release_command(obj this, string cmd, obj speaker) {
 	if (cmd != "release") {
 		return(0x00);
 	}
@@ -651,7 +651,7 @@ function int handle_release_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_stop_command(obj this, string Q698, obj speaker) {
+function int handle_stop_command(obj this, string cmd, obj speaker) {
 	if (cmd != "stop") {
 		return(0x00);
 	}
@@ -724,9 +724,9 @@ trigger callback(0x43) {
 	if (!hasObjVar(this, "askedMyLoyalty")) {
 		return(0x01);
 	}
-	obj Q46Z = getObjVar(this, "askedMyLoyalty");
+	obj asker = getObjVar(this, "askedMyLoyalty");
 	removeObjVar(this, "askedMyLoyalty");
-	barkTo(Q46Z, Q46Z, "Your pet looks " + get_loyalty_description() + ".");
+	barkTo(asker, asker, "Your pet looks " + get_loyalty_description() + ".");
 	return(0x01);
 }
 
@@ -1100,13 +1100,13 @@ function int can_eat(obj this, obj givenobj) {
 }
 
 trigger give {
-	int Q4QI;
-	int Q45Y;
-	int Q57Y;
+	int ok;
+	int gold;
+	int daily_cost;
 	int myLoyalty;
-	string Q47P;
-	string Q58D;
-	string Q5J5 = "s";
+	string days_str;
+	string msg;
+	string plural = "s";
 	if (!is_boss_of(this, giver)) {
 		return(0x01);
 	}
@@ -1115,7 +1115,7 @@ trigger give {
 			return(0x01);
 		}
 		setObjVar(this, "myLoyalty", 0x64);
-		int Q4TW = eatObject(this, givenobj);
+		int ate = eatObject(this, givenobj);
 		animate_eat();
 		deleteObject(givenobj);
 		barkTo(this, giver, "Your pet looks happier.");
@@ -1125,42 +1125,42 @@ trigger give {
 	if (getObjType(givenobj) != 0x0EED) {
 		return(0x01);
 	}
-	Q4QI = getResource(Q45Y, givenobj, "gold", 0x03, 0x02);
-	if (!Q4QI) {
+	ok = getResource(gold, givenobj, "gold", 0x03, 0x02);
+	if (!ok) {
 		bark(this, "This is counterfeit gold!");
 		return(0x00);
 	}
 	if (hasObjVar(this, "hirelingWages")) {
-		Q57Y = getObjVar(this, "hirelingWages");
-		Q57Y = Q57Y * 0x0A;
-		Q45Y = Q45Y / Q57Y;
+		daily_cost = getObjVar(this, "hirelingWages");
+		daily_cost = daily_cost * 0x0A;
+		gold = gold / daily_cost;
 	}
-	if (Q45Y < 0x01) {
+	if (gold < 0x01) {
 		bark(this, "Thou must pay me more than this!");
 		return(0x00);
 	}
-	int Q4G0 = get_loyalty();
-	if (Q4G0 < 0x4B) {
-		Q4G0 = 0x4B + Q45Y;
+	int loyalty = get_loyalty();
+	if (loyalty < 0x4B) {
+		loyalty = 0x4B + gold;
 	} else {
-		Q4G0 = Q4G0 + Q45Y;
+		loyalty = loyalty + gold;
 	}
-	myLoyalty = Q4G0;
+	myLoyalty = loyalty;
 	setObjVar(this, "myLoyalty", myLoyalty);
 	myLoyalty = myLoyalty - 0x4B;
-	Q47P = myLoyalty;
+	days_str = myLoyalty;
 	if (myLoyalty < 0x02) {
-		Q5J5 = "";
+		plural = "";
 	}
-	Q58D = "I thank thee for paying me. I will work for thee for the next " + Q47P + " day" + Q5J5 + ".";
-	bark(this, Q58D);
+	msg = "I thank thee for paying me. I will work for thee for the next " + days_str + " day" + plural + ".";
+	bark(this, msg);
 	suppress_behaviors(this);
 	deleteObject(givenobj);
 	return(0x00);
 }
 
 trigger time("hour:**") {
-	string Q60K;
+	string complaint_msg;
 	if (hour_tick_count < 0x03) {
 		hour_tick_count++;
 		return(0x01);
@@ -1173,17 +1173,17 @@ trigger time("hour:**") {
 		return(0x01);
 	}
 	if (!isPet(this)) {
-		list Q5N8 = "I am considering quitting.", "This job doth not pay enough.", "'Tis time to be thinking about a new master.", "Should I not be paid soon?", "I think more gold is required to keep me around much longer.", "If my master wisheth me near, payment would be needed!", "Soon I shall be free of this employment.", "My loyalty hath eroded, for lack of pay.", "My term of service is ending, unless I be paid more.", "'Tis crass of me, but I want gold.", "Methinks I shall quit my job soon.";
-		Q60K = Q5N8[random(0x00, (numInList(Q5N8) - 0x01))];
-		bark(this, Q60K);
+		list complaint_phrases = "I am considering quitting.", "This job doth not pay enough.", "'Tis time to be thinking about a new master.", "Should I not be paid soon?", "I think more gold is required to keep me around much longer.", "If my master wisheth me near, payment would be needed!", "Soon I shall be free of this employment.", "My loyalty hath eroded, for lack of pay.", "My term of service is ending, unless I be paid more.", "'Tis crass of me, but I want gold.", "Methinks I shall quit my job soon.";
+		complaint_msg = complaint_phrases[random(0x00, (numInList(complaint_phrases) - 0x01))];
+		bark(this, complaint_msg);
 		return(0x01);
 	}
-	list Q4Q0;
-	getPlayersInRange(Q4Q0, getLocation(this), 0x10);
-	for (int Q53X = 0x00; Q53X < numInList(Q4Q0); Q53X++) {
-		obj Q46F = Q4Q0[Q53X];
-		if (is_boss_of(this, Q46F)) {
-			barkTo(this, Q46F, "Your pet looks rather unhappy.");
+	list nearby_players;
+	getPlayersInRange(nearby_players, getLocation(this), 0x10);
+	for (int i = 0x00; i < numInList(nearby_players); i++) {
+		obj player = nearby_players[i];
+		if (is_boss_of(this, player)) {
+			barkTo(this, player, "Your pet looks rather unhappy.");
 			play_refuse_response(this);
 		}
 	}
@@ -1230,12 +1230,12 @@ trigger seekshelter {
 }
 
 trigger death {
-	list Q4O3;
-	obj Q61K;
-	getEquipment(Q4O3, this);
-	for (int i = 0x00; i < numInList(Q4O3); i++) {
-		Q61K = Q4O3[i];
-		deleteObject(Q61K);
+	list equipment;
+	obj item;
+	getEquipment(equipment, this);
+	for (int i = 0x00; i < numInList(equipment); i++) {
+		item = equipment[i];
+		deleteObject(item);
 	}
 	return(0x01);
 }

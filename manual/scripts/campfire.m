@@ -24,20 +24,20 @@ function void unregister_camper(obj player) {
 }
 
 trigger creation {
-	list Q49O;
-	getPlayersInRange(Q49O, getLocation(this), 0x07);
-	for (int i = 0x00; i < numInList(Q49O); i++) {
-		register_camper(Q49O[i]);
+	list players;
+	getPlayersInRange(players, getLocation(this), 0x07);
+	for (int i = 0x00; i < numInList(players); i++) {
+		register_camper(players[i]);
 	}
 	callBack(this, 0x02, 0x8E);
 	return(0x01);
 }
 
 trigger objectloaded {
-	list Q49O;
-	getPlayersInRange(Q49O, getLocation(this), 0x07);
-	for (int i = 0x00; i < numInList(Q49O); i++) {
-		register_camper(Q49O[i]);
+	list players;
+	getPlayersInRange(players, getLocation(this), 0x07);
+	for (int i = 0x00; i < numInList(players); i++) {
+		register_camper(players[i]);
 	}
 	callBack(this, 0x02, 0x8E);
 	return(0x01);
@@ -58,8 +58,8 @@ trigger leaverange(0x07) {
 }
 
 trigger callback(0x8E) {
-	list Q49O;
-	int Q5EG;
+	list players;
+	int count;
 	int i;
 	loc camp = getLocation(this);
 	int timer = 0x01;
@@ -71,39 +71,39 @@ trigger callback(0x8E) {
 	callBack(this, 0x02, 0x8E);
 	int campfire = getObjType(this);
 	int burning = 0x0DE3;
-	int Q5TV = 0x0DE9;
-	int Q49B = 0x0DEA;
+	int smoldering = 0x0DE9;
+	int ash = 0x0DEA;
 	if ((timer > 0x1E) && (campfire == burning)) {
-		setType(this, Q5TV);
+		setType(this, smoldering);
 		return(0x00);
 	}
-	if ((timer > 0x2D) && (campfire == Q5TV)) {
-		setType(this, Q49B);
-		getPlayersInRange(Q49O, camp, 0x07);
-		for (i = 0x00; i < numInList(Q49O); i++) {
-			unregister_camper(Q49O[i]);
+	if ((timer > 0x2D) && (campfire == smoldering)) {
+		setType(this, ash);
+		getPlayersInRange(players, camp, 0x07);
+		for (i = 0x00; i < numInList(players); i++) {
+			unregister_camper(players[i]);
 		}
 		return(0x00);
 	}
-	if ((timer > 0x32) && (campfire == Q49B)) {
+	if ((timer > 0x32) && (campfire == ash)) {
 		deleteObject(this);
 		return(0x00);
 	}
-	getPlayersInRange(Q49O, camp, 0x07);
-	for (i = 0x00; i < numInList(Q49O); i++) {
-		if (hasObjVar(Q49O[i], "campFireId")) {
-			obj campFireId = getObjVar(Q49O[i], "campFireId");
+	getPlayersInRange(players, camp, 0x07);
+	for (i = 0x00; i < numInList(players); i++) {
+		if (hasObjVar(players[i], "campFireId")) {
+			obj campFireId = getObjVar(players[i], "campFireId");
 			if (campFireId == this) {
-				if (hasObjVar(Q49O[i], "timeInCamp")) {
-					int timeInCamp = getObjVar(Q49O[i], "timeInCamp");
+				if (hasObjVar(players[i], "timeInCamp")) {
+					int timeInCamp = getObjVar(players[i], "timeInCamp");
 					if (timeInCamp == 0x00) {
-						systemMessage(Q49O[i], "You feel it would take a few moments to secure your camp.");
+						systemMessage(players[i], "You feel it would take a few moments to secure your camp.");
 					}
 					if (timeInCamp == 0x0F) {
-						systemMessage(Q49O[i], "The camp is now secure.");
+						systemMessage(players[i], "The camp is now secure.");
 					}
 					timeInCamp++;
-					setObjVar(Q49O[i], "timeInCamp", timeInCamp);
+					setObjVar(players[i], "timeInCamp", timeInCamp);
 				}
 			}
 		}

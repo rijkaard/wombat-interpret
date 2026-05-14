@@ -26,8 +26,8 @@ trigger targetobj {
 
 trigger lookedat {
 	if (hasObjVar(this, "NAME")) {
-		string Q676 = getObjVar(this, "NAME");
-		barkTo(this, looker, Q676);
+		string name = getObjVar(this, "NAME");
+		barkTo(this, looker, name);
 		return(0x00);
 	}
 	return(0x01);

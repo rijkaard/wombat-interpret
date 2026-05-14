@@ -59,10 +59,10 @@ function int show_inscription_menu(obj user, obj usedon) {
 		string spell_name;
 		loc user_loc = getLocation(user);
 		getContents(spellbook_contents, spellbook);
-		int Q5EA;
-		Q5EA = numInList(spellbook_contents);
+		int scroll_count;
+		scroll_count = numInList(spellbook_contents);
 		sortList(spellbook_contents, 0x04);
-		for (i = 0x00; i < Q5EA; i++) {
+		for (i = 0x00; i < scroll_count; i++) {
 			scroll = spellbook_contents[i];
 			spell_index = get_spell_index(scroll);
 			spell_circle = get_spell_circle(scroll);
@@ -429,7 +429,7 @@ trigger typeselected(0x24) {
 	return(0x00);
 }
 
-function void inscribe_spell(int Q5UT) {
+function void inscribe_spell(int spell_id) {
 	list reagents;
 	get_spell_reagents(reagents, spell_index);
 	loc caster_loc = getLocation(caster);

@@ -96,7 +96,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (validate_summon_target(user, usedon)) {
-		int Q527 = summon_undead(user, usedon);
+		int result = summon_undead(user, usedon);
 	}
 	return(0x00);
 }

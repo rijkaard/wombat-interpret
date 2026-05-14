@@ -54,7 +54,7 @@ function int can_enter_gate(obj gate, obj it) {
 	return(0x01);
 }
 
-function int handle_gate_enter(obj gate, obj Q68S) {
+function int handle_gate_enter(obj gate, obj player) {
 	if (!can_enter_gate(gate, player)) {
 		return(0x01);
 	}
@@ -76,7 +76,7 @@ trigger enterrange(0x00) {
 
 trigger use {
 	if (getLocation(this) == getLocation(user)) {
-		int Q527 = handle_gate_enter(this, user);
+		int result = handle_gate_enter(this, user);
 	}
 	return(0x00);
 }
@@ -91,27 +91,27 @@ trigger typeselected(0x2C) {
 	if (!can_enter_gate(this, user)) {
 		return(0x00);
 	}
-	int Q527 = teleport_player_to_dest(this, user);
+	int result = teleport_player_to_dest(this, user);
 	return(0x00);
 }
 
 trigger callback(0x79) {
-	loc Q4FZ = getLocation(this);
+	loc gate_loc = getLocation(this);
 	int okay = 0x01;
 	if (!hasObjVar(this, "sourceGate")) {
 		deleteObject(this);
 	}
-	if (isAnyMultiAt(Q4FZ) != NULL()) {
+	if (isAnyMultiAt(gate_loc) != NULL()) {
 		okay = 0x00;
 	}
-	if (has_gate_at_loc(Q4FZ, this)) {
+	if (has_gate_at_loc(gate_loc, this)) {
 		okay = 0x00;
 	}
-	list Q5QZ;
-	appendToList(Q5QZ, okay);
-	obj Q5UE = getObjVar(this, "sourceGate");
-	appendToList(Q5QZ, this);
-	multimessage(Q5UE, "gatestatus", Q5QZ);
+	list status_args;
+	appendToList(status_args, okay);
+	obj source_gate = getObjVar(this, "sourceGate");
+	appendToList(status_args, this);
+	multimessage(source_gate, "gatestatus", status_args);
 	is_active = okay;
 	if (!okay) {
 		deleteObject(this);

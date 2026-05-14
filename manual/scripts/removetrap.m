@@ -20,9 +20,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x03) {
+	if (getDistanceInTiles(user_loc, there) > 0x03) {
 		bark(user, "I am too far away to do that.");
 		return(0x00);
 	}
@@ -30,16 +30,16 @@ trigger targetobj {
 		systemMessage(user, "That doesn't appear to be trapped.");
 		return(0x00);
 	}
-	int Q52T = getObjVar(usedon, "trapLevel");
-	list Q63G = user, usedon;
+	int trap_level = getObjVar(usedon, "trapLevel");
+	list args = user, usedon;
 	if (testSkill(user, 0x30)) {
 		systemMessage(user, "You successfully render the trap harmless.");
-		message(usedon, "removeTrap", Q63G);
+		message(usedon, "removeTrap", args);
 	} else {
-		int mod = Q52T * 0x0A;
+		int mod = trap_level * 0x0A;
 		if (random(0x00, 0xFA) < mod) {
 			systemMessage(user, "You set off a trap!");
-			message(usedon, "triggerTrap", Q63G);
+			message(usedon, "triggerTrap", args);
 		} else {
 			systemMessage(user, "You fail to disarm the trap, but you don't set it off.");
 		}

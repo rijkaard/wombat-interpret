@@ -2,16 +2,16 @@ inherits globals;
 
 function void statfix(obj it) {
 	for (int i = 0x00; i < 0x03; i++) {
-		int Q5G7 = getRealStat(it, i);
-		int Q5W9 = Q5G7;
-		if (Q5G7 < 0x00) {
-			Q5W9 = 0x00;
+		int raw_stat = getRealStat(it, i);
+		int fixed_stat = raw_stat;
+		if (raw_stat < 0x00) {
+			fixed_stat = 0x00;
 		}
-		if (Q5G7 >= 0xC8) {
-			Q5W9 = 0x00;
+		if (raw_stat >= 0xC8) {
+			fixed_stat = 0x00;
 		}
-		if (Q5W9 != Q5G7) {
-			int Q527 = setRealStat(it, i, Q5W9);
+		if (fixed_stat != raw_stat) {
+			int result = setRealStat(it, i, fixed_stat);
 		}
 	}
 	return();

@@ -70,14 +70,14 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	int Q62A = getObjType(this);
-	int Q55M;
-	int Q5UA;
-	int Q4Q1;
-	int Q4DN;
-	Q5UA = getHue(this);
-	switch(Q66P) {
+	int wheel_type = getObjType(usedon);
+	int fiber_type = getObjType(this);
+	int unused;
+	int hue;
+	int ok;
+	int cloth_remaining;
+	hue = getHue(this);
+	switch(wheel_type) {
 	case 0x1015
 	case 0x1019
 	case 0x101C
@@ -90,29 +90,29 @@ trigger targetobj {
 		} else {
 			setObjVar(usedon, "inUse", 0x01);
 		}
-		int Q5V6;
-		string Q5V5;
-		switch(Q62A) {
+		int spin_amount;
+		string product;
+		switch(fiber_type) {
 		case 0x0DF8
-			Q5V6 = 0x1E;
-			Q5V5 = "yarn";
+			spin_amount = 0x1E;
+			product = "yarn";
 			break;
 		case 0x101F
-			Q5V6 = 0x0A;
-			Q5V5 = "yarn";
+			spin_amount = 0x0A;
+			product = "yarn";
 			break;
 		case 0x0DF9
 		case 0x1A9C
 		case 0x1A9D
-			Q5V6 = 0x3C;
-			Q5V5 = "thread";
+			spin_amount = 0x3C;
+			product = "thread";
 			break;
 		}
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
 		}
-		transferResources(usedon, this, Q5V6, "cloth");
-		start_spinning(user, usedon, Q5V5, Q5V6, Q5UA);
+		transferResources(usedon, this, spin_amount, "cloth");
+		start_spinning(user, usedon, product, spin_amount, hue);
 		break;
 	case 0x1016
 	case 0x101A
@@ -131,8 +131,8 @@ trigger targetobj {
 		return(0x00);
 		break;
 	}
-	Q4Q1 = getResource(Q4DN, this, "cloth", 0x03, 0x02);
-	if ((Q4DN < 0x01) && (getQuantity(this) == 0x01)) {
+	ok = getResource(cloth_remaining, this, "cloth", 0x03, 0x02);
+	if ((cloth_remaining < 0x01) && (getQuantity(this) == 0x01)) {
 		deleteObject(this);
 	}
 	return(0x00);

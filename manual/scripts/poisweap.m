@@ -2,8 +2,8 @@ trigger ishitting {
 	int x = getObjVar(this, "poison_left");
 	x--;
 	setObjVar(this, "poison_left", x);
-	int Q4AY = (getObjVar(this, "poison_chance"));
-	if (random(0x00, 0x64) < Q4AY) {
+	int chance = (getObjVar(this, "poison_chance"));
+	if (random(0x00, 0x64) < chance) {
 		int strength = (getObjVar(this, "poison_strength"));
 		if ((!hasObjVar(victim, "poison_strength")) && (!hasScript(victim, "poisoned"))) {
 			switch(strength) {

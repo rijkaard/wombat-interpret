@@ -6,9 +6,9 @@ trigger creation {
 }
 
 trigger callback(0x2F) {
-	int Q54U;
-	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
-	int charges = Q54U / 0x03;
+	int amount;
+	int result = getResource(amount, this, "magic", 0x03, 0x02);
+	int charges = amount / 0x03;
 	setObjVar(this, "charges", charges);
 	return(0x01);
 }
@@ -43,15 +43,15 @@ trigger unequip {
 
 trigger time("min:**") {
 	if (isEquipped(this)) {
-		obj Q4E2 = containedBy(this);
-		if (Q4E2 == NULL()) {
+		obj wearer = containedBy(this);
+		if (wearer == NULL()) {
 			return(0x01);
 		}
 		if (!use_charge()) {
-			detachScript(Q4E2, "reflctor");
+			detachScript(wearer, "reflctor");
 			detachScript(this, "wearrflct");
 		} else {
-			attachScript(Q4E2, "reflctor");
+			attachScript(wearer, "reflctor");
 		}
 	}
 	return(0x01);

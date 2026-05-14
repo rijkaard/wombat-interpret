@@ -1,11 +1,11 @@
 inherits globals;
 
 trigger use {
-	list Q5DQ;
+	list args;
 	loc trapLocation = 0x154C, 0xBB, 0x00;
 	if (!hasObjVar(this, "switchWorking")) {
 		setObjVar(this, "switchWorking", 0x01);
-		messageToRange(trapLocation, 0x05, "disarm", Q5DQ);
+		messageToRange(trapLocation, 0x05, "disarm", args);
 		callback(this, 0x1E, 0x26);
 		return(0x01);
 	}
@@ -13,11 +13,11 @@ trigger use {
 }
 
 trigger callback(0x26) {
-	list Q5DQ;
+	list empty_args;
 	loc trapLocation = 0x154C, 0xBB, 0x00;
 	if (hasObjVar(this, "switchWorking")) {
 		removeObjVar(this, "switchWorking");
-		messageToRange(trapLocation, 0x05, "reset", Q5DQ);
+		messageToRange(trapLocation, 0x05, "reset", empty_args);
 	}
 	return(0x00);
 }

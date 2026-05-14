@@ -8,7 +8,7 @@ function int is_equipped(obj user, obj item) {
 	return(hasObjEquipped(user, item));
 }
 
-function int can_use_wand(obj Q68S, obj Q67Y) {
+function int can_use_wand(obj user, obj item) {
 	if (hasObjEquipped(user, item)) {
 		if (can_start_cast(user)) {
 			return(0x01);

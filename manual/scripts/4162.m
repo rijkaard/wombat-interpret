@@ -10,9 +10,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	list Q5KP;
-	if (getResourcesOnObj(usedon, 0x03, Q5KP)) {
-		if (isInList(Q5KP, "fire")) {
+	list resources;
+	if (getResourcesOnObj(usedon, 0x03, resources)) {
+		if (isInList(resources, "fire")) {
 			bark(this, "You cook the pie.");
 			setType(this, 0x1041);
 			attachScript(this, "4161");

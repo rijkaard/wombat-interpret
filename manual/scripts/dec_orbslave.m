@@ -6,19 +6,19 @@ member loc master_loc;
 
 trigger creation {
 	master_loc = 0x144F, 0x0261, 0x03;
-	list Q5GN;
-	getObjectsAt(Q5GN, master_loc);
-	for (int i = 0x00; i < numInList(Q5GN); i++) {
-		if (hasScript(Q5GN[i], "dec_orbmaster")) {
-			master = Q5GN[i];
+	list objs_at;
+	getObjectsAt(objs_at, master_loc);
+	for (int i = 0x00; i < numInList(objs_at); i++) {
+		if (hasScript(objs_at[i], "dec_orbmaster")) {
+			master = objs_at[i];
 		}
 	}
 	return(0x00);
 }
 
 trigger use {
-	list Q5DQ;
-	message(master, "makeMeTalk", Q5DQ);
+	list args;
+	message(master, "makeMeTalk", args);
 	return(0x00);
 }
 

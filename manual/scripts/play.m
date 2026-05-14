@@ -2,13 +2,13 @@ inherits sndfx;
 
 trigger use {
 	setObjVar(user, "lastInstrument", this);
-	int Q5U6;
+	int sound_id;
 	if (!skillTest(user, 0x1D)) {
-		Q5U6 = getObjVar(this, "badSound");
-		sfx(getLocation(user), Q5U6, 0x3C);
+		sound_id = getObjVar(this, "badSound");
+		sfx(getLocation(user), sound_id, 0x3C);
 		return(0x00);
 	}
-	Q5U6 = getObjVar(this, "goodSound");
-	sfx(getLocation(user), Q5U6, 0x3C);
+	sound_id = getObjVar(this, "goodSound");
+	sfx(getLocation(user), sound_id, 0x3C);
 	return(0x01);
 }

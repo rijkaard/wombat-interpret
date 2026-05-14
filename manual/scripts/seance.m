@@ -17,11 +17,11 @@ trigger message("useSkill") {
 	}
 	systemMessage(this, "You establish contact with the netherworld.");
 	sfx(getLocation(this), 0x024A, 0x00);
-	int Q5QK = getSkillLevel(this, 0x20);
-	Q5QK = (0x03 * Q5QK) + getIntelligence(this);
+	int duration = getSkillLevel(this, 0x20);
+	duration = (0x03 * duration) + getIntelligence(this);
 	setObjVar(this, "seance_setting", 0x01);
 	seance(this, 0x01);
 	attachScript(this, "seance_user");
-	callback(this, Q5QK, 0x47);
+	callback(this, duration, 0x47);
 	return(0x00);
 }

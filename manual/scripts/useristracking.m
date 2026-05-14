@@ -11,19 +11,19 @@ trigger callback(0x50) {
 		callback(this, 0x01, 0x51);
 		return(0x00);
 	}
-	loc Q61U = getLocation(this);
-	loc Q644 = getLocation(trackee);
-	int Q4G4 = getDirectionInternal(Q61U, Q644);
+	loc my_loc = getLocation(this);
+	loc trackee_loc = getLocation(trackee);
+	int direction = getDirectionInternal(my_loc, trackee_loc);
 	int lastDirection;
 	if (hasObjVar(this, "lastDirection")) {
 		lastDirection = getObjVar(this, "lastDirection");
-		if (lastDirection != Q4G4) {
-			setObjVar(this, "lastDirection", Q4G4);
-			bark_trackee_direction(trackee, Q4G4);
+		if (lastDirection != direction) {
+			setObjVar(this, "lastDirection", direction);
+			bark_trackee_direction(trackee, direction);
 		}
 	} else {
-		setObjVar(this, "lastDirection", Q4G4);
-		bark_trackee_direction(trackee, Q4G4);
+		setObjVar(this, "lastDirection", direction);
+		bark_trackee_direction(trackee, direction);
 	}
 	callback(this, 0x01, 0x50);
 	return(0x00);
@@ -43,7 +43,7 @@ trigger speech("stop") {
 	return(0x00);
 }
 
-function void bark_trackee_direction(obj trackee, int Q4IE) {
+function void bark_trackee_direction(obj trackee, int direction) {
 	string description = getName(trackee) + " is ";
 	append_direction(description, direction);
 	ebarkTo(this, this, description);

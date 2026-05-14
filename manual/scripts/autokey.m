@@ -1,9 +1,9 @@
 inherits add_door_to_key;
 
 trigger creation {
-	list Q5DQ;
+	list unlock_list;
 	if (!hasObjVar(this, "whatIUnlock")) {
-		setObjVar(this, "whatIUnlock", Q5DQ);
+		setObjVar(this, "whatIUnlock", unlock_list);
 	}
 	return(0x01);
 }

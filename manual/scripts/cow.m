@@ -7,14 +7,14 @@ function void do_attack_anim(obj cow) {
 }
 
 trigger use {
-	int Q68D = random(0x00, 0x63);
-	if (Q68D < 0x05) {
+	int roll = random(0x00, 0x63);
+	if (roll < 0x05) {
 		do_attack_anim(this);
 	} else {
-		if (Q68D < 0x14) {
+		if (roll < 0x14) {
 			sfx(getLocation(this), 0x78, 0x00);
 		} else {
-			if (Q68D < 0x28) {
+			if (roll < 0x28) {
 				sfx(getLocation(this), 0x79, 0x00);
 			}
 		}

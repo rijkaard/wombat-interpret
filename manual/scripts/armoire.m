@@ -1,16 +1,16 @@
 inherits furniture;
 
 trigger use {
-	int Q5A2 = getObjType(this);
-	loc Q4VS = getLocation(user);
+	int obj_type = getObjType(this);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(this);
-	int Q4IL = getDistanceInTiles(Q4VS, there);
-	if (Q4IL > 0x02) {
+	int dist = getDistanceInTiles(user_loc, there);
+	if (dist > 0x02) {
 		bark(user, "I am too far away to do that.");
 		return(0x00);
 	}
-	int Q4Q1;
-	switch(Q5A2) {
+	int ok;
+	switch(obj_type) {
 	case 0x0A53
 		setType(this, 0x0A52);
 		callback(this, 0x0A, 0x26);
@@ -29,19 +29,19 @@ trigger use {
 		break;
 	case 0x0A52
 		setType(this, 0x0A53);
-		Q4Q1 = teleport(this, getLocation(this));
+		ok = teleport(this, getLocation(this));
 		break;
 	case 0x0A4E
 		setType(this, 0x0A4F);
-		Q4Q1 = teleport(this, getLocation(this));
+		ok = teleport(this, getLocation(this));
 		break;
 	case 0x0A50
 		setType(this, 0x0A51);
-		Q4Q1 = teleport(this, getLocation(this));
+		ok = teleport(this, getLocation(this));
 		break;
 	case 0x0A4C
 		setType(this, 0x0A4D);
-		Q4Q1 = teleport(this, getLocation(this));
+		ok = teleport(this, getLocation(this));
 		break;
 	default
 		break;
@@ -50,8 +50,8 @@ trigger use {
 }
 
 trigger callback(0x26) {
-	int Q5A2 = getObjType(this);
-	switch(Q5A2) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x0A52
 		setType(this, 0x0A53);
 		break;
@@ -71,8 +71,8 @@ trigger callback(0x26) {
 }
 
 trigger wasdropped {
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x0A4C
 		update_facing_type(0x0A4C, 0x0A50, 0x0A4C, 0x0A50);
 		break;

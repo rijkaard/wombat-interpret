@@ -6,7 +6,7 @@ member obj caster;
 
 member obj target;
 
-function int cast_lightning(obj user, obj usedon, int Q5NM) {
+function int cast_lightning(obj user, obj usedon, int reverse) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		int damage;
@@ -30,7 +30,7 @@ trigger callback(0x19) {
 	if (!isValid(target)) {
 		return(0x00);
 	}
-	int Q527 = apply_spell_damage(this, caster, target, 0x02, reflected);
+	int dmg = apply_spell_damage(this, caster, target, 0x02, reflected);
 	schedule_cleanup(this);
 	return(0x00);
 }

@@ -113,7 +113,7 @@ function void save_ship_command(obj tillerman) {
 	return;
 }
 
-function void set_ship_command(obj Q62O, int Q4DW) {
+function void set_ship_command(obj tillerman, int command) {
 	if ((command >= 0x08) && (command <= 0x0A)) {
 		if (hasObjVar(tillerman, "shipcommand")) {
 			int prev_command = getObjVar(tillerman, "shipcommand");
@@ -136,14 +136,14 @@ trigger serverswitch {
 		return(0x01);
 	}
 	if (hasObjVar(this, "oldshipcommand")) {
-		int Q4DW = getobjvar_int(this, "oldshipcommand");
+		int cmd = getobjvar_int(this, "oldshipcommand");
 		removeObjVar(this, "oldshipcommand");
-		set_ship_command(this, Q4DW);
+		set_ship_command(this, cmd);
 	}
 	return(0x01);
 }
 
-function int rotate_ship(obj ship, int Q4ID) {
+function int rotate_ship(obj ship, int rotation_type) {
 	int new_dir = getObjVar(ship, "myshipdir");
 	int rotation_angle = 0x00;
 	new_dir = new_dir + 0x04;
@@ -170,89 +170,89 @@ function int rotate_ship(obj ship, int Q4ID) {
 	return(result);
 }
 
-function int Q62R(obj Q62O, int Q5WD) {
-	string Q5N7;
-	string Q63B;
-	obj ship = getMultiSlaveId(Q62O);
+function int Q62R(obj tillerman, int single_step) {
+	string msg;
+	string num_str;
+	obj ship = getMultiSlaveId(tillerman);
 	if (ship == NULL()) {
-		bark(Q62O, "Blimey, I have no ship!");
+		bark(tillerman, "Blimey, I have no ship!");
 		return(0x00);
 	}
 	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
-		bark(Q62O, "I have seen no map, sir.");
+		bark(tillerman, "I have seen no map, sir.");
 		nav_map = NULL();
 		return(0x00);
 	}
-	if (getDistanceInTiles(getLocation(nav_map), getLocation(Q62O)) > 0x0F) {
-		bark(Q62O, "The map is too far away from me, sir.");
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(tillerman)) > 0x0F) {
+		bark(tillerman, "The map is too far away from me, sir.");
 		nav_map = NULL();
 		return(0x00);
 	}
-	loc Q5B8;
-	if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
-		Q5N7 = "Nav point ";
-		Q63B = nav_point_index + 0x01;
-		concat(Q5N7, Q63B);
-		concat(Q5N7, " is invalid, sir.");
-		bark(Q62O, Q5N7);
+	loc nav_loc;
+	if (!getMapPoint(nav_loc, nav_map, nav_point_index)) {
+		msg = "Nav point ";
+		num_str = nav_point_index + 0x01;
+		concat(msg, num_str);
+		concat(msg, " is invalid, sir.");
+		bark(tillerman, msg);
 		nav_point_index = (0x00 - 0x01);
 		return(0x00);
 	}
-	loc Q5SL = getLocation(ship);
-	if (getDistanceInTiles(Q5SL, Q5B8) <= ship_max_dimension) {
-		if (Q5WD) {
-			Q5N7 = "We have arrived at nav ";
-			Q63B = nav_point_index + 0x01;
-			concat(Q5N7, Q63B);
-			concat(Q5N7, ", sir.");
-			bark(Q62O, Q5N7);
+	loc ship_loc = getLocation(ship);
+	if (getDistanceInTiles(ship_loc, nav_loc) <= ship_max_dimension) {
+		if (single_step) {
+			msg = "We have arrived at nav ";
+			num_str = nav_point_index + 0x01;
+			concat(msg, num_str);
+			concat(msg, ", sir.");
+			bark(tillerman, msg);
 			nav_point_index++;
-			int Q5FV = pop_ship_command(Q62O);
+			int cleared_cmd = pop_ship_command(tillerman);
 			return(0x00);
 		}
 		nav_point_index++;
-		if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+		if (!getMapPoint(nav_loc, nav_map, nav_point_index)) {
 			nav_point_index = (0x00 - 0x01);
-			bark(Q62O, "The course is completed, sir.");
-			Q5FV = pop_ship_command(Q62O);
+			bark(tillerman, "The course is completed, sir.");
+			cleared_cmd = pop_ship_command(tillerman);
 			return(0x00);
 		}
-		Q5N7 = "Heading to nav point ";
-		Q63B = nav_point_index + 0x01;
-		concat(Q5N7, Q63B);
-		concat(Q5N7, ", sir.");
-		bark(Q62O, Q5N7);
+		msg = "Heading to nav point ";
+		num_str = nav_point_index + 0x01;
+		concat(msg, num_str);
+		concat(msg, ", sir.");
+		bark(tillerman, msg);
 	}
-	int Q5B7 = getDirectionInternal(Q5SL, Q5B8);
-	int Q5SG = getObjVar(ship, "myshipdir");
-	Q5SG = Q5SG * 0x02;
-	int Q4IA = get_direction_delta(Q5B7, Q5SG);
-	int Q4DW = 0x00;
-	if ((Q4IA > 0x01) || (Q4IA < (0x00 - 0x01))) {
-		if (Q4IA < 0x00) {
-			Q4DW = 0x09;
+	int target_dir = getDirectionInternal(ship_loc, nav_loc);
+	int ship_dir = getObjVar(ship, "myshipdir");
+	ship_dir = ship_dir * 0x02;
+	int dir_diff = get_direction_delta(target_dir, ship_dir);
+	int command = 0x00;
+	if ((dir_diff > 0x01) || (dir_diff < (0x00 - 0x01))) {
+		if (dir_diff < 0x00) {
+			command = 0x09;
 		} else {
-			Q4DW = 0x08;
+			command = 0x08;
 		}
 	} else {
-		if (Q4IA == 0x01) {
-			Q4DW = 0x01;
+		if (dir_diff == 0x01) {
+			command = 0x01;
 		} else {
-			if (Q4IA == (0x00 - 0x01)) {
-				Q4DW = 0x07;
+			if (dir_diff == (0x00 - 0x01)) {
+				command = 0x07;
 			} else {
-				Q4DW = 0x00;
+				command = 0x00;
 			}
 		}
 	}
-	return(Q62Q(Q62O, Q4DW, 0x01));
+	return(Q62Q(tillerman, command, 0x01));
 }
 
-function int Q62Q(obj Q62O, int Q4DW, int Q478) {
-	int Q5NC;
+function int Q62Q(obj tillerman, int cmd, int continuous) {
+	int result;
 	obj ship = getMultiSlaveId(this);
 	if (ship == NULL()) {
-		int Q5FV = pop_ship_command(Q62O);
+		int cleared_cmd = pop_ship_command(tillerman);
 		bark(this, "Ar, I have no ship!");
 		return(0x00);
 	}
@@ -260,85 +260,85 @@ function int Q62Q(obj Q62O, int Q4DW, int Q478) {
 		bark(this, "Ar, the anchor is down sir!");
 		return(0x00);
 	}
-	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
-		int Q4ID = Q4DW - 0x07;
-		Q5NC = rotate_ship(ship, Q4ID);
-		if (Q5NC > 0x00) {
-			if (!Q478) {
-				bark(Q62O, "Yes, sir.");
+	if ((cmd >= 0x08) && (cmd <= 0x0A)) {
+		int rotation_type = cmd - 0x07;
+		result = rotate_ship(ship, rotation_type);
+		if (result > 0x00) {
+			if (!continuous) {
+				bark(tillerman, "Yes, sir.");
 			}
 		} else {
-			if (Q5NC < 0x00) {
-				bark(Q62O, "Arr, the water is too turbulent to turn sir!");
+			if (result < 0x00) {
+				bark(tillerman, "Arr, the water is too turbulent to turn sir!");
 			} else {
-				bark(Q62O, "Ar, can't turn sir.");
+				bark(tillerman, "Ar, can't turn sir.");
 			}
-			Q5FV = pop_ship_command(Q62O);
+			cleared_cmd = pop_ship_command(tillerman);
 			return(0x00);
 		}
-		if (!Q478) {
-			Q5FV = pop_ship_command(Q62O);
+		if (!continuous) {
+			cleared_cmd = pop_ship_command(tillerman);
 			return(0x00);
 		}
 		return(0x01);
 	}
-	if (((Q4DW >= 0x00) && (Q4DW <= 0x07)) || ((Q4DW >= 0x0B) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
-		int Q58B = 0x01;
-		int Q5CK = 0x00;
-		if ((Q4DW >= 0x00) && (Q4DW <= 0x07)) {
-			Q5CK = Q4DW;
-			if ((Q4DW == 0x00) || (Q4DW == 0x01) || (Q4DW == 0x07)) {
-				Q58B = 0x03;
+	if (((cmd >= 0x00) && (cmd <= 0x07)) || ((cmd >= 0x0B) && (cmd <= 0x1A)) || ((cmd >= 0x1D) && (cmd <= 0x24))) {
+		int speed = 0x01;
+		int dir = 0x00;
+		if ((cmd >= 0x00) && (cmd <= 0x07)) {
+			dir = cmd;
+			if ((cmd == 0x00) || (cmd == 0x01) || (cmd == 0x07)) {
+				speed = 0x03;
 			}
 		}
-		if ((Q4DW >= 0x0B) && (Q4DW <= 0x12)) {
-			Q5CK = Q4DW - 0x0B;
+		if ((cmd >= 0x0B) && (cmd <= 0x12)) {
+			dir = cmd - 0x0B;
 		}
-		if ((Q4DW >= 0x13) && (Q4DW <= 0x1A)) {
-			Q5CK = Q4DW - 0x13;
-			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
-				Q58B = 0x03;
+		if ((cmd >= 0x13) && (cmd <= 0x1A)) {
+			dir = cmd - 0x13;
+			if ((dir == 0x00) || (dir == 0x01) || (dir == 0x07)) {
+				speed = 0x03;
 			}
 		}
-		if ((Q4DW >= 0x1D) && (Q4DW <= 0x24)) {
-			Q5CK = Q4DW - 0x1D;
+		if ((cmd >= 0x1D) && (cmd <= 0x24)) {
+			dir = cmd - 0x1D;
 		}
-		Q5NC = move_ship_relative(ship, Q5CK, Q58B);
-		if (Q5NC == 0x00) {
-			bark(Q62O, "Ar, we've stopped sir.")Q5FV = pop_ship_command(Q62O);
-			clear_queued_command(Q62O);
+		result = move_ship_relative(ship, dir, speed);
+		if (result == 0x00) {
+			bark(tillerman, "Ar, we've stopped sir.")cleared_cmd = pop_ship_command(tillerman);
+			clear_queued_command(tillerman);
 			return(0x00);
 		} else {
-			if (Q5NC < 0x00) {
-				bark(Q62O, "Ar, turbulent water!")save_ship_command(Q62O);
-				Q5NC = move_ship_or_map_switch(ship, Q5CK, Q62O);
-				if (!Q478) {
+			if (result < 0x00) {
+				bark(tillerman, "Ar, turbulent water!")save_ship_command(tillerman);
+				result = move_ship_or_map_switch(ship, dir, tillerman);
+				if (!continuous) {
 					if (!did_normal_move) {
-						Q5FV = pop_ship_command(Q62O);
+						cleared_cmd = pop_ship_command(tillerman);
 					} else {
 						did_normal_move = 0x00;
 					}
 				}
 				return(0x00);
 			} else {
-				if (((Q4DW >= 0x13) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
-					if (!Q478) {
-						Q5FV = pop_ship_command(Q62O);
+				if (((cmd >= 0x13) && (cmd <= 0x1A)) || ((cmd >= 0x1D) && (cmd <= 0x24))) {
+					if (!continuous) {
+						cleared_cmd = pop_ship_command(tillerman);
 					}
 				}
 			}
 		}
 		return(0x01);
 	}
-	if (Q4DW == 0x1B) {
-		return(Q62R(Q62O, 0x00));
+	if (cmd == 0x1B) {
+		return(Q62R(tillerman, 0x00));
 	}
-	if (Q4DW == 0x1C) {
-		return(Q62R(Q62O, 0x01));
+	if (cmd == 0x1C) {
+		return(Q62R(tillerman, 0x01));
 	}
-	if (Q4DW >= 0x25) {
+	if (cmd >= 0x25) {
 		bark(this, "Ar, I don't know how to do that, sir.");
-		Q5FV = pop_ship_command(Q62O);
+		cleared_cmd = pop_ship_command(tillerman);
 		return(0x00);
 	}
 	return(0x00);
@@ -350,16 +350,16 @@ trigger callback(0x31) {
 		return(0x01);
 	}
 	if (hasObjVar(this, "shipcommand")) {
-		int Q4DW = getObjVar(this, "shipcommand");
-		if (Q62Q(this, Q4DW, 0x00)) {
+		int cmd = getObjVar(this, "shipcommand");
+		if (Q62Q(this, cmd, 0x00)) {
 			shortCallback(this, 0x02, 0x31);
 			callback_active = 0x01;
 			return(0x01);
 		}
 		if (hasObjVar(this, "shipqueuedcommand")) {
-			int Q5CK = getObjVar(this, "shipqueuedcommand");
+			int queued_cmd = getObjVar(this, "shipqueuedcommand");
 			removeObjVar(this, "shipqueuedcommand");
-			set_ship_command(this, Q5CK);
+			set_ship_command(this, queued_cmd);
 		}
 	}
 	return(0x01);
@@ -369,123 +369,123 @@ trigger speech("*") {
 	if (containedBy(this) != NULL()) {
 		return(0x01);
 	}
-	obj Q5AK = getMultiSlaveId(this);
+	obj ship = getMultiSlaveId(this);
 	if (isDead(speaker) && (!isManifesting(speaker))) {
 		return(0x01);
 	}
-	if (!isOnMulti(speaker, Q5AK)) {
+	if (!isOnMulti(speaker, ship)) {
 		return(0x01);
 	}
-	if ((!has_ship_key(Q5AK, speaker)) && (!isEditing(speaker))) {
-		obj Q4DK = getClosestVisibleOnlinePlayer(getLocation(this), 0x0F);
-		if ((Q4DK == NULL()) || ((Q4DK != speaker))) {
+	if ((!has_ship_key(ship, speaker)) && (!isEditing(speaker))) {
+		obj closest_player = getClosestVisibleOnlinePlayer(getLocation(this), 0x0F);
+		if ((closest_player == NULL()) || ((closest_player != speaker))) {
 			return(0x01);
 		}
-		list Q5J1;
-		getPlayersOnMulti(Q5J1, Q5AK);
-		int Q5EW = numInList(Q5J1);
-		int Q5J3;
-		for (Q5J3 = 0x00; Q5J3 < Q5EW; Q5J3++) {
-			obj Q5J2 = Q5J1[Q5J3];
-			if (has_ship_key(Q5AK, Q5J2)) {
+		list players;
+		getPlayersOnMulti(players, ship);
+		int count = numInList(players);
+		int i;
+		for (i = 0x00; i < count; i++) {
+			obj player = players[i];
+			if (has_ship_key(ship, player)) {
 				return(0x01);
 			}
 		}
 	}
 	list args;
 	split(args, arg);
-	string Q5N7;
-	string Q44J;
-	string Q44K;
-	string Q44L;
+	string msg;
+	string word1;
+	string word2;
+	string word3;
 	int num = numInList(args);
 	if (num > 0x02) {
-		Q44J = args[0x00];
-		Q44K = args[0x01];
-		if ((Q44J == "set") && (Q44K == "name")) {
-			string Q5B6;
-			string Q4G2;
-			for (int Q4EJ = 0x02; Q4EJ < num; Q4EJ++) {
-				if (Q4EJ != 0x02) {
-					concat(Q5B6, " ");
+		word1 = args[0x00];
+		word2 = args[0x01];
+		if ((word1 == "set") && (word2 == "name")) {
+			string ship_name;
+			string word;
+			for (int i = 0x02; i < num; i++) {
+				if (i != 0x02) {
+					concat(ship_name, " ");
 				}
-				Q4G2 = args[Q4EJ];
-				concat(Q5B6, Q4G2);
+				word = args[i];
+				concat(ship_name, word);
 			}
-			Q5N7 = "This ship is now called the ";
-			concat(Q5N7, Q5B6);
-			concat(Q5N7, ".");
-			set_name(Q5AK, Q5B6);
-			barkTo(this, speaker, Q5N7);
+			msg = "This ship is now called the ";
+			concat(msg, ship_name);
+			concat(msg, ".");
+			set_name(ship, ship_name);
+			barkTo(this, speaker, msg);
 			return(0x01);
 		}
 	}
 	if (num == 0x01) {
-		Q44J = args[0x00];
-		if (Q44J == "name") {
-			if (has_name(Q5AK)) {
-				Q5N7 = "This is the ";
-				concat(Q5N7, get_custom_multi_name(Q5AK));
-				concat(Q5N7, ".");
-				bark(this, Q5N7);
+		word1 = args[0x00];
+		if (word1 == "name") {
+			if (has_name(ship)) {
+				msg = "This is the ";
+				concat(msg, get_custom_multi_name(ship));
+				concat(msg, ".");
+				bark(this, msg);
 			} else {
 				bark(this, "Ar, this ship has no name.");
 			}
 			return(0x01);
 		}
-		if (Q44J == "forward") {
+		if (word1 == "forward") {
 			set_ship_command(this, 0x00);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if ((Q44J == "backwards") || (Q44J == "backward") || (Q44J == "back")) {
+		if ((word1 == "backwards") || (word1 == "backward") || (word1 == "back")) {
 			set_ship_command(this, 0x04);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "left") {
+		if (word1 == "left") {
 			set_ship_command(this, 0x06);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "right") {
+		if (word1 == "right") {
 			set_ship_command(this, 0x02);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "stop") {
-			int Q5FV = pop_ship_command(this);
+		if (word1 == "stop") {
+			int prev_cmd = pop_ship_command(this);
 			bark(this, "Yes, sir.");
 			return(0x01);
 		}
-		if (Q44J == "starboard") {
+		if (word1 == "starboard") {
 			set_ship_command(this, 0x08);
 			return(0x01);
 		}
-		if (Q44J == "port") {
+		if (word1 == "port") {
 			set_ship_command(this, 0x09);
 			return(0x01);
 		}
-		if (Q44J == "nav") {
-			int Q5B9 = get_nav_point();
-			string Q5AI;
-			if (Q5B9 < 0x00) {
-				concat(Q5AI, "I have no current nav point.");
+		if (word1 == "nav") {
+			int nav_idx = get_nav_point();
+			string nav_msg;
+			if (nav_idx < 0x00) {
+				concat(nav_msg, "I have no current nav point.");
 			} else {
-				concat(Q5AI, "My current destination navpoint is nav ");
-				Q5AI = Q5AI + (Q5B9 + 0x01);
-				concat(Q5AI, ".");
+				concat(nav_msg, "My current destination navpoint is nav ");
+				nav_msg = nav_msg + (nav_idx + 0x01);
+				concat(nav_msg, ".");
 			}
-			bark(this, Q5AI);
+			bark(this, nav_msg);
 			return(0x01);
 		}
-		if (Q44J == "start") {
+		if (word1 == "start") {
 			set_nav_point(0x00);
 			set_ship_command(this, 0x1B);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "continue") {
+		if (word1 == "continue") {
 			set_ship_command(this, 0x1B);
 			bark(this, "Aye aye sir.");
 			return(0x01);
@@ -493,42 +493,42 @@ trigger speech("*") {
 		return(0x01);
 	}
 	if (num == 0x02) {
-		Q44J = args[0x00];
-		Q44K = args[0x01];
-		if ((Q44J == "remove") && (Q44K == "name")) {
-			if (has_name(Q5AK)) {
-				clear_name(Q5AK);
+		word1 = args[0x00];
+		word2 = args[0x01];
+		if ((word1 == "remove") && (word2 == "name")) {
+			if (has_name(ship)) {
+				clear_name(ship);
 				bark(this, "This ship now has no name.");
 			} else {
 				bark(this, "This ship has no name.");
 			}
 			return(0x01);
 		}
-		if ((Q44J == "unfurl") && (Q44K == "sail")) {
+		if ((word1 == "unfurl") && (word2 == "sail")) {
 			set_ship_command(this, 0x00);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if ((Q44J == "furl") && (Q44K == "sail")) {
-			Q5FV = pop_ship_command(this);
-			if (Q5FV >= 0x00) {
+		if ((word1 == "furl") && (word2 == "sail")) {
+			prev_cmd = pop_ship_command(this);
+			if (prev_cmd >= 0x00) {
 				bark(this, "Yes sir.");
 			} else {
 				bark(this, "Er, the ship is not moving sir.");
 			}
 			return(0x01);
 		}
-		if (((Q44J == "drop") && (Q44K == "anchor")) || ((Q44J == "lower") && (Q44K == "anchor"))) {
+		if (((word1 == "drop") && (word2 == "anchor")) || ((word1 == "lower") && (word2 == "anchor"))) {
 			if (anchor_down != 0x01) {
 				anchor_down = 0x01;
 				bark(this, "Ar, anchor dropped sir.");
-				Q5FV = pop_ship_command(this);
+				prev_cmd = pop_ship_command(this);
 			} else {
 				bark(this, "Ar, the anchor was already dropped sir.");
 			}
 			return(0x01);
 		}
-		if (((Q44J == "raise") && (Q44K == "anchor")) || ((Q44J == "lift") && (Q44K == "anchor")) || ((Q44J == "hoist") && (Q44K == "anchor"))) {
+		if (((word1 == "raise") && (word2 == "anchor")) || ((word1 == "lift") && (word2 == "anchor")) || ((word1 == "hoist") && (word2 == "anchor"))) {
 			if (anchor_down != 0x00) {
 				anchor_down = 0x00;
 				bark(this, "Ar, anchor raised sir.");
@@ -537,126 +537,126 @@ trigger speech("*") {
 			}
 			return(0x01);
 		}
-		if ((Q44J == "forward") && (Q44K == "left")) {
+		if ((word1 == "forward") && (word2 == "left")) {
 			set_ship_command(this, 0x07);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if ((Q44J == "forward") && (Q44K == "right")) {
+		if ((word1 == "forward") && (word2 == "right")) {
 			set_ship_command(this, 0x01);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (((Q44J == "backward") && (Q44K == "left")) || ((Q44J == "backwards") && (Q44K == "left")) || ((Q44J == "back") && (Q44K == "left"))) {
+		if (((word1 == "backward") && (word2 == "left")) || ((word1 == "backwards") && (word2 == "left")) || ((word1 == "back") && (word2 == "left"))) {
 			set_ship_command(this, 0x05);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (((Q44J == "backward") && (Q44K == "right")) || ((Q44J == "backwards") && (Q44K == "right")) || ((Q44J == "back") && (Q44K == "right"))) {
+		if (((word1 == "backward") && (word2 == "right")) || ((word1 == "backwards") && (word2 == "right")) || ((word1 == "back") && (word2 == "right"))) {
 			set_ship_command(this, 0x03);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if ((Q44J == "turn") && (Q44K == "right")) {
+		if ((word1 == "turn") && (word2 == "right")) {
 			set_ship_command(this, 0x08);
 			return(0x01);
 		}
-		if ((Q44J == "turn") && (Q44K == "left")) {
+		if ((word1 == "turn") && (word2 == "left")) {
 			set_ship_command(this, 0x09);
 			return(0x01);
 		}
-		if ((Q44J == "turn") && (Q44K == "around")) {
+		if ((word1 == "turn") && (word2 == "around")) {
 			set_ship_command(this, 0x0A);
 			return(0x01);
 		}
-		if ((Q44J == "come") && (Q44K == "about")) {
+		if ((word1 == "come") && (word2 == "about")) {
 			set_ship_command(this, 0x0A);
 			return(0x01);
 		}
-		if ((Q44J == "drift") && (Q44K == "left")) {
+		if ((word1 == "drift") && (word2 == "left")) {
 			set_ship_command(this, 0x06);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if ((Q44J == "drift") && (Q44K == "right")) {
+		if ((word1 == "drift") && (word2 == "right")) {
 			set_ship_command(this, 0x02);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "slow") {
-			if (Q44K == "left") {
+		if (word1 == "slow") {
+			if (word2 == "left") {
 				set_ship_command(this, 0x11);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44K == "right") {
+			if (word2 == "right") {
 				set_ship_command(this, 0x0D);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44K == "forward") {
+			if (word2 == "forward") {
 				set_ship_command(this, 0x0B);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+			if ((word2 == "back") || (word2 == "backward") || (word2 == "backwards")) {
 				set_ship_command(this, 0x0F);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
 		}
-		if (Q44J == "one") {
-			if (Q44K == "left") {
+		if (word1 == "one") {
+			if (word2 == "left") {
 				set_ship_command(this, 0x23);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44K == "right") {
+			if (word2 == "right") {
 				set_ship_command(this, 0x1F);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44K == "forward") {
+			if (word2 == "forward") {
 				set_ship_command(this, 0x1D);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
+			if ((word2 == "back") || (word2 == "backward") || (word2 == "backwards")) {
 				set_ship_command(this, 0x21);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
 		}
-		if (Q44K == "one") {
-			if (Q44J == "left") {
+		if (word2 == "one") {
+			if (word1 == "left") {
 				set_ship_command(this, 0x23);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44J == "right") {
+			if (word1 == "right") {
 				set_ship_command(this, 0x1F);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if (Q44J == "forward") {
+			if (word1 == "forward") {
 				set_ship_command(this, 0x1D);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
-			if ((Q44J == "back") || (Q44J == "backward") || (Q44J == "backwards")) {
+			if ((word1 == "back") || (word1 == "backward") || (word1 == "backwards")) {
 				set_ship_command(this, 0x21);
 				bark(this, "Aye aye sir.");
 				return(0x01);
 			}
 		}
-		if (Q44J == "goto") {
-			set_nav_point(strtoi(Q44K) - 0x01);
+		if (word1 == "goto") {
+			set_nav_point(strtoi(word2) - 0x01);
 			set_ship_command(this, 0x1B);
 			bark(this, "Aye aye sir.");
 			return(0x01);
 		}
-		if (Q44J == "single") {
-			set_nav_point(strtoi(Q44K) - 0x01);
+		if (word1 == "single") {
+			set_nav_point(strtoi(word2) - 0x01);
 			set_ship_command(this, 0x1C);
 			bark(this, "Aye aye sir.");
 			return(0x01);
@@ -664,81 +664,81 @@ trigger speech("*") {
 		return(0x01);
 	}
 	if (num == 0x03) {
-		Q44J = args[0x00];
-		Q44K = args[0x01];
-		Q44L = args[0x02];
-		if (Q44J == "slow") {
-			if (Q44K == "forward") {
-				if (Q44L == "left") {
+		word1 = args[0x00];
+		word2 = args[0x01];
+		word3 = args[0x02];
+		if (word1 == "slow") {
+			if (word2 == "forward") {
+				if (word3 == "left") {
 					set_ship_command(this, 0x12);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44L == "right") {
+				if (word3 == "right") {
 					set_ship_command(this, 0x0C);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
 			}
-			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
-				if (Q44L == "left") {
+			if ((word2 == "back") || (word2 == "backward") || (word2 == "backwards")) {
+				if (word3 == "left") {
 					set_ship_command(this, 0x10);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44L == "right") {
+				if (word3 == "right") {
 					set_ship_command(this, 0x0E);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
 			}
 		}
-		if (Q44J == "one") {
-			if (Q44K == "forward") {
-				if (Q44L == "left") {
+		if (word1 == "one") {
+			if (word2 == "forward") {
+				if (word3 == "left") {
 					set_ship_command(this, 0x24);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44L == "right") {
+				if (word3 == "right") {
 					set_ship_command(this, 0x1E);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
 			}
-			if ((Q44K == "back") || (Q44K == "backward") || (Q44K == "backwards")) {
-				if (Q44L == "left") {
+			if ((word2 == "back") || (word2 == "backward") || (word2 == "backwards")) {
+				if (word3 == "left") {
 					set_ship_command(this, 0x22);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44L == "right") {
+				if (word3 == "right") {
 					set_ship_command(this, 0x20);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
 			}
 		}
-		if (Q44L == "one") {
-			if (Q44J == "forward") {
-				if (Q44K == "left") {
+		if (word3 == "one") {
+			if (word1 == "forward") {
+				if (word2 == "left") {
 					set_ship_command(this, 0x24);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44K == "right") {
+				if (word2 == "right") {
 					set_ship_command(this, 0x1E);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
 			}
-			if ((Q44J == "back") || (Q44J == "backward") || (Q44J == "backwards")) {
-				if (Q44K == "left") {
+			if ((word1 == "back") || (word1 == "backward") || (word1 == "backwards")) {
+				if (word2 == "left") {
 					set_ship_command(this, 0x22);
 					bark(this, "Aye aye sir.");
 					return(0x01);
 				}
-				if (Q44K == "right") {
+				if (word2 == "right") {
 					set_ship_command(this, 0x20);
 					bark(this, "Aye aye sir.");
 					return(0x01);
@@ -750,13 +750,13 @@ trigger speech("*") {
 }
 
 trigger give {
-	int Q5NC;
+	int result;
 	if (isMap(givenobj)) {
 		if (!isValidMap(givenobj)) {
 			bark(this, "Ar, that is not a map, tis but a blank piece of paper!");
 		} else {
-			loc Q5AH;
-			if (!getMapPoint(Q5AH, givenobj, 0x00)) {
+			loc map_point;
+			if (!getMapPoint(map_point, givenobj, 0x00)) {
 				bark(this, "Arrrr, this map has no course on it!");
 			} else {
 				bark(this, "A map!");
@@ -780,17 +780,17 @@ function int get_nav_point() {
 
 trigger objectloaded {
 	if (containedBy(this) == NULL()) {
-		int Q5FV = pop_ship_command(this);
+		int cmd = pop_ship_command(this);
 	}
 	return(0x01);
 }
 
 trigger lookedat {
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_name(Q5AK)) {
-		string Q5CQ = "the tillerman of the ";
-		concat(Q5CQ, get_custom_multi_name(Q5AK));
-		barkTo(this, looker, Q5CQ);
+	obj ship = getMultiSlaveId(this);
+	if (has_name(ship)) {
+		string msg = "the tillerman of the ";
+		concat(msg, get_custom_multi_name(ship));
+		barkTo(this, looker, msg);
 		bark_decay_status(this, looker, "ship");
 		return(0x00);
 	}
@@ -799,32 +799,32 @@ trigger lookedat {
 }
 
 trigger use {
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_house_key(Q5AK, user)) {
+	obj ship = getMultiSlaveId(this);
+	if (has_house_key(ship, user)) {
 		systemMessage(user, "What dost thou wish to name thy ship?");
 		textEntry(this, user, 0x18, 0x00, "");
 	} else {
-		string Q4R5;
+		string reply;
 		int num = random(0x00, 0x0F);
 		switch(num) {
 		case 0x00
 		case 0x01
 		case 0x02
-			Q4R5 = "Arr, don't do that!";
+			reply = "Arr, don't do that!";
 			break;
 		case 0x03
 		case 0x04
 		case 0x05
-			Q4R5 = "Arr, leave me alone!";
+			reply = "Arr, leave me alone!";
 			break;
 		case 0x06
 		case 0x07
 		case 0x08
-			Q4R5 = "Arr, watch what thou'rt doing, matey!";
+			reply = "Arr, watch what thou'rt doing, matey!";
 			break;
 		case 0x09
 		case 0x0A
-			Q4R5 = "Arr!  Do that again and I'll throw ye overboard!";
+			reply = "Arr!  Do that again and I'll throw ye overboard!";
 			break;
 		case 0x0B
 		case 0x0C
@@ -832,10 +832,10 @@ trigger use {
 		case 0x0E
 		case 0x0F
 			default
-			Q4R5 = "Arr!  Only the owner of the ship may change its name!";
+			reply = "Arr!  Only the owner of the ship may change its name!";
 			break;
 		}
-		bark(this, Q4R5);
+		bark(this, reply);
 	}
 	return(0x00);
 }
@@ -844,19 +844,19 @@ trigger textentry(0x18) {
 	if (button == 0x00) {
 		return(0x00);
 	}
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_house_key(Q5AK, sender)) {
+	obj ship = getMultiSlaveId(this);
+	if (has_house_key(ship, sender)) {
 		if (text == "") {
-			if (has_name(Q5AK)) {
-				clear_name(Q5AK);
+			if (has_name(ship)) {
+				clear_name(ship);
 				barkTo(this, sender, "This ship now has no name.");
 			}
 		} else {
-			string Q5N7 = "This ship is now called the ";
-			concat(Q5N7, text);
-			concat(Q5N7, ".");
-			barkTo(this, sender, Q5N7);
-			set_name(Q5AK, text);
+			string msg = "This ship is now called the ";
+			concat(msg, text);
+			concat(msg, ".");
+			barkTo(this, sender, msg);
+			set_name(ship, text);
 		}
 	}
 	return(0x00);

@@ -18,11 +18,11 @@ trigger message("triggerTrap") {
 		return(0x01);
 	}
 	barkTo(this, user, "A cloud of green gas engulfs your body!");
-	int Q52T = 0x01;
+	int trap_level = 0x01;
 	if (hasObjVar(this, "trapLevel")) {
-		Q52T = getObjVar(this, "trapLevel");
+		trap_level = getObjVar(this, "trapLevel");
 	}
-	setObjVar(user, "poison_strength", Q52T);
+	setObjVar(user, "poison_strength", trap_level);
 	attachScript(user, "poisoned");
 	receiveUnhealthyActionFrom(user, this);
 	clear_trap();

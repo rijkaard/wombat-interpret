@@ -288,80 +288,80 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q5UO(obj Q5DM) {
-	obj target = getFirstVisableTargetInRange(Q5DM, 0x09);
+function void Q5UO(obj caster) {
+	obj target = getFirstVisableTargetInRange(caster, 0x09);
 	if (target == NULL()) {
 		return();
 	}
 	loc there = getLocation(target);
-	int Q4WB = getCurHP(Q5DM);
-	cur_mana = getCurMana(Q5DM);
-	int intelligence = getIntelligence(Q5DM);
+	int cur_hp = getCurHP(caster);
+	cur_mana = getCurMana(caster);
+	int intelligence = getIntelligence(caster);
 	if (!hasObjVar(this, "spellCastersLevel")) {
 		return();
 	}
-	caster_level = getObjVar(Q5DM, "spellCastersLevel");
-	int Q4Y4;
+	caster_level = getObjVar(caster, "spellCastersLevel");
+	int alignment;
 	if (!getCompileFlag(0x01)) {
-		Q4Y4 = getNotoriety(Q5DM);
+		alignment = getNotoriety(caster);
 	} else {
-		Q4Y4 = getKarmaLevel(Q5DM);
+		alignment = getKarmaLevel(caster);
 	}
-	int Q5UN;
-	int Q5X7;
-	int Q4OE;
-	int Q4AY;
+	int unused;
+	int hp_zone;
+	int spell_idx;
+	int roll;
 	int targetType;
-	int Q5MQ;
-	int Q4GM;
+	int mana_cost;
+	int offensive_thresh;
 	int neutral;
 	int good;
 	int heal;
-	if (hp_threshold_high <= Q4WB) {
-		Q5X7 = 0x01;
+	if (hp_threshold_high <= cur_hp) {
+		hp_zone = 0x01;
 	}
-	if (hp_threshold_low <= Q4WB) {
-		if (Q4WB < hp_threshold_high) {
-			Q5X7 = 0x02;
+	if (hp_threshold_low <= cur_hp) {
+		if (cur_hp < hp_threshold_high) {
+			hp_zone = 0x02;
 		}
 	}
-	if (hp_threshold_critical <= Q4WB) {
-		if (Q4WB < hp_threshold_low) {
-			Q5X7 = 0x03;
+	if (hp_threshold_critical <= cur_hp) {
+		if (cur_hp < hp_threshold_low) {
+			hp_zone = 0x03;
 		}
 	} else {
-		Q5X7 = 0x04;
+		hp_zone = 0x04;
 	}
-	string Q4XE = hp_threshold_high;
-	string Q4XD = hp_threshold_low;
-	string Q4XC = hp_threshold_critical;
-	string Q4UO = Q4WB;
-	string Q5VH = Q5X7;
-	Q4OE = 0x00;
-	switch(Q5X7) {
+	string s_hp_high = hp_threshold_high;
+	string s_hp_low = hp_threshold_low;
+	string s_hp_crit = hp_threshold_critical;
+	string s_cur_hp = cur_hp;
+	string s_hp_zone = hp_zone;
+	spell_idx = 0x00;
+	switch(hp_zone) {
 	case 0x01
-		Q4GM = 0x00;
+		offensive_thresh = 0x00;
 		break;
 	case 0x02
-		Q4GM = 0x37;
+		offensive_thresh = 0x37;
 		neutral = 0x28;
 		good = 0x1C;
 		heal = 0x03;
 		break;
 	case 0x03
-		Q4GM = 0x50;
+		offensive_thresh = 0x50;
 		neutral = 0x46;
 		good = 0x3C;
 		heal = 0x0F;
 		break;
 	case 0x04
-		Q4GM = 0x5F;
+		offensive_thresh = 0x5F;
 		neutral = 0x5A;
 		good = 0x55;
 		heal = 0x0F;
 		break;
 	case 0x05
-		Q4GM = 0x64;
+		offensive_thresh = 0x64;
 		neutral = 0x64;
 		good = 0x55;
 		heal = 0x0F;
@@ -369,123 +369,123 @@ function void Q5UO(obj Q5DM) {
 	default
 		break;
 	}
-	list Q4OC = 0x1F4A, 0x03, 0x0A, 0x1F5A, 0x02, 0x1A, 0x1F3E, 0x03, 0x06, 0x1F47, 0x03, 0x0A, 0x1F40, 0x03, 0x06, 0x1F2E, 0x03, 0x02, 0x1F30, 0x03, 0x02, 0x1F34, 0x03, 0x02;
-	list Q4GL = 0x1F5F, 0x03, 0x34, 0x1F57, 0x03, 0x1A, 0x1F56, 0x03, 0x1A, 0x1F52, 0x03, 0x10, 0x1F4A, 0x03, 0x0A, 0x1F3E, 0x03, 0x06, 0x1F38, 0x03, 0x04, 0x1F32, 0x03, 0x02;
-	list Q5BK = 0x1F61, 0x03, 0x34, 0x1F50, 0x01, 0x10, 0x1F4B, 0x02, 0x0A;
-	list Q4U0 = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
-	list Q4VN = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
-	list Q4O6 = 0x1F58, 0x01, 0x1A;
-	string Q47Q = cur_mana;
+	list offensive_spells = 0x1F4A, 0x03, 0x0A, 0x1F5A, 0x02, 0x1A, 0x1F3E, 0x03, 0x06, 0x1F47, 0x03, 0x0A, 0x1F40, 0x03, 0x06, 0x1F2E, 0x03, 0x02, 0x1F30, 0x03, 0x02, 0x1F34, 0x03, 0x02;
+	list combat_spells = 0x1F5F, 0x03, 0x34, 0x1F57, 0x03, 0x1A, 0x1F56, 0x03, 0x1A, 0x1F52, 0x03, 0x10, 0x1F4A, 0x03, 0x0A, 0x1F3E, 0x03, 0x06, 0x1F38, 0x03, 0x04, 0x1F32, 0x03, 0x02;
+	list neutral_spells = 0x1F61, 0x03, 0x34, 0x1F50, 0x01, 0x10, 0x1F4B, 0x02, 0x0A;
+	list good_spells = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
+	list heal_spells = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
+	list power_spells = 0x1F58, 0x01, 0x1A;
+	string s_mana = cur_mana;
 	if (cur_mana < 0x02) {
-		int Q4AZ = random(0x01, 0x64);
-		if (Q4AZ < 0x23) {
+		int attack_roll = random(0x01, 0x64);
+		if (attack_roll < 0x23) {
 			attack(this, target);
 			return();
 		} else {
 			return();
 		}
 	}
-	Q4AY = random(0x00, 0x64);
-	if (Q4GM <= Q4AY) {
-		if (Q4Y4 < 0x00) {
-			Q4OE = pick_offensive_spell_level();
-			if (Q4OE < 0x08) {
-				spell_scroll_type = Q4OC[Q4OE * 0x03];
-				targetType = Q4OC[(Q4OE * 0x03) + 0x01];
-				Q5MQ = Q4OC[(Q4OE * 0x03) + 0x02];
+	roll = random(0x00, 0x64);
+	if (offensive_thresh <= roll) {
+		if (alignment < 0x00) {
+			spell_idx = pick_offensive_spell_level();
+			if (spell_idx < 0x08) {
+				spell_scroll_type = offensive_spells[spell_idx * 0x03];
+				targetType = offensive_spells[(spell_idx * 0x03) + 0x01];
+				mana_cost = offensive_spells[(spell_idx * 0x03) + 0x02];
 			} else {
-				Q4OE = (Q4OE - 0x08);
-				spell_scroll_type = Q4GL[Q4OE * 0x03];
-				targetType = Q4GL[(Q4OE * 0x03) + 0x01];
-				Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+				spell_idx = (spell_idx - 0x08);
+				spell_scroll_type = combat_spells[spell_idx * 0x03];
+				targetType = combat_spells[(spell_idx * 0x03) + 0x01];
+				mana_cost = combat_spells[(spell_idx * 0x03) + 0x02];
 			}
 		} else {
-			Q4OE = (pick_combat_spell_level() - 0x08);
-			spell_scroll_type = Q4GL[Q4OE * 0x03];
-			targetType = Q4GL[(Q4OE * 0x03) + 0x01];
-			Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+			spell_idx = (pick_combat_spell_level() - 0x08);
+			spell_scroll_type = combat_spells[spell_idx * 0x03];
+			targetType = combat_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = combat_spells[(spell_idx * 0x03) + 0x02];
 		}
 	}
-	if (neutral <= Q4AY) {
-		if (Q4AY < Q4GM) {
-			Q4OE = (pick_neutral_spell_level() - 0x10);
-			if (Q4OE == (0x00 - 0x10)) {
+	if (neutral <= roll) {
+		if (roll < offensive_thresh) {
+			spell_idx = (pick_neutral_spell_level() - 0x10);
+			if (spell_idx == (0x00 - 0x10)) {
 				Q5UO(this);
 				return();
 			}
-			spell_scroll_type = Q5BK[Q4OE * 0x03];
-			targetType = Q5BK[(Q4OE * 0x03) + 0x01];
-			Q5MQ = Q5BK[(Q4OE * 0x03) + 0x02];
+			spell_scroll_type = neutral_spells[spell_idx * 0x03];
+			targetType = neutral_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = neutral_spells[(spell_idx * 0x03) + 0x02];
 		}
 	}
-	if (good <= Q4AY) {
-		if (Q4AY < neutral) {
-			Q4OE = (pick_good_spell_level() - 0x13);
-			if (Q4OE == (0x00 - 0x13)) {
+	if (good <= roll) {
+		if (roll < neutral) {
+			spell_idx = (pick_good_spell_level() - 0x13);
+			if (spell_idx == (0x00 - 0x13)) {
 				Q5UO(this);
 				return();
 			}
-			spell_scroll_type = Q4U0[Q4OE * 0x03];
-			targetType = Q4U0[(Q4OE * 0x03) + 0x01];
-			Q5MQ = Q4U0[(Q4OE * 0x03) + 0x02];
+			spell_scroll_type = good_spells[spell_idx * 0x03];
+			targetType = good_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = good_spells[(spell_idx * 0x03) + 0x02];
 		}
 	}
-	if (heal <= Q4AY) {
-		if (Q4AY < good) {
-			Q4OE = (pick_heal_spell_level() - 0x18);
-			spell_scroll_type = Q4VN[Q4OE * 0x03];
-			targetType = Q4VN[(Q4OE * 0x03) + 0x01];
-			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
+	if (heal <= roll) {
+		if (roll < good) {
+			spell_idx = (pick_heal_spell_level() - 0x18);
+			spell_scroll_type = heal_spells[spell_idx * 0x03];
+			targetType = heal_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = heal_spells[(spell_idx * 0x03) + 0x02];
 		}
 	} else {
-		Q4OE = (select_divine_spell() - 0x1A);
-		if (Q4OE == (0x00 - 0x1A)) {
+		spell_idx = (select_divine_spell() - 0x1A);
+		if (spell_idx == (0x00 - 0x1A)) {
 			Q5UO(this);
 			return();
 		}
-		spell_scroll_type = Q4O6[Q4OE * 0x03];
-		targetType = Q4O6[(Q4OE * 0x03) + 0x01];
-		Q5MQ = Q4O6[(Q4OE * 0x03) + 0x02];
+		spell_scroll_type = power_spells[spell_idx * 0x03];
+		targetType = power_spells[(spell_idx * 0x03) + 0x01];
+		mana_cost = power_spells[(spell_idx * 0x03) + 0x02];
 	}
-	obj scroll = createGlobalObjectIn(spell_scroll_type, Q5DM);
+	obj scroll = createGlobalObjectIn(spell_scroll_type, caster);
 	if (scroll == NULL()) {
 		return();
 	}
-	obj Q4GD;
-	loc Q4GE;
-	if (spend_mana(Q5DM, Q5MQ) == 0x00) {
+	obj spell_target;
+	loc unused_loc;
+	if (spend_mana(caster, mana_cost) == 0x00) {
 		deleteObject(scroll);
-		list Q5DR;
+		list unused_list;
 		shortcallback(this, 0x01, 0x48);
 		return();
 	}
-	setObjVar(scroll, "user", Q5DM);
-	string Q65H = targetType;
+	setObjVar(scroll, "user", caster);
+	string s_target_type = targetType;
 	switch(targetType) {
 	case 0x01
-		Q4GD = Q5DM;
-		setObjVar(scroll, "target", Q4GD);
+		spell_target = caster;
+		setObjVar(scroll, "target", spell_target);
 		break;
 	case 0x02
-		Q4GD = target;
-		setObjVar(scroll, "target", Q4GD);
+		spell_target = target;
+		setObjVar(scroll, "target", spell_target);
 		break;
 	case 0x03
-		Q4GD = target;
-		setObjVar(scroll, "target", Q4GD);
+		spell_target = target;
+		setObjVar(scroll, "target", spell_target);
 		break;
 	default
 	}
 	shortcallback(scroll, 0x00, 0x49);
-	callback(Q5DM, 0x03, 0x48);
+	callback(caster, 0x03, 0x48);
 	return();
 }
 
-function void Q4O9(obj Q5DM) {
-	if (getNumTargets(Q5DM) <= 0x00) {
+function void Q4O9(obj caster) {
+	if (getNumTargets(caster) <= 0x00) {
 		return();
 	}
-	Q5UO(Q5DM);
+	Q5UO(caster);
 	return();
 }
 

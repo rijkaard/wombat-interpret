@@ -1,24 +1,24 @@
 inherits hintupdate;
 
 trigger decay {
-	int Q65M = 0x02;
-	int Q45Y = 0x00;
-	if (!getResource(Q45Y, this, "magic", 0x03, 0x02)) {
+	int hint_type = 0x02;
+	int magic_val = 0x00;
+	if (!getResource(magic_val, this, "magic", 0x03, 0x02)) {
 		if (hasObjVar(this, "hintValue")) {
-			Q45Y = getObjVar(this, "hintValue");
+			magic_val = getObjVar(this, "hintValue");
 		} else {
-			Q45Y = 0x01;
+			magic_val = 0x01;
 		}
 	}
-	if (Q45Y < 0x14) {
-		Q65M = 0x03;
+	if (magic_val < 0x14) {
+		hint_type = 0x03;
 	} else {
-		if (Q45Y < 0x50) {
-			Q65M = 0x02;
+		if (magic_val < 0x50) {
+			hint_type = 0x02;
 		} else {
-			Q65M = 0x00;
+			hint_type = 0x00;
 		}
 	}
-	hintupdate(Q65M, this);
+	hintupdate(hint_type, this);
 	return(0x01);
 }

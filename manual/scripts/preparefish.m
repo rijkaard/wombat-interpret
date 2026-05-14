@@ -7,7 +7,7 @@ trigger creation {
 
 trigger use {
 	loc location = getLocation(this);
-	obj Q5CY = createNoResObjectAt(0x097A, location);
-	transferResources(Q5CY, this, 0x04, "fish");
+	obj dish = createNoResObjectAt(0x097A, location);
+	transferResources(dish, this, 0x04, "fish");
 	return(0x00);
 }

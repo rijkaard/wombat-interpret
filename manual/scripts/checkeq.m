@@ -8,19 +8,19 @@ trigger creation {
 }
 
 trigger callback(0x61) {
-	int Q64J = 0x00;
+	int moved = 0x00;
 	for (int i = 0x01; i < 0x1A; i++) {
 		obj item = getItemAtSlot(this, i);
 		if ((item != NULL())) {
 			if (isWeapon(item)) {
 				if (!canWield(this, item)) {
-					int Q4Q1 = putObjContainer(item, getBackpack(this));
-					Q64J = 0x01;
+					int result = putObjContainer(item, getBackpack(this));
+					moved = 0x01;
 				}
 			}
 		}
 	}
-	if (Q64J) {
+	if (moved) {
 		systemMessage(this, "Some equipment has been moved to your backpack.");
 	}
 	detachScript(this, "checkeq");

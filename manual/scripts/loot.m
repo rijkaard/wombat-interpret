@@ -21,9 +21,9 @@ trigger callback(0xEA) {
 			bark(looter, "The corpse is null!");
 		}
 	}
-	list Q5YQ;
-	getTargets(Q5YQ, looter);
-	if (numInList(Q5YQ)) {
+	list targets;
+	getTargets(targets, looter);
+	if (numInList(targets)) {
 		if (0x00) {
 			bark(looter, "Too busy fighting to loot.");
 		}
@@ -41,64 +41,64 @@ trigger callback(0xEA) {
 		walkTo(looter, getLocation(corpse), 0x16);
 		return(0x01);
 	}
-	list Q4E4;
-	getContents(Q4E4, corpse);
-	if (numInList(Q4E4) < 0x01) {
+	list contents;
+	getContents(contents, corpse);
+	if (numInList(contents) < 0x01) {
 		if (0x00) {
 			bark(looter, "The corpse is empty!");
 		}
 		return(0x00);
 	}
-	obj Q4W2;
-	obj Q622;
+	obj best_item;
+	obj item;
 	if (0x00) {
 		int b;
-		string Q45R;
-		b = numInList(Q4E4);
-		Q45R = b;
-		bark(looter, Q45R);
+		string count_str;
+		b = numInList(contents);
+		count_str = b;
+		bark(looter, count_str);
 	}
-	for (int i = 0x00; i < numInList(Q4E4); i++) {
-		Q622 = Q4E4[i];
-		if (getValue(Q622) > getValue(Q4W2)) {
-			if ((getObjType(Q622) < 0x203B) || (getObjType(Q622) > 0x204F)) {
+	for (int i = 0x00; i < numInList(contents); i++) {
+		item = contents[i];
+		if (getValue(item) > getValue(best_item)) {
+			if ((getObjType(item) < 0x203B) || (getObjType(item) > 0x204F)) {
 				if (0x00) {
 					bark(looter, "Found an item in the valid range.");
 				}
-				Q4W2 = Q622;
+				best_item = item;
 			}
 		}
 	}
-	if (Q4W2 == NULL()) {
+	if (best_item == NULL()) {
 		if (0x00) {
 			bark(looter, "Nothing worth taking.");
 		}
 		return(0x00);
 	}
-	obj Q47G = getBackpack(looter);
-	if (Q47G == NULL()) {
-		Q47G = looter;
+	obj backpack = getBackpack(looter);
+	if (backpack == NULL()) {
+		backpack = looter;
 	}
-	int Q4Q1 = putObjContainer(Q4W2, Q47G);
+	int put_result = putObjContainer(best_item, backpack);
 	if (0x00) {
-		string Q58D;
-		Q58D = "Ha ha! I grabbed " + getName(Q4W2) + " from this corpse!!";
-		bark(looter, Q58D);
+		string msg;
+		msg = "Ha ha! I grabbed " + getName(best_item) + " from this corpse!!";
+		bark(looter, msg);
 	}
 	if (isHuman(looter)) {
-		list Q5N5 = "Ah, look what I get! ", "Hmm, let me see what they had... ", "And now for the spoils...! ", "The spoils of war... let me see... ", "And what pretties dost thou carry, eh? ", "Hmm, did they have anything interesting? ", "I wonder what they had that is now mine? ", "Mine! Mine! ", "Hmm... ", "Aha! ", "Well, look here... ", "Finders keepers! ", "Ah, booty! ", "Plundering corpses is SO distasteful! ", "Hm, messy. Ah... ", "A bit untidy. Let's see what they had... ", "What did you have on you? ", "Anything worthwhile here? ", "Hmm, this looks good. ", "", "", "", "", "", "", "", "", "", "", "";
-		Q58D = Q5N5[random(0x00, numInList(Q5N5) - 0x01)];
-		string Q58E = getName(Q4W2) + ".";
-		toUpper(Q58E, 0x00, 0x01);
-		Q58D = Q58D + Q58E;
-		Q5N5 = " Nice.", " Hmph.", " Not bad!", " A paltry reward.", " What am I supposed to do with this?", " The best they had. Oh well.", " Goodie!", " Excellent!", " I can make use of this!", " Useful indeed.", " Quite nice!", " Hmm.", " Might be worth something.";
-		Q58E = Q5N5[random(0x00, numInList(Q5N5) - 0x01)];
-		Q58D = Q58D + Q58E;
-		ebark(looter, Q58D);
+		list phrases = "Ah, look what I get! ", "Hmm, let me see what they had... ", "And now for the spoils...! ", "The spoils of war... let me see... ", "And what pretties dost thou carry, eh? ", "Hmm, did they have anything interesting? ", "I wonder what they had that is now mine? ", "Mine! Mine! ", "Hmm... ", "Aha! ", "Well, look here... ", "Finders keepers! ", "Ah, booty! ", "Plundering corpses is SO distasteful! ", "Hm, messy. Ah... ", "A bit untidy. Let's see what they had... ", "What did you have on you? ", "Anything worthwhile here? ", "Hmm, this looks good. ", "", "", "", "", "", "", "", "", "", "", "";
+		msg = phrases[random(0x00, numInList(phrases) - 0x01)];
+		string suffix = getName(best_item) + ".";
+		toUpper(suffix, 0x00, 0x01);
+		msg = msg + suffix;
+		phrases = " Nice.", " Hmph.", " Not bad!", " A paltry reward.", " What am I supposed to do with this?", " The best they had. Oh well.", " Goodie!", " Excellent!", " I can make use of this!", " Useful indeed.", " Quite nice!", " Hmm.", " Might be worth something.";
+		suffix = phrases[random(0x00, numInList(phrases) - 0x01)];
+		msg = msg + suffix;
+		ebark(looter, msg);
 		animateMobile(looter, 0x20, 0x05, 0x01, 0x00, 0x03);
 	} else {
-		Q58D = "*" + getName(looter) + " rummages through " + getName(corpse) + " and takes " + getName(Q4W2) + "*";
-		ebark(looter, Q58D);
+		msg = "*" + getName(looter) + " rummages through " + getName(corpse) + " and takes " + getName(best_item) + "*";
+		ebark(looter, msg);
 		if (getObjType(looter) < 0xC8) {
 			animateMobile(looter, 0x0B, 0x05, 0x01, 0x00, 0x00);
 		} else {

@@ -1,9 +1,9 @@
 trigger use {
-	int Q4AY = (getObjVar(this, "poison_chance"));
-	if (Q4AY == 0x00) {
-		Q4AY = 0x32;
+	int poison_chance = (getObjVar(this, "poison_chance"));
+	if (poison_chance == 0x00) {
+		poison_chance = 0x32;
 	}
-	if (random(0x00, 0x64) < Q4AY) {
+	if (random(0x00, 0x64) < poison_chance) {
 		int strength = (getObjVar(this, "poison_strength"));
 		if ((!hasObjVar(user, "poison_strength")) && (!hasScript(user, "poisoned"))) {
 			if (strength < 0x01) {

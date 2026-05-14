@@ -195,28 +195,28 @@ trigger callback(0x38) {
 	}
 	if (myLoyalty < 0x01) {
 		enableBehaviors(this);
-		list Q5N8;
-		Q5N8 = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
+		list farewell_msgs;
+		farewell_msgs = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
 		if (getIntelligence(this) < 0x22) {
-			Q5N8 = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
+			farewell_msgs = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
 		}
 		if (0x00) {
 			bark(this, "Ending convo pause.");
 		}
 		if (hasObjVar(this, "lastSpokeTo")) {
-			obj Q54G = getObjVar(this, "lastSpokeTo");
+			obj last_spoke_to = getObjVar(this, "lastSpokeTo");
 			removeObjVar(this, "lastSpokeTo");
 			if (hasObjVar(this, "wasAskedBuy")) {
 				removeObjVar(this, "wasAskedBuy");
 				return(0x00);
 			}
-			list Q5YQ;
-			getTargets(Q5YQ, this);
-			if (numInList(Q5YQ) > 0x00) {
+			list targets;
+			getTargets(targets, this);
+			if (numInList(targets) > 0x00) {
 				return(0x00);
 			}
-			if (getDistanceInTiles(getLocation(this), getLocation(Q54G)) < 0x05) {
-				bark(this, Q5N8[random(0x00, (numInList(Q5N8) - 0x01))]);
+			if (getDistanceInTiles(getLocation(this), getLocation(last_spoke_to)) < 0x05) {
+				bark(this, farewell_msgs[random(0x00, (numInList(farewell_msgs) - 0x01))]);
 			}
 		}
 	}

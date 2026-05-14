@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function void apply_poison_field_to_target(obj Q4P2, obj target) {
+function void apply_poison_field_to_target(obj caster, obj target) {
 	if (!isValid(target)) {
 		return();
 	}
@@ -35,14 +35,14 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x2F) {
-	loc Q4VS = getLocation(this);
-	list Q5HR;
-	getMobsInRange(Q5HR, Q4VS, 0x01);
-	for (int i = 0x00; i < numInList(Q5HR); i++) {
-		obj target = Q5HR[i];
+	loc field_loc = getLocation(this);
+	list mobs;
+	getMobsInRange(mobs, field_loc, 0x01);
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		obj target = mobs[i];
 		apply_poison_field_to_target(this, target);
 	}
-	if (numInList(Q5HR) > 0x00) {
+	if (numInList(mobs) > 0x00) {
 		callback(this, 0x01, 0x2F);
 	} else {
 		setObjVar(this, "defensive", 0x01);

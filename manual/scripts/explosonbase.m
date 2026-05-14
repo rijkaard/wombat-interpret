@@ -6,7 +6,7 @@ member obj caster;
 
 member obj target;
 
-function int apply_explosion(obj user, obj usedon, int Q5NM) {
+function int apply_explosion(obj user, obj usedon, int reverse) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		success = 0x01;
@@ -27,7 +27,7 @@ function int apply_explosion(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, target, 0x04, reflected);
+	int dmg = apply_spell_damage(this, caster, target, 0x04, reflected);
 	schedule_cleanup(this);
 	return(0x00);
 }

@@ -8,11 +8,11 @@ trigger creation {
 }
 
 trigger message("doAnimation") {
-	list Q67G;
+	list mobs;
 	doLocAnimation(getLocation(this), 0x111C, 0x02, 0x10, 0x00, 0x00);
-	getMobsInRange(Q67G, getLocation(this), 0x01);
-	for (int i = 0x00; i < numInList(Q67G); i++) {
-		loseHP(Q67G[i], dice(0x14, 0x05));
+	getMobsInRange(mobs, getLocation(this), 0x01);
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		loseHP(mobs[i], dice(0x14, 0x05));
 	}
 	return(0x00);
 }

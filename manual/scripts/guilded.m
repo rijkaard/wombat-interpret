@@ -71,23 +71,23 @@ function void request_guild_update(obj this) {
 }
 
 trigger message("updateGuildInfo") {
-	int Q4ZH = args[0x00];
-	string Q43M = args[0x01];
-	string Q43L = args[0x02];
-	string Q43O = args[0x03];
-	if (Q43M != guildName()) {
-		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
-		setObjVar(this, "guildName", Q43M);
+	int still_member = args[0x00];
+	string new_name = args[0x01];
+	string new_abbr = args[0x02];
+	string new_title = args[0x03];
+	if (new_name != guildName()) {
+		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + new_name + ".");
+		setObjVar(this, "guildName", new_name);
 	}
-	if (Q43L != get_guild_abbreviation()) {
-		systemMessage(this, "Your guild abbreviation has changed from " + get_guild_abbreviation() + " to " + Q43L + ".");
-		setObjVar(this, "guildAbbreviation", Q43L);
+	if (new_abbr != get_guild_abbreviation()) {
+		systemMessage(this, "Your guild abbreviation has changed from " + get_guild_abbreviation() + " to " + new_abbr + ".");
+		setObjVar(this, "guildAbbreviation", new_abbr);
 	}
-	if (Q43O != myGuildTitle()) {
-		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
-		setObjVar(this, "myGuildTitle", Q43O);
+	if (new_title != myGuildTitle()) {
+		systemMessage(this, "You have been given a new guild title: " + new_title + ".");
+		setObjVar(this, "myGuildTitle", new_title);
 	}
-	if (!Q4ZH) {
+	if (!still_member) {
 		systemMessage(this, "You have been dismissed from " + guildName() + ".");
 		cleanup(this);
 	}
@@ -110,13 +110,13 @@ trigger message("removedFromGuild") {
 }
 
 trigger message("guildMessage") {
-	string Q65L = args[0x00];
-	systemMessage(this, "Guild message: " + Q65L);
+	string msg = args[0x00];
+	systemMessage(this, "Guild message: " + msg);
 	return(0x01);
 }
 
 trigger message("globalGuildMessage") {
-	string Q65L = args[0x00];
-	systemMessage(this, "Guild message: " + Q65L);
+	string msg = args[0x00];
+	systemMessage(this, "Guild message: " + msg);
 	return(0x01);
 }

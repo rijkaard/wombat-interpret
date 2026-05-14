@@ -42,10 +42,10 @@ trigger enterrange(0x09) {
 trigger enterrange(0x00) {
 	if (is_active) {
 		if (isMobile(target)) {
-			int Q65M = getObjType(target);
-			if (Q65M != 0x09) {
-				int Q4XB = getCurHP(target) + 0x01;
-				loseHP(target, Q4XB);
+			int obj_type = getObjType(target);
+			if (obj_type != 0x09) {
+				int dmg = getCurHP(target) + 0x01;
+				loseHP(target, dmg);
 			}
 		}
 	}
@@ -54,10 +54,10 @@ trigger enterrange(0x00) {
 
 trigger callback(0x61) {
 	loc there = getLocation(this);
-	int Q69L = random(0x00, 0x05) - 0x02;
-	int Q69V = random(0x00, 0x05) - 0x02;
-	setX(there, getX(there) + Q69L);
-	setY(there, getY(there) + Q69V);
+	int dx = random(0x00, 0x05) - 0x02;
+	int dy = random(0x00, 0x05) - 0x02;
+	setX(there, getX(there) + dx);
+	setY(there, getY(there) + dy);
 	int find = findGoodSpotNear(there, 0x04, 0x10, 0x01);
 	obj daemon = NULL();
 	if (find) {
@@ -73,8 +73,8 @@ trigger callback(0x61) {
 		callback(this, time, 0x60);
 		wave_count = 0x00;
 	} else {
-		int Q5DO = random(0x01, 0x03);
-		callback(this, Q5DO, 0x61);
+		int delay = random(0x01, 0x03);
+		callback(this, delay, 0x61);
 	}
 	return(0x01);
 }

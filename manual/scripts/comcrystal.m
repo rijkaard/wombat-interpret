@@ -51,7 +51,7 @@ function void init_charges(int newcharges) {
 	return();
 }
 
-function int adjust_charges(int Q463) {
+function int adjust_charges(int amount) {
 	charges = charges + delta;
 	update_value(this);
 	return(charges);
@@ -79,7 +79,7 @@ function void set_active_state(obj it, int status) {
 	return();
 }
 
-function int toggle_active(obj user, obj Q4XN) {
+function int toggle_active(obj user, obj crystal) {
 	if (is_active) {
 		set_active_state(crystal, 0x00);
 		systemMessage(user, "You turn the crystal off.");
@@ -100,7 +100,7 @@ function int link_crystal(obj user, obj target) {
 	return(0x01);
 }
 
-function int check_usable(obj Q4XN, obj user) {
+function int check_usable(obj crystal, obj user) {
 	if (!has_charges()) {
 		systemMessage(user, "This crystal is out of charges.");
 		return(0x00);
@@ -308,34 +308,34 @@ trigger targetobj {
 trigger message("speechrelayed") {
 	apply_pending_charges();
 	if (is_active) {
-		int Q527 = relay_speech(this, args[0x00], args[0x01]);
+		int result = relay_speech(this, args[0x00], args[0x01]);
 		refresh_display_name();
 	}
 	return(0x00);
 }
 
 trigger message("comspeech") {
-	string Q5R1 = args[0x01];
-	int Q5R0 = args[0x02];
-	string Q5R5 = args[0x03];
-	string Q5CR;
-	obj Q4E2 = getTopmostContainer(this);
-	if ((Q4E2 != NULL())) {
-		if (isPlayer(Q4E2)) {
-			concat(Q5CR, "Crystal: ");
+	string speaker_name = args[0x01];
+	int hue = args[0x02];
+	string speech_text = args[0x03];
+	string msg;
+	obj owner = getTopmostContainer(this);
+	if ((owner != NULL())) {
+		if (isPlayer(owner)) {
+			concat(msg, "Crystal: ");
 		}
 	}
-	concat(Q5CR, Q5R1);
-	concat(Q5CR, " says ");
-	concat(Q5CR, Q5R5);
-	int Q5NC = 0x01;
-	if (Q4E2 == NULL()) {
-		Q5NC = superBark(this, Q5CR, Q5R0, 0x03, 0x07);
+	concat(msg, speaker_name);
+	concat(msg, " says ");
+	concat(msg, speech_text);
+	int result = 0x01;
+	if (owner == NULL()) {
+		result = superBark(this, msg, hue, 0x03, 0x07);
 	} else {
-		if (isPlayer(Q4E2)) {
-			Q5NC = textMessage(Q4E2, Q5CR, Q5R0, 0x03, 0x06);
+		if (isPlayer(owner)) {
+			result = textMessage(owner, msg, hue, 0x03, 0x06);
 		} else {
-			Q5NC = superBark(Q4E2, Q5CR, Q5R0, 0x03, 0x07);
+			result = superBark(owner, msg, hue, 0x03, 0x07);
 		}
 	}
 	return(0x01);

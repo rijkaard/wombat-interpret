@@ -10,9 +10,9 @@ trigger creation {
 		return(0x01);
 	}
 
-member string Q59W = getObjVar(this, "questMurderReason");
+member string reason = getObjVar(this, "questMurderReason");
 
-member obj Q5A3 = getObjVar(this, "questMurderVictim");
+member obj victim = getObjVar(this, "questMurderVictim");
 	setNotoriety(this, 0x00 - 0x63);
 	return(0x01);
 }
@@ -34,8 +34,8 @@ trigger give {
 	}
 	obj head = getObjVar(givenobj, "questMurderObjTag");
 	if (head != Q5A3) {
-		string Q58D = "This is not the head of mine enemy! " + Q59W + get_murder_suffix() + get_reward_phrase(this);
-		bark(this, Q58D);
+		string msg = "This is not the head of mine enemy! " + Q59W + get_murder_suffix() + get_reward_phrase(this);
+		bark(this, msg);
 		return(0x00);
 	}
 	complete_quest_and_reward(this, giver, 0x00);

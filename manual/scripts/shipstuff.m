@@ -51,7 +51,7 @@ function int resolve_move_dir(obj ship, int rel_dir) {
 	return((((ship_dir * 0x02) + rel_dir) % 0x08));
 }
 
-function int move_ship_relative(obj Q5AK, int Q4IE, int Q58B) {
+function int move_ship_relative(obj ship, int direction_offset, int move_distance) {
 	return(check_move_steps(ship, resolve_move_dir(ship, direction_offset), move_distance));
 }
 
@@ -84,7 +84,7 @@ function obj try_place_ship(int ship_type, int dir, loc place) {
 	return(ship);
 }
 
-function obj create_ship_at(int Q5SR, loc place) {
+function obj create_ship_at(int ship_type, loc place) {
 	obj ship;
 	int initial_dir = 0x05;
 	ship = try_place_ship(ship_size, 0x00, place);
@@ -113,7 +113,7 @@ function int is_ship_moving(obj ship) {
 	return(has_ship_command(tillerman));
 }
 
-function int move_ship_or_map_switch(obj ship, int Q5M5, obj Q62O) {
+function int move_ship_or_map_switch(obj ship, int direction_offset, obj tillerman) {
 	int direction = resolve_move_dir(ship, direction_offset);
 	int multi_type = getMultiType(ship);
 	loc min_bounds;

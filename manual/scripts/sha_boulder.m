@@ -15,26 +15,26 @@ trigger objectloaded {
 }
 
 trigger callback(0x24) {
-	loc Q59R = getLocation(this);
-	int Q5A4 = getX(Q59R);
-	int Q5A5 = getY(Q59R);
-	int Q5A6 = getZ(Q59R);
-	int Q5CE;
+	loc loc = getLocation(this);
+	int x = getX(loc);
+	int y = getY(loc);
+	int z = getZ(loc);
+	int new_x;
 	loc toLocation;
-	if ((move_dir == 0x01) && (Q5A4 < 0x1596)) {
-		Q5CE = Q5A4 + 0x01;
+	if ((move_dir == 0x01) && (x < 0x1596)) {
+		new_x = x + 0x01;
 	}
-	if (Q5A4 == 0x1596) {
+	if (x == 0x1596) {
 		move_dir = 0x00;
 	}
-	if ((move_dir == 0x00) && (Q5A4 > 0x1593)) {
-		Q5CE = Q5A4 - 0x01;
+	if ((move_dir == 0x00) && (x > 0x1593)) {
+		new_x = x - 0x01;
 	}
-	if (Q5A4 == 0x1593) {
+	if (x == 0x1593) {
 		move_dir = 0x01;
 	}
-	toLocation = Q5CE, Q5A5, Q5A6;
-	int Q4Q2 = teleport(this, toLocation);
+	toLocation = new_x, y, z;
+	int ok = teleport(this, toLocation);
 	callback(this, 0x01, 0x24);
 	return(0x00);
 }

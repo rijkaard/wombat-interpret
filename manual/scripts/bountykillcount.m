@@ -4,9 +4,9 @@ trigger creation {
 		detachScript(this, "bountykillcount");
 	}
 	int x;
-	list Q51M;
-	getObjListVar(Q51M, this, "killcount");
-	x = numInList(Q51M);
+	list kill_list;
+	getObjListVar(kill_list, this, "killcount");
+	x = numInList(kill_list);
 	string blah = x;
 	bark(this, "There are " + blah + " kills reported on this character.");
 	if (hasScript(this, "bountymark")) {

@@ -4,7 +4,7 @@ function void setup_extras(obj house, loc place) {
 	return();
 }
 
-function obj place_house_from_deed(obj Q4H5, obj user, loc place) {
+function obj place_house_from_deed(obj deed, obj user, loc place) {
 	int house_type;
 	if (!isHousingOkay(place, 0x01)) {
 		barkTo(user, user, "Housing can not be created in this area.");
@@ -80,7 +80,7 @@ function int create_and_assign_key(obj user, obj house, obj door, obj sign, int 
 	return(0x01);
 }
 
-function int initialize_placed_house(obj Q5AO, obj Q4H5, obj user) {
+function int initialize_placed_house(obj house, obj deed, obj user) {
 	transferAllResources(house, deed);
 	reset_decay(house);
 	obj door = NULL();
@@ -114,9 +114,9 @@ trigger targetloc {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	obj Q5AO = place_house_from_deed(this, user, place);
-	if (Q5AO != NULL()) {
-		int Q5ND = initialize_placed_house(Q5AO, this, user);
+	obj house = place_house_from_deed(this, user, place);
+	if (house != NULL()) {
+		int result = initialize_placed_house(house, this, user);
 	}
 	return(0x01);
 }
@@ -125,32 +125,32 @@ trigger use {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	int Q65M;
+	int house_type;
 	if (!hasObjVar(this, "myhousetype")) {
-		Q65M = 0x00;
+		house_type = 0x00;
 	} else {
-		Q65M = getobjvar_int(this, "myhousetype");
+		house_type = getobjvar_int(this, "myhousetype");
 	}
-	loc Q63N;
-	loc Q48Y;
-	int Q4XN = get_multi_type_id(Q65M, 0x00);
-	int Q69W = 0x00;
-	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
-		Q69W = getY(Q48Y);
+	loc min_extent;
+	loc max_extent;
+	int gump_id = get_multi_type_id(house_type, 0x00);
+	int y_offset = 0x00;
+	if (getMultiExtents(gump_id, min_extent, max_extent)) {
+		y_offset = getY(max_extent);
 	}
 	barkTo(user, user, "Where do you wish to build the house?");
-	targetlocmulti(user, this, Q4XN, 0x00, Q69W, 0x00);
+	targetlocmulti(user, this, gump_id, 0x00, y_offset, 0x00);
 	return(0x01);
 }
 
 trigger creation {
-	int Q5AU = 0x00;
+	int house_type = 0x00;
 	if (!hasObjVar(this, "myhousetype")) {
-		setObjVar(this, "myhousetype", Q5AU);
+		setObjVar(this, "myhousetype", house_type);
 	} else {
-		Q5AU = getobjvar_int(this, "myhousetype");
+		house_type = getobjvar_int(this, "myhousetype");
 	}
-	setObjVar(this, "mybasevalue", get_house_base_value(Q5AU));
+	setObjVar(this, "mybasevalue", get_house_base_value(house_type));
 	return(0x01);
 }
 

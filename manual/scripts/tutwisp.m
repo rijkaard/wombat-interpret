@@ -21,84 +21,84 @@ trigger death {
 }
 
 trigger online {
-	loc Q53U = 0x0D6D, 0x0A56, 0x27;
-	obj Q5GE = getBackpack(this);
-	obj Q5FS = createGlobalNPCAt(0x05E0, Q53U, 0x05);
-	int Q4Q1 = putObjContainer(Q5FS, Q5GE);
+	loc spawn_loc = 0x0D6D, 0x0A56, 0x27;
+	obj backpack = getBackpack(this);
+	obj wisp = createGlobalNPCAt(0x05E0, spawn_loc, 0x05);
+	int result = putObjContainer(wisp, backpack);
 	state = 0x01;
 	callback(this, 0x09, 0x0001046C);
 	return(0x01);
 }
 
 trigger creation {
-	loc Q536 = 0x0E56, 0x0A3A, 0x00;
-	int Q4Q1 = teleport(this, Q536);
+	loc spawn_loc = 0x0E56, 0x0A3A, 0x00;
+	int teleport_result = teleport(this, spawn_loc);
 	faceHere(this, 0x04);
 	state = 0x01;
 
-member string Q49J = "";
+member string hint_msg = "";
 
-member int Q5MI;
+member int hint_repeat_count;
 
-member obj Q5HA = getBackpack(this);
-	attachScript(Q5HA, "tutpack");
+member obj pack = getBackpack(this);
+	attachScript(pack, "tutpack");
 
-member loc Q54F = 0x0E9B, 0x0A7A, 0x28;
+member loc sage_loc = 0x0E9B, 0x0A7A, 0x28;
 
-member loc Q54D = 0x0E38, 0x0A23, 0x00;
+member loc armorer_loc = 0x0E38, 0x0A23, 0x00;
 
-member loc Q529 = 0x0E38, 0x0A23, 0x00;
+member loc blacksmith_loc = 0x0E38, 0x0A23, 0x00;
 
-member loc Q54E = 0x0E1C, 0x09AB, 0x00;
+member loc ranger_loc = 0x0E1C, 0x09AB, 0x00;
 
-member loc Q54I;
+member loc waypoint_loc;
 
-member loc Q52H = 0x0D6D, 0x0A56, 0x27;
+member loc dragon_loc = 0x0D6D, 0x0A56, 0x27;
 
-member loc Q52E = 0x0E56, 0x0A60, (0x00 - 0x02);
+member loc board_loc = 0x0E56, 0x0A60, (0x00 - 0x02);
 
-member obj Q5GT = createGlobalNPCAt(0x4C, Q54F, 0x01);
+member obj sage = createGlobalNPCAt(0x4C, sage_loc, 0x01);
 
-member obj Q5F1 = createGlobalNPCAt(0x35, Q529, 0x01);
+member obj armorer = createGlobalNPCAt(0x35, blacksmith_loc, 0x01);
 
-member obj Q5GI = Q5F1;
+member obj provisioner = armorer;
 
-member obj Q5GK = createGlobalNPCAt(0x4B, Q54E, 0x01);
+member obj ranger = createGlobalNPCAt(0x4B, ranger_loc, 0x01);
 
-member obj Q5FQ = createGlobalNPCAt(0x0221, Q52H, 0x01);
+member obj dragon = createGlobalNPCAt(0x0221, dragon_loc, 0x01);
 
-member obj Q5FN = createGlobalObjectAt(0x1E5E, Q52E);
-	loc Q52G = 0x0E54, 0x0A3F, 0x00;
-	obj Q4N0;
-	obj Q4N1;
+member obj board = createGlobalObjectAt(0x1E5E, board_loc);
+	loc door_search_loc = 0x0E54, 0x0A3F, 0x00;
+	obj door1;
+	obj door2;
 	list doors;
-	getObjectsInRange(doors, Q52G, 0x02);
+	getObjectsInRange(doors, door_search_loc, 0x02);
 	if (numInList(doors) > 0x00) {
-		Q4N0 = doors[0x00];
+		door1 = doors[0x00];
 	}
 	if (numInList(doors) > 0x01) {
-		Q4N1 = doors[0x01];
+		door2 = doors[0x01];
 	}
-	faceHere(Q5GT, 0x04);
-	setMaxFatigue(Q5GT, 0x00);
-	setCurFatigue(Q5GT, 0x00);
-	setMaxFatigue(Q5F1, 0x00);
-	setCurFatigue(Q5F1, 0x00);
-	setMaxFatigue(Q5GK, 0x00);
-	setCurFatigue(Q5GK, 0x00);
-	setMaxFatigue(Q5FQ, 0x00);
-	setCurFatigue(Q5FQ, 0x00);
-	attachScript(Q5GT, "tutsage");
-	attachScript(Q5F1, "tutarmorer");
-	attachScript(Q5F1, "tutprovisioner");
-	attachScript(Q5GK, "tutranger");
-	attachScript(Q5FQ, "tutdragon");
-	attachScript(Q5FN, "tutboard");
-	if (Q4N0 != NULL()) {
-		attachScript(Q4N0, "tutdoor");
+	faceHere(sage, 0x04);
+	setMaxFatigue(sage, 0x00);
+	setCurFatigue(sage, 0x00);
+	setMaxFatigue(armorer, 0x00);
+	setCurFatigue(armorer, 0x00);
+	setMaxFatigue(ranger, 0x00);
+	setCurFatigue(ranger, 0x00);
+	setMaxFatigue(dragon, 0x00);
+	setCurFatigue(dragon, 0x00);
+	attachScript(sage, "tutsage");
+	attachScript(armorer, "tutarmorer");
+	attachScript(armorer, "tutprovisioner");
+	attachScript(ranger, "tutranger");
+	attachScript(dragon, "tutdragon");
+	attachScript(board, "tutboard");
+	if (door1 != NULL()) {
+		attachScript(door1, "tutdoor");
 	}
-	if (Q4N1 != NULL()) {
-		attachScript(Q4N1, "tutdoor");
+	if (door2 != NULL()) {
+		attachScript(door2, "tutdoor");
 	}
 	create_board_post();
 	return(0x01);
@@ -186,20 +186,20 @@ trigger message("usedme") {
 
 trigger speech("*") {
 	list text;
-	string Q698;
+	string word;
 	split(text, arg);
-	Q698 = text[0x00];
+	word = text[0x00];
 	if (0x00) {
-		if (Q698 == "face") {
+		if (word == "face") {
 			systemMessage(this, "Dir:" + getFacing(this));
 		}
 		if (numInList(text) == 0x02) {
 			systemMessage(this, "2 in list");
-			Q698 = text[0x00];
-			if (Q698 == "state") {
-				Q698 = text[0x01];
-				int Q5Z4 = strtoi(Q698);
-				state = Q5Z4;
+			word = text[0x00];
+			if (word == "state") {
+				word = text[0x01];
+				int new_state = strtoi(word);
+				state = new_state;
 				set_hint_text();
 				systemMessage(this, "New State: " + state);
 				return(0x00);
@@ -207,8 +207,8 @@ trigger speech("*") {
 		}
 	}
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if (Q698 == "help") {
+		word = text[i];
+		if (word == "help") {
 			set_hint_text();
 			Q5QY(Q49J);
 			return(0x00);
@@ -306,8 +306,8 @@ trigger killedtarget {
 }
 
 trigger callback(0x000182AD) {
-	int Q4IJ = getDistanceInTiles(getLocation(this), Q52H);
-	if ((Q4IJ < 0x16) && (state == 0x13)) {
+	int dist = getDistanceInTiles(getLocation(this), Q52H);
+	if ((dist < 0x16) && (state == 0x13)) {
 		if (hasScript(getItemAtSlot(this, 0x01), "tutwisp")) {
 			state = 0x16;
 		} else {
@@ -317,7 +317,7 @@ trigger callback(0x000182AD) {
 		return(0x00);
 	}
 	if (0x00) {
-		systemMessage(this, "Dist:" + Q4IJ + ":" + getLocation(this) + ":" + getLocation(Q5FQ));
+		systemMessage(this, "Dist:" + dist + ":" + getLocation(this) + ":" + getLocation(Q5FQ));
 	}
 	callback(this, 0x03, 0x000182AD);
 	return(0x00);
@@ -352,8 +352,8 @@ trigger callback(0x0001046A) {
 trigger callback(0x0001046B) {
 	Q5MI++;
 	if (Q5MI > 0x02) {
-		string Q5Z9 = "Remember, you can ask me for 'help' if you need it.";
-		Q5QY(Q5Z9);
+		string msg = "Remember, you can ask me for 'help' if you need it.";
+		Q5QY(msg);
 		return(0x00);
 	}
 	Q5QY(Q49J);
@@ -368,7 +368,7 @@ trigger callback(0x0001046C) {
 }
 
 function void Q5QX() {
-	string Q68Y;
+	string msg;
 	Q5MI = 0x00;
 	switch(state) {
 	case 0x01
@@ -566,17 +566,17 @@ function void spawn_wisp() {
 	return();
 }
 
-function void Q5QY(string Q58D) {
+function void Q5QY(string msg) {
 	if (!hasObjVar(this, "curWisp")) {
 		spawn_wisp();
 	}
-	obj Q68X = getObjVar(this, "curWisp");
-	if (getDistanceInTiles(getLocation(this), getLocation(Q68X)) > 0x08) {
+	obj wisp = getObjVar(this, "curWisp");
+	if (getDistanceInTiles(getLocation(this), getLocation(wisp)) > 0x08) {
 		destroy_wisp();
-		Q5QY(Q58D);
+		Q5QY(msg);
 		return();
 	}
-	ebarkTo(Q68X, this, Q58D);
+	ebarkTo(wisp, this, msg);
 	return();
 }
 

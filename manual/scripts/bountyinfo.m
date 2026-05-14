@@ -35,16 +35,16 @@ trigger lookedat {
 	if (!isEditing(looker)) {
 		return(0x00);
 	}
-	string Q452 = "(active)";
+	string status_str = "(active)";
 	if (!is_active) {
-		Q452 = "(inactive)";
+		status_str = "(inactive)";
 	}
-	string Q520 = "???";
+	string descriptor = "???";
 	if (numInList(descriptor_list) > 0x00) {
-		int Q523 = descriptor_list[0x00];
-		Q520 = Q523;
+		int desc_val = descriptor_list[0x00];
+		descriptor = desc_val;
 	}
-	barkTo(this, looker, "Bounty for " + killer_name + " (" + objtoint(subject) + ") with " + Q520 + " kills and " + bounty + " gold. " + Q452);
+	barkTo(this, looker, "Bounty for " + killer_name + " (" + objtoint(subject) + ") with " + descriptor + " kills and " + bounty + " gold. " + status_str);
 	return(0x00);
 }
 

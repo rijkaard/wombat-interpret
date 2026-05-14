@@ -1,19 +1,19 @@
 inherits globals;
 
 trigger use {
-	list Q5DQ;
+	list args;
 	if (!hasObjVar(this, "unlocked")) {
 		bark(this, "This chest seems to be locked.");
 		return(0x00);
 	}
-	messageToRange(getLocation(this), 0x03, "chest_wall_fire_check", Q5DQ);
+	messageToRange(getLocation(this), 0x03, "chest_wall_fire_check", args);
 	return(0x01);
 }
 
 trigger message("chest_unlocked") {
-	int Q5DQ;
+	int val;
 	if (!hasObjVar(this, "unlocked")) {
-		setObjVar(this, "unlocked", Q5DQ);
+		setObjVar(this, "unlocked", val);
 	}
 	return(0x00);
 }

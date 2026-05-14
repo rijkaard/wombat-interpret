@@ -1,5 +1,5 @@
 trigger message("barknow") {
-	string Q5ZM = args[0x00];
-	bark(this, Q5ZM);
+	string text = args[0x00];
+	bark(this, text);
 	return(0x00);
 }

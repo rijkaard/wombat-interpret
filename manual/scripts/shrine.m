@@ -2,7 +2,7 @@ inherits spelskil;
 
 member int is_chaos_shrine;
 
-function int try_resurrect_target(obj target, int Q5XG) {
+function int try_resurrect_target(obj target, int is_chaos) {
 	loc shrine_loc = getLocation(this);
 	int shrine_z = getZ(shrine_loc);
 	loc target_loc = getLocation(target);
@@ -41,8 +41,8 @@ function int try_resurrect_target(obj target, int Q5XG) {
 }
 
 trigger enterrange(0x01) {
-	int Q527 = try_resurrect_target(target, is_chaos_shrine);
-	return(!Q527);
+	int resurrected = try_resurrect_target(target, is_chaos_shrine);
+	return(!resurrected);
 }
 
 trigger use {
@@ -52,49 +52,49 @@ trigger use {
 	}
 	return(0x00);
 	if (isDead(user)) {
-		int Q528 = try_resurrect_target(user, is_chaos_shrine);
+		int resurrected = try_resurrect_target(user, is_chaos_shrine);
 		return(0x00);
 	}
-	int Q5DG;
+	int worthy;
 	if (!getCompileFlag(0x01)) {
 		if (is_chaos_shrine) {
 			if (getNotoriety(user) < 0x00) {
-				Q5DG = 0x01;
+				worthy = 0x01;
 				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
 			}
 		} else {
 			if (getNotoriety(user) >= 0x00) {
-				Q5DG = 0x01;
+				worthy = 0x01;
 				barkTo(this, user, "Strive to continue on the path of benevolence.");
 			}
 		}
 	} else {
 		if (is_chaos_shrine) {
 			if (getKarmaLevel(user) < 0x00) {
-				Q5DG = 0x01;
+				worthy = 0x01;
 				barkTo(this, user, "Thy efforts for the resistance are rewarded.");
 			}
 		} else {
 			if (getKarmaLevel(user) >= 0x00) {
-				Q5DG = 0x01;
+				worthy = 0x01;
 				barkTo(this, user, "Strive to continue on the path of benevolence.");
 			}
 		}
 	}
-	if (Q5DG) {
+	if (worthy) {
 		doMobAnimation(user, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
 		restoreHP(user);
 	} else {
 		if (is_chaos_shrine) {
-			int Q4FG = getCurHP(user);
+			int cur_hp = getCurHP(user);
 			barkTo(this, user, "The weak deserve their fate.");
 			doMobAnimation(user, 0x374A, 0x0A, 0x0F, 0x00, 0x00);
-			setCurHP(user, Q4FG / 0x02 + 0x01);
+			setCurHP(user, cur_hp / 0x02 + 0x01);
 		} else {
-			int Q562 = getMaxHP(user);
-			int Q4WA = getHPLevel(user);
-			if (Q4WA < 0x32) {
-				setCurHP(user, Q562 / 0x02);
+			int max_hp = getMaxHP(user);
+			int hp_level = getHPLevel(user);
+			if (hp_level < 0x32) {
+				setCurHP(user, max_hp / 0x02);
 				doMobAnimation(user, 0x376A, 0x0A, 0x0F, 0x00, 0x00);
 				barkTo(this, user, "Do more to help others.");
 			} else {

@@ -31,7 +31,7 @@ trigger equip {
 }
 
 trigger unequip {
-	int Q463 = 0x00 - dex_modifier;
-	apply_stat_mod(unequippedfrom, 0x01, Q463);
+	int neg_dex_mod = 0x00 - dex_modifier;
+	apply_stat_mod(unequippedfrom, 0x01, neg_dex_mod);
 	return(0x01);
 }

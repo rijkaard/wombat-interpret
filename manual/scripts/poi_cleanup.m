@@ -6,9 +6,9 @@ trigger creation {
 }
 
 trigger callback(0x4C) {
-	list Q5J1;
-	getPlayersInRange(Q5J1, getLocation(this), 0x0F);
-	if (numInList(Q5J1) > 0x00) {
+	list nearby_players;
+	getPlayersInRange(nearby_players, getLocation(this), 0x0F);
+	if (numInList(nearby_players) > 0x00) {
 		callback(this, 0x012C, 0x4C);
 		return(0x00);
 	}

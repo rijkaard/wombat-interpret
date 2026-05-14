@@ -35,19 +35,19 @@ function int is_authorized_owner(obj mobile, obj pet) {
 }
 
 trigger use {
-	int Q4Q1;
-	obj Q491 = get_or_create_backpack(this);
-	if (Q491 == NULL()) {
+	int result;
+	obj pack = get_or_create_backpack(this);
+	if (pack == NULL()) {
 		return(0x00);
 	}
 	if (isDead(user)) {
 		return(0x00);
 	}
 	if (isEditing(user) || is_authorized_owner(user, this)) {
-		Q4Q1 = openContainer(user, Q491);
+		result = openContainer(user, pack);
 	} else {
 		if (testSkill(user, 0x1C)) {
-			Q4Q1 = openContainer(user, Q491);
+			result = openContainer(user, pack);
 		} else {
 			ebarkTo(user, user, "You fail to peek into the animal's pack.");
 		}
@@ -55,7 +55,7 @@ trigger use {
 	return(0x00);
 }
 
-function int can_access_pack(obj Q57P) {
+function int can_access_pack(obj accessor) {
 	if (isDead(user)) {
 		return(0x00);
 	}
@@ -76,23 +76,23 @@ trigger objaccess(0x08) {
 		return(0x01);
 	}
 	if (isContainer(usedon) && can_access_pack(user)) {
-		int Q4Q1 = openContainer(user, usedon);
+		int result = openContainer(user, usedon);
 	}
 	return(0x00);
 }
 
 trigger give {
-	obj Q491 = get_or_create_backpack(this);
-	if (Q491 == NULL()) {
+	obj backpack = get_or_create_backpack(this);
+	if (backpack == NULL()) {
 		return(0x00);
 	}
-	if (!canHold(Q491, givenobj)) {
+	if (!canHold(backpack, givenobj)) {
 		if (!isEditing(giver)) {
 			return(0x00);
 		}
 	}
 	if (isEditing(giver) || is_authorized_owner(giver, this)) {
-		int Q52Q = putObjContainer(givenobj, Q491);
+		int result = putObjContainer(givenobj, backpack);
 		return(0x01);
 	}
 	return(0x00);

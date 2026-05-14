@@ -18,18 +18,18 @@ trigger enterrange(0x00) {
 }
 
 trigger callback(0x26) {
-	int Q61Y = getObjType(this);
-	if (Q61Y == 0x1122) {
+	int tile_type = getObjType(this);
+	if (tile_type == 0x1122) {
 		setType(this, 0x1123);
 		shortCallback(this, 0x02, 0x26);
 		return(0x01);
 	}
-	if (Q61Y == 0x1123) {
+	if (tile_type == 0x1123) {
 		setType(this, 0x1124);
 		shortCallback(this, 0x02, 0x26);
 		return(0x01);
 	}
-	if (Q61Y == 0x1124) {
+	if (tile_type == 0x1124) {
 		setType(this, 0x01);
 		if (hasObjVar(this, "working")) {
 			removeObjVar(this, "working");

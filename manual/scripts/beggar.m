@@ -5,11 +5,11 @@ trigger enterrange(0x03) {
 		return(0x01);
 	}
 	if (isPlayer(target)) {
-		int Q5IR;
+		int guild_rank;
 		if (hasObjVar(target, "guildMember")) {
-			Q5IR = getObjVar(this, "guildMember");
+			guild_rank = getObjVar(this, "guildMember");
 		}
-		if (Q5IR == 0x03) {
+		if (guild_rank == 0x03) {
 			return(0x01);
 		} else {
 			if (canSeeObj(this, target)) {
@@ -18,10 +18,10 @@ trigger enterrange(0x03) {
 					lastFollowed = getObjVar(this, "lastFollowed");
 				}
 				if (lastFollowed != target) {
-					loc Q484 = getLocation(this);
-					loc Q5YL = getLocation(target);
-					int Q4ID = getDirectionInternal(Q484, Q5YL);
-					faceHere(this, Q4ID);
+					loc my_loc = getLocation(this);
+					loc target_loc = getLocation(target);
+					int dir = getDirectionInternal(my_loc, target_loc);
+					faceHere(this, dir);
 					bark(this, "Spare some gold friend?");
 					followNpc(this, target, 0x08);
 					callback(this, 0x0F, 0x1B);
@@ -48,15 +48,15 @@ trigger callback(0x1B) {
 		return(0x01);
 	}
 	obj victim = getObjVar(this, "lastFollowed");
-	obj Q52I = getLeader(this);
-	if (Q52I == NULL()) {
+	obj leader = getLeader(this);
+	if (leader == NULL()) {
 		return(0x00);
 	}
 	if (!isValid(victim) || (getDistanceInTiles(getLocation(this), getLocation(victim)) > 0x12)) {
 		return(0x00);
 	}
-	int Q5L6 = random(0x01, 0x04);
-	switch(Q5L6) {
+	int roll = random(0x01, 0x04);
+	switch(roll) {
 	case 0x01
 		barkTo(this, victim, "Just a few coins.");
 		break;

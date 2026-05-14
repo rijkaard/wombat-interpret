@@ -2,17 +2,17 @@ inherits globals;
 
 trigger message("TRAP") {
 	obj victim = args[0x00];
-	string Q58D = args[0x01];
+	string msg_key = args[0x01];
 	string me = "blah";
 	if (hasObjVar(this, "TrapTheMessage")) {
 		me = getObjVar(this, "TrapTheMessage");
 	}
-	if (me != Q58D) {
+	if (me != msg_key) {
 		return(0x00);
 	}
 	if (hasObjVar(this, "TrapDoesAnim")) {
-		int Q465 = getObjVar(this, "TrapDoesAnim");
-		switch(Q465) {
+		int anim_type = getObjVar(this, "TrapDoesAnim");
+		switch(anim_type) {
 		default
 			bark(this, "Nothing visible happens.");
 			break;
@@ -28,18 +28,18 @@ trigger message("TRAP") {
 		}
 	}
 	if (hasObjVar(this, "TrapPoisonLevel")) {
-		int Q5JA = getObjVar(this, "TrapPoisonLevel");
+		int poison_level = getObjVar(this, "TrapPoisonLevel");
 		barkTo(this, victim, "A tiny needle jabs at your finger!");
-		int Q5J9 = getObjVar(this, "TrapPoisonLevel");
-		setObjVar(victim, "poison_strength", Q5J9);
+		int poison_strength = getObjVar(this, "TrapPoisonLevel");
+		setObjVar(victim, "poison_strength", poison_strength);
 	}
 	if (hasObjVar(this, "TrapDamage")) {
 		loseHP(victim, getObjVar(this, "TrapDamage"));
 		bark(this, "You are hurt!");
 	}
 	if (hasObjVar(this, "TrapTeleportLoc")) {
-		loc Q4VS = getObjVar(this, "TrapTeleportLoc");
-		int Q64U = teleport(victim, Q4VS);
+		loc teleport_loc = getObjVar(this, "TrapTeleportLoc");
+		int teleport_result = teleport(victim, teleport_loc);
 	} else {
 		bark(this, "No teleportation set on trap.");
 	}

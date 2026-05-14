@@ -14,19 +14,19 @@ trigger creation {
 		}
 	}
 
-member string Q59W = getObjVar(this, "questFetchReason");
+member string fetch_reason = getObjVar(this, "questFetchReason");
 
-member int Q59V;
+member int fetch_obj_type;
 	if (hasObjVar(this, "questFetchObjType")) {
-		Q59V = getObjVar(this, "questFetchObjType");
+		fetch_obj_type = getObjVar(this, "questFetchObjType");
 	}
 
-member obj Q59U;
+member obj fetch_obj;
 
-member obj Q59N;
+member obj item_holder;
 	if (hasObjVar(this, "questFetchObject")) {
-		Q59U = getObjVar(this, "questFetchObject");
-		Q59N = getObjVar(this, "questItemHolder");
+		fetch_obj = getObjVar(this, "questFetchObject");
+		item_holder = getObjVar(this, "questItemHolder");
 	}
 	return(0x01);
 }
@@ -54,18 +54,18 @@ trigger 0x64 enterrange(0x05) {
 }
 
 trigger give {
-	int Q4QI = 0x00;
+	int matched = 0x00;
 	if (Q59U != NULL()) {
 		if (givenobj == Q59U) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		if (getObjType(givenobj) == Q59V) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		return(0x01);
 	}
 	complete_quest_and_reward(this, giver, 0x01);

@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int do_cure(obj user, obj usedon, int Q4PO) {
+function int do_cure(obj user, obj usedon, int mana_cost) {
 	int poisoned_flag = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		loc user_loc = getLocation(user);

@@ -10,8 +10,8 @@ trigger creation {
 }
 
 trigger wasdropped {
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x09A9
 	case 0x0E7E
 		update_facing_type(0x09A9, 0x0E7E, 0x09A9, 0x0E7E);

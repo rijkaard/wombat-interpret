@@ -20,11 +20,11 @@ trigger message("destroyVirtueShield") {
 }
 
 trigger creation {
-	int Q4Q1 = makeValueless(this);
+	int ok = makeValueless(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	int Q4Q1 = makeValueless(this);
+	int result = makeValueless(this);
 	return(0x01);
 }

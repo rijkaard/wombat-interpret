@@ -1,26 +1,26 @@
 trigger creation {
 	overloadWeight(this, 0x02);
 	if (isWeapon(this)) {
-		int Q68O = 0x00;
+		int weapon_type = 0x00;
 		if (isSlashing(this)) {
-			Q68O = 0x01;
+			weapon_type = 0x01;
 		}
 		if (isBashing(this)) {
-			Q68O = 0x02;
+			weapon_type = 0x02;
 		}
 		if (isPiercing(this)) {
-			Q68O = 0x03;
+			weapon_type = 0x03;
 		}
 		if (isRanged(this)) {
-			Q68O = 0x04;
+			weapon_type = 0x04;
 		}
-		if (Q68O > 0x00) {
-			int Q5Z4 = 0x3C + Q68O;
-			int Q527 = applyWeaponTemplate(this, Q5Z4);
+		if (weapon_type > 0x00) {
+			int template_id = 0x3C + weapon_type;
+			int result = applyWeaponTemplate(this, template_id);
 		}
-		string Q5C2;
-		Q5C2 = getWeaponName(this) + " (practice weapon)";
-		setObjVar(this, "lookAtText", Q5C2);
+		string look_text;
+		look_text = getWeaponName(this) + " (practice weapon)";
+		setObjVar(this, "lookAtText", look_text);
 	}
 	return(0x01);
 }

@@ -3,9 +3,9 @@ inherits spelskil;
 trigger callback(0x2E) {
 	int newType = getObjVar(this, "newType");
 	setType(this, newType);
-	int Q67X = getObjVar(this, "walltype");
-	int Q67U = getObjVar(this, "walldur");
-	switch(Q67X) {
+	int wall_type = getObjVar(this, "walltype");
+	int wall_dur = getObjVar(this, "walldur");
+	switch(wall_type) {
 	case 0x00
 		attachScript(this, "ff_trig");
 		break;
@@ -23,6 +23,6 @@ trigger callback(0x2E) {
 		break;
 	}
 	attachScript(this, "destroy");
-	callback(this, Q67U, 0x1E);
+	callback(this, wall_dur, 0x1E);
 	return(0x00);
 }

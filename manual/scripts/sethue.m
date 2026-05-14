@@ -8,7 +8,7 @@ trigger use {
 		x = 0x0961;
 	}
 	setHue(this, x);
-	string Q4XU = x;
-	bark(this, Q4XU);
+	string hue_str = x;
+	bark(this, hue_str);
 	return(0x01);
 }

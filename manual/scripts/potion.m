@@ -31,20 +31,20 @@ function int start_drink(obj user) {
 }
 
 trigger use {
-	int Q53K = gold_amount_str;
+	int power = gold_amount_str;
 	if (hasObjVar(this, "power")) {
-		Q53K = getObjVar(this, "power");
+		power = getObjVar(this, "power");
 	}
 	if (!start_drink(user)) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);
-	if (!apply_stat_effect_if_absent(user, stat_type, Q53K, delay_ticks)) {
+	if (!apply_stat_effect_if_absent(user, stat_type, power, delay_ticks)) {
 		systemMessage(user, "You are already under a similar effect.");
 	} else {
 		doMobAnimation(user, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
-		sfx(getLocation(user), get_stat_effect_sfx_id(stat_type, Q53K), 0x00);
-		obj Q4NN = createGlobalObjectOn(this, 0x0F0E);
+		sfx(getLocation(user), get_stat_effect_sfx_id(stat_type, power), 0x00);
+		obj empty_bottle = createGlobalObjectOn(this, 0x0F0E);
 		deleteObject(this);
 	}
 	return(0x00);

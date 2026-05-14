@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-function int teleport_through_moongate(obj it, obj Q68S) {
+function int teleport_through_moongate(obj it, obj mobile) {
 	if (isShopkeeper(mobile)) {
 		return(0x00);
 	}
@@ -60,7 +60,7 @@ trigger enterrange(0x00) {
 
 trigger use {
 	if (getLocation(this) == getLocation(user)) {
-		int Q527 = teleport_through_moongate(this, user);
+		int ok = teleport_through_moongate(this, user);
 	}
 	return(0x00);
 }

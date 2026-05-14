@@ -1,15 +1,15 @@
 trigger creation {
-	int Q5DQ;
+	int zero;
 	setType(this, 0x124B);
-	setObjVar(this, "MaidenClosed", Q5DQ);
+	setObjVar(this, "MaidenClosed", zero);
 	return(0x00);
 }
 
 trigger use {
-	int Q5DQ;
-	loc Q59R = getLocation(this);
-	loc Q5H8 = getLocation(user);
-	if (getDistanceInTiles(Q59R, Q5H8) > 0x02) {
+	int zero;
+	loc this_loc = getLocation(this);
+	loc user_loc = getLocation(user);
+	if (getDistanceInTiles(this_loc, user_loc) > 0x02) {
 		ebarkTo(user, user, "If you had been closer, you might have stepped in and met a gruesome fate!");
 		return(0x00);
 	}
@@ -19,7 +19,7 @@ trigger use {
 	if (hasObjVar(this, "MaidenClosed")) {
 		setType(this, 0x1249);
 		removeObjVar(this, "MaidenClosed");
-		setObjVar(this, "MaidenOpen", Q5DQ);
+		setObjVar(this, "MaidenOpen", zero);
 		callBack(this, 0x0A, 0x01);
 		ebarkTo(user, user, "Hmm... you suspect that if you used this again, it might hurt.");
 		return(0x00);
@@ -27,14 +27,14 @@ trigger use {
 	if (hasObjVar(this, "MaidenOpen")) {
 		setType(this, 0x124B);
 		removeObjVar(this, "MaidenOpen");
-		setObjVar(this, "MaidenWorking", Q5DQ);
+		setObjVar(this, "MaidenWorking", zero);
 		callBack(this, 0x01, 0x03);
 		callBack(this, 0x05, 0x02);
-		int Q69K = getX(Q59R) + 0x01;
-		int Q69T = getY(Q59R) + 0x01;
-		int Q6A2 = getZ(Q59R);
-		loc Q63E = Q69K, Q69T, Q6A2;
-		if (!teleport(user, Q59R)) {
+		int x = getX(this_loc) + 0x01;
+		int y = getY(this_loc) + 0x01;
+		int z = getZ(this_loc);
+		loc adj_loc = x, y, z;
+		if (!teleport(user, this_loc)) {
 		}
 		loseHP(user, dice(0x0A, 0x03));
 		return(0x01);
@@ -50,7 +50,7 @@ trigger callback(0x01) {
 }
 
 trigger callback(0x02) {
-	int Q5DQ;
+	int zero;
 	if (hasObjVar(this, "MaidenWorking")) {
 		removeObjVar(this, "MaidenWorking");
 	}
@@ -58,7 +58,7 @@ trigger callback(0x02) {
 		removeObjVar(this, "MaidenOpen")}
 	if (!hasObjVar(this, "MaidenClosed")) {
 		setType(this, 0x124B);
-		setObjVar(this, "MaidenClosed", Q5DQ);
+		setObjVar(this, "MaidenClosed", zero);
 	}
 	return(0x00);
 }

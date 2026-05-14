@@ -18,7 +18,7 @@ trigger message("towncrierremove") {
 	return(0x01);
 }
 
-function void broadcast_to_criers(string Q56W, list args) {
+function void broadcast_to_criers(string msg_key, list args) {
 	int num = numInList(crier_list);
 	for (int i = 0x00; i < num; i++) {
 		obj it = crier_list[i];

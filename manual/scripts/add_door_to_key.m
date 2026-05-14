@@ -1,9 +1,9 @@
 inherits lock_it;
 
-function int attach_lockable_to_key(obj Q4MZ, obj key) {
-	list Q5Z5;
-	int Q51N = getObjType(key);
-	switch(Q51N) {
+function int attach_lockable_to_key(obj lockable, obj key) {
+	list unlock_list;
+	int key_type = getObjType(key);
+	switch(key_type) {
 	case 0x100E
 	case 0x100F
 	case 0x1010
@@ -16,31 +16,31 @@ function int attach_lockable_to_key(obj Q4MZ, obj key) {
 		break;
 	}
 	if (hasObjVar(key, "whatIUnlock")) {
-		getObjListVar(Q5Z5, key, "whatIUnlock");
+		getObjListVar(unlock_list, key, "whatIUnlock");
 	}
-	appendToList(Q5Z5, Q4MZ);
-	setObjVar(key, "whatIUnlock", Q5Z5);
+	appendToList(unlock_list, lockable);
+	setObjVar(key, "whatIUnlock", unlock_list);
 	return(0x01);
 }
 
-function int can_unlock(obj key, obj Q4MZ) {
+function int can_unlock(obj key, obj target) {
 	if (!hasObjVar(key, "whatIUnlock")) {
 		return(0x00);
 	}
-	list Q665;
-	getObjListVar(Q665, key, "whatIUnlock");
-	if (isInList(Q665, Q4MZ)) {
+	list unlock_list;
+	getObjListVar(unlock_list, key, "whatIUnlock");
+	if (isInList(unlock_list, target)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int toggle_lock(obj key, obj Q4MZ) {
-	if (!hasObjVar(Q4MZ, "isLocked")) {
-		int one = getObjVar(Q4MZ, "lockLevel");
-		setObjVar(Q4MZ, "isLocked", one);
+function int toggle_lock(obj key, obj lockable) {
+	if (!hasObjVar(lockable, "isLocked")) {
+		int one = getObjVar(lockable, "lockLevel");
+		setObjVar(lockable, "isLocked", one);
 		return(0x01);
 	}
-	removeObjVar(Q4MZ, "isLocked");
+	removeObjVar(lockable, "isLocked");
 	return(0x00);
 }

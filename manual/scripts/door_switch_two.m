@@ -1,9 +1,9 @@
 trigger use {
-	loc Q4N2 = 0x14AF, 0x0244, 0x00;
-	list Q5DQ;
+	loc broadcast_loc = 0x14AF, 0x0244, 0x00;
+	list msg_args;
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		messageToRange(Q4N2, 0x02, "unlocked", Q5DQ);
+		messageToRange(broadcast_loc, 0x02, "unlocked", msg_args);
 		setType(this, 0x1090);
 		callback(this, 0x02, 0x01);
 	}

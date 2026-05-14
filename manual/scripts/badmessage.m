@@ -9,7 +9,7 @@ function void clear_bad_person_flag(obj it) {
 }
 
 trigger callback(0x87) {
-	obj Q68S = NULL();
+	obj player = NULL();
 	if (hasObjVar(this, "badPerson")) {
 		systemMessage(this, "What message do you wish to send to the player?");
 		textEntry(this, this, 0x19, 0x00, "");
@@ -31,15 +31,15 @@ trigger textentry(0x19) {
 		clear_bad_person_flag(this);
 		return(0x00);
 	}
-	obj Q5HY = getObjVar(this, "badPerson");
-	string Q4DW = "dc tell ";
-	concat(Q4DW, objToStr(Q5HY));
-	concat(Q4DW, " GM ");
-	concat(Q4DW, text);
-	doSCommand(this, Q4DW);
-	string Q4TU = "Sent: ";
-	concat(Q4TU, text);
-	systemMessage(this, Q4TU);
+	obj bad_person = getObjVar(this, "badPerson");
+	string cmd = "dc tell ";
+	concat(cmd, objToStr(bad_person));
+	concat(cmd, " GM ");
+	concat(cmd, text);
+	doSCommand(this, cmd);
+	string msg = "Sent: ";
+	concat(msg, text);
+	systemMessage(this, msg);
 	clear_bad_person_flag(this);
 	return(0x01);
 }

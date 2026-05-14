@@ -3,15 +3,15 @@ inherits multistuff;
 member int decay_count;
 
 trigger decay {
-	obj Q5AK = getMultiSlaveId(this);
-	int Q4H6 = getobjvar_int(Q5AK, "decayvisits");
-	if (Q4H6 < 0x0B40) {
-		Q4H6 = Q4H6 + 0x01;
-		setObjVar(Q5AK, "decayvisits", Q4H6);
+	obj multi = getMultiSlaveId(this);
+	int visit_count = getobjvar_int(multi, "decayvisits");
+	if (visit_count < 0x0B40) {
+		visit_count = visit_count + 0x01;
+		setObjVar(multi, "decayvisits", visit_count);
 		return(0x00);
 	}
-	resetMultiCarriedDecay(Q5AK);
-	int Q4H4 = 0x01;
-	intRet(Q4H4);
+	resetMultiCarriedDecay(multi);
+	int ret = 0x01;
+	intRet(ret);
 	return(0x01);
 }

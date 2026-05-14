@@ -16,7 +16,7 @@ trigger equip {
 
 trigger creation {
 	setHue(this, 0x53);
-	int Q527 = applyWeaponTemplate(this, 0x3D);
+	int result = applyWeaponTemplate(this, 0x3D);
 	setObjVar(this, "lookAtText", "a glass sword");
 	return(0x01);
 }

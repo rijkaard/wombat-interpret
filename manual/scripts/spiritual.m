@@ -3,13 +3,13 @@ inherits sndfx;
 member obj teleport_target;
 
 trigger speech("Om Om Om") {
-	list Q5HT;
+	list mobs;
 	setObjVar(speaker, "spokeMantra", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeMantra")) {
-			removeObjVar(Q5HT[i], "spokeMantra");
-			teleport_target = Q5HT[i];
+	getMobsAt(mobs, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		if (hasObjVar(mobs[i], "spokeMantra")) {
+			removeObjVar(mobs[i], "spokeMantra");
+			teleport_target = mobs[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}
@@ -20,13 +20,13 @@ trigger speech("Om Om Om") {
 }
 
 trigger speech("om om om") {
-	list Q5HT;
+	list mobs_at_loc;
 	setObjVar(speaker, "spokeMantra", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeMantra")) {
-			removeObjVar(Q5HT[i], "spokeMantra");
-			teleport_target = Q5HT[i];
+	getMobsAt(mobs_at_loc, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs_at_loc); i++) {
+		if (hasObjVar(mobs_at_loc[i], "spokeMantra")) {
+			removeObjVar(mobs_at_loc[i], "spokeMantra");
+			teleport_target = mobs_at_loc[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}
@@ -37,13 +37,13 @@ trigger speech("om om om") {
 }
 
 trigger speech("OM OM OM") {
-	list Q5HT;
+	list mobs;
 	setObjVar(speaker, "spokeMantra", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeMantra")) {
-			removeObjVar(Q5HT[i], "spokeMantra");
-			teleport_target = Q5HT[i];
+	getMobsAt(mobs, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		if (hasObjVar(mobs[i], "spokeMantra")) {
+			removeObjVar(mobs[i], "spokeMantra");
+			teleport_target = mobs[i];
 			callback(this, 0x01, 0x2F);
 		}
 	}

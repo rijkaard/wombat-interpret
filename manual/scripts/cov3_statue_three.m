@@ -1,14 +1,14 @@
 inherits globals;
 
 trigger enterrange(0x03) {
-	string Q5ZM = "Go no farther, lest ye face thy death!";
-	list Q56U = Q5ZM;
+	string bark_msg = "Go no farther, lest ye face thy death!";
+	list args = bark_msg;
 	if (!hasObjVar(this, "working")) {
 		if (!hasObjVar(target, "CovetousListenToStatueSpeakTwo")) {
 			setObjVar(this, "working", 0x01);
 			callback(this, 0x19, 0x24);
-			bark(this, Q5ZM);
-			messageToRange(getLocation(this), 0x05, "barknow", Q56U);
+			bark(this, bark_msg);
+			messageToRange(getLocation(this), 0x05, "barknow", args);
 			setObjVar(target, "CovetousListenToStatueSpeakTwo", 0x01);
 		}
 	}

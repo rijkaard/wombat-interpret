@@ -36,12 +36,12 @@ trigger use {
 
 trigger callback(0x2F) {
 	state = 0x00;
-	int Q465 = 0x373A + (0x10 * random(0x00, 0x03));
-	doLocAnimation(dest, Q465, 0x0A, 0x10, 0x00, 0x00);
+	int anim_id = 0x373A + (0x10 * random(0x00, 0x03));
+	doLocAnimation(dest, anim_id, 0x0A, 0x10, 0x00, 0x00);
 	fuel--;
-	string Q58D = fuel;
-	Q58D = "a fireworks wand with " + Q58D + " charges.";
-	setObjVar(this, "lookAtText", Q58D);
+	string desc = fuel;
+	desc = "a fireworks wand with " + desc + " charges.";
+	setObjVar(this, "lookAtText", desc);
 	if (fuel < 0x00) {
 		deleteObject(this);
 		return(0x00);

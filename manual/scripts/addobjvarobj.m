@@ -16,14 +16,14 @@ trigger targetobj {
 		systemMessage(user, "What would you like to add " + getName(usedon) + " to?");
 		targetObj(user, this);
 	} else {
-		string Q5FA;
+		string var_name;
 		if (hasObjVar(this, "objVarListSetName")) {
-			Q5FA = getObjVar(this, "objVarListSetName");
-			int Q4Q1 = addToObjVarListSet(usedon, Q5FA, item_to_add);
+			var_name = getObjVar(this, "objVarListSetName");
+			int result = addToObjVarListSet(usedon, var_name, item_to_add);
 		}
 		if (hasObjVar(this, "objVarObjName")) {
-			Q5FA = getObjVar(this, "objVarObjName");
-			setObjVar(usedon, Q5FA, item_to_add);
+			var_name = getObjVar(this, "objVarObjName");
+			setObjVar(usedon, var_name, item_to_add);
 		}
 	}
 	return(0x00);

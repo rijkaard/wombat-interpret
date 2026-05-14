@@ -1,11 +1,11 @@
 inherits globals;
 
 trigger use {
-	loc Q4N2 = 0x158D, 0xB2, 0x00;
-	list Q5DQ;
+	loc broadcast_loc = 0x158D, 0xB2, 0x00;
+	list args;
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		messageToRange(Q4N2, 0x0A, "unlock", Q5DQ);
+		messageToRange(broadcast_loc, 0x0A, "unlock", args);
 		setType(this, 0x108D);
 		callback(this, 0x01, 0x24);
 	}
@@ -13,11 +13,11 @@ trigger use {
 }
 
 trigger callback(0x24) {
-	int Q5A2 = getObjType(this);
+	int cur_type = getObjType(this);
 	int newType;
-	loc Q4N2 = 0x158D, 0xB2, 0x00;
-	list Q5DQ;
-	switch(Q5A2) {
+	loc range_loc = 0x158D, 0xB2, 0x00;
+	list args;
+	switch(cur_type) {
 	case 0x108D
 		newType = 0x108C;
 		callback(this, 0x01, 0x24);
@@ -27,9 +27,9 @@ trigger callback(0x24) {
 		callback(this, 0x3C, 0x24);
 		break;
 	case 0x108E
-		newType = Q5A2;
+		newType = cur_type;
 		removeObjVar(this, "working");
-		messageToRange(Q4N2, 0x01, "reset", Q5DQ);
+		messageToRange(range_loc, 0x01, "reset", args);
 		break;
 	}
 	setType(this, newType);

@@ -1,11 +1,11 @@
 inherits globals;
 
 trigger use {
-	loc Q5QP = 0x14CA, 0x0247, 0x00;
-	list Q5DQ;
+	loc broadcast_loc = 0x14CA, 0x0247, 0x00;
+	list args;
 	if ((getObjType(this) == 0x108C) && (!hasObjVar(this, "working"))) {
 		setObjVar(this, "working", 0x01);
-		messageToRange(Q5QP, 0x01, "unlocked", Q5DQ);
+		messageToRange(broadcast_loc, 0x01, "unlocked", args);
 		setType(this, 0x108D);
 		callback(this, 0x02, 0x24);
 	}

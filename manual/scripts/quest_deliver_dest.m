@@ -7,18 +7,18 @@ trigger creation {
 		return(0x01);
 	}
 
-member obj Q59U = getObjVar(this, "questDeliverObjectRec");
+member obj deliver_obj = getObjVar(this, "questDeliverObjectRec");
 	return(0x01);
 }
 
 trigger give {
-	int Q4QI = 0x00;
+	int matched = 0x00;
 	if (Q59U != NULL()) {
 		if (givenobj == Q59U) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		return(0x01);
 	}
 	complete_quest_and_reward(this, giver, 0x01);

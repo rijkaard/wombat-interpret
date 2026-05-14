@@ -1,5 +1,5 @@
-function int isOnAnyMulti(obj Q68S) {
-	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+function int isOnAnyMulti(obj target) {
+	return(isAnyMultiBelow(getLocation(target)) != NULL());
 }
 
 function int is_multi_at(loc where) {
@@ -145,9 +145,9 @@ function void reveal(obj Q61K) {
 	return();
 }
 
-function void hide(obj Q61K) {
-	if (!isInvisible(Q61K)) {
-		setInvisible(Q61K, 0x01);
+function void hide(obj target) {
+	if (!isInvisible(target)) {
+		setInvisible(target, 0x01);
 	}
 	return();
 }
@@ -209,8 +209,8 @@ function void relay_message(obj recipient, string msg, list args) {
 	return();
 }
 
-function int isHumanBodyType(int Q65M) {
-	return((Q65M == 0x0190) || (Q65M == 0x0191));
+function int isHumanBodyType(int body_type) {
+	return((body_type == 0x0190) || (body_type == 0x0191));
 }
 
 function int is_human_corpse(obj it) {
@@ -296,7 +296,7 @@ function int count_forge_items(obj user, int do_use, loc where) {
 	return(count);
 }
 
-function void reveal_and_notify(obj Q61K) {
+function void reveal_and_notify(obj target) {
 	reveal(target, 0x00);
 	list args;
 	message(target, "uninvis", args);
@@ -324,15 +324,15 @@ function int is_in_lost_lands(loc where) {
 	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
 }
 
-function int is_leaving_britannia(loc Q5U8, loc dest) {
+function int is_leaving_britannia(loc origin, loc dest) {
 	return(is_in_lost_lands(origin) && (!is_in_lost_lands(dest)));
 }
 
-function int is_entering_britannia(loc Q5U8, loc dest) {
+function int is_entering_britannia(loc origin, loc dest) {
 	return((!is_in_lost_lands(origin)) && is_in_lost_lands(dest));
 }
 
-function int is_crossing_britannia_boundary(loc Q5U8, loc dest) {
+function int is_crossing_britannia_boundary(loc origin, loc dest) {
 	return(is_entering_britannia(origin, dest) || is_leaving_britannia(origin, dest));
 }
 
@@ -363,7 +363,7 @@ function int is_restricted_npc_type(obj it) {
 	return(0x00);
 }
 
-function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
+function int can_mobile_cross_boundary(obj mobile, loc origin, loc dest) {
 	if (isPlayer(mobile)) {
 		if (is_entering_britannia(origin, dest)) {
 			if (isGoldAccount(mobile)) {
@@ -392,7 +392,7 @@ function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
 	return(0x01);
 }
 
-function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+function int check_britannia_boundary_allowed(obj mobile, loc origin, loc dest, string action) {
 	if (!can_mobile_cross_boundary(mobile, origin, dest)) {
 		string msg = "You must be a registered UO Gold user to ";
 		concat(msg, action);

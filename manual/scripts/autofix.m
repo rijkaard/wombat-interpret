@@ -9,28 +9,28 @@ trigger callback(0x77) {
 	list where;
 	appendToList(where, NULL());
 	list equipped;
-	int Q5ZD;
-	for (int Q525 = 0x01; Q525 < 0x1A; Q525++) {
-		obj it = getItemAtSlot(this, Q525);
+	int ret;
+	for (int slot = 0x01; slot < 0x1A; slot++) {
+		obj it = getItemAtSlot(this, slot);
 		appendToList(where, it);
 		if (it != NULL()) {
-			Q5ZD = putObjContainer(it, this);
+			ret = putObjContainer(it, this);
 		}
 	}
-	list Q5DS;
-	message(this, "cancelmagic", Q5DS);
-	for (int Q518 = 0x00; Q518 < 0x03; Q518++) {
-		Q5ZD = setStatMod(this, Q518, 0x00);
+	list args;
+	message(this, "cancelmagic", args);
+	for (int stat = 0x00; stat < 0x03; stat++) {
+		ret = setStatMod(this, stat, 0x00);
 	}
 	int i;
 	for (i = 0x00; i < 0x2E; i++) {
-		Q5ZD = setSkillMod(this, i, 0x00);
+		ret = setSkillMod(this, i, 0x00);
 	}
 	int num = numInList(where);
 	for (int m = 0x00; m < num; m++) {
-		obj Q68D = where[m];
-		if (Q68D != NULL()) {
-			Q5ZD = equipObj(Q68D, this, m);
+		obj item = where[m];
+		if (item != NULL()) {
+			ret = equipObj(item, this, m);
 		}
 	}
 	return(0x01);

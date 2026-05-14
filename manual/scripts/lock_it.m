@@ -2,12 +2,12 @@ inherits globals;
 
 member int lockLevel;
 
-function int lock_it(obj Q4XN, int start, int stop) {
-	if (!hasObjVar(Q4XN, "isLocked")) {
-		attachScript(Q4XN, "locked");
+function int lock_it(obj target, int start, int stop) {
+	if (!hasObjVar(target, "isLocked")) {
+		attachScript(target, "locked");
 		lockLevel = random(start, stop);
-		setObjVar(Q4XN, "isLocked", lockLevel);
-		setObjVar(Q4XN, "lockLevel", lockLevel);
+		setObjVar(target, "isLocked", lockLevel);
+		setObjVar(target, "lockLevel", lockLevel);
 		return(0x01);
 	}
 	return(0x00);

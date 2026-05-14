@@ -24,11 +24,11 @@ trigger lookedat {
 		return(0x00);
 	}
 	systemMessage(looker, "Messages for " + objtoint(recipient) + ":");
-	int Q5T8 = numInList(message_queue);
+	int count = numInList(message_queue);
 	printList(message_queue);
-	for (int i = 0x00; i < Q5T8; i++) {
-		string Q56S = oprlist(message_queue[0x00], 0x00);
-		systemMessage(looker, Q56S);
+	for (int i = 0x00; i < count; i++) {
+		string msg = oprlist(message_queue[0x00], 0x00);
+		systemMessage(looker, msg);
 	}
 	return(0x00);
 }
@@ -57,12 +57,12 @@ trigger message("consolidate") {
 	if (this == sender) {
 		return(0x01);
 	}
-	obj Q5R4 = args[0x00];
-	if (recipient != Q5R4) {
+	obj target_recipient = args[0x00];
+	if (recipient != target_recipient) {
 		return(0x01);
 	}
-	int Q5T8 = numInList(message_queue);
-	for (int i = 0x00; i < Q5T8; i++) {
+	int count = numInList(message_queue);
+	for (int i = 0x00; i < count; i++) {
 		message(sender, "addMessage", message_queue[0x00]);
 		removeItem(message_queue, 0x00);
 	}
@@ -79,26 +79,26 @@ trigger message("collect") {
 		deliver_messages();
 		return(0x01);
 	}
-	loc Q5XM = args[0x00];
-	if (!isInMap(Q5XM)) {
-		int Q4Q1 = teleportNoFall(this, Q5XM);
+	loc dest = args[0x00];
+	if (!isInMap(dest)) {
+		int result = teleportNoFall(this, dest);
 	}
 	return(0x01);
 }
 
 function void teleported() {
-	loc Q4WK = getRelayLoc(recipient);
-	if (getLocation(this) == Q4WK) {
+	loc relay_loc = getRelayLoc(recipient);
+	if (getLocation(this) == relay_loc) {
 		list args;
 		appendToList(args, recipient);
-		messageToRange(Q4WK, 0x01, "consolidate", args);
+		messageToRange(relay_loc, 0x01, "consolidate", args);
 		clearList(args);
 		multiMessage(recipient, "requestCollection", args);
 	} else {
 		if (isValid(recipient)) {
 			deliver_messages();
 		} else {
-			int Q4Q1 = teleportNoFall(this, Q4WK);
+			int teleport_result = teleportNoFall(this, relay_loc);
 		}
 	}
 	return();

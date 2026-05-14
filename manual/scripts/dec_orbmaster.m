@@ -27,8 +27,8 @@ trigger message("makeMeTalk") {
 }
 
 trigger message("newAddition") {
-	string Q45J = args[0x00];
-	appendToList(phrases, Q45J);
+	string phrase = args[0x00];
+	appendToList(phrases, phrase);
 	if (numInList(phrases) > 0x00) {
 		removeItem(phrases, 0x00);
 	}

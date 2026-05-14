@@ -18,8 +18,8 @@ function int get_toggled_type(int obj_type) {
 }
 
 trigger use {
-	int Q5F8 = getObjType(this);
-	int Q63F = get_toggled_type(getObjType(this));
-	setType(this, Q63F);
+	int cur_type = getObjType(this);
+	int toggle_id = get_toggled_type(getObjType(this));
+	setType(this, toggle_id);
 	return(0x01);
 }

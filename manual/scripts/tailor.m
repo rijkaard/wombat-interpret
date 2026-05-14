@@ -42,9 +42,9 @@ trigger targetobj {
 	}
 	crafter = user;
 	material_obj = usedon;
-	int Q4Q1;
-	int Q66S = getObjType(usedon);
-	switch(Q66S) {
+	int res_result;
+	int obj_type = getObjType(usedon);
+	switch(obj_type) {
 	case 0x0F95
 	case 0x0F96
 	case 0x0F97
@@ -71,12 +71,12 @@ trigger targetobj {
 			attachscript(material_obj, "removeinuse");
 			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 		if (material_amount > 0x00) {
 			is_cloth_bolt = 0x01;
 			material_hue = getHue(material_obj);
-			list Q4DM = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc";
-			selectType(crafter, this, 0x11, "Choose a category.", Q4DM);
+			list cloth_categories = 0x1517, "shirts", 0x1539, "pants", 0x153D, "misc";
+			selectType(crafter, this, 0x11, "Choose a category.", cloth_categories);
 		} else {
 			bark(user, "There's no cloth on that");
 			if (hasObjVar(material_obj, "inUse")) {
@@ -118,7 +118,7 @@ trigger targetobj {
 			attachscript(material_obj, "removeinuse");
 			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+		res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 		if (material_amount > 0x00) {
 			is_cloth_bolt = 0x01;
 			material_hue = getHue(material_obj);
@@ -159,7 +159,7 @@ trigger targetobj {
 			attachscript(material_obj, "removeinuse");
 			callback(material_obj, 0x3C, 0x1B);
 		}
-		Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+		res_result = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
 		if (material_amount > 0x00) {
 			is_cloth_bolt = 0x00;
 			list leather = 0x1710, "footwear", 0x13CC, "leather armor", 0x13DB, "studded armor", 0x1C02, "female armor";
@@ -245,7 +245,7 @@ trigger typeselected(0x13) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	int res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -286,7 +286,7 @@ trigger typeselected(0x14) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	int res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -333,7 +333,7 @@ trigger typeselected(0x15) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	int res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -372,7 +372,7 @@ trigger typeselected(0x3B) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
+	int res_result = getResource(material_amount, material_obj, "cloth", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -396,20 +396,20 @@ trigger typeselected(0x3B) {
 trigger typeselected(0x12) {
 	switch(listindex) {
 	case 0x01
-		list Q5SU = 0x170B, "Boots - take 8 leather.", 0x170D, "Sandals - take 4 leather.", 0x1710, "Shoes - take 6 leather.", 0x1712, "Thigh boots - take 10 leather.";
-		selectType(crafter, this, 0x26, "What kind of shoes?", Q5SU);
+		list footwear_list = 0x170B, "Boots - take 8 leather.", 0x170D, "Sandals - take 4 leather.", 0x1710, "Shoes - take 6 leather.", 0x1712, "Thigh boots - take 10 leather.";
+		selectType(crafter, this, 0x26, "What kind of shoes?", footwear_list);
 		break;
 	case 0x02
-		list Q52K = 0x13C7, "Leather gorget - takes 4 leather.", 0x13C6, "Leather gloves - takes 6 leather.", 0x13C5, "Leather sleeves - takes 8 leather.", 0x13CB, "Leather leggings - takes 10 leather.", 0x13CC, "Leather tunic - takes 12 leather.";
-		selectType(crafter, this, 0x16, "What kind of leather armor?", Q52K);
+		list leather_armor_list = 0x13C7, "Leather gorget - takes 4 leather.", 0x13C6, "Leather gloves - takes 6 leather.", 0x13C5, "Leather sleeves - takes 8 leather.", 0x13CB, "Leather leggings - takes 10 leather.", 0x13CC, "Leather tunic - takes 12 leather.";
+		selectType(crafter, this, 0x16, "What kind of leather armor?", leather_armor_list);
 		break;
 	case 0x03
-		list Q5XD = 0x13D6, "Studded gorget - takes 6 leather.", 0x13D5, "Studded gloves - takes 8 leather.", 0x13D4, "Studded sleeves - takes 10 leather.", 0x13DA, "Studded leggings - takes 12 leather.", 0x13DB, "Studded tunic - takes 14 leather.";
-		selectType(crafter, this, 0x17, "What kind of studded armor?", Q5XD);
+		list studded_armor_list = 0x13D6, "Studded gorget - takes 6 leather.", 0x13D5, "Studded gloves - takes 8 leather.", 0x13D4, "Studded sleeves - takes 10 leather.", 0x13DA, "Studded leggings - takes 12 leather.", 0x13DB, "Studded tunic - takes 14 leather.";
+		selectType(crafter, this, 0x17, "What kind of studded armor?", studded_armor_list);
 		break;
 	case 0x04
-		list Q4P0 = 0x1C00, "Shorts - take 4 leather.", 0x1C02, "One piece - takes 10 leather.", 0x1C06, "One Piece - takes 8 leather.", 0x1C08, "Skirt - takes 6 leather.", 0x1C0A, "Top - takes 4 leather.", 0x1C0C, "Top - takes 4 leather.";
-		selectType(crafter, this, 0x2A, "What kind of female armor?", Q4P0);
+		list female_armor_list = 0x1C00, "Shorts - take 4 leather.", 0x1C02, "One piece - takes 10 leather.", 0x1C06, "One Piece - takes 8 leather.", 0x1C08, "Skirt - takes 6 leather.", 0x1C0A, "Top - takes 4 leather.", 0x1C0C, "Top - takes 4 leather.";
+		selectType(crafter, this, 0x2A, "What kind of female armor?", female_armor_list);
 		break;
 	default
 		if (hasObjVar(material_obj, "inUse")) {
@@ -449,7 +449,7 @@ trigger typeselected(0x26) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	int resource_result = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -498,7 +498,7 @@ trigger typeselected(0x16) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	int ok = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -547,7 +547,7 @@ trigger typeselected(0x17) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	int resource_ok = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {
@@ -595,7 +595,7 @@ trigger typeselected(0x2A) {
 		return(0x00);
 		break;
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
+	int resource_ok = getResource(material_amount, material_obj, "leather", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough material to make this.");
 		if (hasObjVar(material_obj, "inUse")) {

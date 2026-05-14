@@ -9,8 +9,8 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	switch(Q66P) {
+	int obj_type = getObjType(usedon);
+	switch(obj_type) {
 	case 0x103D
 		string name;
 		if (hasObjVar(usedon, "NAME")) {

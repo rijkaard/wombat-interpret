@@ -31,8 +31,8 @@ trigger targetobj {
 		if (!hasObjVar(usedon, "petCanTame")) {
 			ebarkTo(usedon, user, "That being can not be tamed.");
 		}
-		int Q4AD = getObjVar(usedon, "petCanTame");
-		int success = testAndLearnSkill(user, 0x14, 0x08 * Q4AD, 0x32);
+		int tame_difficulty = getObjVar(usedon, "petCanTame");
+		int success = testAndLearnSkill(user, 0x14, 0x08 * tame_difficulty, 0x32);
 		if (success >= 0x03E8) {
 			ebarkTo(usedon, user, "That wasn't even challenging.");
 		}

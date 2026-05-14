@@ -58,22 +58,22 @@ function int cast_earthquake(obj user) {
 }
 
 trigger callback(0x36) {
-	obj Q692;
+	obj target;
 	if (count < 0x03) {
-		for (int Q61N = 0x00; Q61N < numInList(targets); Q61N++) {
-			Q692 = targets[Q61N];
-			if (isValid(Q692)) {
-				apply_effect(Q692);
+		for (int i = 0x00; i < numInList(targets); i++) {
+			target = targets[i];
+			if (isValid(target)) {
+				apply_effect(target);
 			}
 		}
 		shortcallback(this, 0x02, 0x36);
 		count++;
 		return(0x00);
 	} else {
-		for (Q61N = 0x00; Q61N < numInList(targets); Q61N++) {
-			Q692 = targets[Q61N];
-			if (isValid(Q692)) {
-				enableBehaviors(Q692);
+		for (i = 0x00; i < numInList(targets); i++) {
+			target = targets[i];
+			if (isValid(target)) {
+				enableBehaviors(target);
 			}
 		}
 	}

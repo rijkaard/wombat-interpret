@@ -72,9 +72,9 @@ function void prompt_dock_ship(obj user, obj npc) {
 }
 
 trigger speech("*") {
-	list Q69B;
-	split(Q69B, arg);
-	if (isInList(Q69B, "dock")) {
+	list words;
+	split(words, arg);
+	if (isInList(words, "dock")) {
 		prompt_dock_ship(speaker, this);
 		return(0x00);
 	}
@@ -95,12 +95,12 @@ trigger targetobj {
 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
 		obj ship = getMultiSlaveId(usedon);
 		if (user_has_ship_key(ship, user)) {
-			obj Q62K = create_ship_claim_ticket(ship, getLocation(this));
-			if (Q62K == NULL()) {
+			obj ticket = create_ship_claim_ticket(ship, getLocation(this));
+			if (ticket == NULL()) {
 				barkTo(this, user, "I could not dock the ship.");
 				barkTo(this, user, "Make sure the deck is clear.");
 			} else {
-				int Q528 = toMobile(Q62K, user);
+				int result = toMobile(ticket, user);
 				barkTo(this, user, "Here is your claim ticket.  I suggest you store it in your safety deposit box for safety.");
 			}
 		} else {

@@ -99,21 +99,21 @@ function string get_item_name(obj item, int plural) {
 }
 
 trigger lookedat {
-	string Q53V;
-	string Q45Z;
-	string Q55J;
+	string bark_str;
+	string resource_str;
+	string item_desc;
 	is_useless = 0x00;
-	int Q460 = getQuantity(this);
-	string Q461 = Q460;
-	Q45Z = get_material_desc(this);
-	if (Q460 > 0x01) {
-		Q55J = get_item_name(this, 0x01);
-		Q53V = Q461 + " " + Q55J + " (" + Q45Z + ") ";
+	int qty = getQuantity(this);
+	string qty_str = qty;
+	resource_str = get_material_desc(this);
+	if (qty > 0x01) {
+		item_desc = get_item_name(this, 0x01);
+		bark_str = qty_str + " " + item_desc + " (" + resource_str + ") ";
 	} else {
-		Q55J = get_item_name(this, 0x00);
-		Q53V = Q55J + " (" + Q45Z + ") ";
+		item_desc = get_item_name(this, 0x00);
+		bark_str = item_desc + " (" + resource_str + ") ";
 	}
-	barkTo(this, looker, Q53V);
+	barkTo(this, looker, bark_str);
 	if (is_useless == 0x01) {
 		systemMessage(looker, "You throw the useless pieces away.");
 		is_useless = 0x00;

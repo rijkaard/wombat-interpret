@@ -1,13 +1,13 @@
 inherits sk_table;
 
 trigger enterrange(0x00) {
-	int Q5YU = getZ(getLocation(target));
-	int Q5AW = getZ(getLocation(this));
-	int Q5AD = getHeight(this);
-	int Q5AT = Q5AW + Q5AD;
-	int Q45P = getPlayAge(target);
-	int Q45O = Q45P * 0x08;
-	if ((Q5YU < Q5AW) || (Q5YU > Q5AT)) {
+	int target_z = getZ(getLocation(target));
+	int base_z = getZ(getLocation(this));
+	int gate_height = getHeight(this);
+	int top_z = base_z + gate_height;
+	int play_age = getPlayAge(target);
+	int age_minutes = play_age * 0x08;
+	if ((target_z < base_z) || (target_z > top_z)) {
 		return(0x01);
 	}
 	if (hasObjVar(this, "playerOnly")) {
@@ -16,7 +16,7 @@ trigger enterrange(0x00) {
 		}
 	}
 	if (!hasObjVar(this, "infiniteUse")) {
-		if ((hasObjVar(target, "usedAlready")) || (Q45O < 0xAA)) {
+		if ((hasObjVar(target, "usedAlready")) || (age_minutes < 0xAA)) {
 			barkTo(this, target, "You have already used an advancement gate OR your character has not existed for at least three hours!");
 			return(0x01);
 		}
@@ -31,47 +31,47 @@ trigger enterrange(0x00) {
 		}
 	}
 	for (i = 0x00; i < 0x2E; i++) {
-		string Q676 = "setSkill" + i;
-		if (hasObjVar(this, Q676)) {
-			setSkillLevel(target, i, getObjVar(this, Q676));
+		string var_key = "setSkill" + i;
+		if (hasObjVar(this, var_key)) {
+			setSkillLevel(target, i, getObjVar(this, var_key));
 		}
 	}
 	for (i = 0x00; i < 0x63; i++) {
-		Q676 = "putObject" + i;
-		if (hasObjVar(this, Q676)) {
-			int Q60E = getObjVar(this, Q676);
-			if (Q60E > 0x000186A0) {
-				Q60E = Q60E - 0x000186A0;
+		var_key = "putObject" + i;
+		if (hasObjVar(this, var_key)) {
+			int type_id = getObjVar(this, var_key);
+			if (type_id > 0x000186A0) {
+				type_id = type_id - 0x000186A0;
 				loc there = getLocation(this);
-				obj Q49G = requestCreateNPCAt(Q60E, there, 0x32);
-				if (Q49G != NULL()) {
-					int Q527 = putObjContainer(Q49G, getBackpack(target));
+				obj npc = requestCreateNPCAt(type_id, there, 0x32);
+				if (npc != NULL()) {
+					int ok = putObjContainer(npc, getBackpack(target));
 				}
 			} else {
-				obj Q4EL = requestCreateObjectIn(Q60E, getBackpack(target));
+				obj item = requestCreateObjectIn(type_id, getBackpack(target));
 			}
 		} else {
 			break;
 		}
 	}
-	int Q4Q1;
+	int ok;
 	if (hasObjVar(this, "setInt")) {
-		Q4Q1 = setRealStat(target, 0x02, getObjVar(this, "setInt"));
+		ok = setRealStat(target, 0x02, getObjVar(this, "setInt"));
 	}
 	if (hasObjVar(this, "setIntMod")) {
-		Q4Q1 = setStatMod(target, 0x02, getObjVar(this, "setIntMod"));
+		ok = setStatMod(target, 0x02, getObjVar(this, "setIntMod"));
 	}
 	if (hasObjVar(this, "setStr")) {
-		Q4Q1 = setRealStat(target, 0x00, getObjVar(this, "setStr"));
+		ok = setRealStat(target, 0x00, getObjVar(this, "setStr"));
 	}
 	if (hasObjVar(this, "setStrMod")) {
-		Q4Q1 = setStatMod(target, 0x00, getObjVar(this, "setStrMod"));
+		ok = setStatMod(target, 0x00, getObjVar(this, "setStrMod"));
 	}
 	if (hasObjVar(this, "setDex")) {
-		Q4Q1 = setRealStat(target, 0x01, getObjVar(this, "setDex"));
+		ok = setRealStat(target, 0x01, getObjVar(this, "setDex"));
 	}
 	if (hasObjVar(this, "setDexMod")) {
-		Q4Q1 = setStatMod(target, 0x01, getObjVar(this, "setDexMod"));
+		ok = setStatMod(target, 0x01, getObjVar(this, "setDexMod"));
 	}
 	if (hasObjVar(this, "setCurHP")) {
 		setCurHP(target, getObjVar(this, "setCurHP"));

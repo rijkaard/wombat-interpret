@@ -1,16 +1,16 @@
 inherits globals;
 
 trigger use {
-	string Q58D;
+	string trap_msg;
 	if (hasObjVar(this, "TrapMessageRange")) {
 		int range = getObjVar(this, "TrapMessageRange");
 		if (hasObjVar(this, "TrapTheMessage")) {
-			Q58D = getObjVar(this, "TrapTheMessage");
+			trap_msg = getObjVar(this, "TrapTheMessage");
 		} else {
-			Q58D = "blah";
+			trap_msg = "blah";
 		}
-		list Q4OK = user, Q58D;
-		messageToRange(getLocation(this), range, "TRAP", Q4OK);
+		list trap_args = user, trap_msg;
+		messageToRange(getLocation(this), range, "TRAP", trap_args);
 	}
 	if (hasObjVar(this, "isLocked")) {
 		if (getDistanceInTiles(getLocation(this), getLocation(user)) < 0x04) {

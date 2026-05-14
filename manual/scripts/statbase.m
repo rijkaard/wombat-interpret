@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_stat_spell(obj user, obj usedon, int Q5VX, int Q4ID, int Q5NM) {
+function int apply_stat_spell(obj user, obj usedon, int stat_type, int is_up, int reverse) {
 	int fizzled = 0x00;
 	int delta;
 	int duration;

@@ -1,10 +1,10 @@
 inherits itemmanip;
 
 trigger enterrange(0x00) {
-	int Q62G = getZ(getLocation(this));
-	int Q5YP = getZ(getLocation(target));
-	int Q4HE = Q62G - Q5YP;
-	if ((Q4HE > 0x10) || (Q4HE < (0x00 - 0x10))) {
+	int self_z = getZ(getLocation(this));
+	int target_z = getZ(getLocation(target));
+	int z_diff = self_z - target_z;
+	if ((z_diff > 0x10) || (z_diff < (0x00 - 0x10))) {
 		return(0x01);
 	}
 	if (hasObjVar(this, "dest")) {

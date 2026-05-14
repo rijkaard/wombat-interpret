@@ -18,14 +18,14 @@ function int has_chaos_shield(obj mobile) {
 	return(0x00);
 }
 
-function int has_faction_sigil(obj Q68S) {
+function int has_faction_sigil(obj player) {
 	if (is_order_faction) {
 		return(has_order_shield(player));
 	}
 	return(has_chaos_shield(player));
 }
 
-function int has_rival_sigil(obj Q68S) {
+function int has_rival_sigil(obj player) {
 	if (is_order_faction) {
 		return(has_chaos_shield(player));
 	}
@@ -79,7 +79,7 @@ trigger speech("virtue*guard") {
 	if (getCompileFlag(0x01)) {
 		return(0x01);
 	}
-	int Q4Q1 = handle_virtue_guard_speech(speaker, this);
+	int result = handle_virtue_guard_speech(speaker, this);
 	return(0x00);
 }
 

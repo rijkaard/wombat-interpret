@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_harm(obj user, obj usedon, int Q5NM) {
+function int apply_harm(obj user, obj usedon, int reverse) {
 	int hit = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		hit = 0x01;
