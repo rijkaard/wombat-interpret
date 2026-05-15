@@ -152,12 +152,12 @@ function void hide(obj target) {
 	return();
 }
 
-function void set_caster(obj effect, obj caster) {
+function void set_field_caster(obj effect, obj caster) {
 	setObjVar(effect, "caster", caster);
 	return();
 }
 
-function obj get_caster_1(obj effect) {
+function obj get_field_caster(obj effect) {
 	obj caster = NULL();
 	if (hasObjVar(effect, "caster")) {
 		caster = getObjVar(effect, "caster");

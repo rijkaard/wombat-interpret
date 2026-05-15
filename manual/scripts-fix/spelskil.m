@@ -2062,7 +2062,7 @@ function int create_field_wall(obj user, int objtype, loc place, int new_type, i
 	}
 	obj wall_obj = create_object_if_no_wall(objtype, place);
 	if (wall_obj != NULL()) {
-		set_caster(wall_obj, user);
+		set_field_caster(wall_obj, user);
 		copyControllerInfo(wall_obj, user);
 		setObjVar(wall_obj, "newType", new_type);
 		setObjVar(wall_obj, "walltype", wall_type);

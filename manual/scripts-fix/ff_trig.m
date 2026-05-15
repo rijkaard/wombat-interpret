@@ -3,7 +3,7 @@ inherits spelskil;
 member int caster_hit;
 
 trigger message("hitsomething") {
-	obj caster = get_caster_1(this);
+	obj caster = get_field_caster(this);
 	obj hitter = args[0x00];
 	if (caster == hitter) {
 		caster_hit = 0x01;
@@ -19,7 +19,7 @@ trigger creation {
 function void apply_fire_field_hit(obj field, obj target, int circle) {
 	if (target_in_z_range(field, target)) {
 		sfx(getLocation(target), 0x0208, 0x00);
-		obj caster = get_caster_1(field);
+		obj caster = get_field_caster(field);
 		if ((caster_hit) || (target == caster)) {
 			caster = NULL();
 		} else {
