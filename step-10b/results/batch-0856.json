@@ -1,0 +1,19 @@
+{
+  "sextant.@use.Q435": "x_origin",
+  "sextant.@use.Q436": "y_origin",
+  "sextant.@use.Q56C": "map_width",
+  "sextant.@use.Q56D": "map_height",
+  "sextant.@use.Q53T": "lon_dir",
+  "sextant.@use.Q52A": "lat_dir",
+  "sextant.@use.Q66V": "user_loc",
+  "sextant.@use.Q66Z": "rel_x",
+  "sextant.@use.Q670": "rel_y",
+  "sextant.@use.Q5RP": "lon_deg",
+  "sextant.@use.Q5RQ": "lat_deg",
+  "sextant.@use.Q57C": "lon_min",
+  "sextant.@use.Q57D": "lat_min",
+  "sextant.@use.Q5X0": "lon_deg_str",
+  "sextant.@use.Q5X1": "lat_deg_str",
+  "sextant.@use.Q5WT": "lon_min_str",
+  "sextant.@use.Q5WU": "lat_min_str"
+}

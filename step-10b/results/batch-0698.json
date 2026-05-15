@@ -1,0 +1,12 @@
+{
+  "nonhuman.@speech(\"*\").Q5YQ": "targets",
+  "nonhuman.@speech(\"*\").Q618": "word",
+  "nonhuman.@speech(\"*\").Q69D": "response_words",
+  "nonhuman.@speech(\"*\").Q52S": "max_words",
+  "nonhuman.@speech(\"*\").Q69B": "trigger_words",
+  "nonhuman.@speech(\"*\").Q69C": "matched_words",
+  "nonhuman.@speech(\"*\").Q4QI": "found",
+  "nonhuman.@speech(\"*\").Q4XX": "phrase",
+  "nonhuman.@speech(\"*\").Q46C": "word2",
+  "nonhuman.@speech(\"*\").Q60R": "bark_fmt"
+}

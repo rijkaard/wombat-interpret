@@ -1,0 +1,15 @@
+{
+  "userisfishing.@callback(0x4B).Q4Q1": "result",
+  "userisfishing.@callback(0x4B).Q5YJ": "target_type",
+  "userisfishing.@callback(0x4B).Q4PG": "fish_avail",
+  "userisfishing.@callback(0x4B).Q4PJ": "fish_type",
+  "userisfishing.@callback(0x4B).Q604": "fish_obj",
+  "userisfishing.@callback(0x4B).Q686": "water_tile_types",
+  "userisfishing.@callback(0x4B).Q5FG": "nearby_objs",
+  "userisfishing.@callback(0x4B).Q61Z": "obj",
+  "userisfishing.@callback(0x4B).Q621": "obj_type",
+  "userisfishing.@callback(0x4B).Q4PH": "fish_tiles",
+  "userisfishing.@callback(0x4B).Q4PI": "tile_count",
+  "userisfishing.@callback(0x4B).Q4D6": "chunk_egg",
+  "userisfishing.@callback(0x4B).Q5WN": "chunk_str"
+}

@@ -1,0 +1,7 @@
+{
+  "pet.@time(\"hour:**\").Q60K": "complaint_msg",
+  "pet.@time(\"hour:**\").Q5N8": "complaint_phrases",
+  "pet.@time(\"hour:**\").Q4Q0": "nearby_players",
+  "pet.@time(\"hour:**\").Q53X": "i",
+  "pet.@time(\"hour:**\").Q46F": "player"
+}

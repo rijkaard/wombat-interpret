@@ -1,0 +1,7 @@
+{
+  "shipclaim.@targetloc.Q5SR": "ship_type",
+  "shipclaim.@targetloc.Q5AO": "ship",
+  "shipclaim.@targetloc.Q5NC": "can_place",
+  "shipclaim.@targetloc.Q58D": "err_msg",
+  "shipclaim.@targetloc.Q527": "teleport_result"
+}

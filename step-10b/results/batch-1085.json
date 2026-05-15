@@ -1,0 +1,21 @@
+{
+  "stealing.@oortargetobj.Q63P": "top_container",
+  "stealing.@oortargetobj.Q5F2": "dist",
+  "stealing.@oortargetobj.Q5H6": "owner_pack",
+  "stealing.@oortargetobj.Q5YS": "steal_mult",
+  "stealing.@oortargetobj.Q4YL": "pack_contents",
+  "stealing.@oortargetobj.Q538": "count",
+  "stealing.@oortargetobj.Q5Z4": "cur_container",
+  "stealing.@oortargetobj.Q68B": "weight",
+  "stealing.@oortargetobj.Q569": "capped_weight",
+  "stealing.@oortargetobj.Q57W": "tmp",
+  "stealing.@oortargetobj.Q5TF": "skill_factor",
+  "stealing.@oortargetobj.Q4IB": "steal_chance",
+  "stealing.@oortargetobj.Q691": "witnessed",
+  "stealing.@oortargetobj.Q4Q1": "r",
+  "stealing.@oortargetobj.Q64H": "steal_qty",
+  "stealing.@oortargetobj.Q64I": "roll",
+  "stealing.@oortargetobj.Q59G": "my_pack",
+  "stealing.@oortargetobj.Q4EV": "stolen_obj",
+  "stealing.@oortargetobj.Q4EL": "r"
+}

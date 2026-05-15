@@ -1,0 +1,5 @@
+{
+  "vended.@message(\"purchase\").Q4Q1": "result",
+  "vended.@message(\"purchase\").Q4FL": "owner_entry",
+  "vended.@message(\"purchase\").Q5WE": "existing_qty"
+}

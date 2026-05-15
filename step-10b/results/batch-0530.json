@@ -1,0 +1,6 @@
+{
+  "human.@message(\"getMyPriceModifier\").Q60J": "modifier",
+  "human.@message(\"getMyPriceModifier\").Q5SW": "my_guild",
+  "human.@message(\"getMyPriceModifier\").Q5DJ": "karma_adj",
+  "human.@message(\"getMyPriceModifier\").Q44U": "abs_modifier"
+}

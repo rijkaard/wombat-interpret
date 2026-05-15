@@ -1,0 +1,6 @@
+{
+  "trap_single.apply_trap_effect.Q443": "effect_type",
+  "trap_single.apply_trap_effect.Q673": "dice_count",
+  "trap_single.apply_trap_effect.Q674": "dice_sides",
+  "trap_single.apply_trap_effect.Q675": "damage_mult"
+}

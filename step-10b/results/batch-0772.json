@@ -1,0 +1,15 @@
+{
+  "pick_lock.@targetobj.Q53M": "lock_level",
+  "pick_lock.@targetobj.Q4VS": "user_loc",
+  "pick_lock.@targetobj.Q5Z4": "skill_roll",
+  "pick_lock.@targetobj.Q4AY": "pick_skill",
+  "pick_lock.@targetobj.Q64O": "detect_skill",
+  "pick_lock.@targetobj.Q64P": "has_trap",
+  "pick_lock.@targetobj.Q64N": "trap_detected",
+  "pick_lock.@targetobj.Q64M": "trap_disarmed",
+  "pick_lock.@targetobj.Q5NX": "roll",
+  "pick_lock.@targetobj.Q52T": "trap_level",
+  "pick_lock.@targetobj.Q63G": "args",
+  "pick_lock.@targetobj.Q541": "lock_min",
+  "pick_lock.@targetobj.Q4QI": "lock_roll"
+}

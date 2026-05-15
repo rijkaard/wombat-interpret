@@ -1,0 +1,8 @@
+{
+  "statue_two.@callback(0x01).Q4FS": "x",
+  "statue_two.@callback(0x01).Q4FT": "y",
+  "statue_two.@callback(0x01).Q4FU": "z",
+  "statue_two.@callback(0x01).Q5CG": "z_down",
+  "statue_two.@callback(0x01).Q5C0": "dest",
+  "statue_two.@callback(0x01).Q64U": "result"
+}

@@ -1,0 +1,6 @@
+{
+  "spelskil.schedule_random_callback.Q4XN": "crystal_obj",
+  "spelskil.schedule_random_callback.Q4AT": "callback_type",
+  "spelskil.schedule_random_callback.Q540": "min_delay_ticks",
+  "spelskil.schedule_random_callback.Q4VZ": "max_delay_ticks"
+}

@@ -1,0 +1,6 @@
+{
+  "sha_wall_face.@message(\"fireInTheHole\").Q62A": "wall_type",
+  "sha_wall_face.@message(\"fireInTheHole\").Q61U": "loc",
+  "sha_wall_face.@message(\"fireInTheHole\").Q67G": "mobs",
+  "sha_wall_face.@message(\"fireInTheHole\").Q4GH": "dmg"
+}

@@ -1,0 +1,7 @@
+{
+  "player.@message(\"bountyInfo\").Q5IS": "subject",
+  "player.@message(\"bountyInfo\").Q5IU": "player_name",
+  "player.@message(\"bountyInfo\").Q4Q1": "result",
+  "player.@message(\"bountyInfo\").Q4UF": "guard",
+  "player.@message(\"bountyInfo\").Q58D": "msg"
+}

@@ -1,0 +1,5 @@
+{
+  "pet.@speech(\"*\").Q44O": "hire_msg",
+  "pet.@speech(\"*\").Q4PT": "daily_wage",
+  "pet.@speech(\"*\").Q444": "wage_str"
+}

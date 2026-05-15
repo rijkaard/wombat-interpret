@@ -1,0 +1,8 @@
+{
+  "sha_teleporter.@callback(0x24).Q67G": "mobs",
+  "sha_teleporter.@callback(0x24).Q67D": "mobile",
+  "sha_teleporter.@callback(0x24).Q59R": "self_loc",
+  "sha_teleporter.@callback(0x24).Q648": "dest",
+  "sha_teleporter.@callback(0x24).Q5YY": "loc_a",
+  "sha_teleporter.@callback(0x24).Q5YZ": "loc_b"
+}

@@ -1,0 +1,13 @@
+{
+  "key.@targetobj.Q665": "unlock_list",
+  "key.@targetobj.Q66P": "usedon_type",
+  "key.@targetobj.Q65V": "obj_desc",
+  "key.@targetobj.Q669": "count",
+  "key.@targetobj.Q6A0": "i",
+  "key.@targetobj.Q65U": "container",
+  "key.@targetobj.Q4VE": "has_lock",
+  "key.@targetobj.Q682": "is_locked",
+  "key.@targetobj.Q4AC": "not_lockable",
+  "key.@targetobj.Q5GA": "top_container",
+  "key.@targetobj.Q5L6": "rand_roll"
+}

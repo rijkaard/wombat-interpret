@@ -1,0 +1,5 @@
+{
+  "sheep.@time(\"hour:**\").Q4Y0": "new_wool",
+  "sheep.@time(\"hour:**\").Q56A": "max_wool",
+  "sheep.@time(\"hour:**\").Q617": "wool_obj"
+}

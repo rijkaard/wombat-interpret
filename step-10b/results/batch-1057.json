@@ -1,0 +1,16 @@
+{
+  "spinningwheel.@callback(0x20).Q5WS": "create_type",
+  "spinningwheel.@callback(0x20).Q5UA": "hue",
+  "spinningwheel.@callback(0x20).Q5GS": "orig_type",
+  "spinningwheel.@callback(0x20).Q5UB": "source",
+  "spinningwheel.@callback(0x20).Q5V6": "spin_amount",
+  "spinningwheel.@callback(0x20).Q4Q1": "put_result",
+  "spinningwheel.@callback(0x20).Q4DN": "n",
+  "spinningwheel.@callback(0x20).Q5BX": "created_obj",
+  "spinningwheel.@callback(0x20).Q5B4": "desc",
+  "spinningwheel.@callback(0x20).Q4Y3": "pronoun",
+  "spinningwheel.@callback(0x20).Q47F": "backpack",
+  "spinningwheel.@callback(0x20).Q65M": "item_type",
+  "spinningwheel.@callback(0x20).Q460": "qty",
+  "spinningwheel.@callback(0x20).Q470": "script_name"
+}

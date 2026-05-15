@@ -1,0 +1,6 @@
+{
+  "trap_wall_face.@callback(0x2F).Q61U": "loc",
+  "trap_wall_face.@callback(0x2F).Q64R": "mobs",
+  "trap_wall_face.@callback(0x2F).Q5E4": "count",
+  "trap_wall_face.@callback(0x2F).Q4GH": "dmg"
+}

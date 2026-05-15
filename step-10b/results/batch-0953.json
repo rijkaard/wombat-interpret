@@ -1,0 +1,13 @@
+{
+  "shiptillerman.Q62R.Q62O": "tillerman",
+  "shiptillerman.Q62R.Q5WD": "single_step",
+  "shiptillerman.Q62R.Q5N7": "msg",
+  "shiptillerman.Q62R.Q63B": "num_str",
+  "shiptillerman.Q62R.Q5B8": "nav_loc",
+  "shiptillerman.Q62R.Q5SL": "ship_loc",
+  "shiptillerman.Q62R.Q5FV": "cleared_cmd",
+  "shiptillerman.Q62R.Q5B7": "target_dir",
+  "shiptillerman.Q62R.Q5SG": "ship_dir",
+  "shiptillerman.Q62R.Q4IA": "dir_diff",
+  "shiptillerman.Q62R.Q4DW": "command"
+}

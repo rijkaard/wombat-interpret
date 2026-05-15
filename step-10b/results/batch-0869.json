@@ -1,0 +1,16 @@
+{
+  "sha_stairs.@enterrange(0x01).Q648": "dest",
+  "sha_stairs.@enterrange(0x01).Q59R": "self_loc",
+  "sha_stairs.@enterrange(0x01).Q52X": "src_1",
+  "sha_stairs.@enterrange(0x01).Q530": "src_2",
+  "sha_stairs.@enterrange(0x01).Q531": "src_3",
+  "sha_stairs.@enterrange(0x01).Q52Z": "src_4",
+  "sha_stairs.@enterrange(0x01).Q52Y": "src_5",
+  "sha_stairs.@enterrange(0x01).Q52V": "src_6",
+  "sha_stairs.@enterrange(0x01).Q64D": "dst_1",
+  "sha_stairs.@enterrange(0x01).Q64A": "dst_2",
+  "sha_stairs.@enterrange(0x01).Q64C": "dst_3",
+  "sha_stairs.@enterrange(0x01).Q64E": "dst_4",
+  "sha_stairs.@enterrange(0x01).Q649": "dst_5",
+  "sha_stairs.@enterrange(0x01).Q64B": "dst_6"
+}

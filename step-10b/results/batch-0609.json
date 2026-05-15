@@ -1,0 +1,12 @@
+{
+  "loot.@callback(0xEA).Q5YQ": "targets",
+  "loot.@callback(0xEA).Q4E4": "contents",
+  "loot.@callback(0xEA).Q4W2": "best_item",
+  "loot.@callback(0xEA).Q622": "item",
+  "loot.@callback(0xEA).Q45R": "count_str",
+  "loot.@callback(0xEA).Q47G": "backpack",
+  "loot.@callback(0xEA).Q4Q1": "put_result",
+  "loot.@callback(0xEA).Q58D": "msg",
+  "loot.@callback(0xEA).Q5N5": "phrases",
+  "loot.@callback(0xEA).Q58E": "suffix"
+}

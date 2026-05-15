@@ -1,0 +1,5 @@
+{
+  "opengate.@callback(0x79).Q4FZ": "gate_loc",
+  "opengate.@callback(0x79).Q5QZ": "status_args",
+  "opengate.@callback(0x79).Q5UE": "source_gate"
+}

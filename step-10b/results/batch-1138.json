@@ -1,0 +1,9 @@
+{
+  "tracking.@message(\"useSkill\").Q4Q1": "skill_result",
+  "tracking.@message(\"useSkill\").Q5TE": "skill_level",
+  "tracking.@message(\"useSkill\").Q66U": "here",
+  "tracking.@message(\"useSkill\").Q469": "target_loc",
+  "tracking.@message(\"useSkill\").Q57U": "nearby",
+  "tracking.@message(\"useSkill\").Q61W": "count",
+  "tracking.@message(\"useSkill\").Q643": "type_menu"
+}

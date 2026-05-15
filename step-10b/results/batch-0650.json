@@ -1,0 +1,9 @@
+{
+  "masterguildstone.@message(\"requestChangeName\").Q5CU": "new_name",
+  "masterguildstone.@message(\"requestChangeName\").Q663": "msg_args",
+  "masterguildstone.@message(\"requestChangeName\").Q4R6": "guild",
+  "masterguildstone.@message(\"requestChangeName\").Q4Y2": "guild_idx",
+  "masterguildstone.@message(\"requestChangeName\").Q55K": "existing_name",
+  "masterguildstone.@message(\"requestChangeName\").Q5DA": "name_args",
+  "masterguildstone.@message(\"requestChangeName\").Q5CZ": "guild_record"
+}

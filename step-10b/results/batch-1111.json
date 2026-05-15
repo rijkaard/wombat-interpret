@@ -1,0 +1,4 @@
+{
+  "test1.@enterrange(0x05).Q64U": "result",
+  "test1.@enterrange(0x05).Q445": "result_str"
+}

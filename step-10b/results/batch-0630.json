@@ -1,0 +1,14 @@
+{
+  "maptest2.@speech(\"*\").Q69B": "parts",
+  "maptest2.@speech(\"*\").Q5O3": "x1_s",
+  "maptest2.@speech(\"*\").Q5O5": "y1_s",
+  "maptest2.@speech(\"*\").Q5O4": "x2_s",
+  "maptest2.@speech(\"*\").Q5O6": "y2_s",
+  "maptest2.@speech(\"*\").Q5O2": "w_s",
+  "maptest2.@speech(\"*\").Q5O1": "h_s",
+  "maptest2.@speech(\"*\").Q69G": "x1",
+  "maptest2.@speech(\"*\").Q69P": "y1",
+  "maptest2.@speech(\"*\").Q69I": "x2",
+  "maptest2.@speech(\"*\").Q69R": "y2",
+  "maptest2.@speech(\"*\").Q4UO": "height"
+}

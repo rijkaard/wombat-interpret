@@ -1,0 +1,18 @@
+{
+  "shiptillerman.@speech(\"*\").Q5AK": "ship",
+  "shiptillerman.@speech(\"*\").Q4DK": "closest_player",
+  "shiptillerman.@speech(\"*\").Q5J1": "players",
+  "shiptillerman.@speech(\"*\").Q5EW": "count",
+  "shiptillerman.@speech(\"*\").Q5J3": "i",
+  "shiptillerman.@speech(\"*\").Q5J2": "player",
+  "shiptillerman.@speech(\"*\").Q5N7": "msg",
+  "shiptillerman.@speech(\"*\").Q44J": "word1",
+  "shiptillerman.@speech(\"*\").Q44K": "word2",
+  "shiptillerman.@speech(\"*\").Q44L": "word3",
+  "shiptillerman.@speech(\"*\").Q5B6": "ship_name",
+  "shiptillerman.@speech(\"*\").Q4G2": "word",
+  "shiptillerman.@speech(\"*\").Q4EJ": "i",
+  "shiptillerman.@speech(\"*\").Q5FV": "prev_cmd",
+  "shiptillerman.@speech(\"*\").Q5B9": "nav_idx",
+  "shiptillerman.@speech(\"*\").Q5AI": "nav_msg"
+}

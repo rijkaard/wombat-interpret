@@ -1,0 +1,22 @@
+{
+  "santa.@give.Q50W": "item_resources",
+  "santa.@give.Q45Y": "k",
+  "santa.@give.Q518": "j",
+  "santa.@give.Q4Q1": "put_result",
+  "santa.@give.Q4QI": "wanted",
+  "santa.@give.Q68E": "food_wants",
+  "santa.@give.Q68F": "desire_wants",
+  "santa.@give.Q68L": "reserve_wants",
+  "santa.@give.Q605": "food_res",
+  "santa.@give.Q616": "desire_res",
+  "santa.@give.Q60A": "reserve_res",
+  "santa.@give.Q612": "item_res",
+  "santa.@give.Q60X": "item_name",
+  "santa.@give.Q4Z4": "is_food",
+  "santa.@give.Q58D": "msg",
+  "santa.@give.Q60Y": "placed_obj",
+  "santa.@give.Q5ZP": "gold_amt",
+  "santa.@give.Q4NA": "res_ok",
+  "santa.@give.Q44P": "gold_msg",
+  "santa.@give.Q5TW": "sfx_list"
+}

@@ -1,0 +1,7 @@
+{
+  "player.@textentry(0x21).Q4Q1": "result",
+  "player.@textentry(0x21).Q5IU": "suspect_name",
+  "player.@textentry(0x21).Q48Z": "bounty",
+  "player.@textentry(0x21).Q5CA": "bounty_str",
+  "player.@textentry(0x21).Q55W": "bank_gold"
+}

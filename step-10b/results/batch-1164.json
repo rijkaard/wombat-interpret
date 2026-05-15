@@ -1,0 +1,8 @@
+{
+  "trapped.@message(\"TRAP\").Q58D": "msg_key",
+  "trapped.@message(\"TRAP\").Q465": "anim_type",
+  "trapped.@message(\"TRAP\").Q5JA": "poison_level",
+  "trapped.@message(\"TRAP\").Q5J9": "poison_strength",
+  "trapped.@message(\"TRAP\").Q4VS": "teleport_loc",
+  "trapped.@message(\"TRAP\").Q64U": "teleport_result"
+}

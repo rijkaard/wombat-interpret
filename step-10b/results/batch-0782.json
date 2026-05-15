@@ -1,0 +1,6 @@
+{
+  "player.@message(\"murderReport\").Q67H": "reporter_fame",
+  "player.@message(\"murderReport\").Q4UR": "hair_hue",
+  "player.@message(\"murderReport\").Q4UT": "hair_type",
+  "player.@message(\"murderReport\").Q4UP": "hair"
+}

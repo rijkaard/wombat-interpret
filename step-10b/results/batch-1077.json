@@ -1,0 +1,8 @@
+{
+  "statue_one.@callback(0x01).Q4FS": "x",
+  "statue_one.@callback(0x01).Q4FT": "y",
+  "statue_one.@callback(0x01).Q4FU": "z",
+  "statue_one.@callback(0x01).Q5CG": "z_orig",
+  "statue_one.@callback(0x01).Q5C0": "orig_loc",
+  "statue_one.@callback(0x01).Q64U": "result"
+}

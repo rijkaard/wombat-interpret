@@ -1,0 +1,15 @@
+{
+  "tinker.@targetobj.Q52T": "trap_level",
+  "tinker.@targetobj.Q5E3": "ingot_count",
+  "tinker.@targetobj.Q5DY": "bolt_count",
+  "tinker.@targetobj.Q5KW": "purple_potion",
+  "tinker.@targetobj.Q4UC": "green_potion",
+  "tinker.@targetobj.Q58H": "house",
+  "tinker.@targetobj.Q5H5": "has_key",
+  "tinker.@targetobj.Q62A": "tool_type",
+  "tinker.@targetobj.Q4Q1": "resource_result",
+  "tinker.@targetobj.Q5L6": "result_type",
+  "tinker.@targetobj.Q66N": "usedon_loc",
+  "tinker.@targetobj.Q5NB": "new_obj",
+  "tinker.@targetobj.Q574": "craft_options"
+}

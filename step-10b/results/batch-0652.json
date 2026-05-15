@@ -1,0 +1,9 @@
+{
+  "masterguildstone.@message(\"requestChangeAbbr\").Q5CH": "new_abbr",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q663": "empty_args",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q4R6": "guild_obj",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q4Y2": "guild_idx",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q55K": "tmp_str",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q5CZ": "updated_record",
+  "masterguildstone.@message(\"requestChangeAbbr\").Q5DA": "reply_args"
+}

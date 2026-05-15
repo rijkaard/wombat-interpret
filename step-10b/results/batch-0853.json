@@ -1,0 +1,14 @@
+{
+  "set.@enterrange(0x00).Q5YU": "target_z",
+  "set.@enterrange(0x00).Q5AW": "base_z",
+  "set.@enterrange(0x00).Q5AD": "gate_height",
+  "set.@enterrange(0x00).Q5AT": "top_z",
+  "set.@enterrange(0x00).Q45P": "play_age",
+  "set.@enterrange(0x00).Q45O": "age_minutes",
+  "set.@enterrange(0x00).Q676": "var_key",
+  "set.@enterrange(0x00).Q60E": "type_id",
+  "set.@enterrange(0x00).Q49G": "npc",
+  "set.@enterrange(0x00).Q527": "ok",
+  "set.@enterrange(0x00).Q4EL": "item",
+  "set.@enterrange(0x00).Q4Q1": "ok"
+}

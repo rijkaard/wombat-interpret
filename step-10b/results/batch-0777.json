@@ -1,0 +1,10 @@
+{
+  "player.@message(\"updateGuildInfo\").Q4ZH": "is_member",
+  "player.@message(\"updateGuildInfo\").Q43M": "guild_name",
+  "player.@message(\"updateGuildInfo\").Q43L": "guild_abbrev",
+  "player.@message(\"updateGuildInfo\").Q43N": "guild_type",
+  "player.@message(\"updateGuildInfo\").Q43O": "guild_title",
+  "player.@message(\"updateGuildInfo\").Q42J": "guildmaster",
+  "player.@message(\"updateGuildInfo\").Q4FR": "opposing_guilds",
+  "player.@message(\"updateGuildInfo\").Q5IV": "guild_script"
+}

@@ -1,0 +1,5 @@
+{
+  "teleporter.@enterrange(0x00).Q62G": "self_z",
+  "teleporter.@enterrange(0x00).Q5YP": "target_z",
+  "teleporter.@enterrange(0x00).Q4HE": "z_diff"
+}

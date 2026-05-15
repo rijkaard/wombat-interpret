@@ -1,0 +1,23 @@
+{
+  "tutwisp.@creation.Q536": "spawn_loc",
+  "tutwisp.@creation.Q4Q1": "teleport_result",
+  "tutwisp.@creation.Q49J": "hint_msg",
+  "tutwisp.@creation.Q5MI": "hint_repeat_count",
+  "tutwisp.@creation.Q5HA": "pack",
+  "tutwisp.@creation.Q54F": "sage_loc",
+  "tutwisp.@creation.Q54D": "armorer_loc",
+  "tutwisp.@creation.Q529": "blacksmith_loc",
+  "tutwisp.@creation.Q54E": "ranger_loc",
+  "tutwisp.@creation.Q54I": "waypoint_loc",
+  "tutwisp.@creation.Q52H": "dragon_loc",
+  "tutwisp.@creation.Q52E": "board_loc",
+  "tutwisp.@creation.Q5GT": "sage",
+  "tutwisp.@creation.Q5F1": "armorer",
+  "tutwisp.@creation.Q5GI": "provisioner",
+  "tutwisp.@creation.Q5GK": "ranger",
+  "tutwisp.@creation.Q5FQ": "dragon",
+  "tutwisp.@creation.Q5FN": "board",
+  "tutwisp.@creation.Q52G": "door_search_loc",
+  "tutwisp.@creation.Q4N0": "door1",
+  "tutwisp.@creation.Q4N1": "door2"
+}

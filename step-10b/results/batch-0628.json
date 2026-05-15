@@ -1,0 +1,14 @@
+{
+  "mapmaking.@typeselected(0x1A).Q4OH": "half_extent",
+  "mapmaking.@typeselected(0x1A).Q5OG": "scale",
+  "mapmaking.@typeselected(0x1A).Q5ZU": "origin",
+  "mapmaking.@typeselected(0x1A).Q5T8": "half_size",
+  "mapmaking.@typeselected(0x1A).Q69M": "disp_w",
+  "mapmaking.@typeselected(0x1A).Q69X": "disp_h",
+  "mapmaking.@typeselected(0x1A).Q4AV": "cx",
+  "mapmaking.@typeselected(0x1A).Q4AW": "cy",
+  "mapmaking.@typeselected(0x1A).Q69G": "min_x",
+  "mapmaking.@typeselected(0x1A).Q69P": "min_y",
+  "mapmaking.@typeselected(0x1A).Q69I": "max_x",
+  "mapmaking.@typeselected(0x1A).Q69R": "max_y"
+}

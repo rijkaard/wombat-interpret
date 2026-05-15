@@ -1,0 +1,9 @@
+{
+  "human.@convofunc(\"GetNeed\").Q5N7": "cached_need",
+  "human.@convofunc(\"GetNeed\").Q4Q6": "food_resources",
+  "human.@convofunc(\"GetNeed\").Q4HN": "desire_resources",
+  "human.@convofunc(\"GetNeed\").Q5XL": "all_resources",
+  "human.@convofunc(\"GetNeed\").Q4Q1": "has_resources",
+  "human.@convofunc(\"GetNeed\").Q60N": "resource_name",
+  "human.@convofunc(\"GetNeed\").Q60R": "rand_idx"
+}

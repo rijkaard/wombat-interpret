@@ -1,0 +1,5 @@
+{
+  "trap_spike_trap.@enterrange(0x00).Q62A": "trap_type",
+  "trap_spike_trap.@enterrange(0x00).Q61U": "trap_loc",
+  "trap_spike_trap.@enterrange(0x00).Q4GH": "dmg"
+}

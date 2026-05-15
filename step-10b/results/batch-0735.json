@@ -1,0 +1,16 @@
+{
+  "ore.@targetobj.Q4Q1": "res",
+  "ore.@targetobj.Q4YO": "metal_amt",
+  "ore.@targetobj.Q4Z5": "is_forge",
+  "ore.@targetobj.Q4ZU": "is_ore",
+  "ore.@targetobj.Q62A": "ore_type",
+  "ore.@targetobj.Q66P": "target_type",
+  "ore.@targetobj.Q61O": "this_container",
+  "ore.@targetobj.Q62E": "this_cont_weight",
+  "ore.@targetobj.Q66Q": "target_container",
+  "ore.@targetobj.Q66T": "target_cont_weight",
+  "ore.@targetobj.Q47G": "backpack",
+  "ore.@targetobj.Q5GQ": "smelt_ore_type",
+  "ore.@targetobj.Q4Y6": "ingot_type",
+  "ore.@targetobj.Q5BW": "ingot"
+}
