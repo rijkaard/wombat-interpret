@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = get_caster_2(this, args);
+	obj user = get_spell_caster(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}

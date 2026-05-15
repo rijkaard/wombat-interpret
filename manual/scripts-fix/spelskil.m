@@ -1961,7 +1961,7 @@ function void begin_spell_cast(obj spell, obj caster) {
 	return();
 }
 
-function obj get_caster_2(obj this, list args) {
+function obj get_spell_caster(obj this, list args) {
 	obj user = args[0x00];
 	obj container = getTopmostContainer(this);
 	if ((container != NULL()) && (container != user)) {
