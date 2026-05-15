@@ -24,7 +24,7 @@ function void bark_resource_count(obj looker, string resource) {
 	return();
 }
 
-function void fill_container_4(list out, obj src, obj dst, string resource) {
+function void transfer_resource_with_remainder(list out, obj src, obj dst, string resource) {
 	int src_amt;
 	int dst_amt;
 	int dst_cap;

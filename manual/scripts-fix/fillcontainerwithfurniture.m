@@ -1,6 +1,6 @@
 inherits furniture;
 
-function int fill_container_3(obj it) {
+function int fill_area_container_furniture(obj it) {
 	if (containedBy(it) != NULL()) {
 		return(0x01);
 	}
@@ -177,7 +177,7 @@ trigger decay {
 	getContents(contents, this);
 	if (numInList(contents) <= 0x02) {
 		if (!hasObjVar(this, "filled")) {
-			fill_container_3(this);
+			fill_area_container_furniture(this);
 			setObjVar(this, "filled", 0x01);
 		} else if (!hasCallback(this, 0x50)) {
 			callback(this, random(0x0E10, 0x1518), 0x50);

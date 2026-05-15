@@ -102,7 +102,7 @@ trigger targetobj {
 			case 0x1001
 			case 0x1002
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F81
 				if (drinkType == "ale") {
@@ -124,7 +124,7 @@ trigger targetobj {
 					setType(usedon, 0x1F91);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F82
 				if (drinkType == "ale") {
@@ -146,7 +146,7 @@ trigger targetobj {
 					setType(usedon, 0x1F92);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F83
 				if (drinkType == "ale") {
@@ -168,7 +168,7 @@ trigger targetobj {
 					setType(usedon, 0x1F93);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F84
 				if (drinkType == "ale") {
@@ -190,7 +190,7 @@ trigger targetobj {
 					setType(usedon, 0x1F94);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FF6
 				if (drinkType == "ale") {
@@ -212,7 +212,7 @@ trigger targetobj {
 					setType(usedon, 0x1F9D);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FF7
 				if (drinkType == "ale") {
@@ -234,13 +234,13 @@ trigger targetobj {
 					setType(usedon, 0x1F9E);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(transfer_result, this, usedon, "water");
+				transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FFA
 			case 0x154D
 			case 0x0E7B
 				if (drinkType == "water") {
-					fill_container_4(transfer_result, this, usedon, "water");
+					transfer_resource_with_remainder(transfer_result, this, usedon, "water");
 				} else {
 					barkTo(this, user, "Can't pour that in there.");
 				}
@@ -265,7 +265,7 @@ trigger targetobj {
 						obj new_container;
 						new_container = createNoResObjectAt(filled_type, target_loc);
 						deleteObject(usedon);
-						fill_container_4(transfer_result, this, new_container, "water");
+						transfer_resource_with_remainder(transfer_result, this, new_container, "water");
 					} else {
 						barkTo(this, user, "That has something in it.");
 					}
@@ -338,7 +338,7 @@ trigger targetobj {
 		int dest;
 		switch(target_type) {
 		case 0x099B
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -349,7 +349,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x099F
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -360,7 +360,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C7
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -371,7 +371,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C8
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -382,7 +382,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x0FFA
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -395,7 +395,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x154D
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
@@ -406,7 +406,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x0E7B
-			fill_container_4(transfer_result, usedon, this, "water");
+			transfer_resource_with_remainder(transfer_result, usedon, this, "water");
 			src_remainder = transfer_result[0x00];
 			dest = transfer_result[0x01];
 			if (src_remainder < 0x01) {
