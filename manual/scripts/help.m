@@ -16,39 +16,39 @@ function void show_request_submitted(obj player) {
 	return();
 }
 
-forward void end_help_session(obj Q4XN, int Q44T);
+forward void end_help_session(obj player, int cancelled);
 
-forward void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text);
+forward void submit_help_request(obj player, int call_type, string category, string text);
 
-forward void close_if_invalid(obj Q4XN, int num, int Q65M);
+forward void close_if_invalid(obj player, int num, int category);
 
-forward void schedule_timeout(obj Q4XN);
+forward void schedule_timeout(obj player);
 
-forward void show_main_menu(obj Q4XN);
+forward void show_main_menu(obj player);
 
-forward void show_tech_billing_menu(obj Q4XN);
+forward void show_tech_billing_menu(obj player);
 
-forward void show_general_help_menu(obj Q4XN);
+forward void show_general_help_menu(obj player);
 
-forward void show_tech_support_menu(obj Q4XN);
+forward void show_tech_support_menu(obj player);
 
-forward void show_phone_support_menu(obj Q4XN);
+forward void show_phone_support_menu(obj player);
 
-forward void show_email_support_menu(obj Q4XN);
+forward void show_email_support_menu(obj player);
 
-forward void show_billing_menu(obj Q4XN);
+forward void show_billing_menu(obj player);
 
-forward void show_gameplay_help_menu(obj Q4XN);
+forward void show_gameplay_help_menu(obj player);
 
-forward void show_character_help_menu(obj Q4XN);
+forward void show_character_help_menu(obj player);
 
-forward void show_item_problem_menu(obj Q4XN);
+forward void show_item_problem_menu(obj player);
 
-forward void show_unusable_item_menu(obj Q4XN);
+forward void show_unusable_item_menu(obj player);
 
-forward void show_invisible_item_menu(obj Q4XN);
+forward void show_invisible_item_menu(obj player);
 
-forward void show_skill_help_menu(obj Q4XN);
+forward void show_skill_help_menu(obj player);
 
 function void end_help_session(obj player, int aborted) {
 	if (aborted) {
@@ -98,7 +98,7 @@ function void submit_help_request(obj player, int call_type, string category, st
 	return();
 }
 
-function void close_if_invalid(obj Q4XN, int num, int Q65M) {
+function void close_if_invalid(obj gump, int num, int val) {
 	if ((num == 0x00) || (!isValid(player))) {
 		end_help_session(this, cancelled);
 	}

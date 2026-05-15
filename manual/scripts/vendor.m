@@ -241,13 +241,13 @@ trigger objaccess(0x08) {
 	return(0x00);
 }
 
-function int Q4TH(obj item) {
+function int get_item_value(obj item) {
 	int val = 0x00;
 	if (isContainer(item)) {
 		list contents;
 		getContents(contents, item);
 		for (int i = numInList(contents); i > 0x00; i--) {
-			val = val + Q4TH(contents[0x00]);
+			val = val + get_item_value(contents[0x00]);
 			removeItem(contents, 0x00);
 		}
 	} else {
@@ -263,8 +263,8 @@ function int Q4TH(obj item) {
 	return(val);
 }
 
-function int Q4SP() {
-	int charge = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+function int get_daily_charge() {
+	int charge = get_item_value(getBackpack(this)) / 0x01F4 + 0x14;
 	if (hasObjVar(this, "ownerMurderCount")) {
 		charge = charge * getObjVar(this, "ownerMurderCount");
 	}
@@ -287,7 +287,7 @@ function int get_gold_held_for(obj owner) {
 	return(quantity);
 }
 
-function void Q5MO(obj user) {
+function void report_finances(obj user) {
 	if (!isEditing(user)) {
 		if (get_owner() != user) {
 			barkTo(this, user, "Why would you care?  You don't run this shop.");
@@ -298,7 +298,7 @@ function void Q5MO(obj user) {
 	int quantity = get_gold_held_for(user);
 	int myAccount = getObjVar(this, "myAccount");
 	barkTo(this, user, "I am holding " + quantity + " gold for you.");
-	int daily_charge = Q4SP();
+	int daily_charge = get_daily_charge();
 	barkTo(this, user, "My current charge is " + daily_charge + " gold per day.");
 	int days_remaining = (quantity + myAccount) / daily_charge;
 	int earth_days = days_remaining / 0x0C;
@@ -321,8 +321,8 @@ function void self_destruct() {
 	return();
 }
 
-function int Q5HG() {
-	int daily_charge = Q4SP();
+function int deduct_daily_charge() {
+	int daily_charge = get_daily_charge();
 	int myAccount = getObjVar(this, "myAccount");
 	myAccount = myAccount - daily_charge;
 	if (myAccount < 0x00) {
@@ -342,7 +342,7 @@ function int Q5HG() {
 
 trigger callback(0x90) {
 	callback(this, 0x7080, 0x90);
-	return(Q5HG());
+	return(deduct_daily_charge());
 }
 
 trigger speech("*") {
@@ -455,7 +455,7 @@ trigger speech("*") {
 		collect_gold(speaker);
 		break;
 	case 0x04
-		Q5MO(speaker);
+		report_finances(speaker);
 		break;
 	}
 	return(0x00);

@@ -1,0 +1,10 @@
+{
+  "loadspbk.fill_spellbook.Q5P4": "telkinesis_scroll",
+  "loadspbk.fill_spellbook.Q5P5": "teleport_scroll",
+  "loadspbk.fill_spellbook.Q5P6": "unlock_scroll",
+  "loadspbk.fill_spellbook.Q5P7": "wall_of_stone_scroll",
+  "loadspbk.fill_spellbook.Q5P8": "arch_cure_scroll",
+  "loadspbk.fill_spellbook.Q5P9": "arch_protection_scroll",
+  "loadspbk.fill_spellbook.Q5PA": "curse_scroll",
+  "loadspbk.fill_spellbook.Q5PB": "fire_field_scroll"
+}

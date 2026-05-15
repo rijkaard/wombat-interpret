@@ -24,8 +24,8 @@ function int is_corpse_type(obj corpse) {
 }
 
 function int get_summon_duration(obj it, obj caster, int flags, obj target) {
-	int Q4NC = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
-	return(Q4NC);
+	int duration = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
+	return(duration);
 }
 
 function int validate_summon_target(obj caster, obj corpse) {

@@ -2,7 +2,7 @@ inherits identify;
 
 member list seen_by;
 
-forward void track_looker(obj Q4GA);
+forward void track_looker(obj owner);
 
 forward int has_seen_item(obj looker);
 

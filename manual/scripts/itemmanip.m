@@ -30,10 +30,10 @@ function void fill_container_4(list out, obj src, obj dst, string resource) {
 	int dst_cap;
 	int remaining;
 	int dst_total;
-	int Q4Q1;
-	Q4Q1 = getResource(src_amt, src, resource, 0x03, 0x02);
-	Q4Q1 = getResource(dst_amt, dst, resource, 0x03, 0x02);
-	Q4Q1 = getResource(dst_cap, dst, resource, 0x03, 0x00);
+	int ok;
+	ok = getResource(src_amt, src, resource, 0x03, 0x02);
+	ok = getResource(dst_amt, dst, resource, 0x03, 0x02);
+	ok = getResource(dst_cap, dst, resource, 0x03, 0x00);
 	if (dst_amt + src_amt > dst_cap) {
 		transferResources(dst, src, dst_cap - dst_amt, resource);
 		dst_total = dst_cap;

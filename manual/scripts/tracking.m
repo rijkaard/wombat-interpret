@@ -74,8 +74,8 @@ function void cleanup() {
 	return();
 }
 
-function void append_direction(string description, loc Q4VS, loc there) {
-	int dir = getDirectionInternal(Q4VS, there);
+function void append_direction(string description, loc here, loc there) {
+	int dir = getDirectionInternal(here, there);
 	switch(dir) {
 	case 0x00
 		description = description + "to the North.";

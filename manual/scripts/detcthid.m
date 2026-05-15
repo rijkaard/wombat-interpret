@@ -1,8 +1,8 @@
 inherits spelskil;
 
 function void detect_hidden(obj user, loc place) {
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
+	loc here = getLocation(user);
+	faceHere(user, getDirectionInternal(here, place));
 	int found = 0x00;
 	if (testSkill(user, 0x0E)) {
 		list nearby;

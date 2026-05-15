@@ -7,10 +7,10 @@ function int mobile_owns_house(obj house, obj mobile) {
 	}
 	if (door == NULL()) {
 		if (hasObjListVar(house, "myhousedoors")) {
-			list Q5Z5;
-			getObjListVar(Q5Z5, house, "myhousedoors");
-			if (numInList(Q5Z5) > 0x00) {
-				door = Q5Z5[0x00];
+			list doors;
+			getObjListVar(doors, house, "myhousedoors");
+			if (numInList(doors) > 0x00) {
+				door = doors[0x00];
 			}
 		}
 	}
@@ -24,7 +24,7 @@ function int mobile_owns_house(obj house, obj mobile) {
 	return(0x01);
 }
 
-function int has_house_key(obj house, obj Q5HY) {
+function int has_house_key(obj house, obj mobile) {
 	return(mobile_owns_house(house, mobile));
 }
 

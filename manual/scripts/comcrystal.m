@@ -21,7 +21,7 @@ function int get_charges() {
 	return(charges);
 }
 
-function void update_value(obj Q4XN) {
+function void update_value(obj caller) {
 	int value = 0x00;
 	if (hasObjVar(crystal, "mybasevalue")) {
 		value = getObjVar(crystal, "mybasevalue");

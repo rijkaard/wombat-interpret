@@ -403,12 +403,12 @@ member int facing_dir = dir;
 }
 
 trigger pathfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 
 trigger pathnotfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 
@@ -425,7 +425,7 @@ function string get_rumor(obj this, obj talker) {
 	int hint_extra;
 	loc local_loc;
 	string result;
-	string Q496;
+	string loc_desc;
 	list phrases;
 	int has_hint;
 	intel_level = getIntelligence(this) / 0x0A;
@@ -444,8 +444,8 @@ function string get_rumor(obj this, obj talker) {
 		result = phrases[random(0x00, (numInList(phrases) - 0x01))];
 		return(result);
 	}
-	string Q60S;
-	string Q612;
+	string str_a;
+	string str_b;
 	phrases = "Rumor has it that ", "According to tales, ", "I have heard that ", "Thou didst not hear this from me, but ", "Hast thou heard that ", "Some say that ", "According to some, ", "'Tis bandied about that ", "The word is, ", "The word is that ", "'Tis rumored that ", "'Tis said that ", "Gossip has it that ", "Tongues are wagging! They say that ", "All that rumormongerers can think about is that ", "All I hear of these days is that ", "They are saying that ";
 	result = phrases[random(0x00, 0x10)];
 	if (person_name == "") {
@@ -454,7 +454,7 @@ function string get_rumor(obj this, obj talker) {
 		} else {
 			result = result + long_desc;
 		}
-		Q496 = Q496 + " is ";
+		loc_desc = loc_desc + " is ";
 	} else {
 		result = result + person_name;
 		result = result + " has ";
@@ -466,23 +466,23 @@ function string get_rumor(obj this, obj talker) {
 		result = result + " and " + getHeShe(rumored_person);
 	}
 	string place_qualifier;
-	int loc_result = getLocalizedDesc(Q496, local_loc, place, getLocation(this));
+	int loc_result = getLocalizedDesc(loc_desc, local_loc, place, getLocation(this));
 	if (loc_result > 0x00) {
 		if ((loc_result == 0x02) || (loc_result == 0x04)) {
 			place_qualifier = place_qualifier + " here";
 		}
 		place_qualifier = place_qualifier + " in";
-		place_qualifier = place_qualifier + Q496;
+		place_qualifier = place_qualifier + loc_desc;
 		if (loc_result == 0x03) {
 			place = local_loc;
 		}
 	}
 	result = result + " ";
-	loc Q4VS = getLocation(this);
-	string direction = getDirection(Q4VS, place);
+	loc npc_loc = getLocation(this);
+	string direction = getDirection(npc_loc, place);
 	clearList(phrases);
 	phrases = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
-	Q496 = phrases[random(0x00, (numInList(phrases) - 0x01))];
+	loc_desc = phrases[random(0x00, (numInList(phrases) - 0x01))];
 	clearList(phrases);
 	phrases = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
 	string direction_prompt = phrases[random(0x00, (numInList(phrases) - 0x01))];
@@ -491,7 +491,7 @@ function string get_rumor(obj this, obj talker) {
 		result = result + place_qualifier;
 		result = result + ",";
 	}
-	result = result + Q496 + direction_prompt + " " + direction + "?";
+	result = result + loc_desc + direction_prompt + " " + direction + "?";
 	return(result);
 }
 

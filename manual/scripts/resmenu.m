@@ -10,10 +10,10 @@ function int can_resurrect(int listindex, obj usedon) {
 	if ((!hasObjVar(usedon, "resurrectLocation")) || (!hasObjVar(usedon, "resurrectCaster"))) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(usedon);
+	loc here = getLocation(usedon);
 	loc there = getObjVar(usedon, "resurrectLocation");
 	obj caster = getObjVar(usedon, "resurrectCaster");
-	if (Q4VS != there) {
+	if (here != there) {
 		systemMessage(usedon, "Thou hast wandered too far from the site of thy resurrection!");
 		return(0x00);
 	}

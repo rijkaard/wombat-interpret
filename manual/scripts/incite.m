@@ -43,13 +43,13 @@ trigger message("useSkill") {
 			goodSound = getObjVar(instrument, "goodSound");
 			badSound = getObjVar(instrument, "badSound");
 			systemMessage(this, "Whom do you wish to incite?");
-			Q5VJ = 0x02;
+			step = 0x02;
 			targetObj(this, this);
 			return(0x00);
 		}
 	}
 	systemMessage(this, "What instrument shall you play the music on?");
-	Q5VJ = 0x01;
+	step = 0x01;
 	targetObj(this, this);
 	return(0x00);
 }
@@ -63,21 +63,21 @@ trigger targetobj {
 	if (getDistanceInTiles(user_loc, there) > 0x10) {
 		return(0x00);
 	}
-	if (Q5VJ == 0x01) {
+	if (step == 0x01) {
 		if (!hasObjVar(usedon, "isInstrument")) {
 			systemMessage(user, "That isn't a musical instrument.");
-			Q5VJ = 0x00;
+			step = 0x00;
 			return(0x00);
 		}
 		setObjVar(user, "lastInstrument", usedon);
-		Q5VJ = 0x02;
+		step = 0x02;
 		goodSound = getObjVar(usedon, "goodSound");
 		badSound = getObjVar(usedon, "badSound");
 		systemMessage(user, "Whom do you wish to incite?");
 		targetObj(user, this);
 		return(0x00);
 	}
-	if (Q5VJ == 0x02) {
+	if (step == 0x02) {
 		if (!isNPC(usedon)) {
 			if (isPlayer(usedon)) {
 				barkTo(usedon, user, "Verbal taunts might be more effective!");
@@ -113,7 +113,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		attacker = usedon;
-		Q5VJ = 0x03;
+		step = 0x03;
 		sfx(getLocation(user), goodSound, 0x00);
 		barkTo(attacker, attacker, "You hear the music and are strangely angered...");
 		string msg = "You play your music, inciting anger, and ";
@@ -125,7 +125,7 @@ trigger targetobj {
 		targetObj(user, this);
 		return(0x00);
 	}
-	if (Q5VJ == 0x03) {
+	if (step == 0x03) {
 		if (!testSkill(user, 0x1D)) {
 			sfx(getLocation(user), badSound, 0x00);
 			barkTo(user, user, "You play rather poorly, and to no effect.");
@@ -209,7 +209,7 @@ trigger targetobj {
 				callGuards(user, getLocation(user), 0x02);
 			}
 		}
-		Q5VJ = 0x00;
+		step = 0x00;
 		return(0x00);
 	}
 	return(0x00);

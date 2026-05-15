@@ -1,23 +1,23 @@
 inherits globals;
 
-function void set_immunity(obj target, int Q4NC, int immunity_type) {
+function void set_immunity(obj target, int delay, int immunity_type) {
 	switch(immunity_type) {
 	case 0x00
 		setObjVar(target, "poisonImmunity", 0x01);
-		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x96)}
+		if (delay != 0x00) {
+			callback(target, delay, 0x96)}
 		;
 		break;
 	case 0x01
 		setObjVar(target, "coldImmunity", 0x01);
-		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x97)}
+		if (delay != 0x00) {
+			callback(target, delay, 0x97)}
 		;
 		break;
 	case 0x02
 		setObjVar(target, "fireImmunity", 0x01);
-		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x98)}
+		if (delay != 0x00) {
+			callback(target, delay, 0x98)}
 		;
 		break;
 	default

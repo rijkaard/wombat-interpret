@@ -106,7 +106,7 @@ function int get_orig_notoriety(obj mob) {
 	return(notoriety);
 }
 
-function int get_notoriety_level(obj Q68S) {
+function int get_notoriety_level(obj target) {
 	return(getNotorietyLevelByNot(get_orig_notoriety(target)));
 }
 
@@ -140,7 +140,7 @@ function void reveal(obj mob, int remove_script) {
 	return();
 }
 
-function void reveal(obj Q61K) {
+function void reveal(obj target) {
 	reveal(target, 0x01);
 	return();
 }
@@ -201,7 +201,7 @@ function void relay_message(obj recipient, string msg, list args) {
 	attachScript(probe, "comprobe");
 	prependToList(args, msg);
 	message(probe, "addMessage", args);
-	int Q4Q1 = teleport(probe, getRelayLoc(recipient));
+	int ok = teleport(probe, getRelayLoc(recipient));
 	clearList(args);
 	if (isValid(probe)) {
 		message(probe, "teleported", args);

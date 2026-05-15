@@ -1,0 +1,10 @@
+{
+  "polymrphbase.apply_polymorph.Q69F": "target",
+  "quest.Q45C": "assign_quest",
+  "quest.Q4ET": "create_reward",
+  "quest.Q4SJ": "pick_item_type",
+  "quest.Q5VM": "init_deliver_quest",
+  "quest.Q5VO": "init_fetch_quest",
+  "quest.Q5VQ": "init_murder_quest",
+  "quest_murder_victim.get_murderer_outcry.Q58D": "murderer"
+}

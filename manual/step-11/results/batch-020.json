@@ -1,0 +1,10 @@
+{
+  "spelskil.apply_stat_mod.Q463": "delta",
+  "spelskil.adjust_notoriety.Q463": "delta",
+  "spelskil.set_criminal.Q4NC": "duration",
+  "spelskil.test_magic_resist.Q52T": "circle",
+  "spelskil.consume_reagents.Q5BD": "reagents",
+  "spelskil.normalize_scroll_scripts.Q5ET": "magscroll_count",
+  "spelskil.normalize_scroll_scripts.Q5EY": "script_count",
+  "spelskil.get_spell_name_by_num.Q5UT": "spell_num"
+}

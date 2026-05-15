@@ -6,12 +6,12 @@ member int pending_close_plank_type;
 
 function void register_plank(obj plank) {
 	obj ship = getMultiSlaveId(plank);
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(ship, "myhousedoors")) {
-		getObjListVar(Q5Z5, ship, "myhousedoors");
+		getObjListVar(doors, ship, "myhousedoors");
 	}
-	appendToList(Q5Z5, plank);
-	setObjVar(ship, "myhousedoors", Q5Z5);
+	appendToList(doors, plank);
+	setObjVar(ship, "myhousedoors", doors);
 	return;
 }
 

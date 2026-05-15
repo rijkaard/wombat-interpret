@@ -1,0 +1,10 @@
+{
+  "housedeed.create_and_assign_key.Q4VS": "door_loc",
+  "housedeed.create_and_assign_key.Q5Z5": "doors",
+  "housedeedmiller.setup_extras.Q63A": "item",
+  "housedeedsmith.setup_extras.Q63A": "item",
+  "housedeedthieftrain.setup_extras.Q63A": "item",
+  "housedeedweaptrain.setup_extras.Q63A": "item",
+  "housedeedweaver.setup_extras.Q63A": "item",
+  "housekey.key_matches_house.Q5Z5": "doors"
+}

@@ -28,7 +28,7 @@ function void start_spinning(obj user, obj wheel, string product, int spin_value
 	loc loc_copy = wheel_loc;
 	int orig_type;
 	obj wheel_ref;
-	int Q5BP;
+	int rc;
 	int wheel_type = getObjType(wheel);
 	switch(wheel_type) {
 	case 0x1015

@@ -6,7 +6,7 @@ member int reagent_total;
 
 member int item_total;
 
-forward int Q4CB(obj it, list Q514);
+forward int check_list_totals(obj it, list items);
 
 function int is_gold(obj item) {
 	int type = getObjType(item);
@@ -32,7 +32,7 @@ function int is_bolt(obj item) {
 	return(0x00);
 }
 
-function int Q4CA(obj item) {
+function int check_item_totals(obj item) {
 	if (is_reagent(item)) {
 		reagent_total = reagent_total + getQuantity(item);
 		if (reagent_total > 0x00013880) {
@@ -54,26 +54,26 @@ function int Q4CA(obj item) {
 	if (isContainer(item)) {
 		list contents;
 		getContents(contents, item);
-		if (Q4CB(item, contents)) {
+		if (check_list_totals(item, contents)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q4CB(obj it, list items) {
+function int check_list_totals(obj it, list items) {
 	obj item;
 	int num = numInList(items);
 	for (int i = 0x00; i < num; i++) {
 		item = items[i];
-		if (Q4CA(item)) {
+		if (check_item_totals(item)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q4BM(obj it) {
+function int check_item_duped(obj it) {
 	if (isMobile(it)) {
 		list equip;
 		getEquipment(equip, it);
@@ -81,19 +81,19 @@ function int Q4BM(obj it) {
 		if (bank != NULL()) {
 			appendToList(equip, bank);
 		}
-		if (Q4CB(it, equip)) {
+		if (check_list_totals(it, equip)) {
 			return(0x01);
 		}
 	}
 	if (isContainer(it)) {
 		list contents;
 		getContents(contents, it);
-		if (Q4CB(it, contents)) {
+		if (check_list_totals(it, contents)) {
 			return(0x01);
 		}
 	}
 	if (!isMobile(it)) {
-		if (Q4CA(it)) {
+		if (check_item_totals(it)) {
 			return(0x01);
 		}
 	}
@@ -138,7 +138,7 @@ trigger creation {
 	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
 		string reason;
 		int flagged;
-		if (Q4BM(this)) {
+		if (check_item_duped(this)) {
 			flagged = 0x01;
 			reason = "autocheck: possible duper";
 		}

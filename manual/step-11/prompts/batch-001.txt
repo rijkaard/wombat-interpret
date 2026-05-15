@@ -1,0 +1,367 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+append(list, any)
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+truncateList(list, int)
+removeItem(list, int)
+clearList(list)
+int isArrayInit(int)
+initArray(int, int, int, list)
+deleteArray(int)
+setArrayIntElem(int, int, int, int)
+setArrayStrElem(int, int, int, str)
+setArrayElems(int, int, int, list)
+int getArrayIntElem(int, int, int)
+str getArrayStrElem(int, int, int)
+concat(str, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+targetobj(obj, obj)
+targetObj(obj, obj)
+attachScript(obj, str)
+detachScript(obj, str)
+getcontents(list, obj)
+getContents(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortCallback(obj, int, int)
+removeCallback(obj, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+selectTypeAndHue(obj, obj, int, str, list)
+message(obj, str, list)
+multimessage(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyObjVar(obj, obj, str)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+setType(obj, int)
+int getDefaultTextHue(obj)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+int getDistanceInTiles(loc, loc)
+faceHere(obj, int)
+int isMobile(obj)
+int isPlayer(obj)
+int isContainer(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+actionBark(obj, int, str, str)
+int getObjType(obj)
+int makeValueless(obj)
+loc getLocation(obj)
+addNotoriety(obj, int)
+int getNotorietyLevel(obj)
+changeKarma(obj, int)
+doDamage(obj, obj, int)
+int getEquipSlot(obj)
+obj getItemAtSlot(obj, int)
+int isWeapon(obj)
+int isReallyWeapon(obj)
+int getRealStat(obj, int)
+int modifyRealStat(obj, int, int)
+int testSkill(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+loseSkillLevel(obj, int, int)
+int testAndLearnSkill(obj, int, int, int)
+obj getBackpack(obj)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+int textMessage(obj, str, int, int, int)
+int superBark(obj, str, int, int, int)
+getObjectsInRange(list, loc, int)
+int isInMap(loc)
+getObjectsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+int isValid(obj)
+int isAtHome(obj)
+str getNameByType(int)
+int getZ(loc)
+debugMessage(str)
+getObjectsOfTypeIn(list, obj, int)
+int getResource(I, obj, str, int, int)
+int hasResource(obj, int)
+int canBeFreelyAggressedBy(obj, obj)
+receiveUnhealthyActionFrom(obj, obj)
+int getMaxArmorClass(obj)
+int setMaxArmorClass(obj, int)
+int getAverageDamage(obj)
+int getWeaponCurHP(obj)
+int setWeaponCurHP(obj, int)
+int getWeaponMaxHP(obj)
+int setWeaponMaxHP(obj, int)
+int getWeaponSpeed(obj)
+int isMultiComp(obj)
+obj getMultiSlaveId(obj)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+transferResources(obj, obj, int, str)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalObjectIn(int, obj)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj getChunkEgg(loc)
+int resourceTypeToId(str)
+destroyOne(obj)
+obj findClosestBBoard(loc)
+int canHold(obj, obj)
+
+TASK — name the following Q-coded symbols:
+
+--- blacksmith.Q4DY (Q-named function) ---
+function int Q4DY(int metal, int skill, int start_idx, int depth) {
+	int idx = start_idx;
+	while (idx < 0x3D) {
+		int entry_depth = getArrayIntElem(0x00, 0x03, idx);
+		if (entry_depth > depth) {
+			int prev_count = numInList(recipe_indices);
+			int next_idx = Q4DY(metal, skill, idx + 0x01, depth + 0x01);
+			int added_count = numInList(recipe_indices) - prev_count;
+			if (added_count > 0x01) {
+				truncateList(recipe_indices, prev_count);
+				append(recipe_indices, idx);
+			}
+			idx = next_idx;
+		} else {
+			if ((entry_depth < depth) || (getArrayIntElem(0x00, 0x01, idx) == 0x36)) {
+				break;
+			}
+			if (can_craft(idx, metal, skill)) {
+				append(recipe_indices, idx);
+			}
+			idx++;
+		}
+	}
+	return(idx);
+}
+
+--- blacksmith — register_item_recipes ---
+function int register_item_recipes(int row, int category, list types) {
+	int debug = hasObjVar(this, "debugSkillInfo");
+	while (numInList(types)) {
+		setArrayIntElem(0x00, 0x00, row, types[0x00]);
+		setArrayIntElem(0x00, 0x03, row, category);
+		obj temp_obj = createNoResObjectAt(types[0x00], getLocation(this));
+		int metal_cost = 0x00;
+		int Q4Q1 = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
+		setArrayIntElem(0x00, 0x04, row, metal_cost);
+		int val;
+		if (isReallyWeapon(temp_obj)) {
+			val = metal_cost + (getWeaponSpeed(temp_obj) * getAverageDamage(temp_obj) / 0x0C);
+		} else {
+			val = metal_cost + (getMaxArmorClass(temp_obj) * 0x02);
+		}
+		setArrayIntElem(0x00, 0x05, row, val);
+		string description = getNameByType(types[0x00]);
+		toUpper(description, 0x00, 0x01);
+		if (debug) {
+			description = description + ". $" + val + ", " + metal_cost + " metal";
+		} else {
+			description = "Build " + description + ", " + metal_cost + " metal.";
+		}
+		setArrayStrElem(0x00, 0x02, row, description);
+		deleteObject(temp_obj);
+		removeItem(types, 0x00);
+		row++;
+	}
+	return(row);
+}
+
+Symbols to name in blacksmith:
+  "blacksmith.Q4DY"
+  "blacksmith.register_item_recipes.Q4Q1"
+
+--- bladed — init_fletching_table ---
+function void init_fletching_table() {
+	deleteArray(0x01);
+	if (isArrayInit(0x01)) {
+		return();
+	}
+	list cols = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+	initArray(0x01, 0x05, 0x05, cols);
+	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
+	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
+	setArrayIntElem(0x01, 0x00, 0x01, 0x1BD4);
+	setArrayIntElem(0x01, 0x02, 0x01, 0x00);
+	setArrayStrElem(0x01, 0x01, 0x01, "Arrow shafts using all wood");
+	setArrayStrElem(0x01, 0x04, 0x01, "shafts");
+	setArrayIntElem(0x01, 0x00, 0x02, 0x13B2);
+	setArrayIntElem(0x01, 0x02, 0x02, 0x012C);
+	setArrayIntElem(0x01, 0x00, 0x03, 0x0F4F);
+	setArrayIntElem(0x01, 0x02, 0x03, 0x0258);
+	setArrayIntElem(0x01, 0x00, 0x04, 0x13FD);
+	setArrayIntElem(0x01, 0x02, 0x04, 0x0384);
+	for (int i = 0x00; i < 0x05; i++) {
+		int item_type = getArrayIntElem(0x01, 0x00, i);
+		obj temp_obj = createNoResObjectAt(item_type, getLocation(this));
+		int wood = 0x00;
+		int Q4Q1 = getResource(wood, temp_obj, "wood", 0x03, 0x00);
+		setArrayIntElem(0x01, 0x03, i, wood);
+		deleteObject(temp_obj);
+	}
+	return();
+}
+
+--- bladed — create_body_part ---
+function obj create_body_part(loc pos, int obj_type, string part_name, string body_name) {
+	obj part = createNoResObjectAt(obj_type, pos);
+	setObjVar(part, "nameVar", body_name);
+	setObjVar(part, "lookAtText", part_name + " of " + body_name);
+	int Q4Q1 = makeValueless(part);
+	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	return(part);
+}
+
+Symbols to name in bladed:
+  "bladed.init_fletching_table.Q4Q1"
+  "bladed.create_body_part.Q4Q1"
+
+--- bountyclaim — find_bounty_posting ---
+function obj find_bounty_posting(obj guard, obj killer) {
+	obj posting;
+	obj posted_killer;
+	obj board = findClosestBBoard(getLocation(guard));
+	list contents;
+	int found = 0x00;
+	int blah;
+	string gold_str;
+	int Q463;
+	getContents(contents, board);
+	int count = numInList(contents);
+	for (int i = 0x00; i < count; i++) {
+		posting = contents[i];
+		if (getObjType(posting) == 0x0EB0) {
+			if (0x00) {
+				blah = getResource(Q463, posting, "gold", 0x03, 0x02);
+				gold_str = Q463;
+				bark(guard, "Message has " + gold_str + " gold reward.");
+			}
+			if (hasObjVar(posting, "killer")) {
+				posted_killer = getObjVar(posting, "killer");
+				if (killer == posted_killer) {
+					if (0x00) {
+						bark(guard, "Posting for " + getName(killer) + " found!");
+						blah = getResource(Q463, posting, "gold", 0x03, 0x02);
+						gold_str = Q463;
+						bark(guard, "Message has " + gold_str + " gold reward.");
+					}
+					return(posting);
+				}
+			}
+		}
+	}
+	return(NULL());
+}
+
+Symbols to name in bountyclaim:
+  "bountyclaim.find_bounty_posting.Q463"
+
+--- bountymark — penalize_skills_stats ---
+function void penalize_skills_stats(obj target) {
+	if (0x00) {
+		bark(target, "Penalizing stats.");
+	}
+	for (int i = 0x00; i < 0x2E; i++) {
+		loseSkillLevel(target, i, (getSkillLevel(target, i) / 0x0A));
+	}
+	int Q4Q1;
+	for (i = 0x00; i < 0x03; i++) {
+		Q4Q1 = modifyRealStat(target, i, (0x00 - getRealStat(target, i) / 0x0A));
+	}
+	removeObjVar(target, "killcount");
+	return();
+}
+
+Symbols to name in bountymark:
+  "bountymark.penalize_skills_stats.Q4Q1"
+
+--- comcrystal — update_value ---
+function void update_value(obj Q4XN) {
+	int value = 0x00;
+	if (hasObjVar(crystal, "mybasevalue")) {
+		value = getObjVar(crystal, "mybasevalue");
+	}
+	int cur_charges = get_charges();
+	int new_value = 0x00;
+	if (cur_charges < 0x00) {
+		new_value = 0x03E7;
+	} else {
+		new_value = 0x01 * cur_charges / 0x0A;
+	}
+	new_value = new_value + 0x05;
+	if (new_value != value) {
+		setObjVar(crystal, "mybasevalue", new_value);
+	}
+	return();
+}
+
+Symbols to name in comcrystal:
+  "comcrystal.update_value.Q4XN"
+
+--- daemtrap — summon_daemon ---
+function void summon_daemon(obj user) {
+	int Q4NC;
+	loc Q4VS = getLocation(this);
+	loc there = getObjVar(this, "dest2");
+	list nearby;
+	faceHere(user, getDirectionInternal(Q4VS, there));
+	list dest_objs;
+	getObjectsAt(dest_objs, there);
+	if (numInList(dest_objs) == 0x00) {
+		doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
+		obj daemon = createGlobalNPCAt(0x022F, there, 0x00);
+		sfx(there, 0x0216, 0x00);
+		setType(daemon, 0x0A);
+		attachScript(daemon, "destcrea");
+		Q4NC = 0x0384;
+		callback(daemon, Q4NC, 0x08);
+		doDamage(victim, daemon, 0x00);
+		return();
+	}
+	return();
+}
+
+Symbols to name in daemtrap:
+  "daemtrap.summon_daemon.Q4NC"
+
+Output only the JSON object with the keys listed above.

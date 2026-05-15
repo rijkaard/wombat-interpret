@@ -704,8 +704,8 @@ function void fail_tailoring() {
 	int ruined_amt;
 	int transfer_amt;
 	list items;
-	int Q55R = material_amount - material_cost;
-	int Q4Q1;
+	int leftover = material_amount - material_cost;
+	int rc;
 	obj backpack = getBackpack(crafter);
 	loc location = getLocation(crafter);
 	string material;
@@ -752,7 +752,7 @@ function void fail_tailoring() {
 		}
 		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
 		int remaining;
-		Q4Q1 = getResource(remaining, material_obj, "cloth", 0x03, 0x02);
+		rc = getResource(remaining, material_obj, "cloth", 0x03, 0x02);
 		if ((getQuantity(material_obj) == 0x01) && (remaining < 0x32)) {
 			deleteObject(material_obj);
 		}
@@ -782,7 +782,7 @@ function void fail_tailoring() {
 		returnResourcesToBank(material_obj, ruined_amt, "leather");
 		break;
 	}
-	Q4Q1 = getResource(remaining, material_obj, material, 0x03, 0x02);
+	rc = getResource(remaining, material_obj, material, 0x03, 0x02);
 	if ((getQuantity(material_obj) == 0x01) && (remaining < 0x01)) {
 		deleteObject(material_obj);
 	}

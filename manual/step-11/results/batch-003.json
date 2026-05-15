@@ -1,0 +1,10 @@
+{
+  "duperfind.Q4BM": "check_item_duped",
+  "duperfind.Q4CA": "check_item_totals",
+  "duperfind.Q4CB": "check_list_totals",
+  "escort.Q5I5": "pick_city_dest",
+  "escort.Q5I6": "pick_dungeon_dest",
+  "fillcontainer.fill_container_2.Q4Q1": "created_obj",
+  "fillcontainer.fill_container_2.Q4VS": "pos",
+  "fillcontainerwithfurniture.fill_container_3.Q4Q1": "created_obj"
+}

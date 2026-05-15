@@ -1,0 +1,272 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+int numInList(list)
+int getCompileFlag(int)
+superTargetObj(obj, obj, int)
+superTargetLoc(obj, obj, int, int)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+int hasCallback(obj, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+callGuards(obj, loc, int)
+int random(int, int)
+deleteObject(obj)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDistanceInTiles(loc, loc)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isNPC(obj)
+int isDead(obj)
+int isEquipped(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+int getObjType(obj)
+loc getLocation(obj)
+int isUsingVirtueShield(obj)
+int getGeneric(obj, int)
+int NotorietyCompare(obj, obj)
+int getNotoriety(obj)
+setNotoriety(obj, int)
+int getKarma(obj)
+changeKarma(obj, int)
+int getCurMana(obj)
+handleHealthGain(obj)
+doDamage(obj, obj, int)
+doDamageType(obj, obj, int, int)
+loseMana(obj, int)
+obj getItemAtSlot(obj, int)
+int isWeapon(obj)
+int modifyStat(obj, int, int)
+int getSkillLevel(obj, int)
+int getMobFlag(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+destroyGeneric(obj, int, int)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+int isInMap(loc)
+int getTileHeight(int)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getMiscData(obj)
+doMobAnimation(obj, int, int, int, int, int)
+setPoisoned(obj, int)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+scriptTrig(obj, int, obj)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int canBeFreelyAggressedBy(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int isInRegionWithPrefix(S, loc)
+int areSpellsOkay(loc)
+int inJusticeRegion(loc)
+obj createGlobalObjectAt(int, loc)
+makeBeelineFailPathfind(obj, int)
+int isCounselor(obj)
+int isInvulnerable(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- spelskil — apply_stat_mod ---
+function void apply_stat_mod(obj user, int stat, int Q463) {
+	if (!isMobile(user)) {
+		return();
+	}
+	if (Q463 == 0x00) {
+		return();
+	}
+	int result = modifyStat(user, stat, Q463);
+	return();
+}
+
+--- spelskil — adjust_notoriety ---
+function int adjust_notoriety(obj it, int Q463, int max, int min) {
+	if (!isValid(it)) {
+		return(0x00);
+	}
+	int current;
+	current = getNotoriety(it);
+	int new_val = current + Q463;
+	if (Q463 > 0x00) {
+		if (current > max) {
+			new_val = current;
+		} else {
+			if (new_val > max) {
+				new_val = max;
+			}
+		}
+	}
+	if (Q463 < 0x00) {
+		if (current < min) {
+			new_val = current;
+		} else {
+			if (new_val < min) {
+				new_val = min;
+			}
+		}
+	}
+	if (new_val != current) {
+		setNotoriety(it, new_val);
+		return(0x01);
+	}
+	return(0x00);
+}
+
+--- spelskil — set_criminal ---
+function void set_criminal(obj mobile, int Q4NC) {
+	setCriminal(mobile, Q4NC);
+	return();
+}
+
+--- spelskil — test_magic_resist ---
+function int test_magic_resist(obj user, obj usedon, int Q52T) {
+	if (isDead(usedon)) {
+		return(0x00);
+	}
+	if (roll_skill_check(usedon, 0x1A, circle_to_resist_difficulty(circle_level), 0x28) > 0x00) {
+		systemMessage(usedon, "You feel yourself resisting magical energy!");
+		return(0x01);
+	}
+	return(0x00);
+}
+
+--- spelskil — consume_reagents ---
+function int consume_reagents(obj user, list Q5BD) {
+	int reagent = 0x00;
+	int missing = 0x00;
+	for (int i = 0x00; (i < numInList(Q5BD)) && (missing == 0x00); i++) {
+		reagent = Q5BD[i];
+		if (getGeneric(user, reagent) <= 0x00) {
+			missing = 0x01;
+			break;
+		}
+	}
+	if (missing == 0x01) {
+		if (isPlayer(user)) {
+			barkToHued(user, user, 0x22, "More reagents are needed for this spell.");
+		}
+		return(0x00);
+	} else {
+		for (int j = 0x00; j < numInList(Q5BD); j++) {
+			reagent = Q5BD[j];
+			destroyGeneric(user, reagent, 0x01);
+		}
+		return(0x01);
+	}
+	if (isPlayer(user)) {
+		bark(user, "BUG! Please report: Invalid takeReagent return.");
+	}
+	return(0x00);
+}
+
+--- spelskil — normalize_scroll_scripts ---
+function void normalize_scroll_scripts(obj scroll, string spell_script) {
+	if (spell_script == "") {
+		return();
+	}
+	string type_script;
+	int objtype = getObjType(scroll);
+	type_script = objtype;
+	if (!hasScript(scroll, type_script)) {
+		attachScript(scroll, type_script);
+	}
+	if (!hasScript(scroll, spell_script)) {
+		attachScript(scroll, spell_script);
+	}
+	if (hasScript(scroll, "magscroll")) {
+		detachScript(scroll, "magscroll");
+	}
+	list scripts;
+	getScripts(scripts, scroll);
+	int spell_count = 0x00;
+	int type_count = 0x00;
+	int Q5ET = 0x00;
+	int vended_count = 0x00;
+	int keep = 0x00;
+	int Q5EY = numInList(scripts);
+	for (int i = 0x00; i < Q5EY; i++) {
+		keep = 0x00;
+		string script_name = scripts[i];
+		if (script_name == spell_script) {
+			spell_count++;
+			keep = 0x01;
+		}
+		if (script_name == type_script) {
+			type_count++;
+			keep = 0x01;
+		}
+		if (script_name == "vended") {
+			vended_count++;
+			keep = 0x01;
+		}
+		if (!keep) {
+			detachScript(scroll, script_name);
+		}
+	}
+	return();
+}
+
+--- spelskil — get_spell_name_by_num ---
+function string get_spell_name_by_num(int Q5UT) {
+	return(get_spell_script_name(spell_num - 0x01));
+}
+
+Symbols to name in spelskil:
+  "spelskil.apply_stat_mod.Q463"
+  "spelskil.adjust_notoriety.Q463"
+  "spelskil.set_criminal.Q4NC"
+  "spelskil.test_magic_resist.Q52T"
+  "spelskil.consume_reagents.Q5BD"
+  "spelskil.normalize_scroll_scripts.Q5ET"
+  "spelskil.normalize_scroll_scripts.Q5EY"
+  "spelskil.get_spell_name_by_num.Q5UT"
+
+Output only the JSON object with the keys listed above.

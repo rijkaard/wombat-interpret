@@ -213,11 +213,11 @@ function int try_cast_spell(obj user, loc usedon, obj spell_item) {
 	return(attempt_spell_cast(user, usedon, spell_index, from_scroll));
 }
 
-function int consume_reagents(obj user, list Q5BD) {
+function int consume_reagents(obj user, list reagents) {
 	int reagent = 0x00;
 	int missing = 0x00;
-	for (int i = 0x00; (i < numInList(Q5BD)) && (missing == 0x00); i++) {
-		reagent = Q5BD[i];
+	for (int i = 0x00; (i < numInList(reagents)) && (missing == 0x00); i++) {
+		reagent = reagents[i];
 		if (getGeneric(user, reagent) <= 0x00) {
 			missing = 0x01;
 			break;
@@ -229,8 +229,8 @@ function int consume_reagents(obj user, list Q5BD) {
 		}
 		return(0x00);
 	} else {
-		for (int j = 0x00; j < numInList(Q5BD); j++) {
-			reagent = Q5BD[j];
+		for (int j = 0x00; j < numInList(reagents); j++) {
+			reagent = reagents[j];
 			destroyGeneric(user, reagent, 0x01);
 		}
 		return(0x01);
@@ -1110,7 +1110,7 @@ function int get_spell_obj_type(int num) {
 	return(get_scroll_objtype(num - 0x01));
 }
 
-function string get_spell_name_by_num(int Q5UT) {
+function string get_spell_name_by_num(int spell_num) {
 	return(get_spell_script_name(spell_num - 0x01));
 }
 
@@ -1201,7 +1201,7 @@ function int check_magic_resist_with_learn(obj user, obj usedon, int damage) {
 	return(0x00);
 }
 
-function int test_magic_resist(obj user, obj usedon, int Q52T) {
+function int test_magic_resist(obj user, obj usedon, int circle) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
@@ -1339,11 +1339,11 @@ function void normalize_scroll_scripts(obj scroll, string spell_script) {
 	getScripts(scripts, scroll);
 	int spell_count = 0x00;
 	int type_count = 0x00;
-	int Q5ET = 0x00;
+	int magscroll_count = 0x00;
 	int vended_count = 0x00;
 	int keep = 0x00;
-	int Q5EY = numInList(scripts);
-	for (int i = 0x00; i < Q5EY; i++) {
+	int script_count = numInList(scripts);
+	for (int i = 0x00; i < script_count; i++) {
 		keep = 0x00;
 		string script_name = scripts[i];
 		if (script_name == spell_script) {
@@ -1376,25 +1376,25 @@ function void validate_and_configure_scroll(obj scroll) {
 	return();
 }
 
-function int get_stat_dir(int stat, int Q463) {
+function int get_stat_dir(int stat, int delta) {
 	int num = 0x00;
 	switch(stat) {
 	case 0x00
-		if (Q463 > 0x00) {
+		if (delta > 0x00) {
 			num = 0x01;
 		} else {
 			num = 0x02;
 		}
 		break;
 	case 0x01
-		if (Q463 > 0x00) {
+		if (delta > 0x00) {
 			num = 0x03;
 		} else {
 			num = 0x04;
 		}
 		break;
 	case 0x02
-		if (Q463 > 0x00) {
+		if (delta > 0x00) {
 			num = 0x05;
 		} else {
 			num = 0x06;
@@ -1479,14 +1479,14 @@ function void apply_stat_effect(obj user, int stat_type, int delta, int duration
 	return();
 }
 
-function void apply_stat_mod(obj user, int stat, int Q463) {
+function void apply_stat_mod(obj user, int stat, int delta) {
 	if (!isMobile(user)) {
 		return();
 	}
-	if (Q463 == 0x00) {
+	if (delta == 0x00) {
 		return();
 	}
-	int result = modifyStat(user, stat, Q463);
+	int result = modifyStat(user, stat, delta);
 	return();
 }
 
@@ -1793,14 +1793,14 @@ function void schedule_callback_if_idle(obj target, int cb_id, int min_delay, in
 	return();
 }
 
-function int adjust_notoriety(obj it, int Q463, int max, int min) {
+function int adjust_notoriety(obj it, int delta, int max, int min) {
 	if (!isValid(it)) {
 		return(0x00);
 	}
 	int current;
 	current = getNotoriety(it);
-	int new_val = current + Q463;
-	if (Q463 > 0x00) {
+	int new_val = current + delta;
+	if (delta > 0x00) {
 		if (current > max) {
 			new_val = current;
 		} else {
@@ -1809,7 +1809,7 @@ function int adjust_notoriety(obj it, int Q463, int max, int min) {
 			}
 		}
 	}
-	if (Q463 < 0x00) {
+	if (delta < 0x00) {
 		if (current < min) {
 			new_val = current;
 		} else {
@@ -1880,8 +1880,8 @@ function void target_friendly_loc(obj caster, obj spell, int range) {
 	return();
 }
 
-function void set_criminal(obj mobile, int Q4NC) {
-	setCriminal(mobile, Q4NC);
+function void set_criminal(obj mobile, int duration) {
+	setCriminal(mobile, duration);
 	return();
 }
 

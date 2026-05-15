@@ -36,7 +36,7 @@ function void init_fletching_table() {
 		int item_type = getArrayIntElem(0x01, 0x00, i);
 		obj temp_obj = createNoResObjectAt(item_type, getLocation(this));
 		int wood = 0x00;
-		int Q4Q1 = getResource(wood, temp_obj, "wood", 0x03, 0x00);
+		int result = getResource(wood, temp_obj, "wood", 0x03, 0x00);
 		setArrayIntElem(0x01, 0x03, i, wood);
 		deleteObject(temp_obj);
 	}
@@ -76,7 +76,7 @@ function obj create_body_part(loc pos, int obj_type, string part_name, string bo
 	obj part = createNoResObjectAt(obj_type, pos);
 	setObjVar(part, "nameVar", body_name);
 	setObjVar(part, "lookAtText", part_name + " of " + body_name);
-	int Q4Q1 = makeValueless(part);
+	int result = makeValueless(part);
 	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
 	return(part);
 }

@@ -1,0 +1,10 @@
+{
+  "tutwisp.Q5QY": "bark_via_wisp",
+  "tutwisp.spawn_wisp.Q4VS": "spawn_loc",
+  "userisfishing.restore_pole.Q4Q1": "result",
+  "vended.Q4Z0": "can_remove_from_sale",
+  "vendor.Q4SP": "get_daily_charge",
+  "vendor.Q4TH": "get_item_value",
+  "vendor.Q5HG": "deduct_daily_charge",
+  "vendor.Q5MO": "report_finances"
+}

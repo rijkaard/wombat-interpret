@@ -90,7 +90,7 @@ function void bark_random_speech(obj this, int max_words) {
 	}
 	toUpper(speech, 0x00, 0x02);
 	bark(this, speech);
-	sfx(getLocation(this), Q5U6, 0x00);
+	sfx(getLocation(this), sfx_id, 0x00);
 	return();
 }
 
@@ -193,29 +193,29 @@ function void bark_nonhuman_speech(list phrases) {
 }
 
 trigger 0x64 death {
-	list Q4GU = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
-	bark_nonhuman_speech(Q4GU);
+	list death_phrases = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
+	bark_nonhuman_speech(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
-	list Q58D = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
-	bark_nonhuman_speech(Q58D);
+	list phrases = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
+	bark_nonhuman_speech(phrases);
 	return(0x01);
 }
 
 trigger 0x64 washit {
-	list Q58D;
+	list phrases;
 	if (damamt < 0x01) {
-		Q58D = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
-		bark_nonhuman_speech(Q58D);
+		phrases = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
+		bark_nonhuman_speech(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
-		Q58D = "Ouch!", "Me not hurt bad!", "Thou fight bad.", "Thy blows soft!", "You bad with weapon!";
+		phrases = "Ouch!", "Me not hurt bad!", "Thou fight bad.", "Thy blows soft!", "You bad with weapon!";
 	} else {
-		Q58D = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
+		phrases = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
 	}
-	bark_nonhuman_speech(Q58D);
+	bark_nonhuman_speech(phrases);
 	return(0x01);
 }

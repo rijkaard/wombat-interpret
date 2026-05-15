@@ -82,13 +82,13 @@ function void show_craft_menu(obj user, string title) {
 	return();
 }
 
-function int Q4DY(int metal, int skill, int start_idx, int depth) {
+function int collect_recipes(int metal, int skill, int start_idx, int depth) {
 	int idx = start_idx;
 	while (idx < 0x3D) {
 		int entry_depth = getArrayIntElem(0x00, 0x03, idx);
 		if (entry_depth > depth) {
 			int prev_count = numInList(recipe_indices);
-			int next_idx = Q4DY(metal, skill, idx + 0x01, depth + 0x01);
+			int next_idx = collect_recipes(metal, skill, idx + 0x01, depth + 0x01);
 			int added_count = numInList(recipe_indices) - prev_count;
 			if (added_count > 0x01) {
 				truncateList(recipe_indices, prev_count);
@@ -115,7 +115,7 @@ function int register_item_recipes(int row, int category, list types) {
 		setArrayIntElem(0x00, 0x03, row, category);
 		obj temp_obj = createNoResObjectAt(types[0x00], getLocation(this));
 		int metal_cost = 0x00;
-		int Q4Q1 = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
+		int result = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
 		setArrayIntElem(0x00, 0x04, row, metal_cost);
 		int val;
 		if (isReallyWeapon(temp_obj)) {
@@ -357,7 +357,7 @@ trigger use {
 		int skill_level = getSkillLevelReal(user, 0x07);
 		int metal_count = count_metal(user);
 		clearList(recipe_indices);
-		int end_idx = Q4DY(metal_count, skill_level + 0xFA, 0x00, 0x00);
+		int end_idx = collect_recipes(metal_count, skill_level + 0xFA, 0x00, 0x00);
 		show_craft_menu(user, "What would you like to do?");
 	} else {
 		cleanup();
@@ -394,7 +394,7 @@ trigger typeselected(0x00) {
 	int depth = getArrayIntElem(0x00, 0x03, recipe_idx);
 	int metal_count = count_metal(user);
 	int skill_level = getSkillLevelReal(user, 0x07);
-	int next_idx = Q4DY(metal_count, skill_level + 0xFA, recipe_idx + 0x01, depth);
+	int next_idx = collect_recipes(metal_count, skill_level + 0xFA, recipe_idx + 0x01, depth);
 	show_craft_menu(user, getArrayStrElem(0x00, 0x02, recipe_idx));
 	return(0x00);
 }

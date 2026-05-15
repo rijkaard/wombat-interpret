@@ -34,13 +34,13 @@ member int adjusted_spell_level;
 
 member int spell_scroll_type;
 
-forward void Q4O9(obj Q5DM);
+forward void try_cast_spell(obj caster);
 
-forward int spend_mana(obj user, int Q55B);
+forward int spend_mana(obj user, int mana_cost);
 
 forward int get_alt_spell_idx(int selected_spell_level);
 
-forward void Q5UO(obj Q5DM);
+forward void pick_and_cast_spell(obj caster);
 
 member list spell_list;
 
@@ -288,7 +288,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q5UO(obj caster) {
+function void pick_and_cast_spell(obj caster) {
 	obj target = getFirstVisableTargetInRange(caster, 0x09);
 	if (target == NULL()) {
 		return();
@@ -410,7 +410,7 @@ function void Q5UO(obj caster) {
 		if (roll < offensive_thresh) {
 			spell_idx = (pick_neutral_spell_level() - 0x10);
 			if (spell_idx == (0x00 - 0x10)) {
-				Q5UO(this);
+				pick_and_cast_spell(this);
 				return();
 			}
 			spell_scroll_type = neutral_spells[spell_idx * 0x03];
@@ -422,7 +422,7 @@ function void Q5UO(obj caster) {
 		if (roll < neutral) {
 			spell_idx = (pick_good_spell_level() - 0x13);
 			if (spell_idx == (0x00 - 0x13)) {
-				Q5UO(this);
+				pick_and_cast_spell(this);
 				return();
 			}
 			spell_scroll_type = good_spells[spell_idx * 0x03];
@@ -440,7 +440,7 @@ function void Q5UO(obj caster) {
 	} else {
 		spell_idx = (select_divine_spell() - 0x1A);
 		if (spell_idx == (0x00 - 0x1A)) {
-			Q5UO(this);
+			pick_and_cast_spell(this);
 			return();
 		}
 		spell_scroll_type = power_spells[spell_idx * 0x03];
@@ -481,11 +481,11 @@ function void Q5UO(obj caster) {
 	return();
 }
 
-function void Q4O9(obj caster) {
+function void try_cast_spell(obj caster) {
 	if (getNumTargets(caster) <= 0x00) {
 		return();
 	}
-	Q5UO(caster);
+	pick_and_cast_spell(caster);
 	return();
 }
 
@@ -583,6 +583,6 @@ trigger callback(0x48) {
 }
 
 trigger callback(0x2D) {
-	Q4O9(this);
+	try_cast_spell(this);
 	return(0x01);
 }

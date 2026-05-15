@@ -21,8 +21,8 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = get_intro_opener(target) + Q59W + ". Bring me " + getHisHer(Q5A3) + " head as proof of the deed. " + get_reward_phrase(this);
-	setObjVar(this, "questIntroMessage", Q58D);
+	string intro_msg = get_intro_opener(target) + reason + ". Bring me " + getHisHer(victim) + " head as proof of the deed. " + get_reward_phrase(this);
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	approach_target(this, target);
 	return(0x01);
@@ -33,8 +33,8 @@ trigger give {
 		return(0x01);
 	}
 	obj head = getObjVar(givenobj, "questMurderObjTag");
-	if (head != Q5A3) {
-		string msg = "This is not the head of mine enemy! " + Q59W + get_murder_suffix() + get_reward_phrase(this);
+	if (head != victim) {
+		string msg = "This is not the head of mine enemy! " + reason + get_murder_suffix() + get_reward_phrase(this);
 		bark(this, msg);
 		return(0x00);
 	}

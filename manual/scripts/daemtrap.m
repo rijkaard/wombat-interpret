@@ -3,11 +3,11 @@ inherits sndfx;
 member obj victim;
 
 function void summon_daemon(obj user) {
-	int Q4NC;
-	loc Q4VS = getLocation(this);
+	int delay;
+	loc here = getLocation(this);
 	loc there = getObjVar(this, "dest2");
 	list nearby;
-	faceHere(user, getDirectionInternal(Q4VS, there));
+	faceHere(user, getDirectionInternal(here, there));
 	list dest_objs;
 	getObjectsAt(dest_objs, there);
 	if (numInList(dest_objs) == 0x00) {
@@ -17,8 +17,8 @@ function void summon_daemon(obj user) {
 		sfx(there, 0x0216, 0x00);
 		setType(daemon, 0x0A);
 		attachScript(daemon, "destcrea");
-		Q4NC = 0x0384;
-		callback(daemon, Q4NC, 0x08);
+		delay = 0x0384;
+		callback(daemon, delay, 0x08);
 		doDamage(victim, daemon, 0x00);
 		return();
 	}

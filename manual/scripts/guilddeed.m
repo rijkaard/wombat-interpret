@@ -40,15 +40,15 @@ member loc place = getLocation(user);
 
 trigger textentry(0x1B) {
 	if (isObscene(text)) {
-		barkTo(Q4QV, Q4QV, "That name is not permissible.");
+		barkTo(user, user, "That name is not permissible.");
 		return(0x00);
 	}
 	if (button != 0x00) {
 		list msg_args = text, 0x01;
-		multiMessageToLoc(Q55H, "requestChangeName", msg_args);
+		multiMessageToLoc(placement_loc, "requestChangeName", msg_args);
 		return(0x00);
 	}
-	barkTo(Q4QV, Q4QV, "Placement of guildstone cancelled.");
+	barkTo(user, user, "Placement of guildstone cancelled.");
 	return(0x00);
 }
 
@@ -58,17 +58,17 @@ trigger message("cannotChangeName") {
 	string msg;
 	string name = arg_list[0x01];
 	msg = "There is already a guild named " + name + " on this shard.";
-	barkTo(Q4QV, Q4QV, msg);
+	barkTo(user, user, msg);
 	return(0x01);
 }
 
 trigger message("canChangeName") {
 	string name = args[0x00];
 	string msg = "A new guild hath been founded, to be called " + name + "!";
-	barkTo(Q4QV, Q4QV, msg);
-	obj guild = createNoResObjectAt(0x0ED5, Q4UM);
+	barkTo(user, user, msg);
+	obj guild = createNoResObjectAt(0x0ED5, place);
 	if (!try_set_guildstone(myHome, guild)) {
-		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in on a given house or ship.");
+		barkTo(user, user, "Only one guildstone may reside in on a given house or ship.");
 		deleteObject(guild);
 		return(0x00);
 	}

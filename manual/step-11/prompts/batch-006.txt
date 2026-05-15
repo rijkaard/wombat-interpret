@@ -1,0 +1,230 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+copyList(list, list)
+split(list, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+int hasScript(obj, str)
+callback(obj, int, int)
+callBack(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setConvoRet(str)
+callGuards(obj, loc, int)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int depositIntoBank(obj, obj, int)
+int walk(obj, int)
+setDefaultTextHue(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+int isFacingPerson(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isMoveable(obj, obj)
+bark(obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+addNotoriety(obj, int)
+int getNotoriety(obj)
+int getNotorietyLevel(obj)
+int getFameLevel(obj)
+changeFame(obj, int)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+str getHeShe(obj)
+str getHimHer(obj)
+int getHour()
+int getMinute()
+int getIntelligence(obj)
+int getSkillLevelNoStat(obj, int)
+addSkillLevel(obj, int, int)
+obj transferGenericToContainer(obj, obj, int, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+int objIsInRange(loc, int)
+getObjectsInRange(list, loc, int)
+str getName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+shopKeeperOpenBusiness(obj, obj)
+shopKeeperOpenBuying(obj, obj)
+int hasShopKeyword(list)
+int mobileWillBuy(obj, obj)
+int getX(loc)
+int getY(loc)
+debugMessage(str)
+replyTo(obj, obj, str)
+str getArticle(int)
+scoreToSpace(str)
+int findClosestArea(S, C, str, loc, int)
+stopFollowing(obj)
+setDesireLevel(obj, int)
+setBehavior(obj, int)
+goLoiter(obj, loc, int)
+setLoiterMode(obj, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int hasObj(obj, obj)
+int isMurderer(obj)
+int getSmallestArea(S, loc)
+attack(obj, obj)
+intRet(int)
+int canHold(obj, obj)
+
+TASK — name the following Q-coded symbols:
+
+--- human — say_random ---
+function void say_random(list phrases) {
+	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
+	bark(this, x);
+	return();
+}
+
+--- human — has_scavenge_target ---
+function int has_scavenge_target(obj this) {
+	loc Q4VS = getLocation(this);
+	int in_range = objIsInRange(Q4VS, 0x04);
+	if (!in_range) {
+		if (0x00) {
+			debugMessage("Nothing nearby to scavenge.");
+		}
+		return(0x00);
+	}
+	return(0x01);
+}
+
+--- human — scavenge_nearby_item ---
+function void scavenge_nearby_item(obj this) {
+	list nearby_objects;
+	getObjectsInRange(nearby_objects, getLocation(this), 0x04);
+	int idx = random(0x00, numInList(nearby_objects) - 0x01);
+	obj target = nearby_objects[idx];
+	if (!is_tile_clear(this, target)) {
+		return();
+	}
+	if (getWeight(target) > 0x14) {
+		if (0x00) {
+			bark(this, "Tried to scavenge something too heavy. :P");
+		}
+		return();
+	}
+	if (!isMoveable(target, this)) {
+		return();
+	}
+	if (is_guarded(this, target)) {
+		return();
+	}
+	if (getObjType(target) < 0x03) {
+		return();
+	}
+	if (hasObjVar(this, "ScavengeLastItemGotten")) {
+		obj last_item = getObjVar(this, "ScavengeLastItemGotten");
+		if (hasObj(this, last_item)) {
+			deleteObject(last_item);
+		}
+	}
+
+member obj scavenge_target = target;
+	walkTo(this, getLocation(target), 0x08);
+	return();
+}
+
+--- human — check_murder_witness ---
+function int check_murder_witness(string name) {
+	int i;
+	list witness_list;
+	int found = 0x00;
+	if (!hasObjVar(this, "myMurderWitnessList")) {
+		debugMessage("No murder list.");
+		return(0x00);
+	}
+	getObjListVar(witness_list, this, "myMurderWitnessList");
+	list entry;
+	string msg;
+	for (i = 0x00; i < numInList(witness_list); i++) {
+		copyList(entry, witness_list[i]);
+		if (name == getName(entry[0x00])) {
+			msg = getName(entry[0x00]) + " is a bloody murderer! I saw " + getHimHer(entry[0x00]) + " kill " + getName(entry[0x01]) + " with my own eyes!";
+			found = 0x01;
+			break;
+		}
+		if (name == getName(entry[0x01])) {
+			msg = getName(entry[0x01]) + " was brutally slain by " + getName(entry[0x00]) + "!" + " I saw it with my own eyes!";
+			found = 0x01;
+			break;
+		}
+	}
+	if (found) {
+		begin_convo_pause(this);
+		obj attacker = entry[0x00];
+		string loc_desc = getHeShe(attacker) + " is " + getDirection(getLocation(this), getLocation(attacker)) + ".";
+		bark(this, loc_desc);
+		if (getDirection(getLocation(this), getLocation(attacker)) != "right here") {
+			loc_desc = "It is " + getDistance(getLocation(this), getLocation(attacker)) + " from here.";
+			if (getDistance(getLocation(this), getLocation(attacker)) == "right here") {
+				loc_desc = "Just turn around and look.";
+			}
+			bark(this, loc_desc);
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+Symbols to name in human:
+  "human.say_random.Q4GU"
+  "human.has_scavenge_target.Q4VS"
+  "human.say_random.Q58D"
+  "human.scavenge_nearby_item.Q59O"
+  "human.check_murder_witness.Q5TW"
+  "human.scavenge_nearby_item.Q602"
+  "human.scavenge_nearby_item.Q60C"
+  "human.scavenge_nearby_item.Q60J"
+
+Output only the JSON object with the keys listed above.

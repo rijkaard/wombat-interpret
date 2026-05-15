@@ -15,11 +15,11 @@ function void respawn_self() {
 	debugMessage("Items found:" + numInList(contents));
 	for (int i = numInList(contents) - 0x01; i >= 0x00; i--) {
 		debugMessage(getName(contents[0x00]) + "(" + i + ")");
-		int Q4Q1;
+		int rc;
 		if (isMobile(contents[0x00])) {
-			Q4Q1 = putMobContainer(contents[0x00], new_npc);
+			rc = putMobContainer(contents[0x00], new_npc);
 		} else {
-			Q4Q1 = putObjContainer(contents[0x00], new_npc);
+			rc = putObjContainer(contents[0x00], new_npc);
 		}
 		removeItem(contents, 0x00);
 	}

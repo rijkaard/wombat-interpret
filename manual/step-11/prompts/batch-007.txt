@@ -1,0 +1,302 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+removeSpecificItem(list, any)
+clearList(list)
+copyList(list, list)
+split(list, str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+getContents(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+enableBehaviors(obj)
+int random(int, int)
+animateMobile(obj, int, int, int, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+loc interpose(loc, loc)
+int getHue(obj)
+int isFacingPerson(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isContainer(obj)
+int isNPC(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+bark(obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+int getNotoriety(obj)
+int getFame(obj)
+int getFameLevel(obj)
+int getKarma(obj)
+int getSkillTotal(obj)
+str getHeShe(obj)
+int getEquipSlot(obj)
+int isWeapon(obj)
+int getIntelligence(obj)
+int getRealStat(obj, int)
+int getStatMod(obj, int)
+int getSkillMod(obj, int)
+str getSkillName(int)
+systemMessage(obj, str)
+str getName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+getStaticObjectsAt(list, loc)
+debugMessage(str)
+replyTo(obj, obj, str)
+int openContainer(obj, obj)
+int getHint(obj, int, I, O, I, S, S, C, O, S, I)
+int getLocalizedDesc(S, C, loc, loc)
+int getCurArmorClass(obj)
+getWeaponClass(obj, I, I, I, I)
+int getWeaponCurHP(obj)
+int getWeaponMaxHP(obj)
+int getWeaponSpeed(obj)
+getTargets(list, obj)
+int isEditing(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- human_funcs — get_rumor ---
+function string get_rumor(obj this, obj talker) {
+	int intel_level;
+	int hint_level;
+	obj hint_npc;
+	int hint_value;
+	string short_desc;
+	string long_desc;
+	loc place;
+	obj rumored_person;
+	string person_name;
+	int hint_extra;
+	loc local_loc;
+	string result;
+	string Q496;
+	list phrases;
+	int has_hint;
+	intel_level = getIntelligence(this) / 0x0A;
+	has_hint = getHint(this, intel_level, hint_level, hint_npc, hint_value, short_desc, long_desc, place, rumored_person, person_name, hint_extra);
+	if ((rumored_person == this) || (rumored_person == talker)) {
+		has_hint = 0x00;
+	}
+	if (!has_hint) {
+		phrases = "I have not heard any interesting tales lately.", "I can't tell thee much that thou dost not already know.", "I haven't heard much news that would be of interest to thee.", "I haven't heard much lately.", ",I can't tell thee much. I haven't heard anything interest ing.", "No rumors of note are circulating.", "'Tis a pity, but gossip is scarce these days.", "I have heard no rumors lately.", "The rumor mill seemeth to have taken a break lately, methinks.", "Life is dull, methinks, for I have not heard interesting rumors of late.";
+		if (intel_level < 0x04) {
+			phrases = "I's not heard much lately.", "Has ye heard about the donkey accident?", "Ain't no good gossip hereabouts.", "No stories worth tellin' these days.", "Ho-hum.", "I ain't been hearin' nothin'.", "I ain't been party to no gossip lately.", "I's heard nothing that'd interest thee, I assure ye.", "I 'aven't 'eard nothin' interestin'.", "I haven't picked up anythin' new.";
+		}
+		if (intel_level > 0x06) {
+			phrases = "'Tis a failing of mine, but I follow the rumors of the common folk. None seem interesting of late, however.", "Quite a shame, but I have not heard any interesting tales of late.", "No tales of folly or woe, nor indeed any of powerful magical artifacts, have reached mine ears in the last few days.", "While petty gossip is a fault, surely restrained rumormongering is not!", "Alas, no rumors bear repeating these days.", "One could wish for a livelier life, with more tales to tell.", "I cannot tell thee much, I fear. No tales of interest have crossed my path.", "No new gossip has reached mine ears, to my great regret.", "Knowing thy elevated tastes, I fear that nothing I can tell thee would be of interest.", "New rumors have been slow in coming of late. I regret that I have none to pass along to thee!";
+		}
+		result = phrases[random(0x00, (numInList(phrases) - 0x01))];
+		return(result);
+	}
+	string Q60S;
+	string Q612;
+	phrases = "Rumor has it that ", "According to tales, ", "I have heard that ", "Thou didst not hear this from me, but ", "Hast thou heard that ", "Some say that ", "According to some, ", "'Tis bandied about that ", "The word is, ", "The word is that ", "'Tis rumored that ", "'Tis said that ", "Gossip has it that ", "Tongues are wagging! They say that ", "All that rumormongerers can think about is that ", "All I hear of these days is that ", "They are saying that ";
+	result = phrases[random(0x00, 0x10)];
+	if (person_name == "") {
+		if (random(0x00, 0x09) > intel_level) {
+			result = result + short_desc;
+		} else {
+			result = result + long_desc;
+		}
+		Q496 = Q496 + " is ";
+	} else {
+		result = result + person_name;
+		result = result + " has ";
+		if (random(0x00, 0x09) > intel_level) {
+			result = result + short_desc;
+		} else {
+			result = result + long_desc;
+		}
+		result = result + " and " + getHeShe(rumored_person);
+	}
+	string place_qualifier;
+	int loc_result = getLocalizedDesc(Q496, local_loc, place, getLocation(this));
+	if (loc_result > 0x00) {
+		if ((loc_result == 0x02) || (loc_result == 0x04)) {
+			place_qualifier = place_qualifier + " here";
+		}
+		place_qualifier = place_qualifier + " in";
+		place_qualifier = place_qualifier + Q496;
+		if (loc_result == 0x03) {
+			place = local_loc;
+		}
+	}
+	result = result + " ";
+	loc Q4VS = getLocation(this);
+	string direction = getDirection(Q4VS, place);
+	clearList(phrases);
+	phrases = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
+	Q496 = phrases[random(0x00, (numInList(phrases) - 0x01))];
+	clearList(phrases);
+	phrases = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
+	string direction_prompt = phrases[random(0x00, (numInList(phrases) - 0x01))];
+	if (place_qualifier != "") {
+		result = result + " ";
+		result = result + place_qualifier;
+		result = result + ",";
+	}
+	result = result + Q496 + direction_prompt + " " + direction + "?";
+	return(result);
+}
+
+Symbols to name in human_funcs:
+  "human_funcs.get_rumor.Q496"
+  "human_funcs.get_rumor.Q4VS"
+  "human_funcs.get_rumor.Q60S"
+  "human_funcs.get_rumor.Q612"
+
+--- humfight — bark_random ---
+function void bark_random(list phrases) {
+	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
+	bark(this, x);
+	return();
+}
+
+Symbols to name in humfight:
+  "humfight.bark_random.Q4GU"
+  "humfight.bark_random.Q58D"
+
+--- immunity — set_immunity ---
+function void set_immunity(obj target, int Q4NC, int immunity_type) {
+	switch(immunity_type) {
+	case 0x00
+		setObjVar(target, "poisonImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(target, Q4NC, 0x96)}
+		;
+		break;
+	case 0x01
+		setObjVar(target, "coldImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(target, Q4NC, 0x97)}
+		;
+		break;
+	case 0x02
+		setObjVar(target, "fireImmunity", 0x01);
+		if (Q4NC != 0x00) {
+			callback(target, Q4NC, 0x98)}
+		;
+		break;
+	default
+		bark(target, "Invalid immunity type.");
+		break;
+	}
+	return();
+}
+
+Symbols to name in immunity:
+  "immunity.set_immunity.Q4NC"
+
+--- info — show_debug_info ---
+function void show_debug_info(obj usedon, obj user) {
+	if (!isEditing(user)) {
+		return();
+	}
+	systemMessage(user, getName(usedon));
+	systemMessage(user, "Loc=<" + getLocation(usedon) + ">");
+	int num;
+	int die_sides;
+	int mod;
+	int wc_extra;
+	if (isContainer(usedon)) {
+		int Q4Q1 = openContainer(user, usedon);
+		list contents;
+		getContents(contents, usedon);
+		systemMessage(user, "# Items contained=" + numInList(contents));
+	}
+	if (isMobile(usedon)) {
+		systemMessage(user, "Notoriety=" + getNotoriety(usedon));
+		systemMessage(user, "Fame=" + getFame(usedon));
+		systemMessage(user, "Karma=" + getKarma(usedon));
+		getWeaponClass(usedon, num, die_sides, mod, wc_extra);
+		systemMessage(user, "NaturalWC=" + num + "d" + die_sides + "+" + mod);
+		int s;
+		int d;
+		int i;
+		s = getRealStat(usedon, 0x00);
+		d = getRealStat(usedon, 0x01);
+		i = getRealStat(usedon, 0x02);
+		systemMessage(user, "Stats=" + s + "s " + d + "d " + i + "i  Total=" + (s + d + i));
+		s = getStatMod(usedon, 0x00);
+		d = getStatMod(usedon, 0x01);
+		i = getStatMod(usedon, 0x02);
+		systemMessage(user, "StatMods=" + s + "s " + d + "d " + i + "i  Total=" + (s + d + i));
+		systemMessage(user, "Skill Total=" + getSkillTotal(usedon));
+		int total_skill_mods = 0x00;
+		for (i = 0x00; i < 0x2E; i++) {
+			mod = getSkillMod(usedon, i);
+			if (mod > 0x00) {
+				total_skill_mods = total_skill_mods + mod;
+				systemMessage(user, "#" + i + ": " + getSkillName(i) + " mod=" + mod);
+			}
+		}
+		systemMessage(user, "Total skill mods=" + total_skill_mods);
+	} else {
+		systemMessage(user, "Type=" + getObjType(usedon));
+		int hue = getHue(usedon);
+		if (hue != 0x00) {
+			systemMessage(user, "Hue=" + hue);
+		}
+	}
+	systemMessage(user, "Value=" + getValue(usedon));
+	systemMessage(user, "Weight=" + getWeight(usedon));
+	if (isWeapon(usedon)) {
+		getWeaponClass(usedon, num, die_sides, mod, wc_extra);
+		systemMessage(user, "WC=" + num + "d" + die_sides + "+" + mod);
+		systemMessage(user, "AC=" + getCurArmorClass(usedon));
+		systemMessage(user, "HP=(" + getWeaponCurHP(usedon) + "/" + getWeaponMaxHP(usedon) + ")");
+		systemMessage(user, "Speed=" + getWeaponSpeed(usedon));
+		systemMessage(user, "Eqpos=" + getEquipSlot(usedon));
+		return();
+	}
+	return();
+}
+
+Symbols to name in info:
+  "info.show_debug_info.Q4Q1"
+
+Output only the JSON object with the keys listed above.

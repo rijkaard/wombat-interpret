@@ -30,8 +30,8 @@ function obj place_house_from_deed(obj deed, obj user, loc place) {
 
 function int create_and_assign_key(obj user, obj house, obj door, obj sign, int bank) {
 	loc user_loc = getLocation(user);
-	loc Q4VS = getLocation(door);
-	moveDir(Q4VS, 0x04);
+	loc door_loc = getLocation(door);
+	moveDir(door_loc, 0x04);
 	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
 	int num = random(0x00, (numInList(key_types) - 0x01));
 	int key_type = key_types[num];
@@ -64,13 +64,13 @@ function int create_and_assign_key(obj user, obj house, obj door, obj sign, int 
 		return(0x00);
 	}
 	attachScript(key, "key");
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(house, "myhousedoors")) {
-		getObjListVar(Q5Z5, house, "myhousedoors");
+		getObjListVar(doors, house, "myhousedoors");
 	}
-	int count = numInList(Q5Z5);
+	int count = numInList(doors);
 	for (int i = 0x00; i < count; i++) {
-		door = Q5Z5[i];
+		door = doors[i];
 		attach_lockable_to_key(door, key);
 	}
 	if (sign != NULL()) {

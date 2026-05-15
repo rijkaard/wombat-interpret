@@ -1,0 +1,10 @@
+{
+  "blacksmith.Q4DY": "collect_recipes",
+  "blacksmith.register_item_recipes.Q4Q1": "result",
+  "bladed.init_fletching_table.Q4Q1": "result",
+  "bladed.create_body_part.Q4Q1": "result",
+  "bountyclaim.find_bounty_posting.Q463": "gold",
+  "bountymark.penalize_skills_stats.Q4Q1": "result",
+  "comcrystal.update_value.Q4XN": "caller",
+  "daemtrap.summon_daemon.Q4NC": "delay"
+}

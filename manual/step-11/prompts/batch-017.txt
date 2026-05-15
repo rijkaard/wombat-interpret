@@ -1,0 +1,283 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+removeSpecificItem(list, any)
+copyList(list, list)
+split(list, str)
+concat(str, str)
+toUpper(S, int, int)
+int getCompileFlag(int)
+targetObj(obj, obj)
+targetLoc(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+getEquipment(list, obj)
+callback(obj, int, int)
+callBack(obj, int, int)
+shortcallback(obj, int, int)
+callbackAdvanced(obj, int, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setConvoRet(str)
+disableBehaviors(obj)
+enableBehaviors(obj)
+callGuards(obj, loc, int)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int depositIntoBank(obj, obj, int)
+int equipObj(obj, obj, int)
+setType(obj, int)
+setHue(obj, int)
+setDefaultTextHue(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+str getDistance(loc, loc)
+int getHue(obj)
+int isFacingPerson(obj, obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isShopkeeper(obj)
+int isGuard(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isMoveable(obj, obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+int isRiding(obj)
+int unRide(obj)
+addNotoriety(obj, int)
+removeNotoriety(obj, int)
+int getNotoriety(obj)
+setNotoriety(obj, int)
+str getHeShe(obj)
+str getHimHer(obj)
+str getHisHer(obj)
+obj getItemAtSlot(obj, int)
+int getHour()
+int getMinute()
+int getStrength(obj)
+int getDexterity(obj)
+int getIntelligence(obj)
+int getSkillLevel(obj, int)
+addSkillLevel(obj, int, int)
+obj transferGenericToContainer(obj, obj, int, int)
+obj giveItem(obj, obj)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+getPlayersInRange(list, loc, int)
+int isInMap(loc)
+str getName(obj)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int isValid(obj)
+int isAtHome(obj)
+int thinksItsAtHome(obj)
+shopKeeperOpenBusiness(obj, obj)
+int mobileWillBuy(obj, obj)
+int getX(loc)
+int getY(loc)
+debugMessage(str)
+replyTo(obj, obj, str)
+getContainersOnMobile(list, obj)
+str getArticle(int)
+scoreToSpace(str)
+int findClosestArea(S, C, str, loc, int)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+setDesireLevel(obj, int)
+int eatObject(obj, obj)
+setBehavior(obj, int)
+clearBehavior(obj, int)
+setLoiterMode(obj, int)
+int getResource(I, obj, str, int, int)
+int getResourcesOnObj(obj, int, list)
+str getResourceName(str, int)
+int hasObj(obj, obj)
+criminalAct(obj, obj, int, int)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int getSmallestArea(S, loc)
+attack(obj, obj)
+obj isAnyMultiBelow(loc)
+intRet(int)
+int canHold(obj, obj)
+
+TASK — name the following Q-coded symbols:
+
+--- old_human — scavenge_item ---
+function void scavenge_item(obj this) {
+	list nearby_objects;
+	getObjectsInRange(nearby_objects, getLocation(this), 0x0A);
+	int rand_idx = random(0x00, numInList(nearby_objects) - 0x01);
+	obj candidate_item = nearby_objects[rand_idx];
+	if (!is_tile_clear(this, candidate_item)) {
+		return();
+	}
+	if (getWeight(candidate_item) > 0x14) {
+		if (0x00) {
+			bark(this, "Tried to scavenge something too heavy. :P");
+		}
+		return();
+	}
+	if (is_guarded(this, candidate_item)) {
+		return();
+	}
+	if (getObjType(candidate_item) == 0x00) {
+		return();
+	}
+	if (hasObjVar(this, "ScavengeLastItemGotten")) {
+		obj last_item = getObjVar(this, "ScavengeLastItemGotten");
+		if (hasObj(this, last_item)) {
+			deleteObject(last_item);
+		}
+	}
+
+member obj scavenge_target = candidate_item;
+	walkTo(this, getLocation(candidate_item), 0x08);
+	return();
+}
+
+Symbols to name in old_human:
+  "old_human.scavenge_item.Q602"
+  "old_human.scavenge_item.Q60C"
+  "old_human.scavenge_item.Q60J"
+
+--- pet — is_hire_speech ---
+function int is_hire_speech(string arg, obj speaker, obj this) {
+	list text;
+	split(text, arg);
+	int found = 0x00;
+	int pos = 0x00;
+	string word;
+	list hire_words = "hire", "hireling", "hiring", "mercenary", "servant", "work";
+	for (int i = 0x00; i < numInList(text); i++) {
+		word = text[i];
+		if (isInList(hire_words, word)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+Symbols to name in pet:
+  "pet.is_hire_speech.Q444"
+  "pet.is_hire_speech.Q44O"
+  "pet.is_hire_speech.Q4PT"
+
+--- polychec — revert_polymorph ---
+function void revert_polymorph(obj it) {
+	if (restore_done) {
+		return();
+	}
+	int result;
+	list stored_items;
+	string Q53Y;
+	int count;
+	int objSlot;
+	if (hasObjVar(it, "oldBodyType")) {
+		setType(it, getObjVar(it, "oldBodyType"));
+		removeObjVar(it, "oldBodyType");
+	}
+	if (hasObjVar(it, "oldHue")) {
+		setHue(it, getObjVar(it, "oldHue"));
+		removeObjVar(it, "oldHue");
+	}
+	if (hasObjListVar(it, "notMyItems")) {
+		getObjListVar(stored_items, it, "notMyItems");
+		removeObjVar(it, "notMyItems");
+	}
+	count = numInList(stored_items);
+	for (int x = 0x00; x < count; x++) {
+		objSlot = getObjVar(stored_items[x], "objSlot");
+		removeObjVar(stored_items[x], "objSlot");
+		result = equipObj(stored_items[x], it, objSlot);
+	}
+	shortcallback(it, 0x01, 0x71);
+	restore_done = 0x01;
+	return();
+}
+
+Symbols to name in polychec:
+  "polychec.revert_polymorph.Q53Y"
+
+--- polymrphbase — apply_polymorph ---
+function int apply_polymorph(obj user, int newType) {
+	int success = 0x00;
+	if (is_targetable_mobile(user)) {
+		if (newType >= 0x00) {
+			if (isRiding(user)) {
+				int unride_result = unRide(user);
+			}
+			if (!(hasObjVar(target, "oldBodyType"))) {
+				setObjVar(target, "oldBodyType", getObjType(target));
+			}
+			if (!(hasObjVar(target, "oldHue"))) {
+				setObjVar(target, "oldHue", getHue(target));
+			}
+			setType(user, newType);
+			setHue(user, 0x00);
+			int duration = (getSkillLevel(user, 0x19) / 0x05) * 0x05;
+			if (isScroll()) {
+				duration = 0x3C;
+			}
+			apply_polymorph(user, duration);
+			success = 0x01;
+		}
+	}
+	schedule_cleanup(this);
+	return(success);
+}
+
+Symbols to name in polymrphbase:
+  "polymrphbase.apply_polymorph.Q4NC"
+
+Output only the JSON object with the keys listed above.

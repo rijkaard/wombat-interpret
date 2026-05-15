@@ -1,0 +1,305 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+append(list, any)
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+setItem(list, any, int)
+removeItem(list, int)
+clearList(list)
+split(list, str)
+int strtoi(str)
+removePrefix(S, str)
+targetobj(obj, obj)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+setDefaultReturn(int)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int withdrawFromBank(obj, int)
+int amtGoldInBank(obj)
+int equipObj(obj, obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+int getFacing(obj)
+faceHere(obj, int)
+int getSex(obj)
+int isContainer(obj)
+int isRealContainer(obj)
+int isDead(obj)
+int isInContainer(obj)
+int isEquipped(obj)
+int isFreelyViewable(obj, obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+int getObjType(obj)
+int getValue(obj)
+int getWeight(obj)
+loc getLocation(obj)
+int getMoney(obj)
+int getCanCarry(obj)
+setCurHP(obj, int)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+loseHP(obj, int)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+int getSkillLevel(obj, int)
+obj getBackpack(obj)
+obj transferGenericToContainer(obj, obj, int, int)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+int getQuantity(obj)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+int isValid(obj)
+loc getCreationLoc(obj)
+debugMessage(str)
+obj containsObjType(obj, int)
+str objToStr(obj)
+scriptTrig(obj, int, obj)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+int getResource(I, obj, str, int, int)
+int hasObjType(obj, int)
+int isMurderer(obj)
+int getMurderCount(obj)
+int openContainer(obj, obj)
+attack(obj, obj)
+transferResources(obj, obj, int, str)
+transferGeneric(obj, obj, int)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalObjectAt(int, loc)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+obj getChunkEgg(loc)
+textEntry(obj, obj, int, int, str)
+int isEditing(obj)
+int canHold(obj, obj)
+makeInvulnerable(obj)
+makeVulnerable(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- tutwisp.Q5QY (Q-named function) ---
+function void Q5QY(string msg) {
+	if (!hasObjVar(this, "curWisp")) {
+		spawn_wisp();
+	}
+	obj wisp = getObjVar(this, "curWisp");
+	if (getDistanceInTiles(getLocation(this), getLocation(wisp)) > 0x08) {
+		destroy_wisp();
+		Q5QY(msg);
+		return();
+	}
+	ebarkTo(wisp, this, msg);
+	return();
+}
+
+--- tutwisp — spawn_wisp ---
+function void spawn_wisp() {
+	loc Q4VS = getLocation(this);
+	obj w = createGlobalNPCAt(0x021F, Q4VS, 0x03);
+	makeInvulnerable(w);
+	detachScript(w, "nonhuman");
+	followNpc(w, this, 0x00);
+	setObjVar(this, "curWisp", w);
+	return();
+}
+
+Symbols to name in tutwisp:
+  "tutwisp.Q5QY"
+  "tutwisp.spawn_wisp.Q4VS"
+
+--- userisfishing — restore_pole ---
+function void restore_pole() {
+	obj pole = getObjVar(this, "poleID");
+	obj container;
+	loc location;
+	int Q4Q1;
+	if (hasObjVar(pole, "container")) {
+		container = getObjVar(pole, "container");
+		Q4Q1 = putObjContainer(pole, container);
+	} else {
+		location = getObjVar(pole, "location");
+		Q4Q1 = teleport(pole, location);
+	}
+	return();
+}
+
+Symbols to name in userisfishing:
+  "userisfishing.restore_pole.Q4Q1"
+
+--- vended.Q4Z0 (Q-named function) ---
+function int Q4Z0(obj t) {
+	if (hasObjVar(t, "isLocked")) {
+		barkTo(get_owner(), get_owner(), "Locked items may not be made not-for-sale.");
+		return(0x01);
+	}
+	if (isContainer(t)) {
+		if (!isRealContainer(t)) {
+			switch(getObjType(t)) {
+			case 0x0EFA
+			case 0x0E3B
+				break;
+			default
+				return(0x01);
+			}
+		} else {
+			list contents;
+			getContents(contents, t);
+			for (int i = numInList(contents); i; i--) {
+				if ((!hasScript(contents[0x00], "vended")) || ((!hasObjVar(contents[0x00], "vendedPrice")))) {
+					if (!Q4Z0(contents[0x00])) {
+						barkTo(get_owner(), get_owner(), "To be not for sale, all contents of a container must be for sale.");
+						return(0x00);
+					}
+				}
+				removeItem(contents, 0x00);
+			}
+		}
+		return(0x01);
+	}
+	if (is_keyring(t)) {
+		return(0x01);
+	}
+	obj parent = containedBy(t);
+	if (!isValid(parent)) {
+		bark(get_owner(), "It's not in a container.");
+		return(0x00);
+	}
+	if (hasObjVar(parent, "vendedPrice")) {
+		return(0x01);
+	}
+	barkTo(get_owner(), get_owner(), "Only the following items may be made not-for-sale: books, containers, keyrings, and items in a for-sale container.");
+	return(0x00);
+}
+
+Symbols to name in vended:
+  "vended.Q4Z0"
+
+--- vendor.Q4SP (Q-named function) ---
+function int Q4SP() {
+	int charge = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+	if (hasObjVar(this, "ownerMurderCount")) {
+		charge = charge * getObjVar(this, "ownerMurderCount");
+	}
+	return(charge);
+}
+
+--- vendor.Q4TH (Q-named function) ---
+function int Q4TH(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list contents;
+		getContents(contents, item);
+		for (int i = numInList(contents); i > 0x00; i--) {
+			val = val + Q4TH(contents[0x00]);
+			removeItem(contents, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int vended_price = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		vended_price = getObjVar(item, "vendedPrice");
+	}
+	if (vended_price > val) {
+		val = vended_price;
+	}
+	return(val);
+}
+
+--- vendor.Q5HG (Q-named function) ---
+function int Q5HG() {
+	int daily_charge = Q4SP();
+	int myAccount = getObjVar(this, "myAccount");
+	myAccount = myAccount - daily_charge;
+	if (myAccount < 0x00) {
+		obj gold = withdraw_gold(this, get_owner(), 0x00 - myAccount);
+		if (gold != NULL()) {
+			myAccount = myAccount + getQuantity(gold);
+			deleteObject(gold);
+		}
+		if (myAccount < 0x00) {
+			self_destruct();
+			return(0x00);
+		}
+	}
+	setObjVar(this, "myAccount", myAccount);
+	return(0x01);
+}
+
+--- vendor.Q5MO (Q-named function) ---
+function void Q5MO(obj user) {
+	if (!isEditing(user)) {
+		if (get_owner() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	update_murder_count(user);
+	int quantity = get_gold_held_for(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int daily_charge = Q4SP();
+	barkTo(this, user, "My current charge is " + daily_charge + " gold per day.");
+	int days_remaining = (quantity + myAccount) / daily_charge;
+	int earth_days = days_remaining / 0x0C;
+	if (days_remaining > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + days_remaining + " days. (" + earth_days + " earth days)");
+	} else {
+		int shortfall = daily_charge - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + shortfall + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+Symbols to name in vendor:
+  "vendor.Q4SP"
+  "vendor.Q4TH"
+  "vendor.Q5HG"
+  "vendor.Q5MO"
+
+Output only the JSON object with the keys listed above.

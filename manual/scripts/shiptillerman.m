@@ -14,9 +14,9 @@ member int callback_active;
 
 member int anchor_down;
 
-forward int Q62Q(obj Q62O, int Q4DW, int Q478);
+forward int exec_ship_command(obj tillerman, int command, int continuous);
 
-forward void set_nav_point(int Q5J7);
+forward void set_nav_point(int ship_id);
 
 forward int get_nav_point();
 
@@ -170,7 +170,7 @@ function int rotate_ship(obj ship, int rotation_type) {
 	return(result);
 }
 
-function int Q62R(obj tillerman, int single_step) {
+function int nav_to_waypoint(obj tillerman, int single_step) {
 	string msg;
 	string num_str;
 	obj ship = getMultiSlaveId(tillerman);
@@ -245,10 +245,10 @@ function int Q62R(obj tillerman, int single_step) {
 			}
 		}
 	}
-	return(Q62Q(tillerman, command, 0x01));
+	return(exec_ship_command(tillerman, command, 0x01));
 }
 
-function int Q62Q(obj tillerman, int cmd, int continuous) {
+function int exec_ship_command(obj tillerman, int cmd, int continuous) {
 	int result;
 	obj ship = getMultiSlaveId(this);
 	if (ship == NULL()) {
@@ -331,10 +331,10 @@ function int Q62Q(obj tillerman, int cmd, int continuous) {
 		return(0x01);
 	}
 	if (cmd == 0x1B) {
-		return(Q62R(tillerman, 0x00));
+		return(nav_to_waypoint(tillerman, 0x00));
 	}
 	if (cmd == 0x1C) {
-		return(Q62R(tillerman, 0x01));
+		return(nav_to_waypoint(tillerman, 0x01));
 	}
 	if (cmd >= 0x25) {
 		bark(this, "Ar, I don't know how to do that, sir.");
@@ -351,7 +351,7 @@ trigger callback(0x31) {
 	}
 	if (hasObjVar(this, "shipcommand")) {
 		int cmd = getObjVar(this, "shipcommand");
-		if (Q62Q(this, cmd, 0x00)) {
+		if (exec_ship_command(this, cmd, 0x00)) {
 			shortCallback(this, 0x02, 0x31);
 			callback_active = 0x01;
 			return(0x01);

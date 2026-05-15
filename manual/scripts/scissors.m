@@ -1,18 +1,18 @@
 inherits sndfx;
 
 function void update_look_text(obj item) {
-	int Q4Q1;
+	int ok;
 	string count_str;
 	string look_text;
 	int count;
-	Q4Q1 = getResource(count, item, "cloth", 0x03, 0x02);
-	if (Q4Q1) {
+	ok = getResource(count, item, "cloth", 0x03, 0x02);
+	if (ok) {
 		count_str = count;
 		look_text = count_str + " yards of cloth";
 		setObjVar(item, "lookAtText", look_text);
 	} else {
-		Q4Q1 = getResource(count, item, "leather", 0x03, 0x02);
-		if (Q4Q1) {
+		ok = getResource(count, item, "leather", 0x03, 0x02);
+		if (ok) {
 			count_str = count;
 			look_text = count_str + " yards of leather";
 			setObjVar(item, "lookAtText", look_text);

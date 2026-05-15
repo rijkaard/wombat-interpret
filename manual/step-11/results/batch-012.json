@@ -1,0 +1,10 @@
+{
+  "loadspbk.fill_spellbook.Q5PK": "spell_magic_reflect",
+  "loadspbk.fill_spellbook.Q5PL": "spell_mind_blast",
+  "loadspbk.fill_spellbook.Q5PM": "spell_paralyze",
+  "loadspbk.fill_spellbook.Q5PN": "spell_poison_field",
+  "loadspbk.fill_spellbook.Q5PO": "spell_feeble_mind",
+  "loadspbk.fill_spellbook.Q5PP": "spell_summon_creature",
+  "loadspbk.fill_spellbook.Q5PQ": "spell_dispel",
+  "loadspbk.fill_spellbook.Q5PR": "spell_energy_bolt"
+}

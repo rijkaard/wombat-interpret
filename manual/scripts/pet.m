@@ -957,43 +957,43 @@ trigger pathnotfound(0x0A) {
 }
 
 trigger pathfound(0x0B) {
-	if (!isMoveable(Q5F7, this)) {
+	if (!isMoveable(fetch_target, this)) {
 		play_refuse_response(this);
 		return(0x00);
 	}
-	if (containedBy(Q5F7) != NULL()) {
+	if (containedBy(fetch_target) != NULL()) {
 		play_refuse_response(this);
 		return(0x00);
 	}
-	if (isAtHome(Q5F7)) {
+	if (isAtHome(fetch_target)) {
 		play_refuse_response(this);
 		return(0x00);
 	}
-	if (getWeight(Q5F7) > (getStrength(this) / 0x02)) {
+	if (getWeight(fetch_target) > (getStrength(this) / 0x02)) {
 		play_refuse_response(this);
 		return(0x00);
 	}
-	if (!putObjContainer(Q5F7, this)) {
+	if (!putObjContainer(fetch_target, this)) {
 		play_refuse_response(this);
 		return(0x00);
 	}
-	loc place = getLocation(Q5HZ);
+	loc place = getLocation(fetch_recipient);
 	walkTo(this, place, 0x0C);
 	return(0x00);
 }
 
 trigger pathfound(0x0C) {
-	if (!canHold(Q5HZ, Q5F7)) {
+	if (!canHold(fetch_recipient, fetch_target)) {
 		if (!isPet(this)) {
-			bark(this, "I can't give you " + getName(Q5F7));
+			bark(this, "I can't give you " + getName(fetch_target));
 		} else {
 			play_refuse_response(this);
 		}
 		return(0x00);
 	}
-	if (giveItem(Q5HZ, Q5F7) == NULL()) {
+	if (giveItem(fetch_recipient, fetch_target) == NULL()) {
 		if (!isPet(this)) {
-			bark(this, "I can't give you " + getName(Q5F7));
+			bark(this, "I can't give you " + getName(fetch_target));
 		} else {
 			play_refuse_response(this);
 		}
@@ -1055,13 +1055,13 @@ trigger speech("*") {
 	if (!is_hire_speech(arg, speaker, this)) {
 		return(0x01);
 	}
-	string Q44O = "I am available for hire for ";
-	int Q4PT = getObjVar(this, "hirelingWages");
-	Q4PT = Q4PT * 0x0A;
-	string Q444 = Q4PT;
-	concat(Q44O, Q444);
-	concat(Q44O, " gold coins a day. If thou dost give me gold, I will work for thee.");
-	bark(this, Q44O);
+	string hire_msg = "I am available for hire for ";
+	int wages = getObjVar(this, "hirelingWages");
+	wages = wages * 0x0A;
+	string wages_str = wages;
+	concat(hire_msg, wages_str);
+	concat(hire_msg, " gold coins a day. If thou dost give me gold, I will work for thee.");
+	bark(this, hire_msg);
 	add_boss(this, speaker);
 	setObjVar(this, "myLoyalty", 0x00);
 	return(0x00);

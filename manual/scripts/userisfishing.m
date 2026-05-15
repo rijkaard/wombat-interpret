@@ -207,13 +207,13 @@ function void restore_pole() {
 	obj pole = getObjVar(this, "poleID");
 	obj container;
 	loc location;
-	int Q4Q1;
+	int result;
 	if (hasObjVar(pole, "container")) {
 		container = getObjVar(pole, "container");
-		Q4Q1 = putObjContainer(pole, container);
+		result = putObjContainer(pole, container);
 	} else {
 		location = getObjVar(pole, "location");
-		Q4Q1 = teleport(pole, location);
+		result = teleport(pole, location);
 	}
 	return();
 }

@@ -33,21 +33,21 @@ trigger targetobj {
 member obj potion;
 
 member int power;
-	if (Q5VJ == 0x01) {
+	if (stage == 0x01) {
 		if ((isMobile(usedon)) || (getObjType(usedon) != 0x0F0A)) {
 			systemMessage(user, "That is not a poison potion.");
-			Q5VJ = 0x00;
+			stage = 0x00;
 			return(0x00);
 		}
 		potion = usedon;
 		power = getObjVar(usedon, "power");
-		Q5VJ = 0x02;
+		stage = 0x02;
 		systemMessage(user, "To what do you wish to apply the poison?");
 		targetObj(user, this);
 		return(0x00);
 	}
-	if (Q5VJ != 0x02) {
-		Q5VJ = 0x00;
+	if (stage != 0x02) {
+		stage = 0x00;
 		return(0x00);
 	}
 	int food = 0x00;

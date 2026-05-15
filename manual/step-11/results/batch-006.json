@@ -1,0 +1,10 @@
+{
+  "human.say_random.Q4GU": "phrases",
+  "human.say_random.Q58D": "phrase",
+  "human.has_scavenge_target.Q4VS": "here",
+  "human.scavenge_nearby_item.Q59O": "nearby_objects",
+  "human.check_murder_witness.Q5TW": "found",
+  "human.scavenge_nearby_item.Q602": "idx",
+  "human.scavenge_nearby_item.Q60C": "target",
+  "human.scavenge_nearby_item.Q60J": "last_item"
+}

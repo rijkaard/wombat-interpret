@@ -1,0 +1,10 @@
+{
+  "resmenu.can_resurrect.Q4VS": "here",
+  "scissors.update_look_text.Q4Q1": "ok",
+  "shipplank.register_plank.Q5Z5": "doors",
+  "shiptillerman.Q62Q": "exec_ship_command",
+  "shiptillerman.Q62R": "nav_to_waypoint",
+  "spellai.Q4O9": "try_cast_spell",
+  "spellai.Q5UO": "pick_and_cast_spell",
+  "spelskil.get_stat_dir.Q463": "delta"
+}

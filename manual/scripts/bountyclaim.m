@@ -8,15 +8,15 @@ function obj find_bounty_posting(obj guard, obj killer) {
 	int found = 0x00;
 	int blah;
 	string gold_str;
-	int Q463;
+	int gold;
 	getContents(contents, board);
 	int count = numInList(contents);
 	for (int i = 0x00; i < count; i++) {
 		posting = contents[i];
 		if (getObjType(posting) == 0x0EB0) {
 			if (0x00) {
-				blah = getResource(Q463, posting, "gold", 0x03, 0x02);
-				gold_str = Q463;
+				blah = getResource(gold, posting, "gold", 0x03, 0x02);
+				gold_str = gold;
 				bark(guard, "Message has " + gold_str + " gold reward.");
 			}
 			if (hasObjVar(posting, "killer")) {
@@ -24,8 +24,8 @@ function obj find_bounty_posting(obj guard, obj killer) {
 				if (killer == posted_killer) {
 					if (0x00) {
 						bark(guard, "Posting for " + getName(killer) + " found!");
-						blah = getResource(Q463, posting, "gold", 0x03, 0x02);
-						gold_str = Q463;
+						blah = getResource(gold, posting, "gold", 0x03, 0x02);
+						gold_str = gold;
 						bark(guard, "Message has " + gold_str + " gold reward.");
 					}
 					return(posting);

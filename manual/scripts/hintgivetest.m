@@ -45,8 +45,8 @@ function string get_rumor_text(obj this) {
 			result = result + desc;
 			result = result + ", ";
 		}
-		loc Q4VS = getLocation(this);
-		string dir = getDirection(Q4VS, dest);
+		loc my_loc = getLocation(this);
+		string dir = getDirection(my_loc, dest);
 		result = result + dir;
 		result = result + ".";
 	} else {

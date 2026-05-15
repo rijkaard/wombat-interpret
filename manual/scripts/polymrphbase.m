@@ -4,7 +4,7 @@ member int picking;
 
 member obj target;
 
-forward void apply_polymorph(obj user, int Q4NC);
+forward void apply_polymorph(obj user, int duration);
 
 function int apply_polymorph(obj user, int newType) {
 	int success = 0x00;
@@ -118,9 +118,9 @@ function void select_polymorph_form(obj user) {
 	return();
 }
 
-function void apply_polymorph(obj user, int Q4NC) {
+function void apply_polymorph(obj user, int duration) {
 	obj item;
-	obj Q69F;
+	obj target;
 	list removed_items;
 	int success;
 	if (hasScript(target, "remincognito")) {
@@ -141,5 +141,5 @@ function void apply_polymorph(obj user, int Q4NC) {
 	}
 	setObjVar(user, "notMyItems", removed_items);
 	attachScript(user, "polychec");
-	callback(user, Q4NC, 0x14)return();
+	callback(user, duration, 0x14)return();
 }

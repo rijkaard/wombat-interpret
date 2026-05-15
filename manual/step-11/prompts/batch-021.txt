@@ -1,0 +1,464 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+appendToList(list, any)
+int numInList(list)
+int isInList(list, any)
+removeItem(list, int)
+clearList(list)
+printList(list)
+split(list, str)
+int strtoi(str)
+targetObj(obj, obj)
+int hasScript(obj, str)
+attachscript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getContents(list, obj)
+callback(obj, int, int)
+shortCallback(obj, int, int)
+selectType(obj, obj, int, str, list)
+message(obj, str, list)
+int hasObjVar(obj, str)
+int hasObjListVar(obj, str)
+any getObjVar(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+copyAllObjVars(obj, obj)
+obj NULL()
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int putObjContainer(obj, obj)
+int putMobContainer(obj, obj)
+int withdrawAndDestroy(obj, int)
+int amtGoldInBank(obj)
+setType(obj, int)
+setHue(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+str getDirection(loc, loc)
+int getDistanceInTiles(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+faceHere(obj, int)
+int getSex(obj)
+int isHuman(obj)
+int isMobile(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+ebarkTo(obj, obj, str)
+int getObjType(obj)
+loc getLocation(obj)
+int getMoney(obj)
+setCurHP(obj, int)
+setCurFatigue(obj, int)
+setMaxFatigue(obj, int)
+obj getItemAtSlot(obj, int)
+int testSkill(obj, int)
+int testSkillReal(obj, int)
+int getSkillLevel(obj, int)
+int getSkillLevelReal(obj, int)
+obj getBackpack(obj)
+destroyGeneric(obj, int, int)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+int getQuantity(obj)
+doLocAnimation(loc, int, int, int, int, int)
+str getName(obj)
+int canSeeObj(obj, obj)
+int isValid(obj)
+int getTemplate(obj)
+int isAtHome(obj)
+str getNameByType(int)
+debugMessage(str)
+str objToStr(obj)
+followNpc(obj, obj, int)
+stopFollowing(obj)
+int getResource(I, obj, str, int, int)
+int hasObjType(obj, int)
+attack(obj, obj)
+transferResources(obj, obj, int, str)
+returnResourcesToBank(obj, int, str)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalNPCAtSpecificLoc(int, loc)
+obj createGlobalObjectAt(int, loc)
+obj createNoResObjectAt(int, loc)
+obj createNoResObjectIn(int, obj)
+int isHair(obj)
+int isEditing(obj)
+trackingTypeSelected(list, obj, int, int, loc)
+int canHold(obj, obj)
+makeInvulnerable(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- spinning — start_spinning ---
+function void start_spinning(obj user, obj wheel, string product, int spin_value, int hue) {
+	loc wheel_loc = getLocation(wheel);
+	loc loc_copy = wheel_loc;
+	int orig_type;
+	obj wheel_ref;
+	int Q5BP;
+	int wheel_type = getObjType(wheel);
+	switch(wheel_type) {
+	case 0x1015
+		orig_type = 0x1015;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x1016);
+		break;
+	case 0x1019
+		orig_type = 0x1019;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x101A);
+		break;
+	case 0x101C
+		orig_type = 0x101C;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x101D);
+		break;
+	}
+	setObjVar(wheel_ref, "SOURCE", this);
+	setObjVar(wheel_ref, "CREATE_THIS", product);
+	setObjVar(wheel_ref, "HUE", hue);
+	setObjVar(wheel_ref, "USER", user);
+	setObjVar(wheel_ref, "ORIGINAL_TYPE", orig_type);
+	setObjVar(wheel_ref, "SPINVALUE", spin_value);
+	callback(wheel_ref, 0x05, 0x20);
+	return();
+}
+
+Symbols to name in spinning:
+  "spinning.start_spinning.Q5BP"
+
+--- stables — respawn_self ---
+function void respawn_self() {
+	obj new_npc = createGlobalNPCAtSpecificLoc(getTemplate(this), getLocation(this));
+	if (!isValid(new_npc)) {
+		return();
+	}
+	copyAllObjVars(new_npc, this);
+	list contents;
+	getContents(contents, this);
+	debugMessage("Items found:" + numInList(contents));
+	for (int i = numInList(contents) - 0x01; i >= 0x00; i--) {
+		debugMessage(getName(contents[0x00]) + "(" + i + ")");
+		int Q4Q1;
+		if (isMobile(contents[0x00])) {
+			Q4Q1 = putMobContainer(contents[0x00], new_npc);
+		} else {
+			Q4Q1 = putObjContainer(contents[0x00], new_npc);
+		}
+		removeItem(contents, 0x00);
+	}
+	return();
+}
+
+Symbols to name in stables:
+  "stables.respawn_self.Q4Q1"
+
+--- sumdeadtemp — get_summon_duration ---
+function int get_summon_duration(obj it, obj caster, int flags, obj target) {
+	int Q4NC = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
+	return(Q4NC);
+}
+
+Symbols to name in sumdeadtemp:
+  "sumdeadtemp.get_summon_duration.Q4NC"
+
+--- tailor — fail_tailoring ---
+function void fail_tailoring() {
+	obj cloth_piece;
+	int skill_tier;
+	int waste_divisor;
+	int ruined_amt;
+	int transfer_amt;
+	list items;
+	int Q55R = material_amount - material_cost;
+	int Q4Q1;
+	obj backpack = getBackpack(crafter);
+	loc location = getLocation(crafter);
+	string material;
+	material = "cloth";
+	skill_tier = (getSkillLevelReal(crafter, 0x22) / 0x64);
+	switch(skill_tier) {
+	case 0x0A
+	case 0x09
+	case 0x08
+		waste_divisor = 0x04;
+		break;
+	case 0x07
+	case 0x06
+	case 0x05
+	case 0x04
+		waste_divisor = 0x02;
+		break;
+	default
+		waste_divisor = 0x01;
+		break;
+	}
+	ruined_amt = (material_cost / waste_divisor) - (random(0x00, (material_cost / waste_divisor)));
+	if (hasObjVar(this, "inUse")) {
+		removeObjVar(this, "inUse");
+	}
+	switch(getObjType(material_obj)) {
+	case 0x0F95
+	case 0x0F96
+	case 0x0F97
+	case 0x0F98
+	case 0x0F99
+	case 0x0F9A
+	case 0x0F9B
+	case 0x0F9C
+		transfer_amt = 0x32 - ruined_amt;
+		cloth_piece = createNoResObjectAt(0x1766, getLocation(crafter));
+		transferResources(cloth_piece, material_obj, transfer_amt, "cloth");
+		setHue(cloth_piece, material_hue);
+		if (canHold(backpack, cloth_piece)) {
+			int rc = putObjContainer(cloth_piece, backpack);
+			systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
+		} else {
+			systemMessage(crafter, "You place the left over cloth pieces at your feet.");
+		}
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
+		int remaining;
+		Q4Q1 = getResource(remaining, material_obj, "cloth", 0x03, 0x02);
+		if ((getQuantity(material_obj) == 0x01) && (remaining < 0x32)) {
+			deleteObject(material_obj);
+		}
+		break;
+	case 0x175D
+	case 0x175E
+	case 0x175F
+	case 0x1760
+	case 0x1761
+	case 0x1762
+	case 0x1763
+	case 0x1764
+	case 0x1765
+	case 0x1766
+	case 0x1767
+	case 0x1768
+		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
+		returnResourcesToBank(material_obj, ruined_amt, "cloth");
+		break;
+	case 0x1067
+	case 0x1068
+	case 0x1081
+	case 0x1082
+	case 0x1078
+	case 0x1079
+		systemMessage(crafter, "Tailoring failed. Some of the leather is ruined.");
+		returnResourcesToBank(material_obj, ruined_amt, "leather");
+		break;
+	}
+	Q4Q1 = getResource(remaining, material_obj, material, 0x03, 0x02);
+	if ((getQuantity(material_obj) == 0x01) && (remaining < 0x01)) {
+		deleteObject(material_obj);
+	}
+	return();
+}
+
+Symbols to name in tailor:
+  "tailor.fail_tailoring.Q4Q1"
+  "tailor.fail_tailoring.Q55R"
+
+--- tailorbase — get_material_desc ---
+function string get_material_desc(obj item) {
+	int Q4Q1;
+	int bar;
+	string count_str;
+	int cloth;
+	int leather;
+	string desc;
+	Q4Q1 = getResource(cloth, item, "cloth", 0x03, 0x02);
+	bar = getResource(leather, item, "leather", 0x03, 0x02);
+	if (cloth > 0x00) {
+		count_str = cloth;
+		if (cloth > 0x01) {
+			desc = count_str + " yards of cloth";
+		} else {
+			desc = count_str + " yard of cloth";
+		}
+		return(desc);
+	}
+	if (leather > 0x00) {
+		count_str = leather;
+		if (leather > 0x01) {
+			desc = count_str + " yards of leather";
+		} else {
+			desc = count_str + " yard of leather";
+		}
+		return(desc);
+	}
+	desc = "useless scraps";
+	is_useless = 0x01;
+	return(desc);
+}
+
+Symbols to name in tailorbase:
+  "tailorbase.get_material_desc.Q4Q1"
+
+--- tracking — append_direction ---
+function void append_direction(string description, loc Q4VS, loc there) {
+	int dir = getDirectionInternal(Q4VS, there);
+	switch(dir) {
+	case 0x00
+		description = description + "to the North.";
+		break;
+	case 0x01
+		description = description + "to the Northeast.";
+		break;
+	case 0x02
+		description = description + "to the East.";
+		break;
+	case 0x03
+		description = description + "to the Southeast.";
+		break;
+	case 0x04
+		description = description + "to the South.";
+		break;
+	case 0x05
+		description = description + "to the Southwest.";
+		break;
+	case 0x06
+		description = description + "to the West.";
+		break;
+	case 0x07
+		description = description + "to the Northwest.";
+		break;
+	default
+		debugMessage("getDirection: invalid direction returned.");
+		description = description + " in some direction.";
+		break;
+	}
+	return();
+}
+
+Symbols to name in tracking:
+  "tracking.append_direction.Q4VS"
+
+--- tutwisp.Q5QX (Q-named function) ---
+function void Q5QX() {
+	string msg;
+	Q5MI = 0x00;
+	switch(state) {
+	case 0x01
+		Q49J = "Lets get out of the inn, shall we?  Walk to the door by moving your cursor so the arrow points at it, and then hold down the right mouse button.";
+		callback(this, 0x1E, 0x0001046A);
+		return();
+		break;
+	case 0x02
+		Q49J = "Now double click on the door to open it and then walk through.";
+		break;
+	case 0x03
+		Q49J = "Lets go find the town bulletin board and see whats going on.  Its " + getDirection(getLocation(this), Q52E) + " of here.  You might want to open your map to help navigate by pressing Alt-R.";
+		break;
+	case 0x04
+		Q49J = "Lets read the board and see whats going on in the area.  Double click the bulletin board to read the messages on it.";
+		break;
+	case 0x05
+		Q49J = "";
+		break;
+	case 0x06
+		Q49J = "That dragon sounds dangerous.  We should seek the aide of the sage in town to see if he can help us out, he is " + getDirection(getLocation(this), Q54F) + ".";
+		break;
+	case 0x07
+		Q49J = "There's the sage, ask him about the dragon and see if he can help.";
+		break;
+	case 0x08
+		Q49J = "That sword is sure to help, lets find the blacksmith, they're " + getDirection(getLocation(this), Q529) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x09
+		Q49J = "There's the shopkeeper, say 'shopkeeper' near him to get his attention and you'll be shown his inventory to shop from.";
+		break;
+	case 0x0A
+		Q49J = "Okay, we have the hammer for the sage, lets head " + getDirection(getLocation(this), Q54F) + ", back to the sage's home.";
+		break;
+	case 0x0B
+		Q49J = "You need to open your inventory to give the hammer to the sage, open it by pressing Alt-I.";
+		break;
+	case 0x0C
+		Q49J = "There's the hammer in your pack, while very close to the sage click on the hammer and drag it on top of the sage to give it to him, then right click on the inventory window to close it.";
+		break;
+	case 0x0D
+		Q49J = "Sheesh, a sword too eh?  Lets go back to the blacksmith's to buy one - " + getDirection(getLocation(this), Q529) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x0E
+		Q49J = "Shop now just like you did before.";
+		break;
+	case 0x0F
+		Q49J = "Okay, lets head back to the sage's home and hope this is all we need.";
+		break;
+	case 0x10
+		Q49J = "Drag your sword from your inventory to the sage to give it to him, if you have it wielded, drag it from your 'paper doll,' which you open by pressing Alt-P.";
+		break;
+	case 0x11
+		Q49J = "Well now that we finally have our enchanted sword, lets find the ranger to learn how to track the dragon down, he's most likely at the library, " + getDirection(getLocation(this), Q54E) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x12
+		Q49J = "There is the ranger now, ask him to 'teach tracking', and see how much he wants to teach you how to track.";
+		break;
+	case 0x13
+		Q49J = "You're as ready as you're going to be to take on the dragon, lets head out into the woods!";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x14
+		Q49J = "I have a feeling the dragon is near, you'd better wield your glass sword.  First open your 'paperdoll' by pressing Alt-P now.";
+		break;
+	case 0x15
+		Q49J = "Unwield anything you're wielding by dragging it from your paperdoll to your pack.  Now drag the sword from your inventory to the picture of you in the paperdoll and you will wield it!";
+		break;
+	case 0x16
+		Q49J = "Time to kill us a dragon.  Click on the skills button on your paperdoll, then the arrow next to 'actions'.  You should now see the tracking skill in the list if you scroll down with the red ribbon some, click on that, and then select 'creatures'.  A box will appear with the monsters nearby in it, click on the dragon in that box.  If there isn't a dragon, wander some more and try again.";
+		break;
+	case 0x17
+		Q49J = "There's the dragon!  Click on the button labeled 'peace' on your paperdoll.  This will change you to war mode.  Now walk VERY close to the dragon and double click on it to begin combat!";
+		break;
+	case 0x18
+		Q49J = "Combat has begun!  Slay the wicked beast!!";
+		break;
+	case 0x19
+		Q49J = "Congratulations!!  Take the items on the dragon's body and dragging them to your inventory.";
+		break;
+	}
+	Q5QY(Q49J);
+	set_hint_text();
+	callback(this, 0x78, 0x0001046B);
+	return();
+}
+
+Symbols to name in tutwisp:
+  "tutwisp.Q5QX"
+
+Output only the JSON object with the keys listed above.

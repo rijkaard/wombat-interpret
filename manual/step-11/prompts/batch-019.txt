@@ -1,0 +1,663 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+appendToList(list, any)
+int numInList(list)
+split(list, str)
+concat(str, str)
+int strtoi(str)
+int getCompileFlag(int)
+targetObj(obj, obj)
+superTargetObj(obj, obj, int)
+superTargetLoc(obj, obj, int, int)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+getScripts(list, obj)
+callback(obj, int, int)
+shortcallback(obj, int, int)
+shortCallback(obj, int, int)
+int hasCallback(obj, int)
+selectType(obj, obj, int, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+int getobjvar_int(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+removeObjVar(obj, str)
+obj NULL()
+disableBehaviors(obj)
+callGuards(obj, loc, int)
+int teleport(obj, loc)
+int random(int, int)
+deleteObject(obj)
+int findGoodSpotNearMin(C, int, int, int, int)
+int findGoodZ(loc, int, int, int, int)
+int canExistAt(loc, int, int)
+setType(obj, int)
+setHue(obj, int)
+animateMobile(obj, int, int, int, int, int)
+sfx(loc, int, int)
+musicTo(obj, int)
+int getDirectionInternal(loc, loc)
+int getDistanceInTiles(loc, loc)
+int getFacing(obj)
+int getHue(obj)
+int isHuman(obj)
+int isMobile(obj)
+int isPlayer(obj)
+int isMap(obj)
+int isNPC(obj)
+int isOwnedPet(obj)
+int isDead(obj)
+int isEquipped(obj)
+obj containedBy(obj)
+obj getTopmostContainer(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+barkToHued(obj, obj, int, str)
+int getObjType(obj)
+loc getLocation(obj)
+int isUsingVirtueShield(obj)
+int getGeneric(obj, int)
+int NotorietyCompare(obj, obj)
+int getNotoriety(obj)
+setNotoriety(obj, int)
+int getKarma(obj)
+int getKarmaLevel(obj)
+changeKarma(obj, int)
+int getCurHP(obj)
+int getMaxHP(obj)
+int getMaxFatigue(obj)
+int getCurMana(obj)
+setCurHP(obj, int)
+handleHealthGain(obj)
+setCurFatigue(obj, int)
+doDamage(obj, obj, int)
+doDamageType(obj, obj, int, int)
+loseMana(obj, int)
+obj getItemAtSlot(obj, int)
+int isWeapon(obj)
+int getIntelligence(obj)
+int modifyStat(obj, int, int)
+int getSkillLevel(obj, int)
+setMobFlag(obj, int, int)
+int getMobFlag(obj, int)
+int testAndLearnSkill(obj, int, int, int)
+int getSkillSuccessChance(obj, int, int, int)
+obj getBackpack(obj)
+destroyGeneric(obj, int, int)
+systemMessage(obj, str)
+getObjectsInRange(list, loc, int)
+getPlayersInRange(list, loc, int)
+int isInMap(loc)
+int getTileHeight(int)
+getObjectsAt(list, loc)
+getObjectsAtInZRange(list, loc, int, int)
+int getMiscData(obj)
+int getHeight(obj)
+int getSurfaceHeight(obj)
+doMobAnimation(obj, int, int, int, int, int)
+setPoisoned(obj, int)
+walkTo(obj, loc, int)
+int canSeeObj(obj, obj)
+int canSeeLoc(obj, loc)
+int isValid(obj)
+int isAtHome(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+scriptTrig(obj, int, obj)
+int isInArea(str, loc, int)
+int getResource(I, obj, str, int, int)
+committedCrimeAt(obj, loc, int)
+setCriminal(obj, int)
+int canBeFreelyAggressedBy(obj, obj)
+receiveHelpfulActionFrom(obj, obj)
+copyControllerInfo(obj, obj)
+int isInRegionWithPrefix(S, loc)
+attack(obj, obj)
+obj getFirstVisableTargetInRange(obj, int)
+int getNumTargets(obj)
+obj getMultiSlaveId(obj)
+int areObjectsOn(obj)
+int getMultiExtents(int, C, C)
+int areSpellsOkay(loc)
+int inJusticeRegion(loc)
+int getMultiType(obj)
+int dropCheck(C, obj, int)
+int isOnMulti(obj, obj)
+getPlayersOnMulti(list, obj)
+obj mobileHasObjWithListObjOfObj(obj, str, obj)
+obj getClosestVisibleOnlinePlayer(loc, int)
+int isValidMap(obj)
+int getMapPoint(C, obj, int)
+transferResources(obj, obj, int, str)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+obj createNoResObjectIn(int, obj)
+textEntry(obj, obj, int, int, str)
+makeBeelineFailPathfind(obj, int)
+int isEditing(obj)
+int isCounselor(obj)
+int isManifesting(obj)
+int resurrect(obj, int)
+int isInvulnerable(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- resmenu — can_resurrect ---
+function int can_resurrect(int listindex, obj usedon) {
+	if (listindex == 0x00) {
+		return(0x00);
+	}
+	if (!isDead(usedon)) {
+		return(0x00);
+	}
+	if ((!hasObjVar(usedon, "resurrectLocation")) || (!hasObjVar(usedon, "resurrectCaster"))) {
+		return(0x00);
+	}
+	loc Q4VS = getLocation(usedon);
+	loc there = getObjVar(usedon, "resurrectLocation");
+	obj caster = getObjVar(usedon, "resurrectCaster");
+	if (Q4VS != there) {
+		systemMessage(usedon, "Thou hast wandered too far from the site of thy resurrection!");
+		return(0x00);
+	}
+	loc target = getLocation(usedon);
+	int height = getHeight(usedon);
+	if (0x07 != canExistAt(target, height, 0x01)) {
+		systemMessage(usedon, "Thou can not be resurrected there!");
+		return(0x00);
+	}
+	return(0x01);
+}
+
+Symbols to name in resmenu:
+  "resmenu.can_resurrect.Q4VS"
+
+--- scissors — update_look_text ---
+function void update_look_text(obj item) {
+	int Q4Q1;
+	string count_str;
+	string look_text;
+	int count;
+	Q4Q1 = getResource(count, item, "cloth", 0x03, 0x02);
+	if (Q4Q1) {
+		count_str = count;
+		look_text = count_str + " yards of cloth";
+		setObjVar(item, "lookAtText", look_text);
+	} else {
+		Q4Q1 = getResource(count, item, "leather", 0x03, 0x02);
+		if (Q4Q1) {
+			count_str = count;
+			look_text = count_str + " yards of leather";
+			setObjVar(item, "lookAtText", look_text);
+		}
+	}
+	return();
+}
+
+Symbols to name in scissors:
+  "scissors.update_look_text.Q4Q1"
+
+--- shipplank — register_plank ---
+function void register_plank(obj plank) {
+	obj ship = getMultiSlaveId(plank);
+	list Q5Z5;
+	if (hasObjVar(ship, "myhousedoors")) {
+		getObjListVar(Q5Z5, ship, "myhousedoors");
+	}
+	appendToList(Q5Z5, plank);
+	setObjVar(ship, "myhousedoors", Q5Z5);
+	return;
+}
+
+Symbols to name in shipplank:
+  "shipplank.register_plank.Q5Z5"
+
+--- shiptillerman.Q62Q (Q-named function) ---
+function int Q62Q(obj tillerman, int cmd, int continuous) {
+	int result;
+	obj ship = getMultiSlaveId(this);
+	if (ship == NULL()) {
+		int cleared_cmd = pop_ship_command(tillerman);
+		bark(this, "Ar, I have no ship!");
+		return(0x00);
+	}
+	if (anchor_down == 0x01) {
+		bark(this, "Ar, the anchor is down sir!");
+		return(0x00);
+	}
+	if ((cmd >= 0x08) && (cmd <= 0x0A)) {
+		int rotation_type = cmd - 0x07;
+		result = rotate_ship(ship, rotation_type);
+		if (result > 0x00) {
+			if (!continuous) {
+				bark(tillerman, "Yes, sir.");
+			}
+		} else {
+			if (result < 0x00) {
+				bark(tillerman, "Arr, the water is too turbulent to turn sir!");
+			} else {
+				bark(tillerman, "Ar, can't turn sir.");
+			}
+			cleared_cmd = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		if (!continuous) {
+			cleared_cmd = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		return(0x01);
+	}
+	if (((cmd >= 0x00) && (cmd <= 0x07)) || ((cmd >= 0x0B) && (cmd <= 0x1A)) || ((cmd >= 0x1D) && (cmd <= 0x24))) {
+		int speed = 0x01;
+		int dir = 0x00;
+		if ((cmd >= 0x00) && (cmd <= 0x07)) {
+			dir = cmd;
+			if ((cmd == 0x00) || (cmd == 0x01) || (cmd == 0x07)) {
+				speed = 0x03;
+			}
+		}
+		if ((cmd >= 0x0B) && (cmd <= 0x12)) {
+			dir = cmd - 0x0B;
+		}
+		if ((cmd >= 0x13) && (cmd <= 0x1A)) {
+			dir = cmd - 0x13;
+			if ((dir == 0x00) || (dir == 0x01) || (dir == 0x07)) {
+				speed = 0x03;
+			}
+		}
+		if ((cmd >= 0x1D) && (cmd <= 0x24)) {
+			dir = cmd - 0x1D;
+		}
+		result = move_ship_relative(ship, dir, speed);
+		if (result == 0x00) {
+			bark(tillerman, "Ar, we've stopped sir.")cleared_cmd = pop_ship_command(tillerman);
+			clear_queued_command(tillerman);
+			return(0x00);
+		} else {
+			if (result < 0x00) {
+				bark(tillerman, "Ar, turbulent water!")save_ship_command(tillerman);
+				result = move_ship_or_map_switch(ship, dir, tillerman);
+				if (!continuous) {
+					if (!did_normal_move) {
+						cleared_cmd = pop_ship_command(tillerman);
+					} else {
+						did_normal_move = 0x00;
+					}
+				}
+				return(0x00);
+			} else {
+				if (((cmd >= 0x13) && (cmd <= 0x1A)) || ((cmd >= 0x1D) && (cmd <= 0x24))) {
+					if (!continuous) {
+						cleared_cmd = pop_ship_command(tillerman);
+					}
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (cmd == 0x1B) {
+		return(Q62R(tillerman, 0x00));
+	}
+	if (cmd == 0x1C) {
+		return(Q62R(tillerman, 0x01));
+	}
+	if (cmd >= 0x25) {
+		bark(this, "Ar, I don't know how to do that, sir.");
+		cleared_cmd = pop_ship_command(tillerman);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+--- shiptillerman.Q62R (Q-named function) ---
+function int Q62R(obj tillerman, int single_step) {
+	string msg;
+	string num_str;
+	obj ship = getMultiSlaveId(tillerman);
+	if (ship == NULL()) {
+		bark(tillerman, "Blimey, I have no ship!");
+		return(0x00);
+	}
+	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
+		bark(tillerman, "I have seen no map, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(tillerman)) > 0x0F) {
+		bark(tillerman, "The map is too far away from me, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	loc nav_loc;
+	if (!getMapPoint(nav_loc, nav_map, nav_point_index)) {
+		msg = "Nav point ";
+		num_str = nav_point_index + 0x01;
+		concat(msg, num_str);
+		concat(msg, " is invalid, sir.");
+		bark(tillerman, msg);
+		nav_point_index = (0x00 - 0x01);
+		return(0x00);
+	}
+	loc ship_loc = getLocation(ship);
+	if (getDistanceInTiles(ship_loc, nav_loc) <= ship_max_dimension) {
+		if (single_step) {
+			msg = "We have arrived at nav ";
+			num_str = nav_point_index + 0x01;
+			concat(msg, num_str);
+			concat(msg, ", sir.");
+			bark(tillerman, msg);
+			nav_point_index++;
+			int cleared_cmd = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		nav_point_index++;
+		if (!getMapPoint(nav_loc, nav_map, nav_point_index)) {
+			nav_point_index = (0x00 - 0x01);
+			bark(tillerman, "The course is completed, sir.");
+			cleared_cmd = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		msg = "Heading to nav point ";
+		num_str = nav_point_index + 0x01;
+		concat(msg, num_str);
+		concat(msg, ", sir.");
+		bark(tillerman, msg);
+	}
+	int target_dir = getDirectionInternal(ship_loc, nav_loc);
+	int ship_dir = getObjVar(ship, "myshipdir");
+	ship_dir = ship_dir * 0x02;
+	int dir_diff = get_direction_delta(target_dir, ship_dir);
+	int command = 0x00;
+	if ((dir_diff > 0x01) || (dir_diff < (0x00 - 0x01))) {
+		if (dir_diff < 0x00) {
+			command = 0x09;
+		} else {
+			command = 0x08;
+		}
+	} else {
+		if (dir_diff == 0x01) {
+			command = 0x01;
+		} else {
+			if (dir_diff == (0x00 - 0x01)) {
+				command = 0x07;
+			} else {
+				command = 0x00;
+			}
+		}
+	}
+	return(Q62Q(tillerman, command, 0x01));
+}
+
+Symbols to name in shiptillerman:
+  "shiptillerman.Q62Q"
+  "shiptillerman.Q62R"
+
+--- spellai.Q4O9 (Q-named function) ---
+function void Q4O9(obj caster) {
+	if (getNumTargets(caster) <= 0x00) {
+		return();
+	}
+	Q5UO(caster);
+	return();
+}
+
+--- spellai.Q5UO (Q-named function) ---
+function void Q5UO(obj caster) {
+	obj target = getFirstVisableTargetInRange(caster, 0x09);
+	if (target == NULL()) {
+		return();
+	}
+	loc there = getLocation(target);
+	int cur_hp = getCurHP(caster);
+	cur_mana = getCurMana(caster);
+	int intelligence = getIntelligence(caster);
+	if (!hasObjVar(this, "spellCastersLevel")) {
+		return();
+	}
+	caster_level = getObjVar(caster, "spellCastersLevel");
+	int alignment;
+	if (!getCompileFlag(0x01)) {
+		alignment = getNotoriety(caster);
+	} else {
+		alignment = getKarmaLevel(caster);
+	}
+	int unused;
+	int hp_zone;
+	int spell_idx;
+	int roll;
+	int targetType;
+	int mana_cost;
+	int offensive_thresh;
+	int neutral;
+	int good;
+	int heal;
+	if (hp_threshold_high <= cur_hp) {
+		hp_zone = 0x01;
+	}
+	if (hp_threshold_low <= cur_hp) {
+		if (cur_hp < hp_threshold_high) {
+			hp_zone = 0x02;
+		}
+	}
+	if (hp_threshold_critical <= cur_hp) {
+		if (cur_hp < hp_threshold_low) {
+			hp_zone = 0x03;
+		}
+	} else {
+		hp_zone = 0x04;
+	}
+	string s_hp_high = hp_threshold_high;
+	string s_hp_low = hp_threshold_low;
+	string s_hp_crit = hp_threshold_critical;
+	string s_cur_hp = cur_hp;
+	string s_hp_zone = hp_zone;
+	spell_idx = 0x00;
+	switch(hp_zone) {
+	case 0x01
+		offensive_thresh = 0x00;
+		break;
+	case 0x02
+		offensive_thresh = 0x37;
+		neutral = 0x28;
+		good = 0x1C;
+		heal = 0x03;
+		break;
+	case 0x03
+		offensive_thresh = 0x50;
+		neutral = 0x46;
+		good = 0x3C;
+		heal = 0x0F;
+		break;
+	case 0x04
+		offensive_thresh = 0x5F;
+		neutral = 0x5A;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	case 0x05
+		offensive_thresh = 0x64;
+		neutral = 0x64;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	default
+		break;
+	}
+	list offensive_spells = 0x1F4A, 0x03, 0x0A, 0x1F5A, 0x02, 0x1A, 0x1F3E, 0x03, 0x06, 0x1F47, 0x03, 0x0A, 0x1F40, 0x03, 0x06, 0x1F2E, 0x03, 0x02, 0x1F30, 0x03, 0x02, 0x1F34, 0x03, 0x02;
+	list combat_spells = 0x1F5F, 0x03, 0x34, 0x1F57, 0x03, 0x1A, 0x1F56, 0x03, 0x1A, 0x1F52, 0x03, 0x10, 0x1F4A, 0x03, 0x0A, 0x1F3E, 0x03, 0x06, 0x1F38, 0x03, 0x04, 0x1F32, 0x03, 0x02;
+	list neutral_spells = 0x1F61, 0x03, 0x34, 0x1F50, 0x01, 0x10, 0x1F4B, 0x02, 0x0A;
+	list good_spells = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
+	list heal_spells = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
+	list power_spells = 0x1F58, 0x01, 0x1A;
+	string s_mana = cur_mana;
+	if (cur_mana < 0x02) {
+		int attack_roll = random(0x01, 0x64);
+		if (attack_roll < 0x23) {
+			attack(this, target);
+			return();
+		} else {
+			return();
+		}
+	}
+	roll = random(0x00, 0x64);
+	if (offensive_thresh <= roll) {
+		if (alignment < 0x00) {
+			spell_idx = pick_offensive_spell_level();
+			if (spell_idx < 0x08) {
+				spell_scroll_type = offensive_spells[spell_idx * 0x03];
+				targetType = offensive_spells[(spell_idx * 0x03) + 0x01];
+				mana_cost = offensive_spells[(spell_idx * 0x03) + 0x02];
+			} else {
+				spell_idx = (spell_idx - 0x08);
+				spell_scroll_type = combat_spells[spell_idx * 0x03];
+				targetType = combat_spells[(spell_idx * 0x03) + 0x01];
+				mana_cost = combat_spells[(spell_idx * 0x03) + 0x02];
+			}
+		} else {
+			spell_idx = (pick_combat_spell_level() - 0x08);
+			spell_scroll_type = combat_spells[spell_idx * 0x03];
+			targetType = combat_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = combat_spells[(spell_idx * 0x03) + 0x02];
+		}
+	}
+	if (neutral <= roll) {
+		if (roll < offensive_thresh) {
+			spell_idx = (pick_neutral_spell_level() - 0x10);
+			if (spell_idx == (0x00 - 0x10)) {
+				Q5UO(this);
+				return();
+			}
+			spell_scroll_type = neutral_spells[spell_idx * 0x03];
+			targetType = neutral_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = neutral_spells[(spell_idx * 0x03) + 0x02];
+		}
+	}
+	if (good <= roll) {
+		if (roll < neutral) {
+			spell_idx = (pick_good_spell_level() - 0x13);
+			if (spell_idx == (0x00 - 0x13)) {
+				Q5UO(this);
+				return();
+			}
+			spell_scroll_type = good_spells[spell_idx * 0x03];
+			targetType = good_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = good_spells[(spell_idx * 0x03) + 0x02];
+		}
+	}
+	if (heal <= roll) {
+		if (roll < good) {
+			spell_idx = (pick_heal_spell_level() - 0x18);
+			spell_scroll_type = heal_spells[spell_idx * 0x03];
+			targetType = heal_spells[(spell_idx * 0x03) + 0x01];
+			mana_cost = heal_spells[(spell_idx * 0x03) + 0x02];
+		}
+	} else {
+		spell_idx = (select_divine_spell() - 0x1A);
+		if (spell_idx == (0x00 - 0x1A)) {
+			Q5UO(this);
+			return();
+		}
+		spell_scroll_type = power_spells[spell_idx * 0x03];
+		targetType = power_spells[(spell_idx * 0x03) + 0x01];
+		mana_cost = power_spells[(spell_idx * 0x03) + 0x02];
+	}
+	obj scroll = createGlobalObjectIn(spell_scroll_type, caster);
+	if (scroll == NULL()) {
+		return();
+	}
+	obj spell_target;
+	loc unused_loc;
+	if (spend_mana(caster, mana_cost) == 0x00) {
+		deleteObject(scroll);
+		list unused_list;
+		shortcallback(this, 0x01, 0x48);
+		return();
+	}
+	setObjVar(scroll, "user", caster);
+	string s_target_type = targetType;
+	switch(targetType) {
+	case 0x01
+		spell_target = caster;
+		setObjVar(scroll, "target", spell_target);
+		break;
+	case 0x02
+		spell_target = target;
+		setObjVar(scroll, "target", spell_target);
+		break;
+	case 0x03
+		spell_target = target;
+		setObjVar(scroll, "target", spell_target);
+		break;
+	default
+	}
+	shortcallback(scroll, 0x00, 0x49);
+	callback(caster, 0x03, 0x48);
+	return();
+}
+
+Symbols to name in spellai:
+  "spellai.Q4O9"
+  "spellai.Q5UO"
+
+--- spelskil — get_stat_dir ---
+function int get_stat_dir(int stat, int Q463) {
+	int num = 0x00;
+	switch(stat) {
+	case 0x00
+		if (Q463 > 0x00) {
+			num = 0x01;
+		} else {
+			num = 0x02;
+		}
+		break;
+	case 0x01
+		if (Q463 > 0x00) {
+			num = 0x03;
+		} else {
+			num = 0x04;
+		}
+		break;
+	case 0x02
+		if (Q463 > 0x00) {
+			num = 0x05;
+		} else {
+			num = 0x06;
+		}
+		break;
+	}
+	return(num);
+}
+
+Symbols to name in spelskil:
+  "spelskil.get_stat_dir.Q463"
+
+Output only the JSON object with the keys listed above.

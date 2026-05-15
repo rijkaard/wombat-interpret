@@ -1,0 +1,250 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+int numInList(list)
+int isInList(list, any)
+int getCompileFlag(int)
+targetlocmulti(obj, obj, int, int, int, int)
+int hasScript(obj, str)
+attachScript(obj, str)
+detachScript(obj, str)
+int hasObjVar(obj, str)
+int getobjvar_int(obj, str)
+obj getobjvar_obj(obj, str)
+getObjListVar(list, obj, str)
+setObjVar(obj, str, any)
+obj NULL()
+int random(int, int)
+deleteObject(obj)
+bark(obj, str)
+barkTo(obj, obj, str)
+loc getLocation(obj)
+obj getItemAtSlot(obj, int)
+obj getBackpack(obj)
+systemMessage(obj, str)
+int isInMap(loc)
+str getName(obj)
+int isValid(obj)
+int getX(loc)
+int getY(loc)
+int getZ(loc)
+setX(C, int)
+setY(C, int)
+setZ(C, int)
+moveDir(C, int)
+int getMultiExtents(int, C, C)
+int isHousingOkay(loc, int)
+transferAllResources(obj, obj)
+obj createGlobalObjectAt(int, loc)
+obj createGlobalObjectIn(int, obj)
+fixBank(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- housedeed — create_and_assign_key ---
+function int create_and_assign_key(obj user, obj house, obj door, obj sign, int bank) {
+	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(door);
+	moveDir(Q4VS, 0x04);
+	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
+	int num = random(0x00, (numInList(key_types) - 0x01));
+	int key_type = key_types[num];
+	obj key = NULL();
+	obj container = NULL();
+	if (bank) {
+		fixBank(user);
+		container = getItemAtSlot(user, 0x1D);
+		if (container == NULL()) {
+			container = getBackpack(user);
+			bank = 0x00;
+		}
+	} else {
+		container = getBackpack(user);
+	}
+	if (container == NULL()) {
+		key = createGlobalObjectAt(key_type, user_loc);
+		barkTo(user, user, "A house key is now at my feet.");
+	} else {
+		key = createGlobalObjectIn(key_type, container);
+		if (bank) {
+			barkTo(user, user, "A house key is now in my safety deposit box.");
+		} else {
+			barkTo(user, user, "A house key is now in my backpack.");
+		}
+	}
+	if (key == NULL()) {
+		bark(user, "Ack, a key could not be created!");
+		deleteObject(house);
+		return(0x00);
+	}
+	attachScript(key, "key");
+	list Q5Z5;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
+	}
+	int count = numInList(Q5Z5);
+	for (int i = 0x00; i < count; i++) {
+		door = Q5Z5[i];
+		attach_lockable_to_key(door, key);
+	}
+	if (sign != NULL()) {
+		attach_lockable_to_key(sign, key);
+	}
+	attachScript(key, "housekey");
+	return(0x01);
+}
+
+Symbols to name in housedeed:
+  "housedeed.create_and_assign_key.Q4VS"
+  "housedeed.create_and_assign_key.Q5Z5"
+
+--- housedeedmiller — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		setZ(Q5CV, getZ(Q5CV) + 0x07);
+		setX(Q5CV, getX(Q5CV) - 0x02);
+		setY(Q5CV, getY(Q5CV) - 0x02);
+		Q63A = createGlobalObjectAt(0x192C, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setY(Q5CV, getY(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x192E, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setY(Q5CV, getY(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x1930, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setY(Q5CV, getY(Q5CV) - 0x02);
+		setX(Q5CV, getX(Q5CV) + 0x02);
+		Q63A = createGlobalObjectAt(0x0931, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setX(Q5CV, getX(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x0930, Q5CV);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in housedeedmiller:
+  "housedeedmiller.setup_extras.Q63A"
+
+--- housedeedsmith — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		setZ(Q5CV, getZ(Q5CV) + 0x07);
+		Q63A = createGlobalObjectAt(0x0FAF, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setX(Q5CV, getX(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x0FB1, Q5CV);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in housedeedsmith:
+  "housedeedsmith.setup_extras.Q63A"
+
+--- housedeedthieftrain — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		setZ(Q5CV, getZ(Q5CV) + 0x07);
+		setX(Q5CV, getX(Q5CV) - 0x02);
+		setY(Q5CV, getY(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x1EC3, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setY(Q5CV, getY(Q5CV) - 0x03);
+		setX(Q5CV, getX(Q5CV) + 0x03);
+		Q63A = createGlobalObjectAt(0x1EC0, Q5CV);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in housedeedthieftrain:
+  "housedeedthieftrain.setup_extras.Q63A"
+
+--- housedeedweaptrain — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		setZ(Q5CV, getZ(Q5CV) + 0x07);
+		setX(Q5CV, getX(Q5CV) - 0x02);
+		setY(Q5CV, getY(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x1074, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setY(Q5CV, getY(Q5CV) - 0x03);
+		setX(Q5CV, getX(Q5CV) + 0x03);
+		Q63A = createGlobalObjectAt(0x1070, Q5CV);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in housedeedweaptrain:
+  "housedeedweaptrain.setup_extras.Q63A"
+
+--- housedeedweaver — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		setZ(Q5CV, getZ(Q5CV) + 0x07);
+		setX(Q5CV, getX(Q5CV) - 0x01);
+		setY(Q5CV, getY(Q5CV) - 0x02);
+		Q63A = createGlobalObjectAt(0x1019, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setX(Q5CV, getX(Q5CV) + 0x02);
+		Q63A = createGlobalObjectAt(0x1061, Q5CV);
+		mark_for_multi_delete(Q63A);
+		setX(Q5CV, getX(Q5CV) + 0x01);
+		Q63A = createGlobalObjectAt(0x1062, Q5CV);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in housedeedweaver:
+  "housedeedweaver.setup_extras.Q63A"
+
+--- housekey — key_matches_house ---
+function int key_matches_house(obj key, obj house) {
+	list unlocks;
+	getObjListVar(unlocks, key, "whatIUnlock");
+	list Q5Z5;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
+	}
+	int door_count = numInList(Q5Z5);
+	for (int i = 0x00; i < door_count; i++) {
+		if (isInList(unlocks, Q5Z5[i])) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+Symbols to name in housekey:
+  "housekey.key_matches_house.Q5Z5"
+
+Output only the JSON object with the keys listed above.

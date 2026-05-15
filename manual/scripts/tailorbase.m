@@ -3,13 +3,13 @@ inherits itemmanip;
 member int is_useless;
 
 function string get_material_desc(obj item) {
-	int Q4Q1;
+	int rc;
 	int bar;
 	string count_str;
 	int cloth;
 	int leather;
 	string desc;
-	Q4Q1 = getResource(cloth, item, "cloth", 0x03, 0x02);
+	rc = getResource(cloth, item, "cloth", 0x03, 0x02);
 	bar = getResource(leather, item, "leather", 0x03, 0x02);
 	if (cloth > 0x00) {
 		count_str = cloth;

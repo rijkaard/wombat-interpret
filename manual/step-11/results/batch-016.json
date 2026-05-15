@@ -1,0 +1,10 @@
+{
+  "loadspbk.fill_spellbook.Q5QG": "nitesite_scroll",
+  "loadspbk.fill_spellbook.Q5QH": "weaken_scroll",
+  "loadspbk.fill_spellbook.Q5QI": "agility_scroll",
+  "multistuff.has_house_key.Q5HY": "mobile",
+  "multistuff.mobile_owns_house.Q5Z5": "doors",
+  "nonhuman.bark_nonhuman_speech.Q4GU": "phrases",
+  "nonhuman.bark_nonhuman_speech.Q58D": "phrase",
+  "old_human.scavenge_item.Q59O": "last_item"
+}

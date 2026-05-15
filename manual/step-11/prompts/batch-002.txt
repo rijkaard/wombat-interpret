@@ -1,0 +1,209 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+ENGINE API (built-ins, for context):
+int numInList(list)
+concatList(list, list)
+targetLoc(obj, obj)
+attachScript(obj, str)
+detachScript(obj, str)
+callback(obj, int, int)
+message(obj, str, list)
+int hasObjVar(obj, str)
+any getObjVar(obj, str)
+changeLoc(C, int, int, int)
+obj NULL()
+setType(obj, int)
+sfx(loc, int, int)
+int getDirectionInternal(loc, loc)
+faceHere(obj, int)
+int isMobile(obj)
+int isPlayer(obj)
+barkTo(obj, obj, str)
+loc getLocation(obj)
+doDamage(obj, obj, int)
+int testSkill(obj, int)
+systemMessage(obj, str)
+getMobsInRange(list, loc, int)
+getObjectsInRange(list, loc, int)
+int isInMap(loc)
+getObjectsAt(list, loc)
+doLocAnimation(loc, int, int, int, int, int)
+int isInvisible(obj)
+setInvisible(obj, int)
+int getZ(loc)
+obj createGlobalNPCAt(int, loc, int)
+obj createGlobalObjectAt(int, loc)
+int isEditing(obj)
+
+TASK — name the following Q-coded symbols:
+
+--- daemtrap — summon_daemon ---
+function void summon_daemon(obj user) {
+	int Q4NC;
+	loc Q4VS = getLocation(this);
+	loc there = getObjVar(this, "dest2");
+	list nearby;
+	faceHere(user, getDirectionInternal(Q4VS, there));
+	list dest_objs;
+	getObjectsAt(dest_objs, there);
+	if (numInList(dest_objs) == 0x00) {
+		doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
+		obj daemon = createGlobalNPCAt(0x022F, there, 0x00);
+		sfx(there, 0x0216, 0x00);
+		setType(daemon, 0x0A);
+		attachScript(daemon, "destcrea");
+		Q4NC = 0x0384;
+		callback(daemon, Q4NC, 0x08);
+		doDamage(victim, daemon, 0x00);
+		return();
+	}
+	return();
+}
+
+Symbols to name in daemtrap:
+  "daemtrap.summon_daemon.Q4VS"
+
+--- detcthid — detect_hidden ---
+function void detect_hidden(obj user, loc place) {
+	loc Q4VS = getLocation(user);
+	faceHere(user, getDirectionInternal(Q4VS, place));
+	int found = 0x00;
+	if (testSkill(user, 0x0E)) {
+		list nearby;
+		list objects;
+		getMobsInRange(nearby, place, 0x02);
+		getObjectsInRange(objects, place, 0x02);
+		concatList(nearby, objects);
+		for (int x = 0x00; x < numInList(nearby); x++) {
+			if (!isMobile(nearby[x])) {
+				if (hasObjVar(nearby[x], "trapLevel")) {
+					barkTo(nearby[x], user, "You notice something funny about this object.");
+					found = 0x01;
+				}
+			}
+			if (isInvisible(nearby[x]) && !isEditing(nearby[x])) {
+				found = 0x01;
+				setInvisible(nearby[x], 0x00);
+				if (isPlayer(nearby[x])) {
+					barkTo(nearby[x], nearby[x], "You have been revealed!");
+				}
+			}
+		}
+	}
+	if (!found) {
+		systemMessage(user, "You can see nothing hidden there.");
+	}
+	return();
+}
+
+Symbols to name in detcthid:
+  "detcthid.detect_hidden.Q4VS"
+
+--- dmill — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	if (Q5AO != NULL()) {
+		loc Q5IO;
+		Q5IO = Q5CV;
+		changeLoc(Q5IO, 0x05, 0x00 - 0x06, 0x07);
+		Q63A = createGlobalObjectAt(0x0943, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00 - 0x01, 0x00, 0x00);
+		Q63A = createGlobalObjectAt(0x0944, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x01, 0x00, 0x15);
+		Q63A = createGlobalObjectAt(0x08D2, Q5IO);
+		mark_for_multi_delete(Q63A);
+		Q5IO = Q5CV;
+		changeLoc(Q5IO, 0x03, 0x00, 0x08);
+		Q63A = createGlobalObjectAt(0x192C, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+		Q63A = createGlobalObjectAt(0x192E, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00, 0x01, 0x00);
+		Q63A = createGlobalObjectAt(0x1937, Q5IO);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in dmill:
+  "dmill.setup_extras.Q5IO"
+  "dmill.setup_extras.Q63A"
+
+--- dsmith — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	loc Q5IO;
+	if (Q5AO != NULL()) {
+		Q5IO = Q5CV;
+		changeLoc(Q5IO, 0x03, 0x02, 0x07);
+		Q63A = createGlobalObjectAt(0x197A, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x01, 0x00, 0x00);
+		Q63A = createGlobalObjectAt(0x197E, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x01, 0x00, 0x00);
+		Q63A = createGlobalObjectAt(0x1982, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00, 0x02, 0x00);
+		Q63A = createGlobalObjectAt(0x0FAF, Q5IO);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in dsmith:
+  "dsmith.setup_extras.Q5IO"
+  "dsmith.setup_extras.Q63A"
+
+--- dtailor — setup_extras ---
+function void setup_extras(obj house, loc place) {
+	obj Q63A;
+	loc Q5IO;
+	if (Q5AO != NULL()) {
+		Q5IO = Q5CV;
+		changeLoc(Q5IO, 0x05, 0x02, 0x07);
+		Q63A = createGlobalObjectAt(0x1061, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x01, 0x00, 0x00);
+		Q63A = createGlobalObjectAt(0x1062, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00 - 0x01, 0x01, 0x00);
+		Q63A = createGlobalObjectAt(0x104A, Q5IO);
+		mark_for_multi_delete(Q63A);
+		changeLoc(Q5IO, 0x00 - 0x01, 0x02, 0x00);
+		Q63A = createGlobalObjectAt(0x1015, Q5IO);
+		mark_for_multi_delete(Q63A);
+	}
+	return();
+}
+
+Symbols to name in dtailor:
+  "dtailor.setup_extras.Q5IO"
+  "dtailor.setup_extras.Q63A"
+
+Output only the JSON object with the keys listed above.

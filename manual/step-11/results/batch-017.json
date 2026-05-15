@@ -1,0 +1,10 @@
+{
+  "old_human.scavenge_item.Q602": "nearby_objects",
+  "old_human.scavenge_item.Q60C": "rand_idx",
+  "old_human.scavenge_item.Q60J": "candidate_item",
+  "pet.is_hire_speech.Q444": "text",
+  "pet.is_hire_speech.Q44O": "found",
+  "pet.is_hire_speech.Q4PT": "hire_words",
+  "polychec.revert_polymorph.Q53Y": "tmp_str",
+  "polymrphbase.apply_polymorph.Q4NC": "duration"
+}

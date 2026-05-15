@@ -40,9 +40,9 @@ function void penalize_skills_stats(obj target) {
 	for (int i = 0x00; i < 0x2E; i++) {
 		loseSkillLevel(target, i, (getSkillLevel(target, i) / 0x0A));
 	}
-	int Q4Q1;
+	int result;
 	for (i = 0x00; i < 0x03; i++) {
-		Q4Q1 = modifyRealStat(target, i, (0x00 - getRealStat(target, i) / 0x0A));
+		result = modifyRealStat(target, i, (0x00 - getRealStat(target, i) / 0x0A));
 	}
 	removeObjVar(target, "killcount");
 	return();

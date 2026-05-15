@@ -1,0 +1,10 @@
+{
+  "human_funcs.get_rumor.Q496": "loc_desc",
+  "human_funcs.get_rumor.Q4VS": "npc_loc",
+  "human_funcs.get_rumor.Q60S": "str_a",
+  "human_funcs.get_rumor.Q612": "str_b",
+  "humfight.bark_random.Q4GU": "phrases",
+  "humfight.bark_random.Q58D": "chosen",
+  "immunity.set_immunity.Q4NC": "delay",
+  "info.show_debug_info.Q4Q1": "opened"
+}

@@ -1,0 +1,10 @@
+{
+  "spinning.start_spinning.Q5BP": "rc",
+  "stables.respawn_self.Q4Q1": "rc",
+  "sumdeadtemp.get_summon_duration.Q4NC": "duration",
+  "tailor.fail_tailoring.Q4Q1": "rc",
+  "tailor.fail_tailoring.Q55R": "leftover",
+  "tailorbase.get_material_desc.Q4Q1": "rc",
+  "tracking.append_direction.Q4VS": "here",
+  "tutwisp.Q5QX": "run_step"
+}

@@ -13,7 +13,7 @@ trigger callback(0x66) {
 }
 
 function int ignite(obj user) {
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(this);
 	loc fire_loc = getLocation(user);
 	obj backpack = getBackpack(user);
@@ -22,7 +22,7 @@ function int ignite(obj user) {
 		return(0x00);
 	}
 	if (isInContainer(this)) {
-		if (!findGoodSpotNearWithElev(fire_loc, getZ(Q4VS) - 0x08, getZ(Q4VS) + 0x08, 0x02, 0x02, 0x01)) {
+		if (!findGoodSpotNearWithElev(fire_loc, getZ(user_loc) - 0x08, getZ(user_loc) + 0x08, 0x02, 0x02, 0x01)) {
 			systemMessage(user, "There is not a spot nearby to place your campfire.");
 			return(0x00);
 		}
@@ -39,7 +39,7 @@ function int ignite(obj user) {
 	destroyOne(this);
 	if (!isInContainer(this)) {
 		if (canHold(backpack, this)) {
-			int Q4Q1 = putObjContainer(this, backpack);
+			int ok = putObjContainer(this, backpack);
 		} else {
 			deleteObject(this);
 		}

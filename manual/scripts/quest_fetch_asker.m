@@ -35,19 +35,19 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = get_intro_opener(target);
-	string Q612;
-	if (Q59U != NULL()) {
-		Q612 = getName(Q59U);
+	string intro_msg = get_intro_opener(target);
+	string recipient_name;
+	if (fetch_obj != NULL()) {
+		recipient_name = getName(fetch_obj);
 	} else {
-		Q612 = getNameByType(Q59V) + "s";
+		recipient_name = getNameByType(fetch_obj_type) + "s";
 	}
-	Q58D = Q58D + Q59W + Q612 + ". ";
-	if (Q59N != NULL()) {
-		Q58D = Q58D + " " + getName(Q59N) + " hath one, I hear. ";
+	intro_msg = intro_msg + fetch_reason + recipient_name + ". ";
+	if (item_holder != NULL()) {
+		intro_msg = intro_msg + " " + getName(item_holder) + " hath one, I hear. ";
 	}
-	Q58D = Q58D + get_reward_phrase(this);
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = intro_msg + get_reward_phrase(this);
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	approach_target(this, target);
 	return(0x01);
@@ -55,13 +55,13 @@ trigger 0x64 enterrange(0x05) {
 
 trigger give {
 	int matched = 0x00;
-	if (Q59U != NULL()) {
-		if (givenobj == Q59U) {
+	if (fetch_obj != NULL()) {
+		if (givenobj == fetch_obj) {
 			matched = 0x01;
 		}
 	}
 	if (!matched) {
-		if (getObjType(givenobj) == Q59V) {
+		if (getObjType(givenobj) == fetch_obj_type) {
 			matched = 0x01;
 		}
 	}

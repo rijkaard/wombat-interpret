@@ -11,6 +11,6 @@ member obj user = user;
 }
 
 trigger callback(0xC8) {
-	setType(Q646, (getObjVar(Q646, "oldBodyType")));
+	setType(user, (getObjVar(user, "oldBodyType")));
 	return(0x01);
 }

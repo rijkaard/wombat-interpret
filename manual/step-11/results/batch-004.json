@@ -1,0 +1,10 @@
+{
+  "fillcontainerwithfurniture.fill_container_3.Q4VS": "item_loc",
+  "globals.relay_message.Q4Q1": "ok",
+  "globals.reveal.Q61K": "mob",
+  "globals.get_notoriety_level.Q68S": "target",
+  "guarded.debug_corpse_check.Q47S": "mob",
+  "help.close_if_invalid.Q4XN": "gump",
+  "help.close_if_invalid.Q65M": "val",
+  "hintgivetest.get_rumor_text.Q4VS": "my_loc"
+}
