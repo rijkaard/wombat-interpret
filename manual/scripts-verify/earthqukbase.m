@@ -1,0 +1,82 @@
+inherits spelskil;
+
+member int count;
+
+member list targets;
+
+function void apply_effect(obj victim) {
+	return();
+}
+
+function int is_valid_quake_target(obj caster, obj victim) {
+	if (!can_target_victim(caster, victim)) {
+		return(0x00);
+	}
+	if (isGuard(victim)) {
+		return(0x00);
+	}
+	return(0x01);
+}
+
+function int cast_earthquake(obj user) {
+	int success = 0x00;
+	loc user_loc = getLocation(user);
+	count = 0x00;
+	sfx(user_loc, 0x020D, 0x00);
+	clearList(targets);
+	list mobs_nearby;
+	getMobsInRange(mobs_nearby, user_loc, 0x0A);
+	for (int i = 0x00; i < numInList(mobs_nearby); i++) {
+		obj victim = mobs_nearby[i];
+		if (is_targetable_mobile(victim)) {
+			if (is_valid_quake_target(user, victim)) {
+				appendToList(targets, victim);
+			}
+		}
+	}
+	obj victim;
+	int damage;
+	int dmg_result;
+	for (i = 0x00; i < numInList(targets); i++) {
+		success = 0x01;
+		victim = targets[i];
+		damage = getCurHP(victim) - (getMaxHP(victim) / 0x02);
+		if (isNPC(victim)) {
+			damage = damage / 0x04;
+		}
+		disableBehaviors(victim);
+		apply_effect(victim);
+		report_obj_aggression(user, victim, 0x01, 0x00);
+		if (damage > 0x00) {
+			dmg_result = apply_spell_damage_typed(this, damage, user, victim, 0x08, 0x00);
+			success = 0x01;
+		}
+	}
+	shortcallback(this, 0x02, 0x36);
+	schedule_cleanup(this);
+	return(0x01);
+}
+
+trigger callback(0x36) {
+	obj target;
+	if (count < 0x03) {
+		for (int i = 0x00; i < numInList(targets); i++) {
+			target = targets[i];
+			if (isValid(target)) {
+				apply_effect(target);
+			}
+		}
+		shortcallback(this, 0x02, 0x36);
+		count++;
+		return(0x00);
+	} else {
+		for (i = 0x00; i < numInList(targets); i++) {
+			target = targets[i];
+			if (isValid(target)) {
+				enableBehaviors(target);
+			}
+		}
+	}
+	schedule_cleanup(this);
+	return(0x00);
+}
