@@ -403,12 +403,12 @@ member int facing_dir = dir;
 }
 
 trigger pathfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 
 trigger pathnotfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 

@@ -1,0 +1,111 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- vendor — report_finances ---
+function void report_finances(obj user) {
+	if (!isEditing(user)) {
+		if (get_owner() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	update_murder_count(user);
+	int quantity = get_gold_held_for(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int Q5MH = get_daily_charge();
+	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+	int Q5DZ = (quantity + myAccount) / Q5MH;
+	int Q4NF = Q5DZ / 0x0C;
+	if (Q5DZ > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	} else {
+		int Q582 = Q5MH - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+--- vendor — get_daily_charge ---
+function int get_daily_charge() {
+	int Q5MH = get_item_value(getBackpack(this)) / 0x01F4 + 0x14;
+	if (hasObjVar(this, "ownerMurderCount")) {
+		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+	}
+	return(Q5MH);
+}
+
+--- vendor — deduct_daily_charge ---
+function int deduct_daily_charge() {
+	int Q5SX = get_daily_charge();
+	int myAccount = getObjVar(this, "myAccount");
+	myAccount = myAccount - Q5SX;
+	if (myAccount < 0x00) {
+		obj gold = withdraw_gold(this, get_owner(), 0x00 - myAccount);
+		if (gold != NULL()) {
+			myAccount = myAccount + getQuantity(gold);
+			deleteObject(gold);
+		}
+		if (myAccount < 0x00) {
+			self_destruct();
+			return(0x00);
+		}
+	}
+	setObjVar(this, "myAccount", myAccount);
+	return(0x01);
+}
+
+--- vendor — get_item_value ---
+function int get_item_value(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list Q4E4;
+		getContents(Q4E4, item);
+		for (int i = numInList(Q4E4); i > 0x00; i--) {
+			val = val + get_item_value(Q4E4[0x00]);
+			removeItem(Q4E4, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int Q66Y = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		Q66Y = getObjVar(item, "vendedPrice");
+	}
+	if (Q66Y > val) {
+		val = Q66Y;
+	}
+	return(val);
+}
+
+Symbols to name in vendor:
+  "vendor.report_finances.Q582"
+  "vendor.report_finances.Q5DZ"
+  "vendor.get_daily_charge.Q5MH"
+  "vendor.report_finances.Q5MH"
+  "vendor.deduct_daily_charge.Q5SX"
+  "vendor.get_item_value.Q66Y"
+
+Output only the JSON object with the keys listed above.

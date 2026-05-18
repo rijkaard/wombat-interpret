@@ -1,0 +1,8 @@
+{
+  "tutwisp.bark_via_wisp.Q68X": "wisp",
+  "tutwisp.run_step.Q68Y": "msg",
+  "vended.can_remove_from_sale.Q47J": "container",
+  "vended.can_remove_from_sale.Q4E4": "contents",
+  "vendor.get_item_value.Q4E4": "contents",
+  "vendor.report_finances.Q4NF": "earth_days"
+}

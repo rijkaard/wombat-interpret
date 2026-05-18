@@ -90,17 +90,17 @@ member list water_tiles;
 
 function int is_excluded(loc place) {
 	int z = getZ(place);
-	if (z < Q542) {
+	if (z < elev_min) {
 		return(0x01);
 	}
-	if (z > Q4W0) {
+	if (z > elev_max) {
 		return(0x01);
 	}
-	if (numInList(Q5ZF) < 0x02) {
+	if (numInList(tile_filter) < 0x02) {
 		return(0x00);
 	}
 	int t = getTile(place);
-	if (!isInList(Q5ZF, t)) {
+	if (!isInList(tile_filter, t)) {
 		return(0x01);
 	}
 	return(0x00);
@@ -132,11 +132,11 @@ function int is_in_bounds(loc place) {
 }
 
 function int is_source_tile(int t) {
-	return(isInList(Q5RF, t));
+	return(isInList(mountain_tiles, t));
 }
 
 function int is_target_tile(int t) {
-	return(isInList(Q5RJ, t));
+	return(isInList(water_tiles, t));
 }
 
 function void apply_mountain_transition(loc place) {
@@ -222,7 +222,7 @@ function void apply_mountain_transition(loc place) {
 		c = 0x01;
 	}
 	if (c) {
-		setTile(place, Q64K[transition_index]);
+		setTile(place, transition_table[transition_index]);
 	}
 	return();
 }
@@ -234,7 +234,7 @@ function void place_flora(loc place) {
 	coord_str = "" + getX(place) + " " + getY(place) + " " + getZ(place);
 	int x;
 	if (random(0x00, 0x05) > 0x03) {
-		switch(Q5W4) {
+		switch(flora_type) {
 		case 0x00
 			s = "newtree", "underbrush", "newlog", "newrock";
 			e = s[random(0x00, numInList(s) - 0x01)];
@@ -334,26 +334,26 @@ function void place_flora(loc place) {
 }
 
 function void set_elevation_random(loc place) {
-	setElevation(place, Q4NL + (random((0x00 - Q4NK), Q4NK)));
+	setElevation(place, elev_target + (random((0x00 - elev_fudge), elev_fudge)));
 	return();
 }
 
 function void raise_elevation(loc place) {
 	int z = getZ(place);
-	z = z + Q4NL;
+	z = z + elev_target;
 	setElevation(place, z);
 	return();
 }
 
 function void lower_elevation(loc place) {
 	int z = getZ(place);
-	z = z - Q4NL;
+	z = z - elev_target;
 	setElevation(place, z);
 	return();
 }
 
 function void fill_tile(loc place) {
-	setTile(place, Q5ZG[random(0x01, numInList(Q5ZG) - 0x01)]);
+	setTile(place, random_tiles[random(0x01, numInList(random_tiles) - 0x01)]);
 	return();
 }
 
@@ -516,7 +516,7 @@ function void apply_water_embankment(loc place) {
 		c = 0x01;
 	}
 	if (c) {
-		setTile(place, Q64K[transition_index]);
+		setTile(place, transition_table[transition_index]);
 	}
 	setElevation(place, getElevation(elev_source_loc));
 	return();
@@ -524,24 +524,24 @@ function void apply_water_embankment(loc place) {
 
 function void restore_tile_state(int c, loc place) {
 	return();
-	int elev = Q65Y[c];
-	int t = Q65Y[c + 0x01];
+	int elev = undo_history[c];
+	int t = undo_history[c + 0x01];
 	setElevation(place, elev);
 	setTile(place, t);
 	return();
 }
 
 function void run_terrain_scan(int mode) {
-	int start_x = getX(Q5VR);
-	int start_y = getY(Q5VR);
-	int end_x = getX(Q4NU);
-	int end_y = getY(Q4NU);
+	int start_x = getX(scan_start);
+	int start_y = getY(scan_start);
+	int end_x = getX(scan_end);
+	int end_y = getY(scan_end);
 	loc place;
 	int y;
 	int x;
 	int elev;
 	int c = 0x00;
-	systemMessage(gm, "Starting terrain scan from " + Q5VR + " to " + Q4NU + ".");
+	systemMessage(gm, "Starting terrain scan from " + scan_start + " to " + scan_end + ".");
 	updatesOff();
 	for (y = start_y; y < (end_y + 0x01); y++) {
 		for (x = start_x; x < (end_x + 0x01); x++) {
@@ -583,7 +583,7 @@ function void run_terrain_scan(int mode) {
 		}
 	}
 	if (mode == 0x06) {
-		copyList(Q5ZF, Q5RJ);
+		copyList(tile_filter, water_tiles);
 	}
 	systemMessage(gm, "Terrain scan complete.");
 	updatesOn();
@@ -601,13 +601,13 @@ trigger use {
 function void show_tools_menu(obj user) {
 	list opts;
 	gm = user;
-	string x = Q5ZF[0x00];
+	string x = tile_filter[0x00];
 	appendToList(opts, 0x00);
-	appendToList(opts, "Set the elevation filter. Terrain scans currently affect only elevations between " + Q542 + " and " + Q4W0 + ".");
+	appendToList(opts, "Set the elevation filter. Terrain scans currently affect only elevations between " + elev_min + " and " + elev_max + ".");
 	appendToList(opts, 0x01);
 	appendToList(opts, "Set the terrain tile filter. Currently set to " + x + ".");
 	appendToList(opts, 0x02);
-	appendToList(opts, "Change area of operation. Currently set to " + Q5VR + " to " + Q4NU + ".");
+	appendToList(opts, "Change area of operation. Currently set to " + scan_start + " to " + scan_end + ".");
 	appendToList(opts, 0x03);
 	appendToList(opts, "Transition terrain.");
 	appendToList(opts, 0x04);
@@ -624,7 +624,7 @@ function void show_tools_menu(obj user) {
 	appendToList(opts, "Raise terrain.");
 	appendToList(opts, 0x0A);
 	appendToList(opts, "Lower terrain.");
-	if (numInList(Q65Y) > 0x00) {
+	if (numInList(undo_history) > 0x00) {
 		appendToList(opts, 0x0B);
 		appendToList(opts, "Undo last operation.");
 	}
@@ -690,7 +690,7 @@ trigger textentry(0x04) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	Q4NL = text;
+	elev_target = text;
 	run_terrain_scan(0x08);
 	return(0x01);
 }
@@ -706,7 +706,7 @@ trigger textentry(0x05) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	Q4NL = text;
+	elev_target = text;
 	run_terrain_scan(0x09);
 	return(0x01);
 }
@@ -722,7 +722,7 @@ trigger textentry(0x00) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	Q542 = text;
+	elev_min = text;
 	systemMessage(gm, "Enter the high end of the elevation filter:");
 	textEntry(this, gm, 0x01, 0x00, "");
 	return(0x00);
@@ -733,7 +733,7 @@ trigger textentry(0x01) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	Q4W0 = text;
+	elev_max = text;
 	show_tools_menu(gm);
 	return(0x00);
 }
@@ -741,9 +741,9 @@ trigger textentry(0x01) {
 function void prompt_terrain_filter() {
 	list opts;
 	string n;
-	for (int i = 0x00; i < numInList(Q45U); i++) {
+	for (int i = 0x00; i < numInList(terrains); i++) {
 		appendToList(opts, i);
-		n = oprlist(Q45U[i], 0x00);
+		n = oprlist(terrains[i], 0x00);
 		appendToList(opts, n);
 	}
 	appendToList(opts, numInList(opts));
@@ -758,10 +758,10 @@ trigger typeselected(0x01) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	if (objtype > (numInList(Q45U) - 0x01)) {
-		Q5ZF = "None";
+	if (objtype > (numInList(terrains) - 0x01)) {
+		tile_filter = "None";
 	} else {
-		copyList(Q5ZF, Q45U[objtype]);
+		copyList(tile_filter, terrains[objtype]);
 	}
 	show_tools_menu(gm);
 	return(0x00);
@@ -798,8 +798,8 @@ trigger textentry(0x02) {
 	end_x = end_x_str;
 	start_y = start_y_str;
 	end_y = end_y_str;
-	Q5VR = start_x, start_y, 0x00;
-	Q4NU = end_x, end_y, 0x00;
+	scan_start = start_x, start_y, 0x00;
+	scan_end = end_x, end_y, 0x00;
 	show_tools_menu(gm);
 	return(0x00);
 }
@@ -807,9 +807,9 @@ trigger textentry(0x02) {
 function void prompt_transition_type() {
 	list opts;
 	string n;
-	for (int i = 0x00; i < numInList(Q647); i++) {
+	for (int i = 0x00; i < numInList(transitions); i++) {
 		appendToList(opts, i);
-		n = oprlist(Q647[i], 0x00);
+		n = oprlist(transitions[i], 0x00);
 		appendToList(opts, n);
 	}
 	appendToList(opts, numInList(opts));
@@ -824,12 +824,12 @@ trigger typeselected(0x02) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	if (objtype > (numInList(Q647) - 0x01)) {
-		Q64K = "None";
+	if (objtype > (numInList(transitions) - 0x01)) {
+		transition_table = "None";
 	} else {
-		copyList(Q64K, Q647[objtype]);
-		copyList(Q5RF, Q64K[0x01]);
-		copyList(Q5RJ, Q64K[0x02]);
+		copyList(transition_table, transitions[objtype]);
+		copyList(mountain_tiles, transition_table[0x01]);
+		copyList(water_tiles, transition_table[0x02]);
 	}
 	run_terrain_scan(0x03);
 	return(0x00);
@@ -843,9 +843,9 @@ function void run_shade_mountains() {
 function void select_embankment_type() {
 	list opts;
 	string n;
-	for (int i = 0x00; i < numInList(Q4NM); i++) {
+	for (int i = 0x00; i < numInList(embankments); i++) {
 		appendToList(opts, i);
-		n = oprlist(Q4NM[i], 0x00);
+		n = oprlist(embankments[i], 0x00);
 		appendToList(opts, n);
 	}
 	appendToList(opts, numInList(opts));
@@ -860,12 +860,12 @@ trigger typeselected(0x05) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	if (objtype > (numInList(Q4NM) - 0x01)) {
-		Q64K = "None";
+	if (objtype > (numInList(embankments) - 0x01)) {
+		transition_table = "None";
 	} else {
-		copyList(Q64K, Q4NM[objtype]);
-		copyList(Q5RJ, Q5ZF);
-		Q5ZF = "None";
+		copyList(transition_table, embankments[objtype]);
+		copyList(water_tiles, tile_filter);
+		tile_filter = "None";
 	}
 	run_terrain_scan(0x06);
 	return(0x00);
@@ -905,7 +905,7 @@ trigger typeselected(0x04) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	Q5W4 = objtype;
+	flora_type = objtype;
 	run_terrain_scan(0x04);
 	return(0x00);
 }
@@ -936,8 +936,8 @@ trigger textentry(0x03) {
 	}
 	string elev_str = t[0x00];
 	string fudge_str = t[0x01];
-	Q4NL = elev_str;
-	Q4NK = fudge_str;
+	elev_target = elev_str;
+	elev_fudge = fudge_str;
 	run_terrain_scan(0x02);
 	show_tools_menu(gm);
 	return(0x00);
@@ -946,9 +946,9 @@ trigger textentry(0x03) {
 function void select_fill_type() {
 	list opts;
 	string n;
-	for (int i = 0x00; i < numInList(Q45U); i++) {
+	for (int i = 0x00; i < numInList(terrains); i++) {
 		appendToList(opts, i);
-		n = oprlist(Q45U[i], 0x00);
+		n = oprlist(terrains[i], 0x00);
 		appendToList(opts, n);
 	}
 	appendToList(opts, numInList(opts));
@@ -963,12 +963,12 @@ trigger typeselected(0x03) {
 		show_tools_menu(gm);
 		return(0x00);
 	}
-	if (objtype > (numInList(Q45U) - 0x01)) {
+	if (objtype > (numInList(terrains) - 0x01)) {
 		systemMessage(gm, "Terrain fill cancelled.");
 		show_tools_menu(gm);
 		return(0x00);
 	} else {
-		copyList(Q5ZG, Q45U[objtype]);
+		copyList(random_tiles, terrains[objtype]);
 		run_terrain_scan(0x01);
 	}
 	show_tools_menu(gm);

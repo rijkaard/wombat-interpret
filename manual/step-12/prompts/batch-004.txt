@@ -1,0 +1,176 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- quest — init_deliver_quest ---
+function void init_deliver_quest(obj Q5KS) {
+	obj destination;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x01);
+	Q511 = pick_item_type(Q5KS);
+	if (0x00) {
+		debugMessage("Specific item fetch attempted.");
+	}
+	destination = pick_protagonist();
+	if (destination == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		assign_quest(Q5KS);
+		return();
+	}
+	Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q5KS));
+	if (Q4P1 == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		init_deliver_quest(Q5KS);
+	}
+	setObjVar(Q5KS, "questItemDestination", destination);
+	if (0x00) {
+		debugMessage("Adding next leg of quest.");
+	}
+	list Q5LW = "A friend of mine needeth ", "I promised to take something to a friend... ", "I am supposed to deliver ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	create_reward(destination, Q5D9);
+	setObjVar(Q5KS, "questDeliverReason", Q59W);
+	setObjVar(destination, "questDeliverObjectRec", Q4P1);
+	setObjVar(Q5KS, "questDeliverObject", Q4P1);
+	if (0x00) {
+		debugMessage("Item type deliver quest activated.");
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_deliver_asker");
+	if (destination == NULL()) {
+		return();
+	}
+	attachScript(destination, "quest_deliver_dest");
+	return();
+}
+
+--- quest — init_fetch_quest ---
+function void init_fetch_quest(obj Q5KS) {
+	obj Q4WD;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x03);
+	Q511 = pick_item_type(Q5KS);
+	switch(Q5D9) {
+	default
+	case 0x00
+	case 0x01
+		break;
+	case 0x02
+	case 0x03
+		if (0x00) {
+			debugMessage("Specific item fetch attempted.");
+		}
+		Q4WD = pick_protagonist();
+		if (Q4WD == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			init_fetch_quest(Q5KS);
+			return();
+		}
+		Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q4WD));
+		if (Q4P1 == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			init_fetch_quest(Q5KS);
+		}
+		setObjVar(Q4WD, "questReward", Q4P1);
+		setObjVar(Q5KS, "questItemHolder", Q4WD);
+		if (0x00) {
+			debugMessage("Adding next leg of quest.");
+		}
+		assign_quest(Q4WD);
+		break;
+	}
+	list Q5LW = "'Tis an odd hobby, but I collect ", "I cannot tell thee why, but I need ", "I have need of ", "I need to get ", "I could really use ", "I have great need of ", "I could use ", "'Tis my fondest hope to own ", "I wish to own ", "I would like ", "I badly need to get ", "I dearly wish to get ", "I dearly wish to obtain ", "I wish to obtain ", "I collect ", "I would like to have ", "I collect", "'Tis my life's work to obtain ", "I have always wished ", "I have always wanted ", "I have always desired ", "I have always dreamed of getting ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	create_reward(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questFetchReason", Q59W);
+	if (0x00) {
+		debugMessage("Item type fetch quest activated.");
+	}
+	setObjVar(Q5KS, "questFetchObjType", Q511);
+	if (Q4P1 != NULL()) {
+		if (0x00) {
+			debugMessage("Specific item fetch quest activated.");
+		}
+		setObjVar(Q5KS, "questFetchObject", Q4P1);
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_fetch_asker");
+	return();
+}
+
+--- quest — init_murder_quest ---
+function void init_murder_quest(obj Q5KS) {
+	obj victim = pick_protagonist();
+	if (victim == NULL()) {
+		if (0x00) {
+			debugMessage("Murder quest aborted for ack of a victim.");
+		}
+		assign_quest(Q5KS);
+		return();
+	}
+	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q59W = Q59W + getName(victim) + get_murder_suffix();
+	int Q5D9 = random(0x02, 0x03);
+	create_reward(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questMurderReason", Q59W);
+	if (0x00) {
+		debugMessage("Murder quest activated.");
+	}
+	setObjVar(Q5KS, "questMurderVictim", victim);
+	setObjVar(victim, "questMyMurderer", Q5KS);
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_murder_asker");
+	if (victim == NULL()) {
+		return();
+	}
+	attachScript(victim, "quest_murder_victim");
+	return();
+}
+
+Symbols to name in quest:
+  "quest.init_deliver_quest.Q4P1"
+  "quest.init_fetch_quest.Q4WD"
+  "quest.init_fetch_quest.Q511"
+  "quest.init_deliver_quest.Q511"
+  "quest.init_fetch_quest.Q59W"
+  "quest.init_murder_quest.Q59W"
+
+Output only the JSON object with the keys listed above.

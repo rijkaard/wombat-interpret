@@ -1,0 +1,8 @@
+{
+  "quest.init_murder_quest.Q5LW": "reason_prefixes",
+  "quest.init_deliver_quest.Q5LW": "reason_prefixes",
+  "quest.pick_item_type.Q615": "item_type",
+  "shiptillerman.nav_to_waypoint.Q4IA": "dir_delta",
+  "shiptillerman.exec_ship_command.Q4ID": "rotation",
+  "shiptillerman.exec_ship_command.Q58B": "speed"
+}

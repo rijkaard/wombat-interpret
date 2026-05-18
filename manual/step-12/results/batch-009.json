@@ -1,0 +1,8 @@
+{
+  "shiptillerman.exec_ship_command.Q5NC": "result",
+  "shiptillerman.nav_to_waypoint.Q5SG": "ship_dir",
+  "shiptillerman.nav_to_waypoint.Q5SL": "ship_loc",
+  "shiptillerman.nav_to_waypoint.Q5WD": "stop_at_point",
+  "shiptillerman.nav_to_waypoint.Q63B": "point_num",
+  "spellai.pick_and_cast_spell.Q47Q": "mana_str"
+}

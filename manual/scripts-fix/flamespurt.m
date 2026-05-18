@@ -3,7 +3,7 @@ inherits sndfx;
 trigger 0x03E8 enterrange(0x03) {
 	if (isPlayer(target)) {
 		obj player = target;
-		loc Q5IZ = getLocation(player);
+		loc player_loc = getLocation(player);
 
 member loc spurt_loc = getLocation(this);
 
@@ -18,9 +18,9 @@ trigger 0x03E8 enterrange(0x01) {
 		int damage = random(0x01, 0x0A);
 		loc spurt_loc = getLocation(this);
 		obj player = target;
-		loc Q5IZ = getLocation(player);
+		loc player_loc = getLocation(player);
 		doDamage(player, player, damage);
-		sfx(Q5IZ, 0x014C, 0x014C);
+		sfx(player_loc, 0x014C, 0x014C);
 		animateMobile(player, 0x14, 0x01, 0x01, 0x00, 0x00);
 	}
 	return(0x01)}
@@ -29,9 +29,9 @@ trigger 0x03E8 enterrange(0x00) {
 	if (isPlayer(target)) {
 		int damage = random(0x01, 0x1E);
 		obj player = target;
-		loc Q5IZ = getLocation(player);
+		loc player_loc = getLocation(player);
 		doDamage(player, player, damage);
-		sfx(Q5IZ, 0x014C, 0x014C);
+		sfx(player_loc, 0x014C, 0x014C);
 	}
 	return(0x00)}
 

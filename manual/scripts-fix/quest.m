@@ -58,7 +58,7 @@ trigger callback(0x4F) {
 function void find_candidate_npcs() {
 	list nearby;
 	obj npc;
-	clearList(Q5DN);
+	clearList(actors);
 	getNPCsInRange(nearby, getLocation(this), 0x32);
 	for (int i = 0x00; i < numInList(nearby); i++) {
 		npc = nearby[i];
@@ -66,7 +66,7 @@ function void find_candidate_npcs() {
 			if (isHuman(npc)) {
 				if (!isGuard(npc)) {
 					if (!hasScript(npc, "pet")) {
-						appendToList(Q5DN, npc);
+						appendToList(actors, npc);
 					}
 				}
 			}
@@ -92,8 +92,8 @@ trigger speech("*") {
 }
 
 trigger callback(0x46) {
-	Q5EN++;
-	if (Q5EN > 0x05) {
+	cycle_count++;
+	if (cycle_count > 0x05) {
 		callBack(this, 0x2710, 0x4F);
 		return(0x00);
 	}
@@ -107,8 +107,8 @@ trigger callback(0x46) {
 	return(0x01);
 }
 
-function void assign_quest(obj Q5KS) {
-	setObjVar(Q5KS, "isActor", 0x01);
+function void assign_quest(obj actor) {
+	setObjVar(actor, "isActor", 0x01);
 	if (0x00) {
 		debugMessage("Selecting a quest type.");
 	}
@@ -117,19 +117,19 @@ function void assign_quest(obj Q5KS) {
 		if (0x00) {
 			debugMessage("Selected fetch quest.");
 		}
-		init_fetch_quest(Q5KS);
+		init_fetch_quest(actor);
 		break;
 	case 0x02
 		if (0x00) {
 			debugMessage("Selected murder quest.");
 		}
-		init_murder_quest(Q5KS);
+		init_murder_quest(actor);
 		break;
 	case 0x01
 		if (0x00) {
 			debugMessage("Selected deliver quest.");
 		}
-		init_deliver_quest(Q5KS);
+		init_deliver_quest(actor);
 		break;
 	case 0x03
 		if (0x00) {
@@ -152,8 +152,8 @@ function int rand_quest_type() {
 
 function obj pick_protagonist() {
 	obj candidate;
-	if (numInList(Q5DN) > 0x00) {
-		candidate = Q5DN[random(0x00, numInList(Q5DN) - 0x01)];
+	if (numInList(actors) > 0x00) {
+		candidate = actors[random(0x00, numInList(actors) - 0x01)];
 	}
 	if (hasObjVar(candidate, "isActor")) {
 		if (0x00) {
@@ -175,13 +175,13 @@ function obj pick_protagonist() {
 	return(candidate);
 }
 
-function void init_fetch_quest(obj Q5KS) {
-	obj Q4WD;
-	int Q511;
-	obj Q4P1;
-	int Q5D9 = random(0x00, 0x03);
-	Q511 = pick_item_type(Q5KS);
-	switch(Q5D9) {
+function void init_fetch_quest(obj giver) {
+	obj holder;
+	int item_type;
+	obj quest_item;
+	int reward_tier = random(0x00, 0x03);
+	item_type = pick_item_type(giver);
+	switch(reward_tier) {
 	default
 	case 0x00
 	case 0x01
@@ -191,74 +191,74 @@ function void init_fetch_quest(obj Q5KS) {
 		if (0x00) {
 			debugMessage("Specific item fetch attempted.");
 		}
-		Q4WD = pick_protagonist();
-		if (Q4WD == NULL()) {
+		holder = pick_protagonist();
+		if (holder == NULL()) {
 			if (0x00) {
 				debugMessage("Specific item fetch aborted.");
 			}
-			init_fetch_quest(Q5KS);
+			init_fetch_quest(giver);
 			return();
 		}
-		Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q4WD));
-		if (Q4P1 == NULL()) {
+		quest_item = requestCreateObjectIn(item_type, getBackpack(holder));
+		if (quest_item == NULL()) {
 			if (0x00) {
 				debugMessage("Specific item fetch aborted.");
 			}
-			init_fetch_quest(Q5KS);
+			init_fetch_quest(giver);
 		}
-		setObjVar(Q4WD, "questReward", Q4P1);
-		setObjVar(Q5KS, "questItemHolder", Q4WD);
+		setObjVar(holder, "questReward", quest_item);
+		setObjVar(giver, "questItemHolder", holder);
 		if (0x00) {
 			debugMessage("Adding next leg of quest.");
 		}
-		assign_quest(Q4WD);
+		assign_quest(holder);
 		break;
 	}
-	list Q5LW = "'Tis an odd hobby, but I collect ", "I cannot tell thee why, but I need ", "I have need of ", "I need to get ", "I could really use ", "I have great need of ", "I could use ", "'Tis my fondest hope to own ", "I wish to own ", "I would like ", "I badly need to get ", "I dearly wish to get ", "I dearly wish to obtain ", "I wish to obtain ", "I collect ", "I would like to have ", "I collect", "'Tis my life's work to obtain ", "I have always wished ", "I have always wanted ", "I have always desired ", "I have always dreamed of getting ";
-	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
-	create_reward(Q5KS, Q5D9);
-	setObjVar(Q5KS, "questFetchReason", Q59W);
+	list reason_phrases = "'Tis an odd hobby, but I collect ", "I cannot tell thee why, but I need ", "I have need of ", "I need to get ", "I could really use ", "I have great need of ", "I could use ", "'Tis my fondest hope to own ", "I wish to own ", "I would like ", "I badly need to get ", "I dearly wish to get ", "I dearly wish to obtain ", "I wish to obtain ", "I collect ", "I would like to have ", "I collect", "'Tis my life's work to obtain ", "I have always wished ", "I have always wanted ", "I have always desired ", "I have always dreamed of getting ";
+	string reason = reason_phrases[random(0x00, numInList(reason_phrases) - 0x01)];
+	create_reward(giver, reward_tier);
+	setObjVar(giver, "questFetchReason", reason);
 	if (0x00) {
 		debugMessage("Item type fetch quest activated.");
 	}
-	setObjVar(Q5KS, "questFetchObjType", Q511);
-	if (Q4P1 != NULL()) {
+	setObjVar(giver, "questFetchObjType", item_type);
+	if (quest_item != NULL()) {
 		if (0x00) {
 			debugMessage("Specific item fetch quest activated.");
 		}
-		setObjVar(Q5KS, "questFetchObject", Q4P1);
+		setObjVar(giver, "questFetchObject", quest_item);
 	}
-	if (Q5KS == NULL()) {
+	if (giver == NULL()) {
 		return();
 	}
-	attachScript(Q5KS, "quest_fetch_asker");
+	attachScript(giver, "quest_fetch_asker");
 	return();
 }
 
-function void init_murder_quest(obj Q5KS) {
+function void init_murder_quest(obj giver) {
 	obj victim = pick_protagonist();
 	if (victim == NULL()) {
 		if (0x00) {
 			debugMessage("Murder quest aborted for ack of a victim.");
 		}
-		assign_quest(Q5KS);
+		assign_quest(giver);
 		return();
 	}
-	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
-	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
-	Q59W = Q59W + getName(victim) + get_murder_suffix();
-	int Q5D9 = random(0x02, 0x03);
-	create_reward(Q5KS, Q5D9);
-	setObjVar(Q5KS, "questMurderReason", Q59W);
+	list reason_prefixes = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
+	string reason = reason_prefixes[random(0x00, numInList(reason_prefixes) - 0x01)];
+	reason = reason + getName(victim) + get_murder_suffix();
+	int reward_tier = random(0x02, 0x03);
+	create_reward(giver, reward_tier);
+	setObjVar(giver, "questMurderReason", reason);
 	if (0x00) {
 		debugMessage("Murder quest activated.");
 	}
-	setObjVar(Q5KS, "questMurderVictim", victim);
-	setObjVar(victim, "questMyMurderer", Q5KS);
-	if (Q5KS == NULL()) {
+	setObjVar(giver, "questMurderVictim", victim);
+	setObjVar(victim, "questMyMurderer", giver);
+	if (giver == NULL()) {
 		return();
 	}
-	attachScript(Q5KS, "quest_murder_asker");
+	attachScript(giver, "quest_murder_asker");
 	if (victim == NULL()) {
 		return();
 	}
@@ -266,12 +266,12 @@ function void init_murder_quest(obj Q5KS) {
 	return();
 }
 
-function void init_deliver_quest(obj Q5KS) {
+function void init_deliver_quest(obj giver) {
 	obj destination;
-	int Q511;
-	obj Q4P1;
-	int Q5D9 = random(0x00, 0x01);
-	Q511 = pick_item_type(Q5KS);
+	int item_type;
+	obj item;
+	int reward_tier = random(0x00, 0x01);
+	item_type = pick_item_type(giver);
 	if (0x00) {
 		debugMessage("Specific item fetch attempted.");
 	}
@@ -280,33 +280,33 @@ function void init_deliver_quest(obj Q5KS) {
 		if (0x00) {
 			debugMessage("Item delivery aborted.");
 		}
-		assign_quest(Q5KS);
+		assign_quest(giver);
 		return();
 	}
-	Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q5KS));
-	if (Q4P1 == NULL()) {
+	item = requestCreateObjectIn(item_type, getBackpack(giver));
+	if (item == NULL()) {
 		if (0x00) {
 			debugMessage("Item delivery aborted.");
 		}
-		init_deliver_quest(Q5KS);
+		init_deliver_quest(giver);
 	}
-	setObjVar(Q5KS, "questItemDestination", destination);
+	setObjVar(giver, "questItemDestination", destination);
 	if (0x00) {
 		debugMessage("Adding next leg of quest.");
 	}
-	list Q5LW = "A friend of mine needeth ", "I promised to take something to a friend... ", "I am supposed to deliver ";
-	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
-	create_reward(destination, Q5D9);
-	setObjVar(Q5KS, "questDeliverReason", Q59W);
-	setObjVar(destination, "questDeliverObjectRec", Q4P1);
-	setObjVar(Q5KS, "questDeliverObject", Q4P1);
+	list reason_prefixes = "A friend of mine needeth ", "I promised to take something to a friend... ", "I am supposed to deliver ";
+	string reason = reason_prefixes[random(0x00, numInList(reason_prefixes) - 0x01)];
+	create_reward(destination, reward_tier);
+	setObjVar(giver, "questDeliverReason", reason);
+	setObjVar(destination, "questDeliverObjectRec", item);
+	setObjVar(giver, "questDeliverObject", item);
 	if (0x00) {
 		debugMessage("Item type deliver quest activated.");
 	}
-	if (Q5KS == NULL()) {
+	if (giver == NULL()) {
 		return();
 	}
-	attachScript(Q5KS, "quest_deliver_asker");
+	attachScript(giver, "quest_deliver_asker");
 	if (destination == NULL()) {
 		return();
 	}
@@ -314,46 +314,46 @@ function void init_deliver_quest(obj Q5KS) {
 	return();
 }
 
-function void create_reward(obj Q5KS, int Q5D9) {
-	if (hasObjVar(Q5KS, "questReward")) {
+function void create_reward(obj giver, int tier) {
+	if (hasObjVar(giver, "questReward")) {
 		return();
 	}
 	obj reward = NULL();
 	int success = 0x00;
-	switch(Q5D9) {
+	switch(tier) {
 	default
 	case 0x00
 		break;
 	case 0x01
-		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		reward = requestCreateObjectAt(0x0EED, getLocation(giver));
 		if (reward != NULL()) {
 			success = requestAddQuantity(reward, random(0x64, 0x01F4));
 		}
 		if (!success) {
 			deleteObject(reward);
-			create_reward(Q5KS, 0x00);
+			create_reward(giver, 0x00);
 			return();
 		}
 		break;
 	case 0x02
-		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		reward = requestCreateObjectAt(0x0EED, getLocation(giver));
 		if (reward != NULL()) {
 			success = requestAddQuantity(reward, random(0x0190, 0x0320));
 		}
 		if (!success) {
 			deleteObject(reward);
-			create_reward(Q5KS, 0x01);
+			create_reward(giver, 0x01);
 			return();
 		}
 		break;
 	case 0x03
-		reward = requestCreateObjectAt(0x0EED, getLocation(Q5KS));
+		reward = requestCreateObjectAt(0x0EED, getLocation(giver));
 		if (reward != NULL()) {
 			success = requestAddQuantity(reward, random(0x0320, 0x05DC));
 		}
 		if (!success) {
 			deleteObject(reward);
-			create_reward(Q5KS, 0x02);
+			create_reward(giver, 0x02);
 			return();
 		}
 		break;
@@ -361,18 +361,18 @@ function void create_reward(obj Q5KS, int Q5D9) {
 	if (reward != NULL()) {
 		success = putObjContainer(reward, this);
 	}
-	setObjVar(Q5KS, "questReward", reward);
+	setObjVar(giver, "questReward", reward);
 	return();
 }
 
-function int pick_item_type(obj Q5KS) {
-	list Q4OA = 0x0F06, 0x0F07, 0x0F08, 0x0F09, 0x0F0A, 0x0F0B, 0x0F0C, 0x0F0D, 0x0EB1, 0x0EB2, 0x0EB3, 0x0EB4, 0x0E9C, 0x0E9D, 0x0E9E, 0x0F45, 0x0F47, 0x0F43, 0x0F49, 0x0F4B, 0x13FB, 0x13B0, 0x0F4D, 0x1403, 0x0F62, 0x1405, 0x143D, 0x13B4, 0x1407, 0x0F5C, 0x143B, 0x1439, 0x1441, 0x143F, 0x13FF, 0x0F5E, 0x0F61, 0x13B8, 0x13B9, 0x13B6, 0x13F8, 0x0E89, 0x0F51, 0x0F50, 0x1401, 0x13B2, 0x0F4F, 0x13FD, 0x13DB, 0x13E2, 0x13DA, 0x13E1, 0x13D4, 0x13DC, 0x13DD, 0x1415, 0x1416, 0x1417, 0x1410, 0x1411, 0x141B, 0x1418, 0x1412, 0x1419, 0x13BF, 0x13C4, 0x13BE, 0x13C5, 0x13CB, 0x13D2, 0x13CC, 0x13D3, 0x13CE, 0x13EC, 0x13ED, 0x13F0, 0x13F1, 0x13EE, 0x13EF, 0x13EB, 0x13F2, 0x1409, 0x13BB, 0x13C0, 0x13BF, 0x1451, 0x1412, 0x1B72, 0x1B73, 0x1B74, 0x1B75, 0x1B76, 0x1B77, 0x1B78, 0x1B79, 0x1B7A, 0x1B7B, 0x0F84, 0x0F85, 0x0F86, 0x1086, 0x108B, 0x1087, 0x108A, 0x1085, 0x1088, 0x1089, 0x0F0F, 0x0F10, 0x0F11, 0x0F13, 0x0F15, 0x0F16, 0x0F18, 0x0F25, 0x0F26, 0x0FEF, 0x0FF0, 0x0FF1, 0x0FF2, 0x1F0B, 0x1545, 0x1547, 0x141B, 0x154B, 0x1549, 0x1F2D, 0x1F2E, 0x1F2F, 0x1F30, 0x1F31, 0x1F32, 0x1F33, 0x1F34, 0x1F35, 0x1F36, 0x1F37, 0x1F38, 0x1F39, 0x1F3A, 0x1F3B, 0x1F3C, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F4D, 0x1F4E, 0x1F4F, 0x1F50, 0x1F51, 0x1F52, 0x1F53, 0x1F54, 0x1F55, 0x1F56, 0x1F57, 0x1F58, 0x1F59, 0x1F5A, 0x1F5B, 0x1F5C, 0x1F5D, 0x1F5E, 0x1F5F, 0x1F60, 0x1F61, 0x1F62, 0x1F63, 0x1F64, 0x1F65, 0x1F66, 0x1F67, 0x1F68, 0x1F69, 0x1F6A, 0x1F6B, 0x1F6C;
-	int Q615 = Q4OA[random(0x00, numInList(Q4OA) - 0x01)];
-	if (getNameByType(Q615) == "") {
-		return(pick_item_type(Q5KS));
+function int pick_item_type(obj giver) {
+	list item_types = 0x0F06, 0x0F07, 0x0F08, 0x0F09, 0x0F0A, 0x0F0B, 0x0F0C, 0x0F0D, 0x0EB1, 0x0EB2, 0x0EB3, 0x0EB4, 0x0E9C, 0x0E9D, 0x0E9E, 0x0F45, 0x0F47, 0x0F43, 0x0F49, 0x0F4B, 0x13FB, 0x13B0, 0x0F4D, 0x1403, 0x0F62, 0x1405, 0x143D, 0x13B4, 0x1407, 0x0F5C, 0x143B, 0x1439, 0x1441, 0x143F, 0x13FF, 0x0F5E, 0x0F61, 0x13B8, 0x13B9, 0x13B6, 0x13F8, 0x0E89, 0x0F51, 0x0F50, 0x1401, 0x13B2, 0x0F4F, 0x13FD, 0x13DB, 0x13E2, 0x13DA, 0x13E1, 0x13D4, 0x13DC, 0x13DD, 0x1415, 0x1416, 0x1417, 0x1410, 0x1411, 0x141B, 0x1418, 0x1412, 0x1419, 0x13BF, 0x13C4, 0x13BE, 0x13C5, 0x13CB, 0x13D2, 0x13CC, 0x13D3, 0x13CE, 0x13EC, 0x13ED, 0x13F0, 0x13F1, 0x13EE, 0x13EF, 0x13EB, 0x13F2, 0x1409, 0x13BB, 0x13C0, 0x13BF, 0x1451, 0x1412, 0x1B72, 0x1B73, 0x1B74, 0x1B75, 0x1B76, 0x1B77, 0x1B78, 0x1B79, 0x1B7A, 0x1B7B, 0x0F84, 0x0F85, 0x0F86, 0x1086, 0x108B, 0x1087, 0x108A, 0x1085, 0x1088, 0x1089, 0x0F0F, 0x0F10, 0x0F11, 0x0F13, 0x0F15, 0x0F16, 0x0F18, 0x0F25, 0x0F26, 0x0FEF, 0x0FF0, 0x0FF1, 0x0FF2, 0x1F0B, 0x1545, 0x1547, 0x141B, 0x154B, 0x1549, 0x1F2D, 0x1F2E, 0x1F2F, 0x1F30, 0x1F31, 0x1F32, 0x1F33, 0x1F34, 0x1F35, 0x1F36, 0x1F37, 0x1F38, 0x1F39, 0x1F3A, 0x1F3B, 0x1F3C, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F4D, 0x1F4E, 0x1F4F, 0x1F50, 0x1F51, 0x1F52, 0x1F53, 0x1F54, 0x1F55, 0x1F56, 0x1F57, 0x1F58, 0x1F59, 0x1F5A, 0x1F5B, 0x1F5C, 0x1F5D, 0x1F5E, 0x1F5F, 0x1F60, 0x1F61, 0x1F62, 0x1F63, 0x1F64, 0x1F65, 0x1F66, 0x1F67, 0x1F68, 0x1F69, 0x1F6A, 0x1F6B, 0x1F6C;
+	int item_type = item_types[random(0x00, numInList(item_types) - 0x01)];
+	if (getNameByType(item_type) == "") {
+		return(pick_item_type(giver));
 	}
-	if (getNameByType(Q615) == "unused") {
-		return(pick_item_type(Q5KS));
+	if (getNameByType(item_type) == "unused") {
+		return(pick_item_type(giver));
 	}
-	return(Q615);
+	return(item_type);
 }

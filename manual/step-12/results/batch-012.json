@@ -1,0 +1,8 @@
+{
+  "spellai.pick_and_cast_spell.Q4WB": "hp",
+  "spellai.pick_and_cast_spell.Q4XC": "hp_critical_str",
+  "spellai.pick_and_cast_spell.Q4XD": "hp_low_str",
+  "spellai.pick_and_cast_spell.Q4XE": "hp_high_str",
+  "spellai.pick_and_cast_spell.Q4Y4": "notoriety",
+  "spellai.pick_and_cast_spell.Q5BK": "neutral_spells"
+}

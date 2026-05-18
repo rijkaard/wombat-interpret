@@ -119,8 +119,8 @@ function string get_city_name(string city_key) {
 }
 
 function string pick_city_dest(obj this) {
-	list Q5JT = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
-	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	list cities = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
+	string dest = cities[random(0x00, numInList(cities) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
 		dest = pick_city_dest(this);
 	}
@@ -128,8 +128,8 @@ function string pick_city_dest(obj this) {
 }
 
 function string pick_dungeon_dest(obj this) {
-	list Q5JT = "dungn";
-	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	list dungeons = "dungn";
+	string dest = dungeons[random(0x00, numInList(dungeons) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
 		dest = pick_city_dest(this);
 	}

@@ -1,0 +1,8 @@
+{
+  "quest.init_deliver_quest.Q59W": "reason",
+  "quest.init_fetch_quest.Q5D9": "reward_tier",
+  "quest.init_murder_quest.Q5D9": "reward_tier",
+  "quest.init_deliver_quest.Q5D9": "reward_tier",
+  "quest.create_reward.Q5D9": "tier",
+  "quest.assign_quest.Q5KS": "actor"
+}

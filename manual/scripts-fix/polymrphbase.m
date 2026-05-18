@@ -4,7 +4,7 @@ member int picking;
 
 member obj target;
 
-forward void apply_polymorph(obj user, int Q4NC);
+forward void apply_polymorph(obj user, int duration);
 
 function int polymorph_target(obj user, int newType) {
 	int success = 0x00;

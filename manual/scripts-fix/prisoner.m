@@ -160,7 +160,7 @@ trigger use {
 	removeObjVar(this, "isPrisoner");
 	followNpc(this, user, 0x00);
 	setObjVar(this, "myRescuer", user);
-	string thanks_msg = "I thank thee! If thou dost take me to " + Q5L2 + ", I am sure that thou wilt be rewarded!";
+	string thanks_msg = "I thank thee! If thou dost take me to " + location_desc + ", I am sure that thou wilt be rewarded!";
 	bark(this, thanks_msg);
 	callback(this, 0x05, 0x01);
 	return(0x00);
@@ -177,7 +177,7 @@ trigger speech("*") {
 }
 
 trigger callback(0x01) {
-	if (!isInArea(Q5L1, getLocation(this), 0x00)) {
+	if (!isInArea(location_code, getLocation(this), 0x00)) {
 		callBack(this, 0x05, 0x01);
 		return(0x01);
 	}

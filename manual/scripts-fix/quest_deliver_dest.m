@@ -13,8 +13,8 @@ member obj deliver_obj = getObjVar(this, "questDeliverObjectRec");
 
 trigger give {
 	int matched = 0x00;
-	if (Q59U != NULL()) {
-		if (givenobj == Q59U) {
+	if (deliver_obj != NULL()) {
+		if (givenobj == deliver_obj) {
 			matched = 0x01;
 		}
 	}

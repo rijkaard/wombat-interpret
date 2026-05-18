@@ -102,7 +102,7 @@ trigger speech("*") {
 		if (word == "join" || (word == "member")) {
 			if (hasObjVar(speaker, "guildMember")) {
 				guild_id = getObjVar(speaker, "guildMember");
-				if (guild_id != Q59L) {
+				if (guild_id != my_guild) {
 					bark(this, "Thou must resign from thy other guild first.");
 					return(0x00);
 				}
@@ -116,7 +116,7 @@ trigger speech("*") {
 		if (word == "resign" || (word == "quit")) {
 			if (hasObjVar(speaker, "guildMember")) {
 				guild_id = getObjVar(speaker, "guildMember");
-				if (guild_id != Q59L) {
+				if (guild_id != my_guild) {
 					bark(this, "Thou dost not belong to my guild!");
 					return(0x00);
 				}

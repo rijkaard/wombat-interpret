@@ -2,9 +2,9 @@ inherits globals;
 
 member list guilds;
 
-forward void notify_guilds_updated(list Q5CZ);
+forward void notify_guilds_updated(list guild_record);
 
-forward void notify_guilds_disbanded(obj Q4GS);
+forward void notify_guilds_disbanded(obj guild);
 
 trigger message("sendOtherGuilds") {
 	list guild_list;

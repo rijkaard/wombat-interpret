@@ -217,17 +217,17 @@ member obj scavenge_target = candidate_item;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string item_name = getName(Q5OI);
+		string item_name = getName(scavenge_target);
 		bark(this, "I found something to scavenge...");
 		bark(this, item_name);
 	}
-	loc there = getLocation(Q5OI);
+	loc there = getLocation(scavenge_target);
 	int dir = getDirectionInternal(getLocation(this), there);
 	curtsy(this, dir);
-	if (giveItem(this, Q5OI) == NULL()) {
-		int bar = putObjContainer(Q5OI, this);
+	if (giveItem(this, scavenge_target) == NULL()) {
+		int bar = putObjContainer(scavenge_target, this);
 	}
-	setObjVar(this, "ScavengeLastItemGotten", Q5OI);
+	setObjVar(this, "ScavengeLastItemGotten", scavenge_target);
 	return(0x00);
 }
 
@@ -262,11 +262,11 @@ trigger 0x012C enterrange(0x05) {
 			bark(this, "Hello, I recognize you.");
 		}
 		if (getNotoriety(target) > 0x5A) {
-			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+			int direction = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				do_bow(this, Q602);
+				do_bow(this, direction);
 			} else {
-				curtsy(this, Q602);
+				curtsy(this, direction);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
@@ -288,20 +288,20 @@ trigger 0x012C enterrange(0x05) {
 	return(0x01)}
 
 trigger creation {
-	int Q60C = random(0x01, 0xC8);
-	int Q60J = 0x05;
-	Q60C = (Q60C * Q60J) - 0x01 + random(0x00, 0x02);
-	setDefaultTextHue(this, Q60C);
+	int hue = random(0x01, 0xC8);
+	int hue_factor = 0x05;
+	hue = (hue * hue_factor) - 0x01 + random(0x00, 0x02);
+	setDefaultTextHue(this, hue);
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc Q59O = getLocation(this);
-	setObjVar(this, "myJobLocation", Q59O);
+	loc home_loc = getLocation(this);
+	setObjVar(this, "myJobLocation", home_loc);
 	if (0x00) {
 		bark(this, "Setting my job location.");
 	}
 	string myHomeShop;
-	if (getSmallestArea(myHomeShop, Q59O)) {
+	if (getSmallestArea(myHomeShop, home_loc)) {
 		setObjVar(this, "myHomeShop", myHomeShop);
 	}
 	callBack(this, 0x64, 0x0C);

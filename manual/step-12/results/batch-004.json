@@ -1,0 +1,8 @@
+{
+  "quest.init_deliver_quest.Q4P1": "item",
+  "quest.init_fetch_quest.Q4WD": "holder",
+  "quest.init_fetch_quest.Q511": "item_type",
+  "quest.init_deliver_quest.Q511": "item_type",
+  "quest.init_fetch_quest.Q59W": "reason",
+  "quest.init_murder_quest.Q59W": "reason"
+}

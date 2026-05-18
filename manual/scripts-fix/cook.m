@@ -1,6 +1,6 @@
 inherits sk_table;
 
-forward void cook_item(obj user, obj Q66M, int Q4QY, string name);
+forward void cook_item(obj user, obj ingredient, int result_type, string name);
 
 function void cook_item_default(obj user, obj ingredient, int result_type) {
 	string name = "default";

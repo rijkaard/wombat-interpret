@@ -1,0 +1,8 @@
+{
+  "shiptillerman.nav_to_waypoint.Q5B7": "bearing",
+  "shiptillerman.nav_to_waypoint.Q5B8": "waypoint_loc",
+  "shiptillerman.exec_ship_command.Q5CK": "move_dir",
+  "shiptillerman.nav_to_waypoint.Q5FV": "popped",
+  "shiptillerman.exec_ship_command.Q5FV": "popped",
+  "shiptillerman.nav_to_waypoint.Q5N7": "msg"
+}

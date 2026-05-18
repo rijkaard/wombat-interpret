@@ -20,9 +20,9 @@ forward void pursue_and_strike(obj victim);
 
 forward void strike_target(obj victim, int damage);
 
-forward void Q5GP();
+forward void reset_pursuit();
 
-forward void filter_target_list(int Q68Q);
+forward void filter_target_list(int use_secondary);
 
 forward void remove_mounts_from_targets();
 

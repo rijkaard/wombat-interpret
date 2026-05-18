@@ -244,31 +244,31 @@ trigger objaccess(0x08) {
 function int get_item_value(obj item) {
 	int val = 0x00;
 	if (isContainer(item)) {
-		list Q4E4;
-		getContents(Q4E4, item);
-		for (int i = numInList(Q4E4); i > 0x00; i--) {
-			val = val + get_item_value(Q4E4[0x00]);
-			removeItem(Q4E4, 0x00);
+		list contents;
+		getContents(contents, item);
+		for (int i = numInList(contents); i > 0x00; i--) {
+			val = val + get_item_value(contents[0x00]);
+			removeItem(contents, 0x00);
 		}
 	} else {
 		val = getValue(item);
 	}
-	int Q66Y = 0x00;
+	int vended_price = 0x00;
 	if (hasObjVar(item, "vendedPrice")) {
-		Q66Y = getObjVar(item, "vendedPrice");
+		vended_price = getObjVar(item, "vendedPrice");
 	}
-	if (Q66Y > val) {
-		val = Q66Y;
+	if (vended_price > val) {
+		val = vended_price;
 	}
 	return(val);
 }
 
 function int get_daily_charge() {
-	int Q5MH = get_item_value(getBackpack(this)) / 0x01F4 + 0x14;
+	int charge = get_item_value(getBackpack(this)) / 0x01F4 + 0x14;
 	if (hasObjVar(this, "ownerMurderCount")) {
-		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
+		charge = charge * getObjVar(this, "ownerMurderCount");
 	}
-	return(Q5MH);
+	return(charge);
 }
 
 function int get_gold_held_for(obj owner) {
@@ -298,15 +298,15 @@ function void report_finances(obj user) {
 	int quantity = get_gold_held_for(user);
 	int myAccount = getObjVar(this, "myAccount");
 	barkTo(this, user, "I am holding " + quantity + " gold for you.");
-	int Q5MH = get_daily_charge();
-	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
-	int Q5DZ = (quantity + myAccount) / Q5MH;
-	int Q4NF = Q5DZ / 0x0C;
-	if (Q5DZ > 0x00) {
-		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	int daily_charge = get_daily_charge();
+	barkTo(this, user, "My current charge is " + daily_charge + " gold per day.");
+	int days_remaining = (quantity + myAccount) / daily_charge;
+	int earth_days = days_remaining / 0x0C;
+	if (days_remaining > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + days_remaining + " days. (" + earth_days + " earth days)");
 	} else {
-		int Q582 = Q5MH - quantity - myAccount;
-		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+		int shortfall = daily_charge - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + shortfall + " gold by the end of the day to retain my services.");
 	}
 	return();
 }
@@ -322,9 +322,9 @@ function void self_destruct() {
 }
 
 function int deduct_daily_charge() {
-	int Q5SX = get_daily_charge();
+	int charge = get_daily_charge();
 	int myAccount = getObjVar(this, "myAccount");
-	myAccount = myAccount - Q5SX;
+	myAccount = myAccount - charge;
 	if (myAccount < 0x00) {
 		obj gold = withdraw_gold(this, get_owner(), 0x00 - myAccount);
 		if (gold != NULL()) {

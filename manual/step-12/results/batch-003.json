@@ -1,0 +1,8 @@
+{
+  "duperfind.check_list_totals.Q68D": "item",
+  "escort.pick_city_dest.Q5JT": "cities",
+  "escort.pick_dungeon_dest.Q5JT": "dungeons",
+  "meteorbase.apply_meteor_swarm.Q527": "reflected_damage",
+  "quest.pick_item_type.Q4OA": "item_types",
+  "quest.init_fetch_quest.Q4P1": "quest_item"
+}

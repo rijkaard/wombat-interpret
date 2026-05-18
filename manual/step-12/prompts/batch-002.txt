@@ -1,0 +1,121 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- blacksmith — collect_recipes ---
+function int collect_recipes(int metal, int Q55Z, int Q5VT, int Q5VN) {
+	int Q5NY = Q5VT;
+	while (Q5NY < 0x3D) {
+		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
+		if (Q4HG > Q5VN) {
+			int Q4NT = numInList(recipe_indices);
+			int Q4NV = collect_recipes(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
+			int Q5C8 = numInList(recipe_indices) - Q4NT;
+			if (Q5C8 > 0x01) {
+				truncateList(recipe_indices, Q4NT);
+				append(recipe_indices, Q5NY);
+			}
+			Q5NY = Q4NV;
+		} else {
+			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+				break;
+			}
+			if (can_craft(Q5NY, metal, Q55Z)) {
+				append(recipe_indices, Q5NY);
+			}
+			Q5NY++;
+		}
+	}
+	return(Q5NY);
+}
+
+Symbols to name in blacksmith:
+  "blacksmith.collect_recipes.Q5VN"
+  "blacksmith.collect_recipes.Q5VT"
+
+--- duperfind — check_item_totals ---
+function int check_item_totals(obj Q68D) {
+	if (is_reagent(Q68D)) {
+		reagent_total = reagent_total + getQuantity(Q68D);
+		if (reagent_total > 0x00013880) {
+			return(0x01);
+		}
+	}
+	if (is_gold(Q68D)) {
+		gold_total = gold_total + getQuantity(Q68D);
+		if (gold_total > 0x00061A80) {
+			return(0x01);
+		}
+	}
+	if (is_bolt(Q68D)) {
+		item_total = item_total + getQuantity(Q68D);
+		if (item_total > 0x2710) {
+			return(0x01);
+		}
+	}
+	if (isContainer(Q68D)) {
+		list Q4E4;
+		getContents(Q4E4, Q68D);
+		if (check_list_totals(Q68D, Q4E4)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+--- duperfind — check_item_duped ---
+function int check_item_duped(obj it) {
+	if (isMobile(it)) {
+		list Q4O4;
+		getEquipment(Q4O4, it);
+		obj bank = getItemAtSlot(it, 0x1D);
+		if (bank != NULL()) {
+			appendToList(Q4O4, bank);
+		}
+		if (check_list_totals(it, Q4O4)) {
+			return(0x01);
+		}
+	}
+	if (isContainer(it)) {
+		list Q4E4;
+		getContents(Q4E4, it);
+		if (check_list_totals(it, Q4E4)) {
+			return(0x01);
+		}
+	}
+	if (!isMobile(it)) {
+		if (check_item_totals(it)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+Symbols to name in duperfind:
+  "duperfind.check_item_totals.Q4E4"
+  "duperfind.check_item_duped.Q4E4"
+  "duperfind.check_item_duped.Q4O4"
+  "duperfind.check_item_totals.Q68D"
+
+Output only the JSON object with the keys listed above.

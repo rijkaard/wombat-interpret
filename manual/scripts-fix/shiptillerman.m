@@ -14,9 +14,9 @@ member int callback_active;
 
 member int anchor_down;
 
-forward int exec_ship_command(obj Q62O, int Q4DW, int Q478);
+forward int exec_ship_command(obj tillerman, int command, int continuous);
 
-forward void set_nav_point(int Q5J7);
+forward void set_nav_point(int ship_id);
 
 forward int get_nav_point();
 
@@ -170,89 +170,89 @@ function int apply_rotation(obj ship, int rotation_type) {
 	return(result);
 }
 
-function int nav_to_waypoint(obj Q62O, int Q5WD) {
-	string Q5N7;
-	string Q63B;
-	obj ship = getMultiSlaveId(Q62O);
+function int nav_to_waypoint(obj tillerman, int stop_at_point) {
+	string msg;
+	string point_num;
+	obj ship = getMultiSlaveId(tillerman);
 	if (ship == NULL()) {
-		bark(Q62O, "Blimey, I have no ship!");
+		bark(tillerman, "Blimey, I have no ship!");
 		return(0x00);
 	}
 	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
-		bark(Q62O, "I have seen no map, sir.");
+		bark(tillerman, "I have seen no map, sir.");
 		nav_map = NULL();
 		return(0x00);
 	}
-	if (getDistanceInTiles(getLocation(nav_map), getLocation(Q62O)) > 0x0F) {
-		bark(Q62O, "The map is too far away from me, sir.");
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(tillerman)) > 0x0F) {
+		bark(tillerman, "The map is too far away from me, sir.");
 		nav_map = NULL();
 		return(0x00);
 	}
-	loc Q5B8;
-	if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
-		Q5N7 = "Nav point ";
-		Q63B = nav_point_index + 0x01;
-		concat(Q5N7, Q63B);
-		concat(Q5N7, " is invalid, sir.");
-		bark(Q62O, Q5N7);
+	loc waypoint_loc;
+	if (!getMapPoint(waypoint_loc, nav_map, nav_point_index)) {
+		msg = "Nav point ";
+		point_num = nav_point_index + 0x01;
+		concat(msg, point_num);
+		concat(msg, " is invalid, sir.");
+		bark(tillerman, msg);
 		nav_point_index = (0x00 - 0x01);
 		return(0x00);
 	}
-	loc Q5SL = getLocation(ship);
-	if (getDistanceInTiles(Q5SL, Q5B8) <= ship_max_dimension) {
-		if (Q5WD) {
-			Q5N7 = "We have arrived at nav ";
-			Q63B = nav_point_index + 0x01;
-			concat(Q5N7, Q63B);
-			concat(Q5N7, ", sir.");
-			bark(Q62O, Q5N7);
+	loc ship_loc = getLocation(ship);
+	if (getDistanceInTiles(ship_loc, waypoint_loc) <= ship_max_dimension) {
+		if (stop_at_point) {
+			msg = "We have arrived at nav ";
+			point_num = nav_point_index + 0x01;
+			concat(msg, point_num);
+			concat(msg, ", sir.");
+			bark(tillerman, msg);
 			nav_point_index++;
-			int Q5FV = pop_ship_command(Q62O);
+			int popped = pop_ship_command(tillerman);
 			return(0x00);
 		}
 		nav_point_index++;
-		if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+		if (!getMapPoint(waypoint_loc, nav_map, nav_point_index)) {
 			nav_point_index = (0x00 - 0x01);
-			bark(Q62O, "The course is completed, sir.");
-			Q5FV = pop_ship_command(Q62O);
+			bark(tillerman, "The course is completed, sir.");
+			popped = pop_ship_command(tillerman);
 			return(0x00);
 		}
-		Q5N7 = "Heading to nav point ";
-		Q63B = nav_point_index + 0x01;
-		concat(Q5N7, Q63B);
-		concat(Q5N7, ", sir.");
-		bark(Q62O, Q5N7);
+		msg = "Heading to nav point ";
+		point_num = nav_point_index + 0x01;
+		concat(msg, point_num);
+		concat(msg, ", sir.");
+		bark(tillerman, msg);
 	}
-	int Q5B7 = getDirectionInternal(Q5SL, Q5B8);
-	int Q5SG = getObjVar(ship, "myshipdir");
-	Q5SG = Q5SG * 0x02;
-	int Q4IA = get_direction_delta(Q5B7, Q5SG);
-	int Q4DW = 0x00;
-	if ((Q4IA > 0x01) || (Q4IA < (0x00 - 0x01))) {
-		if (Q4IA < 0x00) {
-			Q4DW = 0x09;
+	int bearing = getDirectionInternal(ship_loc, waypoint_loc);
+	int ship_dir = getObjVar(ship, "myshipdir");
+	ship_dir = ship_dir * 0x02;
+	int dir_delta = get_direction_delta(bearing, ship_dir);
+	int command = 0x00;
+	if ((dir_delta > 0x01) || (dir_delta < (0x00 - 0x01))) {
+		if (dir_delta < 0x00) {
+			command = 0x09;
 		} else {
-			Q4DW = 0x08;
+			command = 0x08;
 		}
 	} else {
-		if (Q4IA == 0x01) {
-			Q4DW = 0x01;
+		if (dir_delta == 0x01) {
+			command = 0x01;
 		} else {
-			if (Q4IA == (0x00 - 0x01)) {
-				Q4DW = 0x07;
+			if (dir_delta == (0x00 - 0x01)) {
+				command = 0x07;
 			} else {
-				Q4DW = 0x00;
+				command = 0x00;
 			}
 		}
 	}
-	return(exec_ship_command(Q62O, Q4DW, 0x01));
+	return(exec_ship_command(tillerman, command, 0x01));
 }
 
-function int exec_ship_command(obj Q62O, int Q4DW, int Q478) {
-	int Q5NC;
+function int exec_ship_command(obj tillerman, int command, int continuous) {
+	int result;
 	obj ship = getMultiSlaveId(this);
 	if (ship == NULL()) {
-		int Q5FV = pop_ship_command(Q62O);
+		int popped = pop_ship_command(tillerman);
 		bark(this, "Ar, I have no ship!");
 		return(0x00);
 	}
@@ -260,85 +260,85 @@ function int exec_ship_command(obj Q62O, int Q4DW, int Q478) {
 		bark(this, "Ar, the anchor is down sir!");
 		return(0x00);
 	}
-	if ((Q4DW >= 0x08) && (Q4DW <= 0x0A)) {
-		int Q4ID = Q4DW - 0x07;
-		Q5NC = apply_rotation(ship, Q4ID);
-		if (Q5NC > 0x00) {
-			if (!Q478) {
-				bark(Q62O, "Yes, sir.");
+	if ((command >= 0x08) && (command <= 0x0A)) {
+		int rotation = command - 0x07;
+		result = apply_rotation(ship, rotation);
+		if (result > 0x00) {
+			if (!continuous) {
+				bark(tillerman, "Yes, sir.");
 			}
 		} else {
-			if (Q5NC < 0x00) {
-				bark(Q62O, "Arr, the water is too turbulent to turn sir!");
+			if (result < 0x00) {
+				bark(tillerman, "Arr, the water is too turbulent to turn sir!");
 			} else {
-				bark(Q62O, "Ar, can't turn sir.");
+				bark(tillerman, "Ar, can't turn sir.");
 			}
-			Q5FV = pop_ship_command(Q62O);
+			popped = pop_ship_command(tillerman);
 			return(0x00);
 		}
-		if (!Q478) {
-			Q5FV = pop_ship_command(Q62O);
+		if (!continuous) {
+			popped = pop_ship_command(tillerman);
 			return(0x00);
 		}
 		return(0x01);
 	}
-	if (((Q4DW >= 0x00) && (Q4DW <= 0x07)) || ((Q4DW >= 0x0B) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
-		int Q58B = 0x01;
-		int Q5CK = 0x00;
-		if ((Q4DW >= 0x00) && (Q4DW <= 0x07)) {
-			Q5CK = Q4DW;
-			if ((Q4DW == 0x00) || (Q4DW == 0x01) || (Q4DW == 0x07)) {
-				Q58B = 0x03;
+	if (((command >= 0x00) && (command <= 0x07)) || ((command >= 0x0B) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+		int speed = 0x01;
+		int move_dir = 0x00;
+		if ((command >= 0x00) && (command <= 0x07)) {
+			move_dir = command;
+			if ((command == 0x00) || (command == 0x01) || (command == 0x07)) {
+				speed = 0x03;
 			}
 		}
-		if ((Q4DW >= 0x0B) && (Q4DW <= 0x12)) {
-			Q5CK = Q4DW - 0x0B;
+		if ((command >= 0x0B) && (command <= 0x12)) {
+			move_dir = command - 0x0B;
 		}
-		if ((Q4DW >= 0x13) && (Q4DW <= 0x1A)) {
-			Q5CK = Q4DW - 0x13;
-			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
-				Q58B = 0x03;
+		if ((command >= 0x13) && (command <= 0x1A)) {
+			move_dir = command - 0x13;
+			if ((move_dir == 0x00) || (move_dir == 0x01) || (move_dir == 0x07)) {
+				speed = 0x03;
 			}
 		}
-		if ((Q4DW >= 0x1D) && (Q4DW <= 0x24)) {
-			Q5CK = Q4DW - 0x1D;
+		if ((command >= 0x1D) && (command <= 0x24)) {
+			move_dir = command - 0x1D;
 		}
-		Q5NC = move_ship_relative(ship, Q5CK, Q58B);
-		if (Q5NC == 0x00) {
-			bark(Q62O, "Ar, we've stopped sir.")Q5FV = pop_ship_command(Q62O);
-			clear_queued_command(Q62O);
+		result = move_ship_relative(ship, move_dir, speed);
+		if (result == 0x00) {
+			bark(tillerman, "Ar, we've stopped sir.")popped = pop_ship_command(tillerman);
+			clear_queued_command(tillerman);
 			return(0x00);
 		} else {
-			if (Q5NC < 0x00) {
-				bark(Q62O, "Ar, turbulent water!")save_ship_command(Q62O);
-				Q5NC = move_ship_or_map_switch(ship, Q5CK, Q62O);
-				if (!Q478) {
+			if (result < 0x00) {
+				bark(tillerman, "Ar, turbulent water!")save_ship_command(tillerman);
+				result = move_ship_or_map_switch(ship, move_dir, tillerman);
+				if (!continuous) {
 					if (!did_normal_move) {
-						Q5FV = pop_ship_command(Q62O);
+						popped = pop_ship_command(tillerman);
 					} else {
 						did_normal_move = 0x00;
 					}
 				}
 				return(0x00);
 			} else {
-				if (((Q4DW >= 0x13) && (Q4DW <= 0x1A)) || ((Q4DW >= 0x1D) && (Q4DW <= 0x24))) {
-					if (!Q478) {
-						Q5FV = pop_ship_command(Q62O);
+				if (((command >= 0x13) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+					if (!continuous) {
+						popped = pop_ship_command(tillerman);
 					}
 				}
 			}
 		}
 		return(0x01);
 	}
-	if (Q4DW == 0x1B) {
-		return(nav_to_waypoint(Q62O, 0x00));
+	if (command == 0x1B) {
+		return(nav_to_waypoint(tillerman, 0x00));
 	}
-	if (Q4DW == 0x1C) {
-		return(nav_to_waypoint(Q62O, 0x01));
+	if (command == 0x1C) {
+		return(nav_to_waypoint(tillerman, 0x01));
 	}
-	if (Q4DW >= 0x25) {
+	if (command >= 0x25) {
 		bark(this, "Ar, I don't know how to do that, sir.");
-		Q5FV = pop_ship_command(Q62O);
+		popped = pop_ship_command(tillerman);
 		return(0x00);
 	}
 	return(0x00);

@@ -15,16 +15,16 @@ function string get_murderer_outcry() {
 	list phrases = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
 	string phrase;
 	phrase = phrases[random(0x00, numInList(phrases) - 0x01)];
-	return(getName(Q59S) + phrase);
+	return(getName(murderer) + phrase);
 }
 
 trigger 0xC8 enterrange(0x05) {
-	string Q58D;
+	string intro_msg;
 	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	Q58D = get_intro_opener(target) + get_murderer_outcry();
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = get_intro_opener(target) + get_murderer_outcry();
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	approach_target(this, target);
 	return(0x01);
@@ -32,7 +32,7 @@ trigger 0xC8 enterrange(0x05) {
 
 trigger speech("*") {
 	list args;
-	string killer = getName(Q59S);
+	string killer = getName(murderer);
 	split(args, arg);
 	if (!isInList(args, killer)) {
 		return(0x01);

@@ -6982,5 +6982,10 @@
   "tutwisp.Q54E": "ranger_loc",
   "tutwisp.Q5FN": "board",
   "vortexai.Q68Q": "use_secondary",
-  "werewolf.Q646": "user"
+  "vortexai.Q5GP": "reset_pursuit",
+  "werewolf.Q646": "user",
+  "blacksmith.Q555": "reset_craft",
+  "bspiritai.Q5GP": "reset_pursuit",
+  "fruittree.Q4N7": "drop_fruit",
+  "radiusdamage.Q6AA": "apply_damage"
 }

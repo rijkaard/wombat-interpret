@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-forward void Q555();
+forward void reset_craft();
 
 forward void cleanup();
 
@@ -82,30 +82,30 @@ function void show_craft_menu(obj user, string title) {
 	return();
 }
 
-function int collect_recipes(int metal, int Q55Z, int Q5VT, int Q5VN) {
-	int Q5NY = Q5VT;
-	while (Q5NY < 0x3D) {
-		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
-		if (Q4HG > Q5VN) {
-			int Q4NT = numInList(recipe_indices);
-			int Q4NV = collect_recipes(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
-			int Q5C8 = numInList(recipe_indices) - Q4NT;
-			if (Q5C8 > 0x01) {
-				truncateList(recipe_indices, Q4NT);
-				append(recipe_indices, Q5NY);
+function int collect_recipes(int metal, int skill, int start, int tier) {
+	int idx = start;
+	while (idx < 0x3D) {
+		int recipe_tier = getArrayIntElem(0x00, 0x03, idx);
+		if (recipe_tier > tier) {
+			int prev_count = numInList(recipe_indices);
+			int next_idx = collect_recipes(metal, skill, idx + 0x01, tier + 0x01);
+			int added = numInList(recipe_indices) - prev_count;
+			if (added > 0x01) {
+				truncateList(recipe_indices, prev_count);
+				append(recipe_indices, idx);
 			}
-			Q5NY = Q4NV;
+			idx = next_idx;
 		} else {
-			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+			if ((recipe_tier < tier) || (getArrayIntElem(0x00, 0x01, idx) == 0x36)) {
 				break;
 			}
-			if (can_craft(Q5NY, metal, Q55Z)) {
-				append(recipe_indices, Q5NY);
+			if (can_craft(idx, metal, skill)) {
+				append(recipe_indices, idx);
 			}
-			Q5NY++;
+			idx++;
 		}
 	}
-	return(Q5NY);
+	return(idx);
 }
 
 function int register_item_recipes(int row, int category, list types) {

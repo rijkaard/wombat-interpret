@@ -1,0 +1,8 @@
+{
+  "vendor.report_finances.Q5MH": "daily_charge",
+  "vendor.report_finances.Q5DZ": "days_remaining",
+  "vendor.report_finances.Q582": "shortfall",
+  "vendor.get_daily_charge.Q5MH": "charge",
+  "vendor.deduct_daily_charge.Q5SX": "charge",
+  "vendor.get_item_value.Q66Y": "vended_price"
+}

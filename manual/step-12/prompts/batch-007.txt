@@ -1,0 +1,306 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- quest — init_murder_quest ---
+function void init_murder_quest(obj Q5KS) {
+	obj victim = pick_protagonist();
+	if (victim == NULL()) {
+		if (0x00) {
+			debugMessage("Murder quest aborted for ack of a victim.");
+		}
+		assign_quest(Q5KS);
+		return();
+	}
+	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	Q59W = Q59W + getName(victim) + get_murder_suffix();
+	int Q5D9 = random(0x02, 0x03);
+	create_reward(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questMurderReason", Q59W);
+	if (0x00) {
+		debugMessage("Murder quest activated.");
+	}
+	setObjVar(Q5KS, "questMurderVictim", victim);
+	setObjVar(victim, "questMyMurderer", Q5KS);
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_murder_asker");
+	if (victim == NULL()) {
+		return();
+	}
+	attachScript(victim, "quest_murder_victim");
+	return();
+}
+
+--- quest — init_deliver_quest ---
+function void init_deliver_quest(obj Q5KS) {
+	obj destination;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x01);
+	Q511 = pick_item_type(Q5KS);
+	if (0x00) {
+		debugMessage("Specific item fetch attempted.");
+	}
+	destination = pick_protagonist();
+	if (destination == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		assign_quest(Q5KS);
+		return();
+	}
+	Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q5KS));
+	if (Q4P1 == NULL()) {
+		if (0x00) {
+			debugMessage("Item delivery aborted.");
+		}
+		init_deliver_quest(Q5KS);
+	}
+	setObjVar(Q5KS, "questItemDestination", destination);
+	if (0x00) {
+		debugMessage("Adding next leg of quest.");
+	}
+	list Q5LW = "A friend of mine needeth ", "I promised to take something to a friend... ", "I am supposed to deliver ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	create_reward(destination, Q5D9);
+	setObjVar(Q5KS, "questDeliverReason", Q59W);
+	setObjVar(destination, "questDeliverObjectRec", Q4P1);
+	setObjVar(Q5KS, "questDeliverObject", Q4P1);
+	if (0x00) {
+		debugMessage("Item type deliver quest activated.");
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_deliver_asker");
+	if (destination == NULL()) {
+		return();
+	}
+	attachScript(destination, "quest_deliver_dest");
+	return();
+}
+
+--- quest — pick_item_type ---
+function int pick_item_type(obj Q5KS) {
+	list Q4OA = 0x0F06, 0x0F07, 0x0F08, 0x0F09, 0x0F0A, 0x0F0B, 0x0F0C, 0x0F0D, 0x0EB1, 0x0EB2, 0x0EB3, 0x0EB4, 0x0E9C, 0x0E9D, 0x0E9E, 0x0F45, 0x0F47, 0x0F43, 0x0F49, 0x0F4B, 0x13FB, 0x13B0, 0x0F4D, 0x1403, 0x0F62, 0x1405, 0x143D, 0x13B4, 0x1407, 0x0F5C, 0x143B, 0x1439, 0x1441, 0x143F, 0x13FF, 0x0F5E, 0x0F61, 0x13B8, 0x13B9, 0x13B6, 0x13F8, 0x0E89, 0x0F51, 0x0F50, 0x1401, 0x13B2, 0x0F4F, 0x13FD, 0x13DB, 0x13E2, 0x13DA, 0x13E1, 0x13D4, 0x13DC, 0x13DD, 0x1415, 0x1416, 0x1417, 0x1410, 0x1411, 0x141B, 0x1418, 0x1412, 0x1419, 0x13BF, 0x13C4, 0x13BE, 0x13C5, 0x13CB, 0x13D2, 0x13CC, 0x13D3, 0x13CE, 0x13EC, 0x13ED, 0x13F0, 0x13F1, 0x13EE, 0x13EF, 0x13EB, 0x13F2, 0x1409, 0x13BB, 0x13C0, 0x13BF, 0x1451, 0x1412, 0x1B72, 0x1B73, 0x1B74, 0x1B75, 0x1B76, 0x1B77, 0x1B78, 0x1B79, 0x1B7A, 0x1B7B, 0x0F84, 0x0F85, 0x0F86, 0x1086, 0x108B, 0x1087, 0x108A, 0x1085, 0x1088, 0x1089, 0x0F0F, 0x0F10, 0x0F11, 0x0F13, 0x0F15, 0x0F16, 0x0F18, 0x0F25, 0x0F26, 0x0FEF, 0x0FF0, 0x0FF1, 0x0FF2, 0x1F0B, 0x1545, 0x1547, 0x141B, 0x154B, 0x1549, 0x1F2D, 0x1F2E, 0x1F2F, 0x1F30, 0x1F31, 0x1F32, 0x1F33, 0x1F34, 0x1F35, 0x1F36, 0x1F37, 0x1F38, 0x1F39, 0x1F3A, 0x1F3B, 0x1F3C, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F4D, 0x1F4E, 0x1F4F, 0x1F50, 0x1F51, 0x1F52, 0x1F53, 0x1F54, 0x1F55, 0x1F56, 0x1F57, 0x1F58, 0x1F59, 0x1F5A, 0x1F5B, 0x1F5C, 0x1F5D, 0x1F5E, 0x1F5F, 0x1F60, 0x1F61, 0x1F62, 0x1F63, 0x1F64, 0x1F65, 0x1F66, 0x1F67, 0x1F68, 0x1F69, 0x1F6A, 0x1F6B, 0x1F6C;
+	int Q615 = Q4OA[random(0x00, numInList(Q4OA) - 0x01)];
+	if (getNameByType(Q615) == "") {
+		return(pick_item_type(Q5KS));
+	}
+	if (getNameByType(Q615) == "unused") {
+		return(pick_item_type(Q5KS));
+	}
+	return(Q615);
+}
+
+Symbols to name in quest:
+  "quest.init_murder_quest.Q5LW"
+  "quest.init_deliver_quest.Q5LW"
+  "quest.pick_item_type.Q615"
+
+--- shiptillerman — nav_to_waypoint ---
+function int nav_to_waypoint(obj tillerman, int Q5WD) {
+	string Q5N7;
+	string Q63B;
+	obj ship = getMultiSlaveId(tillerman);
+	if (ship == NULL()) {
+		bark(tillerman, "Blimey, I have no ship!");
+		return(0x00);
+	}
+	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
+		bark(tillerman, "I have seen no map, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(tillerman)) > 0x0F) {
+		bark(tillerman, "The map is too far away from me, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	loc Q5B8;
+	if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+		Q5N7 = "Nav point ";
+		Q63B = nav_point_index + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, " is invalid, sir.");
+		bark(tillerman, Q5N7);
+		nav_point_index = (0x00 - 0x01);
+		return(0x00);
+	}
+	loc Q5SL = getLocation(ship);
+	if (getDistanceInTiles(Q5SL, Q5B8) <= ship_max_dimension) {
+		if (Q5WD) {
+			Q5N7 = "We have arrived at nav ";
+			Q63B = nav_point_index + 0x01;
+			concat(Q5N7, Q63B);
+			concat(Q5N7, ", sir.");
+			bark(tillerman, Q5N7);
+			nav_point_index++;
+			int Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		nav_point_index++;
+		if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+			nav_point_index = (0x00 - 0x01);
+			bark(tillerman, "The course is completed, sir.");
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		Q5N7 = "Heading to nav point ";
+		Q63B = nav_point_index + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, ", sir.");
+		bark(tillerman, Q5N7);
+	}
+	int Q5B7 = getDirectionInternal(Q5SL, Q5B8);
+	int Q5SG = getObjVar(ship, "myshipdir");
+	Q5SG = Q5SG * 0x02;
+	int Q4IA = get_direction_delta(Q5B7, Q5SG);
+	int command = 0x00;
+	if ((Q4IA > 0x01) || (Q4IA < (0x00 - 0x01))) {
+		if (Q4IA < 0x00) {
+			command = 0x09;
+		} else {
+			command = 0x08;
+		}
+	} else {
+		if (Q4IA == 0x01) {
+			command = 0x01;
+		} else {
+			if (Q4IA == (0x00 - 0x01)) {
+				command = 0x07;
+			} else {
+				command = 0x00;
+			}
+		}
+	}
+	return(exec_ship_command(tillerman, command, 0x01));
+}
+
+--- shiptillerman — exec_ship_command ---
+function int exec_ship_command(obj tillerman, int command, int continuous) {
+	int Q5NC;
+	obj ship = getMultiSlaveId(this);
+	if (ship == NULL()) {
+		int Q5FV = pop_ship_command(tillerman);
+		bark(this, "Ar, I have no ship!");
+		return(0x00);
+	}
+	if (anchor_down == 0x01) {
+		bark(this, "Ar, the anchor is down sir!");
+		return(0x00);
+	}
+	if ((command >= 0x08) && (command <= 0x0A)) {
+		int Q4ID = command - 0x07;
+		Q5NC = apply_rotation(ship, Q4ID);
+		if (Q5NC > 0x00) {
+			if (!continuous) {
+				bark(tillerman, "Yes, sir.");
+			}
+		} else {
+			if (Q5NC < 0x00) {
+				bark(tillerman, "Arr, the water is too turbulent to turn sir!");
+			} else {
+				bark(tillerman, "Ar, can't turn sir.");
+			}
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		if (!continuous) {
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		return(0x01);
+	}
+	if (((command >= 0x00) && (command <= 0x07)) || ((command >= 0x0B) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+		int Q58B = 0x01;
+		int Q5CK = 0x00;
+		if ((command >= 0x00) && (command <= 0x07)) {
+			Q5CK = command;
+			if ((command == 0x00) || (command == 0x01) || (command == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((command >= 0x0B) && (command <= 0x12)) {
+			Q5CK = command - 0x0B;
+		}
+		if ((command >= 0x13) && (command <= 0x1A)) {
+			Q5CK = command - 0x13;
+			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((command >= 0x1D) && (command <= 0x24)) {
+			Q5CK = command - 0x1D;
+		}
+		Q5NC = move_ship_relative(ship, Q5CK, Q58B);
+		if (Q5NC == 0x00) {
+			bark(tillerman, "Ar, we've stopped sir.")Q5FV = pop_ship_command(tillerman);
+			clear_queued_command(tillerman);
+			return(0x00);
+		} else {
+			if (Q5NC < 0x00) {
+				bark(tillerman, "Ar, turbulent water!")save_ship_command(tillerman);
+				Q5NC = move_ship_or_map_switch(ship, Q5CK, tillerman);
+				if (!continuous) {
+					if (!did_normal_move) {
+						Q5FV = pop_ship_command(tillerman);
+					} else {
+						did_normal_move = 0x00;
+					}
+				}
+				return(0x00);
+			} else {
+				if (((command >= 0x13) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+					if (!continuous) {
+						Q5FV = pop_ship_command(tillerman);
+					}
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (command == 0x1B) {
+		return(nav_to_waypoint(tillerman, 0x00));
+	}
+	if (command == 0x1C) {
+		return(nav_to_waypoint(tillerman, 0x01));
+	}
+	if (command >= 0x25) {
+		bark(this, "Ar, I don't know how to do that, sir.");
+		Q5FV = pop_ship_command(tillerman);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+Symbols to name in shiptillerman:
+  "shiptillerman.nav_to_waypoint.Q4IA"
+  "shiptillerman.exec_ship_command.Q4ID"
+  "shiptillerman.exec_ship_command.Q58B"
+
+Output only the JSON object with the keys listed above.

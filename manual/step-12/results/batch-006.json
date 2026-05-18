@@ -1,0 +1,8 @@
+{
+  "quest.init_fetch_quest.Q5KS": "giver",
+  "quest.init_murder_quest.Q5KS": "giver",
+  "quest.init_deliver_quest.Q5KS": "giver",
+  "quest.create_reward.Q5KS": "giver",
+  "quest.pick_item_type.Q5KS": "giver",
+  "quest.init_fetch_quest.Q5LW": "reason_phrases"
+}

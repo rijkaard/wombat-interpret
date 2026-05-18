@@ -10,10 +10,10 @@ trigger 0x0190 enterrange(0x05) {
 	if (numInList(message_list) < 0x01) {
 		return(0x01);
 	}
-	string Q65L = message_list[random(0x00, numInList(message_list) - 0x01)];
+	string msg = message_list[random(0x00, numInList(message_list) - 0x01)];
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
 	bark(this, "Hear ye! Hear ye!");
-	bark(this, Q65L);
+	bark(this, msg);
 	return(0x01);
 }
 

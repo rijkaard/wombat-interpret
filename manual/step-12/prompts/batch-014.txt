@@ -1,0 +1,243 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- tutwisp — bark_via_wisp ---
+function void bark_via_wisp(string msg) {
+	if (!hasObjVar(this, "curWisp")) {
+		spawn_wisp();
+	}
+	obj Q68X = getObjVar(this, "curWisp");
+	if (getDistanceInTiles(getLocation(this), getLocation(Q68X)) > 0x08) {
+		destroy_wisp();
+		bark_via_wisp(msg);
+		return();
+	}
+	ebarkTo(Q68X, this, msg);
+	return();
+}
+
+--- tutwisp — run_step ---
+function void run_step() {
+	string Q68Y;
+	hint_repeat_count = 0x00;
+	switch(state) {
+	case 0x01
+		hint_msg = "Lets get out of the inn, shall we?  Walk to the door by moving your cursor so the arrow points at it, and then hold down the right mouse button.";
+		callback(this, 0x1E, 0x0001046A);
+		return();
+		break;
+	case 0x02
+		hint_msg = "Now double click on the door to open it and then walk through.";
+		break;
+	case 0x03
+		hint_msg = "Lets go find the town bulletin board and see whats going on.  Its " + getDirection(getLocation(this), board_loc) + " of here.  You might want to open your map to help navigate by pressing Alt-R.";
+		break;
+	case 0x04
+		hint_msg = "Lets read the board and see whats going on in the area.  Double click the bulletin board to read the messages on it.";
+		break;
+	case 0x05
+		hint_msg = "";
+		break;
+	case 0x06
+		hint_msg = "That dragon sounds dangerous.  We should seek the aide of the sage in town to see if he can help us out, he is " + getDirection(getLocation(this), sage_loc) + ".";
+		break;
+	case 0x07
+		hint_msg = "There's the sage, ask him about the dragon and see if he can help.";
+		break;
+	case 0x08
+		hint_msg = "That sword is sure to help, lets find the blacksmith, they're " + getDirection(getLocation(this), blacksmith_loc) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x09
+		hint_msg = "There's the shopkeeper, say 'shopkeeper' near him to get his attention and you'll be shown his inventory to shop from.";
+		break;
+	case 0x0A
+		hint_msg = "Okay, we have the hammer for the sage, lets head " + getDirection(getLocation(this), sage_loc) + ", back to the sage's home.";
+		break;
+	case 0x0B
+		hint_msg = "You need to open your inventory to give the hammer to the sage, open it by pressing Alt-I.";
+		break;
+	case 0x0C
+		hint_msg = "There's the hammer in your pack, while very close to the sage click on the hammer and drag it on top of the sage to give it to him, then right click on the inventory window to close it.";
+		break;
+	case 0x0D
+		hint_msg = "Sheesh, a sword too eh?  Lets go back to the blacksmith's to buy one - " + getDirection(getLocation(this), blacksmith_loc) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x0E
+		hint_msg = "Shop now just like you did before.";
+		break;
+	case 0x0F
+		hint_msg = "Okay, lets head back to the sage's home and hope this is all we need.";
+		break;
+	case 0x10
+		hint_msg = "Drag your sword from your inventory to the sage to give it to him, if you have it wielded, drag it from your 'paper doll,' which you open by pressing Alt-P.";
+		break;
+	case 0x11
+		hint_msg = "Well now that we finally have our enchanted sword, lets find the ranger to learn how to track the dragon down, he's most likely at the library, " + getDirection(getLocation(this), ranger_loc) + ".";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x12
+		hint_msg = "There is the ranger now, ask him to 'teach tracking', and see how much he wants to teach you how to track.";
+		break;
+	case 0x13
+		hint_msg = "You're as ready as you're going to be to take on the dragon, lets head out into the woods!";
+		callback(this, 0x0A, 0x0001046A);
+		return();
+		break;
+	case 0x14
+		hint_msg = "I have a feeling the dragon is near, you'd better wield your glass sword.  First open your 'paperdoll' by pressing Alt-P now.";
+		break;
+	case 0x15
+		hint_msg = "Unwield anything you're wielding by dragging it from your paperdoll to your pack.  Now drag the sword from your inventory to the picture of you in the paperdoll and you will wield it!";
+		break;
+	case 0x16
+		hint_msg = "Time to kill us a dragon.  Click on the skills button on your paperdoll, then the arrow next to 'actions'.  You should now see the tracking skill in the list if you scroll down with the red ribbon some, click on that, and then select 'creatures'.  A box will appear with the monsters nearby in it, click on the dragon in that box.  If there isn't a dragon, wander some more and try again.";
+		break;
+	case 0x17
+		hint_msg = "There's the dragon!  Click on the button labeled 'peace' on your paperdoll.  This will change you to war mode.  Now walk VERY close to the dragon and double click on it to begin combat!";
+		break;
+	case 0x18
+		hint_msg = "Combat has begun!  Slay the wicked beast!!";
+		break;
+	case 0x19
+		hint_msg = "Congratulations!!  Take the items on the dragon's body and dragging them to your inventory.";
+		break;
+	}
+	bark_via_wisp(hint_msg);
+	set_hint_text();
+	callback(this, 0x78, 0x0001046B);
+	return();
+}
+
+Symbols to name in tutwisp:
+  "tutwisp.bark_via_wisp.Q68X"
+  "tutwisp.run_step.Q68Y"
+
+--- vended — can_remove_from_sale ---
+function int can_remove_from_sale(obj t) {
+	if (hasObjVar(t, "isLocked")) {
+		barkTo(get_owner(), get_owner(), "Locked items may not be made not-for-sale.");
+		return(0x01);
+	}
+	if (isContainer(t)) {
+		if (!isRealContainer(t)) {
+			switch(getObjType(t)) {
+			case 0x0EFA
+			case 0x0E3B
+				break;
+			default
+				return(0x01);
+			}
+		} else {
+			list Q4E4;
+			getContents(Q4E4, t);
+			for (int i = numInList(Q4E4); i; i--) {
+				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
+					if (!can_remove_from_sale(Q4E4[0x00])) {
+						barkTo(get_owner(), get_owner(), "To be not for sale, all contents of a container must be for sale.");
+						return(0x00);
+					}
+				}
+				removeItem(Q4E4, 0x00);
+			}
+		}
+		return(0x01);
+	}
+	if (is_keyring(t)) {
+		return(0x01);
+	}
+	obj Q47J = containedBy(t);
+	if (!isValid(Q47J)) {
+		bark(get_owner(), "It's not in a container.");
+		return(0x00);
+	}
+	if (hasObjVar(Q47J, "vendedPrice")) {
+		return(0x01);
+	}
+	barkTo(get_owner(), get_owner(), "Only the following items may be made not-for-sale: books, containers, keyrings, and items in a for-sale container.");
+	return(0x00);
+}
+
+Symbols to name in vended:
+  "vended.can_remove_from_sale.Q47J"
+  "vended.can_remove_from_sale.Q4E4"
+
+--- vendor — get_item_value ---
+function int get_item_value(obj item) {
+	int val = 0x00;
+	if (isContainer(item)) {
+		list Q4E4;
+		getContents(Q4E4, item);
+		for (int i = numInList(Q4E4); i > 0x00; i--) {
+			val = val + get_item_value(Q4E4[0x00]);
+			removeItem(Q4E4, 0x00);
+		}
+	} else {
+		val = getValue(item);
+	}
+	int Q66Y = 0x00;
+	if (hasObjVar(item, "vendedPrice")) {
+		Q66Y = getObjVar(item, "vendedPrice");
+	}
+	if (Q66Y > val) {
+		val = Q66Y;
+	}
+	return(val);
+}
+
+--- vendor — report_finances ---
+function void report_finances(obj user) {
+	if (!isEditing(user)) {
+		if (get_owner() != user) {
+			barkTo(this, user, "Why would you care?  You don't run this shop.");
+			return();
+		}
+	}
+	update_murder_count(user);
+	int quantity = get_gold_held_for(user);
+	int myAccount = getObjVar(this, "myAccount");
+	barkTo(this, user, "I am holding " + quantity + " gold for you.");
+	int Q5MH = get_daily_charge();
+	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
+	int Q5DZ = (quantity + myAccount) / Q5MH;
+	int Q4NF = Q5DZ / 0x0C;
+	if (Q5DZ > 0x00) {
+		barkTo(this, user, "Including your gold I'm holding, I have enough gold to continue working for " + Q5DZ + " days. (" + Q4NF + " earth days)");
+	} else {
+		int Q582 = Q5MH - quantity - myAccount;
+		barkTo(this, user, "You need to give me " + Q582 + " gold by the end of the day to retain my services.");
+	}
+	return();
+}
+
+Symbols to name in vendor:
+  "vendor.get_item_value.Q4E4"
+  "vendor.report_finances.Q4NF"
+
+Output only the JSON object with the keys listed above.

@@ -14,19 +14,19 @@ trigger speech("come") {
 
 trigger speech("stop") {
 	disableBehaviors(this);
-	Q485 = 0x00;
+	walking = 0x00;
 	return(0x00);
 }
 
 trigger speech("start") {
 	enableBehaviors(this);
-	Q485 = 0x01;
+	walking = 0x01;
 	return(0x00);
 }
 
 trigger pathfound(0x2A) {
 	bark(this, "I made it!");
-	if (!Q485) {
+	if (!walking) {
 		disableBehaviors(this);
 	}
 	return(0x00);
@@ -34,7 +34,7 @@ trigger pathfound(0x2A) {
 
 trigger pathnotfound(0x2A) {
 	bark(this, "hrmph, I failed.");
-	if (!Q485) {
+	if (!walking) {
 		disableBehaviors(this);
 	}
 	return(0x00);

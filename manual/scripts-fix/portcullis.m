@@ -64,7 +64,7 @@ trigger callback(0x45) {
 	loc pos = getLocation(this);
 	int z = getZ(pos);
 	if (hasObjVar(this, "isUp")) {
-		if (z == Q4W1) {
+		if (z == z_up) {
 			removeObjVar(this, "isInMotion");
 			sfx(getLocation(this), 0xEE, 0x00);
 			return(0x00);
@@ -76,7 +76,7 @@ trigger callback(0x45) {
 		return(0x00);
 	}
 	if (hasObjVar(this, "isDown")) {
-		if (z == Q4YE) {
+		if (z == z_down) {
 			sfx(getLocation(this), 0xEE, 0x00);
 			removeObjVar(this, "isInMotion");
 			return(0x00);

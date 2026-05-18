@@ -1,0 +1,8 @@
+{
+  "spellai.pick_and_cast_spell.Q4AY": "roll",
+  "spellai.pick_and_cast_spell.Q4AZ": "attack_chance",
+  "spellai.pick_and_cast_spell.Q4GD": "spell_target",
+  "spellai.pick_and_cast_spell.Q4GE": "target_loc",
+  "spellai.pick_and_cast_spell.Q4GL": "combat_spells",
+  "spellai.pick_and_cast_spell.Q4GM": "offensive_threshold"
+}

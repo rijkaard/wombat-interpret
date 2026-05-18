@@ -31,16 +31,16 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = get_intro_opener(target);
-	string Q612;
-	if (Q59U != NULL()) {
-		Q612 = getName(Q59U);
+	string intro_msg = get_intro_opener(target);
+	string recipient_name;
+	if (deliver_obj != NULL()) {
+		recipient_name = getName(deliver_obj);
 	}
-	Q58D = Q58D + Q59W + Q612 + ". ";
-	Q58D = Q58D + "Couldst thou take this one to " + getName(Q59I) + "? ";
-	Q58D = Q58D + get_reward_phrase(Q59I);
-	Q58D = Q58D + " Payment will be upon delivery. Say 'agreed' if thou dost agree.";
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = intro_msg + reason + recipient_name + ". ";
+	intro_msg = intro_msg + "Couldst thou take this one to " + getName(destination) + "? ";
+	intro_msg = intro_msg + get_reward_phrase(destination);
+	intro_msg = intro_msg + " Payment will be upon delivery. Say 'agreed' if thou dost agree.";
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	setObjVar(this, "questJustAsked", target);
 	approach_target(this, target);
@@ -62,9 +62,9 @@ trigger speech("*") {
 		return(0x01);
 	}
 	bark(this, "I thank thee! In that case, I wash my hands of the task. Here is the item.");
-	setObjVar(Q59U, "valueless", 0x01);
-	if (giveItem(speaker, Q59U) == NULL()) {
-		int teleport_result = teleport(Q59U, getLocation(speaker));
+	setObjVar(deliver_obj, "valueless", 0x01);
+	if (giveItem(speaker, deliver_obj) == NULL()) {
+		int teleport_result = teleport(deliver_obj, getLocation(speaker));
 	}
 	removeObjVar(this, "questDeliverObject");
 	removeObjVar(this, "questItemDestination");

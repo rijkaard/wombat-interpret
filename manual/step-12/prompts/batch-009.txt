@@ -1,0 +1,406 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- shiptillerman — exec_ship_command ---
+function int exec_ship_command(obj tillerman, int command, int continuous) {
+	int Q5NC;
+	obj ship = getMultiSlaveId(this);
+	if (ship == NULL()) {
+		int Q5FV = pop_ship_command(tillerman);
+		bark(this, "Ar, I have no ship!");
+		return(0x00);
+	}
+	if (anchor_down == 0x01) {
+		bark(this, "Ar, the anchor is down sir!");
+		return(0x00);
+	}
+	if ((command >= 0x08) && (command <= 0x0A)) {
+		int Q4ID = command - 0x07;
+		Q5NC = apply_rotation(ship, Q4ID);
+		if (Q5NC > 0x00) {
+			if (!continuous) {
+				bark(tillerman, "Yes, sir.");
+			}
+		} else {
+			if (Q5NC < 0x00) {
+				bark(tillerman, "Arr, the water is too turbulent to turn sir!");
+			} else {
+				bark(tillerman, "Ar, can't turn sir.");
+			}
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		if (!continuous) {
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		return(0x01);
+	}
+	if (((command >= 0x00) && (command <= 0x07)) || ((command >= 0x0B) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+		int Q58B = 0x01;
+		int Q5CK = 0x00;
+		if ((command >= 0x00) && (command <= 0x07)) {
+			Q5CK = command;
+			if ((command == 0x00) || (command == 0x01) || (command == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((command >= 0x0B) && (command <= 0x12)) {
+			Q5CK = command - 0x0B;
+		}
+		if ((command >= 0x13) && (command <= 0x1A)) {
+			Q5CK = command - 0x13;
+			if ((Q5CK == 0x00) || (Q5CK == 0x01) || (Q5CK == 0x07)) {
+				Q58B = 0x03;
+			}
+		}
+		if ((command >= 0x1D) && (command <= 0x24)) {
+			Q5CK = command - 0x1D;
+		}
+		Q5NC = move_ship_relative(ship, Q5CK, Q58B);
+		if (Q5NC == 0x00) {
+			bark(tillerman, "Ar, we've stopped sir.")Q5FV = pop_ship_command(tillerman);
+			clear_queued_command(tillerman);
+			return(0x00);
+		} else {
+			if (Q5NC < 0x00) {
+				bark(tillerman, "Ar, turbulent water!")save_ship_command(tillerman);
+				Q5NC = move_ship_or_map_switch(ship, Q5CK, tillerman);
+				if (!continuous) {
+					if (!did_normal_move) {
+						Q5FV = pop_ship_command(tillerman);
+					} else {
+						did_normal_move = 0x00;
+					}
+				}
+				return(0x00);
+			} else {
+				if (((command >= 0x13) && (command <= 0x1A)) || ((command >= 0x1D) && (command <= 0x24))) {
+					if (!continuous) {
+						Q5FV = pop_ship_command(tillerman);
+					}
+				}
+			}
+		}
+		return(0x01);
+	}
+	if (command == 0x1B) {
+		return(nav_to_waypoint(tillerman, 0x00));
+	}
+	if (command == 0x1C) {
+		return(nav_to_waypoint(tillerman, 0x01));
+	}
+	if (command >= 0x25) {
+		bark(this, "Ar, I don't know how to do that, sir.");
+		Q5FV = pop_ship_command(tillerman);
+		return(0x00);
+	}
+	return(0x00);
+}
+
+--- shiptillerman — nav_to_waypoint ---
+function int nav_to_waypoint(obj tillerman, int Q5WD) {
+	string Q5N7;
+	string Q63B;
+	obj ship = getMultiSlaveId(tillerman);
+	if (ship == NULL()) {
+		bark(tillerman, "Blimey, I have no ship!");
+		return(0x00);
+	}
+	if ((!isValid(nav_map)) || (!isMap(nav_map))) {
+		bark(tillerman, "I have seen no map, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	if (getDistanceInTiles(getLocation(nav_map), getLocation(tillerman)) > 0x0F) {
+		bark(tillerman, "The map is too far away from me, sir.");
+		nav_map = NULL();
+		return(0x00);
+	}
+	loc Q5B8;
+	if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+		Q5N7 = "Nav point ";
+		Q63B = nav_point_index + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, " is invalid, sir.");
+		bark(tillerman, Q5N7);
+		nav_point_index = (0x00 - 0x01);
+		return(0x00);
+	}
+	loc Q5SL = getLocation(ship);
+	if (getDistanceInTiles(Q5SL, Q5B8) <= ship_max_dimension) {
+		if (Q5WD) {
+			Q5N7 = "We have arrived at nav ";
+			Q63B = nav_point_index + 0x01;
+			concat(Q5N7, Q63B);
+			concat(Q5N7, ", sir.");
+			bark(tillerman, Q5N7);
+			nav_point_index++;
+			int Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		nav_point_index++;
+		if (!getMapPoint(Q5B8, nav_map, nav_point_index)) {
+			nav_point_index = (0x00 - 0x01);
+			bark(tillerman, "The course is completed, sir.");
+			Q5FV = pop_ship_command(tillerman);
+			return(0x00);
+		}
+		Q5N7 = "Heading to nav point ";
+		Q63B = nav_point_index + 0x01;
+		concat(Q5N7, Q63B);
+		concat(Q5N7, ", sir.");
+		bark(tillerman, Q5N7);
+	}
+	int Q5B7 = getDirectionInternal(Q5SL, Q5B8);
+	int Q5SG = getObjVar(ship, "myshipdir");
+	Q5SG = Q5SG * 0x02;
+	int Q4IA = get_direction_delta(Q5B7, Q5SG);
+	int command = 0x00;
+	if ((Q4IA > 0x01) || (Q4IA < (0x00 - 0x01))) {
+		if (Q4IA < 0x00) {
+			command = 0x09;
+		} else {
+			command = 0x08;
+		}
+	} else {
+		if (Q4IA == 0x01) {
+			command = 0x01;
+		} else {
+			if (Q4IA == (0x00 - 0x01)) {
+				command = 0x07;
+			} else {
+				command = 0x00;
+			}
+		}
+	}
+	return(exec_ship_command(tillerman, command, 0x01));
+}
+
+Symbols to name in shiptillerman:
+  "shiptillerman.exec_ship_command.Q5NC"
+  "shiptillerman.nav_to_waypoint.Q5SG"
+  "shiptillerman.nav_to_waypoint.Q5SL"
+  "shiptillerman.nav_to_waypoint.Q5WD"
+  "shiptillerman.nav_to_waypoint.Q63B"
+
+--- spellai — pick_and_cast_spell ---
+function void pick_and_cast_spell(obj caster) {
+	obj target = getFirstVisableTargetInRange(caster, 0x09);
+	if (target == NULL()) {
+		return();
+	}
+	loc there = getLocation(target);
+	int Q4WB = getCurHP(caster);
+	cur_mana = getCurMana(caster);
+	int intelligence = getIntelligence(caster);
+	if (!hasObjVar(this, "spellCastersLevel")) {
+		return();
+	}
+	caster_level = getObjVar(caster, "spellCastersLevel");
+	int Q4Y4;
+	if (!getCompileFlag(0x01)) {
+		Q4Y4 = getNotoriety(caster);
+	} else {
+		Q4Y4 = getKarmaLevel(caster);
+	}
+	int Q5UN;
+	int Q5X7;
+	int Q4OE;
+	int Q4AY;
+	int targetType;
+	int Q5MQ;
+	int Q4GM;
+	int neutral;
+	int good;
+	int heal;
+	if (hp_threshold_high <= Q4WB) {
+		Q5X7 = 0x01;
+	}
+	if (hp_threshold_low <= Q4WB) {
+		if (Q4WB < hp_threshold_high) {
+			Q5X7 = 0x02;
+		}
+	}
+	if (hp_threshold_critical <= Q4WB) {
+		if (Q4WB < hp_threshold_low) {
+			Q5X7 = 0x03;
+		}
+	} else {
+		Q5X7 = 0x04;
+	}
+	string Q4XE = hp_threshold_high;
+	string Q4XD = hp_threshold_low;
+	string Q4XC = hp_threshold_critical;
+	string Q4UO = Q4WB;
+	string Q5VH = Q5X7;
+	Q4OE = 0x00;
+	switch(Q5X7) {
+	case 0x01
+		Q4GM = 0x00;
+		break;
+	case 0x02
+		Q4GM = 0x37;
+		neutral = 0x28;
+		good = 0x1C;
+		heal = 0x03;
+		break;
+	case 0x03
+		Q4GM = 0x50;
+		neutral = 0x46;
+		good = 0x3C;
+		heal = 0x0F;
+		break;
+	case 0x04
+		Q4GM = 0x5F;
+		neutral = 0x5A;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	case 0x05
+		Q4GM = 0x64;
+		neutral = 0x64;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	default
+		break;
+	}
+	list Q4OC = 0x1F4A, 0x03, 0x0A, 0x1F5A, 0x02, 0x1A, 0x1F3E, 0x03, 0x06, 0x1F47, 0x03, 0x0A, 0x1F40, 0x03, 0x06, 0x1F2E, 0x03, 0x02, 0x1F30, 0x03, 0x02, 0x1F34, 0x03, 0x02;
+	list Q4GL = 0x1F5F, 0x03, 0x34, 0x1F57, 0x03, 0x1A, 0x1F56, 0x03, 0x1A, 0x1F52, 0x03, 0x10, 0x1F4A, 0x03, 0x0A, 0x1F3E, 0x03, 0x06, 0x1F38, 0x03, 0x04, 0x1F32, 0x03, 0x02;
+	list Q5BK = 0x1F61, 0x03, 0x34, 0x1F50, 0x01, 0x10, 0x1F4B, 0x02, 0x0A;
+	list Q4U0 = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
+	list Q4VN = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
+	list Q4O6 = 0x1F58, 0x01, 0x1A;
+	string Q47Q = cur_mana;
+	if (cur_mana < 0x02) {
+		int Q4AZ = random(0x01, 0x64);
+		if (Q4AZ < 0x23) {
+			attack(this, target);
+			return();
+		} else {
+			return();
+		}
+	}
+	Q4AY = random(0x00, 0x64);
+	if (Q4GM <= Q4AY) {
+		if (Q4Y4 < 0x00) {
+			Q4OE = pick_offensive_spell_level();
+			if (Q4OE < 0x08) {
+				spell_scroll_type = Q4OC[Q4OE * 0x03];
+				targetType = Q4OC[(Q4OE * 0x03) + 0x01];
+				Q5MQ = Q4OC[(Q4OE * 0x03) + 0x02];
+			} else {
+				Q4OE = (Q4OE - 0x08);
+				spell_scroll_type = Q4GL[Q4OE * 0x03];
+				targetType = Q4GL[(Q4OE * 0x03) + 0x01];
+				Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+			}
+		} else {
+			Q4OE = (pick_combat_spell_level() - 0x08);
+			spell_scroll_type = Q4GL[Q4OE * 0x03];
+			targetType = Q4GL[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (neutral <= Q4AY) {
+		if (Q4AY < Q4GM) {
+			Q4OE = (pick_neutral_spell_level() - 0x10);
+			if (Q4OE == (0x00 - 0x10)) {
+				pick_and_cast_spell(this);
+				return();
+			}
+			spell_scroll_type = Q5BK[Q4OE * 0x03];
+			targetType = Q5BK[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q5BK[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (good <= Q4AY) {
+		if (Q4AY < neutral) {
+			Q4OE = (pick_good_spell_level() - 0x13);
+			if (Q4OE == (0x00 - 0x13)) {
+				pick_and_cast_spell(this);
+				return();
+			}
+			spell_scroll_type = Q4U0[Q4OE * 0x03];
+			targetType = Q4U0[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4U0[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (heal <= Q4AY) {
+		if (Q4AY < good) {
+			Q4OE = (pick_heal_spell_level() - 0x18);
+			spell_scroll_type = Q4VN[Q4OE * 0x03];
+			targetType = Q4VN[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
+		}
+	} else {
+		Q4OE = (select_divine_spell() - 0x1A);
+		if (Q4OE == (0x00 - 0x1A)) {
+			pick_and_cast_spell(this);
+			return();
+		}
+		spell_scroll_type = Q4O6[Q4OE * 0x03];
+		targetType = Q4O6[(Q4OE * 0x03) + 0x01];
+		Q5MQ = Q4O6[(Q4OE * 0x03) + 0x02];
+	}
+	obj scroll = createGlobalObjectIn(spell_scroll_type, caster);
+	if (scroll == NULL()) {
+		return();
+	}
+	obj Q4GD;
+	loc Q4GE;
+	if (spend_mana(caster, Q5MQ) == 0x00) {
+		deleteObject(scroll);
+		list Q5DR;
+		shortcallback(this, 0x01, 0x48);
+		return();
+	}
+	setObjVar(scroll, "user", caster);
+	string Q65H = targetType;
+	switch(targetType) {
+	case 0x01
+		Q4GD = caster;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	case 0x02
+		Q4GD = target;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	case 0x03
+		Q4GD = target;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	default
+	}
+	shortcallback(scroll, 0x00, 0x49);
+	callback(caster, 0x03, 0x48);
+	return();
+}
+
+Symbols to name in spellai:
+  "spellai.pick_and_cast_spell.Q47Q"
+
+Output only the JSON object with the keys listed above.

@@ -1,0 +1,228 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- spellai — pick_and_cast_spell ---
+function void pick_and_cast_spell(obj caster) {
+	obj target = getFirstVisableTargetInRange(caster, 0x09);
+	if (target == NULL()) {
+		return();
+	}
+	loc there = getLocation(target);
+	int Q4WB = getCurHP(caster);
+	cur_mana = getCurMana(caster);
+	int intelligence = getIntelligence(caster);
+	if (!hasObjVar(this, "spellCastersLevel")) {
+		return();
+	}
+	caster_level = getObjVar(caster, "spellCastersLevel");
+	int Q4Y4;
+	if (!getCompileFlag(0x01)) {
+		Q4Y4 = getNotoriety(caster);
+	} else {
+		Q4Y4 = getKarmaLevel(caster);
+	}
+	int Q5UN;
+	int Q5X7;
+	int Q4OE;
+	int Q4AY;
+	int targetType;
+	int Q5MQ;
+	int Q4GM;
+	int neutral;
+	int good;
+	int heal;
+	if (hp_threshold_high <= Q4WB) {
+		Q5X7 = 0x01;
+	}
+	if (hp_threshold_low <= Q4WB) {
+		if (Q4WB < hp_threshold_high) {
+			Q5X7 = 0x02;
+		}
+	}
+	if (hp_threshold_critical <= Q4WB) {
+		if (Q4WB < hp_threshold_low) {
+			Q5X7 = 0x03;
+		}
+	} else {
+		Q5X7 = 0x04;
+	}
+	string Q4XE = hp_threshold_high;
+	string Q4XD = hp_threshold_low;
+	string Q4XC = hp_threshold_critical;
+	string Q4UO = Q4WB;
+	string Q5VH = Q5X7;
+	Q4OE = 0x00;
+	switch(Q5X7) {
+	case 0x01
+		Q4GM = 0x00;
+		break;
+	case 0x02
+		Q4GM = 0x37;
+		neutral = 0x28;
+		good = 0x1C;
+		heal = 0x03;
+		break;
+	case 0x03
+		Q4GM = 0x50;
+		neutral = 0x46;
+		good = 0x3C;
+		heal = 0x0F;
+		break;
+	case 0x04
+		Q4GM = 0x5F;
+		neutral = 0x5A;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	case 0x05
+		Q4GM = 0x64;
+		neutral = 0x64;
+		good = 0x55;
+		heal = 0x0F;
+		break;
+	default
+		break;
+	}
+	list Q4OC = 0x1F4A, 0x03, 0x0A, 0x1F5A, 0x02, 0x1A, 0x1F3E, 0x03, 0x06, 0x1F47, 0x03, 0x0A, 0x1F40, 0x03, 0x06, 0x1F2E, 0x03, 0x02, 0x1F30, 0x03, 0x02, 0x1F34, 0x03, 0x02;
+	list Q4GL = 0x1F5F, 0x03, 0x34, 0x1F57, 0x03, 0x1A, 0x1F56, 0x03, 0x1A, 0x1F52, 0x03, 0x10, 0x1F4A, 0x03, 0x0A, 0x1F3E, 0x03, 0x06, 0x1F38, 0x03, 0x04, 0x1F32, 0x03, 0x02;
+	list Q5BK = 0x1F61, 0x03, 0x34, 0x1F50, 0x01, 0x10, 0x1F4B, 0x02, 0x0A;
+	list Q4U0 = 0x1F3D, 0x01, 0x06, 0x1F3B, 0x01, 0x04, 0x1F3C, 0x01, 0x04, 0x1F36, 0x01, 0x04, 0x1F35, 0x01, 0x04;
+	list Q4VN = 0x1F49, 0x01, 0x0A, 0x1F31, 0x01, 0x02;
+	list Q4O6 = 0x1F58, 0x01, 0x1A;
+	string Q47Q = cur_mana;
+	if (cur_mana < 0x02) {
+		int Q4AZ = random(0x01, 0x64);
+		if (Q4AZ < 0x23) {
+			attack(this, target);
+			return();
+		} else {
+			return();
+		}
+	}
+	Q4AY = random(0x00, 0x64);
+	if (Q4GM <= Q4AY) {
+		if (Q4Y4 < 0x00) {
+			Q4OE = pick_offensive_spell_level();
+			if (Q4OE < 0x08) {
+				spell_scroll_type = Q4OC[Q4OE * 0x03];
+				targetType = Q4OC[(Q4OE * 0x03) + 0x01];
+				Q5MQ = Q4OC[(Q4OE * 0x03) + 0x02];
+			} else {
+				Q4OE = (Q4OE - 0x08);
+				spell_scroll_type = Q4GL[Q4OE * 0x03];
+				targetType = Q4GL[(Q4OE * 0x03) + 0x01];
+				Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+			}
+		} else {
+			Q4OE = (pick_combat_spell_level() - 0x08);
+			spell_scroll_type = Q4GL[Q4OE * 0x03];
+			targetType = Q4GL[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4GL[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (neutral <= Q4AY) {
+		if (Q4AY < Q4GM) {
+			Q4OE = (pick_neutral_spell_level() - 0x10);
+			if (Q4OE == (0x00 - 0x10)) {
+				pick_and_cast_spell(this);
+				return();
+			}
+			spell_scroll_type = Q5BK[Q4OE * 0x03];
+			targetType = Q5BK[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q5BK[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (good <= Q4AY) {
+		if (Q4AY < neutral) {
+			Q4OE = (pick_good_spell_level() - 0x13);
+			if (Q4OE == (0x00 - 0x13)) {
+				pick_and_cast_spell(this);
+				return();
+			}
+			spell_scroll_type = Q4U0[Q4OE * 0x03];
+			targetType = Q4U0[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4U0[(Q4OE * 0x03) + 0x02];
+		}
+	}
+	if (heal <= Q4AY) {
+		if (Q4AY < good) {
+			Q4OE = (pick_heal_spell_level() - 0x18);
+			spell_scroll_type = Q4VN[Q4OE * 0x03];
+			targetType = Q4VN[(Q4OE * 0x03) + 0x01];
+			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
+		}
+	} else {
+		Q4OE = (select_divine_spell() - 0x1A);
+		if (Q4OE == (0x00 - 0x1A)) {
+			pick_and_cast_spell(this);
+			return();
+		}
+		spell_scroll_type = Q4O6[Q4OE * 0x03];
+		targetType = Q4O6[(Q4OE * 0x03) + 0x01];
+		Q5MQ = Q4O6[(Q4OE * 0x03) + 0x02];
+	}
+	obj scroll = createGlobalObjectIn(spell_scroll_type, caster);
+	if (scroll == NULL()) {
+		return();
+	}
+	obj Q4GD;
+	loc Q4GE;
+	if (spend_mana(caster, Q5MQ) == 0x00) {
+		deleteObject(scroll);
+		list Q5DR;
+		shortcallback(this, 0x01, 0x48);
+		return();
+	}
+	setObjVar(scroll, "user", caster);
+	string Q65H = targetType;
+	switch(targetType) {
+	case 0x01
+		Q4GD = caster;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	case 0x02
+		Q4GD = target;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	case 0x03
+		Q4GD = target;
+		setObjVar(scroll, "target", Q4GD);
+		break;
+	default
+	}
+	shortcallback(scroll, 0x00, 0x49);
+	callback(caster, 0x03, 0x48);
+	return();
+}
+
+Symbols to name in spellai:
+  "spellai.pick_and_cast_spell.Q4WB"
+  "spellai.pick_and_cast_spell.Q4XC"
+  "spellai.pick_and_cast_spell.Q4XD"
+  "spellai.pick_and_cast_spell.Q4XE"
+  "spellai.pick_and_cast_spell.Q4Y4"
+  "spellai.pick_and_cast_spell.Q5BK"
+
+Output only the JSON object with the keys listed above.

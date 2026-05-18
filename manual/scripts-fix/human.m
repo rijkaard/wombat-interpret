@@ -271,17 +271,17 @@ member obj scavenge_target = target;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string item_name = getName(Q5OI);
+		string item_name = getName(scavenge_target);
 		bark(this, "I found something to scavenge...");
 		bark(this, item_name);
 	}
-	loc there = getLocation(Q5OI);
+	loc there = getLocation(scavenge_target);
 	int dir = getDirectionInternal(getLocation(this), there);
 	curtsy(this, dir);
-	if (giveItem(this, Q5OI) == NULL()) {
-		int bar = putObjContainer(Q5OI, this);
+	if (giveItem(this, scavenge_target) == NULL()) {
+		int bar = putObjContainer(scavenge_target, this);
 	}
-	setObjVar(this, "ScavengeLastItemGotten", Q5OI);
+	setObjVar(this, "ScavengeLastItemGotten", scavenge_target);
 	return(0x00);
 }
 
@@ -343,11 +343,11 @@ trigger 0x012C enterrange(0x05) {
 			}
 		}
 		if (bow) {
-			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+			int direction = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				do_bow(this, Q602);
+				do_bow(this, direction);
 			} else {
-				curtsy(this, Q602);
+				curtsy(this, direction);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
@@ -369,25 +369,25 @@ trigger 0x012C enterrange(0x05) {
 	return(0x01)}
 
 trigger creation {
-	int Q60C = random(0x01, 0xC8);
-	int Q60J = 0x05;
-	Q60C = (Q60C * Q60J) - 0x01 + random(0x00, 0x02);
-	setDefaultTextHue(this, Q60C);
+	int hue = random(0x01, 0xC8);
+	int hue_factor = 0x05;
+	hue = (hue * hue_factor) - 0x01 + random(0x00, 0x02);
+	setDefaultTextHue(this, hue);
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc Q59O = getLocation(this);
-	setObjVar(this, "myJobLocation", Q59O);
+	loc home_loc = getLocation(this);
+	setObjVar(this, "myJobLocation", home_loc);
 	if (0x00) {
 		bark(this, "Setting my job location.");
 	}
 	string myHomeShop;
-	if (getSmallestArea(myHomeShop, Q59O)) {
+	if (getSmallestArea(myHomeShop, home_loc)) {
 		setObjVar(this, "myHomeShop", myHomeShop);
 	}
 	callBack(this, 0x64, 0x0C);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, Q59O, 0x03E8);
+	goLoiter(this, home_loc, 0x03E8);
 	setBehavior(this, 0x02);
 	return(0x01);
 }
@@ -2376,8 +2376,8 @@ trigger give {
 			}
 			if (is_food) {
 				bark(this, "This tasteth good.");
-				list Q5TW = 0x3C, 0x3B, 0x3A;
-				sfx(getLocation(this), Q5TW[random(0x00, 0x02)], 0x00);
+				list sound_ids = 0x3C, 0x3B, 0x3A;
+				sfx(getLocation(this), sound_ids[random(0x00, 0x02)], 0x00);
 			}
 			deleteObject(givenobj);
 			list gift_list;
@@ -2487,32 +2487,32 @@ function void say_random(list phrases) {
 }
 
 trigger 0x64 death {
-	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+	list death_phrases = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
 	if (isShopkeeper(this)) {
-		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+		death_phrases = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
 	}
-	say_random(Q4GU);
+	say_random(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
-	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
-	say_random(Q58D);
+	list phrases = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+	say_random(phrases);
 	return(0x01);
 }
 
 trigger 0x64 washit {
-	list Q58D;
+	list phrases;
 	if (damamt < 0x01) {
-		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
-		say_random(Q58D);
+		phrases = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+		say_random(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
-		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+		phrases = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
 	} else {
-		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+		phrases = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
 	}
-	say_random(Q58D);
+	say_random(phrases);
 	return(0x01);
 }

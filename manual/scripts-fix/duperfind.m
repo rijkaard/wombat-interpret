@@ -6,7 +6,7 @@ member int reagent_total;
 
 member int item_total;
 
-forward int check_list_totals(obj it, list Q514);
+forward int check_list_totals(obj it, list items);
 
 function int is_gold(obj item) {
 	int type = getObjType(item);
@@ -32,41 +32,41 @@ function int is_bolt(obj item) {
 	return(0x00);
 }
 
-function int check_item_totals(obj Q68D) {
-	if (is_reagent(Q68D)) {
-		reagent_total = reagent_total + getQuantity(Q68D);
+function int check_item_totals(obj item) {
+	if (is_reagent(item)) {
+		reagent_total = reagent_total + getQuantity(item);
 		if (reagent_total > 0x00013880) {
 			return(0x01);
 		}
 	}
-	if (is_gold(Q68D)) {
-		gold_total = gold_total + getQuantity(Q68D);
+	if (is_gold(item)) {
+		gold_total = gold_total + getQuantity(item);
 		if (gold_total > 0x00061A80) {
 			return(0x01);
 		}
 	}
-	if (is_bolt(Q68D)) {
-		item_total = item_total + getQuantity(Q68D);
+	if (is_bolt(item)) {
+		item_total = item_total + getQuantity(item);
 		if (item_total > 0x2710) {
 			return(0x01);
 		}
 	}
-	if (isContainer(Q68D)) {
-		list Q4E4;
-		getContents(Q4E4, Q68D);
-		if (check_list_totals(Q68D, Q4E4)) {
+	if (isContainer(item)) {
+		list contents;
+		getContents(contents, item);
+		if (check_list_totals(item, contents)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int check_list_totals(obj it, list Q514) {
-	obj Q68D;
-	int num = numInList(Q514);
+function int check_list_totals(obj it, list items) {
+	obj item;
+	int num = numInList(items);
 	for (int i = 0x00; i < num; i++) {
-		Q68D = Q514[i];
-		if (check_item_totals(Q68D)) {
+		item = items[i];
+		if (check_item_totals(item)) {
 			return(0x01);
 		}
 	}
@@ -75,20 +75,20 @@ function int check_list_totals(obj it, list Q514) {
 
 function int check_item_duped(obj it) {
 	if (isMobile(it)) {
-		list Q4O4;
-		getEquipment(Q4O4, it);
+		list equipment;
+		getEquipment(equipment, it);
 		obj bank = getItemAtSlot(it, 0x1D);
 		if (bank != NULL()) {
-			appendToList(Q4O4, bank);
+			appendToList(equipment, bank);
 		}
-		if (check_list_totals(it, Q4O4)) {
+		if (check_list_totals(it, equipment)) {
 			return(0x01);
 		}
 	}
 	if (isContainer(it)) {
-		list Q4E4;
-		getContents(Q4E4, it);
-		if (check_list_totals(it, Q4E4)) {
+		list contents;
+		getContents(contents, it);
+		if (check_list_totals(it, contents)) {
 			return(0x01);
 		}
 	}

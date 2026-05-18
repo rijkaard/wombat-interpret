@@ -28,7 +28,7 @@ member list circle8_spells;
 
 member int finished;
 
-forward void inscribe_spell(int Q5UT);
+forward void inscribe_spell(int spell_id);
 
 forward void clear_spell_lists();
 

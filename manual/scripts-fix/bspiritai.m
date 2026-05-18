@@ -18,9 +18,9 @@ forward void pursue_victim(obj victim);
 
 forward void apply_spirit_attack(obj victim, int damage);
 
-forward void Q5GP();
+forward void reset_pursuit();
 
-forward void prune_corpses(int Q68Q);
+forward void prune_corpses(int mode);
 
 forward void remove_players();
 

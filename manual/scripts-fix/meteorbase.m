@@ -21,7 +21,7 @@ function int apply_meteor_swarm(obj user, loc place) {
 			hit = 0x01;
 			if (hasScript(mob, "reflctor")) {
 				doMobAnimation(mob, 0x36B0, 0x0A, 0x0A, 0x00, 0x00);
-				int Q527 = apply_spell_damage(this, user, user, 0x04, 0x01);
+				int reflected_damage = apply_spell_damage(this, user, user, 0x04, 0x01);
 			} else {
 				int delay_ticks;
 				sfx(caster_loc, 0x0160, 0x00);

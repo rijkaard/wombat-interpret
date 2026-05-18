@@ -1,10 +1,10 @@
 inherits housedeed;
 
-function void setup_extras(obj Q5AO, loc Q5CV) {
+function void setup_extras(obj house, loc place) {
 	obj created;
 	loc pos;
-	if (Q5AO != NULL()) {
-		pos = Q5CV;
+	if (house != NULL()) {
+		pos = place;
 		changeLoc(pos, 0x05, 0x02, 0x07);
 		created = createGlobalObjectAt(0x1061, pos);
 		mark_for_multi_delete(created);

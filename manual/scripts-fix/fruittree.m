@@ -1,6 +1,6 @@
 inherits globals;
 
-forward void Q4N7();
+forward void drop_fruit();
 
 trigger creation {
 	int obj_type = getObjType(this);

@@ -1,0 +1,189 @@
+You are naming obfuscated Wombat script symbols for a 1998 Ultima Online shard.
+Q-codes (Q4P5, Q4NO, etc.) are OSI-internal identifiers. Replace them with concise snake_case names.
+
+RULES:
+- ALL names must be snake_case (never camelCase)
+- Function names: verb_noun format describing what it DOES (e.g. get_owner, collect_metals)
+- Locals/params: name what the variable HOLDS or REPRESENTS (e.g. target, count, metal_type)
+- Loop counters: prefer i, j, idx when context makes it obvious
+- Prefer short names — "count" over "item_count" when unambiguous
+- Don't repeat the script name unless necessary
+- Only name the Q-codes listed in TASK — do not rename already-resolved identifiers
+
+OUTPUT: a single JSON object. Key formats:
+  "script.QXXX"              → function name
+  "script.funcSig.QXXX"      → local variable or parameter
+
+Example:
+{
+  "alchemy.Q4DY": "brew_potion",
+  "alchemy.Q4DY.Q4Q1": "potion_strength",
+  "alchemy.mix_reagents.Q4XN": "keg"
+}
+
+TASK — name the following Q-coded symbols:
+
+--- duperfind — check_list_totals ---
+function int check_list_totals(obj it, list items) {
+	obj Q68D;
+	int num = numInList(items);
+	for (int i = 0x00; i < num; i++) {
+		Q68D = items[i];
+		if (check_item_totals(Q68D)) {
+			return(0x01);
+		}
+	}
+	return(0x00);
+}
+
+Symbols to name in duperfind:
+  "duperfind.check_list_totals.Q68D"
+
+--- escort — pick_city_dest ---
+function string pick_city_dest(obj this) {
+	list Q5JT = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
+	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	if (isInArea(dest, getLocation(this), 0x00)) {
+		dest = pick_city_dest(this);
+	}
+	return(dest);
+}
+
+--- escort — pick_dungeon_dest ---
+function string pick_dungeon_dest(obj this) {
+	list Q5JT = "dungn";
+	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	if (isInArea(dest, getLocation(this), 0x00)) {
+		dest = pick_city_dest(this);
+	}
+	return(dest);
+}
+
+Symbols to name in escort:
+  "escort.pick_city_dest.Q5JT"
+  "escort.pick_dungeon_dest.Q5JT"
+
+--- meteorbase — apply_meteor_swarm ---
+function int apply_meteor_swarm(obj user, loc place) {
+	int hit = 0x00;
+	int damage;
+	loc caster_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(caster_loc, place));
+	list nearby_mobs;
+	clearList(meteor_targets);
+	int crime_reported = 0x00;
+	spell_caster = user;
+	getMobsInRange(nearby_mobs, place, 0x02);
+	beginSequence();
+	for (int x = 0x00; x < numInList(nearby_mobs); x++) {
+		obj mob = nearby_mobs[x];
+		if (is_targetable_mobile(mob)) {
+			hit = 0x01;
+			if (hasScript(mob, "reflctor")) {
+				doMobAnimation(mob, 0x36B0, 0x0A, 0x0A, 0x00, 0x00);
+				int Q527 = apply_spell_damage(this, user, user, 0x04, 0x01);
+			} else {
+				int delay_ticks;
+				sfx(caster_loc, 0x0160, 0x00);
+				doMissile_Mob2Mob(user, mob, 0x36D4, 0x07, 0x00, 0x01);
+				if ((getDistanceInTiles(caster_loc, place)) > 0x06) {
+					delay_ticks = 0x02;
+				} else {
+					delay_ticks = 0x01;
+				}
+				callback(this, delay_ticks, 0x19);
+				appendToList(meteor_targets, mob);
+				if (!crime_reported) {
+					crime_reported = 0x01;
+					report_obj_aggression(spell_caster, mob, 0x02, 0x00);
+				}
+			}
+		}
+	}
+	endSequence(0x01);
+	schedule_cleanup_if_miss(this, hit);
+	return(hit);
+}
+
+Symbols to name in meteorbase:
+  "meteorbase.apply_meteor_swarm.Q527"
+
+--- quest — pick_item_type ---
+function int pick_item_type(obj Q5KS) {
+	list Q4OA = 0x0F06, 0x0F07, 0x0F08, 0x0F09, 0x0F0A, 0x0F0B, 0x0F0C, 0x0F0D, 0x0EB1, 0x0EB2, 0x0EB3, 0x0EB4, 0x0E9C, 0x0E9D, 0x0E9E, 0x0F45, 0x0F47, 0x0F43, 0x0F49, 0x0F4B, 0x13FB, 0x13B0, 0x0F4D, 0x1403, 0x0F62, 0x1405, 0x143D, 0x13B4, 0x1407, 0x0F5C, 0x143B, 0x1439, 0x1441, 0x143F, 0x13FF, 0x0F5E, 0x0F61, 0x13B8, 0x13B9, 0x13B6, 0x13F8, 0x0E89, 0x0F51, 0x0F50, 0x1401, 0x13B2, 0x0F4F, 0x13FD, 0x13DB, 0x13E2, 0x13DA, 0x13E1, 0x13D4, 0x13DC, 0x13DD, 0x1415, 0x1416, 0x1417, 0x1410, 0x1411, 0x141B, 0x1418, 0x1412, 0x1419, 0x13BF, 0x13C4, 0x13BE, 0x13C5, 0x13CB, 0x13D2, 0x13CC, 0x13D3, 0x13CE, 0x13EC, 0x13ED, 0x13F0, 0x13F1, 0x13EE, 0x13EF, 0x13EB, 0x13F2, 0x1409, 0x13BB, 0x13C0, 0x13BF, 0x1451, 0x1412, 0x1B72, 0x1B73, 0x1B74, 0x1B75, 0x1B76, 0x1B77, 0x1B78, 0x1B79, 0x1B7A, 0x1B7B, 0x0F84, 0x0F85, 0x0F86, 0x1086, 0x108B, 0x1087, 0x108A, 0x1085, 0x1088, 0x1089, 0x0F0F, 0x0F10, 0x0F11, 0x0F13, 0x0F15, 0x0F16, 0x0F18, 0x0F25, 0x0F26, 0x0FEF, 0x0FF0, 0x0FF1, 0x0FF2, 0x1F0B, 0x1545, 0x1547, 0x141B, 0x154B, 0x1549, 0x1F2D, 0x1F2E, 0x1F2F, 0x1F30, 0x1F31, 0x1F32, 0x1F33, 0x1F34, 0x1F35, 0x1F36, 0x1F37, 0x1F38, 0x1F39, 0x1F3A, 0x1F3B, 0x1F3C, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F3D, 0x1F3E, 0x1F3F, 0x1F40, 0x1F41, 0x1F42, 0x1F43, 0x1F44, 0x1F4D, 0x1F4E, 0x1F4F, 0x1F50, 0x1F51, 0x1F52, 0x1F53, 0x1F54, 0x1F55, 0x1F56, 0x1F57, 0x1F58, 0x1F59, 0x1F5A, 0x1F5B, 0x1F5C, 0x1F5D, 0x1F5E, 0x1F5F, 0x1F60, 0x1F61, 0x1F62, 0x1F63, 0x1F64, 0x1F65, 0x1F66, 0x1F67, 0x1F68, 0x1F69, 0x1F6A, 0x1F6B, 0x1F6C;
+	int Q615 = Q4OA[random(0x00, numInList(Q4OA) - 0x01)];
+	if (getNameByType(Q615) == "") {
+		return(pick_item_type(Q5KS));
+	}
+	if (getNameByType(Q615) == "unused") {
+		return(pick_item_type(Q5KS));
+	}
+	return(Q615);
+}
+
+--- quest — init_fetch_quest ---
+function void init_fetch_quest(obj Q5KS) {
+	obj Q4WD;
+	int Q511;
+	obj Q4P1;
+	int Q5D9 = random(0x00, 0x03);
+	Q511 = pick_item_type(Q5KS);
+	switch(Q5D9) {
+	default
+	case 0x00
+	case 0x01
+		break;
+	case 0x02
+	case 0x03
+		if (0x00) {
+			debugMessage("Specific item fetch attempted.");
+		}
+		Q4WD = pick_protagonist();
+		if (Q4WD == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			init_fetch_quest(Q5KS);
+			return();
+		}
+		Q4P1 = requestCreateObjectIn(Q511, getBackpack(Q4WD));
+		if (Q4P1 == NULL()) {
+			if (0x00) {
+				debugMessage("Specific item fetch aborted.");
+			}
+			init_fetch_quest(Q5KS);
+		}
+		setObjVar(Q4WD, "questReward", Q4P1);
+		setObjVar(Q5KS, "questItemHolder", Q4WD);
+		if (0x00) {
+			debugMessage("Adding next leg of quest.");
+		}
+		assign_quest(Q4WD);
+		break;
+	}
+	list Q5LW = "'Tis an odd hobby, but I collect ", "I cannot tell thee why, but I need ", "I have need of ", "I need to get ", "I could really use ", "I have great need of ", "I could use ", "'Tis my fondest hope to own ", "I wish to own ", "I would like ", "I badly need to get ", "I dearly wish to get ", "I dearly wish to obtain ", "I wish to obtain ", "I collect ", "I would like to have ", "I collect", "'Tis my life's work to obtain ", "I have always wished ", "I have always wanted ", "I have always desired ", "I have always dreamed of getting ";
+	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
+	create_reward(Q5KS, Q5D9);
+	setObjVar(Q5KS, "questFetchReason", Q59W);
+	if (0x00) {
+		debugMessage("Item type fetch quest activated.");
+	}
+	setObjVar(Q5KS, "questFetchObjType", Q511);
+	if (Q4P1 != NULL()) {
+		if (0x00) {
+			debugMessage("Specific item fetch quest activated.");
+		}
+		setObjVar(Q5KS, "questFetchObject", Q4P1);
+	}
+	if (Q5KS == NULL()) {
+		return();
+	}
+	attachScript(Q5KS, "quest_fetch_asker");
+	return();
+}
+
+Symbols to name in quest:
+  "quest.pick_item_type.Q4OA"
+  "quest.init_fetch_quest.Q4P1"
+
+Output only the JSON object with the keys listed above.

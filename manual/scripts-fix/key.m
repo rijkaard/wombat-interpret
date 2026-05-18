@@ -93,7 +93,7 @@ trigger targetobj {
 		textEntry(this, user, 0x16, 0x00, "");
 		return(0x00);
 	}
-	if (Q65M == 0x00) {
+	if (use_mode == 0x00) {
 		if (isMobile(usedon)) {
 			barkTo(usedon, user, "You can't unlock that!");
 			return(0x00);
@@ -146,7 +146,7 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	if (Q65M == 0x01) {
+	if (use_mode == 0x01) {
 		obj top_container = getTopmostContainer(usedon);
 		if (top_container != user) {
 			barkTo(usedon, user, "This key is unreachable.");

@@ -22,7 +22,7 @@ member int pending_damage;
 
 member obj melee_trig_target;
 
-forward void calc_breath_origin(obj me, int Q4OS);
+forward void calc_breath_origin(obj me, int facing);
 
 function void schedule_tick(obj me) {
 	int time = random(action_delay_min, action_delay_max);

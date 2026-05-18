@@ -1,6 +1,6 @@
 inherits sndfx;
 
-function Q6AA();
+function apply_damage();
 
 trigger creation {
 	callback(this, 0x14, 0x95);
@@ -15,7 +15,7 @@ trigger callback(0x95) {
 		x--;
 		obj mob = mobs[x];
 		if (isPlayer(mob)) {
-			Q6AA(mob);
+			apply_damage(mob);
 		}
 		;
 		;
