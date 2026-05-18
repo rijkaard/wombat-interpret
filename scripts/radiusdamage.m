@@ -13,9 +13,9 @@ trigger callback(0x95) {
 	int x = numInList(Q6AB);
 	while (x != 0x00) {
 		x--;
-		obj Q61K = Q6AB[x];
-		if (isPlayer(Q61K)) {
-			Q6AA(Q61K);
+		obj target = Q6AB[x];
+		if (isPlayer(target)) {
+			Q6AA(target);
 		}
 		;
 		;

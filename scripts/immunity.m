@@ -1,6 +1,6 @@
 inherits globals;
 
-function void apply_immunity_buff(obj Q61K, int Q4NC, int Q65M) {
+function void apply_immunity_buff(obj target, int Q4NC, int Q65M) {
 	switch(immunity_type) {
 	case 0x00
 		setObjVar(target, "poisonImmunity", 0x01);

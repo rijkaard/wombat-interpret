@@ -6,23 +6,23 @@ trigger creation {
 	}
 	int Q519 = getObjVar(this, "nonHuman");
 
-member int Q5U6;
+member int sfx_id;
 	switch(Q519) {
 	case 0x00
 		setDefaultTextHue(this, 0x22);
-		Q5U6 = 0x01B0;
+		sfx_id = 0x01B0;
 		break;
 	case 0x01
 		setDefaultTextHue(this, 0x59);
-		Q5U6 = 0x01D2;
+		sfx_id = 0x01D2;
 		break;
 	case 0x02
 		setDefaultTextHue(this, 0x3A);
-		Q5U6 = 0x01A2;
+		sfx_id = 0x01A2;
 		break;
 	case 0x03
 		setDefaultTextHue(this, 0x95);
-		Q5U6 = 0x01B6;
+		sfx_id = 0x01B6;
 		break;
 	default
 	}
@@ -90,7 +90,7 @@ function void generate_nonhuman_speech(obj this, int Q52S) {
 	}
 	toUpper(full_utterance, 0x00, 0x02);
 	bark(this, full_utterance);
-	sfx(getLocation(this), Q5U6, 0x00);
+	sfx(getLocation(this), sfx_id, 0x00);
 	return();
 }
 
@@ -193,29 +193,29 @@ function void bark_nonhuman_speech(list Q4OL) {
 }
 
 trigger 0x64 death {
-	list Q4GU = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
-	bark_nonhuman_speech(Q4GU);
+	list death_phrases = "Revenge!", "NOOooo!", "I... I...", "Me no die!", "Me die!", "Must... not die...", "Oooh, me hurt...", "Me dying?";
+	bark_nonhuman_speech(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
-	list Q58D = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
-	bark_nonhuman_speech(Q58D);
+	list phrases = "Ha! Thou dead!", "Thou not attack me! ", "Die!", "Die! Die!", "There!", "Thou, die!", "Fight me not!", "Ha! Be ghost now!";
+	bark_nonhuman_speech(phrases);
 	return(0x01);
 }
 
 trigger 0x64 washit {
-	list Q58D;
+	list phrases;
 	if (damamt < 0x01) {
-		Q58D = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
-		bark_nonhuman_speech(Q58D);
+		phrases = "Ha! Bad fighter!", "You miss!", "Bad aim!", "Enemy fight bad!", "Me fight better!", "Thou art doomed...";
+		bark_nonhuman_speech(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
-		Q58D = "Ouch!", "Me not hurt bad!", "Thou fight bad.", "Thy blows soft!", "You bad with weapon!";
+		phrases = "Ouch!", "Me not hurt bad!", "Thou fight bad.", "Thy blows soft!", "You bad with weapon!";
 	} else {
-		Q58D = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
+		phrases = "Ouch! Me hurt!", "No, kill me not!", "Me hurt!", "Away with thee!", "Oof! That hurt!", "Aaah! That hurt...", "Good blow!";
 	}
-	bark_nonhuman_speech(Q58D);
+	bark_nonhuman_speech(phrases);
 	return(0x01);
 }

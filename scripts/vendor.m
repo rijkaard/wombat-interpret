@@ -241,13 +241,13 @@ trigger objaccess(0x08) {
 	return(0x00);
 }
 
-function int Q4TH(obj item) {
+function int get_item_value(obj item) {
 	int val = 0x00;
 	if (isContainer(item)) {
 		list Q4E4;
 		getContents(Q4E4, item);
 		for (int i = numInList(Q4E4); i > 0x00; i--) {
-			val = val + Q4TH(Q4E4[0x00]);
+			val = val + get_item_value(Q4E4[0x00]);
 			removeItem(Q4E4, 0x00);
 		}
 	} else {
@@ -263,8 +263,8 @@ function int Q4TH(obj item) {
 	return(val);
 }
 
-function int Q4SP() {
-	int Q5MH = Q4TH(getBackpack(this)) / 0x01F4 + 0x14;
+function int get_daily_charge() {
+	int Q5MH = get_item_value(getBackpack(this)) / 0x01F4 + 0x14;
 	if (hasObjVar(this, "ownerMurderCount")) {
 		Q5MH = Q5MH * getObjVar(this, "ownerMurderCount");
 	}
@@ -287,7 +287,7 @@ function int get_gold_quantity_for_owner(obj owner) {
 	return(quantity);
 }
 
-function void Q5MO(obj user) {
+function void report_finances(obj user) {
 	if (!isEditing(user)) {
 		if (get_owner() != user) {
 			barkTo(this, user, "Why would you care?  You don't run this shop.");
@@ -298,7 +298,7 @@ function void Q5MO(obj user) {
 	int quantity = get_gold_quantity_for_owner(user);
 	int myAccount = getObjVar(this, "myAccount");
 	barkTo(this, user, "I am holding " + quantity + " gold for you.");
-	int Q5MH = Q4SP();
+	int Q5MH = get_daily_charge();
 	barkTo(this, user, "My current charge is " + Q5MH + " gold per day.");
 	int Q5DZ = (quantity + myAccount) / Q5MH;
 	int Q4NF = Q5DZ / 0x0C;
@@ -321,8 +321,8 @@ function void kill_vendor_on_death() {
 	return();
 }
 
-function int Q5HG() {
-	int Q5SX = Q4SP();
+function int deduct_daily_charge() {
+	int Q5SX = get_daily_charge();
 	int myAccount = getObjVar(this, "myAccount");
 	myAccount = myAccount - Q5SX;
 	if (myAccount < 0x00) {
@@ -342,7 +342,7 @@ function int Q5HG() {
 
 trigger callback(0x90) {
 	callback(this, 0x7080, 0x90);
-	return(Q5HG());
+	return(deduct_daily_charge());
 }
 
 trigger speech("*") {
@@ -455,7 +455,7 @@ trigger speech("*") {
 		collect_gold(speaker);
 		break;
 	case 0x04
-		Q5MO(speaker);
+		report_finances(speaker);
 		break;
 	}
 	return(0x00);

@@ -17,13 +17,13 @@ trigger creation {
 		return(0x01);
 	}
 
-member string Q59W = getObjVar(this, "questDeliverReason");
+member string reason = getObjVar(this, "questDeliverReason");
 
-member obj Q59U;
+member obj deliver_obj;
 
-member obj Q59I;
-	Q59U = getObjVar(this, "questDeliverObject");
-	Q59I = getObjVar(this, "questItemDestination");
+member obj destination;
+	deliver_obj = getObjVar(this, "questDeliverObject");
+	destination = getObjVar(this, "questItemDestination");
 	return(0x01);
 }
 
@@ -31,16 +31,16 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_quest_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = build_quest_greeting(target);
-	string Q612;
-	if (Q59U != NULL()) {
-		Q612 = getName(Q59U);
+	string intro_msg = build_quest_greeting(target);
+	string recipient_name;
+	if (deliver_obj != NULL()) {
+		recipient_name = getName(deliver_obj);
 	}
-	Q58D = Q58D + Q59W + Q612 + ". ";
-	Q58D = Q58D + "Couldst thou take this one to " + getName(Q59I) + "? ";
-	Q58D = Q58D + build_quest_reward_message(Q59I);
-	Q58D = Q58D + " Payment will be upon delivery. Say 'agreed' if thou dost agree.";
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = intro_msg + reason + recipient_name + ". ";
+	intro_msg = intro_msg + "Couldst thou take this one to " + getName(destination) + "? ";
+	intro_msg = intro_msg + build_quest_reward_message(destination);
+	intro_msg = intro_msg + " Payment will be upon delivery. Say 'agreed' if thou dost agree.";
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	setObjVar(this, "questJustAsked", target);
 	face_and_engage_target(this, target);
@@ -62,9 +62,9 @@ trigger speech("*") {
 		return(0x01);
 	}
 	bark(this, "I thank thee! In that case, I wash my hands of the task. Here is the item.");
-	setObjVar(Q59U, "valueless", 0x01);
-	if (giveItem(speaker, Q59U) == NULL()) {
-		int Q4TR = teleport(Q59U, getLocation(speaker));
+	setObjVar(deliver_obj, "valueless", 0x01);
+	if (giveItem(speaker, deliver_obj) == NULL()) {
+		int Q4TR = teleport(deliver_obj, getLocation(speaker));
 	}
 	removeObjVar(this, "questDeliverObject");
 	removeObjVar(this, "questItemDestination");

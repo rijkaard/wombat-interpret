@@ -1,6 +1,6 @@
 inherits housestuff;
 
-function void unlock_door_object(obj Q4XN) {
+function void unlock_door_object(obj item) {
 	if (hasScript(crystal_obj, "locked")) {
 		detachScript(crystal_obj, "locked");
 	}

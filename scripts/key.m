@@ -49,13 +49,13 @@ trigger use {
 		return(0x00);
 	}
 
-member int Q65M = 0x01;
+member int use_mode = 0x01;
 	if (hasObjVar(this, "whatIUnlock")) {
 		barkTo(this, user, "What shall I use this key on?");
-		Q65M = 0x00;
+		use_mode = 0x00;
 	} else {
 		barkTo(this, user, "This is a key blank.  Which key would you like to make a copy of?");
-		Q65M = 0x01;
+		use_mode = 0x01;
 	}
 	targetObj(user, this);
 	return(0x00);
@@ -93,7 +93,7 @@ trigger targetobj {
 		textEntry(this, user, 0x16, 0x00, "");
 		return(0x00);
 	}
-	if (Q65M == 0x00) {
+	if (use_mode == 0x00) {
 		if (isMobile(usedon)) {
 			barkTo(usedon, user, "You can't unlock that!");
 			return(0x00);
@@ -146,7 +146,7 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	if (Q65M == 0x01) {
+	if (use_mode == 0x01) {
 		obj Q5GA = getTopmostContainer(usedon);
 		if (Q5GA != user) {
 			barkTo(usedon, user, "This key is unreachable.");

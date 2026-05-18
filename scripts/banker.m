@@ -38,7 +38,7 @@ trigger speech("*") {
 	int balance = 0x02;
 	int Q5GG = 0x03;
 	obj Q606;
-	string Q58D;
+	string phrases;
 	obj Q5ZW;
 	if (speaker == this) {
 		return(0x00);
@@ -89,13 +89,13 @@ trigger speech("*") {
 			return(0x00);
 		}
 		Q618 = Q46S[Q690];
-		Q58D = "Thou hast withdrawn " + Q618 + " gold from thy account.";
-		bark(this, Q58D);
+		phrases = "Thou hast withdrawn " + Q618 + " gold from thy account.";
+		bark(this, phrases);
 		return(0x00);
 	}
 	if (Q4QI == balance) {
-		Q58D = "Thy current bank balance is " + amtGoldInBank(speaker) + " gold.";
-		bark(this, Q58D);
+		phrases = "Thy current bank balance is " + amtGoldInBank(speaker) + " gold.";
+		bark(this, phrases);
 		return(0x00);
 	}
 	if (Q4QI == Q5GG) {
@@ -106,7 +106,7 @@ trigger speech("*") {
 }
 
 trigger give {
-	string Q58D;
+	string phrases;
 	string Q5ZP;
 	int Q4QI = 0x00;
 	int Q45Y = 0x00;
@@ -124,8 +124,8 @@ trigger give {
 	Q4QI = depositIntoBank(giver, givenobj, Q45Y);
 	if (Q4QI == (0x00 - 0x01)) {
 		Q5ZP = Q45Y;
-		Q58D = "Thou hast deposited " + Q5ZP + " gold.");
-		bark(this, Q58D);
+		phrases = "Thou hast deposited " + Q5ZP + " gold.");
+		bark(this, phrases);
 		return(0x00);
 	}
 	if (Q4QI == 0x01) {

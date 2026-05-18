@@ -2,9 +2,9 @@ inherits globals;
 
 member list guilds;
 
-forward void notify_guilds_updated(list Q5CZ);
+forward void notify_guilds_updated(list guild_record);
 
-forward void notify_guilds_disbanded(obj Q4GS);
+forward void notify_guilds_disbanded(obj guild);
 
 trigger message("sendOtherGuilds") {
 	list Q4Q1;
@@ -74,20 +74,20 @@ trigger message("newGuild") {
 
 trigger message("deadGuild") {
 	list Q663;
-	obj Q4GS = args[0x00];
+	obj guild = args[0x00];
 	int Q4Y2;
 	int Q4QI;
 	obj Q4R6;
 	for (int i = 0x00; i < numInList(guilds); i++) {
 		Q4R6 = oprlist(guilds[i], 0x00);
-		if (Q4R6 == Q4GS) {
+		if (Q4R6 == guild) {
 			Q4Y2 = i;
 			Q4QI = 0x01;
 		}
 	}
 	if (Q4QI) {
 		removeItem(guilds, Q4Y2);
-		notify_guilds_disbanded(Q4GS);
+		notify_guilds_disbanded(guild);
 	}
 	return(0x00);
 }
@@ -117,10 +117,10 @@ trigger message("requestChangeName") {
 		return(0x01);
 	}
 	Q55K = oprlist(guilds[Q4Y2], 0x02);
-	list Q5CZ = sender, Q5CU, Q55K;
+	list guild_record = sender, Q5CU, Q55K;
 	removeItem(guilds, Q4Y2);
-	appendToList(guilds, Q5CZ);
-	notify_guilds_updated(Q5CZ);
+	appendToList(guilds, guild_record);
+	notify_guilds_updated(guild_record);
 	return(0x01);
 }
 
@@ -160,10 +160,10 @@ trigger message("requestChangeAbbr") {
 		}
 	}
 	Q55K = oprlist(guilds[Q4Y2], 0x01);
-	list Q5CZ = sender, Q55K, Q5CH, 0x00;
+	list guild_record = sender, Q55K, Q5CH, 0x00;
 	removeItem(guilds, Q4Y2);
-	appendToList(guilds, Q5CZ);
-	notify_guilds_updated(Q5CZ);
+	appendToList(guilds, guild_record);
+	notify_guilds_updated(guild_record);
 	list Q5DA = Q5CH;
 	multimessage(sender, "canChangeAbbr", Q5DA);
 	return(0x01);
@@ -180,7 +180,7 @@ function void notify_guilds_updated(list Q4B6) {
 	return();
 }
 
-function void notify_guilds_disbanded(obj Q4GS) {
+function void notify_guilds_disbanded(obj guild) {
 	list current_message_record;
 	obj guild;
 	int i;

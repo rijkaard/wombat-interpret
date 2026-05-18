@@ -12,16 +12,16 @@ trigger creation {
 	loc Q61V = getLocation(this);
 	loc Q64W;
 	loc Q4HQ;
-	int Q4NJ;
+	int city_id;
 	int Q4HH;
 	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
 	string Q5WM = Q4HH;
-	Q4NJ = get_city_index(Q46O);
-	if (Q4NJ == 0x029A) {
+	city_id = get_city_index(Q46O);
+	if (city_id == 0x029A) {
 		return(0x00);
 	}
-	Q4HQ = get_city_loc(Q4NJ);
-	Q4HR = get_city_name(Q4NJ);
+	Q4HQ = get_city_loc(city_id);
+	Q4HR = get_city_name(city_id);
 	setObjVar(this, "markLoc", Q4HQ);
 	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
 	return(0x00);
@@ -41,7 +41,7 @@ function int get_city_index(string Q46O) {
 	return(0x029A);
 }
 
-function loc get_city_loc(int Q4NJ) {
+function loc get_city_loc(int city_id) {
 	loc city_location = 0x0615, 0x0652, 0x0A;
 	switch(city_index) {
 	case 0x00
@@ -84,7 +84,7 @@ function loc get_city_loc(int Q4NJ) {
 	return(city_location);
 }
 
-function string get_city_name(int Q4NJ) {
+function string get_city_name(int city_id) {
 	string name = "Britain";
 	switch(city_index) {
 	case 0x00

@@ -19,7 +19,7 @@ forward int handle_location_query(obj , obj , string );
 forward int handle_shop_query(obj , obj , string );
 
 trigger message("getPriceModifier") {
-	int Q60J = 0x64;
+	int hue_factor = 0x64;
 	int guildMember = 0xFF;
 	int Q5SW = 0xFE;
 	if (hasObjVar(this, "guildMember")) {
@@ -29,12 +29,12 @@ trigger message("getPriceModifier") {
 		guildMember = getObjVar(sender, "guildMember");
 	}
 	if (Q5SW == guildMember) {
-		Q60J = Q60J - 0x0A;
+		hue_factor = hue_factor - 0x0A;
 	}
 	int Q5DJ = getNotoriety(sender);
 	Q5DJ = Q5DJ / 0x05;
-	Q60J = Q60J - Q5DJ;
-	return(Q60J);
+	hue_factor = hue_factor - Q5DJ;
+	return(hue_factor);
 }
 
 trigger speech("*") {
@@ -217,17 +217,17 @@ member obj scavenge_target = candidate_item;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string Q4Q1 = getName(Q5OI);
+		string Q4Q1 = getName(scavenge_target);
 		bark(this, "I found something to scavenge...");
 		bark(this, Q4Q1);
 	}
-	loc there = getLocation(Q5OI);
+	loc there = getLocation(scavenge_target);
 	int Q4ON = getDirectionInternal(getLocation(this), there);
 	face_and_animate_action(this, Q4ON);
-	if (giveItem(this, Q5OI) == NULL()) {
-		int bar = putObjContainer(Q5OI, this);
+	if (giveItem(this, scavenge_target) == NULL()) {
+		int bar = putObjContainer(scavenge_target, this);
 	}
-	setObjVar(this, "ScavengeLastItemGotten", Q5OI);
+	setObjVar(this, "ScavengeLastItemGotten", scavenge_target);
 	return(0x00);
 }
 
@@ -262,11 +262,11 @@ trigger 0x012C enterrange(0x05) {
 			bark(this, "Hello, I recognize you.");
 		}
 		if (getNotoriety(target) > 0x5A) {
-			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+			int direction = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				face_and_cast_action(this, Q602);
+				face_and_cast_action(this, direction);
 			} else {
-				face_and_animate_action(this, Q602);
+				face_and_animate_action(this, direction);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
@@ -288,20 +288,20 @@ trigger 0x012C enterrange(0x05) {
 	return(0x01)}
 
 trigger creation {
-	int Q60C = random(0x01, 0xC8);
-	int Q60J = 0x05;
-	Q60C = (Q60C * Q60J) - 0x01 + random(0x00, 0x02);
-	setDefaultTextHue(this, Q60C);
+	int hue = random(0x01, 0xC8);
+	int hue_factor = 0x05;
+	hue = (hue * hue_factor) - 0x01 + random(0x00, 0x02);
+	setDefaultTextHue(this, hue);
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc Q59O = getLocation(this);
-	setObjVar(this, "myJobLocation", Q59O);
+	loc home_loc = getLocation(this);
+	setObjVar(this, "myJobLocation", home_loc);
 	if (0x00) {
 		bark(this, "Setting my job location.");
 	}
 	string myHomeShop;
-	if (getSmallestArea(myHomeShop, Q59O)) {
+	if (getSmallestArea(myHomeShop, home_loc)) {
 		setObjVar(this, "myHomeShop", myHomeShop);
 	}
 	callBack(this, 0x64, 0x0C);
@@ -1851,8 +1851,8 @@ trigger convofunc("GetNeed") {
 }
 
 trigger convofunc("Leave") {
-	int Q602 = getDirectionInternal(getLocation(talker), getLocation(this));
-	faceHere(this, Q602);
+	int direction = getDirectionInternal(getLocation(talker), getLocation(this));
+	faceHere(this, direction);
 	removeObjVar(this, "lastSpokeTo");
 	setConvoRet("");
 	if (hasObjVar(this, "myBoss")) {
@@ -2046,18 +2046,18 @@ trigger give {
 			if (0x00) {
 				bark(this, "And the asker is learning.");
 			}
-			int Q5TI = getObjVar(this, "trainerSkillToTeach");
+			int skill_id = getObjVar(this, "trainerSkillToTeach");
 			int Q5U5 = getObjVar(giver, "trainingSkillToLearn");
 			removeObjVar(this, "trainerSkillToTeach");
 			removeObjVar(giver, "trainingSkillToLearn");
-			if (Q5TI == Q5U5) {
+			if (skill_id == Q5U5) {
 				if (0x00) {
 					bark(this, "And we agree on what to learn.");
 				}
-				int Q463;
-				int Q51L = getResource(Q463, givenobj, "gold", 0x03, 0x02);
+				int skill_diff;
+				int Q51L = getResource(skill_diff, givenobj, "gold", 0x03, 0x02);
 				if (0x00) {
-					string Q50R = Q463;
+					string Q50R = skill_diff;
 					bark(this, Q50R);
 					if (!Q51L) {
 						bark(this, "Failed to get gold resource on item.");
@@ -2067,26 +2067,26 @@ trigger give {
 					bark(this, "I require gold in payment!");
 					return(0x00);
 				}
-				if (Q463 < 0x0A) {
+				if (skill_diff < 0x0A) {
 					bark(this, "'Tis but a pittance! I require 10 gold at a minimum.");
 					return(0x00);
 				}
-				Q463 = Q463 / 0x0A;
-				if (Q463 > 0x00) {
+				skill_diff = skill_diff / 0x0A;
+				if (skill_diff > 0x00) {
 					if (0x00) {
 						bark(this, "And I was paid.");
 					}
-					if (Q463 > getSkillLevel(this, Q5TI)) {
+					if (skill_diff > getSkillLevel(this, skill_id)) {
 						if (0x00) {
 							bark(this, "Overpaid, even.");
 						}
-						Q463 = getSkillLevel(this, Q5TI) - getSkillLevel(giver, Q5TI);
+						skill_diff = getSkillLevel(this, skill_id) - getSkillLevel(giver, skill_id);
 					}
-					addSkillLevel(giver, Q5TI, Q463);
+					addSkillLevel(giver, skill_id, skill_diff);
 					bark(this, "Let me show thee something of how this is done.");
 					start_conversation_pause(this);
 					if ((isShopkeeper(this)) && (getObjType(givenobj) == 0x0EED)) {
-						int Q5B1 = depositIntoBank(this, givenobj, Q463);
+						int Q5B1 = depositIntoBank(this, givenobj, skill_diff);
 					} else {
 						if (!putObjContainer(givenobj, this)) {
 							if (teleport(givenobj, getLocation(this))) {

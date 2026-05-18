@@ -7,14 +7,14 @@ trigger creation {
 		return(0x01);
 	}
 
-member obj Q59U = getObjVar(this, "questDeliverObjectRec");
+member obj deliver_obj = getObjVar(this, "questDeliverObjectRec");
 	return(0x01);
 }
 
 trigger give {
 	int Q4QI = 0x00;
-	if (Q59U != NULL()) {
-		if (givenobj == Q59U) {
+	if (deliver_obj != NULL()) {
+		if (givenobj == deliver_obj) {
 			Q4QI = 0x01;
 		}
 	}

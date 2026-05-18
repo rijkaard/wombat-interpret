@@ -4,7 +4,7 @@ member int picking;
 
 member obj target;
 
-forward void prepare_polymorph_transformation(obj user, int Q4NC);
+forward void prepare_polymorph_transformation(obj user, int duration);
 
 function int apply_polymorph(obj user, int newType) {
 	int success = 0x00;
@@ -118,7 +118,7 @@ function void initiate_creature_selection(obj user) {
 	return();
 }
 
-function void prepare_polymorph_transformation(obj user, int Q4NC) {
+function void prepare_polymorph_transformation(obj user, int duration) {
 	obj equipped_item;
 	obj Q69F;
 	list removed_items_list;
@@ -141,5 +141,5 @@ function void prepare_polymorph_transformation(obj user, int Q4NC) {
 	}
 	setObjVar(user, "notMyItems", removed_items_list);
 	attachScript(user, "polychec");
-	callback(user, Q4NC, 0x14)return();
+	callback(user, duration, 0x14)return();
 }

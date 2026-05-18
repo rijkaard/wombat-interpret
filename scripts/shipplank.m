@@ -184,7 +184,7 @@ function void update_plank_on_recycle(int Q5T4, obj Q5IB, int oldtype) {
 	return;
 }
 
-function int teleport_off_plank(obj Q4XN, loc place, int Q4ID, int num) {
+function int teleport_off_plank(obj item, loc place, int Q4ID, int num) {
 	int result;
 	loc candidate_loc = place;
 	setZ(candidate_loc, getZ(candidate_loc) + 0x0F);

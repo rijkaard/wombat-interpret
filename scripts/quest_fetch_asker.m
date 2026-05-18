@@ -14,19 +14,19 @@ trigger creation {
 		}
 	}
 
-member string Q59W = getObjVar(this, "questFetchReason");
+member string fetch_reason = getObjVar(this, "questFetchReason");
 
-member int Q59V;
+member int fetch_obj_type;
 	if (hasObjVar(this, "questFetchObjType")) {
-		Q59V = getObjVar(this, "questFetchObjType");
+		fetch_obj_type = getObjVar(this, "questFetchObjType");
 	}
 
-member obj Q59U;
+member obj fetch_obj;
 
-member obj Q59N;
+member obj item_holder;
 	if (hasObjVar(this, "questFetchObject")) {
-		Q59U = getObjVar(this, "questFetchObject");
-		Q59N = getObjVar(this, "questItemHolder");
+		fetch_obj = getObjVar(this, "questFetchObject");
+		item_holder = getObjVar(this, "questItemHolder");
 	}
 	return(0x01);
 }
@@ -35,19 +35,19 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_quest_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = build_quest_greeting(target);
-	string Q612;
-	if (Q59U != NULL()) {
-		Q612 = getName(Q59U);
+	string intro_msg = build_quest_greeting(target);
+	string recipient_name;
+	if (fetch_obj != NULL()) {
+		recipient_name = getName(fetch_obj);
 	} else {
-		Q612 = getNameByType(Q59V) + "s";
+		recipient_name = getNameByType(fetch_obj_type) + "s";
 	}
-	Q58D = Q58D + Q59W + Q612 + ". ";
-	if (Q59N != NULL()) {
-		Q58D = Q58D + " " + getName(Q59N) + " hath one, I hear. ";
+	intro_msg = intro_msg + fetch_reason + recipient_name + ". ";
+	if (item_holder != NULL()) {
+		intro_msg = intro_msg + " " + getName(item_holder) + " hath one, I hear. ";
 	}
-	Q58D = Q58D + build_quest_reward_message(this);
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = intro_msg + build_quest_reward_message(this);
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	face_and_engage_target(this, target);
 	return(0x01);
@@ -55,13 +55,13 @@ trigger 0x64 enterrange(0x05) {
 
 trigger give {
 	int Q4QI = 0x00;
-	if (Q59U != NULL()) {
-		if (givenobj == Q59U) {
+	if (fetch_obj != NULL()) {
+		if (givenobj == fetch_obj) {
 			Q4QI = 0x01;
 		}
 	}
 	if (!Q4QI) {
-		if (getObjType(givenobj) == Q59V) {
+		if (getObjType(givenobj) == fetch_obj_type) {
 			Q4QI = 0x01;
 		}
 	}

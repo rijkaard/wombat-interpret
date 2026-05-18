@@ -1,10 +1,10 @@
 inherits housedeed;
 
-function void placeholder_cleanup_function(obj Q5AO, loc Q5CV) {
+function void placeholder_cleanup_function(obj house, loc place) {
 	obj Q63A;
 	loc Q5IO;
-	if (Q5AO != NULL()) {
-		Q5IO = Q5CV;
+	if (house != NULL()) {
+		Q5IO = place;
 		changeLoc(Q5IO, 0x03, 0x02, 0x07);
 		Q63A = createGlobalObjectAt(0x197A, Q5IO);
 		mark_for_multi_delete(Q63A);

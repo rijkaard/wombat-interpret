@@ -12,9 +12,9 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	callback(this, 0x0A, 0x4D);
 
-member int Q5VJ = 0x00;
+member int stage = 0x00;
 	systemMessage(this, "Select the poison you wish to use.");
-	Q5VJ = 0x01;
+	stage = 0x01;
 	targetObj(this, this);
 	return(0x00);
 }
@@ -30,24 +30,24 @@ trigger targetobj {
 		return(0x00);
 	}
 
-member obj Q5JG;
+member obj poison_potion;
 
-member int Q5H9;
-	if (Q5VJ == 0x01) {
+member int poison_power;
+	if (stage == 0x01) {
 		if ((isMobile(usedon)) || (getObjType(usedon) != 0x0F0A)) {
 			systemMessage(user, "That is not a poison potion.");
-			Q5VJ = 0x00;
+			stage = 0x00;
 			return(0x00);
 		}
-		Q5JG = usedon;
-		Q5H9 = getObjVar(usedon, "power");
-		Q5VJ = 0x02;
+		poison_potion = usedon;
+		poison_power = getObjVar(usedon, "power");
+		stage = 0x02;
 		systemMessage(user, "To what do you wish to apply the poison?");
 		targetObj(user, this);
 		return(0x00);
 	}
-	if (Q5VJ != 0x02) {
-		Q5VJ = 0x00;
+	if (stage != 0x02) {
+		stage = 0x00;
 		return(0x00);
 	}
 	int food = 0x00;
@@ -85,29 +85,29 @@ member int Q5H9;
 		if (!testSkill(user, 0x1E)) {
 			systemMessage(user, "You fail to apply a sufficient dose of poison on " + getWeaponName(usedon) + ".");
 			Q4NN = createGlobalObjectAt(0x0F0E, there);
-			destroyOne(Q5JG);
+			destroyOne(poison_potion);
 			return(0x00);
 		}
 		if (random(0x00, 0x64) < getSkillLevel(this, 0x1E)) {
 			systemMessage(user, "You apply a dose of poison to " + getWeaponName(usedon) + ".");
-			if (Q5H9 != 0x01) {
-				Q5H9--;
+			if (poison_power != 0x01) {
+				poison_power--;
 			} else {
-				Q5H9 = 0x01;
+				poison_power = 0x01;
 			}
-			setObjVar(usedon, "poison_strength", Q5H9);
+			setObjVar(usedon, "poison_strength", poison_power);
 			sfx(getLocation(user), 0x0247, 0x00);
 		} else {
 			systemMessage(user, "You apply a strong dose of poison to " + getWeaponName(usedon) + ".");
-			Q5H9;
-			setObjVar(usedon, "poison_strength", Q5H9);
+			poison_power;
+			setObjVar(usedon, "poison_strength", poison_power);
 			sfx(getLocation(user), 0x0247, 0x00);
 		}
 		attachScript(usedon, "poisweap");
 		setObjVar(usedon, "poison_chance", getSkillLevel(this, 0x1E) / 0x04);
-		setObjVar(usedon, "poison_left", (0x14 - (Q5H9 * 0x02)));
+		setObjVar(usedon, "poison_left", (0x14 - (poison_power * 0x02)));
 		Q4NN = createGlobalObjectAt(0x0F0E, there);
-		destroyOne(Q5JG);
+		destroyOne(poison_potion);
 		return(0x00);
 	} else {
 		if (!testSkill(user, 0x1E)) {
@@ -116,24 +116,24 @@ member int Q5H9;
 		}
 		if (getSkillLevel(this, 0x1E) < random(0x00, 0x64)) {
 			systemMessage(user, "You apply a dose of poison to " + getName(usedon) + ".");
-			if (Q5H9 > 0x01) {
-				Q5H9--;
+			if (poison_power > 0x01) {
+				poison_power--;
 			}
-			setObjVar(usedon, "poison_strength", Q5H9);
+			setObjVar(usedon, "poison_strength", poison_power);
 			sfx(getLocation(user), 0x0247, 0x00);
 		} else {
 			systemMessage(user, "You apply a strong dose of poison to " + getName(usedon) + ".");
-			if (Q5H9 < 0x05) {
-				Q5H9++;
+			if (poison_power < 0x05) {
+				poison_power++;
 			}
-			setObjVar(usedon, "poison_strength", Q5H9);
+			setObjVar(usedon, "poison_strength", poison_power);
 			sfx(getLocation(user), 0x0247, 0x00);
 		}
 		copyControllerInfo(usedon, user);
 		attachScript(usedon, "poisfood");
 		setObjVar(usedon, "poison_chance", getSkillLevel(this, 0x1E) / 0x04);
 		Q4NN = createGlobalObjectAt(0x0F0E, there);
-		destroyOne(Q5JG);
+		destroyOne(poison_potion);
 		return(0x00);
 	}
 	return(0x00);

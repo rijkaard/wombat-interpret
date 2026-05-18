@@ -118,20 +118,20 @@ function string get_destination_display_name(string Q5NW) {
 	return("somewhere");
 }
 
-function string Q5I5(obj this) {
+function string pick_city_dest(obj this) {
 	list Q5JT = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
 	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
-		dest = Q5I5(this);
+		dest = pick_city_dest(this);
 	}
 	return(dest);
 }
 
-function string Q5I6(obj this) {
+function string pick_dungeon_dest(obj this) {
 	list Q5JT = "dungn";
 	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
-		dest = Q5I5(this);
+		dest = pick_city_dest(this);
 	}
 	return(dest);
 }
@@ -155,10 +155,10 @@ trigger creation {
 	case 0x04
 	case 0x05
 	case 0x06
-		dest_code = Q5I5(this);
+		dest_code = pick_city_dest(this);
 		break;
 	case 0x07
-		dest_code = Q5I6(this);
+		dest_code = pick_dungeon_dest(this);
 		break;
 	}
 	post_bulletin_board_notice(this);

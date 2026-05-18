@@ -57,7 +57,7 @@ function int is_currency_object(obj b) {
 	return(0x00);
 }
 
-function int Q4Z0(obj t) {
+function int can_remove_from_sale(obj t) {
 	if (hasObjVar(t, "isLocked")) {
 		barkTo(get_owner(), get_owner(), "Locked items may not be made not-for-sale.");
 		return(0x01);
@@ -76,7 +76,7 @@ function int Q4Z0(obj t) {
 			getContents(Q4E4, t);
 			for (int i = numInList(Q4E4); i; i--) {
 				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
-					if (!Q4Z0(Q4E4[0x00])) {
+					if (!can_remove_from_sale(Q4E4[0x00])) {
 						barkTo(get_owner(), get_owner(), "To be not for sale, all contents of a container must be for sale.");
 						return(0x00);
 					}
@@ -115,7 +115,7 @@ function void checkStatus() {
 		}
 	}
 	if (get_vended_item_price() < 0x00) {
-		if (!Q4Z0(this)) {
+		if (!can_remove_from_sale(this)) {
 			setObjVar(this, "vendedPrice", getValue(this));
 		}
 	}
@@ -147,7 +147,7 @@ trigger textentry(0x1A) {
 	string Q5G1 = text;
 	removePrefix(text, Q5WX);
 	if (Q5G1 == text) {
-		if (Q4Z0(this)) {
+		if (can_remove_from_sale(this)) {
 			price = 0x00 - 0x01;
 		} else {
 			return(0x00);
@@ -219,7 +219,7 @@ trigger lookedat {
 	}
 	if (get_vended_item_price() < 0x00) {
 		Q5KK = "Not for sale.";
-		if (!Q4Z0(this)) {
+		if (!can_remove_from_sale(this)) {
 			setObjVar(this, "vendedPrice", getValue(this));
 			Q5KK = get_vended_item_price();
 		}

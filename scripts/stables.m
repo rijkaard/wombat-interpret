@@ -44,7 +44,7 @@ trigger message("stablescleanup") {
 	return(0x01);
 }
 
-function int obj_list_var_contains(obj Q61K, string Q5FM, obj Q4NJ) {
+function int obj_list_var_contains(obj target, string Q5FM, obj Q4NJ) {
 	if (!hasObjListVar(list_owner, list_var_name)) {
 		return(0x00);
 	}

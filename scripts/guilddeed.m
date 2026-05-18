@@ -2,53 +2,53 @@ inherits housestuff;
 
 trigger creation {
 
-member loc Q55H = 0x00, 0x00, (0x00 - 0x50);
+member loc placement_loc = 0x00, 0x00, (0x00 - 0x50);
 	setObjVar(this, "lookAtText", "a guild deed");
 	return(0x01);
 }
 
 trigger use {
 
-member obj Q4QV = user;
+member obj user = user;
 
 member obj myHome;
 	obj Q4UO;
-	if (hasObjVar(Q4QV, "guildstoneId")) {
-		barkTo(Q4QV, Q4QV, "You must resign from your current guild before founding another!");
+	if (hasObjVar(user, "guildstoneId")) {
+		barkTo(user, user, "You must resign from your current guild before founding another!");
 		return(0x00);
 	}
-	Q4UO = isAnyMultiBelow(getLocation(Q4QV));
+	Q4UO = isAnyMultiBelow(getLocation(user));
 	myHome = Q4UO;
 	if (myHome == NULL()) {
-		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or on a ship.");
+		barkTo(user, user, "You can only place a guildstone in a house or on a ship.");
 		return(0x00);
 	}
-	if (!check_mobile_has_house_key(myHome, Q4QV)) {
-		barkTo(Q4QV, Q4QV, "You can only place a guildstone in a house or ship you own!");
+	if (!check_mobile_has_house_key(myHome, user)) {
+		barkTo(user, user, "You can only place a guildstone in a house or ship you own!");
 		return(0x00);
 	}
 	if (has_guildstone(myHome)) {
-		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in a given house or ship.");
+		barkTo(user, user, "Only one guildstone may reside in a given house or ship.");
 		return(0x00);
 	}
 
-member loc Q4UM = getLocation(Q4QV);
-	systemMessage(Q4QV, "Enter the name of your new guild:");
-	textEntry(this, Q4QV, 0x1B, 0x00, "");
+member loc place = getLocation(user);
+	systemMessage(user, "Enter the name of your new guild:");
+	textEntry(this, user, 0x1B, 0x00, "");
 	return(0x00);
 }
 
 trigger textentry(0x1B) {
 	if (isObscene(text)) {
-		barkTo(Q4QV, Q4QV, "That name is not permissible.");
+		barkTo(user, user, "That name is not permissible.");
 		return(0x00);
 	}
 	if (button != 0x00) {
 		list Q53D = text, 0x01;
-		multiMessageToLoc(Q55H, "requestChangeName", Q53D);
+		multiMessageToLoc(placement_loc, "requestChangeName", Q53D);
 		return(0x00);
 	}
-	barkTo(Q4QV, Q4QV, "Placement of guildstone cancelled.");
+	barkTo(user, user, "Placement of guildstone cancelled.");
 	return(0x00);
 }
 
@@ -58,17 +58,17 @@ trigger message("cannotChangeName") {
 	string Q58D;
 	string Q5C2 = Q4E0[0x01];
 	Q58D = "There is already a guild named " + Q5C2 + " on this shard.";
-	barkTo(Q4QV, Q4QV, Q58D);
+	barkTo(user, user, Q58D);
 	return(0x01);
 }
 
 trigger message("canChangeName") {
 	string name = args[0x00];
 	string Q58D = "A new guild hath been founded, to be called " + name + "!";
-	barkTo(Q4QV, Q4QV, Q58D);
-	obj guild = createNoResObjectAt(0x0ED5, Q4UM);
+	barkTo(user, user, Q58D);
+	obj guild = createNoResObjectAt(0x0ED5, place);
 	if (!try_set_guildstone(myHome, guild)) {
-		barkTo(Q4QV, Q4QV, "Only one guildstone may reside in on a given house or ship.");
+		barkTo(user, user, "Only one guildstone may reside in on a given house or ship.");
 		deleteObject(guild);
 		return(0x00);
 	}

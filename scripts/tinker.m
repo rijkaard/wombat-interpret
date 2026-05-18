@@ -38,7 +38,7 @@ function int decrement_item_durability(obj user, obj Q66L) {
 	return(0x00);
 }
 
-function void place_item_with_message(obj Q68S, obj item, string Q56O) {
+function void place_item_with_message(obj user, obj item, string Q56O) {
 	obj player_backpack = getBackpack(target_player);
 	string delivery_message = item_message_text;
 	if (isValid(player_backpack) && canHold(player_backpack, item)) {

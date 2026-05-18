@@ -22,7 +22,7 @@ forward void strike_target(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void remove_shields_by_type(int Q68Q);
+forward void remove_shields_by_type(int use_secondary);
 
 forward void remove_dual_weapons();
 
@@ -40,8 +40,8 @@ trigger creation {
 		setItem(target_scores, 0x01, Q5GY);
 	}
 	remove_dual_weapons();
-	int Q68Q = 0x00;
-	remove_shields_by_type(Q68Q);
+	int use_secondary = 0x00;
+	remove_shields_by_type(use_secondary);
 	if (0x00 < numInList(target_list)) {
 		callback(self_obj, 0x05, 0x2F);
 		select_and_pursue_target();
@@ -52,7 +52,7 @@ trigger creation {
 	return(0x00);
 }
 
-function void remove_shields_by_type(int Q68Q) {
+function void remove_shields_by_type(int use_secondary) {
 	if (use_secondary_list == 0x00) {
 		if (0x00 < numInList(target_list)) {
 			for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
@@ -205,8 +205,8 @@ trigger callback(0x34) {
 		for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
 			setItem(nearby_scores, 0x01, Q5GY);
 		}
-		int Q68Q = 0x01;
-		remove_shields_by_type(Q68Q);
+		int use_secondary = 0x01;
+		remove_shields_by_type(use_secondary);
 		if (0x00 < numInList(nearby_mobs)) {
 			for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
 				int Q4XM = getObjType(nearby_mobs[Q5CI]);
@@ -245,8 +245,8 @@ trigger callback(0x35) {
 	for (int Q5GY; Q5GY < numInList(nearby_mobs); Q5GY++) {
 		setItem(nearby_scores, 0x01, Q5GY);
 	}
-	int Q68Q = 0x01;
-	remove_shields_by_type(Q68Q);
+	int use_secondary = 0x01;
+	remove_shields_by_type(use_secondary);
 	if (0x00 < numInList(nearby_mobs)) {
 		for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
 			int Q4XM = getObjType(nearby_mobs[Q5CI]);

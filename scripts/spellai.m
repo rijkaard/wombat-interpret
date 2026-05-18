@@ -34,13 +34,13 @@ member int adjusted_spell_level;
 
 member int spell_scroll_type;
 
-forward void Q4O9(obj Q5DM);
+forward void try_cast_spell(obj caster);
 
-forward int consume_mana_if_available(obj user, int Q55B);
+forward int consume_mana_if_available(obj user, int mana_cost);
 
 forward int get_adjusted_spell_level(int selected_spell_level);
 
-forward void Q5UO(obj Q5DM);
+forward void pick_and_cast_spell(obj caster);
 
 member list spell_list;
 
@@ -288,24 +288,24 @@ trigger creation {
 	return(0x01);
 }
 
-function void Q5UO(obj Q5DM) {
-	obj target = getFirstVisableTargetInRange(Q5DM, 0x09);
+function void pick_and_cast_spell(obj caster) {
+	obj target = getFirstVisableTargetInRange(caster, 0x09);
 	if (target == NULL()) {
 		return();
 	}
 	loc there = getLocation(target);
-	int Q4WB = getCurHP(Q5DM);
-	cur_mana = getCurMana(Q5DM);
-	int intelligence = getIntelligence(Q5DM);
+	int Q4WB = getCurHP(caster);
+	cur_mana = getCurMana(caster);
+	int intelligence = getIntelligence(caster);
 	if (!hasObjVar(this, "spellCastersLevel")) {
 		return();
 	}
-	caster_level = getObjVar(Q5DM, "spellCastersLevel");
+	caster_level = getObjVar(caster, "spellCastersLevel");
 	int Q4Y4;
 	if (!getCompileFlag(0x01)) {
-		Q4Y4 = getNotoriety(Q5DM);
+		Q4Y4 = getNotoriety(caster);
 	} else {
-		Q4Y4 = getKarmaLevel(Q5DM);
+		Q4Y4 = getKarmaLevel(caster);
 	}
 	int Q5UN;
 	int Q5X7;
@@ -410,7 +410,7 @@ function void Q5UO(obj Q5DM) {
 		if (Q4AY < Q4GM) {
 			Q4OE = (pick_neutral_spell_level() - 0x10);
 			if (Q4OE == (0x00 - 0x10)) {
-				Q5UO(this);
+				pick_and_cast_spell(this);
 				return();
 			}
 			spell_scroll_type = Q5BK[Q4OE * 0x03];
@@ -422,7 +422,7 @@ function void Q5UO(obj Q5DM) {
 		if (Q4AY < neutral) {
 			Q4OE = (pick_good_spell_level() - 0x13);
 			if (Q4OE == (0x00 - 0x13)) {
-				Q5UO(this);
+				pick_and_cast_spell(this);
 				return();
 			}
 			spell_scroll_type = Q4U0[Q4OE * 0x03];
@@ -440,30 +440,30 @@ function void Q5UO(obj Q5DM) {
 	} else {
 		Q4OE = (get_spell_power_threshold() - 0x1A);
 		if (Q4OE == (0x00 - 0x1A)) {
-			Q5UO(this);
+			pick_and_cast_spell(this);
 			return();
 		}
 		spell_scroll_type = Q4O6[Q4OE * 0x03];
 		targetType = Q4O6[(Q4OE * 0x03) + 0x01];
 		Q5MQ = Q4O6[(Q4OE * 0x03) + 0x02];
 	}
-	obj scroll = createGlobalObjectIn(spell_scroll_type, Q5DM);
+	obj scroll = createGlobalObjectIn(spell_scroll_type, caster);
 	if (scroll == NULL()) {
 		return();
 	}
 	obj Q4GD;
 	loc Q4GE;
-	if (consume_mana_if_available(Q5DM, Q5MQ) == 0x00) {
+	if (consume_mana_if_available(caster, Q5MQ) == 0x00) {
 		deleteObject(scroll);
 		list Q5DR;
 		shortcallback(this, 0x01, 0x48);
 		return();
 	}
-	setObjVar(scroll, "user", Q5DM);
+	setObjVar(scroll, "user", caster);
 	string Q65H = targetType;
 	switch(targetType) {
 	case 0x01
-		Q4GD = Q5DM;
+		Q4GD = caster;
 		setObjVar(scroll, "target", Q4GD);
 		break;
 	case 0x02
@@ -477,15 +477,15 @@ function void Q5UO(obj Q5DM) {
 	default
 	}
 	shortcallback(scroll, 0x00, 0x49);
-	callback(Q5DM, 0x03, 0x48);
+	callback(caster, 0x03, 0x48);
 	return();
 }
 
-function void Q4O9(obj Q5DM) {
-	if (getNumTargets(Q5DM) <= 0x00) {
+function void try_cast_spell(obj caster) {
+	if (getNumTargets(caster) <= 0x00) {
 		return();
 	}
-	Q5UO(Q5DM);
+	pick_and_cast_spell(caster);
 	return();
 }
 
@@ -505,7 +505,7 @@ trigger washit {
 	return(on_attacked(this, attacker));
 }
 
-function int consume_mana_if_available(obj user, int Q55B) {
+function int consume_mana_if_available(obj user, int mana_cost) {
 	if (mana_cost > (getCurMana(this))) {
 		return(0x00);
 	}
@@ -583,6 +583,6 @@ trigger callback(0x48) {
 }
 
 trigger callback(0x2D) {
-	Q4O9(this);
+	try_cast_spell(this);
 	return(0x01);
 }

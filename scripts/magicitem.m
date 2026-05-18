@@ -2,14 +2,14 @@ inherits identify;
 
 member list seen_by;
 
-forward void track_looker(obj Q4GA);
+forward void track_looker(obj owner);
 
 forward int has_seen_item(obj looker);
 
 trigger lookedat {
 	if (hasObjVar(this, "owner")) {
-		obj Q4GA = getObjVar(this, "owner");
-		track_looker(Q4GA);
+		obj owner = getObjVar(this, "owner");
+		track_looker(owner);
 	}
 	string name;
 	name = get_item_description(this);
@@ -34,7 +34,7 @@ trigger creation {
 	return(0x00);
 }
 
-function void track_looker(obj Q4GA) {
+function void track_looker(obj owner) {
 	if (isInList(seen_by, player)) {
 		for (int list_index = 0x00; list_index < numInList(seen_by); list_index++) {
 			obj current_player = seen_by[list_index];

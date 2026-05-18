@@ -1,11 +1,11 @@
 inherits sndfx;
 
 trigger 0x01F4 enterrange(0x05) {
-	list Q5JT = "Ho ho ho!", "Happy holidays!", "A merry season to thee!", "Enjoy the holidays!", "Ho ho ho! Happy holidays!", "May thy holidays be joyful!", "Enjoy the season!", "I wish thee the joy of the season!", "I wish thee joy! Ho ho ho!", "Naughty or nice? Hmm.", "Where IS Rudolph? He's never this late.", "Dancer, Prancer, don't wander off.", "If I only had a sleigh...", "I think I'm going to cause a worldwide shortage of coal this year.", "British? Coal or a fruitcake? Hmm.", "Hmm, coal, or a fruitcake for Blackthorn?", "Hmm, I seem to have lost some weight.";
-	string Q58D = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	list greetings = "Ho ho ho!", "Happy holidays!", "A merry season to thee!", "Enjoy the holidays!", "Ho ho ho! Happy holidays!", "May thy holidays be joyful!", "Enjoy the season!", "I wish thee the joy of the season!", "I wish thee joy! Ho ho ho!", "Naughty or nice? Hmm.", "Where IS Rudolph? He's never this late.", "Dancer, Prancer, don't wander off.", "If I only had a sleigh...", "I think I'm going to cause a worldwide shortage of coal this year.", "British? Coal or a fruitcake? Hmm.", "Hmm, coal, or a fruitcake for Blackthorn?", "Hmm, I seem to have lost some weight.";
+	string greeting = greetings[random(0x00, numInList(greetings) - 0x01)];
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(target)));
 	animateMobile(this, 0x21, 0x05, 0x01, 0x00, 0x01);
-	ebarkTo(this, target, Q58D);
+	ebarkTo(this, target, greeting);
 	return(0x01);
 }
 
@@ -53,9 +53,9 @@ trigger give {
 				}
 			}
 		}
-		string Q58D;
-		Q58D = "Thou art giving me " + Q60X + "?";
-		bark(this, Q58D);
+		string greeting;
+		greeting = "Thou art giving me " + Q60X + "?";
+		bark(this, greeting);
 		obj Q60Y;
 		int Q5ZP;
 		int Q4NA;

@@ -33,7 +33,7 @@ function void update_keyring_appearance(obj Q5NV, int add) {
 	return;
 }
 
-function int has_unlock_target(obj Q4XN) {
+function int has_unlock_target(obj item) {
 	return(hasObjVar(crystal_obj, "whatIUnlock"));
 }
 
@@ -103,7 +103,7 @@ trigger give {
 	return(0x00);
 }
 
-function int detach_object_script(obj Q4XN, string Q5OK) {
+function int detach_object_script(obj item, string Q5OK) {
 	if (hasScript(crystal_obj, script_name)) {
 		detachScript(crystal_obj, script_name);
 		return(0x01);

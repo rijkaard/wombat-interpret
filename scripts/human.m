@@ -38,7 +38,7 @@ trigger message("armageddon") {
 }
 
 trigger message("getMyPriceModifier") {
-	int Q60J = 0x00;
+	int hue_factor = 0x00;
 	int guildMember = 0xFF;
 	int Q5SW = 0xFE;
 	if (hasObjVar(this, "guildMember")) {
@@ -48,7 +48,7 @@ trigger message("getMyPriceModifier") {
 		guildMember = getObjVar(sender, "guildMember");
 	}
 	if (Q5SW == guildMember) {
-		Q60J = Q60J - 0x0A;
+		hue_factor = hue_factor - 0x0A;
 	}
 	int Q5DJ;
 	if (!getCompileFlag(0x01)) {
@@ -58,19 +58,19 @@ trigger message("getMyPriceModifier") {
 		Q5DJ = getKarmaLevel(sender);
 		Q5DJ = Q5DJ * 0x05;
 	}
-	Q60J = Q60J - Q5DJ;
-	int Q44U = Q60J;
+	hue_factor = hue_factor - Q5DJ;
+	int Q44U = hue_factor;
 	if (Q44U < 0x00) {
 		Q44U = Q44U * (0x00 - 0x01);
 	}
 	string x = Q44U;
-	if (Q60J > 0x00) {
+	if (hue_factor > 0x00) {
 		bark(this, "Thou'rt not welcome as a customer here. I shall charge thee a premium of " + x + " above my normal price.");
 	}
-	if (Q60J < 0x00) {
+	if (hue_factor < 0x00) {
 		bark(this, "'Tis an honor to have thee as a patron. Please accept a discount of " + x + " on my wares!");
 	}
-	intRet(Q60J);
+	intRet(hue_factor);
 	return(0x01);
 }
 
@@ -271,17 +271,17 @@ member obj scavenge_item = target;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string Q4Q1 = getName(Q5OI);
+		string Q4Q1 = getName(scavenge_target);
 		bark(this, "I found something to scavenge...");
 		bark(this, Q4Q1);
 	}
-	loc there = getLocation(Q5OI);
+	loc there = getLocation(scavenge_target);
 	int Q4ON = getDirectionInternal(getLocation(this), there);
 	face_and_animate_action(this, Q4ON);
-	if (giveItem(this, Q5OI) == NULL()) {
-		int bar = putObjContainer(Q5OI, this);
+	if (giveItem(this, scavenge_target) == NULL()) {
+		int bar = putObjContainer(scavenge_target, this);
 	}
-	setObjVar(this, "ScavengeLastItemGotten", Q5OI);
+	setObjVar(this, "ScavengeLastItemGotten", scavenge_target);
 	return(0x00);
 }
 
@@ -343,11 +343,11 @@ trigger 0x012C enterrange(0x05) {
 			}
 		}
 		if (bow) {
-			int Q602 = getDirectionInternal(getLocation(this), getLocation(target));
+			int direction = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				face_and_cast_action(this, Q602);
+				face_and_cast_action(this, direction);
 			} else {
-				face_and_animate_action(this, Q602);
+				face_and_animate_action(this, direction);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
@@ -369,25 +369,25 @@ trigger 0x012C enterrange(0x05) {
 	return(0x01)}
 
 trigger creation {
-	int Q60C = random(0x01, 0xC8);
-	int Q60J = 0x05;
-	Q60C = (Q60C * Q60J) - 0x01 + random(0x00, 0x02);
-	setDefaultTextHue(this, Q60C);
+	int hue = random(0x01, 0xC8);
+	int hue_factor = 0x05;
+	hue = (hue * hue_factor) - 0x01 + random(0x00, 0x02);
+	setDefaultTextHue(this, hue);
 	if (!isShopkeeper(this)) {
 		return(0x01);
 	}
-	loc Q59O = getLocation(this);
-	setObjVar(this, "myJobLocation", Q59O);
+	loc home_loc = getLocation(this);
+	setObjVar(this, "myJobLocation", home_loc);
 	if (0x00) {
 		bark(this, "Setting my job location.");
 	}
 	string myHomeShop;
-	if (getSmallestArea(myHomeShop, Q59O)) {
+	if (getSmallestArea(myHomeShop, home_loc)) {
 		setObjVar(this, "myHomeShop", myHomeShop);
 	}
 	callBack(this, 0x64, 0x0C);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, Q59O, 0x03E8);
+	goLoiter(this, home_loc, 0x03E8);
 	setBehavior(this, 0x02);
 	return(0x01);
 }
@@ -1992,8 +1992,8 @@ trigger convofunc("GetNeed") {
 }
 
 trigger convofunc("Leave") {
-	int Q602 = getDirectionInternal(getLocation(talker), getLocation(this));
-	faceHere(this, Q602);
+	int direction = getDirectionInternal(getLocation(talker), getLocation(this));
+	faceHere(this, direction);
 	removeObjVar(this, "lastSpokeTo");
 	setConvoRet("");
 	if (hasObjVar(this, "myBoss")) {
@@ -2216,18 +2216,18 @@ trigger give {
 			if (0x00) {
 				bark(this, "And the asker is learning.");
 			}
-			int Q5TI = getObjVar(this, "trainerSkillToTeach");
+			int skill_id = getObjVar(this, "trainerSkillToTeach");
 			int Q5U5 = getObjVar(giver, "trainingSkillToLearn");
 			removeObjVar(this, "trainerSkillToTeach");
 			removeObjVar(giver, "trainingSkillToLearn");
-			if (Q5TI == Q5U5) {
+			if (skill_id == Q5U5) {
 				if (0x00) {
 					bark(this, "And we agree on what to learn.");
 				}
-				int Q463;
-				int Q51L = getResource(Q463, givenobj, "gold", 0x03, 0x02);
+				int train_cost;
+				int Q51L = getResource(train_cost, givenobj, "gold", 0x03, 0x02);
 				if (0x00) {
-					string Q50R = Q463;
+					string Q50R = train_cost;
 					bark(this, Q50R);
 					if (!Q51L) {
 						bark(this, "Failed to get gold resource on item.");
@@ -2237,26 +2237,26 @@ trigger give {
 					bark(this, "I require gold in payment!");
 					return(0x00);
 				}
-				if (Q463 < 0x0A) {
+				if (train_cost < 0x0A) {
 					bark(this, "'Tis but a pittance! I require 10 gold at a minimum.");
 					return(0x00);
 				}
-				if (Q463 > 0x00) {
+				if (train_cost > 0x00) {
 					if (0x00) {
 						bark(this, "And I was paid.");
 					}
-					int Q55U = (getSkillLevelNoStat(this, Q5TI) / 0x03) - getSkillLevelNoStat(giver, Q5TI);
-					if (Q463 > Q55U) {
+					int Q55U = (getSkillLevelNoStat(this, skill_id) / 0x03) - getSkillLevelNoStat(giver, skill_id);
+					if (train_cost > Q55U) {
 						if (0x00) {
 							bark(this, "Overpaid, even.");
 						}
-						Q463 = Q55U;
+						train_cost = Q55U;
 					}
-					addSkillLevel(giver, Q5TI, Q463);
+					addSkillLevel(giver, skill_id, train_cost);
 					bark(this, "Let me show thee something of how this is done.");
 					start_conversation_pause(this);
 					if ((isShopkeeper(this)) && (getObjType(givenobj) == 0x0EED)) {
-						int Q5B1 = depositIntoBank(this, givenobj, Q463);
+						int Q5B1 = depositIntoBank(this, givenobj, train_cost);
 					} else {
 						deleteObject(givenobj);
 					}
@@ -2316,9 +2316,9 @@ trigger give {
 				}
 			}
 		}
-		string Q58D;
-		Q58D = "Thou art giving me " + Q60X + "?";
-		bark(this, Q58D);
+		string phrases;
+		phrases = "Thou art giving me " + Q60X + "?";
+		bark(this, phrases);
 		start_conversation_pause(this);
 		obj Q60Y;
 		int Q5ZP;
@@ -2376,8 +2376,8 @@ trigger give {
 			}
 			if (Q4Z4) {
 				bark(this, "This tasteth good.");
-				list Q5TW = 0x3C, 0x3B, 0x3A;
-				sfx(getLocation(this), Q5TW[random(0x00, 0x02)], 0x00);
+				list sound_ids = 0x3C, 0x3B, 0x3A;
+				sfx(getLocation(this), sound_ids[random(0x00, 0x02)], 0x00);
 			}
 			deleteObject(givenobj);
 			list Q4XZ;
@@ -2429,16 +2429,16 @@ trigger give {
 				return(0x00);
 			}
 			replyTo(this, giver, "@InternalAcceptItem");
-			Q58D = "Please accept ";
+			phrases = "Please accept ";
 			i = getObjType(Q60Y);
-			Q58D = Q58D + getArticle(i);
-			Q58D = Q58D + " ";
-			Q58D = Q58D + getName(Q60Y);
-			Q58D = Q58D + ".";
+			phrases = phrases + getArticle(i);
+			phrases = phrases + " ";
+			phrases = phrases + getName(Q60Y);
+			phrases = phrases + ".";
 			if (giveItem(giver, Q60Y) == NULL()) {
 				i = teleport(Q60Y, getLocation(giver));
 			}
-			bark(this, Q58D);
+			bark(this, phrases);
 			intRet(0x01);
 			return(0x00);
 		}
@@ -2487,32 +2487,32 @@ function void bark_random_message(list Q4OL) {
 }
 
 trigger 0x64 death {
-	list Q4GU = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
+	list death_phrases = "I shall be avenged!", "NOOooo!", "I... I...", "No, I don't want to die...", "Argh! I am slain!", "Must stay... on feet...", "Oooh, that doth hurt...", "Am I dying?";
 	if (isShopkeeper(this)) {
-		Q4GU = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
+		death_phrases = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
 	}
-	bark_random_message(Q4GU);
+	bark_random_message(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
-	list Q58D = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
-	bark_random_message(Q58D);
+	list phrases = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
+	bark_random_message(phrases);
 	return(0x01);
 }
 
 trigger 0x64 washit {
-	list Q58D;
+	list phrases;
 	if (damamt < 0x01) {
-		Q58D = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
-		bark_random_message(Q58D);
+		phrases = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
+		bark_random_message(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
-		Q58D = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
+		phrases = "Ouch! Thou didst scratch me!", "Barely a flesh wound. Canst thou not do better?", "Pfft, thou fightest badly.", "Surely thou canst hit harder than that!", "A bare touch... Thou dost not wield thy weapon well!";
 	} else {
-		Q58D = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
+		phrases = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
 	}
-	bark_random_message(Q58D);
+	bark_random_message(phrases);
 	return(0x01);
 }

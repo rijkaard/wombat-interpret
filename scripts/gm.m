@@ -10,7 +10,7 @@ trigger creation {
 
 member string guildName;
 
-member int Q59L;
+member int my_guild;
 	loc Q4VS = getLocation(this);
 	setObjVar(this, "myGuildLocation", Q4VS);
 	setLoiterMode(this, 0x01);
@@ -23,7 +23,7 @@ member int Q59L;
 	if (!Q608) {
 		setObjVar(this, "guildMember", 0x00);
 	}
-	Q59L = Q608;
+	my_guild = Q608;
 	switch(Q608) {
 	case 0x00
 		guildName = "Default Guild of Superheroic Non-Player Characters";
@@ -92,7 +92,7 @@ trigger speech("*") {
 	string Q618;
 	list args;
 	int Q608;
-	string Q58D;
+	string phrases;
 	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
@@ -102,7 +102,7 @@ trigger speech("*") {
 		if (Q618 == "join" || (Q618 == "member")) {
 			if (hasObjVar(speaker, "guildMember")) {
 				Q608 = getObjVar(speaker, "guildMember");
-				if (Q608 != Q59L) {
+				if (Q608 != my_guild) {
 					bark(this, "Thou must resign from thy other guild first.");
 					return(0x00);
 				}
@@ -116,7 +116,7 @@ trigger speech("*") {
 		if (Q618 == "resign" || (Q618 == "quit")) {
 			if (hasObjVar(speaker, "guildMember")) {
 				Q608 = getObjVar(speaker, "guildMember");
-				if (Q608 != Q59L) {
+				if (Q608 != my_guild) {
 					bark(this, "Thou dost not belong to my guild!");
 					return(0x00);
 				}
@@ -126,8 +126,8 @@ trigger speech("*") {
 			}
 		}
 		if (Q618 == "guild" || (Q618 == "guilds")) {
-			Q58D = "I am a Guildmaster of the " + guildName + ". Art thou interested in joining?");
-			bark(this, Q58D);
+			phrases = "I am a Guildmaster of the " + guildName + ". Art thou interested in joining?");
+			bark(this, phrases);
 			return(0x00);
 		}
 	}
@@ -152,14 +152,14 @@ trigger give {
 		}
 		Q4Q1 = putObjContainer(givenobj, this);
 		deleteObject(givenobj);
-		string Q58D = "Welcome to the " + guildName + "!";
+		string phrases = "Welcome to the " + guildName + "!";
 		Q608 = getObjVar(this, "guildMember");
 		if (Q608 == 0x03) {
-			Q58D = Q58D + " Fellow thieves and beggars shall not bother thee now.";
+			phrases = phrases + " Fellow thieves and beggars shall not bother thee now.";
 		} else {
-			Q58D = Q58D + " Thou shalt find that fellow members shall grant thee lower prices in shops.";
+			phrases = phrases + " Thou shalt find that fellow members shall grant thee lower prices in shops.";
 		}
-		bark(this, Q58D);
+		bark(this, phrases);
 		setObjVar(giver, "guildMember", Q608);
 		return(0x00);
 	}

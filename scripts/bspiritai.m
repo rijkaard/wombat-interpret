@@ -20,7 +20,7 @@ forward void apply_spirit_attack(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void remove_artifact_by_mode(int Q68Q);
+forward void remove_artifact_by_mode(int mode);
 
 forward void remove_invalid_artifact_items();
 
@@ -35,8 +35,8 @@ trigger creation {
 		setItem(target_score_list, 0x01, Q5GY);
 	}
 	remove_invalid_artifact_items();
-	int Q68Q = 0x00;
-	remove_artifact_by_mode(Q68Q);
+	int mode = 0x00;
+	remove_artifact_by_mode(mode);
 	if (0x00 < numInList(target_list)) {
 		shortcallback(this, 0x03, 0x2F);
 		select_and_pursue();
@@ -47,7 +47,7 @@ trigger creation {
 	return(0x00);
 }
 
-function void remove_artifact_by_mode(int Q68Q) {
+function void remove_artifact_by_mode(int mode) {
 	if (artifact_mode_flag == 0x00) {
 		if (0x00 < numInList(target_list)) {
 			for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
@@ -210,8 +210,8 @@ trigger callback(0x34) {
 		for (int Q5GY; Q5GY < numInList(nearby_mob_list); Q5GY++) {
 			setItem(nearby_score_list, 0x01, Q5GY);
 		}
-		int Q68Q = 0x01;
-		remove_artifact_by_mode(Q68Q);
+		int mode = 0x01;
+		remove_artifact_by_mode(mode);
 		if (0x00 < numInList(nearby_mob_list)) {
 			for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
 				int Q4XM = getObjType(nearby_mob_list[Q5CI]);
@@ -253,8 +253,8 @@ trigger callback(0x35) {
 	for (int Q5GY; Q5GY < numInList(nearby_mob_list); Q5GY++) {
 		setItem(nearby_score_list, 0x01, Q5GY);
 	}
-	int Q68Q = 0x01;
-	remove_artifact_by_mode(Q68Q);
+	int mode = 0x01;
+	remove_artifact_by_mode(mode);
 	if (0x00 < numInList(nearby_mob_list)) {
 		for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
 			int Q4XM = getObjType(nearby_mob_list[Q5CI]);

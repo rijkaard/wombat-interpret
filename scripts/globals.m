@@ -128,7 +128,7 @@ function int deduplicate_list(list Q5AG) {
 	return(duplicate_count);
 }
 
-function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
+function void remove_invis_and_hidesk(obj target, int Q5MG) {
 	if (isInvisible(target_obj)) {
 		setInvisible(target_obj, 0x00);
 	}
@@ -140,14 +140,14 @@ function void remove_invis_and_hidesk(obj Q61K, int Q5MG) {
 	return();
 }
 
-function void reveal(obj Q61K) {
+function void reveal(obj target) {
 	remove_invis_and_hidesk(target, 0x01);
 	return();
 }
 
-function void hide(obj Q61K) {
-	if (!isInvisible(Q61K)) {
-		setInvisible(Q61K, 0x01);
+function void hide(obj target) {
+	if (!isInvisible(target)) {
+		setInvisible(target, 0x01);
 	}
 	return();
 }
@@ -296,7 +296,7 @@ function int count_objects_in_range(obj user, int Q4KF, loc Q5HP) {
 	return(count);
 }
 
-function void reveal_and_notify(obj Q61K) {
+function void reveal_and_notify(obj target) {
 	remove_invis_and_hidesk(target, 0x00);
 	list args;
 	message(target, "uninvis", args);

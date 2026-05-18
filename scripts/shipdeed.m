@@ -1,6 +1,6 @@
 inherits shipstuff;
 
-function int create_ship_key(obj Q4H5, obj user, obj Q5AO, int bank) {
+function int create_ship_key(obj ship, obj user, obj Q5AO, int bank) {
 	loc Q4VS = getLocation(user);
 	list available_key_types = 0x100E, 0x100F, 0x1010, 0x1013;
 	int num = random(0x00, (numInList(available_key_types) - 0x01));

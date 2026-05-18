@@ -4,9 +4,9 @@ trigger creation {
 	setObjVar(this, "isDown", 0x01);
 	loc Q4YC = getLocation(this);
 
-member int Q4YE = getZ(Q4YC);
+member int z_down = getZ(Q4YC);
 
-member int Q4W1 = Q4YE + 0x14;
+member int z_up = z_down + 0x14;
 	return(0x01);
 }
 
@@ -64,7 +64,7 @@ trigger callback(0x45) {
 	loc Q4VS = getLocation(this);
 	int Q6A0 = getZ(Q4VS);
 	if (hasObjVar(this, "isUp")) {
-		if (Q6A0 == Q4W1) {
+		if (Q6A0 == z_up) {
 			removeObjVar(this, "isInMotion");
 			sfx(getLocation(this), 0xEE, 0x00);
 			return(0x00);
@@ -76,7 +76,7 @@ trigger callback(0x45) {
 		return(0x00);
 	}
 	if (hasObjVar(this, "isDown")) {
-		if (Q6A0 == Q4YE) {
+		if (Q6A0 == z_down) {
 			sfx(getLocation(this), 0xEE, 0x00);
 			removeObjVar(this, "isInMotion");
 			return(0x00);

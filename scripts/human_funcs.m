@@ -403,12 +403,12 @@ member int facing_dir = dir;
 }
 
 trigger pathfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 
 trigger pathnotfound(0x05) {
-	faceHere(this, Q5M8);
+	faceHere(this, facing_dir);
 	return(0x00);
 }
 
@@ -501,7 +501,7 @@ function int get_current_target_count(obj this) {
 	return(numInList(current_targets));
 }
 
-function int is_object_in_guard_list(obj this, obj Q61K) {
+function int is_object_in_guard_list(obj this, obj target) {
 	if (hasObjVar(this, "guardList")) {
 		list guard_list;
 		getObjListVar(guard_list, this, "guardList");
@@ -579,7 +579,7 @@ function int is_famous_target(obj this, obj target) {
 	return(0x00);
 }
 
-function int check_static_objects_at_location(obj this, obj Q61K) {
+function int check_static_objects_at_location(obj this, obj target) {
 	list static_objects_list;
 	getStaticObjectsAt(static_objects_list, getLocation(target_obj));
 	if (0x00) {

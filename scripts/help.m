@@ -1,56 +1,56 @@
 inherits globals;
 
-function void notify_browser_starting(obj Q4XN) {
+function void notify_browser_starting(obj player) {
 	systemMessageHued(crystal_obj, 0x35, "Please wait for your web browser to start...");
 	return();
 }
 
-function void show_problem_description_prompt(obj Q4XN) {
+function void show_problem_description_prompt(obj player) {
 	systemMessageHued(crystal_obj, 0x35, "Please enter a description of your problem:");
 	return();
 }
 
-function void send_help_request(obj Q4XN) {
+function void send_help_request(obj player) {
 	systemMessageHued(crystal_obj, 0x35, "Your help request has been entered.");
 	systemMessageHued(crystal_obj, 0x35, "The next available game master will respond as soon as possible.");
 	return();
 }
 
-forward void close_help_menu(obj Q4XN, int Q44T);
+forward void close_help_menu(obj player, int cancelled);
 
-forward void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text);
+forward void submit_help_request(obj player, int call_type, string category, string text);
 
-forward void close_if_done_or_invalid(obj Q4XN, int num, int Q65M);
+forward void close_if_done_or_invalid(obj player, int num, int category);
 
-forward void queue_help_request(obj Q4XN);
+forward void queue_help_request(obj player);
 
-forward void open_gameplay_issues_menu(obj Q4XN);
+forward void open_gameplay_issues_menu(obj player);
 
-forward void open_technical_billing_menu(obj Q4XN);
+forward void open_technical_billing_menu(obj player);
 
-forward void open_gameplay_info_menu(obj Q4XN);
+forward void open_gameplay_info_menu(obj player);
 
-forward void open_tech_support_methods_menu(obj Q4XN);
+forward void open_tech_support_methods_menu(obj player);
 
-forward void show_phone_support_info(obj Q4XN);
+forward void show_phone_support_info(obj player);
 
-forward void show_email_support_info(obj Q4XN);
+forward void show_email_support_info(obj player);
 
-forward void show_billing_support_info(obj Q4XN);
+forward void show_billing_support_info(obj player);
 
-forward void show_help_general(obj Q4XN);
+forward void show_help_general(obj player);
 
-forward void show_help_character(obj Q4XN);
+forward void show_help_character(obj player);
 
-forward void show_help_lost_items(obj Q4XN);
+forward void show_help_lost_items(obj player);
 
-forward void show_help_item_usage(obj Q4XN);
+forward void show_help_item_usage(obj player);
 
-forward void show_help_invisible_items(obj Q4XN);
+forward void show_help_invisible_items(obj player);
 
-forward void show_help_skill_loss(obj Q4XN);
+forward void show_help_skill_loss(obj player);
 
-function void close_help_menu(obj Q4XN, int Q44T) {
+function void close_help_menu(obj player, int cancelled) {
 	if (was_cancelled) {
 		systemMessageHued(crystal_obj, 0x35, "Help request aborted.");
 	}
@@ -67,7 +67,7 @@ function int check_gm_available(obj it) {
 	return(0x01);
 }
 
-function void track_help_system_calls(obj Q4XN, int Q5L3) {
+function void track_help_system_calls(obj player, int call_type) {
 	if (call_type_id == 0x01) {
 		int num = 0x00;
 		if (hasObjVar(crystal_obj, "calls")) {
@@ -79,7 +79,7 @@ function void track_help_system_calls(obj Q4XN, int Q5L3) {
 	return();
 }
 
-function void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text) {
+function void submit_help_request(obj player, int call_type, string category, string text) {
 	string message = category;
 	concat(message, ": ");
 	string loc_str;
@@ -98,14 +98,14 @@ function void submit_help_request(obj Q4XN, int Q5L3, string Q65M, string text) 
 	return();
 }
 
-function void close_if_done_or_invalid(obj Q4XN, int num, int Q65M) {
+function void close_if_done_or_invalid(obj player, int num, int category) {
 	if ((num == 0x00) || (!isValid(player))) {
 		close_help_menu(this, cancelled);
 	}
 	return();
 }
 
-function void queue_help_request(obj Q4XN) {
+function void queue_help_request(obj player) {
 	callback(crystal_obj, 0x78, 0x70);
 	return();
 }
@@ -122,7 +122,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void open_gameplay_issues_menu(obj Q4XN) {
+function void open_gameplay_issues_menu(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "CHARACTER IS PHYSICALLY STUCK:  This type of call can only be handled by a Game Master.  Game Master hours are 2:00pm to 12:00am CST.");
@@ -138,7 +138,7 @@ function void open_gameplay_issues_menu(obj Q4XN) {
 	return();
 }
 
-function void open_technical_billing_menu(obj Q4XN) {
+function void open_technical_billing_menu(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "TECHNICAL SUPPORT:  Sound or video problems, client crashes, lag, latency, or other technical issues.  You may try to resolve these issues through our web page trouble-shooter, email, or you may speak to a technical support representative directly.");
@@ -154,7 +154,7 @@ function void open_technical_billing_menu(obj Q4XN) {
 	return();
 }
 
-function void open_gameplay_info_menu(obj Q4XN) {
+function void open_gameplay_info_menu(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "GENERAL HINTS / GAMEPLAY QUESTIONS:  If you need a hint or just a push in the right direction, select this option.");
@@ -170,7 +170,7 @@ function void open_gameplay_info_menu(obj Q4XN) {
 	return();
 }
 
-function void open_tech_support_methods_menu(obj Q4XN) {
+function void open_tech_support_methods_menu(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "PHONE SUPPORT:  For information on phone support, choose this option.");
@@ -186,7 +186,7 @@ function void open_tech_support_methods_menu(obj Q4XN) {
 	return();
 }
 
-function void show_phone_support_info(obj Q4XN) {
+function void show_phone_support_info(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "Select this option to return to the main page.");
@@ -198,7 +198,7 @@ function void show_phone_support_info(obj Q4XN) {
 	return();
 }
 
-function void show_email_support_info(obj Q4XN) {
+function void show_email_support_info(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "Select this option to return to the main page.");
@@ -210,7 +210,7 @@ function void show_email_support_info(obj Q4XN) {
 	return();
 }
 
-function void show_billing_support_info(obj Q4XN) {
+function void show_billing_support_info(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "If you were not able to find the information you needed through the web page, you may also try to call (512) 434-HELP.  A representative will be available to help you from 10:00am to 7:00pm CST (M-F).  We do break from 1:00pm to 2:00pm for lunch.");
@@ -224,7 +224,7 @@ function void show_billing_support_info(obj Q4XN) {
 	return();
 }
 
-function void show_help_general(obj Q4XN) {
+function void show_help_general(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "If you were not able to find the information you needed through the web page, you may also write our e-mail support at:  support@owo.com");
@@ -240,7 +240,7 @@ function void show_help_general(obj Q4XN) {
 	return();
 }
 
-function void show_help_character(obj Q4XN) {
+function void show_help_character(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "ITEMS:  If you have lost an item, cannot use an item, have a problem with an item, or have general item questions.  Select this option.");
@@ -252,7 +252,7 @@ function void show_help_character(obj Q4XN) {
 	return();
 }
 
-function void show_help_lost_items(obj Q4XN) {
+function void show_help_lost_items(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "SUBMIT:  Submit a bug report.");
@@ -266,7 +266,7 @@ function void show_help_lost_items(obj Q4XN) {
 	return();
 }
 
-function void show_help_item_usage(obj Q4XN) {
+function void show_help_item_usage(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
@@ -276,7 +276,7 @@ function void show_help_item_usage(obj Q4XN) {
 	return();
 }
 
-function void show_help_invisible_items(obj Q4XN) {
+function void show_help_invisible_items(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "If you have tried both of these options, select this option to have a call entered into the Game Master queue, and someone will come to help you as soon as possible.");
@@ -286,7 +286,7 @@ function void show_help_invisible_items(obj Q4XN) {
 	return();
 }
 
-function void show_help_skill_loss(obj Q4XN) {
+function void show_help_skill_loss(obj player) {
 	list report_menu_options;
 	appendToList(report_menu_options, 0x00);
 	appendToList(report_menu_options, "To visit the web site and see the skill documentation, select this option.");

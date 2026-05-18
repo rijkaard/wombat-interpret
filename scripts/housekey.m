@@ -36,7 +36,7 @@ function int key_unlocks_house(obj key, obj house) {
 	return(0x00);
 }
 
-function int toggle_lockdown(obj key, obj Q68S, obj it) {
+function int toggle_lockdown(obj key, obj user, obj it) {
 	loc where = getLocation(user);
 	obj house = get_nearby_house_for_user(user, where);
 	if (!isValid(house)) {

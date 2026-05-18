@@ -80,17 +80,17 @@ trigger creation {
 	disableBehaviors(this);
 	setObjVar(this, "isPrisoner", 0x01);
 
-member string Q5L1;
+member string location_code;
 	list Q5JS = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
-	Q5L1 = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
+	location_code = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
 
-member string Q5L2 = get_location_description(Q5L1);
+member string location_desc = get_location_description(location_code);
 
-member string Q67O;
+member string villains;
 	if (!hasObjVar(this, "questVillains")) {
-		Q67O = "orcs";
+		villains = "orcs";
 	} else {
-		Q67O = getObjVar(this, "questVillains");
+		villains = getObjVar(this, "questVillains");
 	}
 	obj Q48I = findClosestBBoard(getLocation(this));
 	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
@@ -100,7 +100,7 @@ member string Q67O;
 	if (!Q4QX) {
 		Q496 = "the woods";
 	}
-	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + Q67O + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
+	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + villains + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
 	setObjVar(Q58D, "postText", postText);
 	setObjVar(this, "myBoardPost", Q58D);
 	return(0x01);
@@ -160,7 +160,7 @@ trigger use {
 	removeObjVar(this, "isPrisoner");
 	followNpc(this, user, 0x00);
 	setObjVar(this, "myRescuer", user);
-	string Q58D = "I thank thee! If thou dost take me to " + Q5L2 + ", I am sure that thou wilt be rewarded!";
+	string Q58D = "I thank thee! If thou dost take me to " + location_desc + ", I am sure that thou wilt be rewarded!";
 	bark(this, Q58D);
 	callback(this, 0x05, 0x01);
 	return(0x00);
@@ -177,7 +177,7 @@ trigger speech("*") {
 }
 
 trigger callback(0x01) {
-	if (!isInArea(Q5L1, getLocation(this), 0x00)) {
+	if (!isInArea(location_code, getLocation(this), 0x00)) {
 		callBack(this, 0x05, 0x01);
 		return(0x01);
 	}

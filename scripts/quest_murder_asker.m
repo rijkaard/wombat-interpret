@@ -10,9 +10,9 @@ trigger creation {
 		return(0x01);
 	}
 
-member string Q59W = getObjVar(this, "questMurderReason");
+member string reason = getObjVar(this, "questMurderReason");
 
-member obj Q5A3 = getObjVar(this, "questMurderVictim");
+member obj victim = getObjVar(this, "questMurderVictim");
 	setNotoriety(this, 0x00 - 0x63);
 	return(0x01);
 }
@@ -21,8 +21,8 @@ trigger 0x64 enterrange(0x05) {
 	if (!is_valid_quest_target(this, target)) {
 		return(0x01);
 	}
-	string Q58D = build_quest_greeting(target) + Q59W + ". Bring me " + getHisHer(Q5A3) + " head as proof of the deed. " + build_quest_reward_message(this);
-	setObjVar(this, "questIntroMessage", Q58D);
+	string intro_msg = build_quest_greeting(target) + reason + ". Bring me " + getHisHer(victim) + " head as proof of the deed. " + build_quest_reward_message(this);
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	face_and_engage_target(this, target);
 	return(0x01);
@@ -33,9 +33,9 @@ trigger give {
 		return(0x01);
 	}
 	obj head = getObjVar(givenobj, "questMurderObjTag");
-	if (head != Q5A3) {
-		string Q58D = "This is not the head of mine enemy! " + Q59W + build_murder_justification_text() + build_quest_reward_message(this);
-		bark(this, Q58D);
+	if (head != victim) {
+		string intro_msg = "This is not the head of mine enemy! " + reason + build_murder_justification_text() + build_quest_reward_message(this);
+		bark(this, intro_msg);
 		return(0x00);
 	}
 	complete_quest_and_reward(this, giver, 0x00);

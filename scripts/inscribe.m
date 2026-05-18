@@ -28,7 +28,7 @@ member list circle8_spells;
 
 member int finished;
 
-forward void inscribe_spell(int Q5UT);
+forward void inscribe_spell(int spell_id);
 
 forward void clear_all_spell_lists();
 
@@ -429,7 +429,7 @@ trigger typeselected(0x24) {
 	return(0x00);
 }
 
-function void inscribe_spell(int Q5UT) {
+function void inscribe_spell(int spell_id) {
 	list reagents;
 	populate_spell_reagents(reagents, spell_index);
 	loc caster_loc = getLocation(caster);

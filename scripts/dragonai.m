@@ -22,7 +22,7 @@ member int pending_damage;
 
 member obj melee_trig_target;
 
-forward void adjust_projectile_position(obj me, int Q4OS);
+forward void adjust_projectile_position(obj me, int facing);
 
 function void schedule_dragon_action(obj me) {
 	int time = random(action_delay_min, action_delay_max);
@@ -68,8 +68,8 @@ function int try_special_attack(obj me, obj target) {
 
 trigger callback(0x2F) {
 	int damage = (getCurHP(this) / 0x0A);
-	int Q4OS = getFacing(this);
-	adjust_projectile_position(this, Q4OS);
+	int facing = getFacing(this);
+	adjust_projectile_position(this, facing);
 	if (melee_mode == 0x00) {
 		int Q4AY = random(0x01, 0x64);
 		if (Q4AY > 0x21) {
@@ -101,7 +101,7 @@ trigger callback(0x19) {
 	return(0x00);
 }
 
-function void adjust_projectile_position(obj me, int Q4OS) {
+function void adjust_projectile_position(obj me, int facing) {
 	user_loc = getLocation(me);
 	switch(facing_dir) {
 	case 0x00

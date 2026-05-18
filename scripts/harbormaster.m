@@ -81,7 +81,7 @@ function obj dock_ship(obj ship, loc where) {
 	return(claim_ticket);
 }
 
-function void request_docking_fee(obj user, obj Q4XN) {
+function void request_docking_fee(obj user, obj item) {
 	if (amtGoldInBank(user) < 0x19) {
 		barkTo(this, user, "Thou dost not have 25 gold in thy bank account.");
 		return();

@@ -2,7 +2,7 @@ inherits sk_table;
 
 trigger creation {
 
-member int Q5VJ = 0x00;
+member int state = 0x00;
 
 member int badSound;
 
@@ -27,13 +27,13 @@ trigger message("useSkill") {
 			goodSound = getObjVar(Q60D, "goodSound");
 			badSound = getObjVar(Q60D, "badSound");
 			systemMessage(this, "Whom do you wish to entice?");
-			Q5VJ = 0x02;
+			state = 0x02;
 			targetObj(this, this);
 			return(0x00);
 		}
 	}
 	systemMessage(this, "What instrument shall you play?");
-	Q5VJ = 0x01;
+	state = 0x01;
 	targetObj(this, this);
 	return(0x00);
 }
@@ -43,7 +43,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	int Q603;
-	switch(Q5VJ) {
+	switch(state) {
 	case 0x01
 		Q603 = 0x02;
 		break;
@@ -64,13 +64,13 @@ trigger targetobj {
 		systemMessage(user, "You can't see that.");
 		return(0x00);
 	}
-	if (Q5VJ == 0x01) {
+	if (state == 0x01) {
 		if (!hasObjVar(usedon, "isInstrument")) {
 			systemMessage(user, "That is not a musical instrument.");
-			Q5VJ = 0x00;
+			state = 0x00;
 			return(0x00);
 		}
-		Q5VJ = 0x02;
+		state = 0x02;
 		setObjVar(user, "lastInstrument", usedon);
 		badSound = getObjVar(usedon, "badSound");
 		goodSound = getObjVar(usedon, "goodSound");

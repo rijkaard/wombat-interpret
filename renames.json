@@ -6982,5 +6982,15 @@
   "tutwisp.Q54E": "ranger_loc",
   "tutwisp.Q5FN": "board",
   "vortexai.Q68Q": "use_secondary",
-  "werewolf.Q646": "user"
+  "werewolf.Q646": "user",
+  "prisoner.Q67O": "villains",
+  "tutwisp.Q5HA": "pack",
+  "tutwisp.Q54D": "armorer_loc",
+  "tutwisp.Q54I": "waypoint_loc",
+  "tutwisp.Q5GT": "sage",
+  "tutwisp.Q5F1": "armorer",
+  "tutwisp.Q5GI": "provisioner",
+  "tutwisp.Q5GK": "ranger",
+  "poisonsk.Q5JG": "poison_potion",
+  "poisonsk.Q5H9": "poison_power"
 }

@@ -2,9 +2,9 @@ inherits globals;
 
 trigger creation {
 
-member int Q4XI = 0x00;
+member int asked = 0x00;
 
-member int Q5YX = 0x00;
+member int taught = 0x00;
 	return(0x01);
 }
 
@@ -24,45 +24,45 @@ trigger speech("*") {
 	split(text, arg);
 	for (int i = 0x00; i < numInList(text); i++) {
 		Q698 = text[i];
-		if (((Q698 == "tracking") || (Q698 == "track") || (Q698 == "hunt")) && !Q5YX) {
+		if (((Q698 == "tracking") || (Q698 == "track") || (Q698 == "hunt")) && !taught) {
 			bark(this, "You would like to learn tracking, eh?  Are you perchance going after that dragon?");
-			Q4XI = 0x01;
+			asked = 0x01;
 			return(0x00);
 		}
 		if (Q698 == "dragon") {
-			if (!Q5YX) {
+			if (!taught) {
 				bark(this, "What of the dragon, are you on the hunt for it?");
-				Q4XI = 0x01;
+				asked = 0x01;
 			} else {
 				bark(this, "I am just relieved that the terrible monster will be dead soon.");
 			}
 			return(0x00);
 		}
-		if (((Q698 == "no") || (Q698 == "nope") || (Q698 == "n") || (Q698 == "nay")) && !Q5YX) {
-			if (Q4XI) {
+		if (((Q698 == "no") || (Q698 == "nope") || (Q698 == "n") || (Q698 == "nay")) && !taught) {
+			if (asked) {
 				bark(this, "That is a shame, the town was hoping someone like you could help us.");
-				Q4XI = 0x00;
+				asked = 0x00;
 				return(0x00);
 			}
 		}
-		if (((Q698 == "yes") || (Q698 == "yup") || (Q698 == "y") || (Q698 == "aye")) && !Q5YX) {
-			if (Q4XI) {
+		if (((Q698 == "yes") || (Q698 == "yup") || (Q698 == "y") || (Q698 == "aye")) && !taught) {
+			if (asked) {
 				list args = 0x06;
 				if (getSkillLevel(speaker, 0x26) < 0x3C) {
 					bark(this, "Bless thee sir, for that cause I will teach you to track it down for free!");
 					systemMessage(speaker, "Your skill level increases.");
 					addSkillLevel(speaker, 0x26, (0x64 - getSkillLevel(speaker, 0x26)) * 0x0A);
 					multimessage(speaker, "usedme", args);
-					Q5YX = 0x01;
+					taught = 0x01;
 				} else {
 					multimessage(speaker, "usedme", args);
 					bark(this, "I wish I could help you, but there is nothing more I can do to aid you on your quest.");
 				}
 				return(0x00);
-				Q4XI = 0x00;
+				asked = 0x00;
 			}
 		}
 	}
-	Q4XI = 0x00;
+	asked = 0x00;
 	return(0x01);
 }

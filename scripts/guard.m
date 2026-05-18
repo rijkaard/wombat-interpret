@@ -44,9 +44,9 @@ member int myPatrolDistance = 0x1E;
 
 member list guardList;
 
-member list Q5HE;
+member list patrol_list;
 
-member int Q68M;
+member int patrol_idx;
 	return(0x01);
 }
 
@@ -331,7 +331,7 @@ function void update_patrol_list(obj this) {
 			appendToList(new_patrol_list, guarded_obj);
 		}
 	}
-	copyList(Q5HE, new_patrol_list);
+	copyList(patrol_list, new_patrol_list);
 	return;
 }
 
@@ -341,19 +341,19 @@ function void do_patrol_step(obj this) {
 		myPatrolDelay = getObjVar(this, "myPatrolDelay");
 	}
 	update_patrol_list(this);
-	if (Q68M == numInList(Q5HE)) {
-		Q68M = 0x00;
+	if (patrol_idx == numInList(patrol_list)) {
+		patrol_idx = 0x00;
 	}
-	if (numInList(Q5HE) < 0x01) {
+	if (numInList(patrol_list) < 0x01) {
 		debugMessage("I have nothing in my list of items to patrol.");
 		return();
 	}
-	loc where = getLocation(Q5HE[Q68M]));
+	loc where = getLocation(patrol_list[patrol_idx]));
 	if (0x00) {
 		bark(this, "Walking to next patrol point.");
 	}
 	walkTo(this, where, 0x04);
-	Q68M++;
+	patrol_idx++;
 	int continue_patrol = 0x01;
 	if (hasObjVar(this, "continuePatrol")) {
 		continue_patrol = getObjVar(this, "continuePatrol");

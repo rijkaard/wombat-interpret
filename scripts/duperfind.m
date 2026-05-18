@@ -6,7 +6,7 @@ member int reagent_total;
 
 member int item_total;
 
-forward int Q4CB(obj it, list Q514);
+forward int check_list_totals(obj it, list items);
 
 function int is_gold_coin_type(obj Q68D) {
 	int item_type_id = getObjType(item_obj);
@@ -32,7 +32,7 @@ function int is_item_type_in_range_1be3_1bfa(obj Q68D) {
 	return(0x00);
 }
 
-function int Q4CA(obj Q68D) {
+function int check_item_totals(obj Q68D) {
 	if (is_item_type_in_range_0f78_0f91(Q68D)) {
 		reagent_total = reagent_total + getQuantity(Q68D);
 		if (reagent_total > 0x00013880) {
@@ -54,26 +54,26 @@ function int Q4CA(obj Q68D) {
 	if (isContainer(Q68D)) {
 		list Q4E4;
 		getContents(Q4E4, Q68D);
-		if (Q4CB(Q68D, Q4E4)) {
+		if (check_list_totals(Q68D, Q4E4)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q4CB(obj it, list Q514) {
+function int check_list_totals(obj it, list items) {
 	obj Q68D;
-	int num = numInList(Q514);
+	int num = numInList(items);
 	for (int i = 0x00; i < num; i++) {
-		Q68D = Q514[i];
-		if (Q4CA(Q68D)) {
+		Q68D = items[i];
+		if (check_item_totals(Q68D)) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int Q4BM(obj it) {
+function int check_item_duped(obj it) {
 	if (isMobile(it)) {
 		list Q4O4;
 		getEquipment(Q4O4, it);
@@ -81,19 +81,19 @@ function int Q4BM(obj it) {
 		if (bank != NULL()) {
 			appendToList(Q4O4, bank);
 		}
-		if (Q4CB(it, Q4O4)) {
+		if (check_list_totals(it, Q4O4)) {
 			return(0x01);
 		}
 	}
 	if (isContainer(it)) {
 		list Q4E4;
 		getContents(Q4E4, it);
-		if (Q4CB(it, Q4E4)) {
+		if (check_list_totals(it, Q4E4)) {
 			return(0x01);
 		}
 	}
 	if (!isMobile(it)) {
-		if (Q4CA(it)) {
+		if (check_item_totals(it)) {
 			return(0x01);
 		}
 	}
@@ -138,7 +138,7 @@ trigger creation {
 	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
 		string Q56O;
 		int Q4QI;
-		if (Q4BM(this)) {
+		if (check_item_duped(this)) {
 			Q4QI = 0x01;
 			Q56O = "autocheck: possible duper";
 		}

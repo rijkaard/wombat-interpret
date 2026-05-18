@@ -7,7 +7,7 @@ trigger creation {
 		return(0x00);
 	}
 
-member obj Q59S = getObjVar(this, "questMyMurderer");
+member obj murderer = getObjVar(this, "questMyMurderer");
 	return(0x01);
 }
 
@@ -15,16 +15,16 @@ function string build_murder_victim_claim() {
 	list justification_phrases = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
 	string selected_phrase;
 	selected_phrase = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
-	return(getName(Q59S) + selected_phrase);
+	return(getName(murderer) + selected_phrase);
 }
 
 trigger 0xC8 enterrange(0x05) {
-	string Q58D;
+	string intro_msg;
 	if (!is_valid_quest_target(this, target)) {
 		return(0x01);
 	}
-	Q58D = build_quest_greeting(target) + build_murder_victim_claim();
-	setObjVar(this, "questIntroMessage", Q58D);
+	intro_msg = build_quest_greeting(target) + build_murder_victim_claim();
+	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	face_and_engage_target(this, target);
 	return(0x01);
@@ -32,7 +32,7 @@ trigger 0xC8 enterrange(0x05) {
 
 trigger speech("*") {
 	list args;
-	string killer = getName(Q59S);
+	string killer = getName(murderer);
 	split(args, arg);
 	if (!isInList(args, killer)) {
 		return(0x01);

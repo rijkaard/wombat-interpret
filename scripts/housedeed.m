@@ -4,7 +4,7 @@ function void placeholder_cleanup_function(obj Q5AO, loc Q5CV) {
 	return();
 }
 
-function obj place_house_from_deed(obj Q4H5, obj user, loc place) {
+function obj place_house_from_deed(obj ship, obj user, loc place) {
 	int house_type;
 	if (!isHousingOkay(place, 0x01)) {
 		barkTo(user, user, "Housing can not be created in this area.");
@@ -80,7 +80,7 @@ function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int b
 	return(0x01);
 }
 
-function int initialize_placed_house(obj Q5AO, obj Q4H5, obj user) {
+function int initialize_placed_house(obj Q5AO, obj ship, obj user) {
 	transferAllResources(house, deed);
 	reset_multi_decay(house);
 	obj door = NULL();
@@ -133,13 +133,13 @@ trigger use {
 	}
 	loc Q63N;
 	loc Q48Y;
-	int Q4XN = calculate_door_gump_id(Q65M, 0x00);
+	int item = calculate_door_gump_id(Q65M, 0x00);
 	int Q69W = 0x00;
-	if (getMultiExtents(Q4XN, Q63N, Q48Y)) {
+	if (getMultiExtents(item, Q63N, Q48Y)) {
 		Q69W = getY(Q48Y);
 	}
 	barkTo(user, user, "Where do you wish to build the house?");
-	targetlocmulti(user, this, Q4XN, 0x00, Q69W, 0x00);
+	targetlocmulti(user, this, item, 0x00, Q69W, 0x00);
 	return(0x01);
 }
 
