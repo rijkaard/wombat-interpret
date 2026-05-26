@@ -145,7 +145,7 @@ function applyInverseInBody(src, fnName, localMap) {
   const pat = new RegExp('\\b(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
 
   let count = 0;
-  const newBody = body.replace(pat, m => {
+  const newBody = replaceOutsideStrings(body, pat, m => {
     if (localMap[m]) { count++; return localMap[m]; }
     return m;
   });
