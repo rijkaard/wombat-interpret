@@ -2,3 +2,4 @@ node_modules/
 symbols.json
 report-*.html
 archive/
+*.out
