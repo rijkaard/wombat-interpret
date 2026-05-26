@@ -116,19 +116,20 @@ function applyInFunctionBody(src, fnName, localMap) {
   const matchResult = headerRe.exec(src);
   if (!matchResult) return [src, 0];
 
-  // matchResult ends including the '(' — skip over param list to find body '{'
-  let i = matchResult.index + matchResult[0].length; // right after '('
+  const paramStart = matchResult.index + matchResult[0].length; // right after '('
+  let i = paramStart;
   let parenDepth = 1;
   while (i < src.length && parenDepth > 0) {
     if (src[i] === '(') parenDepth++;
     else if (src[i] === ')') parenDepth--;
     i++;
   }
-  // i is now past closing ')'; skip whitespace to '{'
+  const paramEnd = i - 1; // position of closing ')'
+
   while (i < src.length && src[i] !== '{') i++;
   if (i >= src.length) return [src, 0];
 
-  const bodyStart = i + 1; // first char inside body
+  const bodyStart = i + 1;
   let depth = 1;
   let j = bodyStart;
   while (j < src.length && depth > 0) {
@@ -136,20 +137,20 @@ function applyInFunctionBody(src, fnName, localMap) {
     else if (src[j] === '}') depth--;
     j++;
   }
-  const bodyEnd = j - 1; // position of closing '}'
+  const bodyEnd = j - 1;
 
-  const before = src.slice(0, bodyStart);
-  let body = src.slice(bodyStart, bodyEnd);
-  const after = src.slice(bodyEnd);
-
+  const replFn = m => { if (localMap[m]) { count++; return localMap[m]; } return m; };
   let count = 0;
-  Q_RE_BODY.lastIndex = 0;
-  const newBody = body.replace(Q_RE_BODY, m => {
-    if (localMap[m]) { count++; return localMap[m]; }
-    return m;
-  });
 
-  return [before + newBody + after, count];
+  Q_RE_BODY.lastIndex = 0;
+  const newParams = src.slice(paramStart, paramEnd).replace(Q_RE_BODY, replFn);
+  Q_RE_BODY.lastIndex = 0;
+  const newBody = src.slice(bodyStart, bodyEnd).replace(Q_RE_BODY, replFn);
+
+  return [
+    src.slice(0, paramStart) + newParams + src.slice(paramEnd, bodyStart) + newBody + src.slice(bodyEnd),
+    count
+  ];
 }
 
 // Apply substitutions to each script file.

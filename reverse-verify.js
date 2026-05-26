@@ -4,15 +4,19 @@
 // Verifies reversibility by applying the INVERSE of renames.json to working
 // copies, writing results to a temp dir, then diffing against the originals.
 //
-// Inverse key derivation (mirrors apply-renames.js, reversed):
+// Inverse key derivation:
 //   qualified "script.Q" → newName   ⟹  qualified "script.newName" → Q
 //   scoped "script.fnQ:localQ" → localNewName
 //                               ⟹  scoped "script.fnNewName:localNewName" → localQ
 //                                   (where fnNewName = renames["script.fnQ"])
 //   bare "Q" → newName             ⟹  bare "newName" → Q
+//   locals "script.funcSig.QXXX" → name
+//                               ⟹  within funcSig body: name → QXXX
 //
-// Inverse application ORDER is reversed: global first (restore fn Q-code),
-// then scoped (restore locals using the restored fn Q-code to find the body).
+// Inverse application ORDER:
+//   Step 0: locals inverse (name → Q within funcSig body, funcSig is new name)
+//   Step 1: scoped inverse (localNewName → localQ within fnNewName body)
+//   Step 2: global inverse (newName → Q everywhere)
 //
 // Usage: node reverse-verify.js [--orig-dir PATH] [--scripts-dir PATH] [--out-dir PATH]
 
@@ -82,9 +86,14 @@ for (const [key, newName] of Object.entries(renames)) {
   } else {
     const dotIdx = key.indexOf('.');
     if (dotIdx > 0 && key[0] !== '@') {
+      const rest = key.slice(dotIdx + 1);
+      // Skip three-part dot keys: "script.funcSig.QXXX"
+      // These are applied by apply-renames-locals.js (not apply-renames.js),
+      // so convert-scripts.bash never applies them — nothing to invert.
+      if (rest.includes('.')) continue;
       // Qualified: "script.Q" → newName  ⟹  inverse in same scripts
       const defScript = key.slice(0, dotIdx);
-      const qName     = key.slice(dotIdx + 1);
+      const qName     = rest;
       for (const s of allScripts) {
         if (s === defScript || ancestors(s).has(defScript)) {
           inverseGlobalMap[s][newName] = qName;
@@ -99,6 +108,29 @@ for (const [key, newName] of Object.entries(renames)) {
   }
 }
 
+// Build inverse locals map from three-part dot keys: "script.funcSig.QXXX" → name
+//   inverseLocalsMap[script][funcSig][name] = qcode
+// NOTE: funcSig may contain colons (e.g. trigger filters like @time("min:**")).
+// Distinguish from colon-scoped keys by checking lastColon vs lastDot:
+//   colon-scoped: "script.fnQ:localQ" → lastColon > lastDot
+//   three-part:   "script.funcSig.QXXX" → lastDot > lastColon (or no colon)
+const inverseLocalsMap = {};
+for (const [key, newName] of Object.entries(renames)) {
+  const lastDot = key.lastIndexOf('.');
+  if (lastDot < 0) continue;
+  const lastColon = key.lastIndexOf(':');
+  if (lastColon > lastDot) continue; // colon-scoped key — skip
+  const qcode = key.slice(lastDot + 1);
+  if (!/^Q[0-9A-Z]{3}$/.test(qcode)) continue;
+  const firstDot = key.indexOf('.');
+  if (firstDot === lastDot) continue; // two-part dot key
+  const script  = key.slice(0, firstDot);
+  const funcSig = key.slice(firstDot + 1, lastDot);
+  if (!inverseLocalsMap[script]) inverseLocalsMap[script] = {};
+  if (!inverseLocalsMap[script][funcSig]) inverseLocalsMap[script][funcSig] = {};
+  inverseLocalsMap[script][funcSig][newName] = qcode;
+}
+
 // Replace names outside of string literals only.
 // Wombat strings are "..."; this splits on them and only replaces in non-string segments.
 function replaceOutsideStrings(src, pat, replFn) {
@@ -109,22 +141,61 @@ function replaceOutsideStrings(src, pat, replFn) {
   }).join('');
 }
 
+function escapeRE(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+// Find the character range [start, end) for a named function or trigger,
+// including the header/signature line through the closing brace.
+// funcSig: plain function name, or "@triggerName" / "@triggerName(filter)" for triggers.
+// Returns { start, end } (end is exclusive — past the closing '}') or null.
+function findBodyRange(src, funcSig) {
+  let headerRe;
+  if (funcSig.startsWith('@')) {
+    const inner = funcSig.slice(1);
+    const pi = inner.indexOf('(');
+    if (pi >= 0) {
+      const tname  = escapeRE(inner.slice(0, pi));
+      const filter = escapeRE(inner.slice(pi + 1, inner.lastIndexOf(')')));
+      headerRe = new RegExp(`\\btrigger\\s+${tname}\\s*\\(\\s*${filter}\\s*\\)`);
+    } else {
+      headerRe = new RegExp(`\\btrigger\\s+${escapeRE(inner)}\\b`);
+    }
+  } else {
+    headerRe = new RegExp(`\\bfunction\\b[^{;]*\\b${escapeRE(funcSig)}\\s*\\(`);
+  }
+  const m = headerRe.exec(src);
+  if (!m) return null;
+  const rangeStart = m.index;
+  let i = m.index + m[0].length;
+  while (i < src.length && src[i] !== '{') i++;
+  if (i >= src.length) return null;
+  let depth = 1; let j = i + 1;
+  while (j < src.length && depth > 0) {
+    if (src[j] === '{') depth++;
+    else if (src[j] === '}') depth--;
+    j++;
+  }
+  return { start: rangeStart, end: j };
+}
+
 // Apply inverse within a function body: find function by fnName (the renamed name
 // in the working copy), replace occurrences of keys in localMap with their values.
 // Returns [newSrc, count].
 function applyInverseInBody(src, fnName, localMap) {
   const esc = fnName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const headerRe = new RegExp(`\\bfunction\\s+\\w+\\s+${esc}\\s*\\(`);
-  const m = headerRe.exec(src);
-  if (!m) return [src, 0];
+  const hm = headerRe.exec(src);
+  if (!hm) return [src, 0];
 
-  let i = m.index + m[0].length;
+  const paramStart = hm.index + hm[0].length; // right after '('
+  let i = paramStart;
   let parenDepth = 1;
   while (i < src.length && parenDepth > 0) {
     if (src[i] === '(') parenDepth++;
     else if (src[i] === ')') parenDepth--;
     i++;
   }
+  const paramEnd = i - 1; // position of closing ')'
+
   while (i < src.length && src[i] !== '{') i++;
   if (i >= src.length) return [src, 0];
   const bodyStart = i + 1;
@@ -137,31 +208,49 @@ function applyInverseInBody(src, fnName, localMap) {
   }
   const bodyEnd = j - 1;
 
-  const before = src.slice(0, bodyStart);
-  const body   = src.slice(bodyStart, bodyEnd);
-  const after  = src.slice(bodyEnd);
-
   const names = Object.keys(localMap).sort((a, b) => b.length - a.length);
   const pat = new RegExp('\\b(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
 
   let count = 0;
-  const newBody = replaceOutsideStrings(body, pat, m => {
-    if (localMap[m]) { count++; return localMap[m]; }
-    return m;
-  });
-  return [before + newBody + after, count];
+  const replFn = tok => { if (localMap[tok]) { count++; return localMap[tok]; } return tok; };
+
+  const newParams = replaceOutsideStrings(src.slice(paramStart, paramEnd), pat, replFn);
+  const newBody   = replaceOutsideStrings(src.slice(bodyStart, bodyEnd),   pat, replFn);
+
+  return [
+    src.slice(0, paramStart) + newParams + src.slice(paramEnd, bodyStart) + newBody + src.slice(bodyEnd),
+    count
+  ];
 }
 
 // Apply inverse to one script's source content.
-// ORDER mirrors the forward order exactly: scoped first, global second.
-//   Forward: scoped locals renamed while fn still has Q-code name
-//            then global renames fn Q-code → snake_case
-//   Inverse: scoped locals restored first (fn still has renamed name in working copy)
-//            then global restores fn snake_case → Q-code
+// ORDER:
+//   Step 0: locals inverse (name → Q within funcSig body — undoes apply-renames-locals.js)
+//   Step 1: scoped inverse (localNewName → localQ within fnNewName body — undoes apply-renames.js colon keys)
+//   Step 2: global inverse (newName → Q globally — undoes apply-renames.js qualified/bare keys)
 // Global inverse is string-aware to avoid reversing English words in string literals.
 function applyInverse(script, src) {
   let out = src;
   let totalCount = 0;
+
+  // Step 0: locals inverse (name → Q within funcSig scope, including signature).
+  if (inverseLocalsMap[script]) {
+    for (const [funcSig, localMap] of Object.entries(inverseLocalsMap[script])) {
+      const range = findBodyRange(out, funcSig);
+      if (!range) continue;
+      const { start, end } = range;
+      const names = Object.keys(localMap).sort((a, b) => b.length - a.length);
+      if (names.length === 0) continue;
+      const pat = new RegExp('\\b(' + names.map(escapeRE).join('|') + ')\\b', 'g');
+      let count = 0;
+      const newSegment = replaceOutsideStrings(out.slice(start, end), pat, m => {
+        if (localMap[m]) { count++; return localMap[m]; }
+        return m;
+      });
+      out = out.slice(0, start) + newSegment + out.slice(end);
+      totalCount += count;
+    }
+  }
 
   // Step 1: scoped inverse (localNewName → localQ within fnNewName's body).
   // fnNewName is the renamed function name present in the working copy.

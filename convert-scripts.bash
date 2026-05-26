@@ -39,6 +39,24 @@ apply() {
     cp "$oriscripts"/* "$modscripts/"
     chmod +w "$modscripts"/*
     node apply-renames.js "$renames" --scripts-dir "$modscripts"
+    local localsfile
+    localsfile="$(mktemp --suffix=.json)"
+    node -e "
+const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));
+const o={};
+for(const[k,v]of Object.entries(r)){
+  const ld=k.lastIndexOf('.');
+  if(ld<0)continue;
+  const qc=k.slice(ld+1);
+  if(!/^Q[0-9A-Z]{3}$/.test(qc))continue;
+  const fd=k.indexOf('.');
+  if(fd===ld)continue;
+  o[k]=v;
+}
+require('fs').writeFileSync(process.argv[2],JSON.stringify(o,null,2));
+" "$renames" "$localsfile"
+    node apply-renames-locals.js --input "$localsfile" --scripts-dir "$modscripts" --renames "$renames"
+    rm -f "$localsfile"
 }
 
 verify() {
