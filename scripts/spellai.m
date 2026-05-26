@@ -36,19 +36,19 @@ member int spell_scroll_type;
 
 forward void try_cast_spell(obj caster);
 
-forward int consume_mana_if_available(obj user, int mana_cost);
+forward int spend_mana(obj user, int mana_cost);
 
-forward int get_adjusted_spell_level(int selected_spell_level);
+forward int get_alt_spell_idx(int selected_spell_level);
 
 forward void pick_and_cast_spell(obj caster);
 
 member list spell_list;
 
-function int calculate_percentage_value(int maxValue, int Q5HW) {
-	return((maxValue * percentage) / 0x64);
+function int calc_percent(int maxValue, int Q5HW) {
+	return((maxValue * percent) / 0x64);
 }
 
-function int calculate_magic_resistance_difficulty() {
+function int get_base_floor() {
 	magery_difficulty = 0x00;
 	attack_difficulty = 0x00;
 	if (cur_mana < 0x4E) {
@@ -86,13 +86,13 @@ function int calculate_magic_resistance_difficulty() {
 	} else {
 		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = magery_difficulty;
-	string attack_difficulty_string = attack_difficulty;
+	string mana_pen = magery_difficulty;
+	string level_pen = attack_difficulty;
 	string b = difficulty;
 	return(difficulty);
 }
 
-function int calculate_combat_difficulty_level() {
+function int get_offense_floor() {
 	magery_difficulty = 0x00;
 	attack_difficulty = 0x00;
 	if (cur_mana < 0x4E) {
@@ -137,13 +137,13 @@ function int calculate_combat_difficulty_level() {
 	} else {
 		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = magery_difficulty;
-	string attack_difficulty_string = attack_difficulty;
+	string mana_pen = magery_difficulty;
+	string level_pen = attack_difficulty;
 	string b = difficulty;
 	return(difficulty);
 }
 
-function int calculate_enhanced_difficulty_level() {
+function int get_neutral_floor() {
 	magery_difficulty = 0x00;
 	attack_difficulty = 0x00;
 	if (cur_mana < 0x34) {
@@ -163,13 +163,13 @@ function int calculate_enhanced_difficulty_level() {
 	} else {
 		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = magery_difficulty;
-	string attack_difficulty_string = attack_difficulty;
+	string mana_pen = magery_difficulty;
+	string level_pen = attack_difficulty;
 	string b = difficulty;
 	return(difficulty);
 }
 
-function int calculate_simple_difficulty_level() {
+function int get_good_floor() {
 	magery_difficulty = 0x00;
 	attack_difficulty = 0x00;
 	if (cur_mana < 0x06) {
@@ -183,8 +183,8 @@ function int calculate_simple_difficulty_level() {
 	} else {
 		difficulty = magery_difficulty;
 	}
-	string magery_difficulty_string = magery_difficulty;
-	string attack_difficulty_string = attack_difficulty;
+	string mana_pen = magery_difficulty;
+	string level_pen = attack_difficulty;
 	string b = difficulty;
 	return(difficulty);
 }
@@ -192,7 +192,7 @@ function int calculate_simple_difficulty_level() {
 function int pick_offensive_spell_level() {
 	selected_spell_level = 0x00;
 	if (random(0x00, 0x01) == 0x01) {
-		difficulty_roll_min = calculate_combat_difficulty_level();
+		difficulty_roll_min = get_offense_floor();
 		selected_spell_level = selected_spell_level + 0x08;
 	} else {
 		if (cur_mana < 0x06) {
@@ -200,10 +200,10 @@ function int pick_offensive_spell_level() {
 				selected_spell_level = selected_spell_level + 0x08;
 			}
 		}
-		difficulty_roll_min = calculate_magic_resistance_difficulty();
+		difficulty_roll_min = get_base_floor();
 	}
 	selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x07);
-	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	adjusted_spell_level = get_alt_spell_idx(selected_spell_level);
 	if (adjusted_spell_level == 0x00) {
 		return(selected_spell_level);
 	}
@@ -212,9 +212,9 @@ function int pick_offensive_spell_level() {
 
 function int pick_combat_spell_level() {
 	selected_spell_level = 0x08;
-	difficulty_roll_min = calculate_combat_difficulty_level();
+	difficulty_roll_min = get_offense_floor();
 	selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x07);
-	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	adjusted_spell_level = get_alt_spell_idx(selected_spell_level);
 	if (adjusted_spell_level == 0x00) {
 		return(selected_spell_level);
 	}
@@ -226,13 +226,13 @@ function int pick_neutral_spell_level() {
 	if (cur_mana < 0x0A) {
 		selected_spell_level = 0x0F;
 	} else {
-		difficulty_roll_min = calculate_enhanced_difficulty_level();
+		difficulty_roll_min = get_neutral_floor();
 		selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x02);
 	}
 	if (caster_level < 0x04) {
 		return(0x00 - 0x10);
 	}
-	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	adjusted_spell_level = get_alt_spell_idx(selected_spell_level);
 	if (adjusted_spell_level == 0x00) {
 		return(selected_spell_level);
 	}
@@ -244,13 +244,13 @@ function int pick_good_spell_level() {
 	if (cur_mana < 0x04) {
 		selected_spell_level = 0x0F;
 	} else {
-		difficulty_roll_min = calculate_simple_difficulty_level();
+		difficulty_roll_min = get_good_floor();
 		selected_spell_level = selected_spell_level + random(difficulty_roll_min, 0x04);
 	}
 	if (caster_level < 0x02) {
 		return(0x00 - 0x13);
 	}
-	adjusted_spell_level = get_adjusted_spell_level(selected_spell_level);
+	adjusted_spell_level = get_alt_spell_idx(selected_spell_level);
 	if (adjusted_spell_level == 0x00) {
 		return(selected_spell_level);
 	}
@@ -259,7 +259,7 @@ function int pick_good_spell_level() {
 
 function int pick_heal_spell_level() {
 	selected_spell_level = 0x18;
-	hp_heal_threshold = calculate_percentage_value(max_hp, 0x32);
+	hp_heal_threshold = calc_percent(max_hp, 0x32);
 	if (cur_mana < 0x0C) {
 		selected_spell_level = 0x19;
 	}
@@ -270,8 +270,8 @@ function int pick_heal_spell_level() {
 	return(selected_spell_level);
 }
 
-function int get_spell_power_threshold() {
-	string spell_id_string = selected_spell_level;
+function int select_divine_spell() {
+	string spell_idx = selected_spell_level;
 	if (caster_level < 0x06) {
 		return(0x00);
 	}
@@ -281,9 +281,9 @@ function int get_spell_power_threshold() {
 trigger creation {
 	initial_hp = getCurHP(this);
 	max_hp = getMaxHP(this);
-	hp_threshold_high = calculate_percentage_value(max_hp, 0x4B);
-	hp_threshold_low = calculate_percentage_value(max_hp, 0x19);
-	hp_threshold_critical = calculate_percentage_value(max_hp, 0x0A);
+	hp_threshold_high = calc_percent(max_hp, 0x4B);
+	hp_threshold_low = calc_percent(max_hp, 0x19);
+	hp_threshold_critical = calc_percent(max_hp, 0x0A);
 	prev_hp = initial_hp;
 	return(0x01);
 }
@@ -438,7 +438,7 @@ function void pick_and_cast_spell(obj caster) {
 			Q5MQ = Q4VN[(Q4OE * 0x03) + 0x02];
 		}
 	} else {
-		Q4OE = (get_spell_power_threshold() - 0x1A);
+		Q4OE = (select_divine_spell() - 0x1A);
 		if (Q4OE == (0x00 - 0x1A)) {
 			pick_and_cast_spell(this);
 			return();
@@ -453,7 +453,7 @@ function void pick_and_cast_spell(obj caster) {
 	}
 	obj Q4GD;
 	loc Q4GE;
-	if (consume_mana_if_available(caster, Q5MQ) == 0x00) {
+	if (spend_mana(caster, Q5MQ) == 0x00) {
 		deleteObject(scroll);
 		list Q5DR;
 		shortcallback(this, 0x01, 0x48);
@@ -493,7 +493,7 @@ function int on_attacked(obj me, obj attacker) {
 	int unused;
 	last_damage_taken = prev_hp - getCurHP(me);
 	prev_hp = getCurHP(me);
-	schedule_random_callback(this, 0x2D, 0x06, 0x0C);
+	schedule_callback_if_idle(this, 0x2D, 0x06, 0x0C);
 	return(0x00);
 }
 
@@ -505,80 +505,80 @@ trigger washit {
 	return(on_attacked(this, attacker));
 }
 
-function int consume_mana_if_available(obj user, int mana_cost) {
-	if (mana_cost > (getCurMana(this))) {
+function int spend_mana(obj user, int mana_cost) {
+	if (cost > (getCurMana(this))) {
 		return(0x00);
 	}
-	loseMana(this, mana_cost);
+	loseMana(this, cost);
 	return(0x01);
 	return(0x00);
 }
 
-function int get_adjusted_spell_level(int selected_spell_level) {
+function int get_alt_spell_idx(int selected_spell_level) {
 	obj target = getFirstVisableTargetInRange(this, 0x09);
 	if (target == NULL()) {
-		return(spell_level);
+		return(spell_idx);
 	}
-	int adjusted_level;
-	switch(spell_level) {
+	int alt_idx;
+	switch(spell_idx) {
 	case 0x04
 		if (hasScript(target, "poisoned")) {
-			adjusted_level = 0x0D;
+			alt_idx = 0x0D;
 		}
 		break;
 	case 0x05
 		if (hasScript(target, "dexdown")) {
-			adjusted_level = 0x0F;
+			alt_idx = 0x0F;
 		}
 		break;
 	case 0x06
 		if (hasScript(target, "intdown")) {
-			adjusted_level = 0x0F;
+			alt_idx = 0x0F;
 		}
 		break;
 	case 0x07
 		if (hasScript(target, "strdown")) {
-			adjusted_level = 0x0F;
+			alt_idx = 0x0F;
 		}
 		break;
 	case 0x0B
 		if (hasScript(target, "rempara")) {
-			adjusted_level = 0x0C;
+			alt_idx = 0x0C;
 		}
 		break;
 	case 0x11
 		if (hasScript(this, "reflctor")) {
-			adjusted_level = 0x12;
+			alt_idx = 0x12;
 		}
 		break;
 	case 0x14
 		if (hasScript(this, "remprtct")) {
-			adjusted_level = 0x19;
+			alt_idx = 0x19;
 		}
 		break;
 	case 0x15
 		if (hasScript(this, "strup")) {
-			adjusted_level = 0x19;
+			alt_idx = 0x19;
 		}
 		break;
 	case 0x16
 		if (hasScript(this, "intup")) {
-			adjusted_level = 0x19;
+			alt_idx = 0x19;
 		}
 		break;
 	case 0x17
 		if (hasScript(this, "dexup")) {
-			adjusted_level = 0x19;
+			alt_idx = 0x19;
 		}
 		break;
 	default
-		adjusted_level = 0x00;
+		alt_idx = 0x00;
 	}
-	return(adjusted_level);
+	return(alt_idx);
 }
 
 trigger callback(0x48) {
-	schedule_random_callback(this, 0x2D, 0x06, 0x0C);
+	schedule_callback_if_idle(this, 0x2D, 0x06, 0x0C);
 	return(0x01);
 }
 

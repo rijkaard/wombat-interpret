@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_night_sight(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(user_loc, there));
@@ -13,6 +13,6 @@ function int apply_night_sight(obj user, obj usedon) {
 		success = 0x01;
 		int notoriety_delta = apply_spell_notoriety(user, usedon, 0x00, this);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

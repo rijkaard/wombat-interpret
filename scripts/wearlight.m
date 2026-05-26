@@ -15,7 +15,7 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function int consume_charge() {
+function int use_charge() {
 	int charges = getObjVar(this, "charges");
 	returnResourcesToBank(this, 0x03, "magic");
 	if (charges <= 0x00) {
@@ -27,7 +27,7 @@ function int consume_charge() {
 }
 
 trigger equip {
-	if (consume_charge()) {
+	if (use_charge()) {
 		saved_light_val = getLightVal(equippedon);
 		setLight(equippedon, 0x0F, 0x01);
 	} else {
@@ -44,7 +44,7 @@ trigger unequip {
 
 trigger time("min:*0") {
 	if (isEquipped(this)) {
-		if (!consume_charge()) {
+		if (!use_charge()) {
 			setLight(containedBy(this), saved_light_val, 0x01);
 			detachScript(this, "wearlight");
 		}

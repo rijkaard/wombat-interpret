@@ -11,11 +11,11 @@ trigger creation {
 }
 
 trigger equip {
-	modify_character_stat(equippedon, stat_index, gold_amount_str);
+	apply_stat_mod(equippedon, stat_index, gold_amount_str);
 	return(0x01);
 }
 
 trigger unequip {
-	modify_character_stat(unequippedfrom, stat_index, 0x00 - gold_amount_str);
+	apply_stat_mod(unequippedfrom, stat_index, 0x00 - gold_amount_str);
 	return(0x01);
 }

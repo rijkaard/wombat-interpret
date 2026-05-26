@@ -7,7 +7,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void detach_wear_enchantment_script(obj it) {
+function void on_charges_expired(obj it) {
 	detachScript(it, "wearbless");
 	return();
 }

@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_heal(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int heal_amount;
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
@@ -27,6 +27,6 @@ function int apply_heal(obj user, obj usedon) {
 			success = 0x01;
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

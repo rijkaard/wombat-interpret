@@ -29,14 +29,14 @@ trigger speech("news") {
 	return(0x01);
 }
 
-function void display_crier_messages() {
-	string crier_msg;
-	string message_index;
+function void list_messages() {
+	string msg_text;
+	string idx;
 	systemMessage(gm, "TOWN CRIER MESSAGES");
 	for (int i = 0x00; i < numInList(message_list); i++) {
-		message_index = i;
-		crier_msg = message_list[i];
-		systemMessage(gm, message_index + ": " + crier_msg);
+		idx = i;
+		msg_text = message_list[i];
+		systemMessage(gm, idx + ": " + msg_text);
 	}
 	return;
 }
@@ -55,7 +55,7 @@ trigger textentry(0x26) {
 	return(0x00);
 }
 
-function loc get_town_center_location() {
+function loc get_broadcast_loc() {
 	return(getMasterObjLoc(0x02));
 }
 
@@ -71,7 +71,7 @@ trigger textentry(0x25) {
 	systemMessage(gm, Q58D);
 	list Q638;
 	appendToList(Q638, text);
-	multiMessageToLoc(get_town_center_location(), "towncrieraddmessage", Q638);
+	multiMessageToLoc(get_broadcast_loc(), "towncrieraddmessage", Q638);
 	return(0x00);
 }
 
@@ -92,7 +92,7 @@ trigger textentry(0x27) {
 	systemMessage(gm, Q61F);
 	list args;
 	appendToList(args, Q58D);
-	multiMessageToLoc(get_town_center_location(), "towncrierremovemessage", args);
+	multiMessageToLoc(get_broadcast_loc(), "towncrierremovemessage", args);
 	return(0x00);
 }
 
@@ -137,7 +137,7 @@ trigger typeselected(0x3C) {
 	}
 	switch(objtype) {
 	case 0x00
-		display_crier_messages();
+		list_messages();
 		break;
 	case 0x01
 		systemMessage(gm, "Type in the message you wish to add: ");
@@ -163,14 +163,14 @@ trigger typeselected(0x3C) {
 function void broadcast_crier_add(obj it) {
 	list msg_args;
 	appendToList(msg_args, it);
-	multiMessageToLoc(get_town_center_location(), "towncrieradd", msg_args);
+	multiMessageToLoc(get_broadcast_loc(), "towncrieradd", msg_args);
 	return();
 }
 
 function void broadcast_crier_remove(obj it) {
 	list msg_args;
 	appendToList(msg_args, it);
-	multiMessageToLoc(get_town_center_location(), "towncrierremove", msg_args);
+	multiMessageToLoc(get_broadcast_loc(), "towncrierremove", msg_args);
 	return();
 }
 

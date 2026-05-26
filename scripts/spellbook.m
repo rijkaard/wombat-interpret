@@ -13,7 +13,7 @@ trigger objectloaded {
 	int num = numInList(Q4E4);
 	for (int i = 0x00; i < num; i++) {
 		obj it = Q4E4[i];
-		if (!is_weapon_type(it)) {
+		if (!is_scroll(it)) {
 			int Q655 = 0x00;
 			if (player != NULL()) {
 				Q655 = toMobile(it, player);
@@ -27,7 +27,7 @@ trigger objectloaded {
 }
 
 trigger give {
-	if (!is_weapon_type(givenobj)) {
+	if (!is_scroll(givenobj)) {
 		return(0x00);
 	}
 	list spells;

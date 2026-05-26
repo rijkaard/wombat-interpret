@@ -2,9 +2,9 @@ inherits globals;
 
 function string get_mark_desc(loc dest_loc, loc Q5K4) {
 	string desc;
-	loc location_coordinate;
-	int has_crystal_var = getLocalizedDesc(desc, location_coordinate, mark_loc, rune_loc);
-	if (!has_crystal_var) {
+	loc nearest_loc;
+	int found = getLocalizedDesc(desc, nearest_loc, mark_loc, rune_loc);
+	if (!found) {
 		desc = "an unknown location";
 	}
 	return(desc);

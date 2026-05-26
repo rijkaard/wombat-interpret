@@ -32,10 +32,10 @@ member obj item_holder;
 }
 
 trigger 0x64 enterrange(0x05) {
-	if (!is_valid_quest_target(this, target)) {
+	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string intro_msg = build_quest_greeting(target);
+	string intro_msg = get_intro_opener(target);
 	string recipient_name;
 	if (fetch_obj != NULL()) {
 		recipient_name = getName(fetch_obj);
@@ -46,10 +46,10 @@ trigger 0x64 enterrange(0x05) {
 	if (item_holder != NULL()) {
 		intro_msg = intro_msg + " " + getName(item_holder) + " hath one, I hear. ";
 	}
-	intro_msg = intro_msg + build_quest_reward_message(this);
+	intro_msg = intro_msg + get_reward_phrase(this);
 	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
-	face_and_engage_target(this, target);
+	approach_target(this, target);
 	return(0x01);
 }
 

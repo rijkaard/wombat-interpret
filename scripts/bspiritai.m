@@ -20,9 +20,9 @@ forward void apply_spirit_attack(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void remove_artifact_by_mode(int mode);
+forward void prune_corpses(int mode);
 
-forward void remove_invalid_artifact_items();
+forward void remove_players();
 
 trigger creation {
 	loc Q4VS = getLocation(this);
@@ -34,9 +34,9 @@ trigger creation {
 	for (int Q5GY; Q5GY < numInList(target_list); Q5GY++) {
 		setItem(target_score_list, 0x01, Q5GY);
 	}
-	remove_invalid_artifact_items();
+	remove_players();
 	int mode = 0x00;
-	remove_artifact_by_mode(mode);
+	prune_corpses(mode);
 	if (0x00 < numInList(target_list)) {
 		shortcallback(this, 0x03, 0x2F);
 		select_and_pursue();
@@ -47,27 +47,27 @@ trigger creation {
 	return(0x00);
 }
 
-function void remove_artifact_by_mode(int mode) {
-	if (artifact_mode_flag == 0x00) {
+function void prune_corpses(int mode) {
+	if (list_flag == 0x00) {
 		if (0x00 < numInList(target_list)) {
-			for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
-				int checked_item_type_id = getObjType(target_list[item_index]);
-				if (isValid(target_list[item_index])) {
-					if (checked_item_type_id == 0x0336) {
-						removeItem(target_list, item_index);
-						removeItem(target_score_list, item_index);
+			for (int i = 0x00; i < numInList(target_list); i++) {
+				int obj_type = getObjType(target_list[i]);
+				if (isValid(target_list[i])) {
+					if (obj_type == 0x0336) {
+						removeItem(target_list, i);
+						removeItem(target_score_list, i);
 					}
 				}
 			}
 		}
 	} else {
 		if (0x00 < numInList(nearby_mob_list)) {
-			for (item_index = 0x00; item_index < numInList(nearby_mob_list); item_index++) {
-				if (!isValid(target_list[item_index])) {
-					checked_item_type_id = getObjType(nearby_mob_list[item_index]);
-					if (checked_item_type_id == 0x0336) {
-						removeItem(nearby_mob_list, item_index);
-						removeItem(nearby_score_list, item_index);
+			for (i = 0x00; i < numInList(nearby_mob_list); i++) {
+				if (!isValid(target_list[i])) {
+					obj_type = getObjType(nearby_mob_list[i]);
+					if (obj_type == 0x0336) {
+						removeItem(nearby_mob_list, i);
+						removeItem(nearby_score_list, i);
 					}
 				}
 			}
@@ -80,7 +80,7 @@ function void select_and_pursue() {
 	loc my_loc = getLocation(this);
 	int dist;
 	loc there;
-	remove_invalid_artifact_items();
+	remove_players();
 	if (0x00 == numInList(target_list)) {
 		shortcallback(this, 0x01, 0x35);
 	}
@@ -175,20 +175,20 @@ function void apply_spirit_attack(obj victim, int damage) {
 	}
 	apply_typed_damage_clamped(this, victim, damage, 0x01, 0x00);
 	sfx(getLocation(this), 0x023B, 0x00);
-	if (is_valid_spell_target(victim)) {
+	if (is_targetable_mobile(victim)) {
 		attachScript(victim, "poisoned");
 		setObjVar(victim, "poison_strength", 0x02);
 	}
 	return();
 }
 
-function void remove_invalid_artifact_items() {
-	for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
-		if (isValid(target_list[item_index])) {
-			int item_type_id = getObjType(target_list[item_index]);
-			if ((item_type_id == 0x0192) || (item_type_id == 0x0193)) {
-				removeItem(target_list, item_index);
-				removeItem(target_score_list, item_index);
+function void remove_players() {
+	for (int i = 0x00; i < numInList(target_list); i++) {
+		if (isValid(target_list[i])) {
+			int obj_type = getObjType(target_list[i]);
+			if ((obj_type == 0x0192) || (obj_type == 0x0193)) {
+				removeItem(target_list, i);
+				removeItem(target_score_list, i);
 			}
 		}
 	}
@@ -211,7 +211,7 @@ trigger callback(0x34) {
 			setItem(nearby_score_list, 0x01, Q5GY);
 		}
 		int mode = 0x01;
-		remove_artifact_by_mode(mode);
+		prune_corpses(mode);
 		if (0x00 < numInList(nearby_mob_list)) {
 			for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
 				int Q4XM = getObjType(nearby_mob_list[Q5CI]);
@@ -254,7 +254,7 @@ trigger callback(0x35) {
 		setItem(nearby_score_list, 0x01, Q5GY);
 	}
 	int mode = 0x01;
-	remove_artifact_by_mode(mode);
+	prune_corpses(mode);
 	if (0x00 < numInList(nearby_mob_list)) {
 		for (int Q5CI; Q5CI < numInList(nearby_mob_list); Q5CI++) {
 			int Q4XM = getObjType(nearby_mob_list[Q5CI]);

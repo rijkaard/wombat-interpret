@@ -1,8 +1,8 @@
-function void on_use(obj usedon) {
+function void handle_use(obj usedon) {
 	return;
 }
 
 trigger use {
-	on_use(this);
+	handle_use(this);
 	return(0x01);
 }

@@ -2,7 +2,7 @@ inherits sndfx;
 
 forward void cleanup();
 
-forward void restore_pole_to_original_location();
+forward void restore_pole();
 
 trigger message("fish") {
 	obj pole = args[0x00];
@@ -86,7 +86,7 @@ trigger callback(0x4B) {
 			cleanup();
 			return(0x00);
 		}
-		restore_pole_to_original_location();
+		restore_pole();
 		if (!(rightHand == NULL())) {
 			if (!(equipObj(rightHand, this, 0x01))) {
 				cleanup();
@@ -194,7 +194,7 @@ function void cleanup() {
 	if (hasObjVar(this, "equipped")) {
 		removeObjVar(this, "equipped");
 	} else {
-		restore_pole_to_original_location();
+		restore_pole();
 	}
 	if (hasObjVar(this, "poleID")) {
 		removeObjVar(this, "poleID");
@@ -203,7 +203,7 @@ function void cleanup() {
 	return();
 }
 
-function void restore_pole_to_original_location() {
+function void restore_pole() {
 	obj pole = getObjVar(this, "poleID");
 	obj container;
 	loc location;

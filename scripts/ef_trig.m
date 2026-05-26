@@ -3,7 +3,7 @@ inherits spelskil;
 member int caster_hit;
 
 trigger message("hitsomething") {
-	obj caster = get_spell_caster(this);
+	obj caster = get_caster_1(this);
 	obj Q4U2 = args[0x00];
 	if (caster == Q4U2) {
 		caster_hit = 0x01;
@@ -12,9 +12,9 @@ trigger message("hitsomething") {
 }
 
 function void apply_field_hit(obj Q4P2, obj target, int Q4GH) {
-	if (is_target_within_vertical_range(field, target)) {
+	if (target_in_z_range(field, target)) {
 		sfx(getLocation(target), 0x0211, 0x00);
-		obj caster = get_spell_caster(field);
+		obj caster = get_caster_1(field);
 		if ((caster_hit) || (target == caster)) {
 			caster = NULL();
 		} else {

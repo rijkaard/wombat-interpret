@@ -1,23 +1,23 @@
 inherits shipstuff;
 
-function void register_ship_hold(obj item) {
-	obj ship = getMultiSlaveId(hold_obj);
+function void register_hold(obj lock_obj) {
+	obj ship = getMultiSlaveId(hold);
 	if (ship == NULL()) {
 		return();
 	}
 	if (!hasObjVar(ship, "myshiphold")) {
-		setObjVar(ship, "myshiphold", hold_obj);
+		setObjVar(ship, "myshiphold", hold);
 	}
 	return();
 }
 
 trigger creation {
-	register_ship_hold(this);
+	register_hold(this);
 	return(0x01);
 }
 
 trigger objectloaded {
-	register_ship_hold(this);
+	register_hold(this);
 	return(0x01);
 }
 
@@ -29,7 +29,7 @@ trigger use {
 	if (ship == NULL()) {
 		return(0x01);
 	}
-	if (!is_obj_on_multi(user, ship)) {
+	if (!is_on_multi(user, ship)) {
 		barkTo(user, user, "You must be on the ship to open the hold.");
 		return(0x00);
 	}

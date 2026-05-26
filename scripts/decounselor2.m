@@ -2,7 +2,7 @@ inherits globals;
 
 member int num;
 
-function void handle_counselor_deactivation(obj it) {
+function void check_counselor_renewal(obj it) {
 	if (hasScript(it, "counokay2")) {
 		detachScript(it, "decounselor2");
 		return();
@@ -35,6 +35,6 @@ trigger callback(0x7C) {
 	if (!isCounselor(this)) {
 		detachScript(this, "decounselor2");
 	}
-	handle_counselor_deactivation(this);
+	check_counselor_renewal(this);
 	return(0x01);
 }

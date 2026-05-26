@@ -1,5 +1,5 @@
-function void speak_random_message(list Q4OL) {
-	string x = message_list[random(0x00, numInList(message_list) - 0x01)];
+function void bark_random(list Q4OL) {
+	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
 	bark(this, x);
 	return();
 }
@@ -9,13 +9,13 @@ trigger 0x64 death {
 	if (isShopkeeper(this)) {
 		death_phrases = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
 	}
-	speak_random_message(death_phrases);
+	bark_random(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
 	list phrases = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
-	speak_random_message(phrases);
+	bark_random(phrases);
 	return(0x01);
 }
 
@@ -23,7 +23,7 @@ trigger 0x64 washit {
 	list phrases;
 	if (damamt < 0x01) {
 		phrases = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
-		speak_random_message(phrases);
+		bark_random(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
@@ -31,6 +31,6 @@ trigger 0x64 washit {
 	} else {
 		phrases = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
 	}
-	speak_random_message(phrases);
+	bark_random(phrases);
 	return(0x01);
 }

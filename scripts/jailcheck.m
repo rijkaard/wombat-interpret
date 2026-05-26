@@ -7,30 +7,30 @@ trigger creation {
 	return(0x01);
 }
 
-function int is_in_jail_location(obj Q4XN) {
-	loc jail_location = 0x14AB, 0x0496, 0x00;
-	loc character_location = getLocation(crystal_obj);
-	if (getDistanceInTiles(jail_location, character_location) < 0x32) {
+function int is_in_jail(obj Q4XN) {
+	loc jail_loc = 0x14AB, 0x0496, 0x00;
+	loc pos = getLocation(mobile);
+	if (getDistanceInTiles(jail_loc, pos) < 0x32) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function void teleport_to_unjail_location(obj Q4XN) {
-	loc unjail_location = 0x05E0, 0x05F9, 0x28;
-	if (hasObjVar(crystal_obj, "UnJailLoc")) {
-		unjail_location = getObjVar(crystal_obj, "UnJailLoc");
-		removeObjVar(crystal_obj, "UnJailLoc");
+function void release_from_jail(obj Q4XN) {
+	loc dest = 0x05E0, 0x05F9, 0x28;
+	if (hasObjVar(mobile, "UnJailLoc")) {
+		dest = getObjVar(mobile, "UnJailLoc");
+		removeObjVar(mobile, "UnJailLoc");
 	}
-	int teleport_result = teleport(crystal_obj, unjail_location);
+	int ok = teleport(mobile, dest);
 	return();
 }
 
 trigger callback(0x74) {
 	shortcallback(this, 0x01, 0x75);
-	if (is_in_jail_location(this)) {
+	if (is_in_jail(this)) {
 		was_jailed = 0x01;
-		teleport_to_unjail_location(this);
+		release_from_jail(this);
 	}
 	return(0x01);
 }

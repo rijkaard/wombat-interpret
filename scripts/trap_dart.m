@@ -7,7 +7,7 @@ trigger creation {
 }
 
 trigger message("removeTrap") {
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_dart");
 	return(0x00);
 }
@@ -25,7 +25,7 @@ trigger message("triggerTrap") {
 	}
 	int damage = random(0x05, 0x0F) * Q52T;
 	doDamage(this, user, damage);
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_dart");
 	return(0x01);
 }

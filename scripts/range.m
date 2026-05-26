@@ -28,7 +28,7 @@ trigger leaverange(0x03) {
 	return(deactret);
 }
 
-function void apply_range_changes(obj this) {
+function void init_range_triggers(obj this) {
 	int result;
 	if (hasObjVar(this, "act")) {
 		int act = getobjvar_int(this, "act");
@@ -42,11 +42,11 @@ function void apply_range_changes(obj this) {
 }
 
 trigger creation {
-	apply_range_changes(this);
+	init_range_triggers(this);
 	return(0x00);
 }
 
 trigger objectloaded {
-	apply_range_changes(this);
+	init_range_triggers(this);
 	return(0x00);
 }

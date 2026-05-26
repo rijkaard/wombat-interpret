@@ -1,129 +1,129 @@
 inherits globals;
 
-function string build_hint_rumor_message(obj this) {
-	obj hint_obj;
-	int item_type_id;
-	int target_level;
-	string target_name;
-	string target_state;
+function string get_rumor_text(obj this) {
+	obj m_target;
+	int hint_id;
+	int amount;
+	string name;
+	string hint_desc;
 	loc location;
-	obj item_or_npc_reference;
-	string possession_description;
-	int quest_stage;
-	int hint_found;
-	int location_description_type;
+	obj related;
+	string subject;
+	int flags;
+	int found;
+	int loc_result;
 	string desc;
-	loc location_coordinate;
-	hint_found = getHint(this, 0x03, item_type_id, hint_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
-	if (hint_found) {
-		string hint_message;
-		string location_area_name;
-		hint_message = "I have heard rumors that ";
-		if (possession_description == "") {
-			hint_message = hint_message + target_name;
-			hint_message = hint_message + " is ";
+	loc region_loc;
+	found = getHint(this, 0x03, hint_id, m_target, amount, name, hint_desc, location, related, subject, flags);
+	if (found) {
+		string result;
+		string buf;
+		result = "I have heard rumors that ";
+		if (subject == "") {
+			result = result + name;
+			result = result + " is ";
 		} else {
-			hint_message = hint_message + possession_description;
-			hint_message = hint_message + " has ";
-			hint_message = hint_message + target_name;
+			result = result + subject;
+			result = result + " has ";
+			result = result + name;
 		}
 		desc = "";
-		location_description_type = getLocalizedDesc(location_area_name, location_coordinate, location, getLocation(this));
-		loc actual_target_location = location;
-		if (location_description_type > 0x00) {
-			if ((location_description_type == 0x02) || (location_description_type == 0x04)) {
+		loc_result = getLocalizedDesc(buf, region_loc, location, getLocation(this));
+		loc dest = location;
+		if (loc_result > 0x00) {
+			if ((loc_result == 0x02) || (loc_result == 0x04)) {
 				desc = desc + "here ";
 			}
 			desc = desc + "in ";
-			desc = desc + location_area_name;
-			if (location_description_type == 0x03) {
-				actual_target_location = location_coordinate;
+			desc = desc + buf;
+			if (loc_result == 0x03) {
+				dest = region_loc;
 			}
 		}
 		if (desc != "") {
-			hint_message = hint_message + " ";
-			hint_message = hint_message + desc;
-			hint_message = hint_message + ", ";
+			result = result + " ";
+			result = result + desc;
+			result = result + ", ";
 		}
 		loc Q4VS = getLocation(this);
-		string compass_direction = getDirection(Q4VS, actual_target_location);
-		hint_message = hint_message + compass_direction;
-		hint_message = hint_message + ".";
+		string dir = getDirection(Q4VS, dest);
+		result = result + dir;
+		result = result + ".";
 	} else {
-		hint_message = "I have heard no rumors.";
+		result = "I have heard no rumors.";
 	}
-	return(hint_message);
+	return(result);
 }
 
-function string build_hint_debug_info(obj this) {
-	obj hint_obj;
-	int item_type_id;
-	int target_level;
-	string target_name;
-	string target_state;
+function string get_hint_debug_text(obj this) {
+	obj m_target;
+	int hint_id;
+	int amount;
+	string name;
+	string hint_desc;
 	loc location;
-	obj item_or_npc_reference;
-	string possession_description;
-	int quest_stage;
-	int hint_found;
-	int location_description_type;
+	obj related;
+	string subject;
+	int flags;
+	int found;
+	int loc_result;
 	string desc;
-	loc location_coordinate;
-	hint_found = getHint(this, 0x03, item_type_id, hint_obj, target_level, target_name, target_state, location, item_or_npc_reference, possession_description, quest_stage);
-	if (hint_found) {
-		string hint_message;
-		string location_area_name;
-		hint_message = objToStr(hint_obj);
-		hint_message = hint_message + " ";
-		location_area_name = target_level;
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		hint_message = hint_message + target_name;
-		hint_message = hint_message + " ";
-		hint_message = hint_message + target_state;
-		hint_message = hint_message + " ";
-		location_area_name = getX(location);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		location_area_name = getY(location);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		location_area_name = getZ(location);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		location_area_name = objToStr(item_or_npc_reference);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		hint_message = hint_message + possession_description;
-		hint_message = hint_message + " ";
-		location_area_name = quest_stage;
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
+	loc region_loc;
+	found = getHint(this, 0x03, hint_id, m_target, amount, name, hint_desc, location, related, subject, flags);
+	if (found) {
+		string result;
+		string buf;
+		result = objToStr(m_target);
+		result = result + " ";
+		buf = amount;
+		result = result + buf;
+		result = result + " ";
+		result = result + name;
+		result = result + " ";
+		result = result + hint_desc;
+		result = result + " ";
+		buf = getX(location);
+		result = result + buf;
+		result = result + " ";
+		buf = getY(location);
+		result = result + buf;
+		result = result + " ";
+		buf = getZ(location);
+		result = result + buf;
+		result = result + " ";
+		buf = objToStr(related);
+		result = result + buf;
+		result = result + " ";
+		result = result + subject;
+		result = result + " ";
+		buf = flags;
+		result = result + buf;
+		result = result + " ";
 		desc = "";
-		location_description_type = getLocalizedDesc(location_area_name, location_coordinate, location, getLocation(this));
-		if (location_description_type > 0x00) {
-			if (location_description_type == 0x02) {
+		loc_result = getLocalizedDesc(buf, region_loc, location, getLocation(this));
+		if (loc_result > 0x00) {
+			if (loc_result == 0x02) {
 				desc = desc + "here ";
 			}
 			desc = desc + "in ";
-			desc = desc + location_area_name;
+			desc = desc + buf;
 		}
-		hint_message = hint_message + "+";
-		hint_message = hint_message + desc;
-		hint_message = hint_message + "+ ";
-		location_area_name = getX(location_coordinate);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		location_area_name = getY(location_coordinate);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
-		location_area_name = getZ(location_coordinate);
-		hint_message = hint_message + location_area_name;
-		hint_message = hint_message + " ";
+		result = result + "+";
+		result = result + desc;
+		result = result + "+ ";
+		buf = getX(region_loc);
+		result = result + buf;
+		result = result + " ";
+		buf = getY(region_loc);
+		result = result + buf;
+		result = result + " ";
+		buf = getZ(region_loc);
+		result = result + buf;
+		result = result + " ";
 	} else {
-		hint_message = "None";
+		result = "None";
 	}
-	return(hint_message);
+	return(result);
 }
 
 trigger speech("*") {
@@ -136,12 +136,12 @@ trigger speech("*") {
 	for (i = 0x00; i < Q55T; i++) {
 		Q698 = args[i];
 		if (Q698 == "hint") {
-			hint = build_hint_rumor_message(this);
+			hint = get_rumor_text(this);
 			bark(this, hint);
 			return(0x01);
 		}
 		if (Q698 == "hinttest") {
-			hint = build_hint_debug_info(this);
+			hint = get_hint_debug_text(this);
 			bark(this, hint);
 			return(0x01);
 		}

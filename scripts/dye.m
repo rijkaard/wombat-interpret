@@ -2,9 +2,9 @@ inherits globals;
 
 member obj dye_tub;
 
-function int is_dye_item(obj it) {
-	int item_type_id = getObjType(it);
-	if (item_type_id == 0x0FAB) {
+function int is_dye_tub(obj it) {
+	int type = getObjType(it);
+	if (type == 0x0FAB) {
 		return(0x01);
 	}
 	return(0x00);
@@ -26,7 +26,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (is_dye_item(usedon)) {
+	if (is_dye_tub(usedon)) {
 		dye_tub = usedon;
 		selectHue(user, this, 0x00, 0x0FAB);
 	} else {
@@ -37,7 +37,7 @@ trigger targetobj {
 }
 
 trigger hueselected(0x00) {
-	if (!is_dye_item(dye_tub)) {
+	if (!is_dye_tub(dye_tub)) {
 		dye_tub = NULL();
 		return(0x00);
 	}

@@ -8,15 +8,15 @@ trigger creation {
 	return(0x01);
 }
 
-function void make_visible(obj Q4XN) {
-	setInvisible(target, 0x00);
-	detachScript(target, "reminvis");
+function void remove_invis(obj Q4XN) {
+	setInvisible(m_target, 0x00);
+	detachScript(m_target, "reminvis");
 	return();
 }
 
 trigger callback(0x94) {
 	if (getLocation(this) != where) {
-		make_visible(this);
+		remove_invis(this);
 	} else {
 		callback(this, 0x01, 0x94);
 	}
@@ -24,11 +24,11 @@ trigger callback(0x94) {
 }
 
 trigger callback(0x1F) {
-	make_visible(this);
+	remove_invis(this);
 	return(0x00);
 }
 
 trigger message("uninvis") {
-	make_visible(this);
+	remove_invis(this);
 	return(0x01);
 }

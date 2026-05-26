@@ -2,9 +2,9 @@ inherits human_funcs;
 
 forward int check_murder_witness(string );
 
-forward int has_nearby_objects_to_scavenge(obj );
+forward int has_scavenge_target(obj );
 
-forward void scavenge_item(obj );
+forward void scavenge_nearby_item(obj );
 
 forward int handle_train_speech(obj , obj , string );
 
@@ -18,10 +18,10 @@ forward int handle_whereis_speech(obj , obj , string );
 
 forward int handle_shopkeeper_speech(obj , obj , string );
 
-forward int handle_move_command(obj , obj , string );
+forward int handle_move_speech(obj , obj , string );
 
-function int can_accept_quest(int Q52T) {
-	if (quest_difficulty_level < 0x02) {
+function int handle_armageddon(int Q52T) {
+	if (level < 0x02) {
 		return(0x01);
 	}
 	if (hasScript(this, "stables")) {
@@ -34,7 +34,7 @@ function int can_accept_quest(int Q52T) {
 }
 
 trigger message("armageddon") {
-	return(can_accept_quest(args[0x00]));
+	return(handle_armageddon(args[0x00]));
 }
 
 trigger message("getMyPriceModifier") {
@@ -78,7 +78,7 @@ trigger speech("*") {
 	if (speaker == this) {
 		return(0x00);
 	}
-	if (get_current_target_count(this)) {
+	if (count_targets(this)) {
 		bark(this, "I am too busy fighting to deal with thee!");
 		return(0x00);
 	}
@@ -100,17 +100,17 @@ trigger speech("*") {
 		return(0x01);
 	}
 	debugMessage("Doing recognition of speaker.");
-	if (is_famous_target(this, speaker)) {
+	if (is_notable_target(this, speaker)) {
 		if (0x00) {
 			debugMessage("Internal recognition keyword called.");
 		}
 		replyTo(this, speaker, "@InternalRecognition");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 	}
 	if (!handle_shopkeeper_speech(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!handle_move_command(this, speaker, arg)) {
+	if (!handle_move_speech(this, speaker, arg)) {
 		return(0x00);
 	}
 	if (!handle_whereis_speech(this, speaker, arg)) {
@@ -133,16 +133,16 @@ trigger speech("*") {
 			bark(this, "Responding now.");
 		}
 		replyTo(this, speaker, arg);
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 	}
-	add_to_recent_memory(this, speaker);
+	remember_target(this, speaker);
 	return(0x00);
 }
 
 trigger enterrange(0x01) {
 	if (hasObjVar(this, "StandingOnMe")) {
 		return(0x01)}
-	if (!can_see_player_target(this, target)) {
+	if (!is_valid_player(this, target)) {
 		return(0x01);
 	}
 	setObjVar(this, "StandingOnMe", target);
@@ -165,7 +165,7 @@ trigger leaverange(0x01) {
 }
 
 trigger callback(0x0A) {
-	if (get_current_target_count(this)) {
+	if (count_targets(this)) {
 		return(0x00);
 	}
 	if (!hasObjVar(this, "StandingOnMe")) {
@@ -212,10 +212,10 @@ trigger creation {
 	return(0x01);
 }
 
-function int has_nearby_objects_to_scavenge(obj this) {
+function int has_scavenge_target(obj this) {
 	loc Q4VS = getLocation(this);
-	int nearby_check = objIsInRange(Q4VS, 0x04);
-	if (!nearby_check) {
+	int in_range = objIsInRange(Q4VS, 0x04);
+	if (!in_range) {
 		if (0x00) {
 			debugMessage("Nothing nearby to scavenge.");
 		}
@@ -226,34 +226,34 @@ function int has_nearby_objects_to_scavenge(obj this) {
 
 trigger callback(0x0B) {
 	callback(this, 0x3C, 0x0B);
-	if (!has_nearby_objects_to_scavenge(this)) {
+	if (!has_scavenge_target(this)) {
 		return(0x01);
 	}
-	scavenge_item(this);
+	scavenge_nearby_item(this);
 	return(0x01);
 }
 
-function void scavenge_item(obj this) {
-	list objects_in_range;
-	getObjectsInRange(objects_in_range, getLocation(this), 0x04);
-	int idx = random(0x00, numInList(objects_in_range) - 0x01);
-	obj target = objects_in_range[idx];
-	if (!check_static_objects_at_location(this, target)) {
+function void scavenge_nearby_item(obj this) {
+	list nearby_objects;
+	getObjectsInRange(nearby_objects, getLocation(this), 0x04);
+	int idx = random(0x00, numInList(nearby_objects) - 0x01);
+	obj m_target = nearby_objects[idx];
+	if (!is_tile_clear(this, m_target)) {
 		return();
 	}
-	if (getWeight(target) > 0x14) {
+	if (getWeight(m_target) > 0x14) {
 		if (0x00) {
 			bark(this, "Tried to scavenge something too heavy. :P");
 		}
 		return();
 	}
-	if (!isMoveable(target, this)) {
+	if (!isMoveable(m_target, this)) {
 		return();
 	}
-	if (is_object_in_guard_list(this, target)) {
+	if (is_guarded(this, m_target)) {
 		return();
 	}
-	if (getObjType(target) < 0x03) {
+	if (getObjType(m_target) < 0x03) {
 		return();
 	}
 	if (hasObjVar(this, "ScavengeLastItemGotten")) {
@@ -263,8 +263,8 @@ function void scavenge_item(obj this) {
 		}
 	}
 
-member obj scavenge_item = target;
-	walkTo(this, getLocation(target), 0x08);
+member obj scavenge_target = m_target;
+	walkTo(this, getLocation(m_target), 0x08);
 	return();
 }
 
@@ -277,7 +277,7 @@ trigger pathfound(0x08) {
 	}
 	loc there = getLocation(scavenge_target);
 	int Q4ON = getDirectionInternal(getLocation(this), there);
-	face_and_animate_action(this, Q4ON);
+	curtsy(this, Q4ON);
 	if (giveItem(this, scavenge_target) == NULL()) {
 		int bar = putObjContainer(scavenge_target, this);
 	}
@@ -286,14 +286,14 @@ trigger pathfound(0x08) {
 }
 
 trigger leaverange(0x05) {
-	if (can_see_player_target(this, target)) {
-		add_to_recent_memory(this, target);
+	if (is_valid_player(this, target)) {
+		remember_target(this, target);
 	}
 	return(0x01);
 }
 
 trigger enterrange(0x07) {
-	if (!can_see_player_target(this, target)) {
+	if (!is_valid_player(this, target)) {
 		return(0x01);
 	}
 	if (0x00) {
@@ -321,13 +321,13 @@ trigger enterrange(0x07) {
 }
 
 trigger 0x012C enterrange(0x05) {
-	if (!can_see_player_target(this, target)) {
+	if (!is_valid_player(this, target)) {
 		return(0x01);
 	}
 	if (!isFacingPerson(this, target)) {
 		return(0x01);
 	}
-	if (is_famous_target(this, target)) {
+	if (is_notable_target(this, target)) {
 		if (0x00) {
 			debugMessage("Issuing greeting message.");
 			bark(this, "Hello, I recognize you.");
@@ -345,15 +345,15 @@ trigger 0x012C enterrange(0x05) {
 		if (bow) {
 			int direction = getDirectionInternal(getLocation(this), getLocation(target));
 			if (getSex(this) == 0x00) {
-				face_and_cast_action(this, direction);
+				bow_equipped(this, direction);
 			} else {
-				face_and_animate_action(this, direction);
+				curtsy(this, direction);
 			}
 		}
 		replyTo(this, target, "@InternalRecognition");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 	}
-	if (!check_static_objects_at_location(this, this)) {
+	if (!is_tile_clear(this, this)) {
 		return(0x01);
 	}
 	if (hasObjVar(this, "myJobLocation")) {
@@ -364,7 +364,7 @@ trigger 0x012C enterrange(0x05) {
 	}
 	if (isShopkeeper(this)) {
 		replyTo(this, target, "@InternalGreeting");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 	}
 	return(0x01)}
 
@@ -482,7 +482,7 @@ function int handle_train_speech(obj this, obj speaker, string arg) {
 		}
 		string response = no_skill_responses[random(0x00, 0x04)];
 		bark(this, response);
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		list teachable_skills;
 		list teachable_levels;
 		int teachable_count = 0x00;
@@ -519,7 +519,7 @@ function int handle_train_speech(obj this, obj speaker, string arg) {
 		}
 		if (teachable_count == 0x00) {
 			bark(this, "Alas, I cannot teach thee anything.");
-			start_conversation_pause(this);
+			begin_convo_pause(this);
 			return(0x00);
 		}
 		for (skill_idx = 0x00; skill_idx < teachable_count; skill_idx++) {
@@ -1151,24 +1151,24 @@ function int handle_train_speech(obj this, obj speaker, string arg) {
 			bark(this, matched_keyword);
 		}
 		bark(this, "'Tis not something I can teach thee of.");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	if (getSkillLevelNoStat(this, skill_id) < getSkillLevelNoStat(speaker, skill_id)) {
 		bark(this, "I cannot teach thee, for thou knowest more than I!");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	int train_cost = (getSkillLevelNoStat(this, skill_id) / 0x03) - getSkillLevelNoStat(speaker, skill_id);
 	if (train_cost < 0x0B) {
 		bark(this, "I cannot teach thee, for thou knowest all I can teach!");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	string cost_str = train_cost;
 	string offer_msg = "I can teach thee, for a fee. For " + cost_str + " gold coins, I can teach thee all I know. For less, I shall teach thee less.";
 	bark(this, offer_msg);
-	start_conversation_pause(this);
+	begin_convo_pause(this);
 	setObjVar(this, "trainerSkillToTeach", skill_id);
 	setObjVar(speaker, "trainingSkillToLearn", skill_id);
 	return(0x00);
@@ -1231,7 +1231,7 @@ function int handle_name_speech(obj this, obj speaker, string arg) {
 		string speaker_name = getName(speaker);
 		if (word != speaker_name) {
 			replyTo(this, known_objs[j], "@InternalNameRecognition");
-			start_conversation_pause(this);
+			begin_convo_pause(this);
 			if (0x00) {
 				debugMessage("doing Convo Pause");
 			}
@@ -1263,17 +1263,17 @@ function int handle_need_speech(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
 	int found = 0x00;
-	int resource_amount;
+	int resource_level;
 	string bar;
 	list resource_list;
-	list resource_temp;
+	list resources;
 	string resource_name;
-	if (getResourcesOnObj(this, 0x00, resource_temp)) {
-		copyList(resource_list, resource_temp);
+	if (getResourcesOnObj(this, 0x00, resources)) {
+		copyList(resource_list, resources);
 	}
-	if (getResourcesOnObj(this, 0x02, resource_temp)) {
-		for (int i = 0x00; i < (numInList(resource_temp) - 0x01); i++) {
-			bar = resource_temp[i];
+	if (getResourcesOnObj(this, 0x02, resources)) {
+		for (int i = 0x00; i < (numInList(resources) - 0x01); i++) {
+			bar = resources[i];
 			appendToList(resource_list, bar);
 		}
 	}
@@ -1294,16 +1294,16 @@ function int handle_need_speech(obj this, obj speaker, string arg) {
 			bark(this, resource_name);
 		}
 		bar = resource_name;
-		if (getResource(resource_amount, this, resource_name, 0x00, 0x02)) {
+		if (getResource(resource_level, this, resource_name, 0x00, 0x02)) {
 			bar = getResourceName(resource_name, 0x00);
 		} else {
-			if (getResource(resource_amount, this, resource_name, 0x02, 0x02)) {
+			if (getResource(resource_level, this, resource_name, 0x02, 0x02)) {
 				bar = getResourceName(resource_name, 0x02);
 			}
 		}
 		setObjVar(this, "CurrentNeedString", bar);
 		replyTo(this, speaker, "@InternalNeedResponse");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	return(0x01);
@@ -1318,14 +1318,14 @@ function int handle_time_speech(obj this, obj speaker, string arg) {
 		string hour_str;
 		int minute_bucket;
 		string minute_str;
-		int exact_hour = 0x00;
+		int on_hour = 0x00;
 		minute_bucket = getMinute();
 		hour = getHour();
 		minute_bucket = minute_bucket / 0x05;
 		switch(minute_bucket) {
 		case 0x00
 			minute_str = "";
-			exact_hour = 0x01;
+			on_hour = 0x01;
 			break;
 		case 0x01
 			minute_str = "a few minutes past";
@@ -1363,11 +1363,11 @@ function int handle_time_speech(obj this, obj speaker, string arg) {
 		case 0x0B
 			minute_str = "almost";
 			hour = hour + 0x01;
-			exact_hour = 0x01;
+			on_hour = 0x01;
 			break;
 		case 0x0C
 			minute_str = "";
-			exact_hour = 0x01;
+			on_hour = 0x01;
 			break;
 		default
 			minute_str = "no known minutes!";
@@ -1382,11 +1382,11 @@ function int handle_time_speech(obj this, obj speaker, string arg) {
 			break;
 		case 0x00
 			hour_str = "midnight";
-			exact_hour = 0x00;
+			on_hour = 0x00;
 			break;
 		case 0x0C
 			hour_str = "noon";
-			exact_hour = 0x00;
+			on_hour = 0x00;
 			break;
 		case 0x01
 		case 0x0D
@@ -1433,7 +1433,7 @@ function int handle_time_speech(obj this, obj speaker, string arg) {
 			hour_str = "eleven";
 			break;
 		}
-		if (exact_hour) {
+		if (on_hour) {
 			hour_str = hour_str + " o'clock";
 		}
 		if ((hour > 0x00) && (hour < 0x0B)) {
@@ -1447,13 +1447,13 @@ function int handle_time_speech(obj this, obj speaker, string arg) {
 		}
 		time_msg = "It is " + minute_str + " " + hour_str + ".";
 		bark(this, time_msg);
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function int handle_move_command(obj this, obj speaker, string arg) {
+function int handle_move_speech(obj this, obj speaker, string arg) {
 	list args;
 	split(args, arg);
 	if (isInList(args, "move")) {
@@ -1469,7 +1469,7 @@ function int handle_whereis_speech(obj this, obj speaker, string arg) {
 	split(args, arg);
 	int found_where = 0x00;
 	string word;
-	list args;
+	list args_copy;
 	int where_idx;
 	for (int i = 0x00; i < numInList(args); i++) {
 		word = args[i];
@@ -1929,7 +1929,7 @@ function int handle_whereis_speech(obj this, obj speaker, string arg) {
 	}
 	string direction_msg = "Thou seekest " + word + area_name + "?";
 	bark(this, direction_msg);
-	start_conversation_pause(this);
+	begin_convo_pause(this);
 	if (!found_where) {
 		bark(this, "I know not where to find that.");
 		return(0x00);
@@ -2014,7 +2014,7 @@ trigger convofunc("Attack") {
 }
 
 trigger convofunc("getHint") {
-	setConvoRet(generate_rumor_message(this, talker));
+	setConvoRet(get_rumor(this, talker));
 	return(0x00);
 }
 
@@ -2029,9 +2029,9 @@ function int handle_shopkeeper_speech(obj this, obj speaker, string arg) {
 	}
 	list words;
 	string word;
-	string arg_word;
+	string str_arg;
 	string sell_word;
-	int i;
+	int loop_idx;
 	int i;
 	int j;
 	int has_buy_keyword;
@@ -2104,7 +2104,7 @@ function int handle_shopkeeper_speech(obj this, obj speaker, string arg) {
 		}
 	} else {
 		bark(this, "Alas, I have no shop! I cannot do business with thee.");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	int guildMember = 0xFF;
@@ -2117,7 +2117,7 @@ function int handle_shopkeeper_speech(obj this, obj speaker, string arg) {
 	}
 	if (my_guild == guildMember) {
 		bark(this, "As thou'rt of my same guild, I shall discount my wares to thee.");
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 	}
 	if (has_sell_keyword) {
 		shopKeeperOpenBuying(this, speaker);
@@ -2125,7 +2125,7 @@ function int handle_shopkeeper_speech(obj this, obj speaker, string arg) {
 		shopKeeperOpenBusiness(this, speaker);
 	}
 	setObjVar(this, "wasAskedBuy", 0x01);
-	start_conversation_pause(this);
+	begin_convo_pause(this);
 	return(0x00);
 }
 
@@ -2180,7 +2180,7 @@ function int check_murder_witness(string Q46R) {
 		}
 	}
 	if (found) {
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		obj attacker = entry[0x00];
 		string loc_desc = getHeShe(attacker) + " is " + getDirection(getLocation(this), getLocation(attacker)) + ".";
 		bark(this, loc_desc);
@@ -2254,7 +2254,7 @@ trigger give {
 					}
 					addSkillLevel(giver, skill_id, train_cost);
 					bark(this, "Let me show thee something of how this is done.");
-					start_conversation_pause(this);
+					begin_convo_pause(this);
 					if ((isShopkeeper(this)) && (getObjType(givenobj) == 0x0EED)) {
 						int Q5B1 = depositIntoBank(this, givenobj, train_cost);
 					} else {
@@ -2319,7 +2319,7 @@ trigger give {
 		string phrases;
 		phrases = "Thou art giving me " + Q60X + "?";
 		bark(this, phrases);
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		obj Q60Y;
 		int Q5ZP;
 		int Q4NA;
@@ -2350,7 +2350,7 @@ trigger give {
 				}
 				bark(this, Q44P);
 			}
-			start_conversation_pause(this);
+			begin_convo_pause(this);
 			if (0x00) {
 				bark(this, "Accepting item.");
 			}
@@ -2424,7 +2424,7 @@ trigger give {
 			setDesireLevel(this, 0xC8);
 			if (Q60Y == NULL()) {
 				bark(this, "I thank thee.");
-				bark(this, generate_rumor_message(this, giver));
+				bark(this, get_rumor(this, giver));
 				intRet(0x01);
 				return(0x00);
 			}
@@ -2452,14 +2452,14 @@ trigger give {
 	if (!canHold(giver, givenobj)) {
 		bark(this, "Thy hands are full, so here 'tis, on the ground.");
 		i = teleport(givenobj, getLocation(giver));
-		start_conversation_pause(this);
+		begin_convo_pause(this);
 		return(0x00);
 	}
 	if (giveItem(giver, givenobj) == NULL()) {
 		bark(this, "Thy hands are full, so here 'tis, on the ground.");
 		i = teleport(givenobj, getLocation(giver));
 	}
-	start_conversation_pause(this);
+	begin_convo_pause(this);
 	return(0x00);
 }
 
@@ -2480,8 +2480,8 @@ trigger gotattacked {
 	return(0x01);
 }
 
-function void bark_random_message(list Q4OL) {
-	string x = message_list[random(0x00, numInList(message_list) - 0x01)];
+function void say_random(list Q4OL) {
+	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
 	bark(this, x);
 	return();
 }
@@ -2491,13 +2491,13 @@ trigger 0x64 death {
 	if (isShopkeeper(this)) {
 		death_phrases = "Whatever shall my family do without me?", "I hope the guards catch thee, scum!", "Ooh... that doth hurt.", "Must I die?", "Curse thee!", "I shall be avenged...", "I shall haunt thee for this deed!", "I spit on thee...";
 	}
-	bark_random_message(death_phrases);
+	say_random(death_phrases);
 	return(0x01);
 }
 
 trigger 0x64 killedtarget {
 	list phrases = "Ha! I knew that I could do it!", "Thou shouldst not have messed with me!", "Die, pathetic fool!", "Thou deservest to die!", "There, that taketh care of thee.", "So perish those who challenge me!", "Thou shouldst not have fought me.", "May thy soul rest in peace.", "May thy shade wander the wilderness forever!", "Have done with thee!";
-	bark_random_message(phrases);
+	say_random(phrases);
 	return(0x01);
 }
 
@@ -2505,7 +2505,7 @@ trigger 0x64 washit {
 	list phrases;
 	if (damamt < 0x01) {
 		phrases = "Ha! Thou art inept!", "Thou didst miss, fool!", "Thy aim is bad...", "Surely thou canst do better than that blow!", "Thou dost hit only air!", "Thou art no match for me!";
-		bark_random_message(phrases);
+		say_random(phrases);
 		return(0x01);
 	}
 	if (damamt < 0x05) {
@@ -2513,6 +2513,6 @@ trigger 0x64 washit {
 	} else {
 		phrases = "Ouch! A touch indeed!", "'Twill take more than that to kill me!", "Ow, thou didst get past my defenses!", "Away with thee, scum!", "Oof! That didst hurt!", "Aaah! I do bleed badly...", "A good blow on thy part... but not enough!";
 	}
-	bark_random_message(phrases);
+	say_random(phrases);
 	return(0x01);
 }

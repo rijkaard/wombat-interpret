@@ -4,15 +4,15 @@ member obj recruit_candidate;
 
 member int is_order_faction;
 
-function int has_order_sigil(obj Q68S) {
-	if (hasObjType(target_player, 0x1BC3) || hasObjTypeInBank(target_player, 0x1BC3)) {
+function int has_order_shield(obj Q68S) {
+	if (hasObjType(mobile, 0x1BC3) || hasObjTypeInBank(mobile, 0x1BC3)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int has_chaos_sigil(obj Q68S) {
-	if (hasObjType(target_player, 0x1BC4) || hasObjTypeInBank(target_player, 0x1BC4) || hasObjType(target_player, 0x1BC5) || hasObjTypeInBank(target_player, 0x1BC5)) {
+function int has_chaos_shield(obj Q68S) {
+	if (hasObjType(mobile, 0x1BC4) || hasObjTypeInBank(mobile, 0x1BC4) || hasObjType(mobile, 0x1BC5) || hasObjTypeInBank(mobile, 0x1BC5)) {
 		return(0x01);
 	}
 	return(0x00);
@@ -20,16 +20,16 @@ function int has_chaos_sigil(obj Q68S) {
 
 function int has_faction_sigil(obj Q68S) {
 	if (is_order_faction) {
-		return(has_order_sigil(player));
+		return(has_order_shield(player));
 	}
-	return(has_chaos_sigil(player));
+	return(has_chaos_shield(player));
 }
 
 function int has_rival_sigil(obj Q68S) {
 	if (is_order_faction) {
-		return(has_chaos_sigil(player));
+		return(has_chaos_shield(player));
 	}
-	return(has_order_sigil(player));
+	return(has_order_shield(player));
 }
 
 function int handle_virtue_guard_speech(obj speaker, obj this) {
@@ -91,14 +91,14 @@ function int isOrderGuard(obj speaker) {
 	return(hasScript(speaker, "orderguild"));
 }
 
-function int is_speaker_same_faction(obj speaker) {
+function int is_rival_guard(obj speaker) {
 	if (is_order_faction) {
 		return(isOrderGuard(speaker));
 	}
 	return(isChaosGuard(speaker));
 }
 
-function int is_speaker_rival_faction(obj speaker) {
+function int is_allied_guard(obj speaker) {
 	if (is_order_faction) {
 		return(isChaosGuard(speaker));
 	}
@@ -108,7 +108,7 @@ function int is_speaker_rival_faction(obj speaker) {
 function void handle_shield_speech(obj speaker) {
 	list responses;
 	string response;
-	if (is_speaker_rival_faction(speaker)) {
+	if (is_allied_guard(speaker)) {
 		responses = "Hail and well met!", "Greetings, fellow guard.", "In the name of our liege, greetings!", "Greetings, my friend.", "Hail, my friend.", "Yes, thou'rt a virtue guard.", "Hmm? Yes, I am one. So art thou.", "Yes, as thou knowest, it is a great thing to be one!", "Isn't it wonderful being a virtue guard?";
 		response = responses[random(0x00, numInList(responses) - 0x01)];
 		if (!has_faction_sigil(speaker)) {
@@ -123,7 +123,7 @@ function void handle_shield_speech(obj speaker) {
 		bark(this, response);
 		return();
 	}
-	if (is_speaker_same_faction(speaker)) {
+	if (is_rival_guard(speaker)) {
 		responses = "Stay away, lest our rivalry develop into something worse!", "Thou'rt not of my brotherhood! Away with thee!", "Whilst I grant respect to thy lord, I mislike thy emblem.", "Art thou here to harass me?", "Tch tch... thou wearest the wrong emblem!", "'Tis a pity that thou art in the wrong camp!", "There is a rivalry between thy group and mine--be careful.", "Is not thy emblem a sign that thou art a member of our rival guards?";
 		response = responses[random(0x00, numInList(responses) - 0x01)];
 		bark(this, response);
@@ -169,7 +169,7 @@ function int handle_yea_response(obj speaker) {
 	if (speaker != recruit_candidate) {
 		return(0x01);
 	}
-	if ((getNotoriety(speaker) < 0x7F) || has_chaos_sigil(speaker) || has_order_sigil(speaker)) {
+	if ((getNotoriety(speaker) < 0x7F) || has_chaos_shield(speaker) || has_order_shield(speaker)) {
 		recruit_candidate = NULL();
 		return(0x00);
 	}
@@ -192,7 +192,7 @@ function int handle_yea_response(obj speaker) {
 	return(0x00);
 }
 
-function int handle_nay_response(obj speaker) {
+function int handle_decline(obj speaker) {
 	if (speaker != recruit_candidate) {
 		return(0x01);
 	}
@@ -210,9 +210,9 @@ trigger speech("yea") {
 }
 
 trigger speech("no") {
-	return(handle_nay_response(speaker));
+	return(handle_decline(speaker));
 }
 
 trigger speech("nay") {
-	return(handle_nay_response(speaker));
+	return(handle_decline(speaker));
 }

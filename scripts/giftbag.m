@@ -1,30 +1,30 @@
 inherits globals;
 
-function int get_random_hue_value() {
-	int item_hue = 0x20;
+function int random_holiday_hue() {
+	int hue = 0x20;
 	switch(random(0x00, 0x02)) {
 	case 0x00
-		item_hue = 0x40;
+		hue = 0x40;
 		break;
 	case 0x01
-		item_hue = 0x08FD;
+		hue = 0x08FD;
 		break;
 	default
 		break;
 	}
-	return(item_hue);
+	return(hue);
 }
 
 function obj create_gift_item(obj Q47J, int Q65M, int Q4DR, string lookAtText, string Q5OL) {
-	obj item = requestCreateObjectIn(item_type_id, container_obj);
-	if (item_hue) {
-		setHue(item, item_hue);
+	obj item = requestCreateObjectIn(type_id, bag);
+	if (hue) {
+		setHue(item, hue);
 	}
 	if (lookAtText != "") {
 		setObjVar(item, "lookAtText", lookAtText);
 	}
-	if (script_to_attach != "") {
-		attachScript(item, script_to_attach);
+	if (script != "") {
+		attachScript(item, script);
 	}
 	setObjVar(item, "valueless", 0x01);
 	return(item);
@@ -35,7 +35,7 @@ trigger creation {
 	if (Q47J == NULL()) {
 		return(0x00);
 	}
-	setHue(Q47J, get_random_hue_value());
+	setHue(Q47J, random_holiday_hue());
 	int Q5D8 = 0x01;
 	if (!getCompileFlag(0x01)) {
 		if (getNotorietyLevel(this) < 0x00) {
@@ -67,13 +67,13 @@ trigger creation {
 		item = create_gift_item(Q47J, 0x099A, 0x47, "a champagne glass", "");
 		item = create_gift_item(Q47J, 0x099A, 0x22, "a champagne glass", "");
 		item = create_gift_item(Q47J, 0x0DF5, 0x00, "a fireworks wand", "sparkler");
-		item = create_gift_item(Q47J, 0x14EF, get_random_hue_value(), "Seasons Greetings", "");
+		item = create_gift_item(Q47J, 0x14EF, random_holiday_hue(), "Seasons Greetings", "");
 	} else {
 		setObjVar(Q47J, "lookAtText", "You were naughty this year!");
 		item = create_gift_item(Q47J, 0x1044, 0x00, "", "");
 		item = create_gift_item(Q47J, 0x19B9, 0x0455, "coal", "");
 		item = create_gift_item(Q47J, 0x0DE1, 0x00, "switches", "");
-		item = create_gift_item(Q47J, 0x14EF, get_random_hue_value(), "Maybe next year you will get a nicer gift.", "");
+		item = create_gift_item(Q47J, 0x14EF, random_holiday_hue(), "Maybe next year you will get a nicer gift.", "");
 	}
 	return(0x00);
 }

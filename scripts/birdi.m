@@ -29,14 +29,14 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+	if (check_visible_range(user, usedon, 0x0C)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (try_cast_spell(user, getLocation(usedon), this)) {
 			apply_birdeye(user, usedon);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);

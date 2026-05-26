@@ -6,9 +6,9 @@ trigger creation {
 }
 
 function void remove_paralysis(obj Q4XN) {
-	setMobFlag(target, 0x02, 0x00);
-	systemMessage(target, "You can move!");
-	detachScript(target, "rempara");
+	setMobFlag(m_target, 0x02, 0x00);
+	systemMessage(m_target, "You can move!");
+	detachScript(m_target, "rempara");
 	handleHealthGain(this);
 	return();
 }

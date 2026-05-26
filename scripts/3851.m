@@ -1,7 +1,7 @@
 inherits potion;
 
 trigger use {
-	if (!consume_potion(user)) {
+	if (!start_drink(user)) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);

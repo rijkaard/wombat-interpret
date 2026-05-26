@@ -1,10 +1,10 @@
 inherits housestuff;
 
-function void placeholder_cleanup_function(obj Q5AO, loc Q5CV) {
+function void setup_extras(obj Q5AO, loc Q5CV) {
 	return();
 }
 
-function obj place_house_from_deed(obj ship, obj user, loc place) {
+function obj place_house_from_deed(obj ship_ref, obj user, loc place) {
 	int house_type;
 	if (!isHousingOkay(place, 0x01)) {
 		barkTo(user, user, "Housing can not be created in this area.");
@@ -19,39 +19,39 @@ function obj place_house_from_deed(obj ship, obj user, loc place) {
 	placement_z_offset = (0x00 - 0x07);
 	obj house = place_house(house_type, adjusted_loc);
 	if (house == NULL()) {
-		string error_msg = format_placement_error_message(placement_z_offset, "house", "valid terrain");
+		string error_msg = get_placement_error_msg(placement_z_offset, "house", "valid terrain");
 		barkTo(user, user, error_msg);
 		return(house);
 	}
-	placeholder_cleanup_function(house, adjusted_loc);
+	setup_extras(house, adjusted_loc);
 	setObjVar(house, "mydeed", deed);
 	return(house);
 }
 
-function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
-	loc user_location = getLocation(user);
-	loc Q4VS = getLocation(house_door_object);
+function int create_and_assign_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+	loc user_loc = getLocation(user);
+	loc Q4VS = getLocation(door);
 	moveDir(Q4VS, 0x04);
-	list available_key_types = 0x100E, 0x100F, 0x1010, 0x1013;
-	int num = random(0x00, (numInList(available_key_types) - 0x01));
-	int selected_key_type = available_key_types[num];
+	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
+	int num = random(0x00, (numInList(key_types) - 0x01));
+	int key_type = key_types[num];
 	obj key = NULL();
-	obj key_destination_container = NULL();
+	obj container = NULL();
 	if (bank) {
 		fixBank(user);
-		key_destination_container = getItemAtSlot(user, 0x1D);
-		if (key_destination_container == NULL()) {
-			key_destination_container = getBackpack(user);
+		container = getItemAtSlot(user, 0x1D);
+		if (container == NULL()) {
+			container = getBackpack(user);
 			bank = 0x00;
 		}
 	} else {
-		key_destination_container = getBackpack(user);
+		container = getBackpack(user);
 	}
-	if (key_destination_container == NULL()) {
-		key = createGlobalObjectAt(selected_key_type, user_location);
+	if (container == NULL()) {
+		key = createGlobalObjectAt(key_type, user_loc);
 		barkTo(user, user, "A house key is now at my feet.");
 	} else {
-		key = createGlobalObjectIn(selected_key_type, key_destination_container);
+		key = createGlobalObjectIn(key_type, container);
 		if (bank) {
 			barkTo(user, user, "A house key is now in my safety deposit box.");
 		} else {
@@ -60,29 +60,29 @@ function int create_house_deed_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int b
 	}
 	if (key == NULL()) {
 		bark(user, "Ack, a key could not be created!");
-		deleteObject(house_object);
+		deleteObject(house);
 		return(0x00);
 	}
 	attachScript(key, "key");
 	list Q5Z5;
-	if (hasObjVar(house_object, "myhousedoors")) {
-		getObjListVar(Q5Z5, house_object, "myhousedoors");
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(Q5Z5, house, "myhousedoors");
 	}
-	int door_count = numInList(Q5Z5);
-	for (int door_index = 0x00; door_index < door_count; door_index++) {
-		house_door_object = Q5Z5[door_index];
-		attach_lockable_to_key(house_door_object, key);
+	int count = numInList(Q5Z5);
+	for (int i = 0x00; i < count; i++) {
+		door = Q5Z5[i];
+		attach_lockable_to_key(door, key);
 	}
-	if (house_sign_object != NULL()) {
-		attach_lockable_to_key(house_sign_object, key);
+	if (sign != NULL()) {
+		attach_lockable_to_key(sign, key);
 	}
 	attachScript(key, "housekey");
 	return(0x01);
 }
 
-function int initialize_placed_house(obj Q5AO, obj ship, obj user) {
+function int initialize_placed_house(obj Q5AO, obj ship_ref, obj user) {
 	transferAllResources(house, deed);
-	reset_multi_decay(house);
+	reset_decay(house);
 	obj door = NULL();
 	if (hasObjVar(house, "myhousedoor")) {
 		door = getobjvar_obj(house, "myhousedoor");
@@ -99,8 +99,8 @@ function int initialize_placed_house(obj Q5AO, obj ship, obj user) {
 		setObjVar(house, "creatorId", user);
 		setObjVar(house, "creatorName", creator_name);
 	}
-	int key_result = create_house_deed_key(user, house, door, sign, 0x00);
-	key_result = create_house_deed_key(user, house, door, sign, 0x01);
+	int key_result = create_and_assign_key(user, house, door, sign, 0x00);
+	key_result = create_and_assign_key(user, house, door, sign, 0x01);
 	if (house != NULL()) {
 		deleteObject(deed);
 	}
@@ -133,13 +133,13 @@ trigger use {
 	}
 	loc Q63N;
 	loc Q48Y;
-	int item = calculate_door_gump_id(Q65M, 0x00);
+	int lock_obj = get_multi_type_id(Q65M, 0x00);
 	int Q69W = 0x00;
-	if (getMultiExtents(item, Q63N, Q48Y)) {
+	if (getMultiExtents(lock_obj, Q63N, Q48Y)) {
 		Q69W = getY(Q48Y);
 	}
 	barkTo(user, user, "Where do you wish to build the house?");
-	targetlocmulti(user, this, item, 0x00, Q69W, 0x00);
+	targetlocmulti(user, this, lock_obj, 0x00, Q69W, 0x00);
 	return(0x01);
 }
 

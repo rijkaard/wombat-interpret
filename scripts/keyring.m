@@ -1,10 +1,10 @@
 inherits add_door_to_key;
 
-function void update_keyring_appearance(obj Q5NV, int add) {
-	int item_type_id = getObjType(keyring_object);
-	list container_contents_list;
-	getContents(container_contents_list, keyring_object);
-	int num = numInList(container_contents_list);
+function void update_keyring_type(obj Q5NV, int add) {
+	int cur_type = getObjType(keyring);
+	list contents;
+	getContents(contents, keyring);
+	int num = numInList(contents);
 	num = num + add;
 	int newtype;
 	if (num < 0x00) {
@@ -27,14 +27,14 @@ function void update_keyring_appearance(obj Q5NV, int add) {
 			break;
 		}
 	}
-	if (item_type_id != newtype) {
-		setType(keyring_object, newtype);
+	if (cur_type != newtype) {
+		setType(keyring, newtype);
 	}
 	return;
 }
 
-function int has_unlock_target(obj item) {
-	return(hasObjVar(crystal_obj, "whatIUnlock"));
+function int is_keyed(obj lock_obj) {
+	return(hasObjVar(key, "whatIUnlock"));
 }
 
 trigger use {
@@ -58,19 +58,19 @@ function int open_keyring(obj Q5NV, obj user) {
 		obj key = keys[i];
 		int result = putObjContainer(key, container);
 	}
-	update_keyring_appearance(keyring, 0x00);
+	update_keyring_type(keyring, 0x00);
 	systemMessage(user, "You open the keyring.");
 	return(0x01);
 }
 
-function int attempt_unlock_with_keys(obj Q5NV, obj user, obj usedon) {
-	list keys_in_keyring;
-	getContents(keys_in_keyring, keyring_object);
-	int num = numInList(keys_in_keyring);
-	for (int key_index = 0x00; key_index < num; key_index++) {
-		obj current_key_item = keys_in_keyring[key_index];
-		if (can_unlock(current_key_item, usedon)) {
-			if (toggle_lock(current_key_item, usedon)) {
+function int try_lock_unlock(obj Q5NV, obj user, obj usedon) {
+	list keys;
+	getContents(keys, keyring);
+	int num = numInList(keys);
+	for (int i = 0x00; i < num; i++) {
+		obj key = keys[i];
+		if (can_unlock(key, usedon)) {
+			if (toggle_lock(key, usedon)) {
 				barkTo(usedon, user, "You lock " + getName(usedon) + ".");
 			} else {
 				barkTo(usedon, user, "You unlock " + getName(usedon) + ".");
@@ -89,23 +89,23 @@ trigger targetobj {
 	if (usedon == this) {
 		return(open_keyring(this, user));
 	}
-	return(attempt_unlock_with_keys(this, user, usedon));
+	return(try_lock_unlock(this, user, usedon));
 }
 
 trigger give {
-	if (!has_unlock_target(givenobj)) {
+	if (!is_keyed(givenobj)) {
 		systemMessage(giver, "Only non-blank keys can be put on a keyring.");
 		return(0x00);
 	}
-	update_keyring_appearance(this, 0x01);
+	update_keyring_type(this, 0x01);
 	systemMessage(giver, "You put the key on the keyring.");
 	int Q527 = putObjContainer(givenobj, this);
 	return(0x00);
 }
 
-function int detach_object_script(obj item, string Q5OK) {
-	if (hasScript(crystal_obj, script_name)) {
-		detachScript(crystal_obj, script_name);
+function int detach_if_present(obj lock_obj, string Q5OK) {
+	if (hasScript(m_target, script_name)) {
+		detachScript(m_target, script_name);
 		return(0x01);
 	}
 	return(0x00);
@@ -113,8 +113,8 @@ function int detach_object_script(obj item, string Q5OK) {
 
 trigger objectloaded {
 	int Q5NC;
-	Q5NC = detach_object_script(this, "5993");
-	Q5NC = detach_object_script(this, "5994");
-	Q5NC = detach_object_script(this, "5995");
+	Q5NC = detach_if_present(this, "5993");
+	Q5NC = detach_if_present(this, "5994");
+	Q5NC = detach_if_present(this, "5995");
 	return(0x01);
 }

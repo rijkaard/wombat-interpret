@@ -1,6 +1,6 @@
 inherits globals;
 
-forward void append_direction_text_to_description(string , int );
+forward void append_direction(string , int );
 
 forward void bark_trackee_direction(obj , int );
 
@@ -45,12 +45,12 @@ trigger speech("stop") {
 
 function void bark_trackee_direction(obj trackee, int Q4IE) {
 	string description = getName(trackee) + " is ";
-	append_direction_text_to_description(description, direction);
+	append_direction(description, direction);
 	ebarkTo(this, this, description);
 	return();
 }
 
-function void append_direction_text_to_description(string description, int Q4IE) {
+function void append_direction(string description, int Q4IE) {
 	switch(direction) {
 	case 0x00
 		description = description + "to the North.";

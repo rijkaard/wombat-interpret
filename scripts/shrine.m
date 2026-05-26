@@ -35,7 +35,7 @@ function int try_resurrect_target(obj target, int Q5XG) {
 		} else {
 			prompt = "It is possible for you to be resurrected at this Shrine to the Virtues. Do you wish to try?";
 		}
-		setup_resurrection(this, target, 0x01, prompt)return(0x01);
+		offer_resurrect(this, target, 0x01, prompt)return(0x01);
 	}
 	return(0x00);
 }
@@ -47,7 +47,7 @@ trigger enterrange(0x01) {
 
 trigger use {
 	if (hasScript(user, "poisoned")) {
-		cure_poison_effect(user);
+		cure_poison(user);
 		barkTo(this, user, "Thy poison has been cured.");
 	}
 	return(0x00);

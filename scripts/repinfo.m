@@ -9,26 +9,26 @@ trigger use {
 	return(0x00);
 }
 
-function void display_object_list_var(obj user, obj target, string Q539) {
+function void show_list_var(obj user, obj target, string Q539) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
 	string msg = var_name + ": ";
-	list object_list;
-	getObjListVar(object_list, target, var_name);
-	for (int i = 0x00; i < numInList(object_list); i++) {
-		obj list_item = object_list[i];
-		if (!isValid(object_list[i])) {
-			concat(msg, "(" + objtoint(list_item) + "), ");
+	list entries;
+	getObjListVar(entries, target, var_name);
+	for (int i = 0x00; i < numInList(entries); i++) {
+		obj entry = entries[i];
+		if (!isValid(entries[i])) {
+			concat(msg, "(" + objtoint(entry) + "), ");
 		} else {
-			concat(msg, getName(list_item) + ", ");
+			concat(msg, getName(entry) + ", ");
 		}
 	}
 	systemMessage(user, msg);
 	return();
 }
 
-function void display_integer_var(obj user, obj target, string Q676) {
+function void show_int_var(obj user, obj target, string Q676) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
@@ -38,16 +38,16 @@ function void display_integer_var(obj user, obj target, string Q676) {
 	return();
 }
 
-function void display_object_var(obj user, obj target, string Q676) {
+function void show_obj_var(obj user, obj target, string Q676) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
 	string msg = var_name + ": ";
-	obj list_item = getObjVar(target, var_name);
-	if (!isValid(list_item)) {
-		concat(msg, "(" + objtoint(list_item) + "), ");
+	obj obj_val = getObjVar(target, var_name);
+	if (!isValid(obj_val)) {
+		concat(msg, "(" + objtoint(obj_val) + "), ");
 	} else {
-		concat(msg, getName(list_item) + ", ");
+		concat(msg, getName(obj_val) + ", ");
 	}
 	systemMessage(user, msg);
 	return();
@@ -63,12 +63,12 @@ trigger targetobj {
 		return(0x00);
 	}
 	systemMessage(user, "" + getName(usedon) + " has the following flags:");
-	display_object_list_var(user, usedon, "aggressionVictimList");
-	display_object_list_var(user, usedon, "lawfullyDamaged");
-	display_object_list_var(user, usedon, "canReportIdList");
-	display_object_list_var(user, usedon, "crimeVictimList");
-	display_integer_var(user, usedon, "murderCount");
-	display_integer_var(user, usedon, "criminal");
-	display_object_var(user, usedon, "controller");
+	show_list_var(user, usedon, "aggressionVictimList");
+	show_list_var(user, usedon, "lawfullyDamaged");
+	show_list_var(user, usedon, "canReportIdList");
+	show_list_var(user, usedon, "crimeVictimList");
+	show_int_var(user, usedon, "murderCount");
+	show_int_var(user, usedon, "criminal");
+	show_obj_var(user, usedon, "controller");
 	return(0x00);
 }

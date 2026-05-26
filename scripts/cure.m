@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	begin_targeting(user, this);
-	target_object_direct(user, this);
+	target_friendly_obj(user, this);
 	return(0x00);
 }
 
@@ -22,14 +22,14 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+	if (check_visible_range(user, usedon, 0x0C)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (try_cast_spell(user, getLocation(usedon), this)) {
 			do_cure(user, usedon, 0x00);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);

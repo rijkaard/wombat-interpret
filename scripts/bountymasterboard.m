@@ -15,22 +15,22 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function int calculate_bounty_list_start_index() {
-	int total_bounty_count = numInList(bounty_list);
-	int start = total_bounty_count - 0x14;
+function int get_display_start() {
+	int count = numInList(bounty_list);
+	int start = count - 0x14;
 	if (start < 0x00) {
 		start = 0x00;
 	}
 	return(start);
 }
 
-function int get_active_bounties_count() {
+function int get_bounty_count() {
 	return(numInList(bounty_list));
 }
 
 trigger lookedat {
-	int start = calculate_bounty_list_start_index();
-	int Q4NR = get_active_bounties_count();
+	int start = get_display_start();
+	int Q4NR = get_bounty_count();
 	int Q55T = 0x00;
 	int Q576 = 0x00;
 	if (Q4NR > 0x00) {
@@ -41,23 +41,23 @@ trigger lookedat {
 	return(0x00);
 }
 
-function void update_bounty_boards(int start, int Q4NR) {
+function void update_boards(int start, int Q4NR) {
 	if (hasCallback(this, 0x2F)) {
 		return();
 	}
-	for (int board_index = numInList(registered_board_list) - 0x01; board_index >= 0x00; board_index--) {
+	for (int board_idx = numInList(registered_board_list) - 0x01; board_idx >= 0x00; board_idx--) {
 		list args;
-		multiMessage(registered_board_list[board_index], "clearBounties", args);
-		for (int i = total_bounty_count - 0x01; i >= start; i--) {
-			debugMessage("updating board#" + board_index + " with bounty#" + i + ".");
-			multiMessage(registered_board_list[board_index], "setBounty", bounty_list[i]);
+		multiMessage(registered_board_list[board_idx], "clearBounties", args);
+		for (int i = count - 0x01; i >= start; i--) {
+			debugMessage("updating board#" + board_idx + " with bounty#" + i + ".");
+			multiMessage(registered_board_list[board_idx], "setBounty", bounty_list[i]);
 		}
 	}
 	return();
 }
 
 trigger callback(0x2F) {
-	update_bounty_boards(calculate_bounty_list_start_index(), get_active_bounties_count());
+	update_boards(get_display_start(), get_bounty_count());
 	return(0x01);
 }
 
@@ -105,11 +105,11 @@ trigger message("updateBounty") {
 			return(0x01);
 		}
 		Q45H = addBounty(args);
-		start = calculate_bounty_list_start_index();
+		start = get_display_start();
 		if (Q45H < start) {
 			return(0x01);
 		}
-		update_bounty_boards(start, get_active_bounties_count());
+		update_boards(start, get_bounty_count());
 	} else {
 		int Q5FW = oprlist(bounty_list[i], 0x01);
 		debugMessage("updating existing bounty from " + Q5FW + " to " + bounty + ".");
@@ -123,11 +123,11 @@ trigger message("updateBounty") {
 				i = Q45H;
 			}
 		}
-		start = calculate_bounty_list_start_index();
+		start = get_display_start();
 		if (i < start) {
 			return(0x01);
 		}
-		update_bounty_boards(start, get_active_bounties_count());
+		update_boards(start, get_bounty_count());
 	}
 	return(0x01);
 }

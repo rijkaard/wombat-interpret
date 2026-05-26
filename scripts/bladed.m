@@ -1,25 +1,25 @@
 inherits itemmanip;
 
-function void give_item_to_player(obj Q68S, obj item, string Q56O) {
-	obj player_backpack = getBackpack(target_player);
-	string delivery_message = item_message_text;
-	if (isValid(player_backpack) && canHold(player_backpack, item)) {
-		concat(delivery_message, " in your backpack.");
-		int container_result = putObjContainer(item, player_backpack);
+function void place_in_pack_or_drop(obj Q68S, obj item, string Q56O) {
+	obj backpack = getBackpack(user_obj);
+	string full_msg = msg;
+	if (isValid(backpack) && canHold(backpack, item)) {
+		concat(full_msg, " in your backpack.");
+		int result = putObjContainer(item, backpack);
 	} else {
-		concat(delivery_message, " at your feet.");
+		concat(full_msg, " at your feet.");
 	}
-	systemMessage(target_player, delivery_message);
+	systemMessage(user_obj, full_msg);
 	return();
 }
 
-function void initialize_arrow_recipes() {
+function void init_fletching_table() {
 	deleteArray(0x01);
 	if (isArrayInit(0x01)) {
 		return();
 	}
-	list recipe_column_headers = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
-	initArray(0x01, 0x05, 0x05, recipe_column_headers);
+	list cols = 0x00, "COL_NAME", 0x02, 0x03, "COL_ACTION";
+	initArray(0x01, 0x05, 0x05, cols);
 	setArrayIntElem(0x01, 0x00, 0x00, 0x0DE1);
 	setArrayIntElem(0x01, 0x02, 0x00, 0x00 - 0x03E8);
 	setArrayIntElem(0x01, 0x00, 0x01, 0x1BD4);
@@ -33,59 +33,59 @@ function void initialize_arrow_recipes() {
 	setArrayIntElem(0x01, 0x00, 0x04, 0x13FD);
 	setArrayIntElem(0x01, 0x02, 0x04, 0x0384);
 	for (int i = 0x00; i < 0x05; i++) {
-		int item_type_id = getArrayIntElem(0x01, 0x00, i);
-		obj sample_item = createNoResObjectAt(item_type_id, getLocation(this));
+		int item_type = getArrayIntElem(0x01, 0x00, i);
+		obj temp_obj = createNoResObjectAt(item_type, getLocation(this));
 		int wood = 0x00;
-		int Q4Q1 = getResource(wood, sample_item, "wood", 0x03, 0x00);
+		int Q4Q1 = getResource(wood, temp_obj, "wood", 0x03, 0x00);
 		setArrayIntElem(0x01, 0x03, i, wood);
-		deleteObject(sample_item);
+		deleteObject(temp_obj);
 	}
 	return();
 }
 
 trigger creation {
-	initialize_arrow_recipes();
+	init_fletching_table();
 	return(0x01);
 }
 
 trigger objectloaded {
-	initialize_arrow_recipes();
+	init_fletching_table();
 	return(0x01);
 }
 
-forward int is_bladed_weapon(obj );
+forward int is_axe(obj );
 
-function void animate_weapon_swing(obj Q57Q, int Q467) {
-	if (getItemAtSlot(wielder, 0x19) != NULL()) {
+function void animate_if_alive(obj Q57Q, int Q467) {
+	if (getItemAtSlot(mobile, 0x19) != NULL()) {
 		return();
 	}
-	if (getObjType(wielder) >= 0x0190) {
-		animateMobile(wielder, animation_id, 0x14, 0x01, 0x00, 0x00);
+	if (getObjType(mobile) >= 0x0190) {
+		animateMobile(mobile, anim, 0x14, 0x01, 0x00, 0x00);
 	}
 	return();
 }
 
-function obj spawn_bladed_weapon(loc Q4EC) {
-	obj weapon_obj = createNoResObjectAt(random(0x122A, 0x122F), spawn_location);
-	attachScript(weapon_obj, "deletethis");
-	callback(weapon_obj, 0x01A4, 0x1B);
-	return(weapon_obj);
+function obj spawn_blood_effect(loc Q4EC) {
+	obj effect = createNoResObjectAt(random(0x122A, 0x122F), pos);
+	attachScript(effect, "deletethis");
+	callback(effect, 0x01A4, 0x1B);
+	return(effect);
 }
 
-function obj create_named_weapon(loc Q4EC, int Q65M, string Q65P, string Q67J) {
-	obj crafted_item = createNoResObjectAt(item_type_id, spawn_location);
-	setObjVar(crafted_item, "nameVar", crafter_name);
-	setObjVar(crafted_item, "lookAtText", item_adjective + " of " + crafter_name);
-	int Q4Q1 = makeValueless(crafted_item);
-	callbackAdvanced(crafted_item, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
-	return(crafted_item);
+function obj create_body_part(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+	obj part = createNoResObjectAt(obj_type, pos);
+	setObjVar(part, "nameVar", body_name);
+	setObjVar(part, "lookAtText", part_name + " of " + body_name);
+	int Q4Q1 = makeValueless(part);
+	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	return(part);
 }
 
-function void dismember_named_body(obj user, obj usedon) {
+function void carve_named_corpse(obj user, obj usedon) {
 	list contents;
 	loc target_loc;
 	string name;
-	int teleport_ok;
+	int teleport_result;
 	obj part;
 	obj weapon;
 	target_loc = getLocation(usedon);
@@ -110,44 +110,44 @@ function void dismember_named_body(obj user, obj usedon) {
 			obj item = contents[x];
 			int slot = getEquipSlot(item);
 			if ((slot != 0x0B) && (slot != 0x10)) {
-				teleport_ok = teleport(item, target_loc);
+				teleport_result = teleport(item, target_loc);
 			}
 		}
-		weapon = spawn_bladed_weapon(target_loc);
-		part = create_named_weapon(target_loc, 0x1DA0, "head", name);
+		weapon = spawn_blood_effect(target_loc);
+		part = create_body_part(target_loc, 0x1DA0, "head", name);
 		copyObjVar(part, usedon, "controller");
 		deleteObject(usedon);
-		part = create_named_weapon(target_loc, 0x1DA1, "left arm", name);
-		part = create_named_weapon(target_loc, 0x1DA2, "right arm", name);
-		part = create_named_weapon(target_loc, 0x1DA3, "left leg", name);
-		part = create_named_weapon(target_loc, 0x1DA4, "right leg", name);
-		part = create_named_weapon(target_loc, 0x1D9F, "torso", name);
+		part = create_body_part(target_loc, 0x1DA1, "left arm", name);
+		part = create_body_part(target_loc, 0x1DA2, "right arm", name);
+		part = create_body_part(target_loc, 0x1DA3, "left leg", name);
+		part = create_body_part(target_loc, 0x1DA4, "right leg", name);
+		part = create_body_part(target_loc, 0x1D9F, "torso", name);
 		break;
 	case 0x1DA0
 		deleteObject(usedon);
-		weapon = spawn_bladed_weapon(target_loc);
-		part = create_named_weapon(target_loc, 0x1CF0, "brain", name);
-		part = create_named_weapon(target_loc, 0x1AE2, "skull", name);
+		weapon = spawn_blood_effect(target_loc);
+		part = create_body_part(target_loc, 0x1CF0, "brain", name);
+		part = create_body_part(target_loc, 0x1AE2, "skull", name);
 		break;
 	case 0x1D9F
 		deleteObject(usedon);
-		weapon = spawn_bladed_weapon(target_loc);
-		part = create_named_weapon(target_loc, 0x1B17, "ribcage", name);
-		part = create_named_weapon(target_loc, 0x1CEE, "liver", name);
-		part = create_named_weapon(target_loc, 0x1CED, "heart", name);
-		part = create_named_weapon(target_loc, 0x1CEC, "entrails", name);
+		weapon = spawn_blood_effect(target_loc);
+		part = create_body_part(target_loc, 0x1B17, "ribcage", name);
+		part = create_body_part(target_loc, 0x1CEE, "liver", name);
+		part = create_body_part(target_loc, 0x1CED, "heart", name);
+		part = create_body_part(target_loc, 0x1CEC, "entrails", name);
 		break;
 	case 0x1DA4
 	case 0x1DA3
 		deleteObject(usedon);
-		weapon = spawn_bladed_weapon(target_loc);
-		part = create_named_weapon(target_loc, 0x1B11, "femur", name);
+		weapon = spawn_blood_effect(target_loc);
+		part = create_body_part(target_loc, 0x1B11, "femur", name);
 		break;
 	case 0x1DA1
 	case 0x1DA2
 		deleteObject(usedon);
-		weapon = spawn_bladed_weapon(target_loc);
-		part = create_named_weapon(target_loc, 0x1B12, "armbone", name);
+		weapon = spawn_blood_effect(target_loc);
+		part = create_body_part(target_loc, 0x1B12, "armbone", name);
 		break;
 	}
 	return();
@@ -172,7 +172,7 @@ trigger targetobj {
 	int Q4QI;
 	Q4QI = 0x00;
 	if (hasObjVar(usedon, "nameVar")) {
-		dismember_named_body(user, usedon);
+		carve_named_corpse(user, usedon);
 		return(0x00);
 	}
 	if (isMobile(usedon)) {
@@ -192,7 +192,7 @@ trigger targetobj {
 			setObjVar(usedon, "woolOnSheep", 0x01);
 			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
 			transferResources(Q617, usedon, Q4DL, "cloth");
-			give_item_to_player(user, Q617, "You place the wool");
+			place_in_pack_or_drop(user, Q617, "You place the wool");
 		} else {
 			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
 		}
@@ -252,13 +252,13 @@ trigger targetobj {
 		}
 		obj fish = createNoResObjectAt(0x097A, getLocation(user));
 		transferResources(fish, usedon, 0x04, "fish");
-		give_item_to_player(user, fish, "You cut the fish into steaks and put them");
+		place_in_pack_or_drop(user, fish, "You cut the fish into steaks and put them");
 		destroyOne(usedon);
 		return(0x00);
 		break;
 	}
 	if (hasObjVar(usedon, "chopable")) {
-		if (is_bladed_weapon(this)) {
+		if (is_axe(this)) {
 			list Q5FE;
 			int Q5G8 = 0x00;
 			int Q49U = 0x00;
@@ -324,7 +324,7 @@ trigger targetobj {
 	callback(Q48H, 0x01A4, 0x1B);
 	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
 		if (value > 0x00) {
-			animate_weapon_swing(user, 0x20);
+			animate_if_alive(user, 0x20);
 			Q60X = createNoResObjectAt(0x09F1, Q60S);
 			transferResources(Q60X, usedon, value, "meat");
 			Q4QI = 0x01;
@@ -339,7 +339,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
 		if (value > 0x00) {
-			animate_weapon_swing(user, 0x20);
+			animate_if_alive(user, 0x20);
 			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
 			transferResources(Q60X, usedon, value, "leather");
 			Q4QI = 0x01;
@@ -354,7 +354,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
 		if (value > 0x00) {
-			animate_weapon_swing(user, 0x20);
+			animate_if_alive(user, 0x20);
 			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
 			transferResources(Q60X, usedon, value, "fur");
 			Q4QI = 0x01;
@@ -369,7 +369,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
 		if (value > 0x00) {
-			animate_weapon_swing(user, 0x20);
+			animate_if_alive(user, 0x20);
 			Q60X = createNoResObjectAt(0x1BD1, Q60S);
 			transferResources(Q60X, usedon, value, "feathers");
 			Q4QI = 0x01;
@@ -384,7 +384,7 @@ trigger targetobj {
 	}
 	if (getResource(value, usedon, "cloth", 0x03, 0x02)) {
 		if (value > 0x00) {
-			animate_weapon_swing(user, 0x20);
+			animate_if_alive(user, 0x20);
 			Q60X = createNoResObjectAt(0x101F, Q60S);
 			transferResources(Q60X, usedon, value, "cloth");
 			Q4QI = 0x01;
@@ -404,7 +404,7 @@ trigger targetobj {
 }
 
 function void swing_axe(obj user) {
-	animate_weapon_swing(user, 0x0D);
+	animate_if_alive(user, 0x0D);
 	shortCallback(this, 0x03, 0x6F);
 	return();
 }
@@ -422,8 +422,8 @@ trigger targetloc {
 	int Q4Q1;
 	int Q694;
 	obj Q47F = getBackpack(user);
-	if (is_bladed_weapon(this)) {
-		if (is_metal_armor(objtype)) {
+	if (is_axe(this)) {
+		if (is_tree_type(objtype)) {
 			if (!isEquipped(this)) {
 				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
 				return(0x00);
@@ -443,7 +443,7 @@ trigger targetloc {
 			systemMessage(user, "You can't use an axe on that.");
 		}
 	} else {
-		if (is_metal_armor(objtype)) {
+		if (is_tree_type(objtype)) {
 			Q4D6 = getChunkEgg(place);
 			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
 			if (Q694 > 0x00) {
@@ -499,14 +499,14 @@ trigger callback(0x6E) {
 	}
 	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
 	transferResources(log, Q4D6, 0x0A, "wood");
-	give_item_to_player(user, log, "You put some logs");
+	place_in_pack_or_drop(user, log, "You put some logs");
 	returnResourcesToBank(Q4D6, 0x14, "wood");
 	return(0x00);
 }
 
 function void swing_carve(obj user) {
 	sfx(getLocation(user), 0x55, 0x00);
-	animate_weapon_swing(user, 0x21);
+	animate_if_alive(user, 0x21);
 	callback(this, 0x02, 0x6D);
 	return();
 }
@@ -591,12 +591,12 @@ trigger callback(0x6D) {
 		cleanup();
 		return(0x00);
 	}
-	give_item_to_player(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+	place_in_pack_or_drop(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
 	cleanup();
 	return(0x00);
 }
 
-function int is_bladed_weapon(obj weapon) {
+function int is_axe(obj weapon) {
 	switch(getObjType(weapon)) {
 	case 0x0F43
 	case 0x0F44

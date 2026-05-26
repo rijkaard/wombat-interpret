@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-forward void update_container_appearance();
+forward void update_visual_type();
 
 trigger use {
 	int Q4Q1;
@@ -102,7 +102,7 @@ trigger targetobj {
 			case 0x1001
 			case 0x1002
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x1F81
 				if (drinkType == "ale") {
@@ -124,7 +124,7 @@ trigger targetobj {
 					setType(usedon, 0x1F91);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x1F82
 				if (drinkType == "ale") {
@@ -146,7 +146,7 @@ trigger targetobj {
 					setType(usedon, 0x1F92);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x1F83
 				if (drinkType == "ale") {
@@ -168,7 +168,7 @@ trigger targetobj {
 					setType(usedon, 0x1F93);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x1F84
 				if (drinkType == "ale") {
@@ -190,7 +190,7 @@ trigger targetobj {
 					setType(usedon, 0x1F94);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x0FF6
 				if (drinkType == "ale") {
@@ -212,7 +212,7 @@ trigger targetobj {
 					setType(usedon, 0x1F9D);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x0FF7
 				if (drinkType == "ale") {
@@ -234,13 +234,13 @@ trigger targetobj {
 					setType(usedon, 0x1F9E);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				transfer_bulk_resources(Q5NJ, this, usedon, "water");
+				fill_container_4(Q5NJ, this, usedon, "water");
 				break;
 			case 0x0FFA
 			case 0x154D
 			case 0x0E7B
 				if (drinkType == "water") {
-					transfer_bulk_resources(Q5NJ, this, usedon, "water");
+					fill_container_4(Q5NJ, this, usedon, "water");
 				} else {
 					barkTo(this, user, "Can't pour that in there.");
 				}
@@ -265,7 +265,7 @@ trigger targetobj {
 						obj Q683;
 						Q683 = createNoResObjectAt(Q684, Q66N);
 						deleteObject(usedon);
-						transfer_bulk_resources(Q5NJ, this, Q683, "water");
+						fill_container_4(Q5NJ, this, Q683, "water");
 					} else {
 						barkTo(this, user, "That has something in it.");
 					}
@@ -338,7 +338,7 @@ trigger targetobj {
 		int dest;
 		switch(Q66P) {
 		case 0x099B
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
@@ -349,7 +349,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x099F
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
@@ -360,7 +360,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C7
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
@@ -371,7 +371,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C8
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
@@ -382,7 +382,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x0FFA
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
@@ -395,22 +395,22 @@ trigger targetobj {
 			}
 			break;
 		case 0x154D
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
-				change_object_type_and_script(usedon, 0x0E77);
+				change_type(usedon, 0x0E77);
 			}
 			if (dest > 0x00) {
 				setObjVar(this, "drinkType", "water");
 			}
 			break;
 		case 0x0E7B
-			transfer_bulk_resources(Q5NJ, usedon, this, "water");
+			fill_container_4(Q5NJ, usedon, this, "water");
 			Q5U8 = Q5NJ[0x00];
 			dest = Q5NJ[0x01];
 			if (Q5U8 < 0x01) {
-				change_object_type_and_script(usedon, 0x0E83);
+				change_type(usedon, 0x0E83);
 			}
 			if (dest > 0x00) {
 				setObjVar(this, "drinkType", "water");
@@ -426,18 +426,18 @@ trigger targetobj {
 			}
 			break;
 		}
-		update_container_appearance();
+		update_visual_type();
 	}
 	return(0x00);
 }
 
-function void update_container_appearance() {
+function void update_visual_type() {
 	string drinkType = "water";
 	if (hasObjVar(this, "drinkType")) {
 		drinkType = getObjVar(this, "drinkType");
 	}
-	int current_container_type = getObjType(this);
-	switch(current_container_type) {
+	int type = getObjType(this);
+	switch(type) {
 	case 0x0FF6
 		if (drinkType == "ale") {
 			setType(this, 0x1F95);
@@ -568,7 +568,7 @@ trigger targetloc {
 		addGlobalQuantity(this, 0x01);
 		systemMessage(user, "You fill " + getName(this) + " with water.");
 		setObjVar(this, "drinkType", "water");
-		update_container_appearance();
+		update_visual_type();
 	}
 	return(0x00);
 }

@@ -4,7 +4,7 @@ function int apply_poison_field(obj user, loc place) {
 	int field_created = 0x00;
 	loc caster_loc = getLocation(user);
 	int success = 0x00;
-	int walldur = calculate_spell_delay(user, get_spell_circle(this));
+	int walldur = get_wall_duration(user, get_spell_circle(this));
 	faceHere(user, getDirectionInternal(caster_loc, place));
 	int dx = getX(place) - getX(caster_loc);
 	int dy = getY(place) - getY(caster_loc);
@@ -45,8 +45,8 @@ function int apply_poison_field(obj user, loc place) {
 		field_created = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
-		mark_as_criminal(user, walldur);
+		set_criminal(user, walldur);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(field_created);
 }

@@ -1,20 +1,20 @@
 inherits globals;
 
-function void initialize_warning_message(obj it) {
+function void init_warning(obj it) {
 	if (!hasObjVar(it, "warn0")) {
-		string item_message_text = "unknown warning";
-		setObjVar(it, "warn0", item_message_text);
+		string default_msg = "unknown warning";
+		setObjVar(it, "warn0", default_msg);
 	}
 	return();
 }
 
 trigger creation {
-	initialize_warning_message(this);
+	init_warning(this);
 	return(0x01);
 }
 
 trigger message("warning") {
-	initialize_warning_message(this);
+	init_warning(this);
 	return(0x01);
 }
 

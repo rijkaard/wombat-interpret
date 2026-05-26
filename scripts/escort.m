@@ -10,10 +10,10 @@ member string dest_name;
 
 member int poll_count;
 
-forward string get_destination_display_name(string );
+forward string get_city_name(string );
 
-function void select_escort_dialogue(int escort_type) {
-	switch(escort_type) {
+function void set_ad_text(int escort_type) {
+	switch(quest_type) {
 	default
 	case 0x00
 		dialogue_lines = "  Greetings!", "  I am a poor healer who", "seeks a worthy escort. I", "can offer some small pay", "to any doughty warrior", "able to assist me. It is", "imperative that I reach my", "destination, or innocents", "may perish!";
@@ -53,8 +53,8 @@ function void post_bulletin_board_notice(obj this) {
 	list title_options = "Escort needed", "Guard needed", "I need an escort!", "Traveling companion?", "Seeking companion", "Now hiring", "Hiring a guard", "Hiring an escort", "Seeking escort";
 	title = title_options[random(0x00, numInList(title_options) - 0x01)];
 	list postText = title;
-	select_escort_dialogue(escort_type);
-	list location_lines = "  I can be found", getDistance(getLocation(board), getLocation(this)), getDirection(getLocation(board), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", get_destination_display_name(dest_code) + ".", "    " + getName(this);
+	set_ad_text(escort_type);
+	list location_lines = "  I can be found", getDistance(getLocation(board), getLocation(this)), getDirection(getLocation(board), getLocation(this)) + "", "of here. When thou dost find", "me, look at me close to accept", "the task of taking me to", get_city_name(dest_code) + ".", "    " + getName(this);
 	string blah;
 	for (int i = 0x00; i < numInList(dialogue_lines); i++) {
 		blah = dialogue_lines[i];
@@ -69,50 +69,50 @@ function void post_bulletin_board_notice(obj this) {
 	return();
 }
 
-function string get_destination_display_name(string Q5NW) {
-	if (location_code == "city_yew") {
+function string get_city_name(string Q5NW) {
+	if (city_key == "city_yew") {
 		return("the city of Yew");
 	}
-	if (location_code == "city_minoc") {
+	if (city_key == "city_minoc") {
 		return("the city of Minoc");
 	}
-	if (location_code == "city_vesper") {
+	if (city_key == "city_vesper") {
 		return("the city of Vesper");
 	}
-	if (location_code == "city_cove") {
+	if (city_key == "city_cove") {
 		return("the village of Cove");
 	}
-	if (location_code == "city_britain") {
+	if (city_key == "city_britain") {
 		return("the city of Britain");
 	}
-	if (location_code == "city_moonglow") {
+	if (city_key == "city_moonglow") {
 		return("the city of Moonglow");
 	}
-	if (location_code == "city_magincia") {
+	if (city_key == "city_magincia") {
 		return("the city of Magincia");
 	}
-	if (location_code == "city_ocllo") {
+	if (city_key == "city_ocllo") {
 		return("the island of Ocllo");
 	}
-	if (location_code == "city_skara") {
+	if (city_key == "city_skara") {
 		return("Skara Brae");
 	}
-	if (location_code == "city_trinsic") {
+	if (city_key == "city_trinsic") {
 		return("Trinsic");
 	}
-	if (location_code == "city_nujelm") {
+	if (city_key == "city_nujelm") {
 		return("Nujel'm");
 	}
-	if (location_code == "city_serphold") {
+	if (city_key == "city_serphold") {
 		return("Serpent's Hold");
 	}
-	if (location_code == "city_jhelom") {
+	if (city_key == "city_jhelom") {
 		return("the city of Jhelom");
 	}
-	if (location_code == "city_bucden") {
+	if (city_key == "city_bucden") {
 		return("Buccaneer's Den");
 	}
-	if (location_code == "dungn") {
+	if (city_key == "dungn") {
 		return("a dungeon");
 	}
 	return("somewhere");
@@ -145,7 +145,7 @@ trigger creation {
 		escort_type = random(0x00, 0x07);
 		setObjVar(this, "questEscortType", escort_type);
 	}
-	dest_name = get_destination_display_name(dest_code);
+	dest_name = get_city_name(dest_code);
 	switch(escort_type) {
 	default
 	case 0x00
@@ -167,7 +167,7 @@ trigger creation {
 
 trigger 0x64 enterrange(0x01) {
 	if (hasObjVar(this, "isWaitingForEscort")) {
-		bark(this, "I am waiting for my escort to " + get_destination_display_name(dest_code) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
+		bark(this, "I am waiting for my escort to " + get_city_name(dest_code) + ". If thou art interested, check the local bulletin board for details, or just say 'I will take thee.'");
 	}
 	return(0x01)}
 
@@ -176,7 +176,7 @@ trigger speech("*") {
 		obj Q4O5 = getObjVar(this, "myEscort");
 		if (speaker == Q4O5) {
 			followNpc(this, speaker, 0x00);
-			string Q58D = "Lead on! Payment will be made when we arrive in " + get_destination_display_name(dest_code) + ".";
+			string Q58D = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
 			bark(this, Q58D);
 		}
 	}
@@ -203,7 +203,7 @@ trigger speech("I will take thee") {
 		obj Q58F = getObjVar(this, "myBoardPost");
 		deleteObject(Q58F);
 	}
-	string Q58D = "Lead on! Payment will be made when we arrive in " + get_destination_display_name(dest_code) + ".";
+	string Q58D = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
 	bark(this, Q58D);
 	removeObjVar(this, "isWaitingForEscort");
 	followNpc(this, speaker, 0x00);

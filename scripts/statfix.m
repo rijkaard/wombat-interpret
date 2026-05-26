@@ -1,35 +1,35 @@
 inherits globals;
 
-function void increment_fix_stats_counter(obj Q68S) {
+function void record_stat_fix(obj Q68S) {
 	int num = 0x00;
-	if (hasObjVar(target_player, "fixStats")) {
-		num = getObjVar(target_player, "fixStats");
+	if (hasObjVar(m_target, "fixStats")) {
+		num = getObjVar(m_target, "fixStats");
 	}
 	num++;
-	setObjVar(target_player, "fixStats", num);
+	setObjVar(m_target, "fixStats", num);
 	return();
 }
 
-function int check_and_fix_stat_modifiers(obj Q68S) {
-	int current_stat_mod;
-	int real_stat_value;
-	int stat_max_value;
-	int discard;
-	int was_modified_flag = 0x00;
+function int reset_stat_mods(obj Q68S) {
+	int mod;
+	int real_val;
+	int max_val;
+	int result;
+	int changed = 0x00;
 	for (int i = 0x00; i < 0x03; i++) {
-		current_stat_mod = getStatMod(target_player, i);
-		if (current_stat_mod != 0x00) {
-			discard = setStatMod(target_player, i, 0x00);
-			was_modified_flag = 0x01;
+		mod = getStatMod(m_target, i);
+		if (mod != 0x00) {
+			result = setStatMod(m_target, i, 0x00);
+			changed = 0x01;
 		}
-		real_stat_value = getRealStat(target_player, i);
-		stat_max_value = getStatAttributeMax(target_player, i);
-		if (real_stat_value != stat_max_value) {
-			discard = setStatAttributeMax(target_player, i, real_stat_value);
-			was_modified_flag = 0x01;
+		real_val = getRealStat(m_target, i);
+		max_val = getStatAttributeMax(m_target, i);
+		if (real_val != max_val) {
+			result = setStatAttributeMax(m_target, i, real_val);
+			changed = 0x01;
 		}
 	}
-	return(was_modified_flag);
+	return(changed);
 }
 
 function int fixStats(obj Q68S) {
@@ -46,7 +46,7 @@ function int fixStats(obj Q68S) {
 			Q5NC = teleport(item, Q5AH);
 		}
 	}
-	Q5NG = check_and_fix_stat_modifiers(Q68S);
+	Q5NG = reset_stat_mods(Q68S);
 	int Q52R = numInList(Q4O3) + 0x01;
 	for (Q5TS = 0x01; Q5TS < Q52R; Q5TS++) {
 		item = Q4O3[Q5TS - 0x01];
@@ -61,35 +61,35 @@ function int fixStats(obj Q68S) {
 function void fix_and_detach(obj it) {
 	if (fixStats(it)) {
 		bark(it, "Stat(s) fixed");
-		increment_fix_stats_counter(it);
+		record_stat_fix(it);
 	}
 	detachScript(it, "statfix");
 	return();
 }
 
-function int is_recognized_npc_event(string Q5OQ) {
-	if (event_name == "bounty") {
+function int is_allowed_script(string Q5OQ) {
+	if (script_name == "bounty") {
 		return(0x01);
 	}
-	if (event_name == "giftbag") {
+	if (script_name == "giftbag") {
 		return(0x01);
 	}
-	if (event_name == "statfix") {
+	if (script_name == "statfix") {
 		return(0x01);
 	}
-	if (event_name == "amnesty3") {
+	if (script_name == "amnesty3") {
 		return(0x01);
 	}
-	if (event_name == "amnesty4") {
+	if (script_name == "amnesty4") {
 		return(0x01);
 	}
-	if (event_name == "guarded") {
+	if (script_name == "guarded") {
 		return(0x01);
 	}
-	if (event_name == "counokay") {
+	if (script_name == "counokay") {
 		return(0x01);
 	}
-	if (event_name == "info") {
+	if (script_name == "info") {
 		return(0x01);
 	}
 	return(0x00);
@@ -102,7 +102,7 @@ function int has_only_recognized_scripts(obj it) {
 	string script_name;
 	for (int i = 0x00; i < num; i++) {
 		script_name = scripts[i];
-		if (!is_recognized_npc_event(script_name)) {
+		if (!is_allowed_script(script_name)) {
 			return(0x00);
 		}
 	}

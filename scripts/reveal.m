@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
@@ -29,7 +29,7 @@ trigger targetloc {
 		if (try_cast_spell(user, place, this)) {
 			reveal_hidden_in_area(user, place);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	} else {
 		systemMessage(user, "Target cannot be seen.");

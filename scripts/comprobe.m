@@ -33,14 +33,14 @@ trigger lookedat {
 	return(0x00);
 }
 
-function void process_message_queue() {
-	int message_queue_count = numInList(message_queue);
-	for (int i = 0x00; i < message_queue_count; i++) {
+function void deliver_messages() {
+	int count = numInList(message_queue);
+	for (int i = 0x00; i < count; i++) {
 		list args;
 		copyList(args, message_queue[0x00]);
-		string message_string = args[0x00];
+		string msg = args[0x00];
 		removeItem(args, 0x00);
-		message(recipient, message_string, args);
+		message(recipient, msg, args);
 		removeItem(message_queue, 0x00);
 	}
 	deleteObjectNoFall(this);
@@ -76,7 +76,7 @@ trigger message("collect") {
 		return(0x01);
 	}
 	if (isValid(recipient)) {
-		process_message_queue();
+		deliver_messages();
 		return(0x01);
 	}
 	loc Q5XM = args[0x00];
@@ -96,7 +96,7 @@ function void teleported() {
 		multiMessage(recipient, "requestCollection", args);
 	} else {
 		if (isValid(recipient)) {
-			process_message_queue();
+			deliver_messages();
 		} else {
 			int Q4Q1 = teleportNoFall(this, Q4WK);
 		}

@@ -10,7 +10,7 @@ function int reveal_hidden_in_area(obj user, loc place) {
 		getMobsInRange(mobs, place, 0x02);
 		for (int x = 0x00; x < numInList(mobs); x++) {
 			obj victim = mobs[x];
-			if (is_valid_spell_target(victim)) {
+			if (is_targetable_mobile(victim)) {
 				if (hasScript(victim, "reminvis")) {
 					doMobAnimation(victim, 0x375A, 0x09, 0x14, 0x00, 0x00);
 					setInvisible(victim, 0x00);
@@ -31,6 +31,6 @@ function int reveal_hidden_in_area(obj user, loc place) {
 		}
 		sfx(place, 0x01FD, 0x00);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

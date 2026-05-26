@@ -23,37 +23,37 @@ trigger use {
 	return(0x00);
 }
 
-function void setup_spinning_wheel_animation(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
-	loc wheel_location = getLocation(wheel_object);
-	loc current_location = wheel_location;
-	int original_wheel_type;
-	obj active_wheel_object;
+function void start_spinning(obj user, obj Q5V7, string Q5BX, int Q5V6, int Q5UA) {
+	loc wheel_loc = getLocation(wheel);
+	loc loc_copy = wheel_loc;
+	int orig_type;
+	obj wheel_ref;
 	int Q5BP;
-	int wheel_type_id = getObjType(wheel_object);
-	switch(wheel_type_id) {
+	int wheel_type = getObjType(wheel);
+	switch(wheel_type) {
 	case 0x1015
-		original_wheel_type = 0x1015;
-		active_wheel_object = wheel_object;
-		setType(active_wheel_object, 0x1016);
+		orig_type = 0x1015;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x1016);
 		break;
 	case 0x1019
-		original_wheel_type = 0x1019;
-		active_wheel_object = wheel_object;
-		setType(active_wheel_object, 0x101A);
+		orig_type = 0x1019;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x101A);
 		break;
 	case 0x101C
-		original_wheel_type = 0x101C;
-		active_wheel_object = wheel_object;
-		setType(active_wheel_object, 0x101D);
+		orig_type = 0x101C;
+		wheel_ref = wheel;
+		setType(wheel_ref, 0x101D);
 		break;
 	}
-	setObjVar(active_wheel_object, "SOURCE", this);
-	setObjVar(active_wheel_object, "CREATE_THIS", product_name);
-	setObjVar(active_wheel_object, "HUE", hue);
-	setObjVar(active_wheel_object, "USER", user);
-	setObjVar(active_wheel_object, "ORIGINAL_TYPE", original_wheel_type);
-	setObjVar(active_wheel_object, "SPINVALUE", spin_amount);
-	callback(active_wheel_object, 0x05, 0x20);
+	setObjVar(wheel_ref, "SOURCE", this);
+	setObjVar(wheel_ref, "CREATE_THIS", product);
+	setObjVar(wheel_ref, "HUE", hue);
+	setObjVar(wheel_ref, "USER", user);
+	setObjVar(wheel_ref, "ORIGINAL_TYPE", orig_type);
+	setObjVar(wheel_ref, "SPINVALUE", spin_value);
+	callback(wheel_ref, 0x05, 0x20);
 	return();
 }
 
@@ -112,7 +112,7 @@ trigger targetobj {
 			removeObjVar(this, "inUse");
 		}
 		transferResources(usedon, this, Q5V6, "cloth");
-		setup_spinning_wheel_animation(user, usedon, Q5V5, Q5V6, Q5UA);
+		start_spinning(user, usedon, Q5V5, Q5V6, Q5UA);
 		break;
 	case 0x1016
 	case 0x101A

@@ -1,34 +1,34 @@
 inherits sndfx;
 
-function obj find_bounty_claim_for_killer(obj guard, obj killer) {
-	obj current_item_in_contents;
-	obj stored_killer;
-	obj container_object = findClosestBBoard(getLocation(guard));
-	list container_contents_list;
-	int found_index = 0x00;
+function obj find_bounty_posting(obj guard, obj killer) {
+	obj posting;
+	obj posted_killer;
+	obj board = findClosestBBoard(getLocation(guard));
+	list contents;
+	int found = 0x00;
 	int blah;
-	string gold_amount_string;
+	string gold_str;
 	int Q463;
-	getContents(container_contents_list, container_object);
-	int contents_item_count = numInList(container_contents_list);
-	for (int i = 0x00; i < contents_item_count; i++) {
-		current_item_in_contents = container_contents_list[i];
-		if (getObjType(current_item_in_contents) == 0x0EB0) {
+	getContents(contents, board);
+	int count = numInList(contents);
+	for (int i = 0x00; i < count; i++) {
+		posting = contents[i];
+		if (getObjType(posting) == 0x0EB0) {
 			if (0x00) {
-				blah = getResource(Q463, current_item_in_contents, "gold", 0x03, 0x02);
-				gold_amount_string = Q463;
-				bark(guard, "Message has " + gold_amount_string + " gold reward.");
+				blah = getResource(Q463, posting, "gold", 0x03, 0x02);
+				gold_str = Q463;
+				bark(guard, "Message has " + gold_str + " gold reward.");
 			}
-			if (hasObjVar(current_item_in_contents, "killer")) {
-				stored_killer = getObjVar(current_item_in_contents, "killer");
-				if (killer == stored_killer) {
+			if (hasObjVar(posting, "killer")) {
+				posted_killer = getObjVar(posting, "killer");
+				if (killer == posted_killer) {
 					if (0x00) {
 						bark(guard, "Posting for " + getName(killer) + " found!");
-						blah = getResource(Q463, current_item_in_contents, "gold", 0x03, 0x02);
-						gold_amount_string = Q463;
-						bark(guard, "Message has " + gold_amount_string + " gold reward.");
+						blah = getResource(Q463, posting, "gold", 0x03, 0x02);
+						gold_str = Q463;
+						bark(guard, "Message has " + gold_str + " gold reward.");
 					}
-					return(current_item_in_contents);
+					return(posting);
 				}
 			}
 		}
@@ -50,7 +50,7 @@ trigger give {
 	}
 	obj killer = getObjVar(givenobj, "bountyObjID");
 	obj Q4DA = getObjVar(givenobj, "bountyClaimant");
-	obj Q58D = find_bounty_claim_for_killer(this, killer);
+	obj Q58D = find_bounty_posting(this, killer);
 	if (Q58D == NULL()) {
 		bark(this, "There is indeed a price on this head, but not here. Travel on, my friend, to a precinct of the guards that will pay thee.");
 		return(0x00);

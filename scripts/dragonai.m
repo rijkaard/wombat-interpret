@@ -22,9 +22,9 @@ member int pending_damage;
 
 member obj melee_trig_target;
 
-forward void adjust_projectile_position(obj me, int facing);
+forward void calc_breath_origin(obj me, int facing);
 
-function void schedule_dragon_action(obj me) {
+function void schedule_tick(obj me) {
 	int time = random(action_delay_min, action_delay_max);
 	callback(me, time, 0x65);
 	return();
@@ -36,11 +36,11 @@ trigger creation {
 	special_attack_ready = 0x01;
 	action_delay_min = 0x07;
 	action_delay_max = 0x0E;
-	schedule_dragon_action(this);
+	schedule_tick(this);
 	return(0x01);
 }
 
-function int dragon_special_attack(obj me, obj target) {
+function int begin_breath_attack(obj me, obj target) {
 	animateMobile(me, 0x0C, 0x05, 0x01, 0x00, 0x00);
 	sfx(user_loc, 0x016A, 0x00);
 	special_attack_active = 0x01;
@@ -56,7 +56,7 @@ function int try_special_attack(obj me, obj target) {
 		if ((!isDead(victim)) && (canSeeLoc(me, there) == 0x01)) {
 			disableBehaviors(me);
 			faceHere(me, getDirectionInternal(user_loc, there));
-			dragon_special_attack(me, target);
+			begin_breath_attack(me, target);
 			special_attack_ready = 0x00;
 			int time = random(action_delay_min, action_delay_max);
 			callback(me, time, 0x64);
@@ -69,7 +69,7 @@ function int try_special_attack(obj me, obj target) {
 trigger callback(0x2F) {
 	int damage = (getCurHP(this) / 0x0A);
 	int facing = getFacing(this);
-	adjust_projectile_position(this, facing);
+	calc_breath_origin(this, facing);
 	if (melee_mode == 0x00) {
 		int Q4AY = random(0x01, 0x64);
 		if (Q4AY > 0x21) {
@@ -101,9 +101,9 @@ trigger callback(0x19) {
 	return(0x00);
 }
 
-function void adjust_projectile_position(obj me, int facing) {
+function void calc_breath_origin(obj me, int facing) {
 	user_loc = getLocation(me);
-	switch(facing_dir) {
+	switch(facing) {
 	case 0x00
 		setY(user_loc, getY(user_loc) - 0x03)setZ(user_loc, getZ(user_loc) + 0x0C)break;
 	case 0x01
@@ -153,7 +153,7 @@ trigger callback(0x64) {
 }
 
 trigger callback(0x65) {
-	schedule_dragon_action(this);
+	schedule_tick(this);
 	if (containedBy(this) == NULL()) {
 		if (getNumTargets(this) > 0x00) {
 			obj target = getFirstVisableTargetInRange(this, 0x09);

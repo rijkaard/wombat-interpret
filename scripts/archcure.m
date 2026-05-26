@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	begin_targeting(user, this);
-	target_location_by_range(user, this, 0x02);
+	target_friendly_loc(user, this, 0x02);
 	return(0x00);
 }
 
@@ -29,7 +29,7 @@ trigger targetloc {
 		if (try_cast_spell(user, place, this)) {
 			apply_area_cure(user, place, 0x00);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	} else {
 		systemMessage(user, "Target cannot be seen.");

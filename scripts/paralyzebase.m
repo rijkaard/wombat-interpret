@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_paralyze(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		if (!getMobFlag(usedon, 0x02)) {
 			int duration;
 			loc user_loc = getLocation(user);
@@ -13,7 +13,7 @@ function int apply_paralyze(obj user, obj usedon, int Q5NM) {
 			} else {
 				duration = (getSkillLevel(user, 0x19) / 0x0A + 0x01) * 0x02 + 0x05;
 			}
-			if (check_magic_resist_no_learn(NULL(), usedon, 0x05)) {
+			if (test_magic_resist(NULL(), usedon, 0x05)) {
 				duration = duration / 0x02;
 			}
 			doMobAnimation(usedon, 0x376A, 0x06, duration, 0x00, 0x00);
@@ -25,7 +25,7 @@ function int apply_paralyze(obj user, obj usedon, int Q5NM) {
 			if (isValid(usedon)) {
 				apply_damage_clamped(user, usedon, 0x00, reverse);
 				if (isValid(usedon)) {
-					handle_pvp_crime_report(user, usedon, 0x02, reverse);
+					report_obj_aggression(user, usedon, 0x02, reverse);
 					if (isValid(usedon)) {
 						attachScript(usedon, "rempara");
 						callback(usedon, duration, 0x0D);
@@ -34,6 +34,6 @@ function int apply_paralyze(obj user, obj usedon, int Q5NM) {
 			}
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

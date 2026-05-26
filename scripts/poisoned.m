@@ -10,7 +10,7 @@ member int damage_per_tick;
 
 member int current_hp;
 
-function void apply_poison_damage_by_strength(obj victim, int strength) {
+function void apply_poison_effect(obj victim, int strength) {
 	current_hp = getCurHP(victim);
 	switch(strength) {
 	case 0x01
@@ -41,7 +41,7 @@ function void apply_poison_damage_by_strength(obj victim, int strength) {
 	return();
 }
 
-function int is_poison_active(obj victim) {
+function int check_poison_active(obj victim) {
 	if (isDead(this)) {
 		return(0x00);
 	}
@@ -56,43 +56,43 @@ function int is_poison_active(obj victim) {
 }
 
 trigger creation {
-	if (!is_poison_active(this)) {
-		cure_poison_effect(this);
+	if (!check_poison_active(this)) {
+		cure_poison(this);
 		return(0x00);
 	}
 	strength = getObjVar(this, "poison_strength");
 	setPoisoned(this, 0x01);
 	callback_delay = 0x0F;
-	apply_poison_damage_by_strength(this, strength);
+	apply_poison_effect(this, strength);
 	ticks_remaining = (random(0x0A, 0x14) * strength);
 	callBack(this, callback_delay, 0x53);
 	return(0x01);
 }
 
 trigger callback(0x53) {
-	if (!is_poison_active(this)) {
-		cure_poison_effect(this);
+	if (!check_poison_active(this)) {
+		cure_poison(this);
 		return(0x00);
 	}
 	ticks_remaining--;
 	if (ticks_remaining < 0x01) {
 		systemMessage(this, "The poison seems to have worn off.");
-		cure_poison_effect(this);
+		cure_poison(this);
 		return(0x00);
 	}
 	doDamageType(NULL(), this, (damage_per_tick + 0x02), 0x08);
-	if (!is_poison_active(this)) {
-		cure_poison_effect(this);
+	if (!check_poison_active(this)) {
+		cure_poison(this);
 		return(0x00);
 	} else {
 		if (!random(0x00, 0x02)) {
 			strength = getObjVar(this, "poison_strength");
-			apply_poison_damage_by_strength(this, strength);
+			apply_poison_effect(this, strength);
 		}
 		callBack(this, callback_delay, 0x53);
 		return(0x00);
 	}
-	cure_poison_effect(this);
+	cure_poison(this);
 	return(0x00);
 }
 

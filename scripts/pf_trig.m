@@ -7,11 +7,11 @@ function void apply_poison_field_to_target(obj Q4P2, obj target) {
 	if (isCounselor(target) || isDead(target)) {
 		return();
 	}
-	if (is_target_within_vertical_range(caster, target)) {
+	if (target_in_z_range(caster, target)) {
 		sfx(getLocation(target), 0x0205, 0x00);
 		if (!hasScript(target, "poisoned")) {
 			int resist = 0x00;
-			resist = check_magic_resist_no_learn(NULL(), target, 0x05);
+			resist = test_magic_resist(NULL(), target, 0x05);
 			receiveUnhealthyActionFrom(target, caster);
 			if (!resist) {
 				setObjVar(target, "poison_strength", 0x02);

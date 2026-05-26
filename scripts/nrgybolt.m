@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
@@ -14,7 +14,7 @@ trigger message("castspell") {
 		return(0x01);
 	}
 	begin_targeting(user, this);
-	super_target_object(user, this);
+	target_hostile_obj(user, this);
 	return(0x00);
 }
 
@@ -25,7 +25,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+	if (check_visible_range(user, usedon, 0x0C)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
@@ -38,7 +38,7 @@ trigger targetobj {
 				launch_energy_bolt(user, usedon, 0x00);
 			}
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);
@@ -51,9 +51,9 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	if (has_magic_reflection(user, target)) {
+	if (is_reflected(user, target)) {
 		launch_energy_bolt(target, user, 0x01);
-		remove_reflection_effect(target);
+		remove_reflection(target);
 	} else {
 		launch_energy_bolt(user, target, 0x00);
 	}

@@ -9,7 +9,7 @@ trigger equip {
 			return(0x01);
 		}
 	} else {
-		if (get_original_notoriety_level(equippedon) >= 0x05) {
+		if (get_notoriety_level(equippedon) >= 0x05) {
 			return(0x01);
 		}
 	}

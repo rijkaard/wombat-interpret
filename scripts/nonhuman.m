@@ -29,67 +29,67 @@ member int sfx_id;
 	return(0x01);
 }
 
-function void generate_nonhuman_speech(obj this, int Q52S) {
-	string full_utterance;
-	int word_count = random(0x02, max_word_count);
-	int syllables_per_word;
-	string current_syllable;
-	string word_separator;
-	int punctuation_chance;
-	int capitalize_next_word;
-	for (int i = 0x00; i < word_count; i++) {
-		word_separator = " ";
-		capitalize_next_word = 0x00;
+function void bark_random_speech(obj this, int Q52S) {
+	string speech;
+	int num_phrases = random(0x02, max_words);
+	int syllable_count;
+	string syllable;
+	string word;
+	int punct_roll;
+	int capitalize;
+	for (int i = 0x00; i < num_phrases; i++) {
+		word = " ";
+		capitalize = 0x00;
 		if (i != 0x00) {
-			punctuation_chance = random(0x01, 0x0F);
-			if (punctuation_chance < 0x0B) {
-				word_separator = " ";
+			punct_roll = random(0x01, 0x0F);
+			if (punct_roll < 0x0B) {
+				word = " ";
 			} else {
-				capitalize_next_word = 0x01;
-				if (punctuation_chance > 0x0D) {
-					word_separator = "! ";
+				capitalize = 0x01;
+				if (punct_roll > 0x0D) {
+					word = "! ";
 				} else {
-					word_separator = ". ";
+					word = ". ";
 				}
 			}
 		}
 		if (random(0x00, 0x0A) < 0x03) {
-			syllables_per_word = random(0x01, 0x05);
+			syllable_count = random(0x01, 0x05);
 		} else {
-			syllables_per_word = random(0x01, 0x03);
+			syllable_count = random(0x01, 0x03);
 		}
-		int nonhuman_type = 0x00;
+		int speech_type = 0x00;
 		if (hasObjVar(this, "nonHuman")) {
-			nonhuman_type = getObjVar(this, "nonHuman");
+			speech_type = getObjVar(this, "nonHuman");
 		}
-		for (int syllable_index = 0x00; syllable_index < syllables_per_word; syllable_index++) {
-			if (nonhuman_type == 0x00) {
-				current_syllable = getOrcishSyllable(random(0x00, 0x7FFF));
+		for (int si = 0x00; si < syllable_count; si++) {
+			if (speech_type == 0x00) {
+				syllable = getOrcishSyllable(random(0x00, 0x7FFF));
 			} else {
-				if (nonhuman_type == 0x01) {
-					current_syllable = getWispishSyllable(random(0x00, 0x7FFF));
+				if (speech_type == 0x01) {
+					syllable = getWispishSyllable(random(0x00, 0x7FFF));
 				} else {
-					if (nonhuman_type == 0x02) {
-						current_syllable = getLizardishSyllable(random(0x00, 0x7FFF));
+					if (speech_type == 0x02) {
+						syllable = getLizardishSyllable(random(0x00, 0x7FFF));
 					} else {
-						current_syllable = getRattishSyllable(random(0x00, 0x7FFF));
+						syllable = getRattishSyllable(random(0x00, 0x7FFF));
 					}
 				}
 			}
-			if ((syllable_index == 0x00) && (capitalize_next_word == 0x01)) {
-				toUpper(current_syllable, 0x00, 0x01);
+			if ((si == 0x00) && (capitalize == 0x01)) {
+				toUpper(syllable, 0x00, 0x01);
 			}
-			concat(word_separator, current_syllable);
+			concat(word, syllable);
 		}
-		concat(full_utterance, word_separator);
+		concat(speech, word);
 	}
 	if (random(0x01, 0x05) == 0x01) {
-		concat(full_utterance, "!");
+		concat(speech, "!");
 	} else {
-		concat(full_utterance, ".");
+		concat(speech, ".");
 	}
-	toUpper(full_utterance, 0x00, 0x02);
-	bark(this, full_utterance);
+	toUpper(speech, 0x00, 0x02);
+	bark(this, speech);
 	sfx(getLocation(this), sfx_id, 0x00);
 	return();
 }
@@ -130,7 +130,7 @@ trigger speech("*") {
 		}
 	}
 	if (Q4QI) {
-		generate_nonhuman_speech(this, ((Q52S / 0x02) + 0x01));
+		bark_random_speech(this, ((Q52S / 0x02) + 0x01));
 		string Q4XX;
 		if (random(0x00, 0x01) == 0x01) {
 			Q618 = Q69D[random(0x00, (numInList(Q69D) - 0x01))];
@@ -170,10 +170,10 @@ trigger speech("*") {
 			break;
 		}
 		bark(this, Q4XX);
-		generate_nonhuman_speech(this, ((Q52S / 0x02) + 0x01));
+		bark_random_speech(this, ((Q52S / 0x02) + 0x01));
 		return(0x00);
 	}
-	generate_nonhuman_speech(this, Q52S);
+	bark_random_speech(this, Q52S);
 	return(0x00);
 }
 
@@ -181,13 +181,13 @@ trigger 0x64 enterrange(0x05) {
 	if (!isPlayer(target)) {
 		return(0x01);
 	}
-	generate_nonhuman_speech(this, 0x07);
+	bark_random_speech(this, 0x07);
 	return(0x01);
 }
 
 function void bark_nonhuman_speech(list Q4OL) {
 	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
-	generate_nonhuman_speech(this, 0x03);
+	bark_random_speech(this, 0x03);
 	bark(this, x);
 	return();
 }

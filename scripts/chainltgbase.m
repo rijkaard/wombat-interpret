@@ -20,21 +20,21 @@ function int apply_chain_lightning(obj user, loc place) {
 	int crime_reported = 0x00;
 	for (int x = 0x00; x < mob_count; x++) {
 		obj mob = nearby_mobs[x];
-		if (is_valid_spell_target(mob)) {
+		if (is_targetable_mobile(mob)) {
 			if (hasScript(mob, "reflctor")) {
 				doLightning(user);
 				detachScript(mob, "reflctor");
 				int damage = apply_spell_damage(this, caster, caster, 0x02, 0x01);
 				if (!crime_reported) {
 					crime_reported = 0x01;
-					handle_pvp_crime_report(user, mob, 0x02, 0x00);
+					report_obj_aggression(user, mob, 0x02, 0x00);
 				}
 			} else {
 				hit = 0x01;
 				doLightning(mob);
 				if (!crime_reported) {
 					crime_reported = 0x01;
-					handle_pvp_crime_report(user, mob, 0x02, 0x00);
+					report_obj_aggression(user, mob, 0x02, 0x00);
 				}
 				callback(this, 0x01, 0x19);
 				appendToList(hit_targets, mob);
@@ -43,12 +43,12 @@ function int apply_chain_lightning(obj user, loc place) {
 	}
 	endSequence(0x01);
 	sfx(place, 0x29, 0x00);
-	trigger_mana_drain_if_enabled(this, hit);
+	schedule_cleanup_if_miss(this, hit);
 	return(hit);
 }
 
 trigger callback(0x19) {
 	int Q527 = apply_circle_damage(0x02, this, caster, hit_targets, 0x02);
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(0x00);
 }

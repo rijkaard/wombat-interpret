@@ -8,7 +8,7 @@ member int total_spawned;
 
 member int wave_limit;
 
-function void activate_gate(obj gate, int it) {
+function void open_gate(obj gate, int it) {
 	setType(gate, 0x01);
 	doLocAnimation(getLocation(gate), 0x1FCB, 0x09, 0x20, 0x00, 0x00);
 	callback(gate, 0x01, 0x63);
@@ -80,7 +80,7 @@ trigger callback(0x61) {
 }
 
 trigger callback(0x60) {
-	activate_gate(this, 0x61);
+	open_gate(this, 0x61);
 	return(0x01);
 }
 

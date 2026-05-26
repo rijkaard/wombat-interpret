@@ -11,22 +11,22 @@ member obj murderer = getObjVar(this, "questMyMurderer");
 	return(0x01);
 }
 
-function string build_murder_victim_claim() {
-	list justification_phrases = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
-	string selected_phrase;
-	selected_phrase = justification_phrases[random(0x00, numInList(justification_phrases) - 0x01)];
-	return(getName(murderer) + selected_phrase);
+function string get_murderer_outcry() {
+	list phrases = " intends to kill me!", " wishes me dead!", " hates me for no reason I can discern!", " wants me dead!", " hates me and wants me dead!", " hates me and wishes me dead!", " plans to kill me!", " hopes to see me dead!", " hates me and hopes to see me dead!";
+	string phrase;
+	phrase = phrases[random(0x00, numInList(phrases) - 0x01)];
+	return(getName(murderer) + phrase);
 }
 
 trigger 0xC8 enterrange(0x05) {
 	string intro_msg;
-	if (!is_valid_quest_target(this, target)) {
+	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	intro_msg = build_quest_greeting(target) + build_murder_victim_claim();
+	intro_msg = get_intro_opener(target) + get_murderer_outcry();
 	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
-	face_and_engage_target(this, target);
+	approach_target(this, target);
 	return(0x01);
 }
 
@@ -37,7 +37,7 @@ trigger speech("*") {
 	if (!isInList(args, killer)) {
 		return(0x01);
 	}
-	bark(this, build_murder_victim_claim());
+	bark(this, get_murderer_outcry());
 	return(0x00);
 }
 

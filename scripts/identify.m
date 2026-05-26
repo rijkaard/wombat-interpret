@@ -1,61 +1,61 @@
 inherits spelskil;
 
-function string get_magic_item_name(obj Q5F3) {
+function string get_magic_name(obj Q5F3) {
 	string name;
-	if (hasObjVar(magic_item_object, "MagicItemName")) {
-		name = getObjVar(magic_item_object, "MagicItemName");
+	if (hasObjVar(item, "MagicItemName")) {
+		name = getObjVar(item, "MagicItemName");
 	} else {
 		name = "";
 	}
 	return(name);
 }
 
-function string get_item_description(obj item) {
-	string description_article = "";
-	string description = "";
+function string get_display_name(obj item) {
+	string prefix = "";
+	string full_name = "";
 	int has_magic = 0x00;
 	int val = 0x00;
-	description_article = getArticle(getObjType(item));
+	prefix = getArticle(getObjType(item));
 	has_magic = getResource(val, item, "magic", 0x03, 0x02);
 	if (has_magic) {
 		if (val > 0x00) {
-			if (description_article != "") {
-				description_article = description_article + " ";
+			if (prefix != "") {
+				prefix = prefix + " ";
 			}
-			description_article = description_article + "magic";
+			prefix = prefix + "magic";
 		}
 	}
-	if (description_article != "") {
-		description_article = description_article + " ";
+	if (prefix != "") {
+		prefix = prefix + " ";
 	}
-	description = description_article + getNameByType(getObjType(item));
-	return(description);
+	full_name = prefix + getNameByType(getObjType(item));
+	return(full_name);
 }
 
-function obj find_item_owner_mobile(obj item) {
-	obj parent_container;
-	obj current_container = item;
+function obj find_owner(obj item) {
+	obj container;
+	obj current = item;
 	int first = 0x01;
-	while ((first == 0x01) || (isContainer(current_container))) {
+	while ((first == 0x01) || (isContainer(current))) {
 		first = 0x00;
-		parent_container = containedBy(current_container);
-		if (parent_container == NULL()) {
+		container = containedBy(current);
+		if (container == NULL()) {
 			return(NULL());
 		}
-		if (isPlayer(parent_container)) {
-			return(parent_container);
+		if (isPlayer(container)) {
+			return(container);
 		}
-		if (isNPC(parent_container)) {
-			return(parent_container);
+		if (isNPC(container)) {
+			return(container);
 		}
-		current_container = parent_container;
+		current = container;
 	}
 	return(NULL());
 }
 
 function string identify_item(obj user, obj usedon) {
 	string name;
-	name = get_magic_item_name(usedon);
+	name = get_magic_name(usedon);
 	if (name == "") {
 		doLookAt(user, usedon);
 		return(name);

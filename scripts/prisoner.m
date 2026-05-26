@@ -1,76 +1,76 @@
 inherits globals;
 
-function string get_kidnapping_plea() {
-	list kidnapping_plea_options = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
-	string chosen_plea = kidnapping_plea_options[random(0x00, numInList(kidnapping_plea_options) - 0x01)];
-	return(chosen_plea);
+function string rand_kidnap_headline() {
+	list phrases = "A kidnapping!", "Help!", "Help us, please!", "Adventurers needed!", "Seeking assistance", "In need of aid", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Heroes wanted!", "Can any assist us?", "Kidnapped!", "Taken prisoner";
+	string result = phrases[random(0x00, numInList(phrases) - 0x01)];
+	return(result);
 }
 
-function string get_danger_exclamation() {
-	list exclamation_options = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
-	string chosen_exclamation = exclamation_options[random(0x00, numInList(exclamation_options) - 0x01)];
-	return(chosen_exclamation);
+function string rand_distress_cry() {
+	list phrases = "They are in terrible danger!", "Help!", "Help us, please!", "Please, someone help!", "Surely not all are cowards?", "We desperately need help!", "Canst thou help us?", "Shall any save our friend?", "A friend was kidnapped!", "Look not away from our need!", "Can any assist us?", "In Lord British's name, help!", "I fear for their life...";
+	string result = phrases[random(0x00, numInList(phrases) - 0x01)];
+	return(result);
 }
 
-function string get_random_negative_adjective() {
-	list adjective_options = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
-	string chosen_adjective = adjective_options[random(0x00, numInList(adjective_options) - 0x01)];
-	return(chosen_adjective);
+function string rand_villain_adj() {
+	list phrases = "foul", "vile", "evil", "dark", "cruel", "vicious", "scoundrelly", "dastardly", "cowardly", "craven", "foul and monstrous", "monstrous", "hideous", "terrible", "cruel, evil", "truly vile", "vicious and cunning", "";
+	string result = phrases[random(0x00, numInList(phrases) - 0x01)];
+	return(result);
 }
 
-function string get_location_description(string Q5NW) {
-	if (location_code == "city_yew") {
+function string get_location_name(string Q5NW) {
+	if (city_key == "city_yew") {
 		return("the city of Yew");
 	}
-	if (location_code == "city_minoc") {
+	if (city_key == "city_minoc") {
 		return("the city of Minoc");
 	}
-	if (location_code == "city_vesper") {
+	if (city_key == "city_vesper") {
 		return("the city of Vesper");
 	}
-	if (location_code == "city_cove") {
+	if (city_key == "city_cove") {
 		return("the village of Cove");
 	}
-	if (location_code == "city_britain") {
+	if (city_key == "city_britain") {
 		return("the city of Britain");
 	}
-	if (location_code == "city_moonglow") {
+	if (city_key == "city_moonglow") {
 		return("the city of Moonglow");
 	}
-	if (location_code == "city_magincia") {
+	if (city_key == "city_magincia") {
 		return("the city of Magincia");
 	}
-	if (location_code == "city_ocllo") {
+	if (city_key == "city_ocllo") {
 		return("the island of Ocllo");
 	}
-	if (location_code == "city_skara") {
+	if (city_key == "city_skara") {
 		return("Skara Brae");
 	}
-	if (location_code == "city_trinsic") {
+	if (city_key == "city_trinsic") {
 		return("Trinsic");
 	}
-	if (location_code == "city_nujelm") {
+	if (city_key == "city_nujelm") {
 		return("Nujel'm");
 	}
-	if (location_code == "city_serphold") {
+	if (city_key == "city_serphold") {
 		return("Serpent's Hold");
 	}
-	if (location_code == "city_jhelom") {
+	if (city_key == "city_jhelom") {
 		return("the city of Jhelom");
 	}
-	if (location_code == "city_bucden") {
+	if (city_key == "city_bucden") {
 		return("Buccaneer's Den");
 	}
-	if (location_code == "shrine") {
+	if (city_key == "shrine") {
 		return("any of the shrines of the Virtues");
 	}
-	if (location_code == "inn") {
+	if (city_key == "inn") {
 		return("an inn where I can rest and recover");
 	}
-	if (location_code == "tavern") {
+	if (city_key == "tavern") {
 		return("a tavern where I can recover");
 	}
-	if (location_code == "city") {
+	if (city_key == "city") {
 		return("any city");
 	}
 	return("an inn");
@@ -84,7 +84,7 @@ member string location_code;
 	list Q5JS = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
 	location_code = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
 
-member string location_desc = get_location_description(location_code);
+member string location_desc = get_location_name(location_code);
 
 member string villains;
 	if (!hasObjVar(this, "questVillains")) {
@@ -100,7 +100,7 @@ member string villains;
 	if (!Q4QX) {
 		Q496 = "the woods";
 	}
-	list postText = get_kidnapping_plea(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", get_random_negative_adjective() + " " + villains + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", get_danger_exclamation();
+	list postText = rand_kidnap_headline(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", rand_villain_adj() + " " + villains + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", rand_distress_cry();
 	setObjVar(Q58D, "postText", postText);
 	setObjVar(this, "myBoardPost", Q58D);
 	return(0x01);

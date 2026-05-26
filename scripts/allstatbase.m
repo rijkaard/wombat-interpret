@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_all_stat_effect(obj user, obj usedon, int Q4ID, int Q5NM) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int duration;
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
@@ -32,11 +32,11 @@ function int apply_all_stat_effect(obj user, obj usedon, int Q4ID, int Q5NM) {
 		}
 		if (!is_buff) {
 			apply_damage_clamped(user, usedon, 0x00, reverse);
-			handle_pvp_crime_report(user, usedon, 0x02, reverse);
-			trigger_spell_effect(user, usedon, reverse);
+			report_obj_aggression(user, usedon, 0x02, reverse);
+			notify_spell_hit(user, usedon, reverse);
 			receiveUnhealthyActionFrom(usedon, user);
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

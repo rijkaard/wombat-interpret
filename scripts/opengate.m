@@ -11,13 +11,13 @@ trigger creation {
 	return(0x00);
 }
 
-function void prompt_moongate_confirmation(obj me, obj player) {
-	list menu_options;
-	appendToList(menu_options, 0x00);
-	appendToList(menu_options, "Yes");
-	appendToList(menu_options, 0x01);
-	appendToList(menu_options, "No");
-	selectType(player, me, 0x2C, "Dost thou wish to step into the moongate?", menu_options);
+function void prompt_moongate_confirm(obj me, obj player) {
+	list options;
+	appendToList(options, 0x00);
+	appendToList(options, "Yes");
+	appendToList(options, 0x01);
+	appendToList(options, "No");
+	selectType(player, me, 0x2C, "Dost thou wish to step into the moongate?", options);
 	return();
 }
 
@@ -30,38 +30,38 @@ function int teleport_player_to_dest(obj me, obj player) {
 	return(0x00);
 }
 
-function int exits_justice_region(obj me, obj player) {
+function int is_justice_exit(obj me, obj player) {
 	if ((inJusticeRegion(getLocation(me))) && (!inJusticeRegion(dest_loc))) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int can_player_use_gate(obj gate, obj it) {
+function int can_enter_gate(obj gate, obj it) {
 	if (!is_active) {
 		return(0x00);
 	}
 	if (getDistanceInTiles(getLocation(gate), getLocation(it)) > 0x01) {
 		return(0x00);
 	}
-	int player_z = getZ(getLocation(it));
+	int it_z = getZ(getLocation(it));
 	int gate_z = getZ(getLocation(gate));
 	int gate_height = getHeight(gate);
-	int gate_max_z = gate_z + gate_height;
-	if ((player_z < gate_z) || (player_z > gate_max_z)) {
+	int gate_top = gate_z + gate_height;
+	if ((it_z < gate_z) || (it_z > gate_top)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 function int handle_gate_enter(obj gate, obj Q68S) {
-	if (!can_player_use_gate(gate, player)) {
+	if (!can_enter_gate(gate, player)) {
 		return(0x01);
 	}
 	reveal_and_notify(player);
 	int result;
-	if (exits_justice_region(gate, player)) {
-		prompt_moongate_confirmation(gate, player);
+	if (is_justice_exit(gate, player)) {
+		prompt_moongate_confirm(gate, player);
 		result = teleport(player, getLocation(gate));
 		return(0x00);
 	} else {
@@ -88,7 +88,7 @@ trigger typeselected(0x2C) {
 	if (objtype != 0x00) {
 		return(0x00);
 	}
-	if (!can_player_use_gate(this, user)) {
+	if (!can_enter_gate(this, user)) {
 		return(0x00);
 	}
 	int Q527 = teleport_player_to_dest(this, user);

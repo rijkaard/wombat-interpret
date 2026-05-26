@@ -8,69 +8,69 @@ function void cook_item_default(obj user, obj ingredient, int result_type) {
 	return();
 }
 
-function int is_cooking_ingredient(int Q66P) {
-	int ingredient_valid = 0x00;
-	switch(item_type_id) {
+function int is_cooking_surface(int Q66P) {
+	int result = 0x00;
+	switch(obj_type) {
 	case 0x0DE9
 	case 0x0FAC
 	case 0x0FB1
 	case 0x19AA
 	case 0x19BB
-		ingredient_valid = 0x01;
+		result = 0x01;
 		break;
 	}
-	if ((item_type_id >= 0x0461) && (item_type_id <= 0x0466)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0461) && (obj_type <= 0x0466)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x046A) && (item_type_id <= 0x046F)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x046A) && (obj_type <= 0x046F)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0475) && (item_type_id <= 0x0480)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0475) && (obj_type <= 0x0480)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x092B) && (item_type_id <= 0x0933)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x092B) && (obj_type <= 0x0933)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0937) && (item_type_id <= 0x0942)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0937) && (obj_type <= 0x0942)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0945) && (item_type_id <= 0x0950)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0945) && (obj_type <= 0x0950)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0953) && (item_type_id <= 0x095E)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0953) && (obj_type <= 0x095E)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0961) && (item_type_id <= 0x096C)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0961) && (obj_type <= 0x096C)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x0DE3) && (item_type_id <= 0x0DE8)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x0DE3) && (obj_type <= 0x0DE8)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x12EE) && (item_type_id <= 0x134D)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x12EE) && (obj_type <= 0x134D)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x197A) && (item_type_id <= 0x19A9)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x197A) && (obj_type <= 0x19A9)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x19AB) && (item_type_id <= 0x19B6)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x19AB) && (obj_type <= 0x19B6)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x1A19) && (item_type_id <= 0x1A74)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x1A19) && (obj_type <= 0x1A74)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x5D7E) && (item_type_id <= 0x5D93)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x5D7E) && (obj_type <= 0x5D93)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x343B) && (item_type_id <= 0x346C)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x343B) && (obj_type <= 0x346C)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x3547) && (item_type_id <= 0x354C)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x3547) && (obj_type <= 0x354C)) {
+		result = 0x01;
 	}
-	if ((item_type_id >= 0x398C) && (item_type_id <= 0x399F)) {
-		ingredient_valid = 0x01;
+	if ((obj_type >= 0x398C) && (obj_type <= 0x399F)) {
+		result = 0x01;
 	}
-	return(ingredient_valid);
+	return(result);
 }
 
 function void cook_item(obj user, obj ingredient, int result_type, string name) {
@@ -78,8 +78,8 @@ function void cook_item(obj user, obj ingredient, int result_type, string name) 
 		systemMessage(user, "You can't use that, it belongs to someone else.");
 		return();
 	}
-	int ingredient_type = getObjType(ingredient);
-	if (is_cooking_ingredient(ingredient_type)) {
+	int item_type = getObjType(ingredient);
+	if (is_cooking_surface(item_type)) {
 		if (!testSkill(user, 0x0D)) {
 			systemMessage(user, "You burn the food to a crisp! It's ruined.");
 			destroyOne(this);
@@ -97,14 +97,14 @@ function void cook_item(obj user, obj ingredient, int result_type, string name) 
 			barkTo(user, user, "Mmmm, smells good.");
 		}
 		obj backpack = getBackpack(user);
-		int placed;
+		int place_result;
 		obj cooked_item = createGlobalObjectOn(this, result_type);
 		if (!isInContainer(this)) {
 			if (canHold(backpack, cooked_item)) {
-				placed = putObjContainer(cooked_item, backpack);
+				place_result = putObjContainer(cooked_item, backpack);
 				systemMessage(user, "You put the cooked food into your backpack.");
 			} else {
-				placed = teleport(cooked_item, getLocation(user));
+				place_result = teleport(cooked_item, getLocation(user));
 				systemMessage(user, "You put the cooked food on the ground.");
 			}
 		}

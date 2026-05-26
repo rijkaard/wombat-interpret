@@ -22,7 +22,7 @@ trigger callback(0x5C) {
 	return(0x00);
 }
 
-function void bark_encouragement_to_animal(obj animal) {
+function void say_taming_phrase(obj animal) {
 	string name = getName(animal);
 	removePrefix(name, "a ");
 	removePrefix(name, "an ");
@@ -70,7 +70,7 @@ trigger callback(0x5D) {
 	tame_attempt_count++;
 	if (tame_attempt_count < 0x05) {
 		if (random(0x00, 0x01) == 0x00) {
-			bark_encouragement_to_animal(tame_target);
+			say_taming_phrase(tame_target);
 		}
 		shortCallback(this, 0x08, 0x5D);
 		return(0x00);

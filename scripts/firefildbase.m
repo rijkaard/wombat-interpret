@@ -1,10 +1,10 @@
 inherits spelskil;
 
 function int create_fire_field(obj user, loc place) {
-	int success = 0x00;
+	int spell_success = 0x00;
 	loc user_loc = getLocation(user);
 	int success = 0x00;
-	int walldur = calculate_spell_delay(user, get_spell_circle(this));
+	int walldur = get_wall_duration(user, get_spell_circle(this));
 	faceHere(user, getDirectionInternal(user_loc, place));
 	int dx = getX(place) - getX(user_loc);
 	int dy = getY(place) - getY(user_loc);
@@ -41,12 +41,12 @@ function int create_fire_field(obj user, loc place) {
 	doLocAnimation(loc_minus2, 0x376A, 0x09, 0x0A, 0x00, 0x00);
 	int damage = 0x00;
 	if (create_field_wall(user, 0x37C3, place, field_type, damage, walldur, 0x01, 0x01) || create_field_wall(user, 0x37C3, loc_plus1, field_type, damage, walldur, 0x01, 0x02) || create_field_wall(user, 0x37C3, loc_minus1, field_type, damage, walldur, 0x01, 0x03) || create_field_wall(user, 0x37C3, loc_plus2, field_type, damage, walldur, 0x01, 0x04) || create_field_wall(user, 0x37C3, loc_minus2, field_type, damage, walldur, 0x01, 0x05)) {
-		success = 0x01;
+		spell_success = 0x01;
 		sfx(place, 0x020C, 0x00);
 	}
 	if (!getCompileFlag(0x01)) {
-		mark_as_criminal(user, walldur);
+		set_criminal(user, walldur);
 	}
-	trigger_mana_drain(this);
-	return(success);
+	schedule_cleanup(this);
+	return(spell_success);
 }

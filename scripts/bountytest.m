@@ -50,7 +50,7 @@ trigger use {
 	}
 	args = getAdjFame(user);
 	systemMessage(user, "MurderReport: Messaging via probe to " + objtoint(user) + ".");
-	send_delayed_message(player, "murderReport", args);
+	relay_message(player, "murderReport", args);
 	obj head = createNoResObjectIn(0x1DA0, getBackpack(user));
 	setObjVar(head, "nameVar", Q5IU);
 	setObjVar(head, "controller", player);

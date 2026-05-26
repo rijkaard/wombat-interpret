@@ -13,7 +13,7 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function int consume_charge() {
+function int use_charge() {
 	int charges = getObjVar(this, "charges");
 	returnResourcesToBank(this, 0x03, "magic");
 	if (charges <= 0x00) {
@@ -28,7 +28,7 @@ trigger equip {
 	if (equippedon == NULL()) {
 		return(0x01);
 	}
-	if (consume_charge()) {
+	if (use_charge()) {
 		attachScript(equippedon, "reflctor");
 	} else {
 		detachScript(this, "wearrflct");
@@ -47,7 +47,7 @@ trigger time("min:**") {
 		if (Q4E2 == NULL()) {
 			return(0x01);
 		}
-		if (!consume_charge()) {
+		if (!use_charge()) {
 			detachScript(Q4E2, "reflctor");
 			detachScript(this, "wearrflct");
 		} else {

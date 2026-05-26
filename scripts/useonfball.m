@@ -15,7 +15,7 @@ trigger callback(0x2F) {
 }
 
 trigger use {
-	super_target_object(user, this);
+	target_hostile_obj(user, this);
 	return(0x00);
 }
 

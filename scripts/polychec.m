@@ -7,14 +7,14 @@ trigger callback(0x71) {
 	return(0x01);
 }
 
-function void restore_polymorphed_character(obj it) {
+function void revert_polymorph(obj it) {
 	if (restore_done) {
 		return();
 	}
-	int equip_result;
-	list items_to_reequip;
+	int result;
+	list stored_items;
 	string Q53Y;
-	int item_count;
+	int count;
 	int objSlot;
 	if (hasObjVar(it, "oldBodyType")) {
 		setType(it, getObjVar(it, "oldBodyType"));
@@ -25,14 +25,14 @@ function void restore_polymorphed_character(obj it) {
 		removeObjVar(it, "oldHue");
 	}
 	if (hasObjListVar(it, "notMyItems")) {
-		getObjListVar(items_to_reequip, it, "notMyItems");
+		getObjListVar(stored_items, it, "notMyItems");
 		removeObjVar(it, "notMyItems");
 	}
-	item_count = numInList(items_to_reequip);
-	for (int x = 0x00; x < item_count; x++) {
-		objSlot = getObjVar(items_to_reequip[x], "objSlot");
-		removeObjVar(items_to_reequip[x], "objSlot");
-		equip_result = equipObj(items_to_reequip[x], it, objSlot);
+	count = numInList(stored_items);
+	for (int x = 0x00; x < count; x++) {
+		objSlot = getObjVar(stored_items[x], "objSlot");
+		removeObjVar(stored_items[x], "objSlot");
+		result = equipObj(stored_items[x], it, objSlot);
 	}
 	shortcallback(it, 0x01, 0x71);
 	restore_done = 0x01;
@@ -40,11 +40,11 @@ function void restore_polymorphed_character(obj it) {
 }
 
 trigger death {
-	restore_polymorphed_character(this);
+	revert_polymorph(this);
 	return(0x01);
 }
 
 trigger callback(0x14) {
-	restore_polymorphed_character(this);
+	revert_polymorph(this);
 	return(0x00);
 }

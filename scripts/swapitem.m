@@ -1,13 +1,13 @@
 inherits globals;
 
-function void swap_object_type(obj Q5G0, int newType) {
-	int old_object_type = getObjType(target_object);
-	string old_type_string = old_object_type;
-	string new_type_string = newType;
-	if (old_object_type != newType) {
-		setType(target_object, newType);
-		attachScript(target_object, new_type_string);
-		detachScript(target_object, old_type_string);
+function void change_item_type(obj Q5G0, int newType) {
+	int old_type = getObjType(item);
+	string old_script = old_type;
+	string new_script = newType;
+	if (old_type != newType) {
+		setType(item, newType);
+		attachScript(item, new_script);
+		detachScript(item, old_script);
 	}
 	return();
 }

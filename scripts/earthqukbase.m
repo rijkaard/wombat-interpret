@@ -4,12 +4,12 @@ member int count;
 
 member list targets;
 
-function void earthquake_base_handler(obj Q486) {
+function void apply_effect(obj Q486) {
 	return();
 }
 
 function int is_valid_quake_target(obj caster, obj victim) {
-	if (!is_valid_harm_target(caster, victim)) {
+	if (!can_target_victim(caster, victim)) {
 		return(0x00);
 	}
 	if (isGuard(victim)) {
@@ -28,32 +28,32 @@ function int cast_earthquake(obj user) {
 	getMobsInRange(mobs_nearby, user_loc, 0x0A);
 	for (int i = 0x00; i < numInList(mobs_nearby); i++) {
 		obj victim = mobs_nearby[i];
-		if (is_valid_spell_target(victim)) {
+		if (is_targetable_mobile(victim)) {
 			if (is_valid_quake_target(user, victim)) {
 				appendToList(targets, victim);
 			}
 		}
 	}
-	obj victim;
+	obj target_mob;
 	int damage;
 	int dmg_result;
 	for (i = 0x00; i < numInList(targets); i++) {
 		success = 0x01;
-		victim = targets[i];
-		damage = getCurHP(victim) - (getMaxHP(victim) / 0x02);
-		if (isNPC(victim)) {
+		target_mob = targets[i];
+		damage = getCurHP(target_mob) - (getMaxHP(target_mob) / 0x02);
+		if (isNPC(target_mob)) {
 			damage = damage / 0x04;
 		}
-		disableBehaviors(victim);
-		earthquake_base_handler(victim);
-		handle_pvp_crime_report(user, victim, 0x01, 0x00);
+		disableBehaviors(target_mob);
+		apply_effect(target_mob);
+		report_obj_aggression(user, target_mob, 0x01, 0x00);
 		if (damage > 0x00) {
-			dmg_result = apply_spell_damage_typed(this, damage, user, victim, 0x08, 0x00);
+			dmg_result = apply_spell_damage_typed(this, damage, user, target_mob, 0x08, 0x00);
 			success = 0x01;
 		}
 	}
 	shortcallback(this, 0x02, 0x36);
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(0x01);
 }
 
@@ -63,7 +63,7 @@ trigger callback(0x36) {
 		for (int Q61N = 0x00; Q61N < numInList(targets); Q61N++) {
 			Q692 = targets[Q61N];
 			if (isValid(Q692)) {
-				earthquake_base_handler(Q692);
+				apply_effect(Q692);
 			}
 		}
 		shortcallback(this, 0x02, 0x36);
@@ -77,6 +77,6 @@ trigger callback(0x36) {
 			}
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(0x00);
 }

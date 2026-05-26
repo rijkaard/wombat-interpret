@@ -1,50 +1,50 @@
 inherits sndfx;
 
-function void change_object_type_and_script(obj Q5G0, int newType) {
-	int old_object_type = getObjType(target_object);
-	string old_type_string = old_object_type;
-	string new_type_string = newType;
-	if (old_object_type != newType) {
-		setType(target_object, newType);
-		attachScript(target_object, new_type_string);
-		detachScript(target_object, old_type_string);
+function void change_type(obj Q5G0, int newType) {
+	int old_type = getObjType(m_target);
+	string old_script = old_type;
+	string new_script = newType;
+	if (old_type != newType) {
+		setType(m_target, newType);
+		attachScript(m_target, new_script);
+		detachScript(m_target, old_script);
 	}
 	return();
 }
 
-function void describe_resource_contents(obj looker, string Q5N4) {
-	int resource_amount_contained;
-	if (getResource(resource_amount_contained, this, resource_type_name, 0x03, 0x02)) {
-		if (resource_amount_contained > 0x00) {
-			string amount_string_for_bark = resource_amount_contained;
-			barkTo(this, looker, "contains " + amount_string_for_bark + " " + resource_type_name);
+function void bark_resource_count(obj looker, string Q5N4) {
+	int count;
+	if (getResource(count, this, resource, 0x03, 0x02)) {
+		if (count > 0x00) {
+			string count_str = count;
+			barkTo(this, looker, "contains " + count_str + " " + resource);
 		}
 	} else {
 	}
 	return();
 }
 
-function void transfer_bulk_resources(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
-	int source_resource_amount;
-	int dest_current_amount;
-	int dest_max_capacity;
-	int overflow_remainder;
-	int final_destination_amount;
+function void fill_container_4(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+	int src_amt;
+	int dst_amt;
+	int dst_cap;
+	int remaining;
+	int dst_total;
 	int Q4Q1;
-	Q4Q1 = getResource(source_resource_amount, source_container, resource_type_name, 0x03, 0x02);
-	Q4Q1 = getResource(dest_current_amount, destination_container, resource_type_name, 0x03, 0x02);
-	Q4Q1 = getResource(dest_max_capacity, destination_container, resource_type_name, 0x03, 0x00);
-	if (dest_current_amount + source_resource_amount > dest_max_capacity) {
-		transferResources(destination_container, source_container, dest_max_capacity - dest_current_amount, resource_type_name);
-		final_destination_amount = dest_max_capacity;
-		overflow_remainder = source_resource_amount - (dest_max_capacity - dest_current_amount);
+	Q4Q1 = getResource(src_amt, src, resource, 0x03, 0x02);
+	Q4Q1 = getResource(dst_amt, dst, resource, 0x03, 0x02);
+	Q4Q1 = getResource(dst_cap, dst, resource, 0x03, 0x00);
+	if (dst_amt + src_amt > dst_cap) {
+		transferResources(dst, src, dst_cap - dst_amt, resource);
+		dst_total = dst_cap;
+		remaining = src_amt - (dst_cap - dst_amt);
 	} else {
-		transferResources(destination_container, source_container, source_resource_amount, resource_type_name);
-		final_destination_amount = dest_current_amount + source_resource_amount;
-		overflow_remainder = 0x00;
+		transferResources(dst, src, src_amt, resource);
+		dst_total = dst_amt + src_amt;
+		remaining = 0x00;
 	}
-	appendToList(result_values_list, overflow_remainder);
-	appendToList(result_values_list, final_destination_amount);
+	appendToList(out, remaining);
+	appendToList(out, dst_total);
 	return();
 }
 
@@ -82,29 +82,29 @@ function void update_facing_type(int north, int east, int south, int west) {
 		int rand_tie = random(0x00, 0x01);
 		if (rand_tie) {
 			if (dx > 0x00) {
-				change_object_type_and_script(this, west);
+				change_type(this, west);
 			} else {
-				change_object_type_and_script(this, east);
+				change_type(this, east);
 			}
 		} else {
 			if (dy > 0x00) {
-				change_object_type_and_script(this, north);
+				change_type(this, north);
 			} else {
-				change_object_type_and_script(this, south);
+				change_type(this, south);
 			}
 		}
 	} else {
 		if (abs_dx > abs_dy) {
 			if (dx > 0x00) {
-				change_object_type_and_script(this, west);
+				change_type(this, west);
 			} else {
-				change_object_type_and_script(this, east);
+				change_type(this, east);
 			}
 		} else {
 			if (dy > 0x00) {
-				change_object_type_and_script(this, north);
+				change_type(this, north);
 			} else {
-				change_object_type_and_script(this, south);
+				change_type(this, south);
 			}
 		}
 	}
@@ -113,8 +113,8 @@ function void update_facing_type(int north, int east, int south, int west) {
 	return();
 }
 
-function int is_metal_armor(int Q5HC) {
-	switch(item_type_id) {
+function int is_tree_type(int Q5HC) {
+	switch(type) {
 	case 0x0C95
 	case 0x0C96
 	case 0x0C9E
@@ -261,8 +261,8 @@ function int is_metal_armor(int Q5HC) {
 	return(0x00);
 }
 
-function int is_slashing_weapon(int Q5HC) {
-	switch(item_type_id) {
+function int is_minable_object(int Q5HC) {
+	switch(obj_type) {
 	case 0x025C
 	case 0x025D
 	case 0x025E
@@ -344,67 +344,67 @@ function int is_slashing_weapon(int Q5HC) {
 	return(0x00);
 }
 
-function int is_wieldable_armor(int Q5HC) {
-	if ((item_type_id >= 0xDC) && (item_type_id <= 0xE7)) {
+function int is_minable_tile(int Q5HC) {
+	if ((tile_type >= 0xDC) && (tile_type <= 0xE7)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0xEC) && (item_type_id <= 0xF7)) {
+	if ((tile_type >= 0xEC) && (tile_type <= 0xF7)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0xFC) && (item_type_id <= 0x0107)) {
+	if ((tile_type >= 0xFC) && (tile_type <= 0x0107)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x010C) && (item_type_id <= 0x0117)) {
+	if ((tile_type >= 0x010C) && (tile_type <= 0x0117)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x011E) && (item_type_id <= 0x0129)) {
+	if ((tile_type >= 0x011E) && (tile_type <= 0x0129)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x0141) && (item_type_id <= 0x0144)) {
+	if ((tile_type >= 0x0141) && (tile_type <= 0x0144)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x01D3) && (item_type_id <= 0x01DA)) {
+	if ((tile_type >= 0x01D3) && (tile_type <= 0x01DA)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x021F) && (item_type_id <= 0x0243)) {
+	if ((tile_type >= 0x021F) && (tile_type <= 0x0243)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x06CD) && (item_type_id <= 0x06DD)) {
+	if ((tile_type >= 0x06CD) && (tile_type <= 0x06DD)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x06EB) && (item_type_id <= 0x06FE)) {
+	if ((tile_type >= 0x06EB) && (tile_type <= 0x06FE)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x0709) && (item_type_id <= 0x0720)) {
+	if ((tile_type >= 0x0709) && (tile_type <= 0x0720)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x0727) && (item_type_id <= 0x073E)) {
+	if ((tile_type >= 0x0727) && (tile_type <= 0x073E)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x0745) && (item_type_id <= 0x075C)) {
+	if ((tile_type >= 0x0745) && (tile_type <= 0x075C)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x07BD) && (item_type_id <= 0x07D4)) {
+	if ((tile_type >= 0x07BD) && (tile_type <= 0x07D4)) {
 		return(0x01);
 	}
-	if ((item_type_id >= 0x0245) && (item_type_id <= 0x026D)) {
+	if ((tile_type >= 0x0245) && (tile_type <= 0x026D)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int consume_item_durability(obj user, obj Q66L) {
-	if (hasObjVar(target_item, "lifeRemaining")) {
-		int lifeRemaining = getObjVar(target_item, "lifeRemaining");
+function int drain_tool_life(obj user, obj Q66L) {
+	if (hasObjVar(tool, "lifeRemaining")) {
+		int lifeRemaining = getObjVar(tool, "lifeRemaining");
 		if (lifeRemaining > 0x01) {
-			setObjVar(target_item, "lifeRemaining", (lifeRemaining - 0x01));
+			setObjVar(tool, "lifeRemaining", (lifeRemaining - 0x01));
 		} else {
 			string name = getNameByType(getObjType(this));
 			systemMessage(user, "You destroyed the " + name + ".");
 			return(0x01);
 		}
 	} else {
-		setObjVar(target_item, "lifeRemaining", 0x32);
+		setObjVar(tool, "lifeRemaining", 0x32);
 	}
 	return(0x00);
 }

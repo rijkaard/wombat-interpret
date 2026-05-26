@@ -1,6 +1,6 @@
 inherits globals;
 
-function void clear_bounty_data() {
+function void clear_rep_state() {
 	detachScript(this, "bounty");
 	detachScript(this, "bountyclaim");
 	detachScript(this, "bountymark");
@@ -13,7 +13,7 @@ function void clear_bounty_data() {
 }
 
 trigger online {
-	clear_bounty_data();
+	clear_rep_state();
 	return(0x01);
 }
 
@@ -36,7 +36,7 @@ trigger creation {
 	setMurderCount(this, murderCount);
 	setResurrectionResources(this);
 	callback(this, 0x0A, 0x04D2);
-	clear_bounty_data();
+	clear_rep_state();
 	return(0x00);
 }
 

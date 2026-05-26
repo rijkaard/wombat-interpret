@@ -2,8 +2,8 @@ inherits spelskil;
 
 function int apply_magic_reflect(obj user, obj usedon) {
 	int success = 0x00;
-	if ((!is_valid_spell_target(usedon)) || (hasScript(usedon, "reflctor"))) {
-		display_spell_fizzle_effect(user);
+	if ((!is_targetable_mobile(usedon)) || (hasScript(usedon, "reflctor"))) {
+		fizzle_spell(user);
 	} else {
 		int duration;
 		loc user_loc = getLocation(user);
@@ -20,6 +20,6 @@ function int apply_magic_reflect(obj user, obj usedon) {
 		attachScript(usedon, "reflctor");
 		callback(usedon, duration, 0x16);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

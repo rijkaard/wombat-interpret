@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int validate_telekinesis_target(obj user, obj usedon) {
+function int validate_target(obj user, obj usedon) {
 	if (!isValid(usedon)) {
 		return(0x00);
 	}
@@ -13,7 +13,7 @@ function int validate_telekinesis_target(obj user, obj usedon) {
 
 function int apply_telekinesis(obj user, obj usedon) {
 	int success = 0x00;
-	if (validate_telekinesis_target(user, usedon)) {
+	if (validate_target(user, usedon)) {
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(user_loc, there));
@@ -22,6 +22,6 @@ function int apply_telekinesis(obj user, obj usedon) {
 		useItem(user, usedon);
 		success = 0x01;
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

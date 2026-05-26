@@ -30,7 +30,7 @@ trigger targetobj {
 				return(0x00);
 				break;
 			default
-				if (is_cooking_ingredient(Q66P)) {
+				if (is_cooking_surface(Q66P)) {
 					removeObjVar(this, "lookAtText");
 					cook_item_default(user, usedon, 0x09EB);
 					return(0x00);

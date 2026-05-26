@@ -6,63 +6,63 @@ trigger creation {
 	return(0x01);
 }
 
-function void attach_lockdown_script(obj it) {
+function void lock_down(obj it) {
 	attachScript(it, "lockdown");
 	return();
 }
 
-function void detach_lockdown_script(obj it) {
+function void release_lockdown(obj it) {
 	detachScript(it, "lockdown");
 	return();
 }
 
-function int check_has_lockdown_script(obj it) {
+function int is_locked_down(obj it) {
 	return(hasScript(it, "lockdown"));
 }
 
-function int key_unlocks_house(obj key, obj house) {
-	list key_unlock_list;
-	getObjListVar(key_unlock_list, key, "whatIUnlock");
+function int key_matches_house(obj key, obj house) {
+	list unlocks;
+	getObjListVar(unlocks, key, "whatIUnlock");
 	list Q5Z5;
 	if (hasObjVar(house, "myhousedoors")) {
 		getObjListVar(Q5Z5, house, "myhousedoors");
 	}
 	int door_count = numInList(Q5Z5);
-	for (int door_index = 0x00; door_index < door_count; door_index++) {
-		if (isInList(key_unlock_list, Q5Z5[door_index])) {
+	for (int i = 0x00; i < door_count; i++) {
+		if (isInList(unlocks, Q5Z5[i])) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int toggle_lockdown(obj key, obj user, obj it) {
-	loc where = getLocation(user);
-	obj house = get_nearby_house_for_user(user, where);
+function int toggle_lockdown(obj key, obj m_user, obj it) {
+	loc where = getLocation(user_obj);
+	obj house = get_nearby_house_for_user(user_obj, where);
 	if (!isValid(house)) {
-		systemMessage(user, "You are not around your house.");
+		systemMessage(user_obj, "You are not around your house.");
 		return(0x00);
 	}
-	if (!key_unlocks_house(key, house)) {
-		systemMessage(user, "This key is not for this house.");
+	if (!key_matches_house(key, house)) {
+		systemMessage(user_obj, "This key is not for this house.");
 		return(0x00);
 	}
-	if (check_has_lockdown_script(it)) {
-		detach_lockdown_script(it);
-		systemMessage(user, "You release that locked down object.");
+	if (is_locked_down(it)) {
+		release_lockdown(it);
+		systemMessage(user_obj, "You release that locked down object.");
 	} else {
-		attach_lockdown_script(it);
-		systemMessage(user, "You lock that down.");
+		lock_down(it);
+		systemMessage(user_obj, "You lock that down.");
 	}
 	return(0x01);
 }
 
-function int check_has_locked_script(obj it) {
+function int is_locked(obj it) {
 	return(hasScript(it, "locked"));
 }
 
-function int key_unlocks_object(obj key, obj it) {
-	list key_unlock_list;
-	getObjListVar(key_unlock_list, key, "whatIUnlock");
-	return(isInList(key_unlock_list, it));
+function int key_unlocks_item(obj key, obj it) {
+	list unlocks;
+	getObjListVar(unlocks, key, "whatIUnlock");
+	return(isInList(unlocks, it));
 }

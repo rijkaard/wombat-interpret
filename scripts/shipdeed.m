@@ -1,27 +1,27 @@
 inherits shipstuff;
 
-function int create_ship_key(obj ship, obj user, obj Q5AO, int bank) {
+function int create_ship_key(obj ship_ref, obj user, obj Q5AO, int bank) {
 	loc Q4VS = getLocation(user);
-	list available_key_types = 0x100E, 0x100F, 0x1010, 0x1013;
-	int num = random(0x00, (numInList(available_key_types) - 0x01));
-	int selected_key_type = available_key_types[num];
-	obj key_destination_container = NULL();
+	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
+	int num = random(0x00, (numInList(key_types) - 0x01));
+	int key_type = key_types[num];
+	obj container = NULL();
 	if (bank) {
 		fixBank(user);
-		key_destination_container = getItemAtSlot(user, 0x1D);
-		if (key_destination_container == NULL()) {
-			key_destination_container = getBackpack(user);
+		container = getItemAtSlot(user, 0x1D);
+		if (container == NULL()) {
+			container = getBackpack(user);
 			bank = 0x00;
 		}
 	} else {
-		key_destination_container = getBackpack(user);
+		container = getBackpack(user);
 	}
 	obj key = NULL();
-	if (key_destination_container == NULL()) {
-		key = createGlobalObjectAt(selected_key_type, Q4VS);
+	if (container == NULL()) {
+		key = createGlobalObjectAt(key_type, Q4VS);
 		barkTo(user, user, "A ship's key is now at my feet.");
 	} else {
-		key = createGlobalObjectIn(selected_key_type, key_destination_container);
+		key = createGlobalObjectIn(key_type, container);
 		if (bank) {
 			barkTo(user, user, "A ship's key is now in my safety deposit box.");
 		} else {
@@ -35,14 +35,14 @@ function int create_ship_key(obj ship, obj user, obj Q5AO, int bank) {
 	attachScript(key, "key");
 	attachScript(key, "shipkey");
 	list Q5Z5;
-	if (hasObjVar(ship_obj, "myhousedoors")) {
-		getObjListVar(Q5Z5, ship_obj, "myhousedoors");
+	if (hasObjVar(ship, "myhousedoors")) {
+		getObjListVar(Q5Z5, ship, "myhousedoors");
 	}
-	obj ship_door;
-	int door_count = numInList(Q5Z5);
-	for (int door_index = 0x00; door_index < door_count; door_index++) {
-		ship_door = Q5Z5[door_index];
-		attach_lockable_to_key(ship_door, key);
+	obj door;
+	int num_doors = numInList(Q5Z5);
+	for (int i = 0x00; i < num_doors; i++) {
+		door = Q5Z5[i];
+		attach_lockable_to_key(door, key);
 	}
 	return(0x01);
 }
@@ -67,7 +67,7 @@ trigger targetloc {
 	placement_elev = 0x00 - 0x05;
 	obj Q5AO = create_ship_at(Q5SR, place);
 	if (Q5AO == NULL()) {
-		string Q58D = format_placement_error_message(placement_elev, "ship", "water");
+		string Q58D = get_placement_error_msg(placement_elev, "ship", "water");
 		barkTo(user, user, Q58D);
 		return(0x01);
 	}
@@ -97,7 +97,7 @@ trigger use {
 	} else {
 		Q5SR = getObjVar(this, "myshiptype");
 	}
-	int multi = calculate_multi_index(Q5SR, 0x00);
+	int multi = calc_multi_index(Q5SR, 0x00);
 	barkTo(user, user, "Where do you wish to place the ship?");
 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
 	return(0x01);
@@ -110,7 +110,7 @@ trigger creation {
 	} else {
 		Q5AU = getObjVar(this, "myshiptype");
 	}
-	setObjVar(this, "mybasevalue", calculate_component_cost(Q5AU));
+	setObjVar(this, "mybasevalue", calc_ship_value(Q5AU));
 	return(0x01);
 }
 

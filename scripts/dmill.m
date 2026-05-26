@@ -1,6 +1,6 @@
 inherits housedeed;
 
-function void placeholder_cleanup_function(obj house, loc place) {
+function void setup_extras(obj house, loc place) {
 	obj Q63A;
 	if (house != NULL()) {
 		loc Q5IO;

@@ -9,10 +9,10 @@ trigger use {
 		barkToHued(user, user, 0x22, "You must wait 10 seconds before using another healing potion.");
 		return(0x00);
 	}
-	if (!consume_potion(user)) {
+	if (!start_drink(user)) {
 		return(0x00);
 	}
-	if (has_free_hand_to_drink_potion(user) == 0x00) {
+	if (can_drink_potion(user) == 0x00) {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);

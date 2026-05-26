@@ -1,27 +1,27 @@
 inherits globals;
 
-function void apply_immunity_buff(obj target, int Q4NC, int Q65M) {
+function void set_immunity(obj obj_reveal, int Q4NC, int Q65M) {
 	switch(immunity_type) {
 	case 0x00
-		setObjVar(target, "poisonImmunity", 0x01);
+		setObjVar(m_target, "poisonImmunity", 0x01);
 		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x96)}
+			callback(m_target, Q4NC, 0x96)}
 		;
 		break;
 	case 0x01
-		setObjVar(target, "coldImmunity", 0x01);
+		setObjVar(m_target, "coldImmunity", 0x01);
 		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x97)}
+			callback(m_target, Q4NC, 0x97)}
 		;
 		break;
 	case 0x02
-		setObjVar(target, "fireImmunity", 0x01);
+		setObjVar(m_target, "fireImmunity", 0x01);
 		if (Q4NC != 0x00) {
-			callback(target, Q4NC, 0x98)}
+			callback(m_target, Q4NC, 0x98)}
 		;
 		break;
 	default
-		bark(target, "Invalid immunity type.");
+		bark(m_target, "Invalid immunity type.");
 		break;
 	}
 	return();

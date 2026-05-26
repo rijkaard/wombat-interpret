@@ -2,15 +2,15 @@ inherits sndfx;
 
 member obj victim;
 
-function void trigger_daemon_trap(obj user) {
+function void summon_daemon(obj user) {
 	int Q4NC;
 	loc Q4VS = getLocation(this);
 	loc there = getObjVar(this, "dest2");
-	list objects_at_destination;
+	list nearby;
 	faceHere(user, getDirectionInternal(Q4VS, there));
-	list destination_objects;
-	getObjectsAt(destination_objects, there);
-	if (numInList(destination_objects) == 0x00) {
+	list dest_objs;
+	getObjectsAt(dest_objs, there);
+	if (numInList(dest_objs) == 0x00) {
 		doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 		doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
 		obj daemon = createGlobalNPCAt(0x022F, there, 0x00);
@@ -30,7 +30,7 @@ trigger enterrange(0x00) {
 	int Q5YP = getZ(getLocation(target));
 	if (Q64T == Q5YP) {
 		victim = target;
-		trigger_daemon_trap(target);
+		summon_daemon(target);
 	}
 	return(0x01);
 }

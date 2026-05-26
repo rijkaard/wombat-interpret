@@ -9,10 +9,10 @@ function void cleanup() {
 	return();
 }
 
-function void witness_crime_and_dispatch_guards() {
-	loc crime_location = getObjVar(this, "crimeLocation");
+function void try_call_guards() {
+	loc crime_loc = getObjVar(this, "crimeLocation");
 	obj criminal = getObjVar(this, "lastCriminal");
-	if (getDistanceInTiles(getLocation(this), crime_location) > 0x19) {
+	if (getDistanceInTiles(getLocation(this), crime_loc) > 0x19) {
 		if (isValid(criminal)) {
 			if (getDistanceInTiles(getLocation(this), getLocation(criminal)) > 0x19) {
 				return();
@@ -21,8 +21,8 @@ function void witness_crime_and_dispatch_guards() {
 	}
 	if (isValid(criminal)) {
 		obj victim = getObjVar(this, "lastVictim");
-		int crime_severity = getObjVar(this, "crimeSeverity");
-		callGuards(criminal, victim, crime_severity);
+		int severity = getObjVar(this, "crimeSeverity");
+		callGuards(criminal, victim, severity);
 	}
 	cleanup();
 	return();
@@ -34,7 +34,7 @@ trigger creation {
 }
 
 trigger speech("*guard*") {
-	witness_crime_and_dispatch_guards();
+	try_call_guards();
 	return(0x00);
 }
 

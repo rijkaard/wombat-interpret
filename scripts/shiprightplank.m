@@ -16,7 +16,7 @@ trigger ooruse {
 	}
 	int Q5NC = handle_plank_use(0x00, this, user);
 	if (!set_plank_state_var(this, 0x00, "shiprightplank")) {
-		play_music_to_ship_occupants(getMultiSlaveId(this));
+		play_music_to_crew(getMultiSlaveId(this));
 	}
 	return(0x00);
 }
@@ -28,7 +28,7 @@ trigger use {
 	}
 	int Q5NC = handle_plank_use(0x00, this, user);
 	if (!set_plank_state_var(this, 0x00, "shiprightplank")) {
-		play_music_to_ship_occupants(getMultiSlaveId(this));
+		play_music_to_crew(getMultiSlaveId(this));
 	}
 	return(0x01);
 }

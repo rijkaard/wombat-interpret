@@ -4,30 +4,30 @@ member int reflected;
 
 member obj caster;
 
-member obj target;
+member obj m_target;
 
 function int apply_flame_strike(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		success = 0x01;
 		loc caster_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(caster_loc, there));
 		doMobAnimation(usedon, 0x3709, 0x0A, 0x1E, 0x01, 0x00);
 		sfx(there, 0x0208, 0x00);
-		target = usedon;
+		m_target = usedon;
 		caster = user;
-		handle_pvp_crime_report(user, usedon, 0x02, reflected);
+		report_obj_aggression(user, usedon, 0x02, refl_param);
 		callback(this, 0x01, 0x19);
-		reflected = reflected;
+		reflected = refl_param;
 	}
-	trigger_mana_drain_if_enabled(this, success);
+	schedule_cleanup_if_miss(this, success);
 	return(success);
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, target, 0x04, reflected);
-	scriptTrig(target, 0x01, caster);
-	trigger_mana_drain(this);
+	int Q527 = apply_spell_damage(this, caster, m_target, 0x04, reflected);
+	scriptTrig(m_target, 0x01, caster);
+	schedule_cleanup(this);
 	return(0x00);
 }

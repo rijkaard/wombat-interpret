@@ -2,82 +2,82 @@ member list scan_results;
 
 member int match_count;
 
-function int filter_objects(list Q57R) {
-	int match_count = numInList(objects_to_filter);
+function int filter_candidates(list Q57R) {
+	int count = numInList(candidates);
 	if (hasObjVar(this, "findScript")) {
-		int previous_list_count = match_count;
-		match_count = 0x00;
-		string find_script_name = getObjVar(this, "findScript");
-		for (int i = 0x00; i < previous_list_count; i++) {
-			obj candidate = objects_to_filter[0x00];
-			removeItem(objects_to_filter, 0x00);
-			if (hasScript(candidate, find_script_name)) {
-				match_count++;
-				append(objects_to_filter, candidate);
+		int pass_count = count;
+		count = 0x00;
+		string script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < pass_count; i++) {
+			obj candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (hasScript(candidate, script_name)) {
+				count++;
+				append(candidates, candidate);
 			}
 		}
 	}
 	if (hasObjVar(this, "findTemplate")) {
-		previous_list_count = match_count;
-		match_count = 0x00;
-		int find_template_id = getObjVar(this, "findTemplate");
-		for (i = 0x00; i < previous_list_count; i++) {
-			candidate = objects_to_filter[0x00];
-			removeItem(objects_to_filter, 0x00);
-			if (getTemplate(candidate) == find_template_id) {
-				match_count++;
-				append(objects_to_filter, candidate);
+		pass_count = count;
+		count = 0x00;
+		int template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < pass_count; i++) {
+			candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (getTemplate(candidate) == template_id) {
+				count++;
+				append(candidates, candidate);
 			}
 		}
 	}
 	if (hasObjVar(this, "findObjVarInt")) {
-		previous_list_count = match_count;
-		match_count = 0x00;
-		string find_objvar_name = getObjVar(this, "findObjVarInt");
-		int objvar_min_value = getObjVar(this, "minValue");
-		int objvar_max_value = getObjVar(this, "maxValue");
-		for (i = 0x00; i < previous_list_count; i++) {
-			candidate = objects_to_filter[0x00];
-			removeItem(objects_to_filter, 0x00);
-			if (hasObjVar(candidate, find_objvar_name)) {
-				int val = getObjVar(candidate, find_objvar_name);
-				if ((val >= objvar_min_value) && (val <= objvar_max_value)) {
-					match_count++;
-					append(objects_to_filter, candidate);
+		pass_count = count;
+		count = 0x00;
+		string var_name = getObjVar(this, "findObjVarInt");
+		int min_val = getObjVar(this, "minValue");
+		int max_val = getObjVar(this, "maxValue");
+		for (i = 0x00; i < pass_count; i++) {
+			candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (hasObjVar(candidate, var_name)) {
+				int val = getObjVar(candidate, var_name);
+				if ((val >= min_val) && (val <= max_val)) {
+					count++;
+					append(candidates, candidate);
 				}
 			}
 		}
 	}
 	if (hasObjVar(this, "findObjVarObj")) {
-		previous_list_count = match_count;
-		match_count = 0x00;
-		find_objvar_name = getObjVar(this, "findObjVarObj");
-		obj expected_objvar_value = getObjVar(this, "objValue");
-		for (i = 0x00; i < previous_list_count; i++) {
-			candidate = objects_to_filter[0x00];
-			removeItem(objects_to_filter, 0x00);
-			if (hasObjVar(candidate, find_objvar_name)) {
-				if (expected_objvar_value == getObjVar(candidate, find_objvar_name)) {
-					match_count++;
-					append(objects_to_filter, candidate);
+		pass_count = count;
+		count = 0x00;
+		var_name = getObjVar(this, "findObjVarObj");
+		obj obj_val = getObjVar(this, "objValue");
+		for (i = 0x00; i < pass_count; i++) {
+			candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (hasObjVar(candidate, var_name)) {
+				if (obj_val == getObjVar(candidate, var_name)) {
+					count++;
+					append(candidates, candidate);
 				}
 			}
 		}
 	}
 	if (hasObjVar(this, "findFame")) {
-		previous_list_count = match_count;
-		match_count = 0x00;
-		int fame_threshold = getObjVar(this, "findFame");
-		for (i = 0x00; i < previous_list_count; i++) {
-			candidate = objects_to_filter[0x00];
-			removeItem(objects_to_filter, 0x00);
-			if (getFame(candidate) >= fame_threshold) {
-				match_count++;
-				append(objects_to_filter, candidate);
+		pass_count = count;
+		count = 0x00;
+		int min_fame = getObjVar(this, "findFame");
+		for (i = 0x00; i < pass_count; i++) {
+			candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (getFame(candidate) >= min_fame) {
+				count++;
+				append(candidates, candidate);
 			}
 		}
 	}
-	return(match_count);
+	return(count);
 }
 
 function void scan() {
@@ -89,7 +89,7 @@ function void scan() {
 			getPlayersInRange(scan_results, getLocation(this), 0x1388);
 		}
 	}
-	match_count = filter_objects(scan_results);
+	match_count = filter_candidates(scan_results);
 	return();
 }
 

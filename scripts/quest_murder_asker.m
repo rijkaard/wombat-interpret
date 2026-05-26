@@ -18,13 +18,13 @@ member obj victim = getObjVar(this, "questMurderVictim");
 }
 
 trigger 0x64 enterrange(0x05) {
-	if (!is_valid_quest_target(this, target)) {
+	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string intro_msg = build_quest_greeting(target) + reason + ". Bring me " + getHisHer(victim) + " head as proof of the deed. " + build_quest_reward_message(this);
+	string intro_msg = get_intro_opener(target) + reason + ". Bring me " + getHisHer(victim) + " head as proof of the deed. " + get_reward_phrase(this);
 	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
-	face_and_engage_target(this, target);
+	approach_target(this, target);
 	return(0x01);
 }
 
@@ -34,7 +34,7 @@ trigger give {
 	}
 	obj head = getObjVar(givenobj, "questMurderObjTag");
 	if (head != victim) {
-		string intro_msg = "This is not the head of mine enemy! " + reason + build_murder_justification_text() + build_quest_reward_message(this);
+		string intro_msg = "This is not the head of mine enemy! " + reason + get_murder_suffix() + get_reward_phrase(this);
 		bark(this, intro_msg);
 		return(0x00);
 	}

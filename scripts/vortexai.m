@@ -22,9 +22,9 @@ forward void strike_target(obj victim, int damage);
 
 forward void Q5GP();
 
-forward void remove_shields_by_type(int use_secondary);
+forward void filter_target_list(int use_secondary);
 
-forward void remove_dual_weapons();
+forward void remove_mounts_from_targets();
 
 trigger creation {
 	if (random(0x00, 0x01F4) == 0x2A) {
@@ -39,9 +39,9 @@ trigger creation {
 	for (int Q5GY; Q5GY < numInList(target_list); Q5GY++) {
 		setItem(target_scores, 0x01, Q5GY);
 	}
-	remove_dual_weapons();
+	remove_mounts_from_targets();
 	int use_secondary = 0x00;
-	remove_shields_by_type(use_secondary);
+	filter_target_list(use_secondary);
 	if (0x00 < numInList(target_list)) {
 		callback(self_obj, 0x05, 0x2F);
 		select_and_pursue_target();
@@ -52,24 +52,24 @@ trigger creation {
 	return(0x00);
 }
 
-function void remove_shields_by_type(int use_secondary) {
-	if (use_secondary_list == 0x00) {
+function void filter_target_list(int use_secondary) {
+	if (which_list == 0x00) {
 		if (0x00 < numInList(target_list)) {
-			for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
-				int checked_item_type_id = getObjType(target_list[item_index]);
-				if (checked_item_type_id == 0x0335) {
-					removeItem(target_list, item_index);
-					removeItem(target_scores, item_index);
+			for (int i = 0x00; i < numInList(target_list); i++) {
+				int obj_type = getObjType(target_list[i]);
+				if (obj_type == 0x0335) {
+					removeItem(target_list, i);
+					removeItem(target_scores, i);
 				}
 			}
 		}
 	} else {
 		if (0x00 < numInList(nearby_mobs)) {
-			for (item_index = 0x00; item_index < numInList(nearby_mobs); item_index++) {
-				checked_item_type_id = getObjType(nearby_mobs[item_index]);
-				if (checked_item_type_id == 0x0335) {
-					removeItem(nearby_mobs, item_index);
-					removeItem(nearby_scores, item_index);
+			for (i = 0x00; i < numInList(nearby_mobs); i++) {
+				obj_type = getObjType(nearby_mobs[i]);
+				if (obj_type == 0x0335) {
+					removeItem(nearby_mobs, i);
+					removeItem(nearby_scores, i);
 				}
 			}
 		}
@@ -81,7 +81,7 @@ function void select_and_pursue_target() {
 	loc self_loc = getLocation(self_obj);
 	int dist;
 	loc there;
-	remove_dual_weapons();
+	remove_mounts_from_targets();
 	if (0x00 == numInList(target_list)) {
 		shortcallback(self_obj, 0x01, 0x35);
 	}
@@ -170,7 +170,7 @@ function void pursue_and_strike(obj victim) {
 function void strike_target(obj victim, int damage) {
 	loc self_loc = getLocation(self_obj);
 	sfx(self_loc, 0x28, 0x00);
-	if (!is_valid_spell_target(victim)) {
+	if (!is_targetable_mobile(victim)) {
 		return();
 	}
 	doDamageType(self_obj, victim, damage, 0x02);
@@ -182,12 +182,12 @@ function void strike_target(obj victim, int damage) {
 	return();
 }
 
-function void remove_dual_weapons() {
-	for (int item_index = 0x00; item_index < numInList(target_list); item_index++) {
-		int item_type_id = getObjType(target_list[item_index]);
-		if ((item_type_id == 0x0192) || (item_type_id == 0x0193)) {
-			removeItem(target_list, item_index);
-			removeItem(target_scores, item_index);
+function void remove_mounts_from_targets() {
+	for (int i = 0x00; i < numInList(target_list); i++) {
+		int obj_type = getObjType(target_list[i]);
+		if ((obj_type == 0x0192) || (obj_type == 0x0193)) {
+			removeItem(target_list, i);
+			removeItem(target_scores, i);
 		}
 	}
 	return();
@@ -206,7 +206,7 @@ trigger callback(0x34) {
 			setItem(nearby_scores, 0x01, Q5GY);
 		}
 		int use_secondary = 0x01;
-		remove_shields_by_type(use_secondary);
+		filter_target_list(use_secondary);
 		if (0x00 < numInList(nearby_mobs)) {
 			for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
 				int Q4XM = getObjType(nearby_mobs[Q5CI]);
@@ -246,7 +246,7 @@ trigger callback(0x35) {
 		setItem(nearby_scores, 0x01, Q5GY);
 	}
 	int use_secondary = 0x01;
-	remove_shields_by_type(use_secondary);
+	filter_target_list(use_secondary);
 	if (0x00 < numInList(nearby_mobs)) {
 		for (int Q5CI; Q5CI < numInList(nearby_mobs); Q5CI++) {
 			int Q4XM = getObjType(nearby_mobs[Q5CI]);

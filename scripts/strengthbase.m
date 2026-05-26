@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_strength_spell(obj user, obj usedon) {
 	int notoriety_delta = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int delta;
 		int duration;
 		loc caster_loc = getLocation(user);
@@ -17,13 +17,13 @@ function int apply_strength_spell(obj user, obj usedon) {
 			delta = getSkillLevel(user, 0x19) / 0x0A + 0x01;
 		}
 		if (!apply_stat_effect_if_absent(usedon, 0x00, delta, duration)) {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		} else {
 			doMobAnimation(usedon, 0x375A, 0x0A, 0x0F, 0x00, 0x00);
 			sfx(there, 0x01EE, 0x00);
 			notoriety_delta = apply_spell_notoriety(user, usedon, 0x00, this);
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(notoriety_delta);
 }

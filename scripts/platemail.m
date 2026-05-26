@@ -2,7 +2,7 @@ inherits spelskil;
 
 member int dex_modifier;
 
-function void initialize_plate_mail_cost() {
+function void init_cost() {
 	if (!hasObjVar(this, "plateMailCost")) {
 		dex_modifier = (0x00 - 0x05);
 	} else {
@@ -16,22 +16,22 @@ function void initialize_plate_mail_cost() {
 }
 
 trigger creation {
-	initialize_plate_mail_cost();
+	init_cost();
 	return(0x01);
 }
 
 trigger objectloaded {
-	initialize_plate_mail_cost();
+	init_cost();
 	return(0x01);
 }
 
 trigger equip {
-	modify_character_stat(equippedon, 0x01, dex_modifier);
+	apply_stat_mod(equippedon, 0x01, dex_modifier);
 	return(0x01);
 }
 
 trigger unequip {
 	int Q463 = 0x00 - dex_modifier;
-	modify_character_stat(unequippedfrom, 0x01, Q463);
+	apply_stat_mod(unequippedfrom, 0x01, Q463);
 	return(0x01);
 }

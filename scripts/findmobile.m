@@ -2,35 +2,35 @@ member list scan_results;
 
 member int match_count;
 
-function int filter_objects_by_criteria(list Q57R) {
-	int match_count = numInList(objects_to_filter_list);
+function int filter_candidates(list Q57R) {
+	int count = numInList(candidates);
 	if (hasObjVar(this, "findScript")) {
-		int previous_list_count = match_count;
-		match_count = 0x00;
-		string find_script_name = getObjVar(this, "findScript");
-		for (int i = 0x00; i < previous_list_count; i++) {
-			obj candidate = objects_to_filter_list[0x00];
-			removeItem(objects_to_filter_list, 0x00);
-			if (hasScript(candidate, find_script_name)) {
-				match_count++;
-				append(objects_to_filter_list, candidate);
+		int total = count;
+		count = 0x00;
+		string script_name = getObjVar(this, "findScript");
+		for (int i = 0x00; i < total; i++) {
+			obj candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (hasScript(candidate, script_name)) {
+				count++;
+				append(candidates, candidate);
 			}
 		}
 	}
 	if (hasObjVar(this, "findTemplate")) {
-		previous_list_count = match_count;
-		match_count = 0x00;
-		int find_template_id = getObjVar(this, "findTemplate");
-		for (i = 0x00; i < previous_list_count; i++) {
-			candidate = objects_to_filter_list[0x00];
-			removeItem(objects_to_filter_list, 0x00);
-			if (getTemplate(candidate) == find_template_id) {
-				match_count++;
-				append(objects_to_filter_list, candidate);
+		total = count;
+		count = 0x00;
+		int template_id = getObjVar(this, "findTemplate");
+		for (i = 0x00; i < total; i++) {
+			candidate = candidates[0x00];
+			removeItem(candidates, 0x00);
+			if (getTemplate(candidate) == template_id) {
+				count++;
+				append(candidates, candidate);
 			}
 		}
 	}
-	return(match_count);
+	return(count);
 }
 
 function void scan() {
@@ -42,7 +42,7 @@ function void scan() {
 			getPlayersInRange(scan_results, getLocation(this), 0x01F4);
 		}
 	}
-	match_count = filter_objects_by_criteria(scan_results);
+	match_count = filter_candidates(scan_results);
 	return();
 }
 

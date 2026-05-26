@@ -5,71 +5,71 @@ trigger use {
 	return(0x00);
 }
 
-function void dump_resource_info(obj Q4XN, int Q65M) {
-	list resource_names;
-	int resource_count;
+function void dump_resource_type(obj Q4XN, int Q65M) {
+	list res_names;
+	int res_count;
 	int count;
-	string resource_name;
-	string min_amount;
-	string max_amount;
-	string region_amount;
-	string custom_amount;
-	int amount;
-	string item_message_text = "Type ";
-	string type_id_str = item_type_id;
-	item_message_text = item_message_text + type_id_str;
-	item_message_text = item_message_text + ":";
-	bark(target_obj, item_message_text);
-	int result_code = getResourcesOnObj(target_obj, item_type_id, resource_names);
-	if (result_code == 0x00) {
-		bark(target_obj, "error");
+	string res_name;
+	string val0;
+	string val1;
+	string val2;
+	string val3;
+	int res_val;
+	string msg = "Type ";
+	string type_str = res_type;
+	msg = msg + type_str;
+	msg = msg + ":";
+	bark(m_target, msg);
+	int ok = getResourcesOnObj(m_target, res_type, res_names);
+	if (ok == 0x00) {
+		bark(m_target, "error");
 		return();
 	}
-	resource_count = numInList(resource_names);
-	for (count = 0x00; count < resource_count; count++) {
-		resource_name = resource_names[count];
-		result_code = getResource(amount, target_obj, resource_name, item_type_id, 0x00);
-		if (result_code == 0x00) {
-			min_amount = "error";
+	res_count = numInList(res_names);
+	for (count = 0x00; count < res_count; count++) {
+		res_name = res_names[count];
+		ok = getResource(res_val, m_target, res_name, res_type, 0x00);
+		if (ok == 0x00) {
+			val0 = "error";
 		} else {
-			min_amount = amount;
+			val0 = res_val;
 		}
-		result_code = getResource(amount, target_obj, resource_name, item_type_id, 0x01);
-		if (result_code == 0x00) {
-			max_amount = "error";
+		ok = getResource(res_val, m_target, res_name, res_type, 0x01);
+		if (ok == 0x00) {
+			val1 = "error";
 		} else {
-			max_amount = amount;
+			val1 = res_val;
 		}
-		result_code = getResource(amount, target_obj, resource_name, item_type_id, 0x02);
-		if (result_code == 0x00) {
-			region_amount = "error";
+		ok = getResource(res_val, m_target, res_name, res_type, 0x02);
+		if (ok == 0x00) {
+			val2 = "error";
 		} else {
-			region_amount = amount;
+			val2 = res_val;
 		}
-		result_code = getResource(amount, target_obj, resource_name, item_type_id, 0x03);
-		if (result_code == 0x00) {
-			custom_amount = "error";
+		ok = getResource(res_val, m_target, res_name, res_type, 0x03);
+		if (ok == 0x00) {
+			val3 = "error";
 		} else {
-			custom_amount = amount;
+			val3 = res_val;
 		}
-		item_message_text = resource_name;
-		item_message_text = item_message_text + " ";
-		item_message_text = item_message_text + min_amount;
-		item_message_text = item_message_text + " ";
-		item_message_text = item_message_text + max_amount;
-		item_message_text = item_message_text + " ";
-		item_message_text = item_message_text + region_amount;
-		item_message_text = item_message_text + " ";
-		item_message_text = item_message_text + custom_amount;
-		bark(target_obj, item_message_text);
+		msg = res_name;
+		msg = msg + " ";
+		msg = msg + val0;
+		msg = msg + " ";
+		msg = msg + val1;
+		msg = msg + " ";
+		msg = msg + val2;
+		msg = msg + " ";
+		msg = msg + val3;
+		bark(m_target, msg);
 	}
 	return();
 }
 
 trigger targetobj {
-	dump_resource_info(usedon, 0x00);
-	dump_resource_info(usedon, 0x01);
-	dump_resource_info(usedon, 0x02);
-	dump_resource_info(usedon, 0x03);
+	dump_resource_type(usedon, 0x00);
+	dump_resource_type(usedon, 0x01);
+	dump_resource_type(usedon, 0x02);
+	dump_resource_type(usedon, 0x03);
 	return(0x00);
 }

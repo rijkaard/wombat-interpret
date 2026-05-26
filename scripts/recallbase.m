@@ -35,15 +35,15 @@ function int execute_recall(obj user, obj usedon) {
 			systemMessage(caster, "Thou art too encumbered to move.");
 			blocked = 0x01;
 		}
-		if (!blocked && (!is_teleport_source_allowed(origin_loc) || !is_teleport_destination_allowed(mark_loc))) {
+		if (!blocked && (!can_teleport_out(origin_loc) || !can_teleport_in(mark_loc))) {
 			systemMessage(caster, "You can not teleport into that area.");
 			blocked = 0x01;
 		}
 		if (!blocked) {
-			trigger_teleport_object(user, mark_loc);
+			trigger_teleport(user, mark_loc);
 			success = 0x01;
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

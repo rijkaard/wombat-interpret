@@ -1,8 +1,8 @@
 inherits spelskil;
 
-function void apply_armor_bonus(obj Q4XN, int val) {
-	int new_max_armor_class = getMaxArmorClass(armor);
-	new_max_armor_class = new_max_armor_class + val;
-	int result = setMaxArmorClass(this, new_max_armor_class);
+function void apply_defense_bonus(obj Q4XN, int val) {
+	int ac = getMaxArmorClass(item);
+	ac = ac + val;
+	int result = setMaxArmorClass(this, ac);
 	return();
 }

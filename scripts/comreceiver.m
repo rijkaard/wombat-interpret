@@ -1,6 +1,6 @@
 inherits guildbase;
 
-function void send_location_to_relay() {
+function void request_collect() {
 	list args;
 	appendToList(args, getLocation(this));
 	multiMessageToLoc(getRelayLoc(this), "collect", args);
@@ -8,16 +8,16 @@ function void send_location_to_relay() {
 }
 
 trigger online {
-	send_location_to_relay();
+	request_collect();
 	return(0x01);
 }
 
 trigger serverswitch {
-	send_location_to_relay();
+	request_collect();
 	return(0x01);
 }
 
 trigger message("requestCollection") {
-	send_location_to_relay();
+	request_collect();
 	return(0x01);
 }

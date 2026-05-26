@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int cast_magic_trap(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_object(usedon)) {
+	if (is_valid_obj(usedon)) {
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(user_loc, there));
@@ -38,11 +38,11 @@ function int cast_magic_trap(obj user, obj usedon) {
 				}
 			}
 		}
-		report_crime_at_location(user, getLocation(usedon), 0x02, 0x00);
+		report_loc_aggression(user, getLocation(usedon), 0x02, 0x00);
 	}
 	if (!success) {
 		barkToHued(user, user, 0x22, "Hmmm...I can't trap that.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

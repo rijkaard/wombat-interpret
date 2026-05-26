@@ -2,11 +2,11 @@ inherits comreceiver;
 
 forward string guildName();
 
-forward string get_guild_abbreviation();
+forward string guild_abbrev();
 
 forward string myGuildTitle();
 
-forward void verify_guild_membership(obj this);
+forward void sync_guild_info(obj this);
 
 trigger lookedat {
 	if (hasObjVar(this, "displayGuildAbbr")) {
@@ -19,14 +19,14 @@ trigger lookedat {
 				ab = myGuildTitle() + ", " + ab;
 			}
 		}
-		ab = "[" + ab + "]" + " " + get_guild_type_suffix(get_guild_type());
+		ab = "[" + ab + "]" + " " + get_guild_suffix(get_guild_type());
 		barkTo(this, looker, ab);
 	}
 	return(0x01);
 }
 
 trigger objectloaded {
-	verify_guild_membership(this);
+	sync_guild_info(this);
 	return(0x01);
 }
 
@@ -48,7 +48,7 @@ function string guildName() {
 	return(x);
 }
 
-function string get_guild_abbreviation() {
+function string guild_abbrev() {
 	if (!hasObjVar(this, "guildAbbreviation")) {
 		list args;
 		message(this, "removedFromGuild", args);
@@ -66,18 +66,18 @@ function string myGuildTitle() {
 	return(x);
 }
 
-function void verify_guild_membership(obj this) {
-	loc broadcast_origin = 0x00, 0x00, (0x00 - 0x50);
+function void sync_guild_info(obj this) {
+	loc relay_loc = 0x00, 0x00, (0x00 - 0x50);
 	if (!hasObjVar(this, "guildstoneId")) {
 		list args;
 		message(this, "removedFromGuild", args);
 		return();
 	}
-	obj guildstone_object = getObjVar(this, "guildstoneId");
+	obj guildstone = getObjVar(this, "guildstoneId");
 	list blah;
-	multimessage(guildstone_object, "updateMyGuildInfo", blah);
-	blah = guildstone_object;
-	multiMessageToLoc(broadcast_origin, "doesMyGuildExist", blah);
+	multimessage(guildstone, "updateMyGuildInfo", blah);
+	blah = guildstone;
+	multiMessageToLoc(relay_loc, "doesMyGuildExist", blah);
 	return();
 }
 
@@ -110,8 +110,8 @@ trigger message("updateGuildInfo") {
 	if (!hasObjVar(this, "guildAbbreviation")) {
 		setObjVar(this, "guildAbbreviation", guildName());
 	}
-	if (Q43L != get_guild_abbreviation()) {
-		systemMessage(this, "Your guild abbreviation has changed from " + get_guild_abbreviation() + " to " + Q43L + ".");
+	if (Q43L != guild_abbrev()) {
+		systemMessage(this, "Your guild abbreviation has changed from " + guild_abbrev() + " to " + Q43L + ".");
 		setObjVar(this, "guildAbbreviation", Q43L);
 	}
 	if (!hasObjVar(this, "myGuildTitle")) {
@@ -122,14 +122,14 @@ trigger message("updateGuildInfo") {
 		setObjVar(this, "myGuildTitle", Q43O);
 	}
 	if (Q43N != get_guild_type()) {
-		systemMessage(this, "Your guild is now " + get_guild_type_article(Q43N) + " guild.");
+		systemMessage(this, "Your guild is now " + get_guild_label(Q43N) + " guild.");
 	}
 	sendToNearbyPlayers(this, 0x00);
 	if (check_guild_requirements(this, Q43N)) {
 		if (Q43N != get_guild_type()) {
 			message(this, "removedFromSpecialGuild", args);
 			setObjVar(this, "guildType", Q43N);
-			string Q5IV = get_guild_script_name(Q43N);
+			string Q5IV = get_guild_script(Q43N);
 			if (Q5IV != "") {
 				attachScript(this, Q5IV);
 				message(this, "addedToSpecialGuild", args);
@@ -147,7 +147,7 @@ trigger message("updateGuildInfo") {
 	return(0x01);
 }
 
-function void clear_all_guild_data() {
+function void clear_guild_data() {
 	removeObjVar(this, "guildName");
 	removeObjVar(this, "guildAbbreviation");
 	removeObjVar(this, "myGuildTitle");
@@ -162,7 +162,7 @@ function void clear_all_guild_data() {
 }
 
 trigger message("removedFromGuild") {
-	clear_all_guild_data();
+	clear_guild_data();
 	return(0x01);
 }
 
@@ -185,17 +185,17 @@ trigger message("guildGone") {
 	return(0x01);
 }
 
-function void prompt_murder_report_with_bounty() {
+function void prompt_murder_report() {
 	if (!hasObjVar(this, "canReportIdList")) {
 		return();
 	}
 	list canReportNameList;
 	getObjListVar(canReportNameList, this, "canReportNameList");
-	string report_confirmation_message = canReportNameList[0x00];
-	report_confirmation_message = "Would you like to report " + report_confirmation_message + " as a murderer?";
-	systemMessage(this, report_confirmation_message);
-	int player_bank_gold = amtGoldInBank(this);
-	stringQuery(this, this, 0x21, report_confirmation_message, 0x01, 0x02, player_bank_gold, "Optional bounty (" + player_bank_gold + " max)");
+	string msg = canReportNameList[0x00];
+	msg = "Would you like to report " + msg + " as a murderer?";
+	systemMessage(this, msg);
+	int bank_gold = amtGoldInBank(this);
+	stringQuery(this, this, 0x21, msg, 0x01, 0x02, bank_gold, "Optional bounty (" + bank_gold + " max)");
 	return();
 }
 
@@ -236,7 +236,7 @@ trigger textentry(0x21) {
 			}
 		}
 		args = getAdjFame(this);
-		send_delayed_message(player, "murderReport", args);
+		relay_message(player, "murderReport", args);
 		Q4Q1 = addToObjVarListSet(this, "recentlyReported", player);
 		callbackAdvanced(this, 0x04B0, 0x11, 0x04);
 	}
@@ -315,11 +315,11 @@ trigger callback(0x8C) {
 		shortCallback(this, 0x01, 0x8C);
 		return(0x01);
 	}
-	prompt_murder_report_with_bounty();
+	prompt_murder_report();
 	return(0x01);
 }
 
-function void clear_bounty_guard_info() {
+function void clear_bounty_state() {
 	removeObjVar(this, "bountyGuardId");
 	removeObjVar(this, "bountyPlayerName");
 	return();
@@ -330,7 +330,7 @@ trigger callback(0x8D) {
 		obj Q4UF = getObjVar(this, "bountyGuardId");
 		string Q5IU = getObjVar(this, "bountyPlayerName");
 		string Q58D = "There was no bounty on " + Q5IU + ".";
-		clear_bounty_guard_info();
+		clear_bounty_state();
 		if (isValid(Q4UF)) {
 			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
 				bark(Q4UF, Q58D);
@@ -339,7 +339,7 @@ trigger callback(0x8D) {
 		}
 		systemMessage(this, Q58D);
 	}
-	clear_bounty_guard_info();
+	clear_bounty_state();
 	return(0x01);
 }
 
@@ -369,7 +369,7 @@ trigger message("bountyInfo") {
 		obj Q4UF = getObjVar(this, "bountyGuardId");
 		string Q58D = "The bounty on " + Q5IU + " was " + bounty + " gold, and has been credited to your account.";
 		changeKarma(this, 0x07D0);
-		clear_bounty_guard_info();
+		clear_bounty_state();
 		if (isValid(Q4UF)) {
 			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
 				bark(Q4UF, Q58D);

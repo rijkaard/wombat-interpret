@@ -1,10 +1,10 @@
 inherits spelskil;
 
 function int cast_paralyze_field(obj user, loc place) {
-	int success = 0x00;
+	int spell_success = 0x00;
 	loc user_loc = getLocation(user);
 	int success = 0x00;
-	int walldur = calculate_spell_delay(user, get_spell_circle(this));
+	int walldur = get_wall_duration(user, get_spell_circle(this));
 	faceHere(user, getDirectionInternal(user_loc, place));
 	int dx = getX(place) - getX(user_loc);
 	int dy = getY(place) - getY(user_loc);
@@ -42,11 +42,11 @@ function int cast_paralyze_field(obj user, loc place) {
 	int field_strength = 0x02;
 	if (create_field_wall(user, 0x37C3, place, wall_tile, field_strength, walldur, 0x01, 0x01) || create_field_wall(user, 0x37C3, loc1, wall_tile, field_strength, walldur, 0x01, 0x02) || create_field_wall(user, 0x37C3, loc2, wall_tile, field_strength, walldur, 0x01, 0x03) || create_field_wall(user, 0x37C3, loc3, wall_tile, field_strength, walldur, 0x01, 0x04) || create_field_wall(user, 0x37C3, loc4, wall_tile, field_strength, walldur, 0x01, 0x05)) {
 		sfx(place, 0x020B, 0x00);
-		success = 0x01;
+		spell_success = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
-		mark_as_criminal(user, walldur);
+		set_criminal(user, walldur);
 	}
-	trigger_mana_drain(this);
-	return(success);
+	schedule_cleanup(this);
+	return(spell_success);
 }

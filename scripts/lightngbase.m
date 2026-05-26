@@ -4,33 +4,33 @@ member int reflected;
 
 member obj caster;
 
-member obj target;
+member obj m_target;
 
 function int cast_lightning(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int damage;
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(user_loc, there));
 		doLightning(usedon);
 		sfx(there, 0x29, 0x00);
-		target = usedon;
+		m_target = usedon;
 		caster = user;
-		handle_pvp_crime_report(user, usedon, 0x02, reflected);
+		report_obj_aggression(user, usedon, 0x02, refl_param);
 		callback(this, 0x01, 0x19);
-		reflected = reflected;
+		reflected = refl_param;
 		success = 0x01;
 	}
-	trigger_mana_drain_if_enabled(this, success);
+	schedule_cleanup_if_miss(this, success);
 	return(success);
 }
 
 trigger callback(0x19) {
-	if (!isValid(target)) {
+	if (!isValid(m_target)) {
 		return(0x00);
 	}
-	int Q527 = apply_spell_damage(this, caster, target, 0x02, reflected);
-	trigger_mana_drain(this);
+	int Q527 = apply_spell_damage(this, caster, m_target, 0x02, reflected);
+	schedule_cleanup(this);
 	return(0x00);
 }

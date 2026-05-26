@@ -19,12 +19,12 @@ trigger callback(0x2F) {
 	return(0x01);
 }
 
-function void detach_wear_enchantment_script(obj it) {
+function void on_charges_expired(obj it) {
 	debugMessage("Error!  womfunc meant as pure virtual called!");
 	return();
 }
 
-function int consume_charge() {
+function int use_charge() {
 	int charges = 0x00;
 	if (hasObjVar(this, "charges")) {
 		charges = getObjVar(this, "charges");
@@ -39,25 +39,25 @@ function int consume_charge() {
 }
 
 function void apply_stat_modifiers(obj it, int add) {
-	int str_mod = str_mod;
+	int str_delta = str_mod;
 	int da = dex_mod;
-	int int_mod = int_mod;
+	int int_delta = int_mod;
 	if (!add) {
-		str_mod = 0x00 - str_mod;
+		str_delta = 0x00 - str_mod;
 		da = 0x00 - dex_mod;
-		int_mod = 0x00 - int_mod;
+		int_delta = 0x00 - int_mod;
 	}
-	modify_character_stat(it, 0x00, str_mod);
-	modify_character_stat(it, 0x01, da);
-	modify_character_stat(it, 0x02, int_mod);
+	apply_stat_mod(it, 0x00, str_delta);
+	apply_stat_mod(it, 0x01, da);
+	apply_stat_mod(it, 0x02, int_delta);
 	return();
 }
 
 trigger equip {
-	if (consume_charge()) {
+	if (use_charge()) {
 		apply_stat_modifiers(equippedon, 0x01);
 	} else {
-		detach_wear_enchantment_script(this);
+		on_charges_expired(this);
 	}
 	return(0x01);
 }
@@ -70,9 +70,9 @@ trigger unequip {
 trigger time("min:*0") {
 	if (isEquipped(this)) {
 		obj it = containedBy(this);
-		if (!consume_charge()) {
+		if (!use_charge()) {
 			apply_stat_modifiers(it, 0x00);
-			detach_wear_enchantment_script(this);
+			on_charges_expired(this);
 		}
 	}
 	return(0x01);

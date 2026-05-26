@@ -1,11 +1,11 @@
 inherits spelskil;
 
-function void remove_spell_casting_callback(obj user) {
+function void clear_cast_timeout(obj user) {
 	removeCallback(user, 0x89);
 	return();
 }
 
-function void stop_spell_word_listening(obj it) {
+function void detach_spellwords(obj it) {
 	if (hasScript(it, "spellwords")) {
 		detachScript(it, "spellwords");
 	}
@@ -29,7 +29,7 @@ trigger speech("*") {
 		string Q44K = args[0x01];
 		string Q44L = args[0x02];
 		if ((Q44J == "Kal") && (Q44K == "Corp") && (Q44L == "Xen")) {
-			remove_spell_casting_callback(this);
+			clear_cast_timeout(this);
 			attachScript(speaker, "sumdead");
 			list Q56O;
 			appendToList(Q56O, this);
@@ -41,6 +41,6 @@ trigger speech("*") {
 }
 
 trigger callback(0x89) {
-	stop_spell_word_listening(this);
+	detach_spellwords(this);
 	return(0x01);
 }

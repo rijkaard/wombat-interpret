@@ -1,11 +1,11 @@
 inherits spelskil;
 
-function int check_for_multi_component_in_range(loc place, int range) {
-	list objects_in_range;
-	getObjectsInRange(objects_in_range, place, range);
-	int num = numInList(objects_in_range);
+function int has_multi_in_range(loc place, int range) {
+	list objects;
+	getObjectsInRange(objects, place, range);
+	int num = numInList(objects);
 	for (int i = 0x00; i < num; i++) {
-		obj it = objects_in_range[i];
+		obj it = objects[i];
 		if (isMultiComp(it)) {
 			return(0x01);
 		}
@@ -44,9 +44,9 @@ function loc find_teleport_loc(obj user, loc place) {
 			systemMessage(user, "Cannot teleport to that spot.");
 			return(invalid_loc);
 		}
-		if ((0x07 == canExistAt(target, user_height, 0x01)) && (!is_location_in_multi(target))) {
+		if ((0x07 == canExistAt(target, user_height, 0x01)) && (!is_multi_at(target))) {
 			if (0x00 == numInList(mobs_at_target)) {
-				if (check_for_multi_component_in_range(target, 0x05)) {
+				if (has_multi_in_range(target, 0x05)) {
 					systemMessage(user, "Cannot teleport to that spot.");
 					return(invalid_loc);
 				}
@@ -79,6 +79,6 @@ function int cast_teleport(obj user, loc there) {
 			bark(user, "I can't teleport there!");
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

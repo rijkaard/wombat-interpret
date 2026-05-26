@@ -12,6 +12,6 @@ trigger creation {
 }
 
 trigger callback(0x48) {
-	cleanup_spellbook_item(this);
+	destroy_if_not_in_spellbook(this);
 	return(0x00);
 }

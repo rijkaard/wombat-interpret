@@ -1,29 +1,29 @@
 inherits spelskil;
 
-function void disperse_corpse_contents(obj corpse) {
-	list container_contents_list;
-	getContents(container_contents_list, corpse);
-	int num = numInList(container_contents_list);
+function void scatter_corpse_contents(obj corpse) {
+	list contents;
+	getContents(contents, corpse);
+	int num = numInList(contents);
 	for (int i = 0x00; i < num; i++) {
-		obj item_from_corpse = container_contents_list[i];
-		if (isHair(item_from_corpse)) {
-			deleteObject(item_from_corpse);
+		obj item = contents[i];
+		if (isHair(item)) {
+			deleteObject(item);
 		} else {
-			int has_crystal_var = teleport(item_from_corpse, getLocation(corpse));
+			int rc = teleport(item, getLocation(corpse));
 		}
 	}
 	deleteObject(corpse);
 	return();
 }
 
-function int is_player_corpse(obj Q68D) {
+function int is_corpse_type(obj Q68D) {
 	if (getObjType(corpse) == 0x2006) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int get_summon_delay_ticks(obj it, obj caster, int Q5UZ, obj target) {
+function int get_summon_duration(obj it, obj caster, int Q5UZ, obj target) {
 	int Q4NC = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
 	return(Q4NC);
 }
@@ -35,7 +35,7 @@ function int validate_summon_target(obj caster, obj corpse) {
 	if (dist > 0x05) {
 		return(0x00);
 	}
-	if (!is_player_corpse(corpse)) {
+	if (!is_corpse_type(corpse)) {
 		barkTo(caster, caster, "I must use a human corpse.");
 		return(0x00);
 	}
@@ -49,7 +49,7 @@ function int summon_undead(obj user, obj corpse) {
 	there = getLocation(corpse);
 	faceHere(user, getDirectionInternal(user_loc, there));
 	int delay = 0x00;
-	int delay_ticks = get_summon_delay_ticks(this, user, delay, corpse);
+	int delay_ticks = get_summon_duration(this, user, delay, corpse);
 	int daemon_template = 0x021D;
 	obj daemon = createGlobalNPCAt(daemon_template, there, 0x00);
 	if (daemon == NULL()) {
@@ -59,8 +59,8 @@ function int summon_undead(obj user, obj corpse) {
 	doLocAnimation(there, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
 	doLocAnimation(there, 0x3728, 0x08, 0x14, 0x00, 0x00);
 	attachScript(daemon, "destcrea");
-	int result = initialize_pet_with_boss(daemon, user, 0x64, 0x01);
-	disperse_corpse_contents(corpse);
+	int result = setup_follower(daemon, user, 0x64, 0x01);
+	scatter_corpse_contents(corpse);
 	faceHere(daemon, getDirectionInternal(there, user_loc));
 	callback(daemon, delay_ticks, 0x08);
 	return(0x01);

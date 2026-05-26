@@ -51,43 +51,43 @@ member int patrol_idx;
 }
 
 trigger objectloaded {
-	int num = deduplicate_list(guardList);
+	int num = dedupe_list(guardList);
 	return(0x01);
 }
 
-function void add_guard_protection(obj Q4UI, obj Q607) {
-	if (!isValid(protected_object)) {
+function void add_to_guard_list(obj Q4UI, obj Q607) {
+	if (!isValid(m_target)) {
 		return();
 	}
-	if (isInContainer(protected_object)) {
-		bark(protected_object, "This is in a container and cannot be guarded.");
+	if (isInContainer(m_target)) {
+		bark(m_target, "This is in a container and cannot be guarded.");
 		return();
 	}
-	list existing_guards_list;
-	if (!isInList(guardList, protected_object)) {
-		appendToList(guardList, protected_object);
+	list guards;
+	if (!isInList(guardList, m_target)) {
+		appendToList(guardList, m_target);
 	}
-	attachScript(protected_object, "guarded");
-	if (hasObjVar(protected_object, "myGuards")) {
-		getObjListVar(existing_guards_list, protected_object, "myGuards");
+	attachScript(m_target, "guarded");
+	if (hasObjVar(m_target, "myGuards")) {
+		getObjListVar(guards, m_target, "myGuards");
 	}
-	if (!isInList(existing_guards_list, guard_character)) {
-		appendToList(existing_guards_list, guard_character);
+	if (!isInList(guards, guard)) {
+		appendToList(guards, guard);
 	}
-	setObjVar(protected_object, "myGuards", existing_guards_list);
+	setObjVar(m_target, "myGuards", guards);
 	if (0x00) {
-		bark(protected_object, "I am now guarded.");
+		bark(m_target, "I am now guarded.");
 	}
 	return;
 }
 
-function void remove_guard_protection(obj Q4IO) {
-	detachScript(guarded_object, "guarded");
-	while (isInList(guardList, guarded_object)) {
+function void remove_from_guard_list(obj Q4IO) {
+	detachScript(m_target, "guarded");
+	while (isInList(guardList, m_target)) {
 		if (0x00) {
-			bark(guarded_object, "I am not guarded anymore.");
+			bark(m_target, "I am not guarded anymore.");
 		}
-		removeSpecificItem(guardList, guarded_object);
+		removeSpecificItem(guardList, m_target);
 	}
 	return;
 }
@@ -170,9 +170,9 @@ trigger callback(0x52) {
 		Q4YQ = 0x01;
 		break;
 	case 0x03
-		remove_guard_protection(sender);
+		remove_from_guard_list(sender);
 		stopFollowing(this);
-		add_guard_protection(corpse, this);
+		add_to_guard_list(corpse, this);
 		if (0x00) {
 			bark(this, "My guarded mobile died, so I am guarding its corpse!");
 		}
@@ -265,7 +265,7 @@ trigger pathnotfound(0x02) {
 function void guard_location(loc Q5IM, obj this) {
 	walkTo(this, target_loc, 0x03);
 	obj placeholder = createNoResObjectAt(0x01, target_loc);
-	add_guard_protection(placeholder, this);
+	add_to_guard_list(placeholder, this);
 	return;
 }
 
@@ -297,7 +297,7 @@ function void remove_guard_at_location(loc Q5IM) {
 	if (!found) {
 		return;
 	}
-	remove_guard_protection(guarded_obj);
+	remove_from_guard_list(guarded_obj);
 	deleteObject(guarded_obj);
 	return;
 }
@@ -305,7 +305,7 @@ function void remove_guard_at_location(loc Q5IM) {
 function void purge_invalid_guards() {
 	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
 		if (!isValid(guardList[i])) {
-			remove_guard_protection(guardList[i]);
+			remove_from_guard_list(guardList[i]);
 		}
 	}
 	return;
@@ -323,7 +323,7 @@ function void update_patrol_list(obj this) {
 		int dist = getDistanceInTiles(getLocation(this), obj_loc);
 		if (dist > myPatrolDistance) {
 			if (!isMobile(guarded_obj)) {
-				remove_guard_protection(guarded_obj);
+				remove_from_guard_list(guarded_obj);
 			}
 			in_range = 0x00;
 		}
@@ -369,9 +369,9 @@ trigger callback(0x17) {
 	return(0x01);
 }
 
-function int should_continue_patrol(obj Q5HY) {
-	int patrol_continue_flag = getObjVar(patrol_obj, "continuePatrol");
-	if (patrol_continue_flag == 0x01) {
+function int is_patrol_active(obj Q5HY) {
+	int continue_patrol = getObjVar(m_target, "continuePatrol");
+	if (continue_patrol == 0x01) {
 		return(0x01);
 	}
 	return(0x00);
@@ -423,7 +423,7 @@ function void clear_all_guard_protections(obj this) {
 	obj guarded_obj;
 	for (int i = 0x00; i < numInList(guardList); i++) {
 		guarded_obj = guardList[i];
-		remove_guard_protection(guarded_obj);
+		remove_from_guard_list(guarded_obj);
 	}
 	return();
 }

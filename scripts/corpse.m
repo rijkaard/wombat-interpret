@@ -1,6 +1,6 @@
 inherits globals;
 
-function obj get_corpse_controller() {
+function obj get_controller() {
 	if (!hasObjVar(this, "controller")) {
 		return(NULL());
 	}
@@ -41,9 +41,9 @@ trigger death {
 	return(0x01);
 }
 
-function void flag_human_corpse_access(obj user) {
-	int corpse_body_type = getCorpseBodyType(this);
-	if ((corpse_body_type == 0x0190) || (corpse_body_type == 0x0191)) {
+function void apply_unhealthy_action(obj user) {
+	int body_type = getCorpseBodyType(this);
+	if ((body_type == 0x0190) || (body_type == 0x0191)) {
 		receiveUnhealthyActionFrom(this, user);
 	}
 	return();
@@ -53,7 +53,7 @@ trigger objaccess(0x04) {
 	if (this == usedon) {
 		return(0x01);
 	}
-	flag_human_corpse_access(user);
+	apply_unhealthy_action(user);
 	return(0x01);
 }
 
@@ -61,6 +61,6 @@ trigger objaccess(0x08) {
 	if (this == usedon) {
 		return(0x01);
 	}
-	flag_human_corpse_access(user);
+	apply_unhealthy_action(user);
 	return(0x01);
 }

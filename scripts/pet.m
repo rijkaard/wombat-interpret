@@ -1,16 +1,16 @@
 inherits guard;
 
-forward void play_heavy_attack_animation();
+forward void animate_ack();
 
-forward void play_special_attack_animation();
+forward void animate_refuse();
 
-forward void play_attack_animation();
+forward void animate_eat();
 
 forward int isPet(obj );
 
-forward int get_loyalty_value();
+forward int get_loyalty();
 
-forward string format_boss_names_string();
+forward string get_boss_names();
 
 forward int init_pet_sounds();
 
@@ -24,17 +24,17 @@ forward void abandon_owner(obj );
 
 forward int check_loyalty(obj , int );
 
-forward int find_name_index_in_list(list , obj );
+forward int find_name_in_text(list , obj );
 
 forward int parse_and_route_command(obj , obj , string );
 
-forward int check_next_word_is_me(int , list );
+forward int check_self_target(int , list );
 
-forward int handle_attack_command(obj , string , obj );
+forward int cmd_attack(obj , string , obj );
 
 forward int handle_guard_command(obj , string , obj , int );
 
-forward int handle_friend_command(obj , string , obj );
+forward int cmd_friend(obj , string , obj );
 
 forward int handle_patrol_command(obj , string , obj );
 
@@ -42,7 +42,7 @@ forward int handle_stay_command(obj , string , obj );
 
 forward int handle_follow_command(obj , string , obj , int );
 
-forward int handle_fetch_command(obj , string , obj );
+forward int cmd_fetch(obj , string , obj );
 
 forward int handle_come_command(obj , string , obj );
 
@@ -54,11 +54,11 @@ forward int handle_release_command(obj , string , obj );
 
 forward int handle_stop_command(obj , string , obj );
 
-forward int handle_transfer_command(obj , string , obj );
+forward int cmd_transfer(obj , string , obj );
 
 forward string get_loyalty_description();
 
-forward void add_pet_boss(obj , obj );
+forward void add_boss(obj , obj );
 
 forward void execute_attack_command(obj , obj , obj );
 
@@ -72,15 +72,15 @@ forward void execute_friend_command(obj , obj , obj );
 
 forward void execute_transfer_command(obj , obj , obj );
 
-forward int check_hiring_keywords(string , obj , obj );
+forward int is_hire_speech(string , obj , obj );
 
-forward void disable_pet_behaviors(obj );
+forward void suppress_behaviors(obj );
 
-forward int has_matching_resource(obj , obj );
+forward int can_eat(obj , obj );
 
 member int hour_tick_count;
 
-function void play_special_attack_animation() {
+function void animate_refuse() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x11, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -89,7 +89,7 @@ function void play_special_attack_animation() {
 	return();
 }
 
-function void play_heavy_attack_animation() {
+function void animate_ack() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x12, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -98,7 +98,7 @@ function void play_heavy_attack_animation() {
 	return();
 }
 
-function void play_attack_animation() {
+function void animate_eat() {
 	if (getObjType(this) < 0xC8) {
 		animateMobile(this, 0x0B, 0x05, 0x01, 0x00, 0x00);
 	} else {
@@ -111,7 +111,7 @@ function int isPet(obj this) {
 	return((hasObjVar(this, "isPet")));
 }
 
-function int get_loyalty_value() {
+function int get_loyalty() {
 	if (!hasObjVar(this, "myLoyalty")) {
 		return(0x00);
 	}
@@ -123,30 +123,30 @@ function int get_loyalty_value() {
 	return(myLoyalty);
 }
 
-function string format_boss_names_string() {
-	string formatted_names_string;
+function string get_boss_names() {
+	string names;
 	list myBoss;
-	int total_boss_count;
+	int count;
 	if (!hasObjListVar(this, "myBoss")) {
 		return("myself");
 	}
 	getObjListVar(myBoss, this, "myBoss");
-	total_boss_count = numInList(myBoss);
-	for (int i = 0x00; i < total_boss_count; i++) {
-		concat(formatted_names_string, getName(myBoss[i]));
-		if (i < (total_boss_count - 0x02)) {
-			concat(formatted_names_string, ", ");
+	count = numInList(myBoss);
+	for (int i = 0x00; i < count; i++) {
+		concat(names, getName(myBoss[i]));
+		if (i < (count - 0x02)) {
+			concat(names, ", ");
 		} else {
-			if (i == (total_boss_count - 0x02)) {
-				if (total_boss_count == 0x02) {
-					concat(formatted_names_string, " and ");
+			if (i == (count - 0x02)) {
+				if (count == 0x02) {
+					concat(names, " and ");
 				} else {
-					concat(formatted_names_string, " and ");
+					concat(names, " and ");
 				}
 			}
 		}
 	}
-	return(formatted_names_string);
+	return(names);
 }
 
 function int init_pet_sounds() {
@@ -200,7 +200,7 @@ trigger creation {
 		}
 	}
 	if (hasObjListVar(this, "myBoss")) {
-		disable_pet_behaviors(this);
+		suppress_behaviors(this);
 		list Q4TN;
 		getObjListVar(Q4TN, this, "myBoss");
 		obj blah = Q4TN[0x00];
@@ -208,7 +208,7 @@ trigger creation {
 			setNotoriety(this, getNotoriety(blah));
 		}
 		if (0x00) {
-			Q498 = "Successfully found boss " + format_boss_names_string() + ".";
+			Q498 = "Successfully found boss " + get_boss_names() + ".";
 			bark(this, Q498);
 		}
 	}
@@ -217,7 +217,7 @@ trigger creation {
 
 function void play_ack_response(obj pet) {
 	if (isPet(pet)) {
-		play_heavy_attack_animation();
+		animate_ack();
 		sfx(getLocation(pet), petAckSfx, 0x00);
 	} else {
 		bark(pet, "Very well.");
@@ -227,7 +227,7 @@ function void play_ack_response(obj pet) {
 
 function void play_refuse_response(obj pet) {
 	if (isPet(pet)) {
-		play_special_attack_animation();
+		animate_refuse();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
 	} else {
 		bark(pet, "Sorry, but no.");
@@ -237,7 +237,7 @@ function void play_refuse_response(obj pet) {
 
 function void play_confused_response(obj pet) {
 	if (isPet(pet)) {
-		play_special_attack_animation();
+		animate_refuse();
 		sfx(getLocation(pet), petRefuseSfx, 0x00);
 	} else {
 		bark(pet, "I do not understand.");
@@ -297,7 +297,7 @@ trigger lookedat {
 function int check_loyalty(obj this, int Q57Y) {
 	int myLoyalty;
 	string debug;
-	myLoyalty = get_loyalty_value();
+	myLoyalty = get_loyalty();
 	if (0x00) {
 		debug = myLoyalty;
 		bark(this, debug);
@@ -316,12 +316,12 @@ function int check_loyalty(obj this, int Q57Y) {
 }
 
 trigger speech("*") {
-	if (!pet_has_boss(this, speaker)) {
+	if (!is_boss_of(this, speaker)) {
 		return(0x01);
 	}
 	faceHere(this, getDirectionInternal(getLocation(this), getLocation(speaker)));
 	if (isPet(this)) {
-		play_special_attack_animation();
+		animate_refuse();
 	}
 	if (parse_and_route_command(this, speaker, arg)) {
 		return(0x00);
@@ -329,30 +329,30 @@ trigger speech("*") {
 	return(0x01);
 }
 
-function int find_name_index_in_list(list text, obj this) {
-	string current_word;
+function int find_name_in_text(list text, obj this) {
+	string word;
 	for (int i = 0x00; i < numInList(text); i++) {
-		current_word = text[i];
-		if (current_word == getName(this)) {
+		word = text[i];
+		if (word == getName(this)) {
 			return(i + 0x01);
 		}
 	}
 	return(0xFF);
 }
 
-function int check_next_word_is_me(int Q618, list text) {
-	int next_index;
+function int check_self_target(int Q618, list text) {
+	int next_idx;
 	string next_word;
-	int is_me;
-	is_me = 0x00;
-	next_index = name_index + 0x01;
-	if (next_index < numInList(text)) {
-		next_word = text[next_index];
+	int is_self;
+	is_self = 0x00;
+	next_idx = cmd_idx + 0x01;
+	if (next_idx < numInList(text)) {
+		next_word = text[next_idx];
 		if (next_word == "me") {
-			is_me = 0x01;
+			is_self = 0x01;
 		}
 	}
-	return(is_me);
+	return(is_self);
 }
 
 function int parse_and_route_command(obj this, obj speaker, string arg) {
@@ -366,7 +366,7 @@ function int parse_and_route_command(obj this, obj speaker, string arg) {
 		bark(this, "Parsing a command.");
 	}
 	split(text, arg);
-	name_idx = find_name_index_in_list(text, this);
+	name_idx = find_name_in_text(text, this);
 	if (name_idx == 0xFF) {
 		if (0x00) {
 			bark(this, "Name not found.");
@@ -379,14 +379,14 @@ function int parse_and_route_command(obj this, obj speaker, string arg) {
 		}
 		return(0x00);
 	}
-	if (get_loyalty_value() < 0x01) {
+	if (get_loyalty() < 0x01) {
 		return(0x00);
 	}
 	if (!getCompileFlag(0x01)) {
 		setNotoriety(this, getNotoriety(speaker));
 	}
 	cmd = text[name_idx];
-	is_me = check_next_word_is_me(name_idx, text);
+	is_me = check_self_target(name_idx, text);
 	if (handle_guard_command(this, cmd, speaker, is_me)) {
 		return(0x01);
 	}
@@ -396,10 +396,10 @@ function int parse_and_route_command(obj this, obj speaker, string arg) {
 	if (0x00) {
 		bark(this, "Passed the dead check.");
 	}
-	if (handle_attack_command(this, cmd, speaker)) {
+	if (cmd_attack(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_friend_command(this, cmd, speaker)) {
+	if (cmd_friend(this, cmd, speaker)) {
 		return(0x01);
 	}
 	if (handle_patrol_command(this, cmd, speaker)) {
@@ -411,7 +411,7 @@ function int parse_and_route_command(obj this, obj speaker, string arg) {
 	if (handle_follow_command(this, cmd, speaker, is_me)) {
 		return(0x01);
 	}
-	if (handle_fetch_command(this, cmd, speaker)) {
+	if (cmd_fetch(this, cmd, speaker)) {
 		return(0x01);
 	}
 	if (handle_come_command(this, cmd, speaker)) {
@@ -429,15 +429,15 @@ function int parse_and_route_command(obj this, obj speaker, string arg) {
 	if (handle_stop_command(this, cmd, speaker)) {
 		return(0x01);
 	}
-	if (handle_transfer_command(this, cmd, speaker)) {
+	if (cmd_transfer(this, cmd, speaker)) {
 		return(0x01);
 	}
 	play_confused_response(this);
 	return(0x00);
 }
 
-function int handle_attack_command(obj this, string Q698, obj speaker) {
-	if ((command_string != "attack") && (command_string != "kill")) {
+function int cmd_attack(obj this, string Q698, obj speaker) {
+	if ((cmd != "attack") && (cmd != "kill")) {
 		return(0x00);
 	}
 	if (0x00) {
@@ -461,9 +461,9 @@ function int handle_guard_command(obj this, string Q698, obj speaker, int Q4V9) 
 		bark(this, "Got order to guard.");
 	}
 	if (is_me) {
-		if (get_loyalty_value() > 0x00) {
+		if (get_loyalty() > 0x00) {
 			copyControllerInfo(this, speaker);
-			add_guard_protection(speaker, this);
+			add_to_guard_list(speaker, this);
 			play_ack_response(this);
 			return(0x01);
 		}
@@ -478,8 +478,8 @@ function int handle_guard_command(obj this, string Q698, obj speaker, int Q4V9) 
 	return(0x01);
 }
 
-function int handle_friend_command(obj this, string Q698, obj speaker) {
-	if (command_string != "friend") {
+function int cmd_friend(obj this, string Q698, obj speaker) {
+	if (cmd != "friend") {
 		return(0x00);
 	}
 	if (0x00) {
@@ -536,7 +536,7 @@ function int handle_stay_command(obj this, string Q698, obj speaker) {
 	}
 	removeObjVar(this, "petWhoFollow");
 	stopFollowing(this);
-	disable_pet_behaviors(this);
+	suppress_behaviors(this);
 	return(0x01);
 }
 
@@ -545,8 +545,8 @@ function int handle_follow_command(obj this, string Q698, obj speaker, int Q4V9)
 		return(0x00);
 	}
 	if (is_me) {
-		if (pet_has_boss(this, speaker)) {
-			if (get_loyalty_value() > 0x00) {
+		if (is_boss_of(this, speaker)) {
+			if (get_loyalty() > 0x00) {
 				play_ack_response(this);
 			}
 			setObjVar(this, "petWhoFollow", speaker);
@@ -564,8 +564,8 @@ function int handle_follow_command(obj this, string Q698, obj speaker, int Q4V9)
 	return(0x01);
 }
 
-function int handle_fetch_command(obj this, string Q698, obj speaker) {
-	if ((command_string != "fetch") && (command_string != "get") && (command_string != "bring")) {
+function int cmd_fetch(obj this, string Q698, obj speaker) {
+	if ((cmd != "fetch") && (cmd != "get") && (cmd != "bring")) {
 		return(0x00);
 	}
 	if (getWeight(this) > 0x64) {
@@ -593,7 +593,7 @@ function int handle_come_command(obj this, string Q698, obj speaker) {
 	if (0x00) {
 		bark(this, "Got order to come.");
 	}
-	if ((pet_has_boss(this, speaker)) && (check_loyalty(this, 0x00))) {
+	if ((is_boss_of(this, speaker)) && (check_loyalty(this, 0x00))) {
 		walkTo(this, getLocation(speaker), 0x0A);
 	}
 	return(0x01);
@@ -625,7 +625,7 @@ function int handle_report_command(obj this, string Q698, obj speaker) {
 		return(0x00);
 	}
 	callBack(this, 0x01, 0x1A);
-	bark(this, "I currently accept orders from " + format_boss_names_string() + ".");
+	bark(this, "I currently accept orders from " + get_boss_names() + ".");
 	bark(this, "I am " + get_loyalty_description() + " about my job.");
 	if (hasObjVar(this, "petWhoFollow")) {
 		obj follow_target = getObjVar(this, "petWhoFollow");
@@ -665,8 +665,8 @@ function int handle_stop_command(obj this, string Q698, obj speaker) {
 	return(0x01);
 }
 
-function int handle_transfer_command(obj this, string Q698, obj speaker) {
-	if (command_string != "transfer") {
+function int cmd_transfer(obj this, string Q698, obj speaker) {
+	if (cmd != "transfer") {
 		return(0x00);
 	}
 	setObjVar(this, "petTransfer", 0x01);
@@ -681,7 +681,7 @@ function int handle_transfer_command(obj this, string Q698, obj speaker) {
 
 function string get_loyalty_description() {
 	string mood_str;
-	int loyalty_tier = get_loyalty_value() / 0x0A;
+	int loyalty_tier = get_loyalty() / 0x0A;
 	switch(loyalty_tier) {
 	default
 		mood_str = "confused";
@@ -781,14 +781,14 @@ trigger targetobj {
 	return(0x01);
 }
 
-function void add_pet_boss(obj pet, obj Q5CJ) {
+function void add_boss(obj pet, obj Q5CJ) {
 	list myBoss;
 	if (!hasObjListVar(pet, "myBoss")) {
 		setObjVar(pet, "myBoss", myBoss);
 	}
 	getObjListVar(myBoss, pet, "myBoss");
-	if (!isInList(myBoss, boss_obj)) {
-		appendToList(myBoss, boss_obj);
+	if (!isInList(myBoss, new_boss)) {
+		appendToList(myBoss, new_boss);
 	}
 	setObjVar(pet, "myBoss", myBoss);
 	return();
@@ -811,7 +811,7 @@ function void execute_friend_command(obj this, obj usedon, obj user) {
 		}
 		debugMessage("I are here2");
 		receiveHelpfulActionFrom(usedon, user);
-		add_pet_boss(this, usedon);
+		add_boss(this, usedon);
 	}
 	return();
 }
@@ -830,7 +830,7 @@ member obj fetch_recipient = user;
 }
 
 function void execute_follow_command(obj this, obj usedon, obj user) {
-	if (pet_has_boss(this, usedon)) {
+	if (is_boss_of(this, usedon)) {
 		play_ack_response(this);
 	} else {
 		if (!check_loyalty(this, 0x00)) {
@@ -849,13 +849,13 @@ function void execute_follow_command(obj this, obj usedon, obj user) {
 }
 
 function void execute_guard_command(obj this, obj usedon, obj user) {
-	if (pet_has_boss(this, usedon)) {
+	if (is_boss_of(this, usedon)) {
 		copyControllerInfo(this, user);
-		add_guard_protection(usedon, this);
+		add_to_guard_list(usedon, this);
 	} else {
 		if (check_loyalty(this, 0x00)) {
 			obj target_multi = isAnyMultiBelow(getLocation(usedon));
-			if (!check_mobile_has_house_key(target_multi, user)) {
+			if (!mobile_owns_house(target_multi, user)) {
 				bark(this, "Items in other people's houses or ships cannot be guarded.");
 				play_refuse_response(this);
 				return();
@@ -872,7 +872,7 @@ function void execute_guard_command(obj this, obj usedon, obj user) {
 			}
 			if (isMobile(usedon)) {
 				if (!isPlayer(usedon)) {
-					if (!pet_has_boss(usedon, user)) {
+					if (!is_boss_of(usedon, user)) {
 						bark(this, "Living things other than pets cannot be guarded.");
 						play_refuse_response(this);
 						return();
@@ -880,7 +880,7 @@ function void execute_guard_command(obj this, obj usedon, obj user) {
 				}
 			}
 			copyControllerInfo(this, user);
-			add_guard_protection(usedon, this);
+			add_to_guard_list(usedon, this);
 		}
 	}
 	if (0x00) {
@@ -931,7 +931,7 @@ function void execute_transfer_command(obj this, obj usedon, obj user) {
 		return();
 	}
 	removeObjVar(this, "myBoss");
-	add_pet_boss(this, usedon);
+	add_boss(this, usedon);
 	receiveHelpfulActionFrom(usedon, user);
 	removeObjVar(this, "petTransfer");
 	if (isPet(this)) {
@@ -1029,16 +1029,16 @@ trigger pathfound(0x10) {
 	return(0x00);
 }
 
-function int check_hiring_keywords(string arg, obj speaker, obj this) {
+function int is_hire_speech(string arg, obj speaker, obj this) {
 	list text;
 	split(text, arg);
-	int unused_variable = 0x00;
-	int word_separator = 0x00;
-	string command_string;
-	list hiring_keywords_list = "hire", "hireling", "hiring", "mercenary", "servant", "work";
+	int found = 0x00;
+	int pos = 0x00;
+	string word;
+	list hire_words = "hire", "hireling", "hiring", "mercenary", "servant", "work";
 	for (int i = 0x00; i < numInList(text); i++) {
-		command_string = text[i];
-		if (isInList(hiring_keywords_list, command_string)) {
+		word = text[i];
+		if (isInList(hire_words, word)) {
 			return(0x01);
 		}
 	}
@@ -1046,13 +1046,13 @@ function int check_hiring_keywords(string arg, obj speaker, obj this) {
 }
 
 trigger speech("*") {
-	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() > 0x00)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty() > 0x00)) {
 		return(0x01);
 	}
 	if (!isHuman(this)) {
 		return(0x01);
 	}
-	if (!check_hiring_keywords(arg, speaker, this)) {
+	if (!is_hire_speech(arg, speaker, this)) {
 		return(0x01);
 	}
 	string hire_msg = "I am available for hire for ";
@@ -1062,36 +1062,36 @@ trigger speech("*") {
 	concat(hire_msg, wages_str);
 	concat(hire_msg, " gold coins a day. If thou dost give me gold, I will work for thee.");
 	bark(this, hire_msg);
-	add_pet_boss(this, speaker);
+	add_boss(this, speaker);
 	setObjVar(this, "myLoyalty", 0x00);
 	return(0x00);
 }
 
-function void disable_pet_behaviors(obj pet) {
+function void suppress_behaviors(obj pet) {
 	disableBehaviors(pet);
 	clearBehavior(pet, 0x02);
 	clearBehavior(pet, 0x40);
 	return();
 }
 
-function int has_matching_resource(obj this, obj givenobj) {
+function int can_eat(obj this, obj givenobj) {
 	int i;
-	int board_index;
-	string pet_resource_name;
-	string given_resource_name;
-	list pet_resources_list;
-	list given_resources_list;
-	if (!getResourcesOnObj(givenobj, 0x03, given_resources_list)) {
+	int j;
+	string my_res;
+	string given_res;
+	list my_resources;
+	list given_resources;
+	if (!getResourcesOnObj(givenobj, 0x03, given_resources)) {
 		return(0x00);
 	}
-	if (!getResourcesOnObj(this, 0x00, pet_resources_list)) {
+	if (!getResourcesOnObj(this, 0x00, my_resources)) {
 		return(0x00);
 	}
-	for (i = 0x00; i < numInList(pet_resources_list); i++) {
-		for (board_index = 0x00; board_index < numInList(given_resources_list); board_index++) {
-			pet_resource_name = pet_resources_list[i];
-			given_resource_name = given_resources_list[board_index];
-			if (pet_resource_name == given_resource_name) {
+	for (i = 0x00; i < numInList(my_resources); i++) {
+		for (j = 0x00; j < numInList(given_resources); j++) {
+			my_res = my_resources[i];
+			given_res = given_resources[j];
+			if (my_res == given_res) {
 				return(0x01);
 			}
 		}
@@ -1107,19 +1107,19 @@ trigger give {
 	string Q47P;
 	string Q58D;
 	string Q5J5 = "s";
-	if (!pet_has_boss(this, giver)) {
+	if (!is_boss_of(this, giver)) {
 		return(0x01);
 	}
 	if (isPet(this)) {
-		if (!has_matching_resource(this, givenobj)) {
+		if (!can_eat(this, givenobj)) {
 			return(0x01);
 		}
 		setObjVar(this, "myLoyalty", 0x64);
 		int Q4TW = eatObject(this, givenobj);
-		play_attack_animation();
+		animate_eat();
 		deleteObject(givenobj);
 		barkTo(this, giver, "Your pet looks happier.");
-		disable_pet_behaviors(this);
+		suppress_behaviors(this);
 		return(0x00);
 	}
 	if (getObjType(givenobj) != 0x0EED) {
@@ -1139,7 +1139,7 @@ trigger give {
 		bark(this, "Thou must pay me more than this!");
 		return(0x00);
 	}
-	int Q4G0 = get_loyalty_value();
+	int Q4G0 = get_loyalty();
 	if (Q4G0 < 0x4B) {
 		Q4G0 = 0x4B + Q45Y;
 	} else {
@@ -1154,7 +1154,7 @@ trigger give {
 	}
 	Q58D = "I thank thee for paying me. I will work for thee for the next " + Q47P + " day" + Q5J5 + ".";
 	bark(this, Q58D);
-	disable_pet_behaviors(this);
+	suppress_behaviors(this);
 	deleteObject(givenobj);
 	return(0x00);
 }
@@ -1169,7 +1169,7 @@ trigger time("hour:**") {
 	if (hasObjVar(this, "isInStables")) {
 		return(0x01);
 	}
-	if (get_loyalty_value() > 0x0A) {
+	if (get_loyalty() > 0x0A) {
 		return(0x01);
 	}
 	if (!isPet(this)) {
@@ -1182,7 +1182,7 @@ trigger time("hour:**") {
 	getPlayersInRange(Q4Q0, getLocation(this), 0x10);
 	for (int Q53X = 0x00; Q53X < numInList(Q4Q0); Q53X++) {
 		obj Q46F = Q4Q0[Q53X];
-		if (pet_has_boss(this, Q46F)) {
+		if (is_boss_of(this, Q46F)) {
 			barkTo(this, Q46F, "Your pet looks rather unhappy.");
 			play_refuse_response(this);
 		}
@@ -1198,7 +1198,7 @@ trigger time("hour:12") {
 	if (hasObjVar(this, "isInStables")) {
 		return(0x01);
 	}
-	myLoyalty = get_loyalty_value();
+	myLoyalty = get_loyalty();
 	myLoyalty = myLoyalty - 0x01;
 	if (myLoyalty == 0x00) {
 		abandon_owner(this);
@@ -1209,21 +1209,21 @@ trigger time("hour:12") {
 }
 
 trigger seekfood {
-	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 trigger seekdesire {
-	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 trigger seekshelter {
-	if (hasObjListVar(this, "myBoss") && (get_loyalty_value() < 0x01)) {
+	if (hasObjListVar(this, "myBoss") && (get_loyalty() < 0x01)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -1231,11 +1231,11 @@ trigger seekshelter {
 
 trigger death {
 	list Q4O3;
-	obj target;
+	obj obj_reveal;
 	getEquipment(Q4O3, this);
 	for (int i = 0x00; i < numInList(Q4O3); i++) {
-		target = Q4O3[i];
-		deleteObject(target);
+		obj_reveal = Q4O3[i];
+		deleteObject(obj_reveal);
 	}
 	return(0x01);
 }

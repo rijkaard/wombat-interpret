@@ -1,8 +1,8 @@
 inherits quest_general_funcs;
 
-forward int get_random_binary_value();
+forward int rand_quest_type();
 
-forward obj select_random_quest_protagonist();
+forward obj pick_protagonist();
 
 forward void assign_quest(obj );
 
@@ -16,7 +16,7 @@ forward void create_reward(obj , int );
 
 forward int pick_item_type(obj );
 
-forward void gather_eligible_quest_actors();
+forward void find_candidate_npcs();
 
 trigger objectloaded {
 	deleteObject(this);
@@ -35,7 +35,7 @@ trigger creation {
 member list actors;
 
 member int cycle_count = 0x00;
-	gather_eligible_quest_actors();
+	find_candidate_npcs();
 	if (0x00) {
 		debugMessage("Initializing quest egg.");
 		bark(this, "Initializing quest egg.");
@@ -55,18 +55,18 @@ trigger callback(0x4F) {
 	return(0x00);
 }
 
-function void gather_eligible_quest_actors() {
-	list npcs_in_range;
-	obj candidate_npc;
+function void find_candidate_npcs() {
+	list nearby;
+	obj npc;
 	clearList(actors);
-	getNPCsInRange(npcs_in_range, getLocation(this), 0x32);
-	for (int i = 0x00; i < numInList(npcs_in_range); i++) {
-		candidate_npc = npcs_in_range[i];
-		if (!hasObjVar(candidate_npc, "isActor")) {
-			if (isHuman(candidate_npc)) {
-				if (!isGuard(candidate_npc)) {
-					if (!hasScript(candidate_npc, "pet")) {
-						appendToList(actors, candidate_npc);
+	getNPCsInRange(nearby, getLocation(this), 0x32);
+	for (int i = 0x00; i < numInList(nearby); i++) {
+		npc = nearby[i];
+		if (!hasObjVar(npc, "isActor")) {
+			if (isHuman(npc)) {
+				if (!isGuard(npc)) {
+					if (!hasScript(npc, "pet")) {
+						appendToList(actors, npc);
 					}
 				}
 			}
@@ -77,10 +77,10 @@ function void gather_eligible_quest_actors() {
 
 trigger speech("*") {
 	if (0x00) {
-		gather_eligible_quest_actors();
+		find_candidate_npcs();
 		debugMessage("Adding a new quest: order.");
 		bark(this, "Adding a new quest: order.");
-		obj Q5KS = select_random_quest_protagonist();
+		obj Q5KS = pick_protagonist();
 		if (Q5KS == NULL()) {
 			debugMessage("Failed to find a protagonist.");
 			bark(this, "Failed to find a protagonist.");
@@ -100,8 +100,8 @@ trigger callback(0x46) {
 	if (0x00) {
 		debugMessage("Adding a new quest: interval.");
 	}
-	gather_eligible_quest_actors();
-	obj Q5KS = select_random_quest_protagonist();
+	find_candidate_npcs();
+	obj Q5KS = pick_protagonist();
 	assign_quest(Q5KS);
 	callBack(this, 0x2710, 0x46);
 	return(0x01);
@@ -112,7 +112,7 @@ function void assign_quest(obj Q5KS) {
 	if (0x00) {
 		debugMessage("Selecting a quest type.");
 	}
-	switch(get_random_binary_value()) {
+	switch(rand_quest_type()) {
 	case 0x00
 		if (0x00) {
 			debugMessage("Selected fetch quest.");
@@ -146,33 +146,33 @@ function void assign_quest(obj Q5KS) {
 	return();
 }
 
-function int get_random_binary_value() {
+function int rand_quest_type() {
 	return(random(0x00, 0x01));
 }
 
-function obj select_random_quest_protagonist() {
-	obj selected_protagonist;
+function obj pick_protagonist() {
+	obj candidate;
 	if (numInList(actors) > 0x00) {
-		selected_protagonist = actors[random(0x00, numInList(actors) - 0x01)];
+		candidate = actors[random(0x00, numInList(actors) - 0x01)];
 	}
-	if (hasObjVar(selected_protagonist, "isActor")) {
+	if (hasObjVar(candidate, "isActor")) {
 		if (0x00) {
 			debugMessage("Selected a protagonist who is already an actor.");
-			bark(selected_protagonist, "I am already an actor!");
+			bark(candidate, "I am already an actor!");
 		}
-		selected_protagonist = NULL();
+		candidate = NULL();
 	}
-	if (getBackpack(selected_protagonist) == NULL()) {
+	if (getBackpack(candidate) == NULL()) {
 		if (0x00) {
 			debugMessage("Selected actor without a backpack.");
 		}
-		selected_protagonist = NULL();
+		candidate = NULL();
 	}
 	if (0x00) {
 		debugMessage("Quest protagonist selected.");
-		bark(selected_protagonist, "I am now a quest actor!");
+		bark(candidate, "I am now a quest actor!");
 	}
-	return(selected_protagonist);
+	return(candidate);
 }
 
 function void init_fetch_quest(obj Q5KS) {
@@ -191,7 +191,7 @@ function void init_fetch_quest(obj Q5KS) {
 		if (0x00) {
 			debugMessage("Specific item fetch attempted.");
 		}
-		Q4WD = select_random_quest_protagonist();
+		Q4WD = pick_protagonist();
 		if (Q4WD == NULL()) {
 			if (0x00) {
 				debugMessage("Specific item fetch aborted.");
@@ -236,7 +236,7 @@ function void init_fetch_quest(obj Q5KS) {
 }
 
 function void init_murder_quest(obj Q5KS) {
-	obj victim = select_random_quest_protagonist();
+	obj victim = pick_protagonist();
 	if (victim == NULL()) {
 		if (0x00) {
 			debugMessage("Murder quest aborted for ack of a victim.");
@@ -246,7 +246,7 @@ function void init_murder_quest(obj Q5KS) {
 	}
 	list Q5LW = "I have a deep hatred for ", "I have a feud with ", "I was insulted terribly by ", "I have good reasons to wish someone dead... ", "'Tis distasteful, perhaps, but with such a scoundrel, there is no other solution. 'Tis ", "Revile me not, but I have an enemy: ", "I have an enemy, ", "I have reasons to wish someone dead... Their name is ", "I was asked to kill someone but I am too scared to do it. Their name is ", "My family hath had a longstanding feud with ";
 	string Q59W = Q5LW[random(0x00, numInList(Q5LW) - 0x01)];
-	Q59W = Q59W + getName(victim) + build_murder_justification_text();
+	Q59W = Q59W + getName(victim) + get_murder_suffix();
 	int Q5D9 = random(0x02, 0x03);
 	create_reward(Q5KS, Q5D9);
 	setObjVar(Q5KS, "questMurderReason", Q59W);
@@ -275,7 +275,7 @@ function void init_deliver_quest(obj Q5KS) {
 	if (0x00) {
 		debugMessage("Specific item fetch attempted.");
 	}
-	destination = select_random_quest_protagonist();
+	destination = pick_protagonist();
 	if (destination == NULL()) {
 		if (0x00) {
 			debugMessage("Item delivery aborted.");

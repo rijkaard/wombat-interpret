@@ -4,7 +4,7 @@ forward void attempt_tailoring();
 
 forward void create_garment();
 
-forward void handle_tailoring_failure();
+forward void fail_tailoring();
 
 member obj crafter;
 
@@ -691,43 +691,43 @@ function void create_garment() {
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	if (consume_item_durability(crafter, this)) {
+	if (drain_tool_life(crafter, this)) {
 		deleteObject(this);
 	}
 	return();
 }
 
-function void handle_tailoring_failure() {
-	obj created_cloth_item;
-	int skill_tier_level;
-	int damage_multiplier;
-	int material_loss_amount;
-	int transfer_amount;
-	list unused_resource_list;
+function void fail_tailoring() {
+	obj cloth_piece;
+	int skill_tier;
+	int waste_divisor;
+	int ruined_amt;
+	int transfer_amt;
+	list items;
 	int Q55R = material_amount - material_cost;
 	int Q4Q1;
-	obj user_backpack = getBackpack(crafter);
+	obj backpack = getBackpack(crafter);
 	loc location = getLocation(crafter);
-	string resource_type;
-	resource_type = "cloth";
-	skill_tier_level = (getSkillLevelReal(crafter, 0x22) / 0x64);
-	switch(skill_tier_level) {
+	string material;
+	material = "cloth";
+	skill_tier = (getSkillLevelReal(crafter, 0x22) / 0x64);
+	switch(skill_tier) {
 	case 0x0A
 	case 0x09
 	case 0x08
-		damage_multiplier = 0x04;
+		waste_divisor = 0x04;
 		break;
 	case 0x07
 	case 0x06
 	case 0x05
 	case 0x04
-		damage_multiplier = 0x02;
+		waste_divisor = 0x02;
 		break;
 	default
-		damage_multiplier = 0x01;
+		waste_divisor = 0x01;
 		break;
 	}
-	material_loss_amount = (material_cost / damage_multiplier) - (random(0x00, (material_cost / damage_multiplier)));
+	ruined_amt = (material_cost / waste_divisor) - (random(0x00, (material_cost / waste_divisor)));
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
@@ -740,20 +740,20 @@ function void handle_tailoring_failure() {
 	case 0x0F9A
 	case 0x0F9B
 	case 0x0F9C
-		transfer_amount = 0x32 - material_loss_amount;
-		created_cloth_item = createNoResObjectAt(0x1766, getLocation(crafter));
-		transferResources(created_cloth_item, material_obj, transfer_amount, "cloth");
-		setHue(created_cloth_item, material_hue);
-		if (canHold(user_backpack, created_cloth_item)) {
-			int container_insert_result = putObjContainer(created_cloth_item, user_backpack);
+		transfer_amt = 0x32 - ruined_amt;
+		cloth_piece = createNoResObjectAt(0x1766, getLocation(crafter));
+		transferResources(cloth_piece, material_obj, transfer_amt, "cloth");
+		setHue(cloth_piece, material_hue);
+		if (canHold(backpack, cloth_piece)) {
+			int rc = putObjContainer(cloth_piece, backpack);
 			systemMessage(crafter, "You place the left-over cloth pieces into your backpack");
 		} else {
 			systemMessage(crafter, "You place the left over cloth pieces at your feet.");
 		}
 		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
-		int extracted_resource_amount;
-		Q4Q1 = getResource(extracted_resource_amount, material_obj, "cloth", 0x03, 0x02);
-		if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x32)) {
+		int remaining;
+		Q4Q1 = getResource(remaining, material_obj, "cloth", 0x03, 0x02);
+		if ((getQuantity(material_obj) == 0x01) && (remaining < 0x32)) {
 			deleteObject(material_obj);
 		}
 		break;
@@ -770,7 +770,7 @@ function void handle_tailoring_failure() {
 	case 0x1767
 	case 0x1768
 		systemMessage(crafter, "Tailoring failed. Some of the cloth is ruined.");
-		returnResourcesToBank(material_obj, material_loss_amount, "cloth");
+		returnResourcesToBank(material_obj, ruined_amt, "cloth");
 		break;
 	case 0x1067
 	case 0x1068
@@ -779,11 +779,11 @@ function void handle_tailoring_failure() {
 	case 0x1078
 	case 0x1079
 		systemMessage(crafter, "Tailoring failed. Some of the leather is ruined.");
-		returnResourcesToBank(material_obj, material_loss_amount, "leather");
+		returnResourcesToBank(material_obj, ruined_amt, "leather");
 		break;
 	}
-	Q4Q1 = getResource(extracted_resource_amount, material_obj, resource_type, 0x03, 0x02);
-	if ((getQuantity(material_obj) == 0x01) && (extracted_resource_amount < 0x01)) {
+	Q4Q1 = getResource(remaining, material_obj, material, 0x03, 0x02);
+	if ((getQuantity(material_obj) == 0x01) && (remaining < 0x01)) {
 		deleteObject(material_obj);
 	}
 	return();
@@ -792,7 +792,7 @@ function void handle_tailoring_failure() {
 function void attempt_tailoring() {
 	int skill_check = testSkillReal(crafter, 0x22);
 	if (skill_check < 0x01) {
-		handle_tailoring_failure();
+		fail_tailoring();
 	} else {
 		create_garment();
 	}

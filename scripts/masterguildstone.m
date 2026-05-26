@@ -4,7 +4,7 @@ member list guilds;
 
 forward void notify_guilds_updated(list guild_record);
 
-forward void notify_guilds_disbanded(obj guild);
+forward void notify_guilds_disbanded(obj guild_ref);
 
 trigger message("sendOtherGuilds") {
 	list Q4Q1;
@@ -74,20 +74,20 @@ trigger message("newGuild") {
 
 trigger message("deadGuild") {
 	list Q663;
-	obj guild = args[0x00];
+	obj guild_ref = args[0x00];
 	int Q4Y2;
 	int Q4QI;
 	obj Q4R6;
 	for (int i = 0x00; i < numInList(guilds); i++) {
 		Q4R6 = oprlist(guilds[i], 0x00);
-		if (Q4R6 == guild) {
+		if (Q4R6 == guild_ref) {
 			Q4Y2 = i;
 			Q4QI = 0x01;
 		}
 	}
 	if (Q4QI) {
 		removeItem(guilds, Q4Y2);
-		notify_guilds_disbanded(guild);
+		notify_guilds_disbanded(guild_ref);
 	}
 	return(0x00);
 }
@@ -170,7 +170,7 @@ trigger message("requestChangeAbbr") {
 }
 
 function void notify_guilds_updated(list Q4B6) {
-	list current_message_record;
+	list guild_entry;
 	obj guild;
 	int i;
 	for (i = 0x00; i < numInList(guilds); i++) {
@@ -180,11 +180,11 @@ function void notify_guilds_updated(list Q4B6) {
 	return();
 }
 
-function void notify_guilds_disbanded(obj guild) {
-	list current_message_record;
+function void notify_guilds_disbanded(obj guild_ref) {
+	list guild_entry;
 	obj guild;
 	int i;
-	list disbanded_args = guild;
+	list disbanded_args = guild_param;
 	for (i = 0x00; i < numInList(guilds); i++) {
 		guild = oprlist(guilds[i], 0x00);
 		multimessage(guild, "disbanded", disbanded_args);

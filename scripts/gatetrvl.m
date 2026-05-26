@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
@@ -23,14 +23,14 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_gate_travel_use(user, usedon)) {
+	if (validate_gate_target(user, usedon)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (try_cast_spell(user, getLocation(usedon), this)) {
 			cast_gate_travel(user, usedon);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);

@@ -1,10 +1,10 @@
 inherits globals;
 
-forward void clear_trap_vars();
+forward void clear_trap();
 
 forward int is_locked(obj , obj );
 
-function void clear_trap_vars() {
+function void clear_trap() {
 	removeObjVar(this, "trapLevel");
 	removeObjVar(this, "trapType");
 	return();

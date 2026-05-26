@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int validate_gate_travel_use(obj user, obj usedon) {
+function int validate_gate_target(obj user, obj usedon) {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -15,8 +15,8 @@ function int validate_gate_travel_use(obj user, obj usedon) {
 	return(0x01);
 }
 
-function loc get_travel_destination(loc Q65F) {
-	return(source_loc);
+function loc get_cast_dest(loc Q65F) {
+	return(src);
 }
 
 function int cast_gate_travel(obj user, obj usedon) {
@@ -24,12 +24,12 @@ function int cast_gate_travel(obj user, obj usedon) {
 	int tmp;
 	loc pos = getLocation(user);
 	obj caster = user;
-	loc dest = get_travel_destination(pos);
+	loc dest = get_cast_dest(pos);
 	faceHere(user, getDirectionInternal(pos, dest));
 	obj runestone = usedon;
 	pos = dest;
 	loc destination = getObjVar(runestone, "markLoc");
-	if (is_teleport_destination_allowed(destination) && is_teleport_source_allowed(destination) && is_teleport_destination_allowed(dest) && is_teleport_source_allowed(dest) && (!gate_exists_at(dest))) {
+	if (can_teleport_in(destination) && can_teleport_out(destination) && can_teleport_in(dest) && can_teleport_out(dest) && (!gate_exists_at(dest))) {
 		obj source_gate = createGlobalObjectAt(0x0F6C, dest);
 		pos = getLocation(source_gate);
 		if (isValid(source_gate)) {
@@ -65,6 +65,6 @@ function int cast_gate_travel(obj user, obj usedon) {
 	} else {
 		systemMessage(caster, "You can not teleport from here to the destination.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

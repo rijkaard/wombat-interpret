@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_invisibility(obj user, obj usedon) {
 	int success = 0x00;
-	if (!is_valid_spell_target(usedon)) {
+	if (!is_targetable_mobile(usedon)) {
 		barkToHued(user, user, 0x22, "You cannot make an inanimate object invisible.");
 	} else {
 		int duration;
@@ -11,7 +11,7 @@ function int apply_invisibility(obj user, obj usedon) {
 		faceHere(user, getDirectionInternal(user_loc, there));
 		if (hasScript(usedon, "reminvis")) {
 			if (isInvisible(usedon)) {
-				display_spell_fizzle_effect(user);
+				fizzle_spell(user);
 				callback(this, 0x00, 0x48);
 				return(success);
 			} else {
@@ -36,6 +36,6 @@ function int apply_invisibility(obj user, obj usedon) {
 		callback(usedon, duration, 0x1F);
 		success = 0x01;
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

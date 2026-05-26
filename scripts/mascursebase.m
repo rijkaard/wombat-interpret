@@ -7,8 +7,8 @@ function int apply_mass_curse_aoe(obj user, loc place) {
 	int unused;
 	for (int x = 0x00; x < numInList(mobs); x++) {
 		obj mob = mobs[x];
-		if (is_valid_spell_target(mob)) {
-			if (!is_reflective_object(mob)) {
+		if (is_targetable_mobile(mob)) {
+			if (!has_reflection(mob)) {
 				if (apply_all_stat_effect(user, mob, 0x00, 0x00)) {
 					hit_any = 0x01;
 				}
@@ -16,7 +16,7 @@ function int apply_mass_curse_aoe(obj user, loc place) {
 		}
 	}
 	sfx(place, 0x01FB, 0x00);
-	handle_pvp_crime_report(user, NULL(), 0x02, 0x00);
-	trigger_mana_drain(this);
+	report_obj_aggression(user, NULL(), 0x02, 0x00);
+	schedule_cleanup(this);
 	return(hit_any);
 }

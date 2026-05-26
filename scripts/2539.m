@@ -7,6 +7,6 @@ trigger creation {
 }
 
 trigger use {
-	consume_food(user, 0x09FA);
+	eat_food(user, 0x09FA);
 	return(0x01);
 }

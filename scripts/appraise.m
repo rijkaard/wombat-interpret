@@ -42,7 +42,7 @@ trigger oortargetobj {
 			name = getObjVar(usedon, "lookAtText");
 		} else {
 			debugMessage("Void name no ObjVar");
-			name = get_item_description(usedon);
+			name = get_display_name(usedon);
 		}
 	}
 	Q496 = "It appears to be " + name + ". ";

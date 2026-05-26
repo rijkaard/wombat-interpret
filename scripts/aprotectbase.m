@@ -9,7 +9,7 @@ function int apply_area_protection(obj user, loc place) {
 	getMobsInRange(mobs_in_range, place, 0x02);
 	for (int x = 0x00; x < numInList(mobs_in_range); x++) {
 		obj mob = mobs_in_range[x];
-		if (is_valid_spell_target(mob)) {
+		if (is_targetable_mobile(mob)) {
 			if (!(hasScript(mob, "reflctor"))) {
 				if (!(hasScript(mob, "remprtct"))) {
 					doMobAnimation(mob, 0x375A, 0x09, 0x14, 0x00, 0x00);
@@ -25,6 +25,6 @@ function int apply_area_protection(obj user, loc place) {
 			}
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

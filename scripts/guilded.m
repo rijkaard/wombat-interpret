@@ -4,7 +4,7 @@ forward string get_guild_abbreviation();
 
 forward string myGuildTitle();
 
-forward void notify_guildstone_of_guild_update(obj this);
+forward void request_guild_update(obj this);
 
 forward void cleanup(obj this);
 
@@ -22,7 +22,7 @@ trigger lookedat {
 }
 
 trigger objectloaded {
-	notify_guildstone_of_guild_update(this);
+	request_guild_update(this);
 	return(0x01);
 }
 
@@ -55,18 +55,18 @@ trigger creation {
 	setObjVar(this, "guildName", "unaffiliated");
 	setObjVar(this, "guildAbbreviation", "none");
 	setObjVar(this, "myGuildTitle", "");
-	notify_guildstone_of_guild_update(this);
+	request_guild_update(this);
 	return(0x01);
 }
 
-function void notify_guildstone_of_guild_update(obj this) {
+function void request_guild_update(obj this) {
 	if (!hasObjVar(this, "guildstoneId")) {
 		cleanup(me);
 		return();
 	}
-	obj guildstone_object = getObjVar(this, "guildstoneId");
+	obj guildstone = getObjVar(this, "guildstoneId");
 	list blah;
-	multimessage(guildstone_object, "updateMyGuildInfo", blah);
+	multimessage(guildstone, "updateMyGuildInfo", blah);
 	return();
 }
 

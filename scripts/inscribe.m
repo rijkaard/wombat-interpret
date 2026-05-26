@@ -30,7 +30,7 @@ member int finished;
 
 forward void inscribe_spell(int spell_id);
 
-forward void clear_all_spell_lists();
+forward void clear_spell_lists();
 
 function int show_inscription_menu(obj user, obj usedon) {
 	if (isAtHome(usedon)) {
@@ -64,9 +64,9 @@ function int show_inscription_menu(obj user, obj usedon) {
 		sortList(spellbook_contents, 0x04);
 		for (i = 0x00; i < Q5EA; i++) {
 			scroll = spellbook_contents[i];
-			spell_index = get_spell_index_from_item(scroll);
+			spell_index = get_spell_index(scroll);
 			spell_circle = get_spell_circle(scroll);
-			mana_cost = get_spell_mana_cost(spell_circle);
+			mana_cost = mana_cost_for_circle(spell_circle);
 			if (!can_attempt_spell(caster, spell_circle)) {
 				i++;
 				continue;
@@ -75,7 +75,7 @@ function int show_inscription_menu(obj user, obj usedon) {
 				i++;
 				continue;
 			}
-			spell_name = get_spell_name_by_index(spell_index);
+			spell_name = get_spell_name(spell_index);
 			switch(spell_circle) {
 			case 0x01
 				appendToList(circle1_spells, spell_index + 0x2080);
@@ -166,8 +166,8 @@ function int show_inscription_menu(obj user, obj usedon) {
 	return(0x01);
 }
 
-function int copy_book_to_target(obj user, obj usedon) {
-	int item_type_id = getObjType(usedon);
+function int copy_book(obj user, obj usedon) {
+	int obj_type = getObjType(usedon);
 	if (isAtHome(usedon)) {
 		systemMessage(user, "That book belongs to someone else.");
 		if (hasObjVar(usedon, "inUse")) {
@@ -175,9 +175,9 @@ function int copy_book_to_target(obj user, obj usedon) {
 		}
 		return(0x00);
 	}
-	int source_book_page_count = getBookPages(usedon);
+	int pages = getBookPages(usedon);
 	if (source_book == NULL()) {
-		if (source_book_page_count == 0x00) {
+		if (pages == 0x00) {
 			systemMessage(user, "Can't copy an empty book.");
 			if (hasObjVar(usedon, "inUse")) {
 				removeObjVar(usedon, "inUse");
@@ -188,7 +188,7 @@ function int copy_book_to_target(obj user, obj usedon) {
 		systemMessage(user, "Select a book to copy this to.");
 		targetObj(user, this);
 	} else {
-		if (item_type_id == 0x0FEF) {
+		if (obj_type == 0x0FEF) {
 			systemMessage(user, "Cannot write into that book.");
 			if (hasObjVar(source_book, "inUse")) {
 				removeObjVar(source_book, "inUse");
@@ -198,7 +198,7 @@ function int copy_book_to_target(obj user, obj usedon) {
 			}
 			return(0x00);
 		}
-		if (item_type_id == 0x0FF0) {
+		if (obj_type == 0x0FF0) {
 			systemMessage(user, "Cannot write into that book.");
 			if (hasObjVar(source_book, "inUse")) {
 				removeObjVar(source_book, "inUse");
@@ -218,16 +218,16 @@ function int copy_book_to_target(obj user, obj usedon) {
 			}
 			return(0x00);
 		}
-		int minimum_skill_level = 0x96;
-		int copy_failed_flag = 0x00;
-		if (testAndLearnSkill(user, 0x17, minimum_skill_level, 0x32) <= 0x00) {
-			copy_failed_flag = 0x01;
+		int difficulty = 0x96;
+		int failed = 0x00;
+		if (testAndLearnSkill(user, 0x17, difficulty, 0x32) <= 0x00) {
+			failed = 0x01;
 		} else {
-			int copybook_result;
-			copybook_result = copybook(usedon, source_book);
+			int result;
+			result = copybook(usedon, source_book);
 			sfx(getLocation(caster), 0x0249, 0x00);
-			if (copybook_result == 0x00) {
-				copy_failed_flag = 0x01;
+			if (result == 0x00) {
+				failed = 0x01;
 			}
 		}
 		if (hasObjVar(source_book, "inUse")) {
@@ -237,7 +237,7 @@ function int copy_book_to_target(obj user, obj usedon) {
 			removeObjVar(usedon, "inUse");
 		}
 		source_book = NULL();
-		if (copy_failed_flag) {
+		if (failed) {
 			systemMessage(user, "You fail to make a copy of the book.");
 			return(0x00);
 		} else {
@@ -255,22 +255,22 @@ trigger callback(0x4D) {
 	if (!finished) {
 		systemMessage(this, "You have waited too long to make your inscribe selection, your inscription attempt has timed out.")}
 	detachScript(this, "inscribe");
-	clear_all_spell_lists();
+	clear_spell_lists();
 	return(0x00);
 }
 
-function void schedule_inscription_callback(obj it, int Q4MY) {
-	int callback_delay_ticks = 0x3C;
-	if (is_immediate_callback) {
-		callback_delay_ticks = 0x0A;
+function void schedule_timeout(obj it, int Q4MY) {
+	int delay = 0x3C;
+	if (done) {
+		delay = 0x0A;
 		finished = 0x01;
 	}
-	callback(it, callback_delay_ticks, 0x4D);
+	callback(it, delay, 0x4D);
 	return();
 }
 
 trigger message("useSkill") {
-	schedule_inscription_callback(this, 0x00);
+	schedule_timeout(this, 0x00);
 	systemMessage(this, "What would you like to inscribe?");
 	source_book = NULL();
 	targetObj(this, this);
@@ -305,7 +305,7 @@ function int handle_inscription_target(obj user, obj usedon) {
 		setObjVar(scroll, "inUse", 0x00);
 		attachscript(scroll, "removeinuse");
 		callback(scroll, 0x3C, 0x1B);
-		return(copy_book_to_target(user, usedon));
+		return(copy_book(user, usedon));
 		break;
 	default
 		systemMessage(user, "Can't inscribe that item.");
@@ -323,15 +323,15 @@ function int handle_inscription_target(obj user, obj usedon) {
 
 trigger targetobj {
 	if (!handle_inscription_target(user, usedon)) {
-		clear_all_spell_lists();
-		schedule_inscription_callback(this, 0x01);
+		clear_spell_lists();
+		schedule_timeout(this, 0x01);
 	} else {
-		schedule_inscription_callback(this, 0x00);
+		schedule_timeout(this, 0x00);
 	}
 	return(0x00);
 }
 
-function int handle_spell_selection(obj user, int listindex, int objtype) {
+function int show_circle_spells(obj user, int listindex, int objtype) {
 	if (listindex == 0x00) {
 		return(0x00);
 	}
@@ -371,11 +371,11 @@ function int handle_spell_selection(obj user, int listindex, int objtype) {
 }
 
 trigger typeselected(0x1C) {
-	if (!handle_spell_selection(user, listindex, objtype)) {
-		clear_all_spell_lists();
-		schedule_inscription_callback(this, 0x01);
+	if (!show_circle_spells(user, listindex, objtype)) {
+		clear_spell_lists();
+		schedule_timeout(this, 0x01);
 	} else {
-		schedule_inscription_callback(this, 0x00);
+		schedule_timeout(this, 0x00);
 	}
 	return(0x00);
 }
@@ -384,8 +384,8 @@ function void handle_spell_type_selected(int listindex, int objtype) {
 	if (listindex != 0x00) {
 		inscribe_spell(objtype - 0x2080);
 	}
-	clear_all_spell_lists();
-	schedule_inscription_callback(this, 0x01);
+	clear_spell_lists();
+	schedule_timeout(this, 0x01);
 	return();
 }
 
@@ -431,19 +431,19 @@ trigger typeselected(0x24) {
 
 function void inscribe_spell(int spell_id) {
 	list reagents;
-	populate_spell_reagents(reagents, spell_index);
+	get_spell_reagents(reagents, spell_index);
 	loc caster_loc = getLocation(caster);
-	if (!consume_spell_reagents(caster, reagents)) {
+	if (!consume_reagents(caster, reagents)) {
 		systemMessage(caster, "You lack the necessary reagents to inscribe this spell.");
 		return();
 	}
-	int circle = calculate_spell_difficulty(spell_index);
-	int mana_cost = get_spell_mana_cost(circle);
+	int circle = circle_from_index(spell_index);
+	int mana_cost = mana_cost_for_circle(circle);
 	if (check_cast_conditions(caster, caster_loc, mana_cost)) {
 		loseMana(caster, mana_cost);
 		int failed = 0x00;
-		int cast_time = calculate_spell_cast_time_ms(calculate_spell_difficulty_variant(spell_index));
-		if (!can_attempt_spell(caster, calculate_spell_difficulty_variant(spell_index))) {
+		int cast_time = get_skill_threshold(spell_num_to_circle(spell_index));
+		if (!can_attempt_spell(caster, spell_num_to_circle(spell_index))) {
 			failed = 0x01;
 		}
 		if (!failed) {
@@ -456,7 +456,7 @@ function void inscribe_spell(int spell_id) {
 			destroyOne(scroll);
 			return();
 		}
-		int scroll_type = get_spell_graphic_id(spell_index);
+		int scroll_type = get_scroll_objtype(spell_index);
 		inscribed_scroll = requestCreateObjectAt(scroll_type, getLocation(caster));
 		destroyOne(scroll);
 		string scroll_script;
@@ -491,7 +491,7 @@ function void inscribe_spell(int spell_id) {
 	return();
 }
 
-function void clear_all_spell_lists() {
+function void clear_spell_lists() {
 	clearList(spellbook_contents);
 	clearList(circle1_spells);
 	clearList(circle2_spells);

@@ -2,8 +2,8 @@ inherits spelskil;
 
 function int is_human_mobile(obj it) {
 	if (isMobile(it)) {
-		int item_type_id = getObjType(it);
-		if ((item_type_id == 0x0190) || (item_type_id == 0x0191)) {
+		int obj_type = getObjType(it);
+		if ((obj_type == 0x0190) || (obj_type == 0x0191)) {
 			return(0x01);
 		}
 	}
@@ -11,7 +11,7 @@ function int is_human_mobile(obj it) {
 }
 
 function int validate_incognito_target(obj usedon) {
-	if (!is_valid_spell_target(usedon)) {
+	if (!is_targetable_mobile(usedon)) {
 		return(0x00);
 	}
 	if (!is_human_mobile(usedon)) {
@@ -88,6 +88,6 @@ function int apply_incognito(obj user, obj usedon) {
 		attachScript(usedon, "remincognito");
 		callback(usedon, duration, 0x1D);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

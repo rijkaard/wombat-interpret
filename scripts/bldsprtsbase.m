@@ -2,7 +2,7 @@ inherits spelskil;
 
 member loc summon_loc;
 
-member obj caster;
+member obj spell_caster;
 
 function obj summon_spirit(loc location, obj Q5UY, obj caster) {
 	obj spirit = createGlobalNPCAt(0x023E, location, 0x00);
@@ -13,7 +13,7 @@ function obj summon_spirit(loc location, obj Q5UY, obj caster) {
 		setObjVar(spirit, "summonDifficulty", 0x01F4);
 		callback(spirit, 0x78, 0x08);
 		if (!getCompileFlag(0x01)) {
-			report_crime_at_location(spirit, location, 0x02, 0x00);
+			report_loc_aggression(spirit, location, 0x02, 0x00);
 		}
 		int result = doNPCHandleStates(spirit);
 	}
@@ -29,10 +29,10 @@ function int summon_blood_spirit(obj user, loc place) {
 	getObjectsAt(objects_at_loc, place);
 	if (numInList(objects_at_loc) == 0x00) {
 		doLocAnimation(place, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
-		caster = user;
+		spell_caster = user;
 		summon_loc = place;
 		if (!getCompileFlag(0x01)) {
-			report_crime_at_location(user, place, 0x02, 0x00);
+			report_loc_aggression(user, place, 0x02, 0x00);
 		}
 		obj spirit = summon_spirit(summon_loc, this, user);
 		if (isValid(spirit)) {
@@ -41,6 +41,6 @@ function int summon_blood_spirit(obj user, loc place) {
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

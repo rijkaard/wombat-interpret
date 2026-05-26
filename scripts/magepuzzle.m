@@ -92,44 +92,44 @@ trigger callback(0x2F) {
 }
 
 function int check_elements_placed() {
-	list nearby_objects;
+	list objects;
 	int success = 0x00;
 	int obj_type;
 	earth_loc = 0x0470, 0x08B6, 0x14;
 	fire_loc = 0x046D, 0x08B9, 0x14;
 	wind_loc = 0x046A, 0x08B6, 0x14;
 	water_loc = 0x046D, 0x08B3, 0x14;
-	getObjectsAt(nearby_objects, earth_loc);
-	for (int i = 0x00; i < numInList(nearby_objects); i++) {
-		obj_type = getObjType(nearby_objects[i]);
+	getObjectsAt(objects, earth_loc);
+	for (int i = 0x00; i < numInList(objects); i++) {
+		obj_type = getObjType(objects[i]);
 		if (obj_type == 0x0F0E) {
-			obj earth = nearby_objects[i];
+			obj earth = objects[i];
 			success++;
 		}
 	}
-	clearList(nearby_objects);
-	getObjectsAt(nearby_objects, fire_loc);
-	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		obj_type = getObjType(nearby_objects[i]);
+	clearList(objects);
+	getObjectsAt(objects, fire_loc);
+	for (i = 0x00; i < numInList(objects); i++) {
+		obj_type = getObjType(objects[i]);
 		if (obj_type == 0x1F2B) {
-			obj fire = nearby_objects[i];
+			obj fire = objects[i];
 			success++;
 		}
 	}
-	getObjectsAt(nearby_objects, wind_loc);
-	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		obj_type = getObjType(nearby_objects[i]);
+	getObjectsAt(objects, wind_loc);
+	for (i = 0x00; i < numInList(objects); i++) {
+		obj_type = getObjType(objects[i]);
 		if (obj_type == 0x19B8) {
-			obj wind = nearby_objects[i];
+			obj wind = objects[i];
 			success++;
 		}
 	}
-	clearList(nearby_objects);
-	getObjectsAt(nearby_objects, water_loc);
-	for (i = 0x00; i < numInList(nearby_objects); i++) {
-		obj_type = getObjType(nearby_objects[i]);
+	clearList(objects);
+	getObjectsAt(objects, water_loc);
+	for (i = 0x00; i < numInList(objects); i++) {
+		obj_type = getObjType(objects[i]);
 		if (obj_type == 0x0FFA) {
-			obj water = nearby_objects[i];
+			obj water = objects[i];
 			success++;
 		}
 	}

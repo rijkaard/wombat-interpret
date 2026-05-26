@@ -35,8 +35,8 @@ function int cast_wall_of_stone(obj user, loc place) {
 		success = 0x01;
 	}
 	if (!getCompileFlag(0x01)) {
-		mark_as_criminal(user, walldur);
+		set_criminal(user, walldur);
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

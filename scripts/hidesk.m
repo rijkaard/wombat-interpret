@@ -18,18 +18,18 @@ trigger callback(0x54) {
 
 trigger callback(0x94) {
 	if (getLocation(this) != where) {
-		remove_invis_and_hidesk(this, 0x00);
+		reveal_impl(this, 0x00);
 	} else {
 		callback(this, 0x01, 0x94);
 	}
 	return(0x01);
 }
 
-function int can_observe_any_target(list them, obj it) {
+function int can_see_any(list them, obj it) {
 	int num = numInList(them);
 	for (int i = 0x00; i < num; i++) {
-		obj candidate = them[i];
-		if (canSeeObj(it, candidate)) {
+		obj mob = them[i];
+		if (canSeeObj(it, mob)) {
 			return(0x01);
 		}
 	}
@@ -42,10 +42,10 @@ function int can_hide(obj it) {
 	list attackers;
 	getTargets(targets, it);
 	getAttackers(attackers, it);
-	if (can_observe_any_target(targets, it)) {
+	if (can_see_any(targets, it)) {
 		return(0x00);
 	}
-	if (can_observe_any_target(attackers, it)) {
+	if (can_see_any(attackers, it)) {
 		return(0x00);
 	}
 	return(0x01);
@@ -78,6 +78,6 @@ trigger message("useSkill") {
 }
 
 trigger message("uninvis") {
-	remove_invis_and_hidesk(this, 0x00);
+	reveal_impl(this, 0x00);
 	return(0x01);
 }

@@ -7,7 +7,7 @@ trigger creation {
 }
 
 trigger message("removeTrap") {
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_explosion");
 	return(0x00);
 }
@@ -27,7 +27,7 @@ trigger message("triggerTrap") {
 	doDamageType(this, user, damage, 0x04);
 	doMobAnimation(user, 0x36BD, 0x14, 0x0A, 0x00, 0x00);
 	sfx(getLocation(user), 0x0207, 0x00);
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_explosion");
 	return(0x01);
 }

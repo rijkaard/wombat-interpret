@@ -12,7 +12,7 @@ function int is_lockable(obj user, obj usedon) {
 
 function int apply_magic_lock(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_object(usedon)) {
+	if (is_valid_obj(usedon)) {
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(user_loc, there));
@@ -30,6 +30,6 @@ function int apply_magic_lock(obj user, obj usedon) {
 	if (!success) {
 		bark(user, "Hmmm...I can't lock that.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

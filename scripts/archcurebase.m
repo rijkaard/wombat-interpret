@@ -20,10 +20,10 @@ function int apply_area_cure(obj user, loc Q5YM, int Q4PO) {
 		poison = getObjVar(mob, "poison_strength");
 		poison_power = (poison * 0x06D6);
 		doMobAnimation(mob, 0x373A, 0x0A, 0x0F, 0x00, 0x00);
-		if (is_valid_spell_target(mob)) {
+		if (is_targetable_mobile(mob)) {
 			if ((hasScript(mob, "poisoned")) || (hasObjVar(mob, "poison_strength"))) {
 				if (((0x2710 + (cure_power - poison_power)) / 0x64) > random(0x01, 0x64)) {
-					cure_poison_effect(mob);
+					cure_poison(mob);
 					int not_delta = apply_spell_notoriety(user, mob, 0x00, this);
 					systemMessage(mob, " " + getName(user) + " has cured you of all poisons!");
 				} else {
@@ -34,6 +34,6 @@ function int apply_area_cure(obj user, loc Q5YM, int Q4PO) {
 		}
 	}
 	sfx(place, 0x01E8, 0x00);
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

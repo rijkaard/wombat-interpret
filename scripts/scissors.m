@@ -1,21 +1,21 @@
 inherits sndfx;
 
-function void update_resource_description(obj item) {
+function void update_look_text(obj item) {
 	int Q4Q1;
-	string amount_str;
-	string display_text;
-	int resource_amount;
-	Q4Q1 = getResource(resource_amount, item, "cloth", 0x03, 0x02);
+	string count_str;
+	string look_text;
+	int count;
+	Q4Q1 = getResource(count, item, "cloth", 0x03, 0x02);
 	if (Q4Q1) {
-		amount_str = resource_amount;
-		display_text = amount_str + " yards of cloth";
-		setObjVar(item, "lookAtText", display_text);
+		count_str = count;
+		look_text = count_str + " yards of cloth";
+		setObjVar(item, "lookAtText", look_text);
 	} else {
-		Q4Q1 = getResource(resource_amount, item, "leather", 0x03, 0x02);
+		Q4Q1 = getResource(count, item, "leather", 0x03, 0x02);
 		if (Q4Q1) {
-			amount_str = resource_amount;
-			display_text = amount_str + " yards of leather";
-			setObjVar(item, "lookAtText", display_text);
+			count_str = count;
+			look_text = count_str + " yards of leather";
+			setObjVar(item, "lookAtText", look_text);
 		}
 	}
 	return();
@@ -76,7 +76,7 @@ trigger targetobj {
 			sfx(location, 0x0248, 0x00);
 			setHue(Q47L, Q5UA);
 			transferResources(Q47L, usedon, 0x01, "cloth");
-			update_resource_description(usedon);
+			update_look_text(usedon);
 			systemMessage(user, "You cut some cloth into a bandage, and put it in your backpack");
 			if (Q4DL == 0x01) {
 				deleteObject(usedon);

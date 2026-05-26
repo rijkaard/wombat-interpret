@@ -4,7 +4,7 @@ member list tracked_targets;
 
 forward void cleanup();
 
-forward void append_direction_to_description(string , loc , loc );
+forward void append_direction(string , loc , loc );
 
 trigger message("canUseSkill") {
 	return(0x00);
@@ -74,7 +74,7 @@ function void cleanup() {
 	return();
 }
 
-function void append_direction_to_description(string description, loc Q4VS, loc there) {
+function void append_direction(string description, loc Q4VS, loc there) {
 	int dir = getDirectionInternal(Q4VS, there);
 	switch(dir) {
 	case 0x00

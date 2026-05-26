@@ -1,6 +1,6 @@
 inherits sndfx;
 
-function void play_cow_sound_animation(obj cow) {
+function void do_attack_anim(obj cow) {
 	sfx(getLocation(this), 0x79, 0x00);
 	animateMobile(this, 0x08, 0x00, 0x03, 0x00, 0x00);
 	return();
@@ -9,7 +9,7 @@ function void play_cow_sound_animation(obj cow) {
 trigger use {
 	int Q68D = random(0x00, 0x63);
 	if (Q68D < 0x05) {
-		play_cow_sound_animation(this);
+		do_attack_anim(this);
 	} else {
 		if (Q68D < 0x14) {
 			sfx(getLocation(this), 0x78, 0x00);

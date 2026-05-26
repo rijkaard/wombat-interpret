@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_reactive_armor(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		loc caster_loc = getLocation(user);
 		loc there = getLocation(usedon);
 		faceHere(user, getDirectionInternal(caster_loc, there));
@@ -20,6 +20,6 @@ function int apply_reactive_armor(obj user, obj usedon) {
 	} else {
 		barkToHued(user, user, 0x22, "This target is not valid. It must be a being or person.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

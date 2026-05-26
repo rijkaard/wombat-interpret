@@ -1,27 +1,27 @@
 inherits spelskil;
 
-function void display_object_info(obj usedon, obj user) {
+function void show_debug_info(obj usedon, obj user) {
 	if (!isEditing(user)) {
 		return();
 	}
 	systemMessage(user, getName(usedon));
 	systemMessage(user, "Loc=<" + getLocation(usedon) + ">");
 	int num;
-	int weapon_damage_sides;
+	int die_sides;
 	int mod;
-	int weapon_damage_bonus;
+	int wc_extra;
 	if (isContainer(usedon)) {
 		int Q4Q1 = openContainer(user, usedon);
-		list container_contents_list;
-		getContents(container_contents_list, usedon);
-		systemMessage(user, "# Items contained=" + numInList(container_contents_list));
+		list contents;
+		getContents(contents, usedon);
+		systemMessage(user, "# Items contained=" + numInList(contents));
 	}
 	if (isMobile(usedon)) {
 		systemMessage(user, "Notoriety=" + getNotoriety(usedon));
 		systemMessage(user, "Fame=" + getFame(usedon));
 		systemMessage(user, "Karma=" + getKarma(usedon));
-		getWeaponClass(usedon, num, weapon_damage_sides, mod, weapon_damage_bonus);
-		systemMessage(user, "NaturalWC=" + num + "d" + weapon_damage_sides + "+" + mod);
+		getWeaponClass(usedon, num, die_sides, mod, wc_extra);
+		systemMessage(user, "NaturalWC=" + num + "d" + die_sides + "+" + mod);
 		int s;
 		int d;
 		int i;
@@ -45,16 +45,16 @@ function void display_object_info(obj usedon, obj user) {
 		systemMessage(user, "Total skill mods=" + total_skill_mods);
 	} else {
 		systemMessage(user, "Type=" + getObjType(usedon));
-		int obj_hue = getHue(usedon);
-		if (obj_hue != 0x00) {
-			systemMessage(user, "Hue=" + obj_hue);
+		int hue = getHue(usedon);
+		if (hue != 0x00) {
+			systemMessage(user, "Hue=" + hue);
 		}
 	}
 	systemMessage(user, "Value=" + getValue(usedon));
 	systemMessage(user, "Weight=" + getWeight(usedon));
 	if (isWeapon(usedon)) {
-		getWeaponClass(usedon, num, weapon_damage_sides, mod, weapon_damage_bonus);
-		systemMessage(user, "WC=" + num + "d" + weapon_damage_sides + "+" + mod);
+		getWeaponClass(usedon, num, die_sides, mod, wc_extra);
+		systemMessage(user, "WC=" + num + "d" + die_sides + "+" + mod);
 		systemMessage(user, "AC=" + getCurArmorClass(usedon));
 		systemMessage(user, "HP=(" + getWeaponCurHP(usedon) + "/" + getWeaponMaxHP(usedon) + ")");
 		systemMessage(user, "Speed=" + getWeaponSpeed(usedon));
@@ -70,11 +70,11 @@ trigger use {
 }
 
 trigger lookedat {
-	display_object_info(this, looker);
+	show_debug_info(this, looker);
 	return(0x01);
 }
 
 trigger oortargetobj {
-	display_object_info(usedon, user);
+	show_debug_info(usedon, user);
 	return(0x00);
 }

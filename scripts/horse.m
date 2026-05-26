@@ -9,7 +9,7 @@ trigger use {
 		return(0x00);
 	}
 	if (hasObjListVar(this, "myBoss")) {
-		if (!pet_has_boss(this, user)) {
+		if (!is_boss_of(this, user)) {
 			barkTo(this, user, "This isn't your horse; it refuses to let you ride.");
 			return(0x00);
 		}

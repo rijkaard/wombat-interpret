@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_poison_effect(obj user, obj usedon, int Q5NM) {
 	int poison_applied = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int poison_level;
 		int magery_skill;
 		loc caster_loc = getLocation(user);
@@ -13,8 +13,8 @@ function int apply_poison_effect(obj user, obj usedon, int Q5NM) {
 		if (!hasScript(usedon, "poisoned")) {
 			apply_damage_clamped(user, usedon, 0x00, reverse);
 			receiveUnhealthyActionFrom(usedon, user);
-			handle_pvp_crime_report(user, usedon, 0x02, reverse);
-			if (isValid(usedon) && (!check_magic_resist_no_learn(user, usedon, 0x03))) {
+			report_obj_aggression(user, usedon, 0x02, reverse);
+			if (isValid(usedon) && (!test_magic_resist(user, usedon, 0x03))) {
 				magery_skill = getSkillLevel(user, 0x19);
 				if (random(0x01, 0x64) < magery_skill) {
 					poison_level = 0x02;
@@ -32,6 +32,6 @@ function int apply_poison_effect(obj user, obj usedon, int Q5NM) {
 			}
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(poison_applied);
 }

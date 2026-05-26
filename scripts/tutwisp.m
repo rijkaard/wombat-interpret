@@ -2,15 +2,15 @@ inherits globals;
 
 forward void run_step();
 
-forward void set_tutorial_hint_message();
+forward void set_hint_text();
 
-forward void delete_tutorial_wisp();
+forward void destroy_wisp();
 
-forward void spawn_tutorial_wisp();
+forward void spawn_wisp();
 
 forward void bark_via_wisp(string msg);
 
-forward void create_dragon_slaying_notice();
+forward void create_board_post();
 
 member int state;
 
@@ -100,7 +100,7 @@ member obj board = createGlobalObjectAt(0x1E5E, board_loc);
 	if (Q4N1 != NULL()) {
 		attachScript(Q4N1, "tutdoor");
 	}
-	create_dragon_slaying_notice();
+	create_board_post();
 	return(0x01);
 }
 
@@ -200,7 +200,7 @@ trigger speech("*") {
 				Q698 = text[0x01];
 				int Q5Z4 = strtoi(Q698);
 				state = Q5Z4;
-				set_tutorial_hint_message();
+				set_hint_text();
 				systemMessage(this, "New State: " + state);
 				return(0x00);
 			}
@@ -209,7 +209,7 @@ trigger speech("*") {
 	for (int i = 0x00; i < numInList(text); i++) {
 		Q698 = text[i];
 		if (Q698 == "help") {
-			set_tutorial_hint_message();
+			set_hint_text();
 			bark_via_wisp(hint_msg);
 			return(0x00);
 		}
@@ -344,7 +344,7 @@ trigger callback(0x00010469) {
 
 trigger callback(0x0001046A) {
 	bark_via_wisp(hint_msg);
-	set_tutorial_hint_message();
+	set_hint_text();
 	callback(this, 0x2D, 0x0001046B);
 	return(0x00);
 }
@@ -458,12 +458,12 @@ function void run_step() {
 		break;
 	}
 	bark_via_wisp(hint_msg);
-	set_tutorial_hint_message();
+	set_hint_text();
 	callback(this, 0x78, 0x0001046B);
 	return();
 }
 
-function void set_tutorial_hint_message() {
+function void set_hint_text() {
 	if (0x00) {
 		systemMessage(this, "STATE:" + state);
 	}
@@ -546,7 +546,7 @@ function void set_tutorial_hint_message() {
 	return();
 }
 
-function void delete_tutorial_wisp() {
+function void destroy_wisp() {
 	if (!hasObjVar(this, "curWisp")) {
 		return();
 	}
@@ -556,7 +556,7 @@ function void delete_tutorial_wisp() {
 	return();
 }
 
-function void spawn_tutorial_wisp() {
+function void spawn_wisp() {
 	loc Q4VS = getLocation(this);
 	obj w = createGlobalNPCAt(0x021F, Q4VS, 0x03);
 	makeInvulnerable(w);
@@ -568,11 +568,11 @@ function void spawn_tutorial_wisp() {
 
 function void bark_via_wisp(string msg) {
 	if (!hasObjVar(this, "curWisp")) {
-		spawn_tutorial_wisp();
+		spawn_wisp();
 	}
 	obj Q68X = getObjVar(this, "curWisp");
 	if (getDistanceInTiles(getLocation(this), getLocation(Q68X)) > 0x08) {
-		delete_tutorial_wisp();
+		destroy_wisp();
 		bark_via_wisp(msg);
 		return();
 	}
@@ -580,21 +580,21 @@ function void bark_via_wisp(string msg) {
 	return();
 }
 
-function void create_dragon_slaying_notice() {
-	obj notice_obj = createNoResObjectIn(0x0EB0, board);
+function void create_board_post() {
+	obj post = createNoResObjectIn(0x0EB0, board);
 	list postText;
 	list lineTimes;
-	string hero_gender_term;
+	string hero_word;
 	if (getSex(this) == 0x01) {
-		hero_gender_term = "heroine";
+		hero_word = "heroine";
 	} else {
-		hero_gender_term = "hero";
+		hero_word = "hero";
 	}
 	appendToList(postText, "We need your help!");
 	appendToList(postText, "A horrible dragon hath");
 	appendToList(postText, "been terrorizing our");
 	appendToList(postText, "forests of late, and a");
-	appendToList(postText, "valiant " + hero_gender_term + " is");
+	appendToList(postText, "valiant " + hero_word + " is");
 	appendToList(postText, "needed to rid us of the");
 	appendToList(postText, "scourge!");
 	appendToList(postText, "");
@@ -614,7 +614,7 @@ function void create_dragon_slaying_notice() {
 	appendToList(postText, "of need...");
 	appendToList(postText, "");
 	appendToList(postText, "-the citizens of Ocllo");
-	setObjVar(notice_obj, "postText", postText);
+	setObjVar(post, "postText", postText);
 	return();
 }
 

@@ -20,7 +20,7 @@ trigger use {
 		systemMessage(user, "This magic item is out of charges.");
 		return(0x00);
 	}
-	super_target_object(user, this);
+	target_hostile_obj(user, this);
 	return(0x00);
 }
 

@@ -10,23 +10,23 @@ function int get_link_count() {
 	return(numInList(linked_crystals));
 }
 
-function int has_charges_available() {
+function int has_charges() {
 	if (charges != 0x00) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int get_current_charges() {
+function int get_charges() {
 	return(charges);
 }
 
-function void update_base_value(obj Q4XN) {
+function void update_value(obj Q4XN) {
 	int value = 0x00;
 	if (hasObjVar(crystal, "mybasevalue")) {
 		value = getObjVar(crystal, "mybasevalue");
 	}
-	int cur_charges = get_current_charges();
+	int cur_charges = get_charges();
 	int new_value = 0x00;
 	if (cur_charges < 0x00) {
 		new_value = 0x03E7;
@@ -42,7 +42,7 @@ function void update_base_value(obj Q4XN) {
 
 function void set_charges(int newcharges) {
 	charges = newcharges;
-	update_base_value(this);
+	update_value(this);
 	return();
 }
 
@@ -53,16 +53,16 @@ function void init_charges(int newcharges) {
 
 function int adjust_charges(int Q463) {
 	charges = charges + delta;
-	update_base_value(this);
+	update_value(this);
 	return(charges);
 }
 
 function int is_com_crystal(obj Q4XN) {
-	int result = hasObjVar(crystal_obj, "isComCrystal");
+	int result = hasObjVar(it, "isComCrystal");
 	return(result);
 }
 
-function void set_crystal_state(obj it, int status) {
+function void set_crystal_type(obj it, int status) {
 	int newType = 0x1ECD;
 	if (status) {
 		newType = 0x1ED0;
@@ -75,7 +75,7 @@ function void set_crystal_state(obj it, int status) {
 
 function void set_active_state(obj it, int status) {
 	is_active = status;
-	set_crystal_state(it, is_active);
+	set_crystal_type(it, is_active);
 	return();
 }
 
@@ -90,18 +90,18 @@ function int toggle_active(obj user, obj Q4XN) {
 	return(is_active);
 }
 
-function int link_crystal_to_target(obj user, obj Q4XN) {
-	if (isInList(linked_crystals, crystal_obj)) {
+function int link_crystal(obj user, obj Q4XN) {
+	if (isInList(linked_crystals, m_target)) {
 		systemMessage(user, "This crystal is already linked with that crystal.");
 		return(0x00);
 	}
-	appendToList(linked_crystals, crystal_obj);
+	appendToList(linked_crystals, m_target);
 	systemMessage(user, "That crystal has been linked to this crystal.");
 	return(0x01);
 }
 
 function int check_usable(obj Q4XN, obj user) {
-	if (!has_charges_available()) {
+	if (!has_charges()) {
 		systemMessage(user, "This crystal is out of charges.");
 		return(0x00);
 	}
@@ -109,7 +109,7 @@ function int check_usable(obj Q4XN, obj user) {
 }
 
 function int relay_speech(obj sender, obj speaker, string arg) {
-	if (!has_charges_available()) {
+	if (!has_charges()) {
 		return(0x00);
 	}
 	list relay_args;
@@ -150,7 +150,7 @@ function string get_display_name() {
 	}
 	concat(name, "crystal of communication");
 	concat(name, " with ");
-	int charges = get_current_charges();
+	int charges = get_charges();
 	if (charges < 0x00) {
 		concat(name, "infinite");
 	} else {
@@ -172,10 +172,10 @@ function void refresh_display_name() {
 	return();
 }
 
-function int get_crystal_power_level(obj it) {
-	int item_type_id = getObjType(it);
+function int get_recharge_power(obj it) {
+	int type = getObjType(it);
 	int power = 0x00 - 0x01;
-	switch(item_type_id) {
+	switch(type) {
 	case 0x0F25
 	case 0x0F15
 	case 0x0F23
@@ -235,15 +235,15 @@ function int try_recharge_with_item(obj it, obj user) {
 		return(0x00);
 	}
 	int power;
-	power = get_crystal_power_level(it);
+	power = get_recharge_power(it);
 	if (power <= 0x00) {
 		return(0x00);
 	}
-	if (get_current_charges() < 0x00) {
+	if (get_charges() < 0x00) {
 		systemMessage(user, "This crystal can not be recharged.");
 		return(0x00);
 	}
-	if (get_current_charges() >= max_charges) {
+	if (get_charges() >= max_charges) {
 		systemMessage(user, "This crystal is already fully charged.");
 		return(0x00);
 	}
@@ -297,7 +297,7 @@ trigger targetobj {
 		toggle_active(user, this);
 	} else {
 		if (is_com_crystal(usedon)) {
-			link_crystal_to_target(user, usedon);
+			link_crystal(user, usedon);
 		} else {
 			systemMessage(user, "You can not use this crystal on that.");
 		}

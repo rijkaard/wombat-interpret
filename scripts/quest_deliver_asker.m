@@ -28,22 +28,22 @@ member obj destination;
 }
 
 trigger 0x64 enterrange(0x05) {
-	if (!is_valid_quest_target(this, target)) {
+	if (!is_valid_target(this, target)) {
 		return(0x01);
 	}
-	string intro_msg = build_quest_greeting(target);
+	string intro_msg = get_intro_opener(target);
 	string recipient_name;
 	if (deliver_obj != NULL()) {
 		recipient_name = getName(deliver_obj);
 	}
 	intro_msg = intro_msg + reason + recipient_name + ". ";
 	intro_msg = intro_msg + "Couldst thou take this one to " + getName(destination) + "? ";
-	intro_msg = intro_msg + build_quest_reward_message(destination);
+	intro_msg = intro_msg + get_reward_phrase(destination);
 	intro_msg = intro_msg + " Payment will be upon delivery. Say 'agreed' if thou dost agree.";
 	setObjVar(this, "questIntroMessage", intro_msg);
 	setObjVar(this, "questTarget", target);
 	setObjVar(this, "questJustAsked", target);
-	face_and_engage_target(this, target);
+	approach_target(this, target);
 	return(0x01);
 }
 

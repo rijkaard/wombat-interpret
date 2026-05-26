@@ -45,7 +45,7 @@ trigger enterrange(0x03) {
 		animateMobile(this, 0x10, 0x07, 0x01, 0x00, 0x00);
 		doMobAnimation(this, 0x376A, 0x09, 0x20, 0x00, 0x00);
 		sfx(getLocation(this), 0x01F2, 0x00);
-		setup_resurrection(this, target, 0x01, "It is possible for you to be resurrected here by this healer. Do you wish to try?");
+		offer_resurrect(this, target, 0x01, "It is possible for you to be resurrected here by this healer. Do you wish to try?");
 		return(0x00);
 	}
 	return(0x01);

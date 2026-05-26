@@ -1,9 +1,9 @@
-function obj find_pk_message_in_contents(obj Q47Z) {
-	list container_contents_list;
-	getContents(container_contents_list, bulletin_board);
-	int contents_item_count = numInList(container_contents_list);
-	for (int i = 0x00; i < contents_item_count; i++) {
-		obj item = container_contents_list[i];
+function obj find_pk_post(obj Q47Z) {
+	list contents;
+	getContents(contents, bboard);
+	int count = numInList(contents);
+	for (int i = 0x00; i < count; i++) {
+		obj item = contents[i];
 		if (getObjType(item) == 0x0EB0) {
 			if (hasObjVar(item, "isPkMsg")) {
 				return(item);
@@ -20,7 +20,7 @@ trigger pkpost {
 	if (Q47Z == NULL()) {
 		return(0x00);
 	}
-	obj Q58D = find_pk_message_in_contents(Q47Z);
+	obj Q58D = find_pk_post(Q47Z);
 	if (Q58D == NULL()) {
 		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
 		if (Q58D == NULL()) {

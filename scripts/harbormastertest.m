@@ -1,38 +1,38 @@
 inherits globals;
 
-function int can_player_unlock_house(obj house, obj Q5HY) {
-	obj house_door_object = NULL();
+function int user_has_ship_key(obj house, obj Q5HY) {
+	obj door = NULL();
 	if (hasObjListVar(house, "myhousedoors")) {
 		list doors;
 		getObjListVar(doors, house, "myhousedoors");
 		if (numInList(doors) > 0x00) {
-			house_door_object = doors[0x00];
+			door = doors[0x00];
 		}
 	} else {
 		if (hasObjVar(house, "myhousedoor")) {
-			house_door_object = getObjVar(house, "myhousedoor");
+			door = getObjVar(house, "myhousedoor");
 		}
 	}
-	if (house_door_object == NULL()) {
+	if (door == NULL()) {
 		return(0x00);
 	}
-	obj key_obj = mobileHasObjWithListObjOfObj(target_player, "whatIUnlock", house_door_object);
-	if (key_obj == NULL()) {
+	obj key = mobileHasObjWithListObjOfObj(mobile, "whatIUnlock", door);
+	if (key == NULL()) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function void create_ship_claim_ticket_description(obj Q62K, obj ship, loc where) {
+function void set_claim_ticket_desc(obj Q62K, obj ship, loc where) {
 	string desc = "a ship claim ticket";
-	loc location_coordinate;
-	string location_description;
-	int has_location_desc = getLocalizedDesc(location_description, location_coordinate, where, where);
-	if (has_location_desc) {
+	loc loc_out;
+	string loc_name;
+	int has_loc = getLocalizedDesc(loc_name, loc_out, where, where);
+	if (has_loc) {
 		concat(desc, " from ");
-		concat(desc, location_description);
+		concat(desc, loc_name);
 	}
-	setObjVar(ticket_object, "lookAtText", desc);
+	setObjVar(ticket, "lookAtText", desc);
 	return();
 }
 
@@ -57,7 +57,7 @@ function obj create_ship_claim_ticket(obj ship, loc where) {
 		string ship_name = getObjVar(ship, "mymultiname");
 		setObjVar(ticket, "mymultiname", ship_name);
 	}
-	create_ship_claim_ticket_description(ticket, ship, where);
+	set_claim_ticket_desc(ticket, ship, where);
 	setObjVar(ticket, "claimloc", where);
 	setObjVar(ticket, "shipobj", ship);
 	attachScript(ticket, "shipclaim");
@@ -65,9 +65,9 @@ function obj create_ship_claim_ticket(obj ship, loc where) {
 	return(ticket);
 }
 
-function void initiate_docking(obj user, obj Q4XN) {
-	barkTo(crystal_obj, user, "What ship do you want to dock?");
-	targetObj(user, crystal_obj);
+function void prompt_dock_ship(obj user, obj Q4XN) {
+	barkTo(npc, user, "What ship do you want to dock?");
+	targetObj(user, npc);
 	return();
 }
 
@@ -75,7 +75,7 @@ trigger speech("*") {
 	list Q69B;
 	split(Q69B, arg);
 	if (isInList(Q69B, "dock")) {
-		initiate_docking(speaker, this);
+		prompt_dock_ship(speaker, this);
 		return(0x00);
 	}
 	return(0x01);
@@ -94,7 +94,7 @@ trigger targetobj {
 	}
 	if (isMultiComp(usedon) && (hasObjVar(getMultiSlaveId(usedon), "myshiptype"))) {
 		obj ship = getMultiSlaveId(usedon);
-		if (can_player_unlock_house(ship, user)) {
+		if (user_has_ship_key(ship, user)) {
 			obj Q62K = create_ship_claim_ticket(ship, getLocation(this));
 			if (Q62K == NULL()) {
 				barkTo(this, user, "I could not dock the ship.");

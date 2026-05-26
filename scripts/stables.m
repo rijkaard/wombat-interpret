@@ -1,27 +1,27 @@
 inherits globals;
 
-forward void open_stable_conversation(obj , obj );
+forward void handle_stable_request(obj , obj );
 
 forward void claim_pets(obj , obj );
 
-function void duplicate_stable_npc() {
-	obj new_npc_copy = createGlobalNPCAtSpecificLoc(getTemplate(this), getLocation(this));
-	if (!isValid(new_npc_copy)) {
+function void respawn_self() {
+	obj new_npc = createGlobalNPCAtSpecificLoc(getTemplate(this), getLocation(this));
+	if (!isValid(new_npc)) {
 		return();
 	}
-	copyAllObjVars(new_npc_copy, this);
-	list container_contents_list;
-	getContents(container_contents_list, this);
-	debugMessage("Items found:" + numInList(container_contents_list));
-	for (int i = numInList(container_contents_list) - 0x01; i >= 0x00; i--) {
-		debugMessage(getName(container_contents_list[0x00]) + "(" + i + ")");
+	copyAllObjVars(new_npc, this);
+	list contents;
+	getContents(contents, this);
+	debugMessage("Items found:" + numInList(contents));
+	for (int i = numInList(contents) - 0x01; i >= 0x00; i--) {
+		debugMessage(getName(contents[0x00]) + "(" + i + ")");
 		int Q4Q1;
-		if (isMobile(container_contents_list[0x00])) {
-			Q4Q1 = putMobContainer(container_contents_list[0x00], new_npc_copy);
+		if (isMobile(contents[0x00])) {
+			Q4Q1 = putMobContainer(contents[0x00], new_npc);
 		} else {
-			Q4Q1 = putObjContainer(container_contents_list[0x00], new_npc_copy);
+			Q4Q1 = putObjContainer(contents[0x00], new_npc);
 		}
-		removeItem(container_contents_list, 0x00);
+		removeItem(contents, 0x00);
 	}
 	return();
 }
@@ -31,7 +31,7 @@ function int handle_armageddon(int Q52T) {
 	if (stage < 0x02) {
 		return(0x01);
 	}
-	duplicate_stable_npc();
+	respawn_self();
 	return(0x01);
 }
 
@@ -44,13 +44,13 @@ trigger message("stablescleanup") {
 	return(0x01);
 }
 
-function int obj_list_var_contains(obj target, string Q5FM, obj Q4NJ) {
-	if (!hasObjListVar(list_owner, list_var_name)) {
+function int obj_list_var_contains(obj obj_reveal, string Q5FM, obj Q4NJ) {
+	if (!hasObjListVar(m_target, var_name)) {
 		return(0x00);
 	}
 	list Q4Q1;
-	getObjListVar(Q4Q1, list_owner, list_var_name);
-	return(isInList(Q4Q1, item_object));
+	getObjListVar(Q4Q1, m_target, var_name);
+	return(isInList(Q4Q1, member));
 }
 
 trigger speech("*") {
@@ -60,7 +60,7 @@ trigger speech("*") {
 	list Q69B;
 	split(Q69B, arg);
 	if (isInList(Q69B, "stable")) {
-		open_stable_conversation(this, speaker);
+		handle_stable_request(this, speaker);
 		return(0x00);
 	}
 	if (isInList(Q69B, "claim")) {
@@ -70,16 +70,16 @@ trigger speech("*") {
 	return(0x01);
 }
 
-function void open_stable_conversation(obj this, obj speaker) {
+function void handle_stable_request(obj this, obj speaker) {
 	if (getMoney(speaker) < 0x1E) {
 		if (amtGoldInBank(speaker) < 0x1E) {
 			bark(this, "Thou dost not have 30 gold, not even in thy bank account.");
 			return();
 		}
 	}
-	list stable_contents_list;
-	getContents(stable_contents_list, this);
-	if (numInList(stable_contents_list) > 0x64) {
+	list stabled_animals;
+	getContents(stabled_animals, this);
+	if (numInList(stabled_animals) > 0x64) {
 		bark(this, "I am sorry, my stables are full.");
 		return();
 	}

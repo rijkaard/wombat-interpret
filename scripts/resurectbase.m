@@ -10,8 +10,8 @@ function int apply_resurrection(obj user, obj usedon) {
 		sfx(there, 0x0214, 0x00);
 		int notoriety_result = apply_spell_notoriety(user, usedon, 0x00, this);
 		success = 0x01;
-		setup_resurrection(user, usedon, 0x00, "It is possible for you to be resurrected now. Do you wish to try?");
+		offer_resurrect(user, usedon, 0x00, "It is possible for you to be resurrected now. Do you wish to try?");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

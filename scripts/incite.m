@@ -1,13 +1,13 @@
 inherits sk_table;
 
-function int is_creature_loyal(obj Q5H7) {
-	if (!hasObjVar(creature, "myBoss")) {
+function int is_too_loyal(obj Q5H7) {
+	if (!hasObjVar(npc, "myBoss")) {
 		return(0x00);
 	}
-	if (!hasObjVar(creature, "myLoyalty")) {
+	if (!hasObjVar(npc, "myLoyalty")) {
 		return(0x00);
 	}
-	int loyalty = getObjVar(creature, "myLoyalty");
+	int loyalty = getObjVar(npc, "myLoyalty");
 	if (loyalty < 0x01) {
 		return(0x00);
 	}
@@ -86,7 +86,7 @@ trigger targetobj {
 			barkTo(usedon, user, "You can't incite that!");
 			return(0x00);
 		}
-		if (is_creature_loyal(usedon)) {
+		if (is_too_loyal(usedon)) {
 			bark(this, "They are too loyal to their master to be provoked.");
 			return(0x00);
 		}

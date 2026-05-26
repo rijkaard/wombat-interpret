@@ -10,10 +10,10 @@ member obj crafter;
 
 member list recipe_indices;
 
-function void collect_metals_from_container(list metal, obj Q57Q) {
+function void collect_metals(list metal, obj Q57Q) {
 	clearList(metal);
-	for (int metal_type_id = 0x1BEF; metal_type_id <= 0x1BF4; metal_type_id++) {
-		getObjectsOfTypeIn(metal, container_obj, metal_type_id);
+	for (int type_id = 0x1BEF; type_id <= 0x1BF4; type_id++) {
+		getObjectsOfTypeIn(metal, container, type_id);
 	}
 	return();
 }
@@ -22,7 +22,7 @@ function int count_metal(obj Q57Q) {
 	int total = 0x00;
 	list metal;
 	clearList(metal);
-	collect_metals_from_container(metal, container);
+	collect_metals(metal, container);
 	for (int num = numInList(metal); num > 0x00; num--) {
 		int amount;
 		int result = getResource(amount, metal[0x00], "metal", 0x03, 0x02);
@@ -36,7 +36,7 @@ function void transfer_metal_to_item(obj Q4F0, obj crafter, int Q571) {
 	int total;
 	list metal;
 	clearList(metal);
-	collect_metals_from_container(metal, source);
+	collect_metals(metal, source);
 	for (int num = numInList(metal); num > 0x00; num--) {
 		int metal_qty;
 		obj metal_obj = metal[0x00];
@@ -59,26 +59,26 @@ function void transfer_metal_to_item(obj Q4F0, obj crafter, int Q571) {
 	return();
 }
 
-function int check_material_requirements(int Q5NY, int metal, int Q55Z) {
-	if (getArrayIntElem(0x00, 0x04, recipe_index) > metal) {
+function int can_craft(int Q5NY, int metal, int Q55Z) {
+	if (getArrayIntElem(0x00, 0x04, row) > metal) {
 		return(0x00);
 	}
-	if (getArrayIntElem(0x00, 0x05, recipe_index) > required_skill) {
+	if (getArrayIntElem(0x00, 0x05, row) > skill) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
-function void open_crafting_menu(obj user, string Q636) {
-	list recipe_list;
-	clearList(recipe_list);
+function void show_craft_menu(obj user, string Q636) {
+	list options;
+	clearList(options);
 	for (int i = 0x00; i < numInList(recipe_indices); i++) {
-		int recipe_index = recipe_indices[i];
-		append(recipe_list, getArrayIntElem(0x00, 0x00, recipe_index));
-		append(recipe_list, getArrayIntElem(0x00, 0x01, recipe_index));
-		append(recipe_list, getArrayStrElem(0x00, 0x02, recipe_index));
+		int row = recipe_indices[i];
+		append(options, getArrayIntElem(0x00, 0x00, row));
+		append(options, getArrayIntElem(0x00, 0x01, row));
+		append(options, getArrayStrElem(0x00, 0x02, row));
 	}
-	selectTypeAndHue(user, this, 0x00, callback_name, recipe_list);
+	selectTypeAndHue(user, this, 0x00, title, options);
 	return();
 }
 
@@ -99,7 +99,7 @@ function int collect_recipes(int metal, int Q55Z, int Q5VT, int Q5VN) {
 			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
 				break;
 			}
-			if (check_material_requirements(Q5NY, metal, Q55Z)) {
+			if (can_craft(Q5NY, metal, Q55Z)) {
 				append(recipe_indices, Q5NY);
 			}
 			Q5NY++;
@@ -108,35 +108,35 @@ function int collect_recipes(int metal, int Q55Z, int Q5VT, int Q5VN) {
 	return(Q5NY);
 }
 
-function int build_item_list(int Q5NY, int Q4HG, list Q65O) {
-	int debug_enabled = hasObjVar(this, "debugSkillInfo");
-	while (numInList(available_recipes)) {
-		setArrayIntElem(0x00, 0x00, recipe_index, available_recipes[0x00]);
-		setArrayIntElem(0x00, 0x03, recipe_index, skill_level);
-		obj sample_item = createNoResObjectAt(available_recipes[0x00], getLocation(this));
-		int required_resources = 0x00;
-		int Q4Q1 = getResource(required_resources, sample_item, "metal", 0x03, 0x00);
-		setArrayIntElem(0x00, 0x04, recipe_index, required_resources);
+function int register_item_recipes(int Q5NY, int Q4HG, list Q65O) {
+	int debug = hasObjVar(this, "debugSkillInfo");
+	while (numInList(types)) {
+		setArrayIntElem(0x00, 0x00, row, types[0x00]);
+		setArrayIntElem(0x00, 0x03, row, category);
+		obj temp_obj = createNoResObjectAt(types[0x00], getLocation(this));
+		int metal_cost = 0x00;
+		int Q4Q1 = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
+		setArrayIntElem(0x00, 0x04, row, metal_cost);
 		int val;
-		if (isReallyWeapon(sample_item)) {
-			val = required_resources + (getWeaponSpeed(sample_item) * getAverageDamage(sample_item) / 0x0C);
+		if (isReallyWeapon(temp_obj)) {
+			val = metal_cost + (getWeaponSpeed(temp_obj) * getAverageDamage(temp_obj) / 0x0C);
 		} else {
-			val = required_resources + (getMaxArmorClass(sample_item) * 0x02);
+			val = metal_cost + (getMaxArmorClass(temp_obj) * 0x02);
 		}
-		setArrayIntElem(0x00, 0x05, recipe_index, val);
-		string description = getNameByType(available_recipes[0x00]);
+		setArrayIntElem(0x00, 0x05, row, val);
+		string description = getNameByType(types[0x00]);
 		toUpper(description, 0x00, 0x01);
-		if (debug_enabled) {
-			description = description + ". $" + val + ", " + required_resources + " metal";
+		if (debug) {
+			description = description + ". $" + val + ", " + metal_cost + " metal";
 		} else {
-			description = "Build " + description + ", " + required_resources + " metal.";
+			description = "Build " + description + ", " + metal_cost + " metal.";
 		}
-		setArrayStrElem(0x00, 0x02, recipe_index, description);
-		deleteObject(sample_item);
-		removeItem(available_recipes, 0x00);
-		recipe_index++;
+		setArrayStrElem(0x00, 0x02, row, description);
+		deleteObject(temp_obj);
+		removeItem(types, 0x00);
+		row++;
 	}
-	return(recipe_index);
+	return(row);
 }
 
 function void init_recipe_table() {
@@ -159,12 +159,12 @@ function void init_recipe_table() {
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x13EB, 0x13EF, 0x13F0, 0x13EC;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x13BF, 0x36, "Build Chain Armor", 0x02;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x13BB, 0x13BE, 0x13BF;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x1415, 0x36, "Build Plate Armor", 0x02;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
@@ -172,14 +172,14 @@ function void init_recipe_table() {
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x140A, 0x140C, 0x140E, 0x1408, 0x1412;
-	idx = build_item_list(idx, 0x03, row);
+	idx = register_item_recipes(idx, 0x03, row);
 	row = 0x1413, 0x1414, 0x1410, 0x1411, 0x1415, 0x1C04;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x1B74, 0x36, "Build Shields", 0x01;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x1B73, 0x1B72, 0x1B7B, 0x1B78, 0x1B74, 0x1B76;
-	idx = build_item_list(idx, 0x01, row);
+	idx = register_item_recipes(idx, 0x01, row);
 	row = 0x0F45, 0x36, "Build Weapons", 0x01;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
@@ -187,22 +187,22 @@ function void init_recipe_table() {
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x0F51, 0x1441, 0x13FF, 0x1401, 0x13B6, 0x0F5E, 0x0F61, 0x13B9;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x13FB, 0x36, "Build Axes", 0x02;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x0F47, 0x0F49, 0x0F45, 0x1443, 0x0F4B, 0x13FB, 0x13B0;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x0F4D, 0x36, "Build Pole Arms", 0x02;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x1403, 0x0F62, 0x1405, 0x0F4D, 0x143F;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	row = 0x1407, 0x36, "Build Bludgeoning Weapons", 0x02;
 	setArrayElems(0x00, 0x00, idx, row);
 	idx++;
 	row = 0x0F5C, 0x143B, 0x1407, 0x1439, 0x143D;
-	idx = build_item_list(idx, 0x02, row);
+	idx = register_item_recipes(idx, 0x02, row);
 	debugMessage("BlackSmithing Loaded:  Allocated Rows= " + 0x3D + " Computed Rows:" + idx);
 	int min_val = 0x000F4240;
 	int max_val = 0x00;
@@ -245,16 +245,16 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function int check_anvil_and_forge(obj user) {
+function int has_anvil_and_forge(obj user) {
 	int has_anvil = 0x00;
 	int has_forge = 0x00;
-	list nearby_objects;
-	clearList(nearby_objects);
-	getObjectsInRange(nearby_objects, getLocation(user), 0x03);
-	int object_count = numInList(nearby_objects);
-	for (int i = 0x00; i < object_count; i++) {
-		int object_type = getObjType(nearby_objects[i]);
-		switch(object_type) {
+	list nearby;
+	clearList(nearby);
+	getObjectsInRange(nearby, getLocation(user), 0x03);
+	int count = numInList(nearby);
+	for (int i = 0x00; i < count; i++) {
+		int obj_type = getObjType(nearby[i]);
+		switch(obj_type) {
 		case 0x0FAF
 		case 0x0FB0
 			has_anvil = 0x01;
@@ -263,20 +263,20 @@ function int check_anvil_and_forge(obj user) {
 			has_forge = 0x01;
 			break;
 		}
-		if (object_type >= 0x197A) {
-			if (object_type <= 0x19A9) {
+		if (obj_type >= 0x197A) {
+			if (obj_type <= 0x19A9) {
 				has_forge = 0x01;
 			}
 		}
 	}
 	if (!has_anvil) {
-		string error_message = "You are not near an anvil";
+		string msg = "You are not near an anvil";
 		if (!has_forge) {
-			error_message = error_message + " or a forge.";
+			msg = msg + " or a forge.";
 		} else {
-			error_message = error_message + ".";
+			msg = msg + ".";
 		}
-		systemMessage(user, error_message);
+		systemMessage(user, msg);
 	} else {
 		if (!has_forge) {
 			systemMessage(user, "You are not near a forge.");
@@ -287,10 +287,10 @@ function int check_anvil_and_forge(obj user) {
 
 trigger targetobj {
 	cleanup();
-	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+	if (check_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
-	if (!check_anvil_and_forge(user)) {
+	if (!has_anvil_and_forge(user)) {
 		return(0x00);
 	}
 	if (isWeapon(usedon) && hasResource(usedon, resourceTypeToId("metal"))) {
@@ -325,7 +325,7 @@ trigger targetobj {
 			Q4Q1 = setWeaponMaxHP(usedon, Q56H);
 			Q4Q1 = setWeaponCurHP(usedon, Q4G6);
 		}
-		if (consume_item_durability(user, this)) {
+		if (drain_tool_life(user, this)) {
 			deleteObject(this);
 		}
 		return(0x00);
@@ -335,7 +335,7 @@ trigger targetobj {
 }
 
 trigger use {
-	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+	if (check_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
 	if (hasObjVar(this, "inUse")) {
@@ -353,12 +353,12 @@ trigger use {
 	int Q5E6;
 	int Q620;
 	int i;
-	if (check_anvil_and_forge(user)) {
+	if (has_anvil_and_forge(user)) {
 		int Q5TE = getSkillLevelReal(user, 0x07);
 		int Q56Z = count_metal(user);
 		clearList(recipe_indices);
 		int Q5Z4 = collect_recipes(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
-		open_crafting_menu(user, "What would you like to do?");
+		show_craft_menu(user, "What would you like to do?");
 	} else {
 		cleanup();
 	}
@@ -366,7 +366,7 @@ trigger use {
 }
 
 trigger typeselected(0x00) {
-	if (is_feature_disabled(user, "The blacksmith skill", 0x00)) {
+	if (check_disabled(user, "The blacksmith skill", 0x00)) {
 		return(0x00);
 	}
 	removeCallback(this, 0x4A);
@@ -395,7 +395,7 @@ trigger typeselected(0x00) {
 	int Q56Z = count_metal(user);
 	int Q5TE = getSkillLevelReal(user, 0x07);
 	int Q5Z4 = collect_recipes(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
-	open_crafting_menu(user, getArrayStrElem(0x00, 0x02, Q5NY));
+	show_craft_menu(user, getArrayStrElem(0x00, 0x02, Q5NY));
 	return(0x00);
 }
 
@@ -468,11 +468,11 @@ function void craft_item() {
 		int avg_damage = getAverageDamage(new_item);
 		if (avg_damage > 0x00) {
 			int damage_modifier = avg_damage * (quality_pct - 0x64) / 0x64;
-			add_weapon_class_modifiers(this, 0x00, 0x00, damage_modifier, 0x00);
+			adjust_weapon_class(this, 0x00, 0x00, damage_modifier, 0x00);
 		}
 	}
 	cleanup();
-	if (consume_item_durability(crafter, this)) {
+	if (drain_tool_life(crafter, this)) {
 		deleteObject(this);
 	}
 	return();

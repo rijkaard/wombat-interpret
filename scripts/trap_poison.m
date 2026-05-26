@@ -7,7 +7,7 @@ trigger creation {
 }
 
 trigger message("removeTrap") {
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_poison");
 	return(0x00);
 }
@@ -25,7 +25,7 @@ trigger message("triggerTrap") {
 	setObjVar(user, "poison_strength", Q52T);
 	attachScript(user, "poisoned");
 	receiveUnhealthyActionFrom(user, this);
-	clear_trap_vars();
+	clear_trap();
 	detachScript(this, "trap_poison");
 	return(0x01);
 }

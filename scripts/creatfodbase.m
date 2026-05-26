@@ -11,6 +11,6 @@ function int create_food_at(obj user, loc place) {
 		sfx(place, 0x01E2, 0x00);
 		success = 0x01;
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

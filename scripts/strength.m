@@ -6,12 +6,12 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
 	begin_targeting(user, this);
-	target_object_direct(user, this);
+	target_friendly_obj(user, this);
 	return(0x00);
 }
 
@@ -22,7 +22,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+	if (check_visible_range(user, usedon, 0x0C)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
@@ -35,7 +35,7 @@ trigger targetobj {
 				apply_strength_spell(user, usedon);
 			}
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);
@@ -48,9 +48,9 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	if (has_magic_reflection(user, target)) {
+	if (is_reflected(user, target)) {
 		apply_strength_spell(target, user);
-		remove_reflection_effect(target);
+		remove_reflection(target);
 	} else {
 		apply_strength_spell(user, target);
 	}

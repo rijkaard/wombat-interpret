@@ -11,9 +11,9 @@ function int get_kill_count(obj killer) {
 	if (!hasObjListVar(killer, "killcount")) {
 		return(0x00);
 	}
-	list victim_name_list;
-	getObjListVar(victim_name_list, killer, "killcount");
-	return(numInList(victim_name_list));
+	list kills;
+	getObjListVar(kills, killer, "killcount");
+	return(numInList(kills));
 }
 
 trigger time("hour:12") {
@@ -33,18 +33,18 @@ trigger time("hour:12") {
 	return(0x01);
 }
 
-function void penalize_player_stats(obj Q5HY) {
+function void penalize_skills_stats(obj Q5HY) {
 	if (0x00) {
-		bark(target_player, "Penalizing stats.");
+		bark(m_target, "Penalizing stats.");
 	}
 	for (int i = 0x00; i < 0x2E; i++) {
-		loseSkillLevel(target_player, i, (getSkillLevel(target_player, i) / 0x0A));
+		loseSkillLevel(m_target, i, (getSkillLevel(m_target, i) / 0x0A));
 	}
 	int Q4Q1;
 	for (i = 0x00; i < 0x03; i++) {
-		Q4Q1 = modifyRealStat(target_player, i, (0x00 - getRealStat(target_player, i) / 0x0A));
+		Q4Q1 = modifyRealStat(m_target, i, (0x00 - getRealStat(m_target, i) / 0x0A));
 	}
-	removeObjVar(target_player, "killcount");
+	removeObjVar(m_target, "killcount");
 	return();
 }
 
@@ -74,7 +74,7 @@ trigger death {
 	}
 	setObjVar(head, "bountyObjID", this);
 	setObjVar(head, "bountyClaimant", attacker);
-	penalize_player_stats(this);
+	penalize_skills_stats(this);
 	shortCallback(this, 0x7F, 0x01);
 	return(0x01);
 }

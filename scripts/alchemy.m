@@ -43,7 +43,7 @@ function void fill_bottle(obj Q4NO, obj user) {
 	}
 	int power = reagent_data[0x02];
 	setObjVar(potion, "power", power);
-	set_look_at_text(potion, article);
+	set_look_text(potion, article);
 	string script_name = reagent_data[0x03];
 	if (script_name == "") {
 		script_name = potion_type;

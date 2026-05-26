@@ -2,7 +2,7 @@ inherits spelskil;
 
 function int apply_protection_effect(obj user, obj usedon) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int duration;
 		int defenseBonus;
 		loc caster_loc = getLocation(user);
@@ -27,6 +27,6 @@ function int apply_protection_effect(obj user, obj usedon) {
 			success = 0x01;
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

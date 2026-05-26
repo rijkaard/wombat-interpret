@@ -14,7 +14,7 @@ trigger decay {
 	return(0x00);
 }
 
-function void setup_callback_timer() {
+function void schedule_periodic_callback() {
 	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
 	return();
 }
@@ -65,7 +65,7 @@ trigger destroyed {
 function void send_bounty_info(obj recipient) {
 	list args = subject, bounty, killer_name;
 	bark(this, "messaging via probe to (" + objtoint(recipient) + ").");
-	send_delayed_message(recipient, "bountyInfo", args);
+	relay_message(recipient, "bountyInfo", args);
 	return();
 }
 
@@ -74,7 +74,7 @@ trigger message("setBountyActivity") {
 		return(0x01);
 	}
 	is_active = oprlist(args, 0x01);
-	setup_callback_timer();
+	schedule_periodic_callback();
 	broadcast_bounty_update();
 	return(0x01);
 }
@@ -97,7 +97,7 @@ trigger message("addBounty") {
 			copyList(descriptor_list, args[0x04]);
 		}
 	}
-	setup_callback_timer();
+	schedule_periodic_callback();
 	return(0x00);
 }
 

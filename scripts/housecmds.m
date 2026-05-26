@@ -2,7 +2,7 @@ inherits housestuff;
 
 trigger speech("*i wish to lock this down*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Lock what down?");
@@ -14,7 +14,7 @@ trigger speech("*i wish to lock this down*") {
 
 trigger speech("*i wish to release this*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Choose the item you wish to release");
@@ -26,7 +26,7 @@ trigger speech("*i wish to release this*") {
 
 trigger speech("*i wish to secure this*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Choose the item you wish to secure");
@@ -38,7 +38,7 @@ trigger speech("*i wish to secure this*") {
 
 trigger speech("*i wish to unsecure this*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Choose the item you wish to unsecure");
@@ -50,7 +50,7 @@ trigger speech("*i wish to unsecure this*") {
 
 trigger speech("*i ban thee*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Target the individual to ban from this house.");
@@ -62,7 +62,7 @@ trigger speech("*i ban thee*") {
 
 trigger speech("*remove thyself*") {
 	obj multi = getMultiSlaveId(this);
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		return(0x01);
 	}
 	systemMessage(speaker, "Target the individual to eject from this house.");
@@ -84,7 +84,7 @@ trigger targetobj {
 
 	obj multi = getMultiSlaveId(this);
 
-	if (!mobile_has_house_key(multi, speaker)) {
+	if (!has_house_key(multi, speaker)) {
 		systemMessage(speaker, "You must be in your house to do this.");
 		return(0x01);
 	}

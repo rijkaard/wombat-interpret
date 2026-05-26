@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
@@ -22,7 +22,7 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (validate_target_in_range(user, usedon, 0x00)) {
+	if (check_target_in_range(user, usedon, 0x00)) {
 		if (isMobile(usedon)) {
 			barkToHued(user, user, 0x22, "You cannot cast this on a being.");
 			return(0x00);
@@ -33,7 +33,7 @@ trigger targetobj {
 		if (try_cast_spell(user, getLocation(usedon), this)) {
 			cast_magic_trap(user, usedon);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);

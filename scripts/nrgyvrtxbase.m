@@ -11,7 +11,7 @@ function int summon_energy_vortex(obj user, loc place) {
 	getObjectsAt(objects_at_target, place);
 	if (numInList(objects_at_target) == 0x00) {
 		if (!getCompileFlag(0x01)) {
-			report_crime_at_location(user, summon_loc, 0x02, 0x00);
+			report_loc_aggression(user, summon_loc, 0x02, 0x00);
 		}
 		summon_loc = place;
 		obj vortex = createGlobalNPCAt(0x023D, summon_loc, 0x00);
@@ -28,6 +28,6 @@ function int summon_energy_vortex(obj user, loc place) {
 	} else {
 		barkTo(user, user, "That location is blocked.");
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

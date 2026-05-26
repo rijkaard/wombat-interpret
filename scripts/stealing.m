@@ -9,7 +9,7 @@ trigger callback(0x4D) {
 	return(0x00);
 }
 
-function int is_restricted_steal_item(obj item) {
+function int is_unstealable(obj item) {
 	if (getObjType(item) == 0x0FA6) {
 		return(0x01);
 	}
@@ -118,12 +118,12 @@ trigger oortargetobj {
 		systemMessage(user, "You can't steal that.");
 		return(0x00);
 	}
-	if (is_restricted_steal_item(usedon)) {
+	if (is_unstealable(usedon)) {
 		systemMessage(user, "You can't steal that.");
 		return(0x00);
 	}
 	if (containedBy(usedon) != NULL()) {
-		if (is_restricted_steal_item(usedon)) {
+		if (is_unstealable(usedon)) {
 			systemMessage(user, "You can't steal that.");
 			return(0x00);
 		}

@@ -18,13 +18,13 @@ trigger targetloc {
 	}
 	if (objtype == 0x00) {
 		int Q62L = getTileAt(place);
-		if (is_wieldable_armor(Q62L)) {
+		if (is_minable_tile(Q62L)) {
 			prepare_mining_at(user, place);
 		} else {
 			systemMessage(user, "You can't mine there.");
 		}
 	} else {
-		if (is_slashing_weapon(objtype)) {
+		if (is_minable_object(objtype)) {
 			prepare_mining_at(user, place);
 		} else {
 			systemMessage(user, "You can't mine that.");
@@ -33,7 +33,7 @@ trigger targetloc {
 	return(0x00);
 }
 
-function void begin_mining(obj user) {
+function void start_mine_animation(obj user) {
 	if (getItemAtSlot(user, 0x19) != NULL()) {
 		systemMessage(user, "You can't mine while riding.");
 		return();
@@ -59,7 +59,7 @@ function void prepare_mining_at(obj user, loc place) {
 	setObjVar(this, "mineLoc", place);
 	removeCallback(this, 0x72);
 	removeCallback(this, 0x73);
-	begin_mining(user);
+	start_mine_animation(user);
 	return();
 }
 
@@ -112,7 +112,7 @@ trigger callback(0x72) {
 	} else {
 		systemMessage(user, "You dig some ore and put it at your feet.");
 	}
-	if (consume_item_durability(user, this)) {
+	if (drain_tool_life(user, this)) {
 		deleteObject(this);
 	}
 	return(0x00);

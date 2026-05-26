@@ -43,17 +43,17 @@ function int apply_mark(obj user, obj usedon) {
 	int success = 0x00;
 	if (validate_mark_target(user, usedon)) {
 		loc user_loc = getLocation(user);
-		if (is_teleport_destination_allowed(user_loc)) {
+		if (can_teleport_in(user_loc)) {
 			success = 0x01;
 			setObjVar(usedon, "markLoc", user_loc);
-			list args;
-			message(usedon, "marked", args);
+			list f_args;
+			message(usedon, "marked", f_args);
 			doLocAnimation(getLocation(usedon), 0x3779, 0x0A, 0x0F, 0x00, 0x00);
 			sfx(user_loc, 0x01FA, 0x00);
 		} else {
 			systemMessage(user, "Thy spell doth not appear to work...");
 		}
 	}
-	trigger_mana_drain(this);
+	schedule_cleanup(this);
 	return(success);
 }

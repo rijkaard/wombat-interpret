@@ -6,7 +6,7 @@ trigger use {
 }
 
 trigger message("castspell") {
-	obj user = extract_user_from_container(this, args);
+	obj user = get_caster_2(this, args);
 	if (!isValid(user)) {
 		return(0x00);
 	}
@@ -22,17 +22,17 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	if (!validate_telekinesis_target(user, usedon)) {
+	if (!validate_target(user, usedon)) {
 		return(0x00);
 	}
-	if (validate_target_visibility_and_range(user, usedon, 0x0C)) {
+	if (check_visible_range(user, usedon, 0x0C)) {
 		if (!check_and_consume_reagents(user, this)) {
 			return(0x00);
 		}
 		if (try_cast_spell(user, getLocation(usedon), this)) {
 			apply_telekinesis(user, usedon);
 		} else {
-			display_spell_fizzle_effect(user);
+			fizzle_spell(user);
 		}
 	}
 	return(0x00);

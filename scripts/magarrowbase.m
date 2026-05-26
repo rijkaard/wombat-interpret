@@ -4,11 +4,11 @@ member int reflected;
 
 member obj caster;
 
-member obj target;
+member obj m_target;
 
 function int cast_magic_arrow(obj user, obj usedon, int Q5NM) {
 	int success = 0x00;
-	if (is_valid_spell_target(usedon)) {
+	if (is_targetable_mobile(usedon)) {
 		int damage;
 		loc user_loc = getLocation(user);
 		loc there = getLocation(usedon);
@@ -16,18 +16,18 @@ function int cast_magic_arrow(obj user, obj usedon, int Q5NM) {
 		success = 0x01;
 		doMissile_Mob2Mob(user, usedon, 0x36E4, 0x05, 0x00, 0x00);
 		sfx(user_loc, 0x01E5, 0x00);
-		target = usedon;
+		m_target = usedon;
 		caster = user;
-		handle_pvp_crime_report(user, usedon, 0x02, reflected);
+		report_obj_aggression(user, usedon, 0x02, refl_param);
 		callback(this, 0x01, 0x19);
-		reflected = reflected;
+		reflected = refl_param;
 	}
-	trigger_mana_drain_if_enabled(this, success);
+	schedule_cleanup_if_miss(this, success);
 	return(success);
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, target, 0x01, reflected);
-	trigger_mana_drain(this);
+	int Q527 = apply_spell_damage(this, caster, m_target, 0x01, reflected);
+	schedule_cleanup(this);
 	return(0x00);
 }
