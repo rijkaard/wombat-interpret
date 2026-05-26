@@ -15,7 +15,7 @@ function int validate_gate_target(obj user, obj usedon) {
 	return(0x01);
 }
 
-function loc get_cast_dest(loc Q65F) {
+function loc get_cast_dest(loc src) {
 	return(src);
 }
 

@@ -25,16 +25,16 @@ trigger speech("*") {
 	list args;
 	split(args, arg);
 	if (numInList(args) == 0x03) {
-		string Q44J = args[0x00];
-		string Q44K = args[0x01];
-		string Q44L = args[0x02];
-		if ((Q44J == "Kal") && (Q44K == "Corp") && (Q44L == "Xen")) {
+		string word1 = args[0x00];
+		string word2 = args[0x01];
+		string word3 = args[0x02];
+		if ((word1 == "Kal") && (word2 == "Corp") && (word3 == "Xen")) {
 			clear_cast_timeout(this);
 			attachScript(speaker, "sumdead");
-			list Q56O;
-			appendToList(Q56O, this);
-			appendToList(Q56O, speaker);
-			message(speaker, "startcasting", Q56O);
+			list cast_args;
+			appendToList(cast_args, this);
+			appendToList(cast_args, speaker);
+			message(speaker, "startcasting", cast_args);
 		}
 	}
 	return(0x01);

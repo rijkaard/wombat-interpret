@@ -13,12 +13,12 @@ function obj get_vendor() {
 
 function void cleanup() {
 	if (isContainer(this)) {
-		list Q4E4;
-		getContents(Q4E4, this);
-		while (numInList(Q4E4)) {
+		list contents;
+		getContents(contents, this);
+		while (numInList(contents)) {
 			list args;
-			message(Q4E4[0x00], "cleanup", args);
-			removeItem(Q4E4, 0x00);
+			message(contents[0x00], "cleanup", args);
+			removeItem(contents, 0x00);
 		}
 	}
 	removeObjVar(this, "vendedOwner");
@@ -72,16 +72,16 @@ function int can_remove_from_sale(obj t) {
 				return(0x01);
 			}
 		} else {
-			list Q4E4;
-			getContents(Q4E4, t);
-			for (int i = numInList(Q4E4); i; i--) {
-				if ((!hasScript(Q4E4[0x00], "vended")) || ((!hasObjVar(Q4E4[0x00], "vendedPrice")))) {
-					if (!can_remove_from_sale(Q4E4[0x00])) {
+			list contents;
+			getContents(contents, t);
+			for (int i = numInList(contents); i; i--) {
+				if ((!hasScript(contents[0x00], "vended")) || ((!hasObjVar(contents[0x00], "vendedPrice")))) {
+					if (!can_remove_from_sale(contents[0x00])) {
 						barkTo(get_owner(), get_owner(), "To be not for sale, all contents of a container must be for sale.");
 						return(0x00);
 					}
 				}
-				removeItem(Q4E4, 0x00);
+				removeItem(contents, 0x00);
 			}
 		}
 		return(0x01);
@@ -89,12 +89,12 @@ function int can_remove_from_sale(obj t) {
 	if (is_keyring(t)) {
 		return(0x01);
 	}
-	obj Q47J = containedBy(t);
-	if (!isValid(Q47J)) {
+	obj parent = containedBy(t);
+	if (!isValid(parent)) {
 		bark(get_owner(), "It's not in a container.");
 		return(0x00);
 	}
-	if (hasObjVar(Q47J, "vendedPrice")) {
+	if (hasObjVar(parent, "vendedPrice")) {
 		return(0x01);
 	}
 	barkTo(get_owner(), get_owner(), "Only the following items may be made not-for-sale: books, containers, keyrings, and items in a for-sale container.");
@@ -103,15 +103,15 @@ function int can_remove_from_sale(obj t) {
 
 function void checkStatus() {
 	if (isContainer(this)) {
-		list Q4E4;
-		getContents(Q4E4, this);
-		while (numInList(Q4E4)) {
+		list contents;
+		getContents(contents, this);
+		while (numInList(contents)) {
 			list args;
-			if (!hasScript(Q4E4[0x00], "vended")) {
-				attachScript(Q4E4[0x00], "vended");
+			if (!hasScript(contents[0x00], "vended")) {
+				attachScript(contents[0x00], "vended");
 			}
-			message(Q4E4[0x00], "checkStatus", args);
-			removeItem(Q4E4, 0x00);
+			message(contents[0x00], "checkStatus", args);
+			removeItem(contents, 0x00);
 		}
 	}
 	if (get_price() < 0x00) {
@@ -143,10 +143,10 @@ trigger textentry(0x1A) {
 	if (price > 0x000F4240) {
 		price = 0x000F4240;
 	}
-	string Q5WX = price;
-	string Q5G1 = text;
-	removePrefix(text, Q5WX);
-	if (Q5G1 == text) {
+	string price_str = price;
+	string original_text = text;
+	removePrefix(text, price_str);
+	if (original_text == text) {
 		if (can_remove_from_sale(this)) {
 			price = 0x00 - 0x01;
 		} else {
@@ -213,15 +213,15 @@ trigger message("checkStatus") {
 }
 
 trigger lookedat {
-	string Q5KK = get_price();
+	string price_str = get_price();
 	if (get_price() == 0x00) {
-		Q5KK = "FREE!";
+		price_str = "FREE!";
 	}
 	if (get_price() < 0x00) {
-		Q5KK = "Not for sale.";
+		price_str = "Not for sale.";
 		if (!can_remove_from_sale(this)) {
 			setObjVar(this, "vendedPrice", getValue(this));
-			Q5KK = get_price();
+			price_str = get_price();
 		}
 	}
 	string desc = "";
@@ -229,7 +229,7 @@ trigger lookedat {
 		desc = getObjVar(this, "description");
 		desc = desc + ".  ";
 	}
-	barkTo(this, looker, desc + "Cost:" + Q5KK);
+	barkTo(this, looker, desc + "Cost:" + price_str);
 	return(0x01);
 }
 
@@ -250,10 +250,10 @@ trigger message("cleanup") {
 
 trigger message("purchase") {
 	obj user = args[0x00];
-	int Q4Q1;
+	int result;
 	if (user == get_owner()) {
 		systemMessage(user, "You take the item.");
-		Q4Q1 = putObjContainer(this, getBackpack(user));
+		result = putObjContainer(this, getBackpack(user));
 		cleanup();
 		return(0x00);
 	}
@@ -265,7 +265,7 @@ trigger message("purchase") {
 	}
 	if (price == 0x00) {
 		systemMessage(user, "You take " + getName(this) + ".");
-		Q4Q1 = putObjContainer(this, getBackpack(user));
+		result = putObjContainer(this, getBackpack(user));
 		cleanup();
 		return(0x00);
 	}
@@ -276,7 +276,7 @@ trigger message("purchase") {
 			systemMessage(user, "You purchase " + getName(this) + ".");
 		} else {
 			if (price <= amtGoldInBank(user)) {
-				Q4Q1 = withdrawFromBank(user, price);
+				result = withdrawFromBank(user, price);
 				gold = transferGenericToContainer(vendor, user, 0x0EED, price);
 				systemMessage(user, "You purchase " + getName(this) + " with the gold in your bank account.");
 			} else {
@@ -297,16 +297,16 @@ trigger message("purchase") {
 			append(goldQuantityList, price);
 			break;
 		}
-		obj Q4FL = goldOwnerList[i];
-		if (get_owner() == Q4FL) {
-			int Q5WE = goldQuantityList[i];
-			setItem(goldQuantityList, Q5WE + price, i);
+		obj owner_entry = goldOwnerList[i];
+		if (get_owner() == owner_entry) {
+			int existing_qty = goldQuantityList[i];
+			setItem(goldQuantityList, existing_qty + price, i);
 			break;
 		}
 	}
 	setObjVar(vendor, "goldOwnerList", goldOwnerList);
 	setObjVar(vendor, "goldQuantityList", goldQuantityList);
-	Q4Q1 = putObjContainer(this, getBackpack(user));
+	result = putObjContainer(this, getBackpack(user));
 	cleanup();
 	return(0x00);
 }

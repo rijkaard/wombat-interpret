@@ -82,18 +82,18 @@ function void sync_guild_info(obj this) {
 }
 
 trigger message("updateGuildInfo") {
-	int Q4ZH = args[0x00];
-	string Q43M = args[0x01];
-	string Q43L = args[0x02];
-	int Q43N = args[0x03];
-	string Q43O = args[0x04];
-	obj Q42J = args[0x05];
+	int is_member = args[0x00];
+	string guild_name = args[0x01];
+	string new_abbrev = args[0x02];
+	int guild_type = args[0x03];
+	string guild_title = args[0x04];
+	obj guildmaster = args[0x05];
 	string gmTitle = args[0x06];
-	list Q4FR;
+	list opposing_guilds;
 	sendToNearbyPlayers(this, 0x00);
-	copyList(Q4FR, args[0x07]);
-	setObjVar(this, "opposingGuilds", Q4FR);
-	if (Q42J == this) {
+	copyList(opposing_guilds, args[0x07]);
+	setObjVar(this, "opposingGuilds", opposing_guilds);
+	if (guildmaster == this) {
 		setObjVar(this, "isGuildmaster", 0x01);
 		setObjVar(this, "gmTitle", gmTitle);
 	} else {
@@ -103,35 +103,35 @@ trigger message("updateGuildInfo") {
 	if (!hasObjVar(this, "guildName")) {
 		setObjVar(this, "guildName", "unaffiliated");
 	}
-	if (Q43M != guildName()) {
-		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + Q43M + ".");
-		setObjVar(this, "guildName", Q43M);
+	if (guild_name != guildName()) {
+		systemMessage(this, "The name of your guild has changed from " + guildName() + " to " + guild_name + ".");
+		setObjVar(this, "guildName", guild_name);
 	}
 	if (!hasObjVar(this, "guildAbbreviation")) {
 		setObjVar(this, "guildAbbreviation", guildName());
 	}
-	if (Q43L != guild_abbrev()) {
-		systemMessage(this, "Your guild abbreviation has changed from " + guild_abbrev() + " to " + Q43L + ".");
-		setObjVar(this, "guildAbbreviation", Q43L);
+	if (new_abbrev != guild_abbrev()) {
+		systemMessage(this, "Your guild abbreviation has changed from " + guild_abbrev() + " to " + new_abbrev + ".");
+		setObjVar(this, "guildAbbreviation", new_abbrev);
 	}
 	if (!hasObjVar(this, "myGuildTitle")) {
 		setObjVar(this, "myGuildTitle", " ");
 	}
-	if (Q43O != myGuildTitle()) {
-		systemMessage(this, "You have been given a new guild title: " + Q43O + ".");
-		setObjVar(this, "myGuildTitle", Q43O);
+	if (guild_title != myGuildTitle()) {
+		systemMessage(this, "You have been given a new guild title: " + guild_title + ".");
+		setObjVar(this, "myGuildTitle", guild_title);
 	}
-	if (Q43N != get_guild_type()) {
-		systemMessage(this, "Your guild is now " + get_guild_label(Q43N) + " guild.");
+	if (guild_type != get_guild_type()) {
+		systemMessage(this, "Your guild is now " + get_guild_label(guild_type) + " guild.");
 	}
 	sendToNearbyPlayers(this, 0x00);
-	if (check_guild_requirements(this, Q43N)) {
-		if (Q43N != get_guild_type()) {
+	if (check_guild_requirements(this, guild_type)) {
+		if (guild_type != get_guild_type()) {
 			message(this, "removedFromSpecialGuild", args);
-			setObjVar(this, "guildType", Q43N);
-			string Q5IV = get_guild_script(Q43N);
-			if (Q5IV != "") {
-				attachScript(this, Q5IV);
+			setObjVar(this, "guildType", guild_type);
+			string guild_script = get_guild_script(guild_type);
+			if (guild_script != "") {
+				attachScript(this, guild_script);
 				message(this, "addedToSpecialGuild", args);
 			}
 		}
@@ -140,7 +140,7 @@ trigger message("updateGuildInfo") {
 		resign_from_guild(this);
 		return(0x01);
 	}
-	if (!Q4ZH) {
+	if (!is_member) {
 		systemMessage(this, "You have been dismissed from " + guildName() + ".");
 		message(this, "removedFromGuild", args);
 	}
@@ -167,14 +167,14 @@ trigger message("removedFromGuild") {
 }
 
 trigger message("guildMessage") {
-	string Q65L = args[0x00];
-	systemMessage(this, "Guild message: " + Q65L);
+	string msg = args[0x00];
+	systemMessage(this, "Guild message: " + msg);
 	return(0x01);
 }
 
 trigger message("globalGuildMessage") {
-	string Q65L = args[0x00];
-	systemMessage(this, "Guild message: " + Q65L);
+	string msg = args[0x00];
+	systemMessage(this, "Guild message: " + msg);
 	return(0x01);
 }
 
@@ -207,28 +207,28 @@ trigger textentry(0x21) {
 	getObjListVar(canReportNameList, this, "canReportNameList");
 	list canReportIdList;
 	getObjListVar(canReportIdList, this, "canReportIdList");
-	int Q4Q1;
+	int result;
 	list args;
 	debugMessage("button=" + button);
 	if (button == 0x01) {
 		obj player = canReportIdList[0x00];
-		string Q5IU = canReportNameList[0x00];
+		string suspect_name = canReportNameList[0x00];
 		debugMessage("text='" + text + "'");
-		int Q48Z = text;
-		string Q5CA = Q48Z;
-		if (text == Q5CA) {
-			int Q55W = amtGoldInBank(this);
-			if (Q48Z > Q55W) {
-				Q48Z = Q55W;
+		int bounty = text;
+		string bounty_str = bounty;
+		if (text == bounty_str) {
+			int bank_gold = amtGoldInBank(this);
+			if (bounty > bank_gold) {
+				bounty = bank_gold;
 			}
-			if (Q48Z > 0x00) {
-				Q4Q1 = withdrawAndDestroy(this, Q48Z);
+			if (bounty > 0x00) {
+				result = withdrawAndDestroy(this, bounty);
 				obj bountyInfo = createNoResObjectAt(0x01, getLocation(this));
 				setObjVar(bountyInfo, "subject", player);
 				attachScript(bountyInfo, "bountyinfo");
-				args = player, Q48Z, 0x00, Q5IU;
+				args = player, bounty, 0x00, suspect_name;
 				message(bountyInfo, "addBounty", args);
-				Q4Q1 = teleport(bountyInfo, getRelayLoc(player));
+				result = teleport(bountyInfo, getRelayLoc(player));
 				if (isValid(bountyInfo)) {
 					clearList(args);
 					message(bountyInfo, "teleported", args);
@@ -237,7 +237,7 @@ trigger textentry(0x21) {
 		}
 		args = getAdjFame(this);
 		relay_message(player, "murderReport", args);
-		Q4Q1 = addToObjVarListSet(this, "recentlyReported", player);
+		result = addToObjVarListSet(this, "recentlyReported", player);
 		callbackAdvanced(this, 0x04B0, 0x11, 0x04);
 	}
 	removeItem(canReportIdList, 0x00);
@@ -266,8 +266,8 @@ trigger message("refreshAggression") {
 }
 
 trigger message("refreshCriminal") {
-	loc Q4F5 = args[0x00];
-	committedCrimeAt(this, Q4F5, 0x01E0)return(0x00);
+	loc crime_loc = args[0x00];
+	committedCrimeAt(this, crime_loc, 0x01E0)return(0x00);
 }
 
 trigger message("changeReputation") {
@@ -277,23 +277,23 @@ trigger message("changeReputation") {
 }
 
 trigger message("murderReport") {
-	int Q67H = args[0x00];
+	int reporter_fame = args[0x00];
 	int murderCount = 0x01 + getMurderCount(this);
 	if (murderCount >= 0x05) {
 		if (murderCount == 0x05) {
 			systemMessage(this, "You are now known as a murderer!");
 		}
-		int Q4UR = 0x00;
-		int Q4UT = 0x00;
-		obj Q4UP = getItemAtSlot(this, 0x0B);
-		if (Q4UP != NULL()) {
-			Q4UR = getHue(Q4UP);
-			Q4UT = getObjType(Q4UP);
+		int hair_hue = 0x00;
+		int hair_type = 0x00;
+		obj hair = getItemAtSlot(this, 0x0B);
+		if (hair != NULL()) {
+			hair_hue = getHue(hair);
+			hair_type = getObjType(hair);
 		}
-		args = this, murderCount, getSex(this), Q4UT, Q4UR, getHue(this);
+		args = this, murderCount, getSex(this), hair_type, hair_hue, getHue(this);
 		multiMessageToLoc(getRelayLoc(this), "updateBountyDesc", args);
 	}
-	changeKarma(this, 0x00 - Q67H);
+	changeKarma(this, 0x00 - reporter_fame);
 	setMurderCount(this, murderCount);
 	callbackAdvanced(this, 0x0001C200, 0x11, 0x03);
 	return(0x00);
@@ -327,17 +327,17 @@ function void clear_bounty_state() {
 
 trigger callback(0x8D) {
 	if (hasObjVar(this, "bountyGuardId")) {
-		obj Q4UF = getObjVar(this, "bountyGuardId");
-		string Q5IU = getObjVar(this, "bountyPlayerName");
-		string Q58D = "There was no bounty on " + Q5IU + ".";
+		obj guard = getObjVar(this, "bountyGuardId");
+		string player_name = getObjVar(this, "bountyPlayerName");
+		string msg = "There was no bounty on " + player_name + ".";
 		clear_bounty_state();
-		if (isValid(Q4UF)) {
-			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
-				bark(Q4UF, Q58D);
+		if (isValid(guard)) {
+			if (getDistanceInTiles(getLocation(guard), getLocation(this)) < 0x0A) {
+				bark(guard, msg);
 				return(0x00);
 			}
 		}
-		systemMessage(this, Q58D);
+		systemMessage(this, msg);
 	}
 	clear_bounty_state();
 	return(0x01);
@@ -358,25 +358,25 @@ trigger speech("*guards*") {
 }
 
 trigger message("bountyInfo") {
-	obj Q5IS = args[0x00];
+	obj subject = args[0x00];
 	int bounty = args[0x01];
-	string Q5IU = args[0x02];
+	string player_name = args[0x02];
 	obj gold = createNoResObjectIn(0x0EED, this);
-	int Q4Q1 = requestAddQuantity(gold, bounty);
-	Q4Q1 = depositIntoBank(this, gold, bounty);
+	int result = requestAddQuantity(gold, bounty);
+	result = depositIntoBank(this, gold, bounty);
 	removeCallback(this, 0x8D);
 	if (hasObjVar(this, "bountyGuardId")) {
-		obj Q4UF = getObjVar(this, "bountyGuardId");
-		string Q58D = "The bounty on " + Q5IU + " was " + bounty + " gold, and has been credited to your account.";
+		obj guard = getObjVar(this, "bountyGuardId");
+		string msg = "The bounty on " + player_name + " was " + bounty + " gold, and has been credited to your account.";
 		changeKarma(this, 0x07D0);
 		clear_bounty_state();
-		if (isValid(Q4UF)) {
-			if (getDistanceInTiles(getLocation(Q4UF), getLocation(this)) < 0x0A) {
-				bark(Q4UF, Q58D);
+		if (isValid(guard)) {
+			if (getDistanceInTiles(getLocation(guard), getLocation(this)) < 0x0A) {
+				bark(guard, msg);
 				return(0x00);
 			}
 		}
-		systemMessage(this, Q58D);
+		systemMessage(this, msg);
 	}
 	return(0x00);
 }

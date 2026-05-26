@@ -5,9 +5,9 @@ trigger use {
 		systemMessage(user, "You can't use that, it belongs to someone else.");
 		return(0x00);
 	}
-	int Q62A = getObjType(this);
-	loc Q61U = getLocation(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	loc item_loc = getLocation(this);
+	switch(obj_type) {
 	case 0x1BD1
 		systemMessage(user, "Select the shafts you wish to use this on.");
 		break;
@@ -27,17 +27,17 @@ trigger targetobj {
 		systemMessage(user, "That belongs to someone else.");
 		return(0x00);
 	}
-	int Q62A = getObjType(this);
-	int Q66P = getObjType(usedon);
-	loc Q66U = getLocation(user);
-	loc Q61U = getLocation(this);
-	loc Q66N = getLocation(usedon);
-	obj Q4EZ;
+	int this_type = getObjType(this);
+	int usedon_type = getObjType(usedon);
+	loc user_loc = getLocation(user);
+	loc this_loc = getLocation(this);
+	loc usedon_loc = getLocation(usedon);
+	obj result_obj;
 	list args;
 	if (testAndLearnSkill(user, 0x08, 0x00, 0x50) > 0x00) {
-		switch(Q62A) {
+		switch(this_type) {
 		case 0x1BD1
-			switch(Q66P) {
+			switch(usedon_type) {
 			case 0x1BD4
 				attachScript(user, "makingarrows");
 				args = this, usedon;
@@ -50,7 +50,7 @@ trigger targetobj {
 			}
 			break;
 		case 0x1BD4
-			switch(Q66P) {
+			switch(usedon_type) {
 			case 0x1BD1
 				attachScript(user, "makingarrows");
 				args = usedon, this;
@@ -68,22 +68,22 @@ trigger targetobj {
 		}
 	} else {
 		systemMessage(user, "Fletching failed.");
-		int Q5MT;
-		int Q4Q1;
+		int remaining;
+		int ok;
 		if (!random(0x00, 0x03)) {
 			debugMessage("!rand");
-			debugMessage("thistype = " + Q62A);
-			if (Q62A == 0x1BD1) {
+			debugMessage("thistype = " + this_type);
+			if (this_type == 0x1BD1) {
 				systemMessage(user, "A feather was destroyed.");
 				returnResourcesToBank(this, 0x01, "feathers");
-				Q4Q1 = getResource(Q5MT, this, "feathers", 0x03, 0x02);
+				ok = getResource(remaining, this, "feathers", 0x03, 0x02);
 			}
-			if (Q62A == 0x1BD4) {
+			if (this_type == 0x1BD4) {
 				systemMessage(user, "A shaft was destroyed.");
 				returnResourcesToBank(this, 0x01, "wood");
-				Q4Q1 = getResource(Q5MT, this, "wood", 0x03, 0x02);
+				ok = getResource(remaining, this, "wood", 0x03, 0x02);
 			}
-			if (Q5MT < 0x01) {
+			if (remaining < 0x01) {
 				deleteObject(this);
 			}
 		}

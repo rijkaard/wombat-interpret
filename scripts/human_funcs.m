@@ -32,13 +32,13 @@ forward int is_notable_target(obj , obj );
 
 forward int is_tile_clear(obj , obj );
 
-function void curtsy(obj this, int Q4ID) {
+function void curtsy(obj this, int dir) {
 	faceHere(this, dir);
 	animateMobile(this, 0x20, 0x05, 0x01, 0x00, 0x03);
 	return();
 }
 
-function void bow_equipped(obj this, int Q4ID) {
+function void bow_equipped(obj this, int dir) {
 	faceHere(this, dir);
 	animateMobile(this, 0x21, 0x05, 0x01, 0x00, 0x01);
 	return();
@@ -195,28 +195,28 @@ trigger callback(0x38) {
 	}
 	if (myLoyalty < 0x01) {
 		enableBehaviors(this);
-		list Q5N8;
-		Q5N8 = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
+		list farewell_msgs;
+		farewell_msgs = "'Twas nice speaking with thee.", "I suppose I have other things to do.", "Thou seemst to be done speaking with me.", "Unless thou needest aught else, I am done with speaking.", "Unless thou needest aught else, I have my work to do.", "'A pleasure talking with thee.", "Farewell.", "Goodbye.", "Until later.", "Until we meet again.", "'Twas a pleasure.", "Farewell for now.", "Goodbye for now.", "Thou'rt done, and I have work to do.", "I have matters to attend to.", "Fare thee well.";
 		if (getIntelligence(this) < 0x22) {
-			Q5N8 = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
+			farewell_msgs = "'Twas nice speakin' with ye.", "I's got other things to do, I reckon.", "Thou seemst to be done speakin' to me.", "'Less'n thou needst aught else, I's done.", "'Less'n thou needst aught else, I's got work to be doing.", "Nice talkin' with thee.", "Farewell.", "Bye!", "'Til later.", "'Til we meet again.", "Farewell for now.", "Goodbye for now.", "Thee's done, and I have work to do.", "I's got things to do.", "Fare thee well.";
 		}
 		if (0x00) {
 			bark(this, "Ending convo pause.");
 		}
 		if (hasObjVar(this, "lastSpokeTo")) {
-			obj Q54G = getObjVar(this, "lastSpokeTo");
+			obj last_spoke_to = getObjVar(this, "lastSpokeTo");
 			removeObjVar(this, "lastSpokeTo");
 			if (hasObjVar(this, "wasAskedBuy")) {
 				removeObjVar(this, "wasAskedBuy");
 				return(0x00);
 			}
-			list Q5YQ;
-			getTargets(Q5YQ, this);
-			if (numInList(Q5YQ) > 0x00) {
+			list targets;
+			getTargets(targets, this);
+			if (numInList(targets) > 0x00) {
 				return(0x00);
 			}
-			if (getDistanceInTiles(getLocation(this), getLocation(Q54G)) < 0x05) {
-				bark(this, Q5N8[random(0x00, (numInList(Q5N8) - 0x01))]);
+			if (getDistanceInTiles(getLocation(this), getLocation(last_spoke_to)) < 0x05) {
+				bark(this, farewell_msgs[random(0x00, (numInList(farewell_msgs) - 0x01))]);
 			}
 		}
 	}
@@ -425,7 +425,7 @@ function string get_rumor(obj this, obj talker) {
 	int hint_extra;
 	loc local_loc;
 	string result;
-	string Q496;
+	string loc_desc;
 	list phrases;
 	int has_hint;
 	intel_level = getIntelligence(this) / 0x0A;
@@ -444,8 +444,8 @@ function string get_rumor(obj this, obj talker) {
 		result = phrases[random(0x00, (numInList(phrases) - 0x01))];
 		return(result);
 	}
-	string Q60S;
-	string Q612;
+	string str_a;
+	string str_b;
 	phrases = "Rumor has it that ", "According to tales, ", "I have heard that ", "Thou didst not hear this from me, but ", "Hast thou heard that ", "Some say that ", "According to some, ", "'Tis bandied about that ", "The word is, ", "The word is that ", "'Tis rumored that ", "'Tis said that ", "Gossip has it that ", "Tongues are wagging! They say that ", "All that rumormongerers can think about is that ", "All I hear of these days is that ", "They are saying that ";
 	result = phrases[random(0x00, 0x10)];
 	if (person_name == "") {
@@ -454,7 +454,7 @@ function string get_rumor(obj this, obj talker) {
 		} else {
 			result = result + long_desc;
 		}
-		Q496 = Q496 + " is ";
+		loc_desc = loc_desc + " is ";
 	} else {
 		result = result + person_name;
 		result = result + " has ";
@@ -466,23 +466,23 @@ function string get_rumor(obj this, obj talker) {
 		result = result + " and " + getHeShe(rumored_person);
 	}
 	string place_qualifier;
-	int loc_result = getLocalizedDesc(Q496, local_loc, place, getLocation(this));
+	int loc_result = getLocalizedDesc(loc_desc, local_loc, place, getLocation(this));
 	if (loc_result > 0x00) {
 		if ((loc_result == 0x02) || (loc_result == 0x04)) {
 			place_qualifier = place_qualifier + " here";
 		}
 		place_qualifier = place_qualifier + " in";
-		place_qualifier = place_qualifier + Q496;
+		place_qualifier = place_qualifier + loc_desc;
 		if (loc_result == 0x03) {
 			place = local_loc;
 		}
 	}
 	result = result + " ";
-	loc Q4VS = getLocation(this);
-	string direction = getDirection(Q4VS, place);
+	loc npc_loc = getLocation(this);
+	string direction = getDirection(npc_loc, place);
 	clearList(phrases);
 	phrases = "may be about. ", "can be found. ", "might be nearby. ", "could be around. ", "is somewhere close. ", "is nearby. ", "might be found close by. ", "may be somewhere close. ";
-	Q496 = phrases[random(0x00, (numInList(phrases) - 0x01))];
+	loc_desc = phrases[random(0x00, (numInList(phrases) - 0x01))];
 	clearList(phrases);
 	phrases = "Look thee", "Hast thou looked", "Thou mightest look", "Hast thou checked", "I wonder if any have looked", "Possibly", "Perchance 'tis";
 	string direction_prompt = phrases[random(0x00, (numInList(phrases) - 0x01))];
@@ -491,7 +491,7 @@ function string get_rumor(obj this, obj talker) {
 		result = result + place_qualifier;
 		result = result + ",";
 	}
-	result = result + Q496 + direction_prompt + " " + direction + "?";
+	result = result + loc_desc + direction_prompt + " " + direction + "?";
 	return(result);
 }
 
@@ -501,7 +501,7 @@ function int count_targets(obj this) {
 	return(numInList(targets));
 }
 
-function int is_guarded(obj this, obj obj_reveal) {
+function int is_guarded(obj this, obj item) {
 	if (hasObjVar(this, "guardList")) {
 		list guard_list;
 		getObjListVar(guard_list, this, "guardList");
@@ -579,7 +579,7 @@ function int is_notable_target(obj this, obj target) {
 	return(0x00);
 }
 
-function int is_tile_clear(obj this, obj obj_reveal) {
+function int is_tile_clear(obj this, obj m_target) {
 	list statics;
 	getStaticObjectsAt(statics, getLocation(m_target));
 	if (0x00) {

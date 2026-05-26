@@ -15,11 +15,11 @@ trigger callback(0x2F) {
 
 trigger objectloaded {
 	callback(this, 0x01, 0x2F);
-	list Q4E4;
-	getContents(Q4E4, this);
-	for (int i = numInList(Q4E4); i; i--) {
-		deleteObject(Q4E4[0x00]);
-		removeItem(Q4E4, 0x00);
+	list contents;
+	getContents(contents, this);
+	for (int i = numInList(contents); i; i--) {
+		deleteObject(contents[0x00]);
+		removeItem(contents, 0x00);
 	}
 	return(0x00);
 }
@@ -30,14 +30,14 @@ trigger creation {
 }
 
 trigger lookedat {
-	list Q4E4;
-	getContents(Q4E4, this);
+	list contents;
+	getContents(contents, this);
 	int count = 0x00;
-	for (int i = numInList(Q4E4); i; i--) {
-		if (hasObjVar(Q4E4[0x00], "killer")) {
+	for (int i = numInList(contents); i; i--) {
+		if (hasObjVar(contents[0x00], "killer")) {
 			count++;
 		}
-		removeItem(Q4E4, 0x00);
+		removeItem(contents, 0x00);
 	}
 	barkTo(this, looker, "a bounty board with " + count + " posted bounties");
 	return(0x00);
@@ -46,11 +46,11 @@ trigger lookedat {
 forward void postKillerToBB(list args);
 
 trigger message("clearBounties") {
-	list Q4E4;
-	getContents(Q4E4, this);
-	for (int i = numInList(Q4E4); i; i--) {
-		deleteObject(Q4E4[0x00]);
-		removeItem(Q4E4, 0x00);
+	list contents;
+	getContents(contents, this);
+	for (int i = numInList(contents); i; i--) {
+		deleteObject(contents[0x00]);
+		removeItem(contents, 0x00);
 	}
 	return(0x01);
 }
@@ -60,7 +60,7 @@ trigger message("setBounty") {
 	return(0x01);
 }
 
-function string get_hair_color(int Q4XG) {
+function string get_hair_color(int hue) {
 	if (!hue) {
 		return("");
 	}
@@ -156,7 +156,7 @@ function string get_hair_color(int Q4XG) {
 	return("outlandishly colored");
 }
 
-function string get_hair_style(int Q65M) {
+function string get_hair_style(int hair_type) {
 	string style;
 	switch(hair_type) {
 	case 0x2049
@@ -196,7 +196,7 @@ function string get_hair_style(int Q65M) {
 	return(style);
 }
 
-function string get_skin_tone(int Q4XG) {
+function string get_skin_tone(int hue) {
 	string result;
 	hue = hue - 0x03E8;
 	hue = hue - 0x8000;
@@ -287,7 +287,7 @@ function string get_bounty_intro(int bounty) {
 	return(result);
 }
 
-function obj find_posting_for_killer(obj Q47Z, obj Q521) {
+function obj find_posting_for_killer(obj board, obj target_killer) {
 	obj posting;
 	obj killer;
 	obj posted_killer;
@@ -313,76 +313,76 @@ function void postKillerToBB(list args) {
 	printList(args);
 	obj killer = args[0x00];
 	int bounty = args[0x01];
-	string Q522 = args[0x02];
-	list postText = Q522 + ":  " + bounty + "gold.                      ";
+	string killer_name = args[0x02];
+	list postText = killer_name + ":  " + bounty + "gold.                      ";
 	if (numInList(args) > 0x03) {
 		int murderCount = oprlist(args[0x03], 0x00);
-		int Q5RO = oprlist(args[0x03], 0x01);
-		int Q4UT = oprlist(args[0x03], 0x02);
-		int Q4UR = oprlist(args[0x03], 0x03);
-		int Q5TN = oprlist(args[0x03], 0x04);
-		obj Q58D = find_posting_for_killer(this, killer);
-		if (Q58D == NULL()) {
-			Q58D = createNoResObjectIn(0x0EB0, this);
+		int is_female = oprlist(args[0x03], 0x01);
+		int hair_type = oprlist(args[0x03], 0x02);
+		int hair_hue = oprlist(args[0x03], 0x03);
+		int skin_hue = oprlist(args[0x03], 0x04);
+		obj bounty_post = find_posting_for_killer(this, killer);
+		if (bounty_post == NULL()) {
+			bounty_post = createNoResObjectIn(0x0EB0, this);
 		}
-		setObjVar(Q58D, "killer", killer);
-		string Q5Y5;
-		string Q5Y6;
-		string Q67E;
-		string Q67F;
+		setObjVar(bounty_post, "killer", killer);
+		string title_prefix;
+		string title_suffix;
+		string unused_a;
+		string unused_b;
 		switch(random(0x00, 0x05)) {
 		case 0x00
 			default
-			Q5Y5 = "Bounty for ";
-			Q5Y6 = "!";
+			title_prefix = "Bounty for ";
+			title_suffix = "!";
 			break;
 		case 0x01
-			Q5Y5 = "";
-			Q5Y6 = " must die!";
+			title_prefix = "";
+			title_suffix = " must die!";
 			break;
 		case 0x02
-			Q5Y5 = "A price on ";
-			Q5Y6 = "!";
+			title_prefix = "A price on ";
+			title_suffix = "!";
 			break;
 		case 0x03
-			Q5Y5 = "";
-			Q5Y6 = " outlawed!";
+			title_prefix = "";
+			title_suffix = " outlawed!";
 			break;
 		case 0x04
-			Q5Y5 = "Execute ";
-			Q5Y6 = "!";
+			title_prefix = "Execute ";
+			title_suffix = "!";
 			break;
 		case 0x05
-			Q5Y5 = "WANTED: ";
-			Q5Y6 = "!";
+			title_prefix = "WANTED: ";
+			title_suffix = "!";
 			break;
 		}
-		string Q4W4;
-		string Q4W6;
-		string Q4VJ;
-		if (Q5RO) {
-			Q4W4 = "her";
-			Q4W6 = "her";
-			Q4VJ = "she";
+		string obj_pronoun;
+		string poss_pronoun;
+		string subj_pronoun;
+		if (is_female) {
+			obj_pronoun = "her";
+			poss_pronoun = "her";
+			subj_pronoun = "she";
 		} else {
-			Q4W4 = "him";
-			Q4W6 = "his";
-			Q4VJ = "he";
+			obj_pronoun = "him";
+			poss_pronoun = "his";
+			subj_pronoun = "he";
 		}
-		int Q534 = wordWrap(postText, "The foul scum known as " + Q522 + " " + get_killer_phrase(murderCount) + "  For " + Q4VJ + " is responsible for " + murderCount + " murders.  " + get_bounty_intro(bounty) + " of " + bounty + " gold pieces for " + Q4W6 + " head!", 0x1C);
+		int wrap_count = wordWrap(postText, "The foul scum known as " + killer_name + " " + get_killer_phrase(murderCount) + "  For " + subj_pronoun + " is responsible for " + murderCount + " murders.  " + get_bounty_intro(bounty) + " of " + bounty + " gold pieces for " + poss_pronoun + " head!", 0x1C);
 		appendToList(postText, "  A description:");
-		if (Q4UR) {
-			appendToList(postText, "    - " + get_hair_color(Q4UR) + " hair");
+		if (hair_hue) {
+			appendToList(postText, "    - " + get_hair_color(hair_hue) + " hair");
 		}
-		appendToList(postText, "    - " + get_hair_style(Q4UT));
-		appendToList(postText, "    - " + get_skin_tone(Q5TN) + " skin");
-		appendToList(postText, "If you kill " + Q4W4 + ", remove the");
+		appendToList(postText, "    - " + get_hair_style(hair_type));
+		appendToList(postText, "    - " + get_skin_tone(skin_hue) + " skin");
+		appendToList(postText, "If you kill " + obj_pronoun + ", remove the");
 		appendToList(postText, "head, and give it to a guard");
 		appendToList(postText, "to claim your reward.");
 	} else {
 		appendToList(postText, "No information available.");
 	}
-	setObjVar(Q58D, "postText", postText);
-	setPostTime(Q58D);
+	setObjVar(bounty_post, "postText", postText);
+	setPostTime(bounty_post);
 	return();
 }

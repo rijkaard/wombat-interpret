@@ -9,16 +9,16 @@ forward int find_message_index(string );
 member string pending_message_text;
 
 trigger creation {
-	list Q58D;
-	setObjVar(this, "oracleMessages", Q58D);
+	list messages;
+	setObjVar(this, "oracleMessages", messages);
 	return(0x00);
 }
 
-function void addMessage(list Q58D) {
-	list Q45T;
-	getObjListVar(Q45T, this, "oracleMessages");
-	appendToList(Q45T, Q58D);
-	setObjVar(this, "oracleMessages", Q45T);
+function void addMessage(list msg) {
+	list messages;
+	getObjListVar(messages, this, "oracleMessages");
+	appendToList(messages, msg);
+	setObjVar(this, "oracleMessages", messages);
 	bark(this, "Message added.");
 	return();
 }
@@ -42,7 +42,7 @@ function void show_messages() {
 	return();
 }
 
-function int find_message_index(string Q51K) {
+function int find_message_index(string keyword) {
 	int idx;
 	list a;
 	getObjListVar(a, this, "oracleMessages");
@@ -73,40 +73,40 @@ trigger textentry(0x24) {
 }
 
 trigger textentry(0x23) {
-	int Q4Y2 = find_message_index(text);
-	if (Q4Y2 == (0x00 - 0x01)) {
+	int idx = find_message_index(text);
+	if (idx == (0x00 - 0x01)) {
 		systemMessage(sender, "That keyword was not found.");
 		return(0x00);
 	}
 	list a;
 	getObjListVar(a, this, "oracleMessages");
-	removeItem(a, Q4Y2);
+	removeItem(a, idx);
 	systemMessage(sender, "Oracle string removed.");
 	setObjVar(this, "oracleMessages", a);
 	return(0x00);
 }
 
 trigger use {
-	int Q45V = 0x00;
+	int can_edit = 0x00;
 	if (hasObjVar(user, "allowedToEditOracle")) {
-		Q45V = 0x01;
+		can_edit = 0x01;
 	}
 	if (isEditing(user)) {
-		Q45V = 0x01;
+		can_edit = 0x01;
 	}
-	if (!Q45V) {
+	if (!can_edit) {
 		return(0x01);
 	}
-	list Q56N;
-	appendToList(Q56N, 0x00);
-	appendToList(Q56N, "View conversation strings.");
-	appendToList(Q56N, 0x01);
-	appendToList(Q56N, "Add a conversation string.");
-	appendToList(Q56N, 0x02);
-	appendToList(Q56N, "Remove a conversation string.");
-	appendToList(Q56N, 0x03);
-	appendToList(Q56N, "Clear all conversation strings.");
-	selectType(user, this, 0x3A, "ORACLE CONTROL MENU", Q56N);
+	list menu;
+	appendToList(menu, 0x00);
+	appendToList(menu, "View conversation strings.");
+	appendToList(menu, 0x01);
+	appendToList(menu, "Add a conversation string.");
+	appendToList(menu, 0x02);
+	appendToList(menu, "Remove a conversation string.");
+	appendToList(menu, 0x03);
+	appendToList(menu, "Clear all conversation strings.");
+	selectType(user, this, 0x3A, "ORACLE CONTROL MENU", menu);
 	return(0x00);
 }
 
@@ -127,8 +127,8 @@ trigger typeselected(0x3A) {
 		textEntry(this, user, 0x23, 0x00, "");
 		break;
 	case 0x03
-		list Q48F;
-		setObjVar(this, "oracleMessages", Q48F);
+		list empty_list;
+		setObjVar(this, "oracleMessages", empty_list);
 		systemMessage(user, "All oracle messages cleared.");
 		break;
 	default
@@ -157,7 +157,7 @@ function int match_keyword_index(list w) {
 	return(0xFF);
 }
 
-function string get_message_text(int Q4XT) {
+function string get_message_text(int idx) {
 	list entry;
 	list a;
 	getObjListVar(a, this, "oracleMessages");
@@ -170,11 +170,11 @@ trigger speech("*") {
 	if (getDistanceInTiles(getLocation(this), getLocation(speaker)) > 0x04) {
 		return(0x01);
 	}
-	list Q69B;
-	split(Q69B, arg);
-	int Q4QI = match_keyword_index(Q69B);
-	if (Q4QI != 0xFF) {
-		bark(this, get_message_text(Q4QI));
+	list words;
+	split(words, arg);
+	int msg_index = match_keyword_index(words);
+	if (msg_index != 0xFF) {
+		bark(this, get_message_text(msg_index));
 		return(0x00);
 	}
 	return(0x01);

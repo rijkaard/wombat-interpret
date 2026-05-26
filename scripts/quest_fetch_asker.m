@@ -54,18 +54,18 @@ trigger 0x64 enterrange(0x05) {
 }
 
 trigger give {
-	int Q4QI = 0x00;
+	int matched = 0x00;
 	if (fetch_obj != NULL()) {
 		if (givenobj == fetch_obj) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		if (getObjType(givenobj) == fetch_obj_type) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		return(0x01);
 	}
 	complete_quest_and_reward(this, giver, 0x01);

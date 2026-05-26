@@ -21,24 +21,24 @@ forward int handle_shop_query(obj , obj , string );
 trigger message("getPriceModifier") {
 	int hue_factor = 0x64;
 	int guildMember = 0xFF;
-	int Q5SW = 0xFE;
+	int my_guild = 0xFE;
 	if (hasObjVar(this, "guildMember")) {
-		Q5SW = getObjVar(this, "guildMember");
+		my_guild = getObjVar(this, "guildMember");
 	}
 	if (hasObjVar(sender, "guildMember")) {
 		guildMember = getObjVar(sender, "guildMember");
 	}
-	if (Q5SW == guildMember) {
+	if (my_guild == guildMember) {
 		hue_factor = hue_factor - 0x0A;
 	}
-	int Q5DJ = getNotoriety(sender);
-	Q5DJ = Q5DJ / 0x05;
-	hue_factor = hue_factor - Q5DJ;
+	int notoriety_factor = getNotoriety(sender);
+	notoriety_factor = notoriety_factor / 0x05;
+	hue_factor = hue_factor - notoriety_factor;
 	return(hue_factor);
 }
 
 trigger speech("*") {
-	int Q5B3 = 0x00;
+	int is_direct = 0x00;
 	debugMessage("Starting stock convo trigger.");
 	if (0x00) {
 		bark(this, "Standard convo trigger executing.");
@@ -46,8 +46,8 @@ trigger speech("*") {
 	if (isDead(speaker)) {
 		return(0x01);
 	}
-	Q5B3 = is_direct_address(arg, this);
-	int Q4QI;
+	is_direct = is_direct_address(arg, this);
+	int flag;
 	int i;
 	if (!check_convo_eligibility(this, speaker, arg)) {
 		if (0x00) {
@@ -85,7 +85,7 @@ trigger speech("*") {
 	if (!handle_train_speech(this, speaker, arg)) {
 		return(0x00);
 	}
-	if (!Q5B3) {
+	if (!is_direct) {
 		if (0x00) {
 			bark(this, "Responding now.");
 		}
@@ -129,16 +129,16 @@ trigger callback(0x0A) {
 	if (!hasObjVar(this, "StandingOnMe")) {
 		return(0x00);
 	}
-	obj Q4UN = getObjVar(this, "StandingOnMe");
-	loc Q61E = getLocation(Q4UN);
-	loc Q4VS = getLocation(this);
+	obj intruder = getObjVar(this, "StandingOnMe");
+	loc intruder_loc = getLocation(intruder);
+	loc my_loc = getLocation(this);
 	removeObjVar(this, "StandingOnMe");
-	if (getDistanceInTiles(Q4VS, Q61E) < 0x02) {
+	if (getDistanceInTiles(my_loc, intruder_loc) < 0x02) {
 		if (0x00) {
 			bark(this, "You're standing too close, go away.");
 		}
-		replyTo(this, Q4UN, "@InternalPersonalSpace");
-		setObjVar(this, "StandingOnMe", Q4UN);
+		replyTo(this, intruder, "@InternalPersonalSpace");
+		setObjVar(this, "StandingOnMe", intruder);
 		callBack(this, 0x64, 0x0A);
 	}
 	return(0x01);
@@ -217,13 +217,13 @@ member obj scavenge_target = candidate_item;
 trigger pathfound(0x08) {
 	replyTo(this, this, "@InternalScavenger");
 	if (0x00) {
-		string Q4Q1 = getName(scavenge_target);
+		string item_name = getName(scavenge_target);
 		bark(this, "I found something to scavenge...");
-		bark(this, Q4Q1);
+		bark(this, item_name);
 	}
 	loc there = getLocation(scavenge_target);
-	int Q4ON = getDirectionInternal(getLocation(this), there);
-	curtsy(this, Q4ON);
+	int dir = getDirectionInternal(getLocation(this), there);
+	curtsy(this, dir);
 	if (giveItem(this, scavenge_target) == NULL()) {
 		int bar = putObjContainer(scavenge_target, this);
 	}
@@ -316,15 +316,15 @@ trigger callback(0x0C) {
 		if (!hasObjVar(this, "myJobLocation")) {
 			bark(this, "I am missing my job location.");
 		}
-		loc Q51B = getObjVar(this, "myJobLocation");
-		int x = getX(Q51B);
-		int y = getY(Q51B);
-		string Q61A = x;
-		string Q61B = y;
-		string place = "My job location is " + Q61A + ", " + Q61B + ".";
+		loc job_loc = getObjVar(this, "myJobLocation");
+		int x = getX(job_loc);
+		int y = getY(job_loc);
+		string x_str = x;
+		string y_str = y;
+		string place = "My job location is " + x_str + ", " + y_str + ".";
 		bark(this, place);
 	}
-	int Q60B = getHour();
+	int hour = getHour();
 	if (hasObjVar(this, "myJobLocation")) {
 		loc there = getObjVar(this, "myJobLocation");
 		walkTo(this, there, 0x0D);
@@ -1804,49 +1804,49 @@ function int handle_location_query(obj this, obj speaker, string arg) {
 }
 
 trigger convofunc("GetNeed") {
-	string Q5N7;
+	string need_str;
 	if (hasObjVar(this, "CurrentNeedString")) {
 		if (0x00) {
 			bark(this, "I had just stored my need.");
 		}
-		Q5N7 = getObjVar(this, "CurrentNeedString");
+		need_str = getObjVar(this, "CurrentNeedString");
 		removeObjVar(this, "CurrentNeedString");
-		setConvoRet(Q5N7);
+		setConvoRet(need_str);
 		return(0x00);
 	}
-	list Q4Q6;
-	list Q4HN;
-	list Q5XL;
-	int Q4Q1;
-	Q4Q1 = getResourcesOnObj(this, 0x00, Q4Q6);
-	if (Q4Q1) {
-		copyList(Q4Q6, Q5XL);
+	list food_resources;
+	list desire_resources;
+	list all_resources;
+	int ok;
+	ok = getResourcesOnObj(this, 0x00, food_resources);
+	if (ok) {
+		copyList(food_resources, all_resources);
 	}
-	Q4Q1 = getResourcesOnObj(this, 0x02, Q4HN);
-	string Q60N;
-	if (Q4Q1) {
-		if (numInList(Q5XL) > 0x00) {
-			for (int i = 0x00; i < numInList(Q4HN); i++) {
-				Q60N = Q4HN[i];
-				appendToList(Q5XL, Q60N);
+	ok = getResourcesOnObj(this, 0x02, desire_resources);
+	string resource;
+	if (ok) {
+		if (numInList(all_resources) > 0x00) {
+			for (int i = 0x00; i < numInList(desire_resources); i++) {
+				resource = desire_resources[i];
+				appendToList(all_resources, resource);
 			}
 		}
 	}
-	if (numInList(Q5XL) < 0x01) {
+	if (numInList(all_resources) < 0x01) {
 		setConvoRet("food");
 		return(0x00);
 	}
-	int Q60R;
-	Q60R = (random(0x01, numInList(Q5XL)));
-	Q60R--;
-	Q60N = Q5XL[Q60R];
-	int bar = getResource(Q4Q1, this, Q60N, 0x00, 0x00);
+	int idx;
+	idx = (random(0x01, numInList(all_resources)));
+	idx--;
+	resource = all_resources[idx];
+	int bar = getResource(ok, this, resource, 0x00, 0x00);
 	if (bar) {
-		Q60N = getResourceName(Q60N, 0x00);
+		resource = getResourceName(resource, 0x00);
 	} else {
-		Q60N = getResourceName(Q60N, 0x02);
+		resource = getResourceName(resource, 0x02);
 	}
-	setConvoRet(Q60N);
+	setConvoRet(resource);
 	return(0x00);
 }
 
@@ -1856,9 +1856,9 @@ trigger convofunc("Leave") {
 	removeObjVar(this, "lastSpokeTo");
 	setConvoRet("");
 	if (hasObjVar(this, "myBoss")) {
-		list Q59Q;
-		getObjListVar(Q59Q, this, "myBoss");
-		if (!isInList(Q59Q, talker)) {
+		list boss_list;
+		getObjListVar(boss_list, this, "myBoss");
+		if (!isInList(boss_list, talker)) {
 			stopFollowing(this);
 		}
 	}
@@ -1966,11 +1966,11 @@ function int handle_shop_query(obj this, obj speaker, string arg) {
 }
 
 trigger sawdeath {
-	list Q59E;
+	list witness_list;
 	if (hasObjVar(this, "myMurderWitnessList")) {
-		getObjListVar(Q59E, this, "myMurderWitnessList");
+		getObjListVar(witness_list, this, "myMurderWitnessList");
 	}
-	list Q5OE;
+	list murder_entry;
 	if ((!isHuman(victim)) || (!isHuman(attacker)) || (isGuard(attacker))) {
 		debugMessage("Saw death, one participant is not human, or attack is a guard.");
 		return(0x00);
@@ -1983,15 +1983,15 @@ trigger sawdeath {
 		debugMessage("Cannot see victim.");
 		return(0x00);
 	}
-	Q5OE = attacker, victim;
-	appendToList(Q59E, Q5OE);
-	if (numInList(Q59E) > 0x0A) {
-		removeSpecificItem(Q59E, 0x00);
+	murder_entry = attacker, victim;
+	appendToList(witness_list, murder_entry);
+	if (numInList(witness_list) > 0x0A) {
+		removeSpecificItem(witness_list, 0x00);
 	}
 	return(0x00);
 }
 
-function int check_murder_witness(string Q46R) {
+function int check_murder_witness(string name) {
 	int i;
 	list witness_list;
 	int match_found = 0x00;
@@ -2047,23 +2047,23 @@ trigger give {
 				bark(this, "And the asker is learning.");
 			}
 			int skill_id = getObjVar(this, "trainerSkillToTeach");
-			int Q5U5 = getObjVar(giver, "trainingSkillToLearn");
+			int learn_skill = getObjVar(giver, "trainingSkillToLearn");
 			removeObjVar(this, "trainerSkillToTeach");
 			removeObjVar(giver, "trainingSkillToLearn");
-			if (skill_id == Q5U5) {
+			if (skill_id == learn_skill) {
 				if (0x00) {
 					bark(this, "And we agree on what to learn.");
 				}
 				int skill_diff;
-				int Q51L = getResource(skill_diff, givenobj, "gold", 0x03, 0x02);
+				int has_gold = getResource(skill_diff, givenobj, "gold", 0x03, 0x02);
 				if (0x00) {
-					string Q50R = skill_diff;
-					bark(this, Q50R);
-					if (!Q51L) {
+					string debug_str = skill_diff;
+					bark(this, debug_str);
+					if (!has_gold) {
 						bark(this, "Failed to get gold resource on item.");
 					}
 				}
-				if (!Q51L) {
+				if (!has_gold) {
 					bark(this, "I require gold in payment!");
 					return(0x00);
 				}
@@ -2086,7 +2086,7 @@ trigger give {
 					bark(this, "Let me show thee something of how this is done.");
 					begin_convo_pause(this);
 					if ((isShopkeeper(this)) && (getObjType(givenobj) == 0x0EED)) {
-						int Q5B1 = depositIntoBank(this, givenobj, skill_diff);
+						int deposit_ok = depositIntoBank(this, givenobj, skill_diff);
 					} else {
 						if (!putObjContainer(givenobj, this)) {
 							if (teleport(givenobj, getLocation(this))) {
@@ -2103,72 +2103,72 @@ trigger give {
 			}
 		}
 	}
-	list Q50W;
-	int Q45Y;
+	list item_resources;
+	int magic_lvl;
 	int i;
-	int Q518;
-	int Q4Q1;
-	int Q4QI;
-	list Q68E;
-	list Q68F;
-	list Q68L;
-	string Q605;
-	string Q616;
-	string Q60A;
-	string Q612;
-	string Q60X;
-	int Q4Z4;
-	Q60X = getName(givenobj);
-	if (getResourcesOnObj(givenobj, 0x03, Q50W)) {
-		if (getResourcesOnObj(this, 0x00, Q68E)) {
-			for (i = 0x00; i < numInList(Q68E); i++) {
-				for (Q518 = 0x00; Q518 < numInList(Q50W); Q518++) {
-					Q605 = Q68E[i];
-					Q612 = Q50W[Q518];
-					if (Q605 == Q612) {
-						Q4Z4 = 0x01;
-						Q4QI = 0x01;
+	int j;
+	int result;
+	int is_wanted;
+	list npc_food_res;
+	list npc_desire_res;
+	list spare_list;
+	string npc_food_key;
+	string npc_desire_key;
+	string spare_str;
+	string item_res_key;
+	string item_name;
+	int is_food;
+	item_name = getName(givenobj);
+	if (getResourcesOnObj(givenobj, 0x03, item_resources)) {
+		if (getResourcesOnObj(this, 0x00, npc_food_res)) {
+			for (i = 0x00; i < numInList(npc_food_res); i++) {
+				for (j = 0x00; j < numInList(item_resources); j++) {
+					npc_food_key = npc_food_res[i];
+					item_res_key = item_resources[j];
+					if (npc_food_key == item_res_key) {
+						is_food = 0x01;
+						is_wanted = 0x01;
 						if (0x00) {
 							bark(this, "Found a food match.");
 						}
-						Q60X = getResourceName(Q605, 0x00);
+						item_name = getResourceName(npc_food_key, 0x00);
 					}
 				}
 			}
 		}
-		if (getResourcesOnObj(this, 0x02, Q68F)) {
-			for (i = 0x00; i < numInList(Q68F); i++) {
-				for (Q518 = 0x00; Q518 < numInList(Q50W); Q518++) {
-					Q616 = Q68F[i];
-					Q612 = Q50W[Q518];
-					if (Q616 == Q612) {
+		if (getResourcesOnObj(this, 0x02, npc_desire_res)) {
+			for (i = 0x00; i < numInList(npc_desire_res); i++) {
+				for (j = 0x00; j < numInList(item_resources); j++) {
+					npc_desire_key = npc_desire_res[i];
+					item_res_key = item_resources[j];
+					if (npc_desire_key == item_res_key) {
 						setDesireLevel(this, 0x64);
 						if (0x00) {
 							bark(this, "Found a desire match.");
 						}
-						Q4QI = 0x01;
-						Q60X = getResourceName(Q616, 0x02);
+						is_wanted = 0x01;
+						item_name = getResourceName(npc_desire_key, 0x02);
 					}
 				}
 			}
 		}
-		string Q58D;
-		Q58D = "Thou art giving me " + Q60X + "?";
-		bark(this, Q58D);
+		string msg;
+		msg = "Thou art giving me " + item_name + "?";
+		bark(this, msg);
 		begin_convo_pause(this);
-		obj Q60Y;
-		int Q5ZP;
-		int Q4NA;
-		if (Q4QI) {
+		obj gift_obj;
+		int gold_amt2;
+		int ok;
+		if (is_wanted) {
 			if (getObjType(givenobj) == 0x0EED) {
-				string Q44P;
-				Q4NA = getResource(Q5ZP, givenobj, "gold", 0x03, 0x02);
-				if (Q5ZP > 0xFA) {
-					Q44P = "'Tis a noble gift.";
+				string gold_msg;
+				ok = getResource(gold_amt2, givenobj, "gold", 0x03, 0x02);
+				if (gold_amt2 > 0xFA) {
+					gold_msg = "'Tis a noble gift.";
 				} else {
-					Q44P = "Money is always welcome.";
+					gold_msg = "Money is always welcome.";
 				}
-				bark(this, Q44P);
+				bark(this, gold_msg);
 			}
 			begin_convo_pause(this);
 			if (0x00) {
@@ -2176,73 +2176,73 @@ trigger give {
 			}
 			if (isShopkeeper(this)) {
 				if (getObjType(givenobj) == 0x0EED) {
-					Q4NA = getResource(Q5ZP, givenobj, "gold", 0x03, 0x02);
-					Q4NA = depositIntoBank(this, givenobj, Q5ZP);
+					ok = getResource(gold_amt2, givenobj, "gold", 0x03, 0x02);
+					ok = depositIntoBank(this, givenobj, gold_amt2);
 					intRet(0x01);
 					return(0x01);
 				} else {
-					Q4Q1 = putObjContainer(givenobj, this);
-					if (!Q4Q1) {
-						Q4Q1 = teleport(givenobj, getLocation(this));
+					result = putObjContainer(givenobj, this);
+					if (!result) {
+						result = teleport(givenobj, getLocation(this));
 						bark(this, "Oops, I dropped it.");
 					}
 				}
 			} else {
-				Q4Q1 = putObjContainer(givenobj, this);
-				if (!Q4Q1) {
-					Q4Q1 = teleport(givenobj, getLocation(this));
+				result = putObjContainer(givenobj, this);
+				if (!result) {
+					result = teleport(givenobj, getLocation(this));
 					bark(this, "Oops, I dropped it.");
 				}
 			}
-			if (Q4Z4) {
+			if (is_food) {
 				bark(this, "This tasteth good.");
-				list Q5TW = 0x3C, 0x3B, 0x3A;
-				sfx(getLocation(this), Q5TW[random(0x00, 0x02)], 0x00);
+				list eat_sfx = 0x3C, 0x3B, 0x3A;
+				sfx(getLocation(this), eat_sfx[random(0x00, 0x02)], 0x00);
 			}
-			list Q4XZ;
-			obj Q4CW;
-			obj Q4W2;
-			int Q4W3 = 0x00;
-			list Q67C;
-			getContents(Q4XZ, this);
-			for (i = 0x00; i < numInList(Q4XZ); i++) {
-				Q4CW = Q4XZ[i];
-				if (getResourcesOnObj(Q4CW, 0x03, Q67C)) {
-					Q45Y = 0x00;
-					Q4Q1 = getResource(Q45Y, Q4CW, "magic", 0x03, 0x02);
-					if (Q45Y > Q4W3) {
-						Q4W3 = Q45Y;
-						Q4W2 = Q4CW;
+			list contents;
+			obj item;
+			obj best_magic_item;
+			int best_magic_lvl = 0x00;
+			list item_res;
+			getContents(contents, this);
+			for (i = 0x00; i < numInList(contents); i++) {
+				item = contents[i];
+				if (getResourcesOnObj(item, 0x03, item_res)) {
+					magic_lvl = 0x00;
+					result = getResource(magic_lvl, item, "magic", 0x03, 0x02);
+					if (magic_lvl > best_magic_lvl) {
+						best_magic_lvl = magic_lvl;
+						best_magic_item = item;
 					}
 				}
 			}
-			list Q5ZY;
-			getContainersOnMobile(Q5ZY, this);
-			for (i = 0x00; i < numInList(Q5ZY); i++) {
-				Q4CW = Q5ZY[i];
-				getContents(Q4XZ, Q4CW);
-				for (Q518 = 0x00; Q518 < numInList(Q4XZ); Q518++) {
-					Q4CW = Q4XZ[Q518];
-					if (getResourcesOnObj(Q4CW, 0x03, Q67C)) {
-						Q45Y = 0x00;
-						Q4Q1 = getResource(Q45Y, Q4CW, "magic", 0x03, 0x02);
-						if (Q45Y > Q4W3) {
-							Q4W3 = Q45Y;
-							Q4W2 = Q4CW;
+			list containers;
+			getContainersOnMobile(containers, this);
+			for (i = 0x00; i < numInList(containers); i++) {
+				item = containers[i];
+				getContents(contents, item);
+				for (j = 0x00; j < numInList(contents); j++) {
+					item = contents[j];
+					if (getResourcesOnObj(item, 0x03, item_res)) {
+						magic_lvl = 0x00;
+						result = getResource(magic_lvl, item, "magic", 0x03, 0x02);
+						if (magic_lvl > best_magic_lvl) {
+							best_magic_lvl = magic_lvl;
+							best_magic_item = item;
 						}
 					}
 				}
 			}
-			Q60Y = Q4W2;
-			if (Q60Y == NULL()) {
+			gift_obj = best_magic_item;
+			if (gift_obj == NULL()) {
 				if (hasObjVar(this, "ScavengeLastItemGotten")) {
-					obj Q60E = getObjVar(this, "ScavengeLastItemGotten");
-					if (hasObj(this, Q60E)) {
-						Q60Y = Q60E;
+					obj last_item = getObjVar(this, "ScavengeLastItemGotten");
+					if (hasObj(this, last_item)) {
+						gift_obj = last_item;
 					}
 				}
 			}
-			if (Q60Y == NULL()) {
+			if (gift_obj == NULL()) {
 				i = getValue(givenobj);
 				if (getObjType(givenobj) == 0x0EED) {
 					i = 0x00;
@@ -2254,8 +2254,8 @@ trigger give {
 					i = 0x00;
 				}
 				if (i) {
-					Q60Y = transferGenericToContainer(this, this, 0x0EED, i);
-					if (Q60Y != NULL()) {
+					gift_obj = transferGenericToContainer(this, this, 0x0EED, i);
+					if (gift_obj != NULL()) {
 						sfx(getLocation(giver), 0x35, 0x00);
 					}
 				}
@@ -2267,35 +2267,35 @@ trigger give {
 			}
 			update_fame_memory(this, giver, 0x32);
 			if (hasObjVar(this, "myBoss")) {
-				list Q59Q;
-				getObjListVar(Q59Q, this, "myBoss");
-				if (!isInList(Q59Q, giver)) {
+				list boss_list;
+				getObjListVar(boss_list, this, "myBoss");
+				if (!isInList(boss_list, giver)) {
 					stopFollowing(this);
 				}
 			}
 			setDesireLevel(this, 0xC8);
-			if (Q60Y == NULL()) {
+			if (gift_obj == NULL()) {
 				bark(this, "I thank thee.");
 				bark(this, get_rumor(this, giver));
 				intRet(0x01);
 				return(0x00);
 			}
 			replyTo(this, giver, "@InternalAcceptItem");
-			Q58D = "Please accept ";
-			i = getObjType(Q60Y);
-			Q58D = Q58D + getArticle(i);
-			Q58D = Q58D + " ";
-			Q58D = Q58D + getName(Q60Y);
-			Q58D = Q58D + ".";
-			if (giveItem(giver, Q60Y) == NULL()) {
-				i = teleport(Q60Y, getLocation(giver));
+			msg = "Please accept ";
+			i = getObjType(gift_obj);
+			msg = msg + getArticle(i);
+			msg = msg + " ";
+			msg = msg + getName(gift_obj);
+			msg = msg + ".";
+			if (giveItem(giver, gift_obj) == NULL()) {
+				i = teleport(gift_obj, getLocation(giver));
 			}
-			bark(this, Q58D);
+			bark(this, msg);
 			intRet(0x01);
 			return(0x00);
 		}
 	}
-	setObjVar(this, "theItemGiven", Q60X);
+	setObjVar(this, "theItemGiven", item_name);
 	if (0x00) {
 		bark(this, "Refusing item.");
 	}

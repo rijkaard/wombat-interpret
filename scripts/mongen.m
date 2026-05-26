@@ -18,15 +18,15 @@ trigger message("activate") {
 	if (hasObjVar(this, "radius")) {
 		radius = getobjvar_int(this, "radius");
 	}
-	int Q4F3 = 0x00;
+	int template_id = 0x00;
 	if (hasObjVar(this, "template")) {
-		Q4F3 = getobjvar_int(this, "template");
+		template_id = getobjvar_int(this, "template");
 		loc location = getLocation(this);
-		obj Q5BQ = requestCreateNPCAt(Q4F3, location, radius);
-		int a = objtoint(Q5BQ);
+		obj npc = requestCreateNPCAt(template_id, location, radius);
+		int a = objtoint(npc);
 		if (a != 0x00) {
-			int objectType = getObjType(Q5BQ);
-			setObjVar(this, "objectId", Q5BQ);
+			int objectType = getObjType(npc);
+			setObjVar(this, "objectId", npc);
 			setObjVar(this, "objectType", objectType);
 			processTriggerCmds(this, "a");
 		}

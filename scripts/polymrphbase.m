@@ -120,7 +120,7 @@ function void select_polymorph_form(obj user) {
 
 function void apply_polymorph(obj user, int duration) {
 	obj item;
-	obj Q69F;
+	obj local_target;
 	list removed_items;
 	int success;
 	if (hasScript(m_target, "remincognito")) {

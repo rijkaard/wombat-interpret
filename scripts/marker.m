@@ -1,6 +1,6 @@
 inherits globals;
 
-function string get_mark_desc(loc dest_loc, loc Q5K4) {
+function string get_mark_desc(loc mark_loc, loc rune_loc) {
 	string desc;
 	loc nearest_loc;
 	int found = getLocalizedDesc(desc, nearest_loc, mark_loc, rune_loc);
@@ -10,7 +10,7 @@ function string get_mark_desc(loc dest_loc, loc Q5K4) {
 	return(desc);
 }
 
-function void update_rune_desc(obj item) {
+function void update_rune_desc(obj rune) {
 	string text = "an unmarked recall rune";
 	if (hasObjVar(rune, "markLoc")) {
 		loc mark_loc = getObjVar(rune, "markLoc");
@@ -32,7 +32,7 @@ trigger message("marked") {
 	return(0x01);
 }
 
-function void prompt_rune_desc(obj item, obj user) {
+function void prompt_rune_desc(obj rune, obj user) {
 	if (!hasObjVar(rune, "markLoc")) {
 		systemMessage(user, "That rune is not yet marked.");
 		return();
@@ -51,10 +51,10 @@ trigger textentry(0x15) {
 		systemMessage(sender, "Request cancelled.");
 		return(0x00);
 	}
-	string Q4HJ = "a recall rune for ";
-	concat(Q4HJ, text);
-	setObjVar(this, "lookAtText", Q4HJ);
-	systemMessage(sender, "Rune now described as: " + Q4HJ);
+	string look_text = "a recall rune for ";
+	concat(look_text, text);
+	setObjVar(this, "lookAtText", look_text);
+	systemMessage(sender, "Rune now described as: " + look_text);
 	return(0x00);
 }
 

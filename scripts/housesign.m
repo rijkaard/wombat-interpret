@@ -1,6 +1,6 @@
 inherits housestuff;
 
-function void clear_lock(obj lock_obj) {
+function void clear_lock(obj it) {
 	if (hasScript(it, "locked")) {
 		detachScript(it, "locked");
 	}
@@ -15,8 +15,8 @@ function void clear_lock(obj lock_obj) {
 
 trigger creation {
 	clear_lock(this);
-	obj Q5AK = getMultiSlaveId(this);
-	setObjVar(Q5AK, "myhousesign", this);
+	obj house = getMultiSlaveId(this);
+	setObjVar(house, "myhousesign", this);
 	return(0x01);
 }
 
@@ -26,8 +26,8 @@ trigger objectloaded {
 }
 
 trigger use {
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_house_key(Q5AK, user) || isEditing(user)) {
+	obj house = getMultiSlaveId(this);
+	if (has_house_key(house, user) || isEditing(user)) {
 		systemMessage(user, "What dost thou wish the sign to say?");
 		textEntry(this, user, 0x17, 0x00, "");
 	}
@@ -38,28 +38,28 @@ trigger textentry(0x17) {
 	if (button == 0x00) {
 		return(0x00);
 	}
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_house_key(Q5AK, sender) || isEditing(sender)) {
+	obj house = getMultiSlaveId(this);
+	if (has_house_key(house, sender) || isEditing(sender)) {
 		if (text == "") {
-			if (has_name(Q5AK)) {
-				clear_name(Q5AK);
+			if (has_name(house)) {
+				clear_name(house);
 				barkTo(this, sender, "I now say nothing.");
 			}
 		} else {
-			string Q5N7 = "I now say ";
-			concat(Q5N7, text);
-			concat(Q5N7, ".");
-			barkTo(this, sender, Q5N7);
-			set_name(Q5AK, text);
+			string reply = "I now say ";
+			concat(reply, text);
+			concat(reply, ".");
+			barkTo(this, sender, reply);
+			set_name(house, text);
 		}
 	}
 	return(0x00);
 }
 
 trigger lookedat {
-	obj Q5AK = getMultiSlaveId(this);
-	if (has_name(Q5AK)) {
-		barkTo(this, looker, get_custom_multi_name(Q5AK));
+	obj multi = getMultiSlaveId(this);
+	if (has_name(multi)) {
+		barkTo(this, looker, get_custom_multi_name(multi));
 		bark_decay_status(this, looker, "house");
 		return(0x00);
 	}

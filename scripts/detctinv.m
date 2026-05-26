@@ -1,8 +1,8 @@
 inherits spelskil;
 
 function void detect_invisible(obj user, loc place) {
-	loc Q4VS = getLocation(user);
-	faceHere(user, getDirectionInternal(Q4VS, place));
+	loc user_loc = getLocation(user);
+	faceHere(user, getDirectionInternal(user_loc, place));
 	int skill = getSkillLevelReal(user, 0x19);
 	int roll = dice(0x01, 0x03E8);
 	if (roll < skill) {

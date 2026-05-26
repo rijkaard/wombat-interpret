@@ -18,9 +18,9 @@ trigger leaverange(0x04) {
 }
 
 trigger message("axe_disarm") {
-	int Q5DQ;
+	int val;
 	if (!hasObjVar(this, "disarmed")) {
-		setObjVar(this, "disarmed", Q5DQ);
+		setObjVar(this, "disarmed", val);
 	}
 	return(0x00);
 }

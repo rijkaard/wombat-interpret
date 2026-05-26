@@ -4,28 +4,28 @@ member obj recruit_candidate;
 
 member int is_order_faction;
 
-function int has_order_shield(obj Q68S) {
+function int has_order_shield(obj mobile) {
 	if (hasObjType(mobile, 0x1BC3) || hasObjTypeInBank(mobile, 0x1BC3)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int has_chaos_shield(obj Q68S) {
+function int has_chaos_shield(obj mobile) {
 	if (hasObjType(mobile, 0x1BC4) || hasObjTypeInBank(mobile, 0x1BC4) || hasObjType(mobile, 0x1BC5) || hasObjTypeInBank(mobile, 0x1BC5)) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int has_faction_sigil(obj Q68S) {
+function int has_faction_sigil(obj player) {
 	if (is_order_faction) {
 		return(has_order_shield(player));
 	}
 	return(has_chaos_shield(player));
 }
 
-function int has_rival_sigil(obj Q68S) {
+function int has_rival_sigil(obj player) {
 	if (is_order_faction) {
 		return(has_chaos_shield(player));
 	}
@@ -79,7 +79,7 @@ trigger speech("virtue*guard") {
 	if (getCompileFlag(0x01)) {
 		return(0x01);
 	}
-	int Q4Q1 = handle_virtue_guard_speech(speaker, this);
+	int result = handle_virtue_guard_speech(speaker, this);
 	return(0x00);
 }
 

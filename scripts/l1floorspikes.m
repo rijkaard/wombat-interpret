@@ -8,17 +8,17 @@ trigger enterrange(0x00) {
 }
 
 trigger message("FSdisarm") {
-	int Q5DQ;
+	int disarmed;
 	if (!hasObjVar(this, "disarmed")) {
-		setObjVar(this, "disarmed", Q5DQ);
+		setObjVar(this, "disarmed", disarmed);
 	}
 	return(0x00);
 }
 
 trigger message("FSreload") {
-	int Q5DQ;
+	int disarmed;
 	if (!hasObjVar(this, "disarmed")) {
-		setObjVar(this, "disarmed", Q5DQ);
+		setObjVar(this, "disarmed", disarmed);
 	}
 	return(0x00);
 }

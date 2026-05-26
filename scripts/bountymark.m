@@ -20,12 +20,12 @@ trigger time("hour:12") {
 	if (!hasObjListVar(this, "killcount")) {
 		return(0x01);
 	}
-	list Q51M;
-	getObjListVar(Q51M, this, "killcount");
+	list kill_list;
+	getObjListVar(kill_list, this, "killcount");
 	removeObjVar(this, "killcount");
-	removeItem(Q51M, 0x01);
-	if (numInList(Q51M) > 0x00) {
-		setObjVar(this, "killcount", Q51M);
+	removeItem(kill_list, 0x01);
+	if (numInList(kill_list) > 0x00) {
+		setObjVar(this, "killcount", kill_list);
 	}
 	if (0x00) {
 		bark(this, "Reducing bounty count.");
@@ -33,16 +33,16 @@ trigger time("hour:12") {
 	return(0x01);
 }
 
-function void penalize_skills_stats(obj Q5HY) {
+function void penalize_skills_stats(obj m_target) {
 	if (0x00) {
 		bark(m_target, "Penalizing stats.");
 	}
 	for (int i = 0x00; i < 0x2E; i++) {
 		loseSkillLevel(m_target, i, (getSkillLevel(m_target, i) / 0x0A));
 	}
-	int Q4Q1;
+	int result;
 	for (i = 0x00; i < 0x03; i++) {
-		Q4Q1 = modifyRealStat(m_target, i, (0x00 - getRealStat(m_target, i) / 0x0A));
+		result = modifyRealStat(m_target, i, (0x00 - getRealStat(m_target, i) / 0x0A));
 	}
 	removeObjVar(m_target, "killcount");
 	return();
@@ -67,10 +67,10 @@ trigger death {
 	obj head;
 	barkTo(attacker, attacker, "As you kill them, you realize there is a bounty on their head! You take the head as evidence of your victory.");
 	head = createGlobalObjectIn(0x1DA0, this);
-	string Q65L = "the head of " + getName(this);
-	setObjVar(head, "lookAtText", Q65L);
+	string head_name = "the head of " + getName(this);
+	setObjVar(head, "lookAtText", head_name);
 	if (giveItem(attacker, head) == NULL()) {
-		int Q4TR = teleport(head, getLocation(attacker));
+		int r = teleport(head, getLocation(attacker));
 	}
 	setObjVar(head, "bountyObjID", this);
 	setObjVar(head, "bountyClaimant", attacker);

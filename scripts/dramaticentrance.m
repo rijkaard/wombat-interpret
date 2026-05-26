@@ -12,6 +12,6 @@ trigger use {
 
 trigger callback(0x41) {
 	setInvisible(activating_user, 0x00);
-	int Q4Q1 = teleport(activating_user, getLocation(activating_user));
+	int result = teleport(activating_user, getLocation(activating_user));
 	return(0x00);
 }

@@ -33,17 +33,17 @@ trigger use {
 		targetObj(user, this);
 		return(0x00);
 	}
-	string Q5IU = "PD BugKiller";
+	string player_name = "PD BugKiller";
 	if (hasObjVar(this, "bountyPlayerName")) {
-		Q5IU = getObjVar(this, "bountyPlayerName");
+		player_name = getObjVar(this, "bountyPlayerName");
 	}
 	systemMessage(user, "creating bounty for (" + objtoint(player) + ".");
 	obj bountyInfo = createNoResObjectAt(0x01, getLocation(user));
 	setObjVar(bountyInfo, "subject", player);
 	attachScript(bountyInfo, "bountyinfo");
-	list args = player, 0x029A, 0x00, Q5IU;
+	list args = player, 0x029A, 0x00, player_name;
 	message(bountyInfo, "addBounty", args);
-	int Q4Q1 = teleport(bountyInfo, getRelayLoc(player));
+	int teleport_result = teleport(bountyInfo, getRelayLoc(player));
 	if (isValid(bountyInfo)) {
 		clearList(args);
 		message(bountyInfo, "teleported", args);
@@ -52,7 +52,7 @@ trigger use {
 	systemMessage(user, "MurderReport: Messaging via probe to " + objtoint(user) + ".");
 	relay_message(player, "murderReport", args);
 	obj head = createNoResObjectIn(0x1DA0, getBackpack(user));
-	setObjVar(head, "nameVar", Q5IU);
+	setObjVar(head, "nameVar", player_name);
 	setObjVar(head, "controller", player);
 	return(0x00);
 }

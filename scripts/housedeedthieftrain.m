@@ -1,17 +1,17 @@
 inherits housedeed;
 
 function void setup_extras(obj house, loc place) {
-	obj Q63A;
+	obj item;
 	if (house != NULL()) {
 		setZ(place, getZ(place) + 0x07);
 		setX(place, getX(place) - 0x02);
 		setY(place, getY(place) + 0x01);
-		Q63A = createGlobalObjectAt(0x1EC3, place);
-		mark_for_multi_delete(Q63A);
+		item = createGlobalObjectAt(0x1EC3, place);
+		mark_for_multi_delete(item);
 		setY(place, getY(place) - 0x03);
 		setX(place, getX(place) + 0x03);
-		Q63A = createGlobalObjectAt(0x1EC0, place);
-		mark_for_multi_delete(Q63A);
+		item = createGlobalObjectAt(0x1EC0, place);
+		mark_for_multi_delete(item);
 	}
 	return();
 }

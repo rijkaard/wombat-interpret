@@ -1,15 +1,15 @@
 trigger use {
-	int Q62A = getObjType(this);
-	loc Q61U = getLocation(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	loc pos = getLocation(this);
+	switch(obj_type) {
 	case 0x0C4F
 	case 0x0C50
 	case 0x0C51
 	case 0x0C52
 	case 0x0C53
 	case 0x0C54
-		obj Q4EG = createNoResObjectAt(0x0DF9, Q61U);
-		transferResources(Q4EG, this, 0x0A, "cloth");
+		obj cloth = createNoResObjectAt(0x0DF9, pos);
+		transferResources(cloth, this, 0x0A, "cloth");
 		deleteObject(this);
 		break;
 	case 0x0C55
@@ -19,44 +19,44 @@ trigger use {
 	case 0x0C59
 	case 0x0C5A
 	case 0x0C5B
-		obj Q68H = createNoResObjectAt(0x1EBD, Q61U);
-		transferResources(Q68H, this, 0x0A, "flour");
-		int Q5L6 = random(0x00, 0x01) + 0x0DAE;
-		setType(this, Q5L6);
-		string Q5X3 = Q62A;
-		detachscript(this, Q5X3);
+		obj flour = createNoResObjectAt(0x1EBD, pos);
+		transferResources(flour, this, 0x0A, "flour");
+		int new_type = random(0x00, 0x01) + 0x0DAE;
+		setType(this, new_type);
+		string old_script = obj_type;
+		detachscript(this, old_script);
 		break;
 	case 0x0C61
 	case 0x0C62
 	case 0x0C63
-		Q5L6 = random(0x00, 0x01) + 0x0D39;
-		setType(this, Q5L6);
-		string Q65J = Q5L6;
-		attachscript(this, Q65J);
-		string Q5X3 = Q62A;
-		detachscript(this, Q5X3);
+		new_type = random(0x00, 0x01) + 0x0D39;
+		setType(this, new_type);
+		string new_script1 = new_type;
+		attachscript(this, new_script1);
+		string old_script = obj_type;
+		detachscript(this, old_script);
 		break;
 	case 0x0C76
-		Q5L6 = random(0x00, 0x01) + 0x0C77;
-		setType(this, Q5L6);
-		string Q4AH = Q5L6;
-		attachscript(this, Q4AH);
-		Q5X3 = Q62A;
-		detachscript(this, Q5X3);
+		new_type = random(0x00, 0x01) + 0x0C77;
+		setType(this, new_type);
+		string new_script2 = new_type;
+		attachscript(this, new_script2);
+		old_script = obj_type;
+		detachscript(this, old_script);
 		break;
 	case 0x0C6F
-		Q5L6 = random(0x00, 0x01) + 0x0C6D;
-		setType(this, Q5L6);
-		string Q5GB = Q5L6;
-		attachscript(this, Q5GB);
-		Q5X3 = Q62A;
-		detachscript(this, Q5X3);
+		new_type = random(0x00, 0x01) + 0x0C6D;
+		setType(this, new_type);
+		string new_script = new_type;
+		attachscript(this, new_script);
+		old_script = obj_type;
+		detachscript(this, old_script);
 		break;
 	case 0x1A99
 	case 0x1A9A
 	case 0x1A9B
-		int Q4PR = random(0x00, 0x01) + 0x1A9C;
-		obj flax = createNoResObjectAt(Q4PR, Q61U);
+		int flax_type = random(0x00, 0x01) + 0x1A9C;
+		obj flax = createNoResObjectAt(flax_type, pos);
 		transferResources(flax, this, 0x0A, "flax");
 		deleteObject(this);
 		break;

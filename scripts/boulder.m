@@ -4,21 +4,21 @@ trigger creation {
 }
 
 trigger speech("*") {
-	int Q4FS = getX(getLocation(this));
-	int Q4FT = getY(getLocation(this));
-	int Q4FU = getZ(getLocation(this));
-	loc Q5C0;
+	int x = getX(getLocation(this));
+	int y = getY(getLocation(this));
+	int z = getZ(getLocation(this));
+	loc dest;
 	if (arg == "w" || (arg == "west")) {
-		Q5C0 = (Q4FS - 0x01), Q4FT, Q4FU;
+		dest = (x - 0x01), y, z;
 	}
 	if (arg == "e" || (arg == "east")) {
-		Q5C0 = (Q4FS + 0x01), Q4FT, Q4FU;
+		dest = (x + 0x01), y, z;
 	}
 	if (arg == "n" || (arg == "north")) {
-		Q5C0 = Q4FS, (Q4FT - 0x01), Q4FU;
+		dest = x, (y - 0x01), z;
 	}
 	if (arg == "s" || (arg == "south")) {
-		Q5C0 = Q4FS, (Q4FT + 0x01), Q4FU;
+		dest = x, (y + 0x01), z;
 	}
 	if (arg == "implode" || (arg == "Andrew")) {
 		setType(this, 0x11A6);
@@ -28,7 +28,7 @@ trigger speech("*") {
 		setType(this, 0x11B6);
 		return(0x00);
 	}
-	if (!teleport(this, Q5C0)) {
+	if (!teleport(this, dest)) {
 		return(0x00);
 	}
 	return(0x01);

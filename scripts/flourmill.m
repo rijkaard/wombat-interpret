@@ -3,8 +3,8 @@ inherits globals;
 member obj activating_user;
 
 trigger creation {
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1922
 	case 0x192E
 		returnResourcesToBank(this, 0x14, "flour");
@@ -15,67 +15,67 @@ trigger creation {
 
 trigger use {
 	activating_user = user;
-	int Q62A = getObjType(this);
-	int Q4Q1;
-	loc Q61U = getLocation(this);
-	loc Q54X = Q61U;
-	obj Q54Y;
-	int Q54Z;
-	int Q4PW;
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	int res;
+	loc this_loc = getLocation(this);
+	loc adj_loc = this_loc;
+	obj millstone;
+	int stone_type;
+	int flour_qty;
+	switch(obj_type) {
 	case 0x1EBD
 		targetObj(user, this);
 		return(0x00);
 		break;
 	case 0x1921
-		changeLoc(Q54X, 0x01, 0x00, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x1923);
+		changeLoc(adj_loc, 0x01, 0x00, 0x00);
+		millstone = getFirstObjectOfType(adj_loc, 0x1923);
 		break;
 	case 0x1923
-		Q54Y = this;
+		millstone = this;
 		break;
 	case 0x1924
-		changeLoc(Q54X, 0x00 - 0x01, 0x00, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x1923);
+		changeLoc(adj_loc, 0x00 - 0x01, 0x00, 0x00);
+		millstone = getFirstObjectOfType(adj_loc, 0x1923);
 		break;
 	case 0x192D
-		changeLoc(Q54X, 0x00, 0x01, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x192F);
+		changeLoc(adj_loc, 0x00, 0x01, 0x00);
+		millstone = getFirstObjectOfType(adj_loc, 0x192F);
 		break;
 	case 0x192F
-		Q54Y = this;
+		millstone = this;
 		break;
 	case 0x1930
-		changeLoc(Q54X, 0x00, 0x00 - 0x01, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x192F);
+		changeLoc(adj_loc, 0x00, 0x00 - 0x01, 0x00);
+		millstone = getFirstObjectOfType(adj_loc, 0x192F);
 		break;
 	default
 		break;
 	}
-	Q4Q1 = getResource(Q4PW, Q54Y, "flour", 0x03, 0x02);
-	if (Q4PW > 0x13) {
-		Q54Z = getObjType(Q54Y);
-		loc Q5BZ = Q54X;
-		obj Q5C4;
-		if (Q54Z == 0x1923) {
-			setType(Q54Y, 0x1926);
-			changeLoc(Q5BZ, 0x00 - 0x01, 0x00, 0x00);
-			Q5C4 = getFirstObjectOfType(Q5BZ, 0x1921);
-			setType(Q5C4, 0x1925);
-			changeLoc(Q5BZ, 0x02, 0x00, 0x00);
-			Q5C4 = getFirstObjectOfType(Q5BZ, 0x1924);
-			setType(Q5C4, 0x1928);
+	res = getResource(flour_qty, millstone, "flour", 0x03, 0x02);
+	if (flour_qty > 0x13) {
+		stone_type = getObjType(millstone);
+		loc work_loc = adj_loc;
+		obj comp;
+		if (stone_type == 0x1923) {
+			setType(millstone, 0x1926);
+			changeLoc(work_loc, 0x00 - 0x01, 0x00, 0x00);
+			comp = getFirstObjectOfType(work_loc, 0x1921);
+			setType(comp, 0x1925);
+			changeLoc(work_loc, 0x02, 0x00, 0x00);
+			comp = getFirstObjectOfType(work_loc, 0x1924);
+			setType(comp, 0x1928);
 		}
-		if (Q54Z == 0x192F) {
-			setType(Q54Y, 0x1932);
-			changeLoc(Q5BZ, 0x00, 0x00 - 0x01, 0x00);
-			Q5C4 = getFirstObjectOfType(Q5BZ, 0x192D);
-			setType(Q5C4, 0x1931);
-			changeLoc(Q5BZ, 0x00, 0x02, 0x00);
-			Q5C4 = getFirstObjectOfType(Q5BZ, 0x1930);
-			setType(Q5C4, 0x1934);
+		if (stone_type == 0x192F) {
+			setType(millstone, 0x1932);
+			changeLoc(work_loc, 0x00, 0x00 - 0x01, 0x00);
+			comp = getFirstObjectOfType(work_loc, 0x192D);
+			setType(comp, 0x1931);
+			changeLoc(work_loc, 0x00, 0x02, 0x00);
+			comp = getFirstObjectOfType(work_loc, 0x1930);
+			setType(comp, 0x1934);
 		}
-		callback(Q54Y, 0x05, 0x3B);
+		callback(millstone, 0x05, 0x3B);
 	} else {
 		systemMessage(user, "You need more wheat to make a sack of flour.");
 	}
@@ -83,46 +83,46 @@ trigger use {
 }
 
 trigger callback(0x3B) {
-	int Q62A = getObjType(this);
-	int Q5L6;
-	int Q4PY;
-	obj Q54Y = this;
-	obj Q5C4;
-	loc Q61U = getLocation(this);
-	loc Q4N8;
-	loc Q4EK;
+	int obj_type = getObjType(this);
+	int rnd;
+	int sack_type;
+	obj mill = this;
+	obj comp;
+	loc self_loc = getLocation(this);
+	loc loc2;
+	loc spawn_loc;
 	obj flour;
-	if (Q62A == 0x1926) {
-		setType(Q54Y, 0x1922);
-		changeLoc(Q61U, 0x00 - 0x01, 0x00, 0x00);
-		Q5C4 = getFirstObjectOfType(Q61U, 0x1925);
-		setType(Q5C4, 0x1920);
-		changeLoc(Q61U, 0x02, 0x00, 0x00);
-		Q5C4 = getFirstObjectOfType(Q61U, 0x1928);
-		Q4EK = Q61U;
-		setType(Q5C4, 0x1924);
+	if (obj_type == 0x1926) {
+		setType(mill, 0x1922);
+		changeLoc(self_loc, 0x00 - 0x01, 0x00, 0x00);
+		comp = getFirstObjectOfType(self_loc, 0x1925);
+		setType(comp, 0x1920);
+		changeLoc(self_loc, 0x02, 0x00, 0x00);
+		comp = getFirstObjectOfType(self_loc, 0x1928);
+		spawn_loc = self_loc;
+		setType(comp, 0x1924);
 	}
-	if (Q62A == 0x1932) {
-		setType(Q54Y, 0x192E);
-		changeLoc(Q61U, 0x00, 0x00 - 0x01, 0x00);
-		Q5C4 = getFirstObjectOfType(Q61U, 0x1931);
-		setType(Q5C4, 0x192C);
-		changeLoc(Q61U, 0x00, 0x02, 0x00);
-		Q5C4 = getFirstObjectOfType(Q61U, 0x1934);
-		Q4EK = Q61U;
-		setType(Q5C4, 0x1930);
+	if (obj_type == 0x1932) {
+		setType(mill, 0x192E);
+		changeLoc(self_loc, 0x00, 0x00 - 0x01, 0x00);
+		comp = getFirstObjectOfType(self_loc, 0x1931);
+		setType(comp, 0x192C);
+		changeLoc(self_loc, 0x00, 0x02, 0x00);
+		comp = getFirstObjectOfType(self_loc, 0x1934);
+		spawn_loc = self_loc;
+		setType(comp, 0x1930);
 	}
-	Q5L6 = random(0x00, 0x01);
-	if (Q5L6) {
-		Q4PY = 0x1039;
+	rnd = random(0x00, 0x01);
+	if (rnd) {
+		sack_type = 0x1039;
 	} else {
-		Q4PY = 0x1045;
+		sack_type = 0x1045;
 	}
-	if (findGoodSpotNearWithElev(Q4EK, getZ(Q4EK) - 0x08, getZ(Q4EK) + 0x10, 0x02, getTileHeight(Q4PY), 0x00)) {
-		flour = createNoResObjectAt(Q4PY, Q4EK);
+	if (findGoodSpotNearWithElev(spawn_loc, getZ(spawn_loc) - 0x08, getZ(spawn_loc) + 0x10, 0x02, getTileHeight(sack_type), 0x00)) {
+		flour = createNoResObjectAt(sack_type, spawn_loc);
 	} else {
-		loc Q66U = getLocation(activating_user);
-		flour = createNoResObjectAt(Q4PY, Q66U);
+		loc user_loc = getLocation(activating_user);
+		flour = createNoResObjectAt(sack_type, user_loc);
 	}
 	transferResources(flour, this, 0x14, "flour");
 	return(0x00);
@@ -132,86 +132,86 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
-	int Q54Z;
-	loc Q66N = getLocation(usedon);
-	obj Q54Y;
-	obj Q4WL;
-	loc Q54X = Q66N;
-	loc Q5BZ;
-	switch(Q66P) {
+	int used_type = getObjType(usedon);
+	int mill_type;
+	loc used_loc = getLocation(usedon);
+	obj mill_obj;
+	obj companion;
+	loc search_loc = used_loc;
+	loc adj_loc;
+	switch(used_type) {
 	case 0x1920
-		changeLoc(Q54X, 0x01, 0x00, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x1922);
+		changeLoc(search_loc, 0x01, 0x00, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x1922);
 		break;
 	case 0x1922
-		Q54Y = usedon;
+		mill_obj = usedon;
 		break;
 	case 0x192C
-		changeLoc(Q54X, 0x00, 0x01, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x192E);
+		changeLoc(search_loc, 0x00, 0x01, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x192E);
 		break;
 	case 0x192E
-		Q54Y = usedon;
+		mill_obj = usedon;
 		break;
 	case 0x1921
-		changeLoc(Q54X, 0x01, 0x00, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x1923);
+		changeLoc(search_loc, 0x01, 0x00, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x1923);
 		break;
 	case 0x1923
-		Q54Y = usedon;
+		mill_obj = usedon;
 		break;
 	case 0x192D
-		changeLoc(Q54X, 0x00, 0x01, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x192F);
+		changeLoc(search_loc, 0x00, 0x01, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x192F);
 		break;
 	case 0x192F
-		Q54Y = usedon;
+		mill_obj = usedon;
 		break;
 	case 0x1924
-		changeLoc(Q54X, 0x00 - 0x01, 0x00, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x1922);
-		if (Q54Y == NULL()) {
-			Q54Y = getFirstObjectOfType(Q54X, 0x1923);
+		changeLoc(search_loc, 0x00 - 0x01, 0x00, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x1922);
+		if (mill_obj == NULL()) {
+			mill_obj = getFirstObjectOfType(search_loc, 0x1923);
 		}
 		break;
 	case 0x1930
-		changeLoc(Q54X, 0x00, 0x00 - 0x01, 0x00);
-		Q54Y = getFirstObjectOfType(Q54X, 0x192E);
-		if (Q54Y == NULL()) {
-			Q54Y = getFirstObjectOfType(Q54X, 0x192F);
+		changeLoc(search_loc, 0x00, 0x00 - 0x01, 0x00);
+		mill_obj = getFirstObjectOfType(search_loc, 0x192E);
+		if (mill_obj == NULL()) {
+			mill_obj = getFirstObjectOfType(search_loc, 0x192F);
 		}
 		break;
 	default
 		return(0x00);
 		break;
 	}
-	Q5BZ = Q54X;
-	Q54Z = getObjType(Q54Y);
-	switch(Q54Z) {
+	adj_loc = search_loc;
+	mill_type = getObjType(mill_obj);
+	switch(mill_type) {
 	case 0x1923
 	case 0x192F
-		transferResources(Q54Y, this, 0x0A, "flour");
+		transferResources(mill_obj, this, 0x0A, "flour");
 		break;
 	case 0x1922
-		transferResources(Q54Y, this, 0x0A, "flour");
-		setType(Q54Y, 0x1923);
-		changeLoc(Q5BZ, 0x00 - 0x01, 0x00, 0x00, );
-		Q4WL = getFirstObjectOfType(Q5BZ, 0x1920);
-		setType(Q4WL, 0x1921);
+		transferResources(mill_obj, this, 0x0A, "flour");
+		setType(mill_obj, 0x1923);
+		changeLoc(adj_loc, 0x00 - 0x01, 0x00, 0x00, );
+		companion = getFirstObjectOfType(adj_loc, 0x1920);
+		setType(companion, 0x1921);
 		break;
 	case 0x192E
-		setType(Q54Y, 0x192F);
-		changeLoc(Q5BZ, 0x00, 0x00 - 0x01, 0x00, );
-		Q4WL = getFirstObjectOfType(Q5BZ, 0x192C);
-		setType(Q4WL, 0x192D);
-		transferResources(Q54Y, this, 0x0A, "flour");
+		setType(mill_obj, 0x192F);
+		changeLoc(adj_loc, 0x00, 0x00 - 0x01, 0x00, );
+		companion = getFirstObjectOfType(adj_loc, 0x192C);
+		setType(companion, 0x192D);
+		transferResources(mill_obj, this, 0x0A, "flour");
 		break;
 	}
-	int Q4PX;
-	int Q4Q1;
-	Q4Q1 = getResource(Q4PX, this, "flour", 0x03, 0x02);
-	if (Q4PX == 0x00) {
+	int flour_amt;
+	int res_result;
+	res_result = getResource(flour_amt, this, "flour", 0x03, 0x02);
+	if (flour_amt == 0x00) {
 		deleteObject(this);
 	}
 	return(0x00);

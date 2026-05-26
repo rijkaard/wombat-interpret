@@ -6,9 +6,9 @@ trigger creation {
 }
 
 trigger callback(0x2F) {
-	int Q54U;
-	int Q4Q1 = getResource(Q54U, this, "magic", 0x03, 0x02);
-	int charges = Q54U / 0x03;
+	int mana_amount;
+	int result = getResource(mana_amount, this, "magic", 0x03, 0x02);
+	int charges = mana_amount / 0x03;
 	setObjVar(this, "charges", charges);
 	return(0x01);
 }

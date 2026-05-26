@@ -3,10 +3,10 @@ inherits itemmanip;
 forward void update_visual_type();
 
 trigger use {
-	int Q4Q1;
-	int Q4N5;
-	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
-	if (Q4N5 > 0x00) {
+	int ok;
+	int qty;
+	ok = getResource(qty, this, "water", 0x03, 0x02);
+	if (qty > 0x00) {
 		string drinkType = "water";
 		if (hasObjVar(this, "drinkType")) {
 			drinkType = getObjVar(this, "drinkType");
@@ -31,58 +31,58 @@ trigger targetobj {
 	if (hasObjVar(this, "drinkType")) {
 		drinkType = getObjVar(this, "drinkType");
 	}
-	int Q5JW = 0x00;
+	int alcohol_level = 0x00;
 	if (drinkType == "water") {
-		Q5JW = 0x00;
+		alcohol_level = 0x00;
 	}
 	if (drinkType == "milk") {
-		Q5JW = 0x00;
+		alcohol_level = 0x00;
 	}
 	if (drinkType == "ale") {
-		Q5JW = 0x01;
+		alcohol_level = 0x01;
 	}
 	if (drinkType == "wine") {
-		Q5JW = 0x02;
+		alcohol_level = 0x02;
 	}
 	if (drinkType == "cider") {
-		Q5JW = 0x03;
+		alcohol_level = 0x03;
 	}
 	if (drinkType == "liquor") {
-		Q5JW = 0x04;
+		alcohol_level = 0x04;
 	}
-	int Q62A = getObjType(this);
-	int Q66P = getObjType(usedon);
-	loc Q66N = getLocation(usedon);
-	int Q5EL;
-	list Q5NJ;
-	list Q4E4;
-	int Q4N9 = 0x00;
-	int Q4Q1;
-	int Q4N5;
-	Q4Q1 = getResource(Q4N5, this, "water", 0x03, 0x02);
-	if (Q4N5 > 0x00) {
+	int this_type = getObjType(this);
+	int target_type = getObjType(usedon);
+	loc target_loc = getLocation(usedon);
+	int contents_count;
+	list transfer_result;
+	list contents;
+	int drunk_level = 0x00;
+	int res_ret;
+	int water_amt;
+	res_ret = getResource(water_amt, this, "water", 0x03, 0x02);
+	if (water_amt > 0x00) {
 		if (usedon == user) {
 			returnResourcesToBank(this, 0x01, "water");
-			int Q5LD = random(0x01, 0x02);
-			if (Q5LD == 0x01) {
-				sfx(Q66N, 0x30, 0x00);
+			int sfx_roll = random(0x01, 0x02);
+			if (sfx_roll == 0x01) {
+				sfx(target_loc, 0x30, 0x00);
 			}
-			if (Q5LD == 0x02) {
-				sfx(Q66N, 0x31, 0x00);
+			if (sfx_roll == 0x02) {
+				sfx(target_loc, 0x31, 0x00);
 			}
-			if (Q5JW > 0x00) {
+			if (alcohol_level > 0x00) {
 				if (hasObjVar(user, "drunk")) {
-					Q4N9 = getObjVar(user, "drunk");
+					drunk_level = getObjVar(user, "drunk");
 				}
-				Q4N9 = Q4N9 + Q5JW;
-				if (Q4N9 + Q5JW > 0x00) {
-					setObjVar(user, "drunk", Q4N9);
+				drunk_level = drunk_level + alcohol_level;
+				if (drunk_level + alcohol_level > 0x00) {
+					setObjVar(user, "drunk", drunk_level);
 					attachScript(user, "drunk");
 				}
 			}
 		} else {
-			int Q4N6;
-			switch(Q66P) {
+			int water_after;
+			switch(target_type) {
 			case 0x0995
 			case 0x0996
 			case 0x0997
@@ -102,7 +102,7 @@ trigger targetobj {
 			case 0x1001
 			case 0x1002
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F81
 				if (drinkType == "ale") {
@@ -124,7 +124,7 @@ trigger targetobj {
 					setType(usedon, 0x1F91);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F82
 				if (drinkType == "ale") {
@@ -146,7 +146,7 @@ trigger targetobj {
 					setType(usedon, 0x1F92);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F83
 				if (drinkType == "ale") {
@@ -168,7 +168,7 @@ trigger targetobj {
 					setType(usedon, 0x1F93);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x1F84
 				if (drinkType == "ale") {
@@ -190,7 +190,7 @@ trigger targetobj {
 					setType(usedon, 0x1F94);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FF6
 				if (drinkType == "ale") {
@@ -212,7 +212,7 @@ trigger targetobj {
 					setType(usedon, 0x1F9D);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FF7
 				if (drinkType == "ale") {
@@ -234,13 +234,13 @@ trigger targetobj {
 					setType(usedon, 0x1F9E);
 				}
 				setObjVar(usedon, "drinkType", drinkType);
-				fill_container_4(Q5NJ, this, usedon, "water");
+				fill_container_4(transfer_result, this, usedon, "water");
 				break;
 			case 0x0FFA
 			case 0x154D
 			case 0x0E7B
 				if (drinkType == "water") {
-					fill_container_4(Q5NJ, this, usedon, "water");
+					fill_container_4(transfer_result, this, usedon, "water");
 				} else {
 					barkTo(this, user, "Can't pour that in there.");
 				}
@@ -249,23 +249,23 @@ trigger targetobj {
 			case 0x0E77
 			case 0x0E83
 				if (drinkType == "water") {
-					getcontents(Q4E4, usedon);
-					Q5EL = numInList(Q4E4);
-					if (Q5EL < 0x01) {
-						int Q684;
-						if (Q66P == 0x14E0) {
-							Q684 = 0x0FFA;
+					getcontents(contents, usedon);
+					contents_count = numInList(contents);
+					if (contents_count < 0x01) {
+						int filled_type;
+						if (target_type == 0x14E0) {
+							filled_type = 0x0FFA;
 						}
-						if (Q66P == 0x0E77) {
-							Q684 = 0x154D;
+						if (target_type == 0x0E77) {
+							filled_type = 0x154D;
 						}
-						if (Q66P == 0x0E83) {
-							Q684 = 0x0E7B;
+						if (target_type == 0x0E83) {
+							filled_type = 0x0E7B;
 						}
-						obj Q683;
-						Q683 = createNoResObjectAt(Q684, Q66N);
+						obj new_container;
+						new_container = createNoResObjectAt(filled_type, target_loc);
 						deleteObject(usedon);
-						fill_container_4(Q5NJ, this, Q683, "water");
+						fill_container_4(transfer_result, this, new_container, "water");
 					} else {
 						barkTo(this, user, "That has something in it.");
 					}
@@ -276,18 +276,18 @@ trigger targetobj {
 			case 0x103A
 			case 0x1046
 			case 0x0A1E
-				obj Q47F = getBackpack(user);
+				obj backpack = getBackpack(user);
 				if (drinkType == "water") {
 					int flour;
-					Q4Q1 = getResource(flour, usedon, "flour", 0x03, 0x02);
+					res_ret = getResource(flour, usedon, "flour", 0x03, 0x02);
 					if (flour > 0x00) {
 						loc location = getLocation(user);
 						returnResourcesToBank(this, 0x01, "water");
 						returnResourcesToBank(usedon, 0x01, "flour");
 						systemMessage(user, "You make some dough and put it in your backpack");
-						obj Q4N3 = createNoResObjectIn(0x103D, Q47F);
+						obj dough = createNoResObjectIn(0x103D, backpack);
 						if (flour == 0x01) {
-							if (Q66P == 0x0A1E) {
+							if (target_type == 0x0A1E) {
 								setType(usedon, 0x15F8);
 								detachScript(usedon, "2590");
 							} else {
@@ -296,7 +296,7 @@ trigger targetobj {
 						}
 					} else {
 						systemMessage(user, "No flour left.");
-						if (Q66P == 0x0A1E) {
+						if (target_type == 0x0A1E) {
 							setType(usedon, 0x15F8);
 							detachScript(usedon, "2590");
 						} else {
@@ -313,15 +313,15 @@ trigger targetobj {
 				return(0x00);
 				break;
 			}
-			Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
-			if (Q4N6 == Q4N5) {
+			res_ret = getResource(water_after, this, "water", 0x03, 0x02);
+			if (water_after == water_amt) {
 				systemMessage(user, "Couldn't pour it there.  It was already full.");
 			} else {
-				sfx(Q66N, 0x4E, 0x00);
+				sfx(target_loc, 0x4E, 0x00);
 			}
 		}
-		Q4Q1 = getResource(Q4N6, this, "water", 0x03, 0x02);
-		if (Q4N6 < 0x01) {
+		res_ret = getResource(water_after, this, "water", 0x03, 0x02);
+		if (water_after < 0x01) {
 			if (hasObjVar(this, "emptyVersion")) {
 				removeObjVar(this, "drinkType");
 				int emptyVersion = getObjVar(this, "emptyVersion");
@@ -334,14 +334,14 @@ trigger targetobj {
 		if (hasObjVar(this, "drinkType")) {
 			removeObjVar(this, "drinkType");
 		}
-		int Q5U8;
+		int src_remainder;
 		int dest;
-		switch(Q66P) {
+		switch(target_type) {
 		case 0x099B
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				deleteObject(usedon);
 			}
 			if (dest > 0x00) {
@@ -349,10 +349,10 @@ trigger targetobj {
 			}
 			break;
 		case 0x099F
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				deleteObject(usedon);
 			}
 			if (dest > 0x00) {
@@ -360,10 +360,10 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C7
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				deleteObject(usedon);
 			}
 			if (dest > 0x00) {
@@ -371,10 +371,10 @@ trigger targetobj {
 			}
 			break;
 		case 0x09C8
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				deleteObject(usedon);
 			}
 			if (dest > 0x00) {
@@ -382,12 +382,12 @@ trigger targetobj {
 			}
 			break;
 		case 0x0FFA
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
-				obj Q4NP;
-				Q4NP = createNoResObjectAt(0x14E0, Q66N);
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
+				obj empty_barrel;
+				empty_barrel = createNoResObjectAt(0x14E0, target_loc);
 				deleteObject(usedon);
 			}
 			if (dest > 0x00) {
@@ -395,10 +395,10 @@ trigger targetobj {
 			}
 			break;
 		case 0x154D
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				change_type(usedon, 0x0E77);
 			}
 			if (dest > 0x00) {
@@ -406,10 +406,10 @@ trigger targetobj {
 			}
 			break;
 		case 0x0E7B
-			fill_container_4(Q5NJ, usedon, this, "water");
-			Q5U8 = Q5NJ[0x00];
-			dest = Q5NJ[0x01];
-			if (Q5U8 < 0x01) {
+			fill_container_4(transfer_result, usedon, this, "water");
+			src_remainder = transfer_result[0x00];
+			dest = transfer_result[0x01];
+			if (src_remainder < 0x01) {
 				change_type(usedon, 0x0E83);
 			}
 			if (dest > 0x00) {
@@ -563,8 +563,8 @@ function void update_visual_type() {
 }
 
 trigger targetloc {
-	int Q5ZI = getTileAt(place);
-	if (getTerrainFlags(Q5ZI, 0x80)) {
+	int tile = getTileAt(place);
+	if (getTerrainFlags(tile, 0x80)) {
 		addGlobalQuantity(this, 0x01);
 		systemMessage(user, "You fill " + getName(this) + " with water.");
 		setObjVar(this, "drinkType", "water");
@@ -574,12 +574,12 @@ trigger targetloc {
 }
 
 trigger lookedat {
-	int Q4Q1;
-	int Q62A = getObjType(this);
-	string Q5DK;
+	int ret;
+	int obj_type = getObjType(this);
+	string container_label;
 	string name;
 	string drinkType;
-	switch(Q62A) {
+	switch(obj_type) {
 	case 0x0995
 	case 0x0996
 	case 0x0997
@@ -607,16 +607,16 @@ trigger lookedat {
 		}
 		return(0x00);
 	case 0x099B
-		Q5DK = " bottle of ";
+		container_label = " bottle of ";
 		break;
 	case 0x099F
-		Q5DK = " bottle of ";
+		container_label = " bottle of ";
 		break;
 	case 0x09C7
-		Q5DK = " bottle of ";
+		container_label = " bottle of ";
 		break;
 	case 0x09C8
-		Q5DK = " jug of ";
+		container_label = " jug of ";
 		break;
 	default
 		name = getName(this);
@@ -629,20 +629,20 @@ trigger lookedat {
 		return(0x01);
 	}
 	drinkType = getObjVar(this, "drinkType");
-	int Q560;
-	int Q4FE;
-	string Q45L;
-	Q4Q1 = getResource(Q560, this, "water", 0x03, 0x00);
-	Q4Q1 = getResource(Q4FE, this, "water", 0x03, 0x02);
-	if ((0x05 * Q4FE) / Q560 < 0x03) {
-		Q45L = "A nearly empty";
+	int capacity;
+	int cur_water;
+	string fill_desc;
+	ret = getResource(capacity, this, "water", 0x03, 0x00);
+	ret = getResource(cur_water, this, "water", 0x03, 0x02);
+	if ((0x05 * cur_water) / capacity < 0x03) {
+		fill_desc = "A nearly empty";
 	}
-	if ((0x05 * Q4FE) / Q560 == 0x03) {
-		Q45L = "A half full";
+	if ((0x05 * cur_water) / capacity == 0x03) {
+		fill_desc = "A half full";
 	}
-	if ((0x05 * Q4FE) / Q560 > 0x03) {
-		Q45L = "A full";
+	if ((0x05 * cur_water) / capacity > 0x03) {
+		fill_desc = "A full";
 	}
-	barkTo(this, looker, Q45L + Q5DK + drinkType + ".");
+	barkTo(this, looker, fill_desc + container_label + drinkType + ".");
 	return(0x00);
 }

@@ -1,4 +1,4 @@
-function void bark_random(list Q4OL) {
+function void bark_random(list phrases) {
 	string x = phrases[random(0x00, numInList(phrases) - 0x01)];
 	bark(this, x);
 	return();

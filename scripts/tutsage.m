@@ -49,11 +49,11 @@ trigger speech("*") {
 	}
 	list args = 0x03;
 	list text;
-	string Q698;
+	string word;
 	split(text, arg);
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if ((Q698 == "dragon") || (Q698 == "slay")) {
+		word = text[i];
+		if ((word == "dragon") || (word == "slay")) {
 			if (needs_hammer) {
 				message(speaker, "hammerquest", args);
 				ebark(this, "The dragon won't be a problem after I make you an enchanted sword, but I need a smith's hammer to do so.");
@@ -75,19 +75,19 @@ trigger speech("*") {
 			quest_active = 0x01;
 			return(0x00);
 		}
-		if (Q698 == "hammer") {
+		if (word == "hammer") {
 			ebark(this, "You should be able to get a smith's hammer from the blacksmith in town for a modest price.");
 			return(0x00);
 		}
-		if ((Q698 == "sword") || (Q698 == "longsword")) {
+		if ((word == "sword") || (word == "longsword")) {
 			ebark(this, "You should be able to get a longsword from the blacksmith in town for a modest price.");
 			return(0x00);
 		}
-		if (Q698 == "quest") {
+		if (word == "quest") {
 			ebark(this, "Well, if you got bored, you could always go slay that cursed dragon!");
 			return(0x00);
 		}
-		if ((Q698 == "help") || (Q698 == "assistance")) {
+		if ((word == "help") || (word == "assistance")) {
 			if (needs_hammer) {
 				ebark(this, "You should be able to get a smith's hammer from the blacksmith in town for a modest price.");
 				return(0x00);
@@ -103,7 +103,7 @@ trigger speech("*") {
 			ebark(this, "What was it you needed help with?");
 			return(0x00);
 		}
-		if ((Q698 == "sword") || (Q698 == "glass") || (Q698 == "enchanted") || (Q698 == "longsword")) {
+		if ((word == "sword") || (word == "glass") || (word == "enchanted") || (word == "longsword")) {
 			if (needs_hammer) {
 				ebark(this, "Given a smith's hammer and an ordinary longsword, I can make an enchanted sword!");
 				return(0x00);
@@ -128,13 +128,13 @@ trigger speech("*") {
 }
 
 trigger give {
-	int Q5F8;
-	Q5F8 = getObjType(givenobj);
-	int Q4Q1;
-	int Q527;
+	int obj_type;
+	obj_type = getObjType(givenobj);
+	int ok;
+	int tmp;
 	obj where;
 	list args;
-	if ((Q5F8 == 0x0FB4) || (Q5F8 == 0x0FB5) || (Q5F8 == 0x13E3) || (Q5F8 == 0x13E4)) {
+	if ((obj_type == 0x0FB4) || (obj_type == 0x0FB5) || (obj_type == 0x13E3) || (obj_type == 0x13E4)) {
 		if (sword_given) {
 			ebark(this, "I have already made you a glass sword, that is all I can do for you.");
 			return(0x01);
@@ -143,9 +143,9 @@ trigger give {
 			if (quest_active) {
 				needs_hammer = 0x00;
 			}
-			Q4Q1 = putObjContainer(givenobj, this);
-			if (!Q4Q1) {
-				Q4Q1 = teleport(givenobj, getLocation(this));
+			ok = putObjContainer(givenobj, this);
+			if (!ok) {
+				ok = teleport(givenobj, getLocation(this));
 				ebark(this, "Oops, I dropped it.");
 			}
 			if (needs_sword) {
@@ -164,7 +164,7 @@ trigger give {
 		}
 		return(0x00);
 	}
-	if (((Q5F8 > 0x0F5D) && (Q5F8 < 0x0F62)) || ((Q5F8 > 0x13B6) && (Q5F8 < 0x13BB))) {
+	if (((obj_type > 0x0F5D) && (obj_type < 0x0F62)) || ((obj_type > 0x13B6) && (obj_type < 0x13BB))) {
 		if (sword_given) {
 			ebark(this, "I have already made you a glass sword, that is all I can do for you.");
 			return(0x01);
@@ -173,9 +173,9 @@ trigger give {
 			if (quest_active) {
 				needs_sword = 0x00;
 			}
-			Q4Q1 = putObjContainer(givenobj, this);
-			if (!Q4Q1) {
-				Q4Q1 = teleport(givenobj, getLocation(this));
+			ok = putObjContainer(givenobj, this);
+			if (!ok) {
+				ok = teleport(givenobj, getLocation(this));
 				ebark(this, "Oops, I dropped it.");
 			}
 			sword = givenobj;

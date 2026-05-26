@@ -1,24 +1,24 @@
-function int isOnAnyMulti(obj Q68S) {
-	return(isAnyMultiBelow(getLocation(Q68S)) != NULL());
+function int isOnAnyMulti(obj m_target) {
+	return(isAnyMultiBelow(getLocation(m_target)) != NULL());
 }
 
 function int is_multi_at(loc where) {
 	return(isAnyMultiBelow(where) != NULL());
 }
 
-function int on_same_multi(obj Q44K, obj Q44L) {
+function int on_same_multi(obj a, obj b) {
 	return(isAnyMultiBelow(getLocation(a)) == isAnyMultiBelow(getLocation(b)));
 }
 
-function int on_same_multi_as_loc(obj Q44K, loc Q4G3) {
+function int on_same_multi_as_loc(obj target_obj, loc where) {
 	return(isAnyMultiBelow(getLocation(target_obj)) == isAnyMultiBelow(where));
 }
 
-function int is_on_multi(obj Q68S, obj multi) {
+function int is_on_multi(obj target_obj, obj multi) {
 	return(isAnyMultiBelow(getLocation(target_obj)) == multi);
 }
 
-function obj get_multi_at(loc Q4G3) {
+function obj get_multi_at(loc where) {
 	return(isAnyMultiBelow(where));
 }
 
@@ -26,7 +26,7 @@ function obj get_multi_of(obj it) {
 	return(isAnyMultiBelow(getLocation(it)));
 }
 
-function int check_disabled(obj user, string Q5H3, int Q480) {
+function int check_disabled(obj user, string feature_name, int disabled) {
 	if (disabled) {
 		string msg;
 		msg = feature_name;
@@ -87,7 +87,7 @@ function int can_resurrect_target(obj user, obj usedon) {
 	return(0x00);
 }
 
-function void offer_resurrect(obj user, obj usedon, int Q65M, string desc) {
+function void offer_resurrect(obj user, obj usedon, int res_type, string desc) {
 	setObjVar(usedon, "resurrectLocation", getLocation(usedon));
 	setObjVar(usedon, "resurrectCaster", user);
 	setObjVar(usedon, "resurrectType", res_type);
@@ -96,7 +96,7 @@ function void offer_resurrect(obj user, obj usedon, int Q65M, string desc) {
 	return();
 }
 
-function int get_orig_notoriety(obj Q68S) {
+function int get_orig_notoriety(obj mob) {
 	int notoriety;
 	if (hasObjVar(mob, "origNotoriety")) {
 		notoriety = getObjVar(mob, "origNotoriety");
@@ -106,11 +106,11 @@ function int get_orig_notoriety(obj Q68S) {
 	return(notoriety);
 }
 
-function int get_notoriety_level(obj Q68S) {
+function int get_notoriety_level(obj m_target) {
 	return(getNotorietyLevelByNot(get_orig_notoriety(m_target)));
 }
 
-function int dedupe_list(list Q5AG) {
+function int dedupe_list(list lst) {
 	int dupes = 0x00;
 	list orig;
 	copyList(orig, lst);
@@ -128,7 +128,7 @@ function int dedupe_list(list Q5AG) {
 	return(dupes);
 }
 
-function void reveal_impl(obj obj_reveal, int Q5MG) {
+function void reveal_impl(obj mob, int remove_script) {
 	if (isInvisible(mob)) {
 		setInvisible(mob, 0x00);
 	}
@@ -140,24 +140,24 @@ function void reveal_impl(obj obj_reveal, int Q5MG) {
 	return();
 }
 
-function void reveal(obj obj_reveal) {
+function void reveal(obj m_target) {
 	reveal_impl(m_target, 0x01);
 	return();
 }
 
-function void hide(obj obj_reveal) {
-	if (!isInvisible(obj_reveal)) {
-		setInvisible(obj_reveal, 0x01);
+function void hide(obj m_target) {
+	if (!isInvisible(m_target)) {
+		setInvisible(m_target, 0x01);
 	}
 	return();
 }
 
-function void set_caster(obj Q4P2, obj caster) {
+function void set_caster(obj effect, obj caster) {
 	setObjVar(effect, "caster", caster);
 	return();
 }
 
-function obj get_caster_1(obj Q4P2) {
+function obj get_caster_1(obj effect) {
 	obj caster = NULL();
 	if (hasObjVar(effect, "caster")) {
 		caster = getObjVar(effect, "caster");
@@ -165,11 +165,11 @@ function obj get_caster_1(obj Q4P2) {
 	return(caster);
 }
 
-function int roll_skill_check(obj Q68S, int skill, int Q4IA, int Q46N) {
+function int roll_skill_check(obj mob, int skill, int min_val, int max_val) {
 	return(getSkillSuccessChance(mob, skill, min_val, max_val) - random(0x00, 0x03E7));
 }
 
-function void trigger_teleport(obj Q68D, loc where) {
+function void trigger_teleport(obj m_target, loc where) {
 	attachScript(m_target, "teleobj");
 	list f_args;
 	appendToList(f_args, where);
@@ -177,7 +177,7 @@ function void trigger_teleport(obj Q68D, loc where) {
 	return();
 }
 
-function void adjust_weapon_class(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX) {
+function void adjust_weapon_class(obj it, int da, int db, int dc, int dd) {
 	int va;
 	int vb;
 	int vc;
@@ -191,7 +191,7 @@ function void adjust_weapon_class(obj it, int Q5DU, int Q5DV, int Q5DW, int Q5DX
 	return();
 }
 
-function void relay_message(obj recipient, string Q56R, list args) {
+function void relay_message(obj recipient, string msg, list args) {
 	if (isValid(recipient)) {
 		message(recipient, msg, args);
 		return();
@@ -201,7 +201,7 @@ function void relay_message(obj recipient, string Q56R, list args) {
 	attachScript(probe, "comprobe");
 	prependToList(args, msg);
 	message(probe, "addMessage", args);
-	int Q4Q1 = teleport(probe, getRelayLoc(recipient));
+	int ok = teleport(probe, getRelayLoc(recipient));
 	clearList(args);
 	if (isValid(probe)) {
 		message(probe, "teleported", args);
@@ -209,8 +209,8 @@ function void relay_message(obj recipient, string Q56R, list args) {
 	return();
 }
 
-function int isHumanBodyType(int Q65M) {
-	return((Q65M == 0x0190) || (Q65M == 0x0191));
+function int isHumanBodyType(int body_type) {
+	return((body_type == 0x0190) || (body_type == 0x0191));
 }
 
 function int is_human_corpse(obj it) {
@@ -275,7 +275,7 @@ function loc get_forge_loc(loc where) {
 	return(result);
 }
 
-function int count_forge_items(obj user, int Q4KF, loc Q5HP) {
+function int count_forge_items(obj user, int do_use, loc where) {
 	list forge_types = 0x0A26, 0x0A27, 0x0A28, 0x0A29, 0x142F, 0x1433, 0x1437, 0x1853, 0x1857, 0x1C16;
 	list nearby;
 	int count = 0x00;
@@ -296,7 +296,7 @@ function int count_forge_items(obj user, int Q4KF, loc Q5HP) {
 	return(count);
 }
 
-function void reveal_and_notify(obj obj_reveal) {
+function void reveal_and_notify(obj m_target) {
 	reveal_impl(m_target, 0x00);
 	list f_args;
 	message(m_target, "uninvis", f_args);
@@ -324,15 +324,15 @@ function int is_in_lost_lands(loc where) {
 	return((getX(where) >= 0x1400) && (getY(where) >= 0x0900) && (getX(where) <= 0x17FF) && (getY(where) <= 0x0FFF));
 }
 
-function int is_leaving_britannia(loc Q5U8, loc dest) {
+function int is_leaving_britannia(loc origin, loc dest) {
 	return(is_in_lost_lands(origin) && (!is_in_lost_lands(dest)));
 }
 
-function int is_entering_britannia(loc Q5U8, loc dest) {
+function int is_entering_britannia(loc origin, loc dest) {
 	return((!is_in_lost_lands(origin)) && is_in_lost_lands(dest));
 }
 
-function int is_crossing_britannia_boundary(loc Q5U8, loc dest) {
+function int is_crossing_britannia_boundary(loc origin, loc dest) {
 	return(is_entering_britannia(origin, dest) || is_leaving_britannia(origin, dest));
 }
 
@@ -363,7 +363,7 @@ function int is_restricted_npc_type(obj it) {
 	return(0x00);
 }
 
-function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
+function int can_mobile_cross_boundary(obj mobile, loc origin, loc dest) {
 	if (isPlayer(mobile)) {
 		if (is_entering_britannia(origin, dest)) {
 			if (isGoldAccount(mobile)) {
@@ -392,7 +392,7 @@ function int can_mobile_cross_boundary(obj Q68D, loc Q5U8, loc dest) {
 	return(0x01);
 }
 
-function int check_britannia_boundary_allowed(obj Q68D, loc Q5U8, loc dest, string Q4HF) {
+function int check_britannia_boundary_allowed(obj mobile, loc origin, loc dest, string action) {
 	if (!can_mobile_cross_boundary(mobile, origin, dest)) {
 		string msg = "You must be a registered UO Gold user to ";
 		concat(msg, action);

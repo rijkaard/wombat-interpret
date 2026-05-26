@@ -13,38 +13,38 @@ trigger enterrange(0x00) {
 }
 
 trigger message("activate") {
-	int Q62A = getObjType(this);
-	loc Q61U = getLocation(this);
+	int obj_type = getObjType(this);
+	loc location = getLocation(this);
 	if (!hasObjVar(this, "disarmed")) {
-		switch(Q62A) {
+		switch(obj_type) {
 		case 0x10F5
-			doLocAnimation(Q61U, 0x10F6, 0x09, 0x10, 0x00, 0x00);
+			doLocAnimation(location, 0x10F6, 0x09, 0x10, 0x00, 0x00);
 			break;
 		case 0x10FC
-			doLocAnimation(Q61U, 0x10FD, 0x09, 0x10, 0x00, 0x00);
+			doLocAnimation(location, 0x10FD, 0x09, 0x10, 0x00, 0x00);
 			break;
 		case 0x110F
-			doLocAnimation(Q61U, 0x1110, 0x09, 0x10, 0x00, 0x00);
+			doLocAnimation(location, 0x1110, 0x09, 0x10, 0x00, 0x00);
 			break;
 		default
 			break;
 		}
-		sfx(Q61U, 0x54, 0x05);
+		sfx(location, 0x54, 0x05);
 		shortCallback(this, 0x02, 0x2F);
 	}
 	return(0x01);
 }
 
 trigger callback(0x2F) {
-	loc Q61U = getLocation(this);
-	list Q64R;
-	getMobsInRange(Q64R, Q61U, 0x01);
-	int Q5E4 = numInList(Q64R);
-	for (int i = 0x00; i < Q5E4; i++) {
-		int Q4GH = dice(0x03, 0x0F);
-		obj victim = Q64R[i];
-		sfx(Q61U, 0x42, 0x05);
-		loseHP(victim, Q4GH);
+	loc location = getLocation(this);
+	list mobs;
+	getMobsInRange(mobs, location, 0x01);
+	int count = numInList(mobs);
+	for (int i = 0x00; i < count; i++) {
+		int dmg = dice(0x03, 0x0F);
+		obj victim = mobs[i];
+		sfx(location, 0x42, 0x05);
+		loseHP(victim, dmg);
 	}
 	return(0x00);
 }

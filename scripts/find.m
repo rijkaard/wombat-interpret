@@ -2,7 +2,7 @@ member list scan_results;
 
 member int match_count;
 
-function int filter_candidates(list Q57R) {
+function int filter_candidates(list candidates) {
 	int count = numInList(candidates);
 	if (hasObjVar(this, "findScript")) {
 		int pass_count = count;
@@ -113,11 +113,11 @@ trigger textentry(0x029A) {
 		systemMessage(sender, "" + match_count + " matching mobiles were found.");
 		return(0x00);
 	}
-	int Q5FR = text;
-	if ((Q5FR < 0x00) || (Q5FR >= match_count)) {
+	int idx = text;
+	if ((idx < 0x00) || (idx >= match_count)) {
 		systemMessage(sender, "Invalid mobile");
 		return(0x00);
 	}
-	int Q4Q1 = teleport(sender, getLocation(scan_results[Q5FR]));
+	int ok = teleport(sender, getLocation(scan_results[idx]));
 	return(0x00);
 }

@@ -18,56 +18,56 @@ trigger targetloc {
 			return(0x01);
 		}
 	}
-	int Q5SR = 0x00;
+	int ship_type = 0x00;
 	if (getDistanceInTiles(place, getLocation(user)) > 0x06) {
 		barkTo(user, user, "That location is too far away.");
 		return(0x01);
 	}
 	if (!hasObjVar(this, "myshiptype")) {
-		Q5SR = 0x00;
+		ship_type = 0x00;
 	} else {
-		Q5SR = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	obj Q5AO = NULL();
+	obj ship = NULL();
 	if (hasObjVar(this, "shipobj")) {
-		Q5AO = getObjVar(this, "shipobj");
+		ship = getObjVar(this, "shipobj");
 	}
 	placement_elev = 0x00 - 0x05;
-	int Q5NC = 0x00 - 0x01;
-	if (Q5AO != NULL()) {
-		Q5NC = canMultiExistAt(Q5AO, place, multi_check_flags);
+	int can_place = 0x00 - 0x01;
+	if (ship != NULL()) {
+		can_place = canMultiExistAt(ship, place, multi_check_flags);
 	}
-	if (Q5NC <= 0x00) {
-		string Q58D = get_placement_error_msg(placement_elev, "ship", "water");
-		barkTo(user, user, Q58D);
+	if (can_place <= 0x00) {
+		string err_msg = get_placement_error_msg(placement_elev, "ship", "water");
+		barkTo(user, user, err_msg);
 		return(0x01);
 	}
-	int Q527 = teleport(Q5AO, place);
+	int teleport_result = teleport(ship, place);
 	deleteObject(this);
 	return(0x01);
 }
 
 trigger use {
-	int Q5SR;
+	int ship_type;
 	if (!hasObjVar(this, "myshiptype")) {
-		Q5SR = 0x00;
+		ship_type = 0x00;
 	} else {
-		Q5SR = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	int multi = calc_multi_index(Q5SR, 0x00);
+	int multi = calc_multi_index(ship_type, 0x00);
 	barkTo(user, user, "Where do you wish to place the ship?");
 	targetlocmulti(user, this, multi, 0x00, 0x00, 0x00);
 	return(0x00);
 }
 
 trigger creation {
-	int Q5AU = 0x00;
+	int ship_type = 0x00;
 	if (!hasObjVar(this, "myshiptype")) {
-		setObjVar(this, "myshiptype", Q5AU);
+		setObjVar(this, "myshiptype", ship_type);
 	} else {
-		Q5AU = getObjVar(this, "myshiptype");
+		ship_type = getObjVar(this, "myshiptype");
 	}
-	setObjVar(this, "mybasevalue", calc_ship_value(Q5AU));
+	setObjVar(this, "mybasevalue", calc_ship_value(ship_type));
 	setObjVar(this, "fakeCont", 0x01);
 	return(0x01);
 }
@@ -81,12 +81,12 @@ trigger decay {
 }
 
 trigger shop {
-	obj Q5AO = NULL();
+	obj ship = NULL();
 	if (hasObjVar(this, "shipobj")) {
-		Q5AO = getObjVar(this, "shipobj");
+		ship = getObjVar(this, "shipobj");
 	}
-	if (isValid(Q5AO)) {
-		deleteObject(Q5AO);
+	if (isValid(ship)) {
+		deleteObject(ship);
 	}
 	return(0x01);
 }

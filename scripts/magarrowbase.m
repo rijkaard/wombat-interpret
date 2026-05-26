@@ -6,7 +6,7 @@ member obj caster;
 
 member obj m_target;
 
-function int cast_magic_arrow(obj user, obj usedon, int Q5NM) {
+function int cast_magic_arrow(obj user, obj usedon, int refl_param) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		int damage;
@@ -27,7 +27,7 @@ function int cast_magic_arrow(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, m_target, 0x01, reflected);
+	int dmg = apply_spell_damage(this, caster, m_target, 0x01, reflected);
 	schedule_cleanup(this);
 	return(0x00);
 }

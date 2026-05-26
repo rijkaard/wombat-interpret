@@ -46,10 +46,10 @@ trigger death {
 	bark(this, "You lop off the head!");
 	head = createGlobalObjectIn(0x1DA0, this);
 	setObjVar(head, "questMurderObjTag", this);
-	string Q4VM = "the head of " + getName(this);
-	setObjVar(head, "lookAtText", Q4VM);
+	string look_text = "the head of " + getName(this);
+	setObjVar(head, "lookAtText", look_text);
 	if (giveItem(attacker, head) == NULL()) {
-		int Q4TR = teleport(head, getLocation(attacker));
+		int teleport_result = teleport(head, getLocation(attacker));
 	}
 	return(0x00);
 }

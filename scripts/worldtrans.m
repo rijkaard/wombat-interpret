@@ -9,27 +9,27 @@ trigger enterrange(0x00) {
 
 trigger transaccountcheck {
 	string s;
-	list Q5R7;
+	list server_list;
 	list selectList;
-	int Q55T;
+	int server_count;
 	int i;
-	int Q518;
+	int menu_idx;
 	if (transok) {
 		if (hasObjVar(this, "servers")) {
 			s = getObjVar(this, "servers");
-			splitCommaDelimitedString(Q5R7, s);
-			Q55T = numInList(Q5R7) - 0x01;
-			if (Q55T > 0x00) {
+			splitCommaDelimitedString(server_list, s);
+			server_count = numInList(server_list) - 0x01;
+			if (server_count > 0x00) {
 				i = 0x00;
-				Q518 = 0x00;
-				while (i < Q55T) {
-					appendToList(selectList, Q518);
-					s = Q5R7[i];
+				menu_idx = 0x00;
+				while (i < server_count) {
+					appendToList(selectList, menu_idx);
+					s = server_list[i];
 					appendToList(selectList, s);
-					Q518++;
+					menu_idx++;
 					i = i + 0x02;
 				}
-				appendToList(selectList, Q518);
+				appendToList(selectList, menu_idx);
 				appendToList(selectList, "Don't transfer characters.");
 				selectType(target, this, 0x31, "Select a world to which to transfer your characters.", selectList);
 				return(0x01);
@@ -44,12 +44,12 @@ trigger transaccountcheck {
 
 trigger typeselected(0x31) {
 	string s;
-	list Q5R7;
+	list servers;
 	if (hasObjVar(this, "servers")) {
 		s = getObjVar(this, "servers");
-		splitCommaDelimitedString(Q5R7, s);
-		if ((listindex > 0x00) && (listindex <= (numInList(Q5R7) / 0x02))) {
-			transferPlayer(this, user, Q5R7[(listindex - 0x01) * 0x02 + 0x01]);
+		splitCommaDelimitedString(servers, s);
+		if ((listindex > 0x00) && (listindex <= (numInList(servers) / 0x02))) {
+			transferPlayer(this, user, servers[(listindex - 0x01) * 0x02 + 0x01]);
 		} else {
 			systemMessage(user, "Characters not transferred.");
 		}

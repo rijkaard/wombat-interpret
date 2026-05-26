@@ -1,15 +1,15 @@
 inherits spelskil;
 
 trigger lookedat {
-	string Q53V;
-	int Q5E2 = getQuantity(this);
-	int Q5UU = get_spell_index(this);
-	string Q5O0 = Q5E2;
-	if (Q5E2 > 0x01) {
-		Q53V = Q5O0 + " " + get_spell_name(Q5UU) + " scrolls";
+	string label;
+	int qty = getQuantity(this);
+	int spell_idx = get_spell_index(this);
+	string qty_str = qty;
+	if (qty > 0x01) {
+		label = qty_str + " " + get_spell_name(spell_idx) + " scrolls";
 	} else {
-		Q53V = "a " + get_spell_name(Q5UU) + " scroll";
+		label = "a " + get_spell_name(spell_idx) + " scroll";
 	}
-	barkTo(this, looker, Q53V);
+	barkTo(this, looker, label);
 	return(0x00);
 }

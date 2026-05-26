@@ -4,21 +4,21 @@ trigger objectloaded {
 	if (hasScript(this, "shipclaim")) {
 		return(0x01);
 	}
-	list Q4E4;
+	list contents;
 	obj player = getTopmostContainer(this);
 	if (!isMobile(player)) {
 		player = NULL();
 	}
-	getContents(Q4E4, this);
-	int num = numInList(Q4E4);
+	getContents(contents, this);
+	int num = numInList(contents);
 	for (int i = 0x00; i < num; i++) {
-		obj it = Q4E4[i];
+		obj it = contents[i];
 		if (!is_scroll(it)) {
-			int Q655 = 0x00;
+			int moved = 0x00;
 			if (player != NULL()) {
-				Q655 = toMobile(it, player);
+				moved = toMobile(it, player);
 			}
-			if (!Q655) {
+			if (!moved) {
 				deleteObject(it);
 			}
 		}
@@ -32,14 +32,14 @@ trigger give {
 	}
 	list spells;
 	getContents(spells, this);
-	int Q5EZ = numInList(spells);
-	for (int i = 0x00; i < Q5EZ; i++) {
+	int count = numInList(spells);
+	for (int i = 0x00; i < count; i++) {
 		obj spell = spells[i];
 		if (getMiscData(spell) == getMiscData(givenobj)) {
 			return(0x00);
 		}
 	}
-	obj Q5CW = createGlobalObjectIn(getObjType(givenobj), this);
+	obj new_spell = createGlobalObjectIn(getObjType(givenobj), this);
 	destroyOne(givenobj);
 	return(0x00);
 }

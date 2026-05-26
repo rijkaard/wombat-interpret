@@ -23,20 +23,20 @@ function int is_locked_down(obj it) {
 function int key_matches_house(obj key, obj house) {
 	list unlocks;
 	getObjListVar(unlocks, key, "whatIUnlock");
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(house, "myhousedoors")) {
-		getObjListVar(Q5Z5, house, "myhousedoors");
+		getObjListVar(doors, house, "myhousedoors");
 	}
-	int door_count = numInList(Q5Z5);
+	int door_count = numInList(doors);
 	for (int i = 0x00; i < door_count; i++) {
-		if (isInList(unlocks, Q5Z5[i])) {
+		if (isInList(unlocks, doors[i])) {
 			return(0x01);
 		}
 	}
 	return(0x00);
 }
 
-function int toggle_lockdown(obj key, obj m_user, obj it) {
+function int toggle_lockdown(obj key, obj user_obj, obj it) {
 	loc where = getLocation(user_obj);
 	obj house = get_nearby_house_for_user(user_obj, where);
 	if (!isValid(house)) {

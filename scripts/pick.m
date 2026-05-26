@@ -11,30 +11,30 @@ trigger targetobj {
 		systemMessage(user, "This does not appear to be locked.");
 		return(0x00);
 	}
-	int Q53M = getObjVar(usedon, "isLocked");
-	loc Q4VS = getLocation(user);
+	int lock_level = getObjVar(usedon, "isLocked");
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x03) {
+	if (getDistanceInTiles(user_loc, there) > 0x03) {
 		bark(user, "I am too far away to do that.");
 		return(0x00);
 	}
-	if (Q53M == 0x0100) {
+	if (lock_level == 0x0100) {
 		systemMessage(user, "You don't see how that lock can be manipulated.");
 		return(0x00);
 	}
-	if (Q53M == 0x00) {
+	if (lock_level == 0x00) {
 		systemMessage(user, "This lock cannot be picked by normal means...");
 		return(0x00);
 	}
-	int Q5Z4 = skillTest(user, 0x18);
-	int Q4AY = getSkillLevelRealStat(user, 0x18) / 0x04;
-	int Q541 = Q53M - 0x0A;
-	if (Q541 < 0x00) {
-		Q541 = 0x01;
+	int skill_roll = skillTest(user, 0x18);
+	int skill_threshold = getSkillLevelRealStat(user, 0x18) / 0x04;
+	int roll_min = lock_level - 0x0A;
+	if (roll_min < 0x00) {
+		roll_min = 0x01;
 	}
-	int Q4QI = random(Q541, Q53M);
-	if (Q4QI > Q4AY) {
-		if (Q4QI >= (Q53M - 0x02)) {
+	int roll = random(roll_min, lock_level);
+	if (roll > skill_threshold) {
+		if (roll >= (lock_level - 0x02)) {
 			barkTo(usedon, user, "You broke the lockpick.");
 			sfx(there, 0x013F, 0x00);
 			deleteObject(this);

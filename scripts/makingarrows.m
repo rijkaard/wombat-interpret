@@ -13,13 +13,13 @@ trigger message("makearrows") {
 }
 
 trigger typeselected(0x28) {
-	obj Q47G = getBackpack(this);
-	int Q4OY;
-	int Q5RS;
+	obj backpack = getBackpack(this);
+	int feather_count;
+	int shaft_count;
 	int i;
-	int Q565;
-	int Q4Q1;
-	obj Q5C5;
+	int qty;
+	int result;
+	obj made;
 	obj owner = getTopmostContainer(feathers);
 	if (isMobile(owner) && (owner != this)) {
 		detachScript(this, "makingarrows");
@@ -31,17 +31,17 @@ trigger typeselected(0x28) {
 		return(0x00);
 	}
 	if ((objtype == 0x0F3F) || (objtype == 0x1BFB)) {
-		Q4Q1 = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
-		Q4Q1 = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
-		Q565 = Q5RS;
-		if (Q565 > Q4OY) {
-			Q565 = Q4OY;
+		result = getResource(feather_count, feathers, "feathers", 0x03, 0x02);
+		result = getResource(shaft_count, shafts, "wood", 0x03, 0x02);
+		qty = shaft_count;
+		if (qty > feather_count) {
+			qty = feather_count;
 		}
-		Q5C5 = createNoResObjectIn(objtype, Q47G);
-		returnResourcesToBank(feathers, Q565, "feathers");
-		transferResources(Q5C5, shafts, Q565, "wood");
-		Q4Q1 = putObjContainer(Q5C5, Q47G);
-		i = Q565;
+		made = createNoResObjectIn(objtype, backpack);
+		returnResourcesToBank(feathers, qty, "feathers");
+		transferResources(made, shafts, qty, "wood");
+		result = putObjContainer(made, backpack);
+		i = qty;
 		if (objtype == 0x0F3F) {
 			if (i == 0x01) {
 				systemMessage(user, "You make an arrow and put it in your backpack.");
@@ -61,12 +61,12 @@ trigger typeselected(0x28) {
 			sfx(getLocation(user), 0x4F, 0x00);
 		}
 	}
-	Q4Q1 = getResource(Q4OY, feathers, "feathers", 0x03, 0x02);
-	Q4Q1 = getResource(Q5RS, shafts, "wood", 0x03, 0x02);
-	if (Q4OY < 0x01) {
+	result = getResource(feather_count, feathers, "feathers", 0x03, 0x02);
+	result = getResource(shaft_count, shafts, "wood", 0x03, 0x02);
+	if (feather_count < 0x01) {
 		deleteObject(feathers);
 	}
-	if (Q5RS < 0x01) {
+	if (shaft_count < 0x01) {
 		deleteObject(shafts);
 	}
 	detachScript(this, "makingarrows");

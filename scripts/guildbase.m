@@ -17,7 +17,7 @@ function int get_guild_type() {
 	return(getObjVar(this, "guildType"));
 }
 
-function string get_guild_label(int Q65M) {
+function string get_guild_label(int guild_type) {
 	string label;
 	switch(guild_type) {
 	case 0x02
@@ -33,7 +33,7 @@ function string get_guild_label(int Q65M) {
 	return(label);
 }
 
-function string get_guild_suffix(int Q65M) {
+function string get_guild_suffix(int guild_type) {
 	string suffix;
 	switch(guild_type) {
 	case 0x02
@@ -49,7 +49,7 @@ function string get_guild_suffix(int Q65M) {
 	return(suffix);
 }
 
-function string get_guildstone_script(int Q65M) {
+function string get_guildstone_script(int guild_type) {
 	string script_name;
 	switch(guild_type) {
 	case 0x02
@@ -65,7 +65,7 @@ function string get_guildstone_script(int Q65M) {
 	return(script_name);
 }
 
-function string get_guild_script(int Q65M) {
+function string get_guild_script(int guild_type) {
 	string script_name;
 	switch(guild_type) {
 	case 0x02
@@ -81,7 +81,7 @@ function string get_guild_script(int Q65M) {
 	return(script_name);
 }
 
-function int check_guild_requirements(obj player, int Q65M) {
+function int check_guild_requirements(obj player, int guild_type) {
 	string script_name = get_guild_script(guild_type);
 	if (script_name == "") {
 		return(0x01);

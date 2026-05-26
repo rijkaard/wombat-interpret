@@ -8,7 +8,7 @@ member obj damage_target;
 
 member int pending_damage;
 
-function int apply_mind_blast(obj user, obj usedon, int Q5NM) {
+function int apply_mind_blast(obj user, obj usedon, int reflected_flag) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		int damage;
@@ -44,7 +44,7 @@ function int apply_mind_blast(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage_typed(this, pending_damage, damage_source, damage_target, 0x08, m_was_reflected);
+	int damage_dealt = apply_spell_damage_typed(this, pending_damage, damage_source, damage_target, 0x08, m_was_reflected);
 	scriptTrig(damage_target, 0x01, damage_source);
 	schedule_cleanup(this);
 	return(0x00);

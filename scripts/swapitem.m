@@ -1,6 +1,6 @@
 inherits globals;
 
-function void change_item_type(obj Q5G0, int newType) {
+function void change_item_type(obj item, int newType) {
 	int old_type = getObjType(item);
 	string old_script = old_type;
 	string new_script = newType;

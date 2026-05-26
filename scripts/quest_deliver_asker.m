@@ -64,7 +64,7 @@ trigger speech("*") {
 	bark(this, "I thank thee! In that case, I wash my hands of the task. Here is the item.");
 	setObjVar(deliver_obj, "valueless", 0x01);
 	if (giveItem(speaker, deliver_obj) == NULL()) {
-		int Q4TR = teleport(deliver_obj, getLocation(speaker));
+		int teleport_result = teleport(deliver_obj, getLocation(speaker));
 	}
 	removeObjVar(this, "questDeliverObject");
 	removeObjVar(this, "questItemDestination");

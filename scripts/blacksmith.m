@@ -10,7 +10,7 @@ member obj crafter;
 
 member list recipe_indices;
 
-function void collect_metals(list metal, obj Q57Q) {
+function void collect_metals(list metal, obj container) {
 	clearList(metal);
 	for (int type_id = 0x1BEF; type_id <= 0x1BF4; type_id++) {
 		getObjectsOfTypeIn(metal, container, type_id);
@@ -18,7 +18,7 @@ function void collect_metals(list metal, obj Q57Q) {
 	return();
 }
 
-function int count_metal(obj Q57Q) {
+function int count_metal(obj container) {
 	int total = 0x00;
 	list metal;
 	clearList(metal);
@@ -32,7 +32,7 @@ function int count_metal(obj Q57Q) {
 	return(total);
 }
 
-function void transfer_metal_to_item(obj Q4F0, obj crafter, int Q571) {
+function void transfer_metal_to_item(obj item, obj source, int amount) {
 	int total;
 	list metal;
 	clearList(metal);
@@ -59,7 +59,7 @@ function void transfer_metal_to_item(obj Q4F0, obj crafter, int Q571) {
 	return();
 }
 
-function int can_craft(int Q5NY, int metal, int Q55Z) {
+function int can_craft(int row, int metal, int skill) {
 	if (getArrayIntElem(0x00, 0x04, row) > metal) {
 		return(0x00);
 	}
@@ -69,7 +69,7 @@ function int can_craft(int Q5NY, int metal, int Q55Z) {
 	return(0x01);
 }
 
-function void show_craft_menu(obj user, string Q636) {
+function void show_craft_menu(obj user, string title) {
 	list options;
 	clearList(options);
 	for (int i = 0x00; i < numInList(recipe_indices); i++) {
@@ -82,40 +82,40 @@ function void show_craft_menu(obj user, string Q636) {
 	return();
 }
 
-function int collect_recipes(int metal, int Q55Z, int Q5VT, int Q5VN) {
-	int Q5NY = Q5VT;
-	while (Q5NY < 0x3D) {
-		int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
-		if (Q4HG > Q5VN) {
-			int Q4NT = numInList(recipe_indices);
-			int Q4NV = collect_recipes(metal, Q55Z, Q5NY + 0x01, Q5VN + 0x01);
-			int Q5C8 = numInList(recipe_indices) - Q4NT;
-			if (Q5C8 > 0x01) {
-				truncateList(recipe_indices, Q4NT);
-				append(recipe_indices, Q5NY);
+function int collect_recipes(int metal, int skill, int start_idx, int depth) {
+	int idx = start_idx;
+	while (idx < 0x3D) {
+		int entry_depth = getArrayIntElem(0x00, 0x03, idx);
+		if (entry_depth > depth) {
+			int prev_count = numInList(recipe_indices);
+			int next_idx = collect_recipes(metal, skill, idx + 0x01, depth + 0x01);
+			int added_count = numInList(recipe_indices) - prev_count;
+			if (added_count > 0x01) {
+				truncateList(recipe_indices, prev_count);
+				append(recipe_indices, idx);
 			}
-			Q5NY = Q4NV;
+			idx = next_idx;
 		} else {
-			if ((Q4HG < Q5VN) || (getArrayIntElem(0x00, 0x01, Q5NY) == 0x36)) {
+			if ((entry_depth < depth) || (getArrayIntElem(0x00, 0x01, idx) == 0x36)) {
 				break;
 			}
-			if (can_craft(Q5NY, metal, Q55Z)) {
-				append(recipe_indices, Q5NY);
+			if (can_craft(idx, metal, skill)) {
+				append(recipe_indices, idx);
 			}
-			Q5NY++;
+			idx++;
 		}
 	}
-	return(Q5NY);
+	return(idx);
 }
 
-function int register_item_recipes(int Q5NY, int Q4HG, list Q65O) {
+function int register_item_recipes(int row, int category, list types) {
 	int debug = hasObjVar(this, "debugSkillInfo");
 	while (numInList(types)) {
 		setArrayIntElem(0x00, 0x00, row, types[0x00]);
 		setArrayIntElem(0x00, 0x03, row, category);
 		obj temp_obj = createNoResObjectAt(types[0x00], getLocation(this));
 		int metal_cost = 0x00;
-		int Q4Q1 = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
+		int result = getResource(metal_cost, temp_obj, "metal", 0x03, 0x00);
 		setArrayIntElem(0x00, 0x04, row, metal_cost);
 		int val;
 		if (isReallyWeapon(temp_obj)) {
@@ -303,27 +303,27 @@ trigger targetobj {
 				}
 			}
 		}
-		int Q4G6 = getWeaponCurHP(usedon);
-		int Q56H = getWeaponMaxHP(usedon);
-		if ((Q56H == 0x00) || (Q4G6 >= Q56H)) {
+		int cur_hp = getWeaponCurHP(usedon);
+		int max_hp = getWeaponMaxHP(usedon);
+		if ((max_hp == 0x00) || (cur_hp >= max_hp)) {
 			systemMessage(user, "That is already in full repair.");
 			return(0x00);
 		}
-		int Q5MK = (Q56H - Q4G6) * 0x04E2 / Q56H - 0xFA;
-		int Q4Q1;
-		int success = testAndLearnSkill(user, 0x07, Q5MK, 0x32);
-		Q56H--;
-		Q4G6--;
-		if (Q4G6 < 0x01) {
+		int difficulty = (max_hp - cur_hp) * 0x04E2 / max_hp - 0xFA;
+		int result;
+		int success = testAndLearnSkill(user, 0x07, difficulty, 0x32);
+		max_hp--;
+		cur_hp--;
+		if (cur_hp < 0x01) {
 			systemMessage(user, "You destroyed the item.");
 			deleteObject(usedon);
 		} else {
 			if (success > 0x00) {
-				Q4G6 = Q56H;
+				cur_hp = max_hp;
 				systemMessage(user, "You repair the item.");
 			}
-			Q4Q1 = setWeaponMaxHP(usedon, Q56H);
-			Q4Q1 = setWeaponCurHP(usedon, Q4G6);
+			result = setWeaponMaxHP(usedon, max_hp);
+			result = setWeaponCurHP(usedon, cur_hp);
 		}
 		if (drain_tool_life(user, this)) {
 			deleteObject(this);
@@ -347,17 +347,17 @@ trigger use {
 	}
 	crafter = user;
 	systemMessage(user, "What would you like to do?");
-	loc Q66U = getLocation(user);
-	int Q4Q1;
-	list Q5FD;
-	int Q5E6;
-	int Q620;
+	loc user_loc = getLocation(user);
+	int ret;
+	list recipe_list;
+	int count;
+	int result;
 	int i;
 	if (has_anvil_and_forge(user)) {
-		int Q5TE = getSkillLevelReal(user, 0x07);
-		int Q56Z = count_metal(user);
+		int skill_level = getSkillLevelReal(user, 0x07);
+		int metal_count = count_metal(user);
 		clearList(recipe_indices);
-		int Q5Z4 = collect_recipes(Q56Z, Q5TE + 0xFA, 0x00, 0x00);
+		int end_idx = collect_recipes(metal_count, skill_level + 0xFA, 0x00, 0x00);
 		show_craft_menu(user, "What would you like to do?");
 	} else {
 		cleanup();
@@ -379,23 +379,23 @@ trigger typeselected(0x00) {
 		cleanup();
 		return(0x00);
 	}
-	int Q5NY = recipe_indices[listindex];
-	if (Q5NY == 0x00) {
+	int recipe_idx = recipe_indices[listindex];
+	if (recipe_idx == 0x00) {
 		systemMessage(user, "Select item to repair.");
 		targetObj(user, this);
 		return(0x00);
 	}
 	clearList(recipe_indices);
-	if (getArrayIntElem(0x00, 0x01, Q5NY) != 0x36) {
-		append(recipe_indices, Q5NY);
+	if (getArrayIntElem(0x00, 0x01, recipe_idx) != 0x36) {
+		append(recipe_indices, recipe_idx);
 		shortCallback(this, 0x01, 0x4A);
 		return(0x00);
 	}
-	int Q4HG = getArrayIntElem(0x00, 0x03, Q5NY);
-	int Q56Z = count_metal(user);
-	int Q5TE = getSkillLevelReal(user, 0x07);
-	int Q5Z4 = collect_recipes(Q56Z, Q5TE + 0xFA, Q5NY + 0x01, Q4HG);
-	show_craft_menu(user, getArrayStrElem(0x00, 0x02, Q5NY));
+	int depth = getArrayIntElem(0x00, 0x03, recipe_idx);
+	int metal_count = count_metal(user);
+	int skill_level = getSkillLevelReal(user, 0x07);
+	int next_idx = collect_recipes(metal_count, skill_level + 0xFA, recipe_idx + 0x01, depth);
+	show_craft_menu(user, getArrayStrElem(0x00, 0x02, recipe_idx));
 	return(0x00);
 }
 
@@ -405,11 +405,11 @@ trigger callback(0x1B) {
 }
 
 trigger callback(0x4A) {
-	int Q4Q1;
+	int result;
 	sfx(getLocation(this), 0x2A, 0x00);
-	int Q5L6 = random(0x00, 0x05);
-	if (Q5L6) {
-		shortCallback(this, Q5L6, 0x4A);
+	int delay = random(0x00, 0x05);
+	if (delay) {
+		shortCallback(this, delay, 0x4A);
 	} else {
 		craft_item();
 		if (hasObjVar(this, "inUse")) {

@@ -24,23 +24,23 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	int Q4Q1;
-	int Q685;
-	int Q66P = getObjType(usedon);
+	int rc;
+	int water_amt;
+	int used_type = getObjType(usedon);
 	loc location = getLocation(usedon);
-	obj Q47F = getBackpack(user);
-	obj Q4N3;
+	obj backpack = getBackpack(user);
+	obj dough;
 	if (hasObjVar(usedon, "drinkType")) {
 		string drinkType;
 		drinkType = getObjVar(usedon, "drinkType");
 		if (drinkType == "water") {
 			returnResourcesToBank(usedon, 0x01, "water");
 			returnResourcesToBank(this, 0x01, "flour");
-			Q4N3 = createNoResObjectIn(0x103D, Q47F);
+			dough = createNoResObjectIn(0x103D, backpack);
 			systemMessage(user, "You make some dough and put it in your backpack");
 		}
-		Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
-		if (Q685 < 0x01) {
+		rc = getResource(water_amt, usedon, "water", 0x03, 0x02);
+		if (water_amt < 0x01) {
 			if (hasObjVar(usedon, "emptyVersion")) {
 				removeObjVar(usedon, "drinkType");
 				int emptyVersion = getObjVar(usedon, "emptyVersion");
@@ -50,7 +50,7 @@ trigger targetobj {
 			}
 		}
 	} else {
-		switch(Q66P) {
+		switch(used_type) {
 		case 0x103D
 			string name;
 			name = getObjVar(usedon, "NAME");
@@ -65,24 +65,24 @@ trigger targetobj {
 		case 0x0FFA
 		case 0x154D
 		case 0x0E7B
-			Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
-			if (Q685 > 0x00) {
+			rc = getResource(water_amt, usedon, "water", 0x03, 0x02);
+			if (water_amt > 0x00) {
 				returnResourcesToBank(usedon, 0x01, "water");
 			}
-			Q4Q1 = getResource(Q685, usedon, "water", 0x03, 0x02);
-			if (Q685 < 0x01) {
-				if (Q66P == 0x0FFA) {
+			rc = getResource(water_amt, usedon, "water", 0x03, 0x02);
+			if (water_amt < 0x01) {
+				if (used_type == 0x0FFA) {
 					change_type(usedon, 0x14E0);
 				}
-				if (Q66P == 0x154D) {
+				if (used_type == 0x154D) {
 					change_type(usedon, 0x0E77);
 				}
-				if (Q66P == 0x0E7B) {
+				if (used_type == 0x0E7B) {
 					change_type(usedon, 0x0E83);
 				}
 			}
 			returnResourcesToBank(this, 0x01, "flour");
-			Q4N3 = createNoResObjectIn(0x103D, Q47F);
+			dough = createNoResObjectIn(0x103D, backpack);
 			systemMessage(user, "You make some dough and put it in your backpack");
 			break;
 		case 0x15F8
@@ -95,14 +95,14 @@ trigger targetobj {
 			break;
 		}
 	}
-	int Q4PX;
-	Q4Q1 = getResource(Q4PX, this, "flour", 0x03, 0x02);
+	int flour_amt;
+	rc = getResource(flour_amt, this, "flour", 0x03, 0x02);
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	if (Q4PX < 0x01) {
-		int Q62A = getObjType(this);
-		if (Q62A == 0x0A1E) {
+	if (flour_amt < 0x01) {
+		int this_type = getObjType(this);
+		if (this_type == 0x0A1E) {
 			setType(this, 0x15F8);
 			detachScript(this, "2590");
 			return(0x01);

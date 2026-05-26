@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-function void eat_food(obj user, int Q4QY) {
+function void eat_food(obj user, int result_type) {
 	if (isAtHome(this)) {
 		systemMessage(user, "You can't eat that, it belongs to someone else.");
 		return();

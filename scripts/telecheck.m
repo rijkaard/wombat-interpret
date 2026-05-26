@@ -14,7 +14,7 @@ trigger message("telecheck") {
 	check_width = args[0x02];
 	check_height = args[0x03];
 	callback(this, 0x00, 0x86);
-	int Q527 = teleport(this, where);
+	int teleport_result = teleport(this, where);
 	return(0x01);
 }
 
@@ -25,14 +25,14 @@ trigger callback(0x86) {
 			success = 0x01;
 		}
 	}
-	list Q5MM;
+	list reply;
 	if (success) {
-		appendToList(Q5MM, 0x01);
+		appendToList(reply, 0x01);
 	} else {
-		appendToList(Q5MM, 0x00);
+		appendToList(reply, 0x00);
 	}
-	appendToList(Q5MM, where);
-	multimessage(requester, "telereply", Q5MM);
+	appendToList(reply, where);
+	multimessage(requester, "telereply", reply);
 	deleteObject(this);
 	return(0x01);
 }

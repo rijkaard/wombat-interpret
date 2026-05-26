@@ -9,7 +9,7 @@ trigger use {
 	return(0x00);
 }
 
-function void show_list_var(obj user, obj target, string Q539) {
+function void show_list_var(obj user, obj target, string var_name) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
@@ -28,7 +28,7 @@ function void show_list_var(obj user, obj target, string Q539) {
 	return();
 }
 
-function void show_int_var(obj user, obj target, string Q676) {
+function void show_int_var(obj user, obj target, string var_name) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}
@@ -38,7 +38,7 @@ function void show_int_var(obj user, obj target, string Q676) {
 	return();
 }
 
-function void show_obj_var(obj user, obj target, string Q676) {
+function void show_obj_var(obj user, obj target, string var_name) {
 	if (!hasObjVar(target, var_name)) {
 		return();
 	}

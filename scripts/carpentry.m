@@ -40,10 +40,10 @@ trigger targetobj {
 	placement_ready = 0x00;
 	crafter = user;
 	wood_source = usedon;
-	int Q4Q1;
-	Q4Q1 = getResource(wood_qty, wood_source, "wood", 0x03, 0x02);
-	int Q62C = getObjType(wood_source);
-	switch(Q62C) {
+	int res_ok;
+	res_ok = getResource(wood_qty, wood_source, "wood", 0x03, 0x02);
+	int src_type = getObjType(wood_source);
+	switch(src_type) {
 	case 0x1BD7
 	case 0x1BD8
 	case 0x1BD9
@@ -68,8 +68,8 @@ trigger targetobj {
 			attachscript(wood_source, "removeinuse");
 			callback(wood_source, 0x3C, 0x1B);
 		}
-		int Q5TE = testSkillReal(user, 0x0B);
-		if (Q5TE > 0x00) {
+		int skill_ok = testSkillReal(user, 0x0B);
+		if (skill_ok > 0x00) {
 			list carpentry = 0x0B56, "chairs", 0x0B7C, "tables", 0x0E42, "miscellaneous";
 			selectType(crafter, this, 0x04, "choose a category", carpentry);
 		} else {
@@ -276,19 +276,19 @@ trigger targetloc {
 			systemMessage(user, "That is too far away.");
 			return(0x00);
 		}
-		int Q693 = 0x00;
-		int Q4Q1 = getResource(Q693, wood_source, "wood", 0x03, 0x02);
-		if (Q693 < (wood_cost + 0x01)) {
+		int avail_wood = 0x00;
+		int ret = getResource(avail_wood, wood_source, "wood", 0x03, 0x02);
+		if (avail_wood < (wood_cost + 0x01)) {
 			systemMessage(user, "You don't have enough wood to make that.");
 			return(0x00);
 		}
-		obj Q4F0 = createNoResObjectAt(item_type, place);
-		transferResources(Q4F0, wood_source, wood_cost, "wood");
-		setObjVar(Q4F0, "chopable", 0x01);
+		obj item = createNoResObjectAt(item_type, place);
+		transferResources(item, wood_source, wood_cost, "wood");
+		setObjVar(item, "chopable", 0x01);
 		switch(item_type) {
 		case 0x0E7D
 		case 0x0E7E
-			overloadWeight(Q4F0, 0x01);
+			overloadWeight(item, 0x01);
 			break;
 		case 0x0B5E
 		case 0x0A2A
@@ -298,14 +298,14 @@ trigger targetloc {
 		case 0x0B52
 		case 0x0B2F
 		case 0x0B33
-			overloadWeight(Q4F0, 0x01);
+			overloadWeight(item, 0x01);
 			break;
 		case 0x0B2C
 		case 0x0B34
 		case 0x0B4A
 		case 0x0B7C
 		case 0x0B7D
-			overloadWeight(Q4F0, 0x01);
+			overloadWeight(item, 0x01);
 			break;
 		case 0x0E3E
 		case 0x0E3C
@@ -313,7 +313,7 @@ trigger targetloc {
 		case 0x0A9E
 		case 0x0A51
 		case 0x0A53
-			overloadWeight(Q4F0, 0x01);
+			overloadWeight(item, 0x01);
 			break;
 		default
 			break;
@@ -322,21 +322,21 @@ trigger targetloc {
 		case 0x0E7D
 		case 0x0E42
 			if (testSkill(user, 0x25)) {
-				int Q634 = getSkillLevel(user, 0x25);
+				int tinker_skill = getSkillLevel(user, 0x25);
 				systemMessage(user, "Your tinker skill was sufficient to make the item lockable.");
-				attachScript(Q4F0, "locked");
-				setObjVar(Q4F0, "lockLevel", (Q634 * 0x02));
-				setObjVar(Q4F0, "playerMade", 0x01);
-				obj key = createNoResObjectIn(0x100E, Q4F0);
-				list Q665 = Q4F0;
-				setObjVar(key, "whatIUnlock", Q665);
+				attachScript(item, "locked");
+				setObjVar(item, "lockLevel", (tinker_skill * 0x02));
+				setObjVar(item, "playerMade", 0x01);
+				obj key = createNoResObjectIn(0x100E, item);
+				list unlock_list = item;
+				setObjVar(key, "whatIUnlock", unlock_list);
 			}
 		}
 		obj kindling = createNoResObjectAt(0x0DE1, place);
 		transferResources(kindling, wood_source, 0x01, "wood");
-		int Q695;
-		Q4Q1 = getResource(Q695, wood_source, "wood", 0x03, 0x02);
-		if (Q695 < 0x01) {
+		int remaining_wood;
+		ret = getResource(remaining_wood, wood_source, "wood", 0x03, 0x02);
+		if (remaining_wood < 0x01) {
 			deleteObject(wood_source);
 		}
 	}

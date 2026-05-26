@@ -1,22 +1,22 @@
 inherits housedeed;
 
 function void setup_extras(obj house, loc place) {
-	obj Q63A;
-	loc Q5IO;
+	obj created;
+	loc pos;
 	if (house != NULL()) {
-		Q5IO = place;
-		changeLoc(Q5IO, 0x05, 0x02, 0x07);
-		Q63A = createGlobalObjectAt(0x1061, Q5IO);
-		mark_for_multi_delete(Q63A);
-		changeLoc(Q5IO, 0x01, 0x00, 0x00);
-		Q63A = createGlobalObjectAt(0x1062, Q5IO);
-		mark_for_multi_delete(Q63A);
-		changeLoc(Q5IO, 0x00 - 0x01, 0x01, 0x00);
-		Q63A = createGlobalObjectAt(0x104A, Q5IO);
-		mark_for_multi_delete(Q63A);
-		changeLoc(Q5IO, 0x00 - 0x01, 0x02, 0x00);
-		Q63A = createGlobalObjectAt(0x1015, Q5IO);
-		mark_for_multi_delete(Q63A);
+		pos = place;
+		changeLoc(pos, 0x05, 0x02, 0x07);
+		created = createGlobalObjectAt(0x1061, pos);
+		mark_for_multi_delete(created);
+		changeLoc(pos, 0x01, 0x00, 0x00);
+		created = createGlobalObjectAt(0x1062, pos);
+		mark_for_multi_delete(created);
+		changeLoc(pos, 0x00 - 0x01, 0x01, 0x00);
+		created = createGlobalObjectAt(0x104A, pos);
+		mark_for_multi_delete(created);
+		changeLoc(pos, 0x00 - 0x01, 0x02, 0x00);
+		created = createGlobalObjectAt(0x1015, pos);
+		mark_for_multi_delete(created);
 	}
 	return();
 }

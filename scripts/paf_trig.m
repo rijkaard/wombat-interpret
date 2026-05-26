@@ -5,7 +5,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void try_paralyze_target(obj Q4P2, obj target) {
+function void try_paralyze_target(obj source, obj target) {
 	if (!isValid(target)) {
 		return();
 	}

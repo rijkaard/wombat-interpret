@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_all_stat_effect(obj user, obj usedon, int Q4ID, int Q5NM) {
+function int apply_all_stat_effect(obj user, obj usedon, int is_buff, int reverse) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		int duration;

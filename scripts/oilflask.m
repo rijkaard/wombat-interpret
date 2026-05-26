@@ -8,8 +8,8 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q61Y = getObjType(usedon);
-	switch(Q61Y) {
+	int obj_type = getObjType(usedon);
+	switch(obj_type) {
 	case 0x0A18
 	case 0x0A1D
 	case 0x0A25

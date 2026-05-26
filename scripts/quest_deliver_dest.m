@@ -12,13 +12,13 @@ member obj deliver_obj = getObjVar(this, "questDeliverObjectRec");
 }
 
 trigger give {
-	int Q4QI = 0x00;
+	int matched = 0x00;
 	if (deliver_obj != NULL()) {
 		if (givenobj == deliver_obj) {
-			Q4QI = 0x01;
+			matched = 0x01;
 		}
 	}
-	if (!Q4QI) {
+	if (!matched) {
 		return(0x01);
 	}
 	complete_quest_and_reward(this, giver, 0x01);

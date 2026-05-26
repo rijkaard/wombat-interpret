@@ -71,13 +71,13 @@ trigger callback(0x2F) {
 	int facing = getFacing(this);
 	calc_breath_origin(this, facing);
 	if (melee_mode == 0x00) {
-		int Q4AY = random(0x01, 0x64);
-		if (Q4AY > 0x21) {
+		int roll = random(0x01, 0x64);
+		if (roll > 0x21) {
 			doMissile_Loc2Mob(user_loc, victim, 0x36D4, 0x05, 0x00, 0x01);
 		} else {
 			loc there = getLocation(victim);
-			int Q5CG = getZ(there) + 0x06;
-			setZ(there, Q5CG);
+			int target_z = getZ(there) + 0x06;
+			setZ(there, target_z);
 			doMissile_Loc2Loc(user_loc, there, 0x36D4, 0x05, 0x00, 0x01);
 		}
 		pending_damage = damage;

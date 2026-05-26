@@ -16,8 +16,8 @@ trigger message("deactivate") {
 
 trigger use {
 	list args;
-	int Q65M = getObjType(this);
-	if (Q65M == 0x1095) {
+	int obj_type = getObjType(this);
+	if (obj_type == 0x1095) {
 		message(this, "activate", args);
 	} else {
 		message(this, "deactivate", args);

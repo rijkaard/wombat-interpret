@@ -1,9 +1,9 @@
 inherits globals;
 
 trigger message("unlocked") {
-	int Q5DQ;
+	int val;
 	if (!hasObjVar(this, "unlocked")) {
-		setObjVar(this, "unlocked", Q5DQ);
+		setObjVar(this, "unlocked", val);
 		callback(this, 0x78, 0x25);
 	}
 	return(0x00);

@@ -19,11 +19,11 @@ trigger message("triggerTrap") {
 		return(0x01);
 	}
 	barkTo(this, user, "A dart imbeds itself into your flesh.");
-	int Q52T = 0x01;
+	int trap_level = 0x01;
 	if (hasObjVar(this, "trapLevel")) {
-		Q52T = getObjVar(this, "trapLevel");
+		trap_level = getObjVar(this, "trapLevel");
 	}
-	int damage = random(0x05, 0x0F) * Q52T;
+	int damage = random(0x05, 0x0F) * trap_level;
 	doDamage(this, user, damage);
 	clear_trap();
 	detachScript(this, "trap_dart");

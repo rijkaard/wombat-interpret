@@ -1,10 +1,10 @@
 inherits globals;
 
 trigger use {
-	int Q645 = getTrammelPhase();
-	int Q4OZ = getFeluccaPhase();
-	string Q5X4 = getMoonPhaseStr(Q645);
-	string Q5WO = getMoonPhaseStr(Q4OZ);
-	barkTo(user, user, Q5X4 + " " + Q5WO);
+	int trammel_phase = getTrammelPhase();
+	int felucca_phase = getFeluccaPhase();
+	string trammel_phase_str = getMoonPhaseStr(trammel_phase);
+	string felucca_phase_str = getMoonPhaseStr(felucca_phase);
+	barkTo(user, user, trammel_phase_str + " " + felucca_phase_str);
 	return(0x00);
 }

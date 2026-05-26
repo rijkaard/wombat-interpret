@@ -13,14 +13,14 @@ trigger targetobj {
 	}
 	systemMessage(user, "Targetobj called");
 	setObjVar(this, "ObjSelected", 0x01);
-	loc Q5YL = getLocation(usedon);
-	int Q46E = getTileHeight(0x0FB0);
-	setZ(Q5YL, getZ(Q5YL) + getHeight(usedon));
-	int Q4OF = canExistAt(Q5YL, Q46E, 0x01);
-	obj Q4EW;
-	if (Q4OF == 0x07) {
-		Q4EW = requestCreateObjectAt(0x0FB0, Q5YL);
-		if (Q4EW != NULL()) {
+	loc placement_loc = getLocation(usedon);
+	int anvil_height = getTileHeight(0x0FB0);
+	setZ(placement_loc, getZ(placement_loc) + getHeight(usedon));
+	int can_place = canExistAt(placement_loc, anvil_height, 0x01);
+	obj anvil;
+	if (can_place == 0x07) {
+		anvil = requestCreateObjectAt(0x0FB0, placement_loc);
+		if (anvil != NULL()) {
 			deleteObject(this);
 		} else {
 			systemMessage(user, "Can't create an anvil there.");
@@ -39,12 +39,12 @@ trigger targetloc {
 	}
 	systemMessage(user, "Targetloc called");
 	if (!(hasObjVar(this, "ObjSelected"))) {
-		int Q4VQ = getTileHeight(0x0FB0);
-		int Q4OF = canExistAt(place, Q4VQ, 0x01);
-		obj Q4EW;
-		if (Q4OF == 0x07) {
-			Q4EW = requestCreateObjectAt(0x0FB0, place);
-			if (Q4EW != NULL()) {
+		int tile_height = getTileHeight(0x0FB0);
+		int can_place = canExistAt(place, tile_height, 0x01);
+		obj anvil;
+		if (can_place == 0x07) {
+			anvil = requestCreateObjectAt(0x0FB0, place);
+			if (anvil != NULL()) {
 				deleteObject(this);
 			} else {
 				systemMessage(user, "Can't create an anvil there.");

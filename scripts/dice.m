@@ -7,14 +7,14 @@ trigger use {
 		return(0x00);
 	}
 	setObjVar(this, "inUse", 0x01);
-	int Q4I6 = dice(0x01, 0x06);
-	int Q4I7 = dice(0x01, 0x06);
-	int Q63R = Q4I6 + Q4I7;
-	string Q4I8 = Q4I6;
-	string Q4I9 = Q4I7;
-	string Q5XE = Q63R;
-	string Q47T = getName(user) + " shakes the cup and spills the dice. The dice come to a stop showing a " + Q4I8 + " and a " + Q4I9 + " for a total of " + Q5XE + ".";
-	ebark(this, Q47T);
+	int die1 = dice(0x01, 0x06);
+	int die2 = dice(0x01, 0x06);
+	int total = die1 + die2;
+	string die1_str = die1;
+	string die2_str = die2;
+	string total_str = total;
+	string msg = getName(user) + " shakes the cup and spills the dice. The dice come to a stop showing a " + die1_str + " and a " + die2_str + " for a total of " + total_str + ".";
+	ebark(this, msg);
 	removeObjVar(this, "inUse");
 	return(0x00);
 }

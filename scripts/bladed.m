@@ -1,6 +1,6 @@
 inherits itemmanip;
 
-function void place_in_pack_or_drop(obj Q68S, obj item, string Q56O) {
+function void place_in_pack_or_drop(obj user_obj, obj item, string msg) {
 	obj backpack = getBackpack(user_obj);
 	string full_msg = msg;
 	if (isValid(backpack) && canHold(backpack, item)) {
@@ -36,7 +36,7 @@ function void init_fletching_table() {
 		int item_type = getArrayIntElem(0x01, 0x00, i);
 		obj temp_obj = createNoResObjectAt(item_type, getLocation(this));
 		int wood = 0x00;
-		int Q4Q1 = getResource(wood, temp_obj, "wood", 0x03, 0x00);
+		int result = getResource(wood, temp_obj, "wood", 0x03, 0x00);
 		setArrayIntElem(0x01, 0x03, i, wood);
 		deleteObject(temp_obj);
 	}
@@ -55,7 +55,7 @@ trigger objectloaded {
 
 forward int is_axe(obj );
 
-function void animate_if_alive(obj Q57Q, int Q467) {
+function void animate_if_alive(obj mobile, int anim) {
 	if (getItemAtSlot(mobile, 0x19) != NULL()) {
 		return();
 	}
@@ -65,18 +65,18 @@ function void animate_if_alive(obj Q57Q, int Q467) {
 	return();
 }
 
-function obj spawn_blood_effect(loc Q4EC) {
+function obj spawn_blood_effect(loc pos) {
 	obj effect = createNoResObjectAt(random(0x122A, 0x122F), pos);
 	attachScript(effect, "deletethis");
 	callback(effect, 0x01A4, 0x1B);
 	return(effect);
 }
 
-function obj create_body_part(loc Q4EC, int Q65M, string Q65P, string Q67J) {
+function obj create_body_part(loc pos, int obj_type, string part_name, string body_name) {
 	obj part = createNoResObjectAt(obj_type, pos);
 	setObjVar(part, "nameVar", body_name);
 	setObjVar(part, "lookAtText", part_name + " of " + body_name);
-	int Q4Q1 = makeValueless(part);
+	int result = makeValueless(part);
 	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
 	return(part);
 }
@@ -154,8 +154,8 @@ function void carve_named_corpse(obj user, obj usedon) {
 }
 
 trigger use {
-	string Q58D = "What do you want to use " + getName(this) + " on?";
-	systemMessage(user, Q58D);
+	string use_prompt = "What do you want to use " + getName(this) + " on?";
+	systemMessage(user, use_prompt);
 	targetObj(user, this);
 	return(0x00);
 }
@@ -168,39 +168,39 @@ trigger targetobj {
 		systemMessage(user, "That is too far away.");
 		return(0x00);
 	}
-	int Q4Q1;
-	int Q4QI;
-	Q4QI = 0x00;
+	int ret;
+	int carved;
+	carved = 0x00;
 	if (hasObjVar(usedon, "nameVar")) {
 		carve_named_corpse(user, usedon);
 		return(0x00);
 	}
 	if (isMobile(usedon)) {
-		int Q48L = getObjType(usedon);
-		if (Q48L != 0xCF) {
-			if (Q48L == 0xDF) {
+		int obj_type = getObjType(usedon);
+		if (obj_type != 0xCF) {
+			if (obj_type == 0xDF) {
 				ebarkTo(usedon, user, "This sheep is not yet ready to be shorn.");
 			} else {
 				ebarkTo(usedon, user, "But that's not dead!");
 			}
 			return(0x00);
 		}
-		int Q4DL;
-		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
-		if (Q4DL > 0x1D) {
+		int wool_amt;
+		ret = getResource(wool_amt, usedon, "cloth", 0x03, 0x02);
+		if (wool_amt > 0x1D) {
 			setType(usedon, 0xDF);
 			setObjVar(usedon, "woolOnSheep", 0x01);
-			obj Q617 = createNoResObjectAt(0x0DF8, getLocation(user));
-			transferResources(Q617, usedon, Q4DL, "cloth");
-			place_in_pack_or_drop(user, Q617, "You place the wool");
+			obj wool = createNoResObjectAt(0x0DF8, getLocation(user));
+			transferResources(wool, usedon, wool_amt, "cloth");
+			place_in_pack_or_drop(user, wool, "You place the wool");
 		} else {
 			ebarkTo(usedon, user, "The sheep nimbly escapes your attempts to sheer his wool.");
 		}
 		return(0x00);
 	}
-	int Q615 = getObjType(usedon);
-	obj Q47G = getBackpack(user);
-	switch(Q615) {
+	int obj_type2 = getObjType(usedon);
+	obj backpack = getBackpack(user);
+	switch(obj_type2) {
 	case 0x1BD7
 	case 0x1BD8
 	case 0x1BD9
@@ -217,18 +217,18 @@ trigger targetobj {
 			systemMessage(user, "That wood belongs to someone else.");
 			return(0x00);
 		}
-		int Q694;
-		Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
-		if (Q694 <= 0x00) {
+		int wood_amt;
+		ret = getResource(wood_amt, usedon, "wood", 0x03, 0x02);
+		if (wood_amt <= 0x00) {
 			systemMessage(user, "There isn't enough wood here");
 			return(0x00);
 		}
 		list fletching;
 		clearList(fletching);
-		int Q55Z = getSkillLevelReal(user, 0x08) + 0x0190;
+		int skill_lvl = getSkillLevelReal(user, 0x08) + 0x0190;
 		for (int i = 0x00; i < 0x05; i++) {
-			if (getArrayIntElem(0x01, 0x02, i) < Q55Z) {
-				if (getArrayIntElem(0x01, 0x03, i) <= Q694) {
+			if (getArrayIntElem(0x01, 0x02, i) < skill_lvl) {
+				if (getArrayIntElem(0x01, 0x03, i) <= wood_amt) {
 					appendToList(fletching, getArrayIntElem(0x01, 0x00, i));
 					string name = getArrayStrElem(0x01, 0x01, i);
 					if (name != "") {
@@ -245,7 +245,7 @@ trigger targetobj {
 	case 0x09CD
 	case 0x09CE
 	case 0x09CF
-		int Q4PK;
+		int res;
 		if (isAtHome(usedon)) {
 			systemMessage(user, "You can't prepare that fish, it belongs to someone else.");
 			return(0x00);
@@ -259,24 +259,24 @@ trigger targetobj {
 	}
 	if (hasObjVar(usedon, "chopable")) {
 		if (is_axe(this)) {
-			list Q5FE;
-			int Q5G8 = 0x00;
-			int Q49U = 0x00;
-			obj Q5TP;
-			getObjectsAt(Q5FE, getLocation(usedon));
-			for (int c = 0x00; c < numInList(Q5FE); c++) {
-				if (isMultiComp(Q5FE[c])) {
-					Q5G8 = 0x01;
-					Q5TP = getMultiSlaveId(Q5FE[c]);
+			list objs_at;
+			int is_multi = 0x00;
+			int can_destroy = 0x00;
+			obj multi_slave;
+			getObjectsAt(objs_at, getLocation(usedon));
+			for (int c = 0x00; c < numInList(objs_at); c++) {
+				if (isMultiComp(objs_at[c])) {
+					is_multi = 0x01;
+					multi_slave = getMultiSlaveId(objs_at[c]);
 				}
 			}
-			if (Q5G8) {
-				if (hasObjVar(Q5TP, "myhousedoor")) {
-					obj Q5AB = getObjVar(Q5TP, "myhousedoor");
-					obj Q5NC = mobileHasObjWithListObjOfObj(user, "whatIUnlock", Q5AB);
-					if (!(Q5NC == NULL())) {
+			if (is_multi) {
+				if (hasObjVar(multi_slave, "myhousedoor")) {
+					obj house_door = getObjVar(multi_slave, "myhousedoor");
+					obj key = mobileHasObjWithListObjOfObj(user, "whatIUnlock", house_door);
+					if (!(key == NULL())) {
 						systemMessage(user, "Since you are the owner of the house, you can destroy the movable furniture within.");
-						Q49U = 0x01;
+						can_destroy = 0x01;
 					} else {
 						debugMessage("You didn't have a key.");
 					}
@@ -284,18 +284,18 @@ trigger targetobj {
 					debugMessage("Slave doesn't have myhousedoor objVar.");
 				}
 			} else {
-				Q49U = 0x01;
+				can_destroy = 0x01;
 			}
 			if (hasObjVar(usedon, "trapLevel")) {
-				list Q63G = user, usedon;
-				message(usedon, "triggerTrap", Q63G);
+				list trap_args = user, usedon;
+				message(usedon, "triggerTrap", trap_args);
 			}
-			if (Q49U) {
+			if (can_destroy) {
 				if (isContainer(usedon)) {
-					list Q5FF;
-					getcontents(Q5FF, usedon);
-					for (c = 0x00; c < numInList(Q5FF); c++) {
-						Q4Q1 = teleport(Q5FF[c], getLocation(usedon));
+					list contents;
+					getcontents(contents, usedon);
+					for (c = 0x00; c < numInList(contents); c++) {
+						ret = teleport(contents[c], getLocation(usedon));
 					}
 				}
 				systemMessage(user, "You destroy the item.");
@@ -311,26 +311,26 @@ trigger targetobj {
 			return(0x00);
 		}
 	}
-	if (Q615 != 0x2006) {
+	if (obj_type2 != 0x2006) {
 		ebarkTo(usedon, user, "Use this on corpses to carve away meat and hide.");
 		return(0x00);
 	}
-	loc Q60S = getLocation(usedon);
+	loc corpse_loc = getLocation(usedon);
 	int value;
-	obj Q60X;
-	int Q5ZS = random(0x122A, 0x122F);
-	obj Q48H = createNoResObjectAt(Q5ZS, Q60S);
-	attachScript(Q48H, "deletethis");
-	callback(Q48H, 0x01A4, 0x1B);
+	obj resource_obj;
+	int sfx_type = random(0x122A, 0x122F);
+	obj sfx_obj = createNoResObjectAt(sfx_type, corpse_loc);
+	attachScript(sfx_obj, "deletethis");
+	callback(sfx_obj, 0x01A4, 0x1B);
 	if (getResource(value, usedon, "meat", 0x03, 0x02)) {
 		if (value > 0x00) {
 			animate_if_alive(user, 0x20);
-			Q60X = createNoResObjectAt(0x09F1, Q60S);
-			transferResources(Q60X, usedon, value, "meat");
-			Q4QI = 0x01;
-			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+			resource_obj = createNoResObjectAt(0x09F1, corpse_loc);
+			transferResources(resource_obj, usedon, value, "meat");
+			carved = 0x01;
+			if ((giveItem(user, resource_obj) == NULL()) || (!canHold(user, resource_obj))) {
 				systemMessage(user, "You don't have anywhere to carry the meat.");
-				Q4Q1 = teleport(Q60X, getLocation(user));
+				ret = teleport(resource_obj, getLocation(user));
 			} else {
 				systemMessage(user, "You carve away some meat.");
 			}
@@ -340,12 +340,12 @@ trigger targetobj {
 	if (getResource(value, usedon, "leather", 0x03, 0x02)) {
 		if (value > 0x00) {
 			animate_if_alive(user, 0x20);
-			Q60X = createNoResObjectAt(random(0x1078, 0x1079), Q60S);
-			transferResources(Q60X, usedon, value, "leather");
-			Q4QI = 0x01;
-			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+			resource_obj = createNoResObjectAt(random(0x1078, 0x1079), corpse_loc);
+			transferResources(resource_obj, usedon, value, "leather");
+			carved = 0x01;
+			if ((giveItem(user, resource_obj) == NULL()) || (!canHold(user, resource_obj))) {
 				systemMessage(user, "You don't have anywhere to carry the hides.");
-				Q4Q1 = teleport(Q60X, getLocation(user));
+				ret = teleport(resource_obj, getLocation(user));
 			} else {
 				systemMessage(user, "You skin the corpse and get the hide.");
 			}
@@ -355,12 +355,12 @@ trigger targetobj {
 	if (getResource(value, usedon, "fur", 0x03, 0x02)) {
 		if (value > 0x00) {
 			animate_if_alive(user, 0x20);
-			Q60X = createNoResObjectAt(random(0x11F4, 0x11FB), Q60S);
-			transferResources(Q60X, usedon, value, "fur");
-			Q4QI = 0x01;
-			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+			resource_obj = createNoResObjectAt(random(0x11F4, 0x11FB), corpse_loc);
+			transferResources(resource_obj, usedon, value, "fur");
+			carved = 0x01;
+			if ((giveItem(user, resource_obj) == NULL()) || (!canHold(user, resource_obj))) {
 				systemMessage(user, "You don't have anywhere to carry the furs.");
-				Q4Q1 = teleport(Q60X, getLocation(user));
+				ret = teleport(resource_obj, getLocation(user));
 			} else {
 				systemMessage(user, "You skin the corpse and get the fur.");
 			}
@@ -370,12 +370,12 @@ trigger targetobj {
 	if (getResource(value, usedon, "feathers", 0x03, 0x02)) {
 		if (value > 0x00) {
 			animate_if_alive(user, 0x20);
-			Q60X = createNoResObjectAt(0x1BD1, Q60S);
-			transferResources(Q60X, usedon, value, "feathers");
-			Q4QI = 0x01;
-			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+			resource_obj = createNoResObjectAt(0x1BD1, corpse_loc);
+			transferResources(resource_obj, usedon, value, "feathers");
+			carved = 0x01;
+			if ((giveItem(user, resource_obj) == NULL()) || (!canHold(user, resource_obj))) {
 				systemMessage(user, "You don't have anywhere to carry the feathers.");
-				Q4Q1 = teleport(Q60X, getLocation(user));
+				ret = teleport(resource_obj, getLocation(user));
 			} else {
 				systemMessage(user, "You pluck the bird and get the feathers.");
 			}
@@ -385,19 +385,19 @@ trigger targetobj {
 	if (getResource(value, usedon, "cloth", 0x03, 0x02)) {
 		if (value > 0x00) {
 			animate_if_alive(user, 0x20);
-			Q60X = createNoResObjectAt(0x101F, Q60S);
-			transferResources(Q60X, usedon, value, "cloth");
-			Q4QI = 0x01;
-			if ((giveItem(user, Q60X) == NULL()) || (!canHold(user, Q60X))) {
+			resource_obj = createNoResObjectAt(0x101F, corpse_loc);
+			transferResources(resource_obj, usedon, value, "cloth");
+			carved = 0x01;
+			if ((giveItem(user, resource_obj) == NULL()) || (!canHold(user, resource_obj))) {
 				systemMessage(user, "You don't have anywhere to carry the wool.");
-				Q4Q1 = teleport(Q60X, getLocation(user));
+				ret = teleport(resource_obj, getLocation(user));
 			} else {
 				systemMessage(user, "You shear the corpse and get the wool.");
 			}
 		} else {
 		}
 	}
-	if (!Q4QI) {
+	if (!carved) {
 		ebarkTo(usedon, user, "You see nothing useful to carve from the corpse.");
 	}
 	return(0x00);
@@ -417,20 +417,20 @@ trigger targetloc {
 	if (!isInMap(place)) {
 		return(0x00);
 	}
-	int Q62A = getObjType(this);
-	obj Q4D6;
-	int Q4Q1;
-	int Q694;
-	obj Q47F = getBackpack(user);
+	int obj_type = getObjType(this);
+	obj chunk;
+	int result;
+	int wood_amt;
+	obj backpack = getBackpack(user);
 	if (is_axe(this)) {
 		if (is_tree_type(objtype)) {
 			if (!isEquipped(this)) {
 				systemMessage(user, "The axe must me equipped for any serious wood chopping.");
 				return(0x00);
 			}
-			Q4D6 = getChunkEgg(place);
-			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
-			if (Q694 > 0x09) {
+			chunk = getChunkEgg(place);
+			result = getResource(wood_amt, chunk, "wood", 0x03, 0x02);
+			if (wood_amt > 0x09) {
 				setObjVar(this, "user", user);
 				setObjVar(this, "logLoc", place);
 				swing_axe(user);
@@ -444,14 +444,14 @@ trigger targetloc {
 		}
 	} else {
 		if (is_tree_type(objtype)) {
-			Q4D6 = getChunkEgg(place);
-			Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
-			if (Q694 > 0x00) {
+			chunk = getChunkEgg(place);
+			result = getResource(wood_amt, chunk, "wood", 0x03, 0x02);
+			if (wood_amt > 0x00) {
 				obj kindling = createNoResObjectAt(0x0DE1, getLocation(user));
-				transferResources(kindling, Q4D6, 0x01, "wood");
+				transferResources(kindling, chunk, 0x01, "wood");
 				if (canHold(user, kindling)) {
 					systemMessage(user, "You were able to knock some kindling off the tree and put it in your backpack.");
-					Q4Q1 = teleport(kindling, getLocation(user));
+					result = teleport(kindling, getLocation(user));
 				} else {
 					systemMessage(user, "You were able to knock some kindling off the tree.");
 				}
@@ -485,22 +485,22 @@ trigger callback(0x6E) {
 	loc place = getObjVar(this, "logLoc");
 	removeObjVar(this, "user");
 	removeObjVar(this, "logLoc");
-	obj Q4D6 = getChunkEgg(place);
-	int Q694 = 0x00;
-	int Q4Q1 = getResource(Q694, Q4D6, "wood", 0x03, 0x02);
-	if (Q694 < 0x0A) {
+	obj chunk_egg = getChunkEgg(place);
+	int wood_amt = 0x00;
+	int result = getResource(wood_amt, chunk_egg, "wood", 0x03, 0x02);
+	if (wood_amt < 0x0A) {
 		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
 		return(0x00);
 	}
 	if (!testSkill(user, 0x2C)) {
 		systemMessage(user, "You hack at the tree for a while, but fail to produce any useable wood.");
-		returnResourcesToBank(Q4D6, 0x0A, "wood");
+		returnResourcesToBank(chunk_egg, 0x0A, "wood");
 		return(0x00);
 	}
 	obj log = createNoResObjectAt(0x1BDD, getLocation(user));
-	transferResources(log, Q4D6, 0x0A, "wood");
+	transferResources(log, chunk_egg, 0x0A, "wood");
 	place_in_pack_or_drop(user, log, "You put some logs");
-	returnResourcesToBank(Q4D6, 0x14, "wood");
+	returnResourcesToBank(chunk_egg, 0x14, "wood");
 	return(0x00);
 }
 
@@ -525,11 +525,11 @@ trigger typeselected(0x28) {
 	setObjVar(this, "arrayIndex", listindex);
 	setObjVar(this, "user", user);
 	setObjVar(this, "actionCount", 0x01 + (getArrayIntElem(0x01, 0x02, listindex) / 0xC8));
-	string Q510 = getArrayStrElem(0x01, 0x04, listindex);
-	if (Q510 == "") {
-		Q510 = getNameByType(getArrayIntElem(0x01, 0x00, listindex));
+	string item_name = getArrayStrElem(0x01, 0x04, listindex);
+	if (item_name == "") {
+		item_name = getNameByType(getArrayIntElem(0x01, 0x00, listindex));
 	}
-	actionBark(user, 0x0602, "*You start carving " + Q510 + ".*", "*" + getName(user) + " starts carving " + Q510 + ".*");
+	actionBark(user, 0x0602, "*You start carving " + item_name + ".*", "*" + getName(user) + " starts carving " + item_name + ".*");
 	swing_carve(user);
 	return(0x00);
 }
@@ -554,44 +554,44 @@ trigger callback(0x6D) {
 	}
 	obj usedon = getObjVar(this, "usedon");
 	int arrayIndex = getObjVar(this, "arrayIndex");
-	int Q696 = 0x00;
-	int Q694 = 0x00;
+	int wood_required = 0x00;
+	int wood_amt = 0x00;
 	if (isValid(usedon)) {
-		obj Q4E2 = getTopmostContainer(usedon);
-		if ((Q4E2 == NULL()) || (Q4E2 == user)) {
-			Q696 = getArrayIntElem(0x01, 0x03, arrayIndex);
-			int Q4Q1 = getResource(Q694, usedon, "wood", 0x03, 0x02);
-			if (Q694 < Q696) {
-				Q696 = 0x00;
+		obj container = getTopmostContainer(usedon);
+		if ((container == NULL()) || (container == user)) {
+			wood_required = getArrayIntElem(0x01, 0x03, arrayIndex);
+			int res_ok = getResource(wood_amt, usedon, "wood", 0x03, 0x02);
+			if (wood_amt < wood_required) {
+				wood_required = 0x00;
 			}
 		}
 	}
-	if (Q696 <= 0x00) {
+	if (wood_required <= 0x00) {
 		actionBark(user, 0x0602, "*You can no longer find all of the wood you were working with.*", "*" + getName(user) + " has misplaced the wood he was working with.*");
 		cleanup();
 		return(0x00);
 	}
-	int Q5BY = getArrayIntElem(0x01, 0x00, arrayIndex);
-	obj Q4EV = createNoResObjectAt(Q5BY, getLocation(user));
-	string Q5KR = "it";
-	if (Q5BY == 0x1BD4) {
-		Q696 = Q694;
-		if (Q696 > 0x01) {
-			Q5KR = "them";
+	int item_type = getArrayIntElem(0x01, 0x00, arrayIndex);
+	obj crafted = createNoResObjectAt(item_type, getLocation(user));
+	string pronoun = "it";
+	if (item_type == 0x1BD4) {
+		wood_required = wood_amt;
+		if (wood_required > 0x01) {
+			pronoun = "them";
 		}
 	}
-	transferResources(Q4EV, usedon, Q696, "wood");
-	if ((Q694 - Q696) <= 0x00) {
+	transferResources(crafted, usedon, wood_required, "wood");
+	if ((wood_amt - wood_required) <= 0x00) {
 		deleteObject(usedon);
 	}
 	int success = testAndLearnSkill(user, 0x08, getArrayIntElem(0x01, 0x02, arrayIndex), 0x50);
 	if (success <= 0x00) {
 		actionBark(user, 0x0602, "*You carve the wood away but are left with nothing.*", "*" + getName(user) + " stops carving, but is left with nothing useful.*");
-		deleteObject(Q4EV);
+		deleteObject(crafted);
 		cleanup();
 		return(0x00);
 	}
-	place_in_pack_or_drop(user, Q4EV, "You make " + getName(Q4EV) + " and put " + Q5KR);
+	place_in_pack_or_drop(user, crafted, "You make " + getName(crafted) + " and put " + pronoun);
 	cleanup();
 	return(0x00);
 }

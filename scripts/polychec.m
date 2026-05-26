@@ -13,7 +13,7 @@ function void revert_polymorph(obj it) {
 	}
 	int result;
 	list stored_items;
-	string Q53Y;
+	string tmp_str;
 	int count;
 	int objSlot;
 	if (hasObjVar(it, "oldBodyType")) {

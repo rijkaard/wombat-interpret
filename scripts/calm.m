@@ -69,10 +69,10 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	callback(this, 0x0A, 0x4D);
 	if (hasObjVar(this, "lastInstrument")) {
-		obj Q60D = getObjVar(this, "lastInstrument");
-		if (hasObj(this, Q60D)) {
-			goodSound = getObjVar(Q60D, "goodSound");
-			badSound = getObjVar(Q60D, "badSound");
+		obj instrument = getObjVar(this, "lastInstrument");
+		if (hasObj(this, instrument)) {
+			goodSound = getObjVar(instrument, "goodSound");
+			badSound = getObjVar(instrument, "badSound");
 			apply_calm(this);
 			return(0x00);
 		}
@@ -86,9 +86,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc here = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x01) {
+	if (getDistanceInTiles(here, there) > 0x01) {
 		systemMessage(user, "That is too far away!");
 		return(0x00);
 	}

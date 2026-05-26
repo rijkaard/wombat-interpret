@@ -7,8 +7,8 @@ trigger creation {
 
 trigger enterrange(0x01) {
 	if (!hasObjVar(this, "working")) {
-		list Q53C = target;
-		setObjVar(this, "working", Q53C);
+		list target_list = target;
+		setObjVar(this, "working", target_list);
 		setType(this, 0x373A);
 		callback(this, 0x05, 0x24);
 	}
@@ -16,27 +16,27 @@ trigger enterrange(0x01) {
 }
 
 trigger callback(0x24) {
-	list Q67G;
-	getObjListVar(Q67G, this, getObjVar(this, "working"));
-	obj Q67D = Q67G[0x00];
-	loc Q59R = getLocation(this);
-	loc Q648;
-	loc Q5YY = 0x16BC, 0x33, 0x1B;
-	loc Q5YZ = 0x16B9, 0x4F, 0x05;
+	list mobs;
+	getObjListVar(mobs, this, getObjVar(this, "working"));
+	obj m_target = mobs[0x00];
+	loc tile_loc = getLocation(this);
+	loc dest;
+	loc loc_a = 0x16BC, 0x33, 0x1B;
+	loc loc_b = 0x16B9, 0x4F, 0x05;
 	removeObjVar(this, "working");
-	clearList(Q67G);
-	getMobsInRange(Q67G, Q59R, 0x01);
-	if (!isInList(Q67G, Q67D) || (getZ(getLocation(Q67D)) != getZ(Q59R))) {
+	clearList(mobs);
+	getMobsInRange(mobs, tile_loc, 0x01);
+	if (!isInList(mobs, m_target) || (getZ(getLocation(m_target)) != getZ(tile_loc))) {
 		setType(this, 0x01);
 		return(0x00);
 	}
-	if (Q59R == Q5YY) {
-		Q648 = Q5YZ;
+	if (tile_loc == loc_a) {
+		dest = loc_b;
 	}
-	if (Q59R == Q5YZ) {
-		Q648 = Q5YY;
+	if (tile_loc == loc_b) {
+		dest = loc_a;
 	}
-	if (!teleport(Q67D, Q648)) {
+	if (!teleport(m_target, dest)) {
 		return(0x01);
 	}
 	setType(this, 0x01);

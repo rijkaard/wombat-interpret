@@ -8,7 +8,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void remove_invis(obj Q4XN) {
+function void remove_invis(obj m_target) {
 	setInvisible(m_target, 0x00);
 	detachScript(m_target, "reminvis");
 	return();

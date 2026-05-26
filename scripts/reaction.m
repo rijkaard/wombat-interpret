@@ -9,17 +9,17 @@ trigger washit {
 	if (isValid(attacker)) {
 		if (!isGuard(attacker)) {
 			loc there = getLocation(attacker);
-			loc Q4VS = getLocation(this);
-			if (getDistanceInTiles(Q4VS, there) <= 0x01) {
-				int Q5HV = 0x0A + getSkillLevel(this, 0x19) / 0x04;
-				int Q474 = damamt * Q5HV / 0x64;
-				int Q5YD = damamt - Q474;
+			loc here = getLocation(this);
+			if (getDistanceInTiles(here, there) <= 0x01) {
+				int reflect_pct = 0x0A + getSkillLevel(this, 0x19) / 0x04;
+				int reflect_dmg = damamt * reflect_pct / 0x64;
+				int reduced_dmg = damamt - reflect_dmg;
 				doMobAnimation(attacker, 0x374A, 0x0A, 0x0F, 0x00, 0x00);
 				sfx(getLocation(attacker), 0x01F1, 0x00);
-				if (Q474 > 0x00) {
-					doDamage(NULL(), attacker, Q474);
+				if (reflect_dmg > 0x00) {
+					doDamage(NULL(), attacker, reflect_dmg);
 				}
-				intRet(Q5YD);
+				intRet(reduced_dmg);
 			}
 		}
 	}

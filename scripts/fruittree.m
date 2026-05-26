@@ -3,8 +3,8 @@ inherits globals;
 forward void Q4N7();
 
 trigger creation {
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x0D96
 	case 0x0D9A
 	case 0x0D9E
@@ -23,14 +23,14 @@ trigger creation {
 }
 
 trigger callback(0x40) {
-	int Q4Q1;
-	int Q4R1;
-	Q4Q1 = getResource(Q4R1, this, "fruit", 0x03, 0x02);
-	if (Q4R1 > 0x01) {
-		loc Q61U = getLocation(this);
-		int Q62A = getObjType(this);
+	int res_ok;
+	int fruit_count;
+	res_ok = getResource(fruit_count, this, "fruit", 0x03, 0x02);
+	if (fruit_count > 0x01) {
+		loc tree_loc = getLocation(this);
+		int tree_type = getObjType(this);
 		int fruit;
-		switch(Q62A) {
+		switch(tree_type) {
 		case 0x0D96
 		case 0x0D9A
 			fruit = 0x09D0;
@@ -55,17 +55,17 @@ trigger callback(0x40) {
 			fruit = 0x1727;
 			break;
 		}
-		loc destination = Q61U;
-		list Q4R2;
-		getObjectsInRangeOfType(Q4R2, Q61U, 0x03, fruit);
-		int Q5L7 = random(0x01, 0x06);
-		if (Q5L7 == 0x01) {
-			if (numInList(Q4R2) < 0x05) {
-				int Q5L9 = 0x02 - random(0x00, 0x04);
-				int Q5LA = 0x02 - random(0x00, 0x04);
-				changeLoc(destination, Q5L9, Q5LA, 0x00);
-				obj Q4EY = createNoResObjectAt(fruit, destination);
-				transferResources(Q4EY, this, 0x02, "fruit");
+		loc destination = tree_loc;
+		list fruit_nearby;
+		getObjectsInRangeOfType(fruit_nearby, tree_loc, 0x03, fruit);
+		int roll = random(0x01, 0x06);
+		if (roll == 0x01) {
+			if (numInList(fruit_nearby) < 0x05) {
+				int dx = 0x02 - random(0x00, 0x04);
+				int dy = 0x02 - random(0x00, 0x04);
+				changeLoc(destination, dx, dy, 0x00);
+				obj new_fruit = createNoResObjectAt(fruit, destination);
+				transferResources(new_fruit, this, 0x02, "fruit");
 			}
 		}
 	}
@@ -74,13 +74,13 @@ trigger callback(0x40) {
 }
 
 trigger use {
-	int Q62A = getObjType(this);
-	int Q52L = 0x00;
+	int tree_type = getObjType(this);
+	int is_variant = 0x00;
 	int fruit;
-	switch(Q62A) {
+	switch(tree_type) {
 	case 0x0D96
 	case 0x0D9A
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x09D0;
 		break;
 	case 0x0D94
@@ -89,12 +89,12 @@ trigger use {
 	case 0x0D98
 	case 0x0D99
 	case 0x0D9B
-		Q52L = 0x01;
+		is_variant = 0x01;
 		fruit = 0x09D0;
 		break;
 	case 0x0D9E
 	case 0x0DA2
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x09D2;
 		break;
 	case 0x0D9C
@@ -103,12 +103,12 @@ trigger use {
 	case 0x0DA0
 	case 0x0DA1
 	case 0x0DA3
-		Q52L = 0x01;
+		is_variant = 0x01;
 		fruit = 0x09D2;
 		break;
 	case 0x0DA6
 	case 0x0DAA
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x172D;
 		break;
 	case 0x0DA4
@@ -117,60 +117,60 @@ trigger use {
 	case 0x0DA8
 	case 0x0DA9
 	case 0x0DAB
-		Q52L = 0x01;
+		is_variant = 0x01;
 		fruit = 0x172D;
 		break;
 	case 0x0CA8
 	case 0x0CAA
 	case 0x0CAB
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x171F;
 		break;
 	case 0x0C95
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x1726;
 		break;
 	case 0x0C96
-		Q52L = 0x00;
+		is_variant = 0x00;
 		fruit = 0x1727;
 		break;
 	}
-	obj Q551;
-	loc Q61V = getLocation(this);
-	if (Q52L == 0x01) {
+	obj tree;
+	loc tree_loc = getLocation(this);
+	if (is_variant == 0x01) {
 		switch(fruit) {
 		case 0x09D0
-			Q551 = getFirstObjectOfType(Q61V, 0x0D96);
-			if (Q551 == NULL()) {
-				Q551 = getFirstObjectOfType(Q61V, 0x0D9A);
+			tree = getFirstObjectOfType(tree_loc, 0x0D96);
+			if (tree == NULL()) {
+				tree = getFirstObjectOfType(tree_loc, 0x0D9A);
 			}
 			break;
 		case 0x09D2
-			Q551 = getFirstObjectOfType(Q61V, 0x0D9E);
-			if (Q551 == NULL()) {
-				Q551 = getFirstObjectOfType(Q61V, 0x0DA2);
+			tree = getFirstObjectOfType(tree_loc, 0x0D9E);
+			if (tree == NULL()) {
+				tree = getFirstObjectOfType(tree_loc, 0x0DA2);
 			}
 			break;
 		case 0x172D
-			Q551 = getFirstObjectOfType(Q61V, 0x0DA6);
-			if (Q551 == NULL()) {
-				Q551 = getFirstObjectOfType(Q61V, 0x0DAA);
+			tree = getFirstObjectOfType(tree_loc, 0x0DA6);
+			if (tree == NULL()) {
+				tree = getFirstObjectOfType(tree_loc, 0x0DAA);
 			}
 			break;
 		}
 	} else {
-		Q551 = this;
+		tree = this;
 	}
-	if (Q551 == NULL()) {
+	if (tree == NULL()) {
 		systemMessage(user, "couldn't find a tree");
 		return(0x00);
 	}
-	int Q4R1;
-	int Q4Q1 = getResource(Q4R1, Q551, "fruit", 0x03, 0x02);
-	if (Q4R1 > 0x01) {
-		obj Q47F = getBackpack(user);
-		obj Q4EY = createNoResObjectIn(fruit, Q47F);
-		transferResources(Q4EY, Q551, 0x02, "fruit");
+	int fruit_amt;
+	int res = getResource(fruit_amt, tree, "fruit", 0x03, 0x02);
+	if (fruit_amt > 0x01) {
+		obj backpack = getBackpack(user);
+		obj fruit_obj = createNoResObjectIn(fruit, backpack);
+		transferResources(fruit_obj, tree, 0x02, "fruit");
 		systemMessage(user, "You pick some fruit and put it in your backpack.");
 	} else {
 		systemMessage(user, "There is no more fruit on this tree");

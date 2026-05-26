@@ -1,5 +1,5 @@
 trigger use {
-	list Q5DQ;
-	messageToRange(getLocation(this), 0x08, "allow", Q5DQ);
+	list listeners;
+	messageToRange(getLocation(this), 0x08, "allow", listeners);
 	return(0x01);
 }

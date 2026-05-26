@@ -1,18 +1,18 @@
 inherits sndfx;
 
 function void update_look_text(obj item) {
-	int Q4Q1;
+	int ok;
 	string count_str;
 	string look_text;
 	int count;
-	Q4Q1 = getResource(count, item, "cloth", 0x03, 0x02);
-	if (Q4Q1) {
+	ok = getResource(count, item, "cloth", 0x03, 0x02);
+	if (ok) {
 		count_str = count;
 		look_text = count_str + " yards of cloth";
 		setObjVar(item, "lookAtText", look_text);
 	} else {
-		Q4Q1 = getResource(count, item, "leather", 0x03, 0x02);
-		if (Q4Q1) {
+		ok = getResource(count, item, "leather", 0x03, 0x02);
+		if (ok) {
 			count_str = count;
 			look_text = count_str + " yards of leather";
 			setObjVar(item, "lookAtText", look_text);
@@ -31,14 +31,14 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
+	int obj_type = getObjType(usedon);
 	loc location = getLocation(user);
-	obj Q47L;
-	obj Q47G;
-	int Q5UA = getHue(usedon);
-	int Q4Q1;
-	int Q4DL;
-	switch(Q66P) {
+	obj bandage;
+	obj backpack;
+	int cloth_hue = getHue(usedon);
+	int ok;
+	int cloth_amt;
+	switch(obj_type) {
 	case 0x0F95
 	case 0x0F96
 	case 0x0F97
@@ -64,21 +64,21 @@ trigger targetobj {
 			systemMessage(user, "That cloth belongs to someone else.");
 			return(0x00);
 		}
-		Q4Q1 = getResource(Q4DL, usedon, "cloth", 0x03, 0x02);
-		if (Q4DL > 0x00) {
-			Q47G = getBackpack(user);
-			int Q5L6 = random(0x01, 0x02);
-			if (Q5L6 == 0x01) {
-				Q47L = createNoResObjectIn(0x0E21, Q47G);
+		ok = getResource(cloth_amt, usedon, "cloth", 0x03, 0x02);
+		if (cloth_amt > 0x00) {
+			backpack = getBackpack(user);
+			int roll = random(0x01, 0x02);
+			if (roll == 0x01) {
+				bandage = createNoResObjectIn(0x0E21, backpack);
 			} else {
-				Q47L = createNoResObjectIn(0x0EE9, Q47G);
+				bandage = createNoResObjectIn(0x0EE9, backpack);
 			}
 			sfx(location, 0x0248, 0x00);
-			setHue(Q47L, Q5UA);
-			transferResources(Q47L, usedon, 0x01, "cloth");
+			setHue(bandage, cloth_hue);
+			transferResources(bandage, usedon, 0x01, "cloth");
 			update_look_text(usedon);
 			systemMessage(user, "You cut some cloth into a bandage, and put it in your backpack");
-			if (Q4DL == 0x01) {
+			if (cloth_amt == 0x01) {
 				deleteObject(usedon);
 			}
 		} else {

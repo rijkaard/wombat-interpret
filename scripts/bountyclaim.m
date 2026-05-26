@@ -8,15 +8,15 @@ function obj find_bounty_posting(obj guard, obj killer) {
 	int found = 0x00;
 	int blah;
 	string gold_str;
-	int Q463;
+	int gold;
 	getContents(contents, board);
 	int count = numInList(contents);
 	for (int i = 0x00; i < count; i++) {
 		posting = contents[i];
 		if (getObjType(posting) == 0x0EB0) {
 			if (0x00) {
-				blah = getResource(Q463, posting, "gold", 0x03, 0x02);
-				gold_str = Q463;
+				blah = getResource(gold, posting, "gold", 0x03, 0x02);
+				gold_str = gold;
 				bark(guard, "Message has " + gold_str + " gold reward.");
 			}
 			if (hasObjVar(posting, "killer")) {
@@ -24,8 +24,8 @@ function obj find_bounty_posting(obj guard, obj killer) {
 				if (killer == posted_killer) {
 					if (0x00) {
 						bark(guard, "Posting for " + getName(killer) + " found!");
-						blah = getResource(Q463, posting, "gold", 0x03, 0x02);
-						gold_str = Q463;
+						blah = getResource(gold, posting, "gold", 0x03, 0x02);
+						gold_str = gold;
 						bark(guard, "Message has " + gold_str + " gold reward.");
 					}
 					return(posting);
@@ -49,9 +49,9 @@ trigger give {
 		return(0x00);
 	}
 	obj killer = getObjVar(givenobj, "bountyObjID");
-	obj Q4DA = getObjVar(givenobj, "bountyClaimant");
-	obj Q58D = find_bounty_posting(this, killer);
-	if (Q58D == NULL()) {
+	obj claimant = getObjVar(givenobj, "bountyClaimant");
+	obj claim = find_bounty_posting(this, killer);
+	if (claim == NULL()) {
 		bark(this, "There is indeed a price on this head, but not here. Travel on, my friend, to a precinct of the guards that will pay thee.");
 		return(0x00);
 	}
@@ -59,24 +59,24 @@ trigger give {
 		bark(this, "We only accept bounty hunting from honorable folk! Away with thee!");
 		return(0x00);
 	}
-	if (giver != Q4DA) {
+	if (giver != claimant) {
 		bark(this, "I had heard that this scum was taken care of. But thou didst not do the deed, and thus shall not get the reward!");
-		deleteObject(Q58D);
+		deleteObject(claim);
 		return(0x00);
 	}
 	deleteObject(givenobj);
-	int Q463;
-	string Q4GQ;
-	int blah = getResource(Q463, Q58D, "gold", 0x03, 0x02);
-	Q4GQ = Q463;
+	int gold_amount;
+	string gold_str;
+	int blah = getResource(gold_amount, claim, "gold", 0x03, 0x02);
+	gold_str = gold_amount;
 	obj reward = createNoResObjectAt(0x0EED, getLocation(giver));
-	transferResources(reward, Q58D, Q463, "gold");
+	transferResources(reward, claim, gold_amount, "gold");
 	if (giveItem(giver, reward) == NULL()) {
-		int Q4TR = teleport(reward, getLocation(giver));
+		int ok = teleport(reward, getLocation(giver));
 	}
-	string Q65L = "The reward is " + Q463 + " gold pieces. Here you go!");
-	bark(this, Q65L);
-	deleteObject(Q58D);
+	string msg = "The reward is " + gold_amount + " gold pieces. Here you go!");
+	bark(this, msg);
+	deleteObject(claim);
 	sfx(getLocation(giver), 0x35, 0x00);
 	return(0x00);
 }

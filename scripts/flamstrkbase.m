@@ -6,7 +6,7 @@ member obj caster;
 
 member obj m_target;
 
-function int apply_flame_strike(obj user, obj usedon, int Q5NM) {
+function int apply_flame_strike(obj user, obj usedon, int refl_param) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		success = 0x01;
@@ -26,7 +26,7 @@ function int apply_flame_strike(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, m_target, 0x04, reflected);
+	int dmg = apply_spell_damage(this, caster, m_target, 0x04, reflected);
 	scriptTrig(m_target, 0x01, caster);
 	schedule_cleanup(this);
 	return(0x00);

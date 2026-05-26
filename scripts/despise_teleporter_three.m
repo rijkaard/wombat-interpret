@@ -4,8 +4,8 @@ trigger creation {
 }
 
 trigger enterrange(0x01) {
-	loc Q648 = 0x163A, 0x0239, 0x19;
-	if (!teleport(target, Q648)) {
+	loc dest = 0x163A, 0x0239, 0x19;
+	if (!teleport(target, dest)) {
 		return(0x01);
 	}
 	return(0x00);

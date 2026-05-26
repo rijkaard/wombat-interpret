@@ -8,12 +8,12 @@ trigger creation {
 }
 
 trigger callback(0x95) {
-	list Q6AB;
-	getMobsInRange(Q6AB, getLocation(this), 0x0A);
-	int x = numInList(Q6AB);
+	list mobs;
+	getMobsInRange(mobs, getLocation(this), 0x0A);
+	int x = numInList(mobs);
 	while (x != 0x00) {
 		x--;
-		obj obj_reveal = Q6AB[x];
+		obj obj_reveal = mobs[x];
 		if (isPlayer(obj_reveal)) {
 			Q6AA(obj_reveal);
 		}

@@ -50,7 +50,7 @@ forward void show_invisible_item_menu(obj player);
 
 forward void show_skill_help_menu(obj player);
 
-function void end_help_session(obj player, int cancelled) {
+function void end_help_session(obj player, int aborted) {
 	if (aborted) {
 		systemMessageHued(player, 0x35, "Help request aborted.");
 	}
@@ -67,7 +67,7 @@ function int check_gm_available(obj it) {
 	return(0x01);
 }
 
-function void increment_call_count(obj player, int call_type) {
+function void increment_call_count(obj player, int priority) {
 	if (priority == 0x01) {
 		int num = 0x00;
 		if (hasObjVar(player, "calls")) {
@@ -98,7 +98,7 @@ function void submit_help_request(obj player, int call_type, string category, st
 	return();
 }
 
-function void close_if_invalid(obj player, int num, int category) {
+function void close_if_invalid(obj player, int num, int cancelled) {
 	if ((num == 0x00) || (!isValid(player))) {
 		end_help_session(this, cancelled);
 	}

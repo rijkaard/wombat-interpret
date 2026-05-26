@@ -1,6 +1,6 @@
 inherits globals;
 
-function int get_toggled_type(int Q5F8) {
+function int get_toggled_type(int obj_type) {
 	int toggled_type;
 	if (obj_type == 0x1092) {
 		toggled_type = 0x1091;
@@ -18,11 +18,11 @@ function int get_toggled_type(int Q5F8) {
 }
 
 trigger message("showoff") {
-	int Q5F8 = getObjType(this);
+	int current_type = getObjType(this);
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
-		int Q63F = get_toggled_type(getObjType(this));
-		setType(this, Q63F);
+		int new_type = get_toggled_type(getObjType(this));
+		setType(this, new_type);
 		callback(this, 0x05, 0x25);
 	}
 	return(0x01);
@@ -32,7 +32,7 @@ trigger callback(0x25) {
 	if (hasObjVar(this, "working")) {
 		removeObjVar(this, "working");
 	}
-	int Q63F = get_toggled_type(getObjType(this));
-	setType(this, Q63F);
+	int new_state = get_toggled_type(getObjType(this));
+	setType(this, new_state);
 	return(0x00);
 }

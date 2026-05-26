@@ -1,6 +1,6 @@
 inherits add_door_to_key;
 
-function void update_keyring_type(obj Q5NV, int add) {
+function void update_keyring_type(obj keyring, int add) {
 	int cur_type = getObjType(keyring);
 	list contents;
 	getContents(contents, keyring);
@@ -33,7 +33,7 @@ function void update_keyring_type(obj Q5NV, int add) {
 	return;
 }
 
-function int is_keyed(obj lock_obj) {
+function int is_keyed(obj key) {
 	return(hasObjVar(key, "whatIUnlock"));
 }
 
@@ -43,7 +43,7 @@ trigger use {
 	return(0x00);
 }
 
-function int open_keyring(obj Q5NV, obj user) {
+function int open_keyring(obj keyring, obj user) {
 	obj container = getItemAtSlot(user, 0x15);
 	if (container == NULL()) {
 		return(0x01);
@@ -63,7 +63,7 @@ function int open_keyring(obj Q5NV, obj user) {
 	return(0x01);
 }
 
-function int try_lock_unlock(obj Q5NV, obj user, obj usedon) {
+function int try_lock_unlock(obj keyring, obj user, obj usedon) {
 	list keys;
 	getContents(keys, keyring);
 	int num = numInList(keys);
@@ -99,11 +99,11 @@ trigger give {
 	}
 	update_keyring_type(this, 0x01);
 	systemMessage(giver, "You put the key on the keyring.");
-	int Q527 = putObjContainer(givenobj, this);
+	int result = putObjContainer(givenobj, this);
 	return(0x00);
 }
 
-function int detach_if_present(obj lock_obj, string Q5OK) {
+function int detach_if_present(obj m_target, string script_name) {
 	if (hasScript(m_target, script_name)) {
 		detachScript(m_target, script_name);
 		return(0x01);
@@ -112,9 +112,9 @@ function int detach_if_present(obj lock_obj, string Q5OK) {
 }
 
 trigger objectloaded {
-	int Q5NC;
-	Q5NC = detach_if_present(this, "5993");
-	Q5NC = detach_if_present(this, "5994");
-	Q5NC = detach_if_present(this, "5995");
+	int result;
+	result = detach_if_present(this, "5993");
+	result = detach_if_present(this, "5994");
+	result = detach_if_present(this, "5995");
 	return(0x01);
 }

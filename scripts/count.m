@@ -1,5 +1,5 @@
 trigger message("activate") {
-	int Q63R = 0x00;
+	int sum = 0x00;
 	int targetVal;
 	if (hasObjVar(this, "targetVal")) {
 		targetVal = getobjvar_int(this, "targetVal");
@@ -7,16 +7,16 @@ trigger message("activate") {
 		bark(this, "Must have a target value!");
 	}
 	int val;
-	for (int Q4OL = 0x00; Q4OL < 0x08; Q4OL++) {
+	for (int i = 0x00; i < 0x08; i++) {
 		string c;
-		assignstrint(c, Q4OL);
+		assignstrint(c, i);
 		string s = "val" + c;
 		if (hasObjVar(this, s)) {
 			val = getobjvar_int(this, s);
-			Q63R = Q63R + val;
+			sum = sum + val;
 		}
 	}
-	if (Q63R == targetVal) {
+	if (sum == targetVal) {
 		processTriggerCmds(this, "a");
 	} else {
 		processTriggerCmds(this, "d");

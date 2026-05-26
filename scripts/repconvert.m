@@ -19,8 +19,8 @@ trigger online {
 
 trigger creation {
 	setKarma(this, getNotoriety(this) * 0x1770 / 0x7F);
-	int Q5VY = getRealStrength(this) + getRealDexterity(this) + getRealIntelligence(this);
-	setFame(this, (getSkillTotal(this) + (Q5VY * 0x0E)) * 0x0BB8 / 0x2710);
+	int stat_sum = getRealStrength(this) + getRealDexterity(this) + getRealIntelligence(this);
+	setFame(this, (getSkillTotal(this) + (stat_sum * 0x0E)) * 0x0BB8 / 0x2710);
 	int murderCount = 0x00;
 	if (hasObjVar(this, "goodAndNeutralPlayerKills")) {
 		murderCount = getObjVar(this, "goodAndNeutralPlayerKills");

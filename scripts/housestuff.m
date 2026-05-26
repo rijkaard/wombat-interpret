@@ -2,11 +2,11 @@ inherits multistuff;
 
 member int placement_z_offset;
 
-function int get_multi_type_id(int Q65M, int state) {
+function int get_multi_type_id(int house_type, int state) {
 	return(0x64 + (house_type * 0x02) + state);
 }
 
-function int set_house_state(obj Q5AK, int state) {
+function int set_house_state(obj house, int state) {
 	string msg;
 	int myhousetype = getObjVar(house, "myhousetype");
 	int gump_id = get_multi_type_id(myhousetype, state);
@@ -17,7 +17,7 @@ function int set_house_state(obj Q5AK, int state) {
 	return(result);
 }
 
-function obj place_house(int Q65M, loc place) {
+function obj place_house(int house_type, loc place) {
 	placement_z_offset = (0x00 - 0x06);
 	int gump_id = get_multi_type_id(house_type, 0x00);
 	if (areMobilesInMultiArea(gump_id, place)) {
@@ -35,7 +35,7 @@ function obj place_house(int Q65M, loc place) {
 	return(house);
 }
 
-function int change_house_state(obj Q5AK, int Q5CX) {
+function int change_house_state(obj house, int new_state) {
 	int current_state = getObjVar(house, "myhousestate");
 	if (new_state != current_state) {
 		return(set_house_state(house, new_state));
@@ -43,12 +43,12 @@ function int change_house_state(obj Q5AK, int Q5CX) {
 	return(0x00);
 }
 
-function int get_house_base_value(int Q65M) {
+function int get_house_base_value(int house_type) {
 	int gump_id = get_multi_type_id(house_type, 0x00);
 	return(getNumInMultiType(gump_id) * 0xC8);
 }
 
-function loc adjust_placement_loc(int Q65M, loc place) {
+function loc adjust_placement_loc(int house_type, loc place) {
 	loc min_extent;
 	loc max_extent;
 	int gump_id = get_multi_type_id(house_type, 0x00);

@@ -6,25 +6,25 @@ trigger objectloaded {
 }
 
 trigger creation {
-	int Q608;
+	int guild_id;
 
 member string guildName;
 
 member int my_guild;
-	loc Q4VS = getLocation(this);
-	setObjVar(this, "myGuildLocation", Q4VS);
+	loc my_loc = getLocation(this);
+	setObjVar(this, "myGuildLocation", my_loc);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, Q4VS, 0x03E8);
+	goLoiter(this, my_loc, 0x03E8);
 	callBack(this, 0x64, 0x60);
 	setBehavior(this, 0x02);
 	if (hasObjVar(this, "guildMember")) {
-		Q608 = getObjVar(this, "guildMember");
+		guild_id = getObjVar(this, "guildMember");
 	}
-	if (!Q608) {
+	if (!guild_id) {
 		setObjVar(this, "guildMember", 0x00);
 	}
-	my_guild = Q608;
-	switch(Q608) {
+	my_guild = guild_id;
+	switch(guild_id) {
 	case 0x00
 		guildName = "Default Guild of Superheroic Non-Player Characters";
 		break;
@@ -72,7 +72,7 @@ trigger callback(0x60) {
 	if (hasObjVar(this, "myGuildLocation")) {
 		loc there = getObjVar(this, "myGuildLocation");
 		if (getDistanceInTiles(getLocation(this), there) > 0x0A) {
-			int Q4EL = teleport(this, there);
+			int result = teleport(this, there);
 		}
 	}
 	callBack(this, 0x64, 0x60);
@@ -84,25 +84,25 @@ trigger pathnotfound(0x06) {
 		return(0x00);
 	}
 	loc place = getObjVar(this, "myGuildLocation");
-	int Q4Q1 = teleport(this, place);
+	int result = teleport(this, place);
 	return(0x00);
 }
 
 trigger speech("*") {
-	string Q618;
+	string word;
 	list args;
-	int Q608;
+	int guild_id;
 	string phrases;
 	if (!check_convo_eligibility(this, speaker, arg)) {
 		return(0x01);
 	}
 	split(args, arg);
 	for (int i = 0x00; i < numInList(args); i++) {
-		Q618 = args[i];
-		if (Q618 == "join" || (Q618 == "member")) {
+		word = args[i];
+		if (word == "join" || (word == "member")) {
 			if (hasObjVar(speaker, "guildMember")) {
-				Q608 = getObjVar(speaker, "guildMember");
-				if (Q608 != my_guild) {
+				guild_id = getObjVar(speaker, "guildMember");
+				if (guild_id != my_guild) {
 					bark(this, "Thou must resign from thy other guild first.");
 					return(0x00);
 				}
@@ -113,10 +113,10 @@ trigger speech("*") {
 			setObjVar(speaker, "guildAskedToJoin", this);
 			return(0x00);
 		}
-		if (Q618 == "resign" || (Q618 == "quit")) {
+		if (word == "resign" || (word == "quit")) {
 			if (hasObjVar(speaker, "guildMember")) {
-				Q608 = getObjVar(speaker, "guildMember");
-				if (Q608 != my_guild) {
+				guild_id = getObjVar(speaker, "guildMember");
+				if (guild_id != my_guild) {
 					bark(this, "Thou dost not belong to my guild!");
 					return(0x00);
 				}
@@ -125,7 +125,7 @@ trigger speech("*") {
 				return(0x00);
 			}
 		}
-		if (Q618 == "guild" || (Q618 == "guilds")) {
+		if (word == "guild" || (word == "guilds")) {
 			phrases = "I am a Guildmaster of the " + guildName + ". Art thou interested in joining?");
 			bark(this, phrases);
 			return(0x00);
@@ -135,32 +135,32 @@ trigger speech("*") {
 }
 
 trigger give {
-	int Q608;
+	int guild_type;
 	if (hasObjVar(giver, "guildAskedToJoin")) {
-		obj Q68T = getObjVar(giver, "guildAskedToJoin");
-		if (Q68T != this) {
+		obj asked_guild = getObjVar(giver, "guildAskedToJoin");
+		if (asked_guild != this) {
 			return(0x01);
 		}
 		int value;
-		int Q4Q1;
-		Q4Q1 = getResource(value, givenobj, "gold", 0x03, 0x02);
-		if (!Q4Q1) {
+		int ok;
+		ok = getResource(value, givenobj, "gold", 0x03, 0x02);
+		if (!ok) {
 			return(0x01);
 		}
 		if (value != 0x01F4) {
 			return(0x01);
 		}
-		Q4Q1 = putObjContainer(givenobj, this);
+		ok = putObjContainer(givenobj, this);
 		deleteObject(givenobj);
 		string phrases = "Welcome to the " + guildName + "!";
-		Q608 = getObjVar(this, "guildMember");
-		if (Q608 == 0x03) {
+		guild_type = getObjVar(this, "guildMember");
+		if (guild_type == 0x03) {
 			phrases = phrases + " Fellow thieves and beggars shall not bother thee now.";
 		} else {
 			phrases = phrases + " Thou shalt find that fellow members shall grant thee lower prices in shops.";
 		}
 		bark(this, phrases);
-		setObjVar(giver, "guildMember", Q608);
+		setObjVar(giver, "guildMember", guild_type);
 		return(0x00);
 	}
 	return(0x01);

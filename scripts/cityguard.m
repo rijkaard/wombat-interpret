@@ -3,21 +3,21 @@ inherits bountyclaim;
 member int guard_state;
 
 trigger message("armageddon") {
-	int Q52T = args[0x00];
-	if (Q52T >= 0x02) {
+	int level = args[0x00];
+	if (level >= 0x02) {
 		return(0x00);
 	}
 	return(0x01);
 }
 
 trigger creation {
-	loc Q4VS = getLocation(this);
+	loc post = getLocation(this);
 	setBehavior(this, 0x02);
 	int time = random(0x0A, 0x14);
 	callback(this, time, 0x63);
-	setObjVar(this, "myGuardPost", Q4VS);
+	setObjVar(this, "myGuardPost", post);
 	setLoiterMode(this, 0x01);
-	goLoiter(this, Q4VS, 0x03E8);
+	goLoiter(this, post, 0x03E8);
 	callBack(this, 0x64, 0x62);
 	return(0x00);
 }
@@ -36,7 +36,7 @@ trigger pathnotfound(0x15) {
 		return(0x00);
 	}
 	loc place = getObjVar(this, "myGuardPost");
-	int Q4Q1 = teleport(this, place);
+	int ok = teleport(this, place);
 	return(0x00);
 }
 
@@ -156,28 +156,28 @@ trigger pathnotfound(0x11) {
 
 trigger callback(0x63) {
 	int time = 0x00;
-	list Q5YQ;
-	getTargets(Q5YQ, this);
-	if (numInList(Q5YQ) > 0x00) {
+	list targets;
+	getTargets(targets, this);
+	if (numInList(targets) > 0x00) {
 		time = random(0x1E, 0x3C);
 		callback(this, time, 0x63);
 		return(0x01);
 	}
-	string Q4D9 = "city";
-	loc Q5AH = getLocation(this);
-	int Q4YG = 0x00;
-	Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
-	if (!Q4YG) {
-		Q4D9 = "justice";
-		Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
+	string region_prefix = "city";
+	loc my_loc = getLocation(this);
+	int in_region = 0x00;
+	in_region = isInRegionWithPrefix(region_prefix, my_loc);
+	if (!in_region) {
+		region_prefix = "justice";
+		in_region = isInRegionWithPrefix(region_prefix, my_loc);
 	}
-	if (!Q4YG) {
-		Q4D9 = "guard";
-		Q4YG = isInRegionWithPrefix(Q4D9, Q5AH);
+	if (!in_region) {
+		region_prefix = "guard";
+		in_region = isInRegionWithPrefix(region_prefix, my_loc);
 	}
-	if (!Q4YG) {
-		doLocAnimation(Q5AH, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
-		sfx(Q5AH, 0x01FE, 0x00);
+	if (!in_region) {
+		doLocAnimation(my_loc, 0x3728, 0x0A, 0x0A, 0x00, 0x00);
+		sfx(my_loc, 0x01FE, 0x00);
 		deleteObject(this);
 	}
 	time = random(0x0A, 0x14);
@@ -253,8 +253,8 @@ trigger give {
 		}
 		bark(this, "Ah, a head!  Let me check to see if there is a bounty on this.");
 		setObjVar(giver, "bountyGuardId", this);
-		string Q59F = getObjVar(givenobj, "nameVar");
-		setObjVar(giver, "bountyPlayerName", Q59F);
+		string player_name = getObjVar(givenobj, "nameVar");
+		setObjVar(giver, "bountyPlayerName", player_name);
 		obj controller = getObjVar(givenobj, "controller");
 		list args;
 		appendToList(args, controller);

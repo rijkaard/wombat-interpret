@@ -10,14 +10,14 @@ member int grind_count;
 
 member obj alchemist;
 
-function int is_vowel(string Q4B8) {
-	if ((Q4B8 == "a") || (Q4B8 == "A") || (Q4B8 == "e") || (Q4B8 == "E") || (Q4B8 == "i") || (Q4B8 == "I") || (Q4B8 == "o") || (Q4B8 == "O") || (Q4B8 == "u") || (Q4B8 == "U")) {
+function int is_vowel(string ch) {
+	if ((ch == "a") || (ch == "A") || (ch == "e") || (ch == "E") || (ch == "i") || (ch == "I") || (ch == "o") || (ch == "O") || (ch == "u") || (ch == "U")) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function void fill_bottle(obj Q4NO, obj user) {
+function void fill_bottle(obj bottle, obj user) {
 	int result;
 	grind_count = 0x00;
 	obj backpack = getBackpack(user);
@@ -54,13 +54,13 @@ function void fill_bottle(obj Q4NO, obj user) {
 }
 
 function void consume_reagent_and_start_grinding() {
-	int Q5L0 = reagent_data[0x00];
-	if (Q5L0 > getGeneric(alchemist, reagent_type)) {
+	int required_qty = reagent_data[0x00];
+	if (required_qty > getGeneric(alchemist, reagent_type)) {
 		systemMessage(alchemist, "You ran out of " + getNameByType(reagent_type) + ".");
 		alchemist = NULL();
 		return();
 	}
-	destroyGeneric(alchemist, reagent_type, Q5L0);
+	destroyGeneric(alchemist, reagent_type, required_qty);
 	actionBark(alchemist, 0x22, "*You start grinding some " + getNameByType(reagent_type) + " in the mortar.*", "*" + getName(alchemist) + " starts grinding some " + getNameByType(reagent_type) + " in a mortar.*");
 	sfx(getLocation(alchemist), 0x0242, 0x00);
 	shortCallback(this, 0x0B, 0x5A);
@@ -77,12 +77,12 @@ trigger callback(0x5A) {
 	}
 	int success = testAndLearnSkill(alchemist, 0x00, reagent_data[0x01], 0x32);
 	if (success > 0x00) {
-		obj Q4NO = mobileContainsObjType(alchemist, 0x0F0E);
-		if (Q4NO == NULL()) {
+		obj bottle = mobileContainsObjType(alchemist, 0x0F0E);
+		if (bottle == NULL()) {
 			scriptTrig(this, 0x17, alchemist);
 		} else {
 			actionBark(alchemist, 0x22, "*You pour the completed potion into a bottle.*", "*" + getName(alchemist) + " pours the completed potion into a bottle.*");
-			fill_bottle(Q4NO, alchemist);
+			fill_bottle(bottle, alchemist);
 			sfx(getLocation(alchemist), 0x0240, 0x00);
 			grind_count = 0x00;
 		}
@@ -96,13 +96,13 @@ trigger callback(0x5A) {
 
 trigger use {
 	if (grind_count == 0x03) {
-		obj Q4NO = mobileContainsObjType(user, 0x0F0E);
-		if (Q4NO == NULL()) {
+		obj bottle = mobileContainsObjType(user, 0x0F0E);
+		if (bottle == NULL()) {
 			systemMessage(user, "Where is an empty bottle for your potion?");
 			targetObj(user, this);
 		} else {
 			actionBark(user, 0x22, "*You pour the mixture into an empty bottle.*", "* " + getName(user) + " pours the mixture into an empty bottle.*");
-			fill_bottle(Q4NO, user);
+			fill_bottle(bottle, user);
 		}
 		return(0x00);
 	}
@@ -127,16 +127,16 @@ trigger typeselected(0x2B) {
 		return(0x00);
 	}
 	listindex--;
-	int Q65M = potion_list[(listindex * 0x02)];
+	int potion_type = potion_list[(listindex * 0x02)];
 	string name = potion_list[(listindex * 0x02 + 0x01)];
 	clearList(potion_list);
-	potion_list = Q65M, name;
-	int Q5LR = reagent_data[(listindex * 0x04)];
-	int Q4IB = reagent_data[(listindex * 0x04 + 0x01)];
+	potion_list = potion_type, name;
+	int reagent_qty = reagent_data[(listindex * 0x04)];
+	int skill_param = reagent_data[(listindex * 0x04 + 0x01)];
 	int power = reagent_data[(listindex * 0x04 + 0x02)];
-	string Q5OM = reagent_data[(listindex * 0x04 + 0x03)];
+	string script_name = reagent_data[(listindex * 0x04 + 0x03)];
 	clearList(reagent_data);
-	reagent_data = Q5LR, Q4IB, power, Q5OM;
+	reagent_data = reagent_qty, skill_param, power, script_name;
 	alchemist = user;
 	consume_reagent_and_start_grinding();
 	return(0x00);
@@ -161,7 +161,7 @@ trigger targetobj {
 			return(0x00);
 		}
 		reagent_type = getObjType(usedon);
-		int Q65M = 0x00;
+		int potion_type = 0x00;
 		clearList(potion_list);
 		switch(reagent_type) {
 		case 0x0F7A
@@ -200,19 +200,19 @@ trigger targetobj {
 			systemMessage(user, "That is not a magic reagent.");
 			return(0x00);
 		}
-		int Q5E8 = numInList(potion_list) / 0x02;
-		int Q5DF = 0x00;
-		for (int i = 0x00; i < Q5E8;) {
+		int num_options = numInList(potion_list) / 0x02;
+		int below_min = 0x00;
+		for (int i = 0x00; i < num_options;) {
 			int remove = 0x00;
-			int Q5L0 = reagent_data[(i * 0x04)];
-			if (Q5L0 > getGeneric(user, reagent_type)) {
+			int min_reagent = reagent_data[(i * 0x04)];
+			if (min_reagent > getGeneric(user, reagent_type)) {
 				remove = 0x01;
 				if (i == 0x00) {
-					Q5DF = 0x01;
+					below_min = 0x01;
 				}
 			}
-			int Q4IB = reagent_data[(i * 0x04 + 0x01)];
-			if (getSkillSuccessChance(user, 0x00, Q4IB, 0x32) <= 0x00) {
+			int min_skill = reagent_data[(i * 0x04 + 0x01)];
+			if (getSkillSuccessChance(user, 0x00, min_skill, 0x32) <= 0x00) {
 				remove = 0x01;
 			}
 			if (remove) {
@@ -222,20 +222,20 @@ trigger targetobj {
 				removeItem(reagent_data, i * 0x04);
 				removeItem(reagent_data, i * 0x04);
 				removeItem(reagent_data, i * 0x04);
-				Q5E8--;
+				num_options--;
 			} else {
 				i++;
 			}
 		}
-		if (Q5E8 == 0x00) {
-			if (Q5DF) {
+		if (num_options == 0x00) {
+			if (below_min) {
 				systemMessage(user, "The weakest " + getNameByType(reagent_type) + " potion requires more than you have.");
 			} else {
 				systemMessage(user, "You are not good enough to make anything out of that.");
 			}
 			return(0x00);
 		}
-		if (Q5E8 == 0x01) {
+		if (num_options == 0x01) {
 			alchemist = user;
 			consume_reagent_and_start_grinding();
 			return(0x00);

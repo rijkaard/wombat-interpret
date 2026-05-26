@@ -6,7 +6,7 @@ member obj caster;
 
 member obj m_target;
 
-function int launch_energy_bolt(obj user, obj usedon, int Q5NM) {
+function int launch_energy_bolt(obj user, obj usedon, int is_reflected) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		loc user_loc = getLocation(user);
@@ -26,7 +26,7 @@ function int launch_energy_bolt(obj user, obj usedon, int Q5NM) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_spell_damage(this, caster, m_target, 0x02, m_was_reflected);
+	int dmg = apply_spell_damage(this, caster, m_target, 0x02, m_was_reflected);
 	if (isValid(m_target)) {
 		scriptTrig(m_target, 0x01, caster);
 	}

@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function string get_magic_name(obj Q5F3) {
+function string get_magic_name(obj item) {
 	string name;
 	if (hasObjVar(item, "MagicItemName")) {
 		name = getObjVar(item, "MagicItemName");

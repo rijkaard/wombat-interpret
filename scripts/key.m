@@ -68,24 +68,24 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	list Q665;
+	list unlock_list;
 	int lockLevel;
-	int Q66P = getObjType(usedon);
+	int usedon_type = getObjType(usedon);
 	if (hasObjVar(this, "whatIUnlock")) {
-		getObjListVar(Q665, this, "whatIUnlock");
+		getObjListVar(unlock_list, this, "whatIUnlock");
 	}
 	if (isEditing(user) && (usedon == this)) {
-		string Q65V;
+		string obj_desc;
 		barkTo(this, user, "This key unlocks:");
-		int Q669 = numInList(Q665);
-		for (int Q6A0 = 0x00; Q6A0 < Q669; Q6A0++) {
-			obj Q65U = Q665[Q6A0];
-			Q65V = objToStr(Q65U);
-			if (isValid(Q65U)) {
-				concat(Q65V, " ");
-				concat(Q65V, getName(Q65U));
+		int count = numInList(unlock_list);
+		for (int i = 0x00; i < count; i++) {
+			obj container = unlock_list[i];
+			obj_desc = objToStr(container);
+			if (isValid(container)) {
+				concat(obj_desc, " ");
+				concat(obj_desc, getName(container));
 			}
-			barkTo(this, user, Q65V);
+			barkTo(this, user, obj_desc);
 		}
 	}
 	if (usedon == this) {
@@ -98,29 +98,29 @@ trigger targetobj {
 			barkTo(usedon, user, "You can't unlock that!");
 			return(0x00);
 		}
-		int Q4VE = hasScript(usedon, "locked");
-		if (!Q4VE) {
-			Q4VE = hasObjVar(usedon, "lockLevel");
+		int has_lock = hasScript(usedon, "locked");
+		if (!has_lock) {
+			has_lock = hasObjVar(usedon, "lockLevel");
 		}
-		if (!Q4VE) {
+		if (!has_lock) {
 			barkTo(usedon, user, "This doesn't appear to have a lock.");
 			return(0x00);
 		}
-		if (!isInList(Q665, usedon)) {
+		if (!isInList(unlock_list, usedon)) {
 			barkTo(usedon, user, "This key doesn't seem to unlock that.");
 			return(0x00);
 		}
-		int Q682 = hasObjVar(usedon, "isLocked");
-		int Q4AC = hasObjVar(usedon, "notLockable");
-		if (Q4AC) {
-			if (Q682) {
+		int is_locked = hasObjVar(usedon, "isLocked");
+		int not_lockable = hasObjVar(usedon, "notLockable");
+		if (not_lockable) {
+			if (is_locked) {
 				barkTo(usedon, user, "You can not currently unlock that.");
 			} else {
 				barkTo(usedon, user, "You can not currently lock that.");
 			}
 			return(0x00);
 		}
-		if (Q682) {
+		if (is_locked) {
 			lockLevel = getObjVar(usedon, "isLocked");
 			setObjVar(usedon, "lockLevel", lockLevel);
 			removeObjVar(usedon, "isLocked");
@@ -147,12 +147,12 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (use_mode == 0x01) {
-		obj Q5GA = getTopmostContainer(usedon);
-		if (Q5GA != user) {
+		obj top_container = getTopmostContainer(usedon);
+		if (top_container != user) {
 			barkTo(usedon, user, "This key is unreachable.");
 			return(0x00);
 		}
-		switch(Q66P) {
+		switch(usedon_type) {
 		case 0x100E
 		case 0x100F
 		case 0x1010
@@ -163,14 +163,14 @@ trigger targetobj {
 					barkTo(usedon, user, "This key is also a blank.");
 					return(0x00);
 				}
-				getObjListVar(Q665, usedon, "whatIUnlock");
-				setObjVar(this, "whatIUnlock", Q665);
+				getObjListVar(unlock_list, usedon, "whatIUnlock");
+				setObjVar(this, "whatIUnlock", unlock_list);
 				systemMessage(user, "You make a copy of the key.");
 				return(0x00);
 			} else {
 				barkTo(usedon, user, "You fail to make a copy of the key.");
-				int Q5L6 = random(0x01, 0x03);
-				if (Q5L6 == 0x01) {
+				int rand_roll = random(0x01, 0x03);
+				if (rand_roll == 0x01) {
 					barkTo(usedon, user, "The key was destroyed in the attempt.");
 					deleteObject(this);
 				}
@@ -192,17 +192,17 @@ trigger textentry(0x16) {
 	if (button == 0x00) {
 		return(0x00);
 	}
-	string Q5CM;
+	string desc;
 	if (hasObjVar(this, "predesc")) {
-		Q5CM = getObjVar(this, "predesc");
+		desc = getObjVar(this, "predesc");
 	} else {
-		Q5CM = "a key";
+		desc = "a key";
 	}
 	if (text != "") {
-		concat(Q5CM, ": ");
-		concat(Q5CM, text);
+		concat(desc, ": ");
+		concat(desc, text);
 	}
-	setObjVar(this, "lookAtText", Q5CM);
-	barkTo(this, sender, "This key is now described as " + Q5CM);
+	setObjVar(this, "lookAtText", desc);
+	barkTo(this, sender, "This key is now described as " + desc);
 	return(0x00);
 }

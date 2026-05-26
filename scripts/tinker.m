@@ -22,7 +22,7 @@ member int trap_type;
 
 forward void craft_item();
 
-function int wear_tool(obj user, obj Q66L) {
+function int wear_tool(obj user, obj tool) {
 	if (hasObjVar(tool, "lifeRemaining")) {
 		int lifeRemaining = getObjVar(tool, "lifeRemaining");
 		if (lifeRemaining > 0x01) {
@@ -38,7 +38,7 @@ function int wear_tool(obj user, obj Q66L) {
 	return(0x00);
 }
 
-function void place_item(obj m_user, obj item, string Q56O) {
+function void place_item(obj user_obj, obj item, string msg) {
 	obj pack = getBackpack(user_obj);
 	string full_msg = msg;
 	if (isValid(pack) && canHold(pack, item)) {
@@ -58,8 +58,8 @@ trigger creation {
 }
 
 trigger use {
-	int Q62A = getObjType(this);
-	if (Q62A != 0x1EBC) {
+	int obj_type = getObjType(this);
+	if (obj_type != 0x1EBC) {
 		if (isAtHome(this)) {
 			systemMessage(user, "You can't use that, it belongs to someone else.");
 			return(0x00);
@@ -72,15 +72,15 @@ trigger use {
 		setObjVar(this, "inUse", 0x00);
 		callback(this, 0x1E, 0x1B);
 	}
-	loc Q61U = getLocation(this);
-	obj Q5NB;
-	int Q5L6;
-	switch(Q62A) {
+	loc tool_loc = getLocation(this);
+	obj new_item;
+	int new_type;
+	switch(obj_type) {
 	case 0x1059
 	case 0x105A
-		Q5L6 = random(0x00, 0x01) + 0x1057;
-		Q5NB = createNoResObjectAt(Q5L6, getLocation(user));
-		place_item(user, Q5NB, "You assemble the parts, and put the sextant");
+		new_type = random(0x00, 0x01) + 0x1057;
+		new_item = createNoResObjectAt(new_type, getLocation(user));
+		place_item(user, new_item, "You assemble the parts, and put the sextant");
 		destroyOne(this);
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -164,17 +164,17 @@ trigger targetobj {
 		case 0x0E7D
 		case 0x0E80
 		case 0x09A8
-			int Q52T = getSkillLevelRealStat(user, 0x25);
-			Q52T = Q52T / 0x64;
-			int Q5E3 = getGeneric(user, 0x1BF2);
-			if (Q5E3 < 0x01) {
+			int trap_level = getSkillLevelRealStat(user, 0x25);
+			trap_level = trap_level / 0x64;
+			int ingot_count = getGeneric(user, 0x1BF2);
+			if (ingot_count < 0x01) {
 				systemMessage(user, "You need an ingot to make a trap.");
 				break;
 			}
 			switch(trap_type) {
 			case 0x01
-				int Q5DY = getGeneric(user, 0x1BFB);
-				if (Q5DY < 0x01) {
+				int bolt_count = getGeneric(user, 0x1BFB);
+				if (bolt_count < 0x01) {
 					systemMessage(user, "You need a crossbow bolt to make that trap!");
 					break;
 				}
@@ -184,37 +184,37 @@ trigger targetobj {
 				systemMessage(user, "You carefully place a dart trap on " + getName(usedon) + ".");
 				break;
 			case 0x02
-				obj Q5KW = mobileContainsObjType(user, 0x0F0D);
-				if (Q5KW == NULL()) {
+				obj purple_potion = mobileContainsObjType(user, 0x0F0D);
+				if (purple_potion == NULL()) {
 					systemMessage(user, "You need a purple potion to make that trap!");
 					break;
 				}
-				deleteObject(Q5KW);
+				deleteObject(purple_potion);
 				destroyGeneric(user, 0x1BF2, 0x01);
 				attachScript(usedon, "trap_explosion");
 				systemMessage(user, "You carefully place an explosion trap on " + getName(usedon) + ".");
 				break;
 			case 0x03
-				obj Q4UC = mobileContainsObjType(user, 0x0F0A);
-				if (Q4UC == NULL()) {
+				obj green_potion = mobileContainsObjType(user, 0x0F0A);
+				if (green_potion == NULL()) {
 					systemMessage(user, "You need a green potion to make that trap!");
 					break;
 				}
-				deleteObject(Q4UC);
+				deleteObject(green_potion);
 				destroyGeneric(user, 0x1BF2, 0x01);
 				attachScript(usedon, "trap_poison");
 				systemMessage(user, "You carefully place a poison trap on " + getName(usedon) + ".");
 				break;
 			}
-			setObjVar(usedon, "trapLevel", Q52T);
-			obj Q58H = isAnyMultiBelow(getLocation(usedon));
-			int Q5H5 = 0x00;
-			if (Q58H != NULL()) {
-				if (mobile_owns_house(Q58H, user)) {
-					Q5H5 = 0x01;
+			setObjVar(usedon, "trapLevel", trap_level);
+			obj house = isAnyMultiBelow(getLocation(usedon));
+			int has_key = 0x00;
+			if (house != NULL()) {
+				if (mobile_owns_house(house, user)) {
+					has_key = 0x01;
 				}
 			}
-			if (!Q5H5) {
+			if (!has_key) {
 				copyControllerInfo(usedon, user);
 			}
 			break;
@@ -230,19 +230,19 @@ trigger targetobj {
 	crafter = user;
 	material_obj = usedon;
 	material_type = getObjType(usedon);
-	int Q62A = getObjType(this);
-	int Q4Q1;
-	int Q5L6 = 0x00;
-	loc Q66N = getLocation(usedon);
-	obj Q5NB;
+	int tool_type = getObjType(this);
+	int resource_result;
+	int result_type = 0x00;
+	loc usedon_loc = getLocation(usedon);
+	obj new_obj;
 	string description;
-	switch(Q62A) {
+	switch(tool_type) {
 	case 0x1053
 	case 0x1054
 		switch(material_type) {
 		case 0x105B
 		case 0x105C
-			Q5L6 = 0x1051;
+			result_type = 0x1051;
 			description = "an axle with gears and put it";
 		}
 		break;
@@ -251,7 +251,7 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x1051
 		case 0x1052
-			Q5L6 = 0x104F;
+			result_type = 0x104F;
 			description = "some clock parts and put them";
 		}
 		break;
@@ -260,7 +260,7 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x1051
 		case 0x1052
-			Q5L6 = 0x1059;
+			result_type = 0x1059;
 			description = "some sextant parts and put them";
 		}
 		break;
@@ -269,7 +269,7 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x1053
 		case 0x1054
-			Q5L6 = 0x1051;
+			result_type = 0x1051;
 			description = "an axle with gears and put it";
 		}
 		break;
@@ -278,7 +278,7 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x104F
 		case 0x1050
-			Q5L6 = random(0x00, 0x01) + 0x104B;
+			result_type = random(0x00, 0x01) + 0x104B;
 			description = "a clock and put it";
 		}
 		break;
@@ -287,12 +287,12 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x1055
 		case 0x1056
-			Q5L6 = 0x1059;
+			result_type = 0x1059;
 			description = "some sextant parts and put them";
 			break;
 		case 0x105D
 		case 0x105E
-			Q5L6 = 0x104F;
+			result_type = 0x104F;
 			description = "some clock parts and put them";
 			break;
 		}
@@ -302,7 +302,7 @@ trigger targetobj {
 		switch(material_type) {
 		case 0x104D
 		case 0x104E
-			Q5L6 = random(0x00, 0x01) + 0x104B;
+			result_type = random(0x00, 0x01) + 0x104B;
 			description = "a clock and put it";
 		}
 		break;
@@ -327,9 +327,9 @@ trigger targetobj {
 			}
 			if (testSkill(user, 0x25)) {
 				is_metal = 0x01;
-				Q4Q1 = getResource(material_amount, usedon, "metal", 0x03, 0x02);
-				list Q574 = 0x112D, "Dart Trap", 0x10F8, "Explosion Trap", 0x1148, "Poison Trap", 0x0F9D, 0x1053, 0x105D, 0x1055, 0x10E4, 0x10E5, 0x10E6, 0x10E7, 0x13F6, 0x0F9E, 0x0FBC, 0x1028, 0x1034, 0x102A, 0x13E4, 0x0FB5, 0x0F3A;
-				selectType(crafter, this, 0x18, "Choose an item.", Q574);
+				resource_result = getResource(material_amount, usedon, "metal", 0x03, 0x02);
+				list craft_options = 0x112D, "Dart Trap", 0x10F8, "Explosion Trap", 0x1148, "Poison Trap", 0x0F9D, 0x1053, 0x105D, 0x1055, 0x10E4, 0x10E5, 0x10E6, 0x10E7, 0x13F6, 0x0F9E, 0x0FBC, 0x1028, 0x1034, 0x102A, 0x13E4, 0x0FB5, 0x0F3A;
+				selectType(crafter, this, 0x18, "Choose an item.", craft_options);
 			} else {
 				systemMessage(user, "Tinkering failed.");
 				if (hasObjVar(this, "inUse")) {
@@ -358,7 +358,7 @@ trigger targetobj {
 				return(0x00);
 			}
 			if (testSkill(user, 0x25)) {
-				Q4Q1 = getResource(material_amount, usedon, "wood", 0x03, 0x02);
+				resource_result = getResource(material_amount, usedon, "wood", 0x03, 0x02);
 				list wood = 0x105B, 0x102C, 0x1032, 0x1030, 0x104D;
 				selectType(crafter, this, 0x19, "Choose an item.", wood);
 			} else {
@@ -377,13 +377,13 @@ trigger targetobj {
 			break;
 		}
 	}
-	if (Q5L6 != 0x00) {
+	if (result_type != 0x00) {
 		destroyOne(usedon);
 		if (hasObjVar(usedon, "inUse")) {
 			removeObjVar(usedon, "inUse");
 		}
-		Q5NB = requestCreateObjectAt(Q5L6, getLocation(user));
-		place_item(user, Q5NB, "You create " + description);
+		new_obj = requestCreateObjectAt(result_type, getLocation(user));
+		place_item(user, new_obj, "You create " + description);
 		destroyOne(this);
 		if (hasObjVar(this, "inUse")) {
 			removeObjVar(this, "inUse");
@@ -440,7 +440,7 @@ trigger typeselected(0x18) {
 		}
 		return(0x00);
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "metal", 0x03, 0x02);
+	int resource_result = getResource(material_amount, material_obj, "metal", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough metal to make this.");
 		if (hasObjVar(this, "inUse")) {
@@ -483,7 +483,7 @@ trigger typeselected(0x19) {
 		}
 		return(0x00);
 	}
-	int Q4Q1 = getResource(material_amount, material_obj, "wood", 0x03, 0x02);
+	int resource_result = getResource(material_amount, material_obj, "wood", 0x03, 0x02);
 	if (material_cost > material_amount) {
 		barkTo(material_obj, crafter, "There's not enough wood to make this.");
 		if (hasObjVar(this, "inUse")) {

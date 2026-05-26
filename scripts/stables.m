@@ -15,18 +15,18 @@ function void respawn_self() {
 	debugMessage("Items found:" + numInList(contents));
 	for (int i = numInList(contents) - 0x01; i >= 0x00; i--) {
 		debugMessage(getName(contents[0x00]) + "(" + i + ")");
-		int Q4Q1;
+		int rc;
 		if (isMobile(contents[0x00])) {
-			Q4Q1 = putMobContainer(contents[0x00], new_npc);
+			rc = putMobContainer(contents[0x00], new_npc);
 		} else {
-			Q4Q1 = putObjContainer(contents[0x00], new_npc);
+			rc = putObjContainer(contents[0x00], new_npc);
 		}
 		removeItem(contents, 0x00);
 	}
 	return();
 }
 
-function int handle_armageddon(int Q52T) {
+function int handle_armageddon(int stage) {
 	debugMessage("Armageddon! (Stables)");
 	if (stage < 0x02) {
 		return(0x01);
@@ -44,26 +44,26 @@ trigger message("stablescleanup") {
 	return(0x01);
 }
 
-function int obj_list_var_contains(obj obj_reveal, string Q5FM, obj Q4NJ) {
+function int obj_list_var_contains(obj m_target, string var_name, obj member) {
 	if (!hasObjListVar(m_target, var_name)) {
 		return(0x00);
 	}
-	list Q4Q1;
-	getObjListVar(Q4Q1, m_target, var_name);
-	return(isInList(Q4Q1, member));
+	list items;
+	getObjListVar(items, m_target, var_name);
+	return(isInList(items, member));
 }
 
 trigger speech("*") {
 	if (hasObjListVar(speaker, "petsStoredInStables")) {
 		removeObjVar(speaker, "petsStoredInStables");
 	}
-	list Q69B;
-	split(Q69B, arg);
-	if (isInList(Q69B, "stable")) {
+	list words;
+	split(words, arg);
+	if (isInList(words, "stable")) {
 		handle_stable_request(this, speaker);
 		return(0x00);
 	}
-	if (isInList(Q69B, "claim")) {
+	if (isInList(words, "claim")) {
 		claim_pets(this, speaker);
 		return(0x00);
 	}
@@ -150,8 +150,8 @@ trigger targetobj {
 	} else {
 		destroyGeneric(user, 0x0EED, 0x1E);
 	}
-	int Q4Q1 = putMobContainer(usedon, this);
-	if (!Q4Q1) {
+	int success = putMobContainer(usedon, this);
+	if (!success) {
 		bark(this, "I am sorry, but my stables are full.");
 		return(0x00);
 	}

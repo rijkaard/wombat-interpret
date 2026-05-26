@@ -17,8 +17,8 @@ trigger targetloc {
 		return(0x00);
 	}
 	if (objtype == 0x00) {
-		int Q62L = getTileAt(place);
-		if (is_minable_tile(Q62L)) {
+		int tile_type = getTileAt(place);
+		if (is_minable_tile(tile_type)) {
 			prepare_mining_at(user, place);
 		} else {
 			systemMessage(user, "You can't mine there.");
@@ -76,12 +76,12 @@ trigger callback(0x73) {
 
 trigger callback(0x72) {
 	obj user = getObjVar(this, "user");
-	obj Q4D6 = getChunkEgg(getObjVar(this, "mineLoc"));
-	int Q56Z = 0x00;
-	int Q4Q1 = getResource(Q56Z, Q4D6, "metal", 0x03, 0x02);
+	obj chunk_egg = getChunkEgg(getObjVar(this, "mineLoc"));
+	int metal_amount = 0x00;
+	int ok = getResource(metal_amount, chunk_egg, "metal", 0x03, 0x02);
 	removeObjVar(this, "user");
 	removeObjVar(this, "mineLoc");
-	if (Q56Z <= 0x00) {
+	if (metal_amount <= 0x00) {
 		systemMessage(user, "Someone has gotten to the metal before you.");
 		return(0x00);
 	}
@@ -89,26 +89,26 @@ trigger callback(0x72) {
 		systemMessage(user, "You loosen some rocks but fail to find any useable ore.");
 		return(0x00);
 	}
-	int Q65M;
-	switch(Q56Z / 0x02) {
+	int ore_type;
+	switch(metal_amount / 0x02) {
 	case 0x00
-		Q65M = 0x19B7;
+		ore_type = 0x19B7;
 		break;
 	case 0x01
-		Q65M = 0x19B8 + (0x02 * random(0x00, 0x01));
-		Q56Z = 0x02;
+		ore_type = 0x19B8 + (0x02 * random(0x00, 0x01));
+		metal_amount = 0x02;
 		break;
 	default
-		Q65M = 0x19B9;
-		Q56Z = 0x04;
+		ore_type = 0x19B9;
+		metal_amount = 0x04;
 		break;
 	}
-	obj ore = createNoResObjectAt(Q65M, getLocation(user));
-	transferResources(ore, Q4D6, Q56Z, "metal");
-	obj Q47G = getBackpack(user);
-	if (canHold(Q47G, ore)) {
+	obj ore = createNoResObjectAt(ore_type, getLocation(user));
+	transferResources(ore, chunk_egg, metal_amount, "metal");
+	obj backpack = getBackpack(user);
+	if (canHold(backpack, ore)) {
 		systemMessage(user, "You dig some ore and put it in your backpack.");
-		Q4Q1 = putObjContainer(ore, Q47G);
+		ok = putObjContainer(ore, backpack);
 	} else {
 		systemMessage(user, "You dig some ore and put it at your feet.");
 	}

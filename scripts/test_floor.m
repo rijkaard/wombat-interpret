@@ -1,16 +1,16 @@
 trigger leaverange(0x02) {
-	int Q5YO = getX(getLocation(target));
-	int Q62F = getX(getLocation(this));
-	list Q67G;
-	if (!hasObjVar(this, "working") && (Q5YO < Q62F)) {
+	int target_x = getX(getLocation(target));
+	int floor_x = getX(getLocation(this));
+	list mobs;
+	if (!hasObjVar(this, "working") && (target_x < floor_x)) {
 		setObjVar(this, "working", 0x01);
 		doLocAnimation(getLocation(this), 0x3709, 0x02, 0x38, 0x00, 0x00);
 		setType(this, 0x3727);
 		callback(this, 0x01, 0x01);
-		clearList(Q67G);
-		getMobsAt(Q67G, getLocation(this));
-		for (int i = 0x00; i < numInList(Q67G); i++) {
-			loseHP(Q67G[i], 0x03E8);
+		clearList(mobs);
+		getMobsAt(mobs, getLocation(this));
+		for (int i = 0x00; i < numInList(mobs); i++) {
+			loseHP(mobs[i], 0x03E8);
 		}
 	}
 	return(0x01);

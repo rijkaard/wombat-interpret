@@ -12,7 +12,7 @@ member int poll_count;
 
 forward string get_city_name(string );
 
-function void set_ad_text(int escort_type) {
+function void set_ad_text(int quest_type) {
 	switch(quest_type) {
 	default
 	case 0x00
@@ -69,7 +69,7 @@ function void post_bulletin_board_notice(obj this) {
 	return();
 }
 
-function string get_city_name(string Q5NW) {
+function string get_city_name(string city_key) {
 	if (city_key == "city_yew") {
 		return("the city of Yew");
 	}
@@ -119,8 +119,8 @@ function string get_city_name(string Q5NW) {
 }
 
 function string pick_city_dest(obj this) {
-	list Q5JT = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
-	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	list city_codes = "city_bucden", "city_jhelom", "city_serphold", "city_nujelm", "city_trinsic", "city_skara", "city_ocllo", "city_magincia", "city_moonglow", "city_britain", "city_cove", "city_vesper", "city_minoc", "city_yew";
+	string dest = city_codes[random(0x00, numInList(city_codes) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
 		dest = pick_city_dest(this);
 	}
@@ -128,8 +128,8 @@ function string pick_city_dest(obj this) {
 }
 
 function string pick_dungeon_dest(obj this) {
-	list Q5JT = "dungn";
-	string dest = Q5JT[random(0x00, numInList(Q5JT) - 0x01)];
+	list dest_codes = "dungn";
+	string dest = dest_codes[random(0x00, numInList(dest_codes) - 0x01)];
 	if (isInArea(dest, getLocation(this), 0x00)) {
 		dest = pick_city_dest(this);
 	}
@@ -173,11 +173,11 @@ trigger 0x64 enterrange(0x01) {
 
 trigger speech("*") {
 	if (hasObjVar(this, "myEscort")) {
-		obj Q4O5 = getObjVar(this, "myEscort");
-		if (speaker == Q4O5) {
+		obj escort = getObjVar(this, "myEscort");
+		if (speaker == escort) {
 			followNpc(this, speaker, 0x00);
-			string Q58D = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
-			bark(this, Q58D);
+			string msg = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
+			bark(this, msg);
 		}
 	}
 	return(0x01);
@@ -200,11 +200,11 @@ trigger speech("I will take thee") {
 		return(0x01);
 	}
 	if (hasObjVar(this, "myBoardPost")) {
-		obj Q58F = getObjVar(this, "myBoardPost");
-		deleteObject(Q58F);
+		obj board_post = getObjVar(this, "myBoardPost");
+		deleteObject(board_post);
 	}
-	string Q58D = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
-	bark(this, Q58D);
+	string msg = "Lead on! Payment will be made when we arrive in " + get_city_name(dest_code) + ".";
+	bark(this, msg);
 	removeObjVar(this, "isWaitingForEscort");
 	followNpc(this, speaker, 0x00);
 	setObjVar(this, "myEscort", speaker);
@@ -235,8 +235,8 @@ trigger callback(0x01) {
 	}
 	stopFollowing(this);
 	removeObjVar(this, "myEscort");
-	string Q58D = "We have arrived! I thank thee, " + getName(escort) + "! I have no further need of thy services. Here is thy pay.";
-	bark(this, Q58D);
+	string arrival_msg = "We have arrived! I thank thee, " + getName(escort) + "! I have no further need of thy services. Here is thy pay.";
+	bark(this, arrival_msg);
 	if (!getCompileFlag(0x01)) {
 		if (getNotoriety(escort) < 0x7F) {
 			addNotoriety(escort, 0x01);
@@ -256,8 +256,8 @@ trigger callback(0x01) {
 		callback(this, 0x64, 0x7A);
 		return(0x01);
 	}
-	obj Q491 = getBackpack(escort);
-	success = putObjContainer(reward, Q491);
+	obj backpack = getBackpack(escort);
+	success = putObjContainer(reward, backpack);
 	enableBehaviors(this);
 	callback(this, 0xC8, 0x7A);
 	return(0x01);

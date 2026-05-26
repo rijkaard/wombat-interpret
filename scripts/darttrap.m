@@ -26,8 +26,8 @@ trigger creation {
 		setY(south_target, getY(user_loc) + 0x01);
 		break;
 	}
-	int Q4B1 = random(0x01, 0x64);
-	if (0x3C < Q4B1) {
+	int roll = random(0x01, 0x64);
+	if (0x3C < roll) {
 		poisoned = 0x01;
 	}
 	return(0x00);
@@ -71,19 +71,19 @@ trigger message("deactivate") {
 
 trigger enterrange(0x01) {
 	trap_type = getObjType(this);
-	list Q67M;
+	list mobs;
 	int i;
 	if (!hasObjVar(this, "disarmed")) {
 		switch(trap_type) {
 		case 0x112F
-			getMobsAt(Q67M, east_target);
-			if (numInList(Q67M) > 0x00) {
+			getMobsAt(mobs, east_target);
+			if (numInList(mobs) > 0x00) {
 				setType(this, 0x1130);
-				for (i = 0x00; i < numInList(Q67M); i++) {
-					loseHP(Q67M[i], dice(0x01, 0x06));
+				for (i = 0x00; i < numInList(mobs); i++) {
+					loseHP(mobs[i], dice(0x01, 0x06));
 					if (0x00 < poisoned) {
-						setObjVar(Q67M[i], "poison_strength", random(0x01, 0x02));
-						attachScript(Q67M[i], "poisoned");
+						setObjVar(mobs[i], "poison_strength", random(0x01, 0x02));
+						attachScript(mobs[i], "poisoned");
 					}
 				}
 				sfx(user_loc, 0x0223, 0x00);
@@ -91,14 +91,14 @@ trigger enterrange(0x01) {
 			}
 			break;
 		case 0x112B
-			getMobsAt(Q67M, south_target);
-			if (numInList(Q67M) > 0x00) {
+			getMobsAt(mobs, south_target);
+			if (numInList(mobs) > 0x00) {
 				setType(this, 0x112C);
-				for (i = 0x00; i < numInList(Q67M); i++) {
-					loseHP(Q67M[i], dice(0x01, 0x06));
+				for (i = 0x00; i < numInList(mobs); i++) {
+					loseHP(mobs[i], dice(0x01, 0x06));
 					if (0x00 < poisoned) {
-						setObjVar(Q67M[i], "poison_strength", random(0x01, 0x02));
-						attachScript(Q67M[i], "poisoned");
+						setObjVar(mobs[i], "poison_strength", random(0x01, 0x02));
+						attachScript(mobs[i], "poisoned");
 					}
 				}
 				sfx(user_loc, 0x0224, 0x00);

@@ -21,18 +21,18 @@ trigger death {
 }
 
 trigger online {
-	loc Q53U = 0x0D6D, 0x0A56, 0x27;
-	obj Q5GE = getBackpack(this);
-	obj Q5FS = createGlobalNPCAt(0x05E0, Q53U, 0x05);
-	int Q4Q1 = putObjContainer(Q5FS, Q5GE);
+	loc spawn_loc = 0x0D6D, 0x0A56, 0x27;
+	obj backpack = getBackpack(this);
+	obj wisp = createGlobalNPCAt(0x05E0, spawn_loc, 0x05);
+	int result = putObjContainer(wisp, backpack);
 	state = 0x01;
 	callback(this, 0x09, 0x0001046C);
 	return(0x01);
 }
 
 trigger creation {
-	loc Q536 = 0x0E56, 0x0A3A, 0x00;
-	int Q4Q1 = teleport(this, Q536);
+	loc spawn_loc = 0x0E56, 0x0A3A, 0x00;
+	int teleport_result = teleport(this, spawn_loc);
 	faceHere(this, 0x04);
 	state = 0x01;
 
@@ -68,16 +68,16 @@ member obj ranger = createGlobalNPCAt(0x4B, ranger_loc, 0x01);
 member obj dragon = createGlobalNPCAt(0x0221, dragon_loc, 0x01);
 
 member obj board = createGlobalObjectAt(0x1E5E, board_loc);
-	loc Q52G = 0x0E54, 0x0A3F, 0x00;
-	obj Q4N0;
-	obj Q4N1;
+	loc door_search_loc = 0x0E54, 0x0A3F, 0x00;
+	obj door1;
+	obj door2;
 	list doors;
-	getObjectsInRange(doors, Q52G, 0x02);
+	getObjectsInRange(doors, door_search_loc, 0x02);
 	if (numInList(doors) > 0x00) {
-		Q4N0 = doors[0x00];
+		door1 = doors[0x00];
 	}
 	if (numInList(doors) > 0x01) {
-		Q4N1 = doors[0x01];
+		door2 = doors[0x01];
 	}
 	faceHere(sage, 0x04);
 	setMaxFatigue(sage, 0x00);
@@ -94,11 +94,11 @@ member obj board = createGlobalObjectAt(0x1E5E, board_loc);
 	attachScript(ranger, "tutranger");
 	attachScript(dragon, "tutdragon");
 	attachScript(board, "tutboard");
-	if (Q4N0 != NULL()) {
-		attachScript(Q4N0, "tutdoor");
+	if (door1 != NULL()) {
+		attachScript(door1, "tutdoor");
 	}
-	if (Q4N1 != NULL()) {
-		attachScript(Q4N1, "tutdoor");
+	if (door2 != NULL()) {
+		attachScript(door2, "tutdoor");
 	}
 	create_board_post();
 	return(0x01);
@@ -186,20 +186,20 @@ trigger message("usedme") {
 
 trigger speech("*") {
 	list text;
-	string Q698;
+	string word;
 	split(text, arg);
-	Q698 = text[0x00];
+	word = text[0x00];
 	if (0x00) {
-		if (Q698 == "face") {
+		if (word == "face") {
 			systemMessage(this, "Dir:" + getFacing(this));
 		}
 		if (numInList(text) == 0x02) {
 			systemMessage(this, "2 in list");
-			Q698 = text[0x00];
-			if (Q698 == "state") {
-				Q698 = text[0x01];
-				int Q5Z4 = strtoi(Q698);
-				state = Q5Z4;
+			word = text[0x00];
+			if (word == "state") {
+				word = text[0x01];
+				int new_state = strtoi(word);
+				state = new_state;
 				set_hint_text();
 				systemMessage(this, "New State: " + state);
 				return(0x00);
@@ -207,8 +207,8 @@ trigger speech("*") {
 		}
 	}
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if (Q698 == "help") {
+		word = text[i];
+		if (word == "help") {
 			set_hint_text();
 			bark_via_wisp(hint_msg);
 			return(0x00);
@@ -306,8 +306,8 @@ trigger killedtarget {
 }
 
 trigger callback(0x000182AD) {
-	int Q4IJ = getDistanceInTiles(getLocation(this), dragon_loc);
-	if ((Q4IJ < 0x16) && (state == 0x13)) {
+	int dist = getDistanceInTiles(getLocation(this), dragon_loc);
+	if ((dist < 0x16) && (state == 0x13)) {
 		if (hasScript(getItemAtSlot(this, 0x01), "tutwisp")) {
 			state = 0x16;
 		} else {
@@ -317,7 +317,7 @@ trigger callback(0x000182AD) {
 		return(0x00);
 	}
 	if (0x00) {
-		systemMessage(this, "Dist:" + Q4IJ + ":" + getLocation(this) + ":" + getLocation(dragon));
+		systemMessage(this, "Dist:" + dist + ":" + getLocation(this) + ":" + getLocation(dragon));
 	}
 	callback(this, 0x03, 0x000182AD);
 	return(0x00);
@@ -352,8 +352,8 @@ trigger callback(0x0001046A) {
 trigger callback(0x0001046B) {
 	hint_repeat_count++;
 	if (hint_repeat_count > 0x02) {
-		string Q5Z9 = "Remember, you can ask me for 'help' if you need it.";
-		bark_via_wisp(Q5Z9);
+		string msg = "Remember, you can ask me for 'help' if you need it.";
+		bark_via_wisp(msg);
 		return(0x00);
 	}
 	bark_via_wisp(hint_msg);
@@ -368,7 +368,7 @@ trigger callback(0x0001046C) {
 }
 
 function void run_step() {
-	string Q68Y;
+	string msg;
 	hint_repeat_count = 0x00;
 	switch(state) {
 	case 0x01
@@ -557,8 +557,8 @@ function void destroy_wisp() {
 }
 
 function void spawn_wisp() {
-	loc Q4VS = getLocation(this);
-	obj w = createGlobalNPCAt(0x021F, Q4VS, 0x03);
+	loc spawn_loc = getLocation(this);
+	obj w = createGlobalNPCAt(0x021F, spawn_loc, 0x03);
 	makeInvulnerable(w);
 	detachScript(w, "nonhuman");
 	followNpc(w, this, 0x00);
@@ -570,13 +570,13 @@ function void bark_via_wisp(string msg) {
 	if (!hasObjVar(this, "curWisp")) {
 		spawn_wisp();
 	}
-	obj Q68X = getObjVar(this, "curWisp");
-	if (getDistanceInTiles(getLocation(this), getLocation(Q68X)) > 0x08) {
+	obj wisp = getObjVar(this, "curWisp");
+	if (getDistanceInTiles(getLocation(this), getLocation(wisp)) > 0x08) {
 		destroy_wisp();
 		bark_via_wisp(msg);
 		return();
 	}
-	ebarkTo(Q68X, this, msg);
+	ebarkTo(wisp, this, msg);
 	return();
 }
 

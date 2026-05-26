@@ -55,7 +55,7 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function void add_to_guard_list(obj Q4UI, obj Q607) {
+function void add_to_guard_list(obj m_target, obj guard) {
 	if (!isValid(m_target)) {
 		return();
 	}
@@ -81,7 +81,7 @@ function void add_to_guard_list(obj Q4UI, obj Q607) {
 	return;
 }
 
-function void remove_from_guard_list(obj Q4IO) {
+function void remove_from_guard_list(obj m_target) {
 	detachScript(m_target, "guarded");
 	while (isInList(guardList, m_target)) {
 		if (0x00) {
@@ -93,7 +93,7 @@ function void remove_from_guard_list(obj Q4IO) {
 }
 
 trigger callback(0x52) {
-	int Q65N = 0x00;
+	int should_react = 0x00;
 	if (!hasObjVar(this, "guardedObjectOffender")) {
 		return(0x00);
 	}
@@ -106,24 +106,24 @@ trigger callback(0x52) {
 	if (!hasObjVar(this, "guardedObjectSender")) {
 		return(0x00);
 	}
-	obj Q5ZR = getObjVar(this, "guardedObjectOffender");
-	int Q615 = getObjVar(this, "guardedObjectComplaint");
+	obj offender = getObjVar(this, "guardedObjectOffender");
+	int complaint_type = getObjVar(this, "guardedObjectComplaint");
 	obj corpse = getObjVar(this, "guardedObjectSecond");
 	obj sender = getObjVar(this, "guardedObjectSender");
 	removeObjVar(this, "guardedObjectOffender");
 	removeObjVar(this, "guardedObjectComplaint");
 	removeObjVar(this, "guardedObjectSecond");
 	removeObjVar(this, "guardedObjectSender");
-	if (Q5ZR == this) {
+	if (offender == this) {
 		return(0x01);
 	}
 	if (hasObjListVar(this, "myBoss")) {
-		list Q53J;
-		getObjListVar(Q53J, this, "myBoss");
-		obj Q5ZV;
-		for (int i = 0x00; i < numInList(Q53J); i++) {
-			Q5ZV = Q53J[i];
-			if (Q5ZV == Q5ZR) {
+		list boss_list;
+		getObjListVar(boss_list, this, "myBoss");
+		obj boss;
+		for (int i = 0x00; i < numInList(boss_list); i++) {
+			boss = boss_list[i];
+			if (boss == offender) {
 				if (0x00) {
 					bark(this, "My boss breached guard, so I don't care.");
 				}
@@ -132,32 +132,32 @@ trigger callback(0x52) {
 		}
 	}
 	if (0x00) {
-		string Q4TO = Q615;
-		bark(this, Q4TO);
+		string complaint_str = complaint_type;
+		bark(this, complaint_str);
 	}
-	int Q4YQ = 0x00;
-	switch(Q615) {
+	int hostile_act = 0x00;
+	switch(complaint_type) {
 	case 0x00
 		if (0x00) {
 			bark(this, "Guarding from use.");
 		}
 		if (guardFromUse == 0x01) {
-			Q65N = 0x01;
+			should_react = 0x01;
 		}
 		if (corpse != NULL()) {
 			if (0x00) {
 				bark(this, "Violated my owner's corpse!");
 			}
-			Q4YQ = 0x01;
+			hostile_act = 0x01;
 		}
-		setCriminal(Q5ZR, 0x01E0);
+		setCriminal(offender, 0x01E0);
 		break;
 	case 0x01
 		if (0x00) {
 			bark(this, "Guarding from proximity!");
 		}
 		if (guardFromProximity == 0x01) {
-			Q65N = 0x01;
+			should_react = 0x01;
 		}
 		break;
 	case 0x02
@@ -165,9 +165,9 @@ trigger callback(0x52) {
 			bark(this, "Guarding from attack or theft!");
 		}
 		if (guardFromAttack == 0x01) {
-			Q65N = 0x01;
+			should_react = 0x01;
 		}
-		Q4YQ = 0x01;
+		hostile_act = 0x01;
 		break;
 	case 0x03
 		remove_from_guard_list(sender);
@@ -181,19 +181,19 @@ trigger callback(0x52) {
 		if (0x00) {
 			bark(this, "Fell through to default type!");
 		}
-		Q65N = 0x00;
+		should_react = 0x00;
 		break;
 	}
-	int Q4MW;
-	if (isMobile(sender) && Q4YQ) {
-		Q65N = 0x01;
-		Q4MW = 0x01;
+	int force_attack;
+	if (isMobile(sender) && hostile_act) {
+		should_react = 0x01;
+		force_attack = 0x01;
 	}
-	if (Q4YQ) {
-		Q65N = 0x01;
-		Q4MW = 0x01;
+	if (hostile_act) {
+		should_react = 0x01;
+		force_attack = 0x01;
 	}
-	if (!Q65N) {
+	if (!should_react) {
 		return(0x00);
 	}
 	if (!canSeeObj(this, sender)) {
@@ -208,36 +208,36 @@ trigger callback(0x52) {
 		}
 		return(0x00);
 	}
-	int Q60U = myGuardReaction;
-	if (Q4MW) {
+	int reaction = myGuardReaction;
+	if (force_attack) {
 		if (0x00) {
 			bark(this, "Attack override!");
 		}
-		Q60U = 0x03;
+		reaction = 0x03;
 	}
-	switch(Q60U) {
+	switch(reaction) {
 	case 0x01
 		if (hasObjVar(this, "isPet")) {
-			string Q44N;
-			Q44N = getName(this) + " looks somewhat annoyed.");
-			bark(this, Q44N);
+			string msg;
+			msg = getName(this) + " looks somewhat annoyed.");
+			bark(this, msg);
 		} else {
 			bark(this, "Please leave that alone.");
 		}
 		break;
 	case 0x02
-		loc Q47H = getLocation(Q5ZR);
-		loc Q48C = interpose(Q47H, getLocation(sender));
+		loc offender_loc = getLocation(offender);
+		loc interpose_loc = interpose(offender_loc, getLocation(sender));
 		if (0x00) {
 			bark(this, "Interposing myself!");
 		}
-		walkTo(this, Q48C, 0x02);
+		walkTo(this, interpose_loc, 0x02);
 		break;
 	case 0x03
 		if (0x00) {
 			bark(this, "Attacking the interloper!");
 		}
-		attack(this, Q5ZR);
+		attack(this, offender);
 		break;
 	default
 		if (0x00) {
@@ -262,7 +262,7 @@ trigger pathnotfound(0x02) {
 	return(0x00);
 }
 
-function void guard_location(loc Q5IM, obj this) {
+function void guard_location(loc target_loc, obj this) {
 	walkTo(this, target_loc, 0x03);
 	obj placeholder = createNoResObjectAt(0x01, target_loc);
 	add_to_guard_list(placeholder, this);
@@ -283,7 +283,7 @@ trigger pathnotfound(0x03) {
 	return(0x00);
 }
 
-function void remove_guard_at_location(loc Q5IM) {
+function void remove_guard_at_location(loc target_loc) {
 	int found = 0x00;
 	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
 		obj guarded_obj;
@@ -369,7 +369,7 @@ trigger callback(0x17) {
 	return(0x01);
 }
 
-function int is_patrol_active(obj Q5HY) {
+function int is_patrol_active(obj m_target) {
 	int continue_patrol = getObjVar(m_target, "continuePatrol");
 	if (continue_patrol == 0x01) {
 		return(0x01);
@@ -392,9 +392,9 @@ trigger pathfound(0x04) {
 }
 
 trigger foundfood {
-	for (int Q4BA = 0x00; Q4BA < numInList(guardList); Q4BA = Q4BA + 0x01) {
-		obj Q5Z4 = guardList[Q4BA];
-		if (target == Q5Z4) {
+	for (int i = 0x00; i < numInList(guardList); i = i + 0x01) {
+		obj guard = guardList[i];
+		if (target == guard) {
 			if (0x00) {
 				bark(target, "I'm guarded but my guard tried to eat me!");
 			}
@@ -409,11 +409,11 @@ trigger callback(0x1A) {
 		return(0x00);
 	}
 	bark(this, "I am guarding the following:");
-	string Q44Q;
-	for (int Q53X = 0x00; Q53X < numInList(guardList); Q53X++) {
-		Q44Q = getName(guardList[Q53X]);
-		if (Q44Q != "unused") {
-			bark(this, Q44Q);
+	string name;
+	for (int i = 0x00; i < numInList(guardList); i++) {
+		name = getName(guardList[i]);
+		if (name != "unused") {
+			bark(this, name);
 		}
 	}
 	return(0x00);

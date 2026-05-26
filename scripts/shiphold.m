@@ -1,6 +1,6 @@
 inherits shipstuff;
 
-function void register_hold(obj lock_obj) {
+function void register_hold(obj hold) {
 	obj ship = getMultiSlaveId(hold);
 	if (ship == NULL()) {
 		return();

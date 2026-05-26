@@ -8,68 +8,68 @@ trigger objectloaded {
 }
 
 trigger callback(0x20) {
-	string Q5WS = getObjVar(this, "CREATE_THIS");
-	int Q5UA = getObjVar(this, "HUE");
+	string create_type = getObjVar(this, "CREATE_THIS");
+	int hue = getObjVar(this, "HUE");
 	obj user = getObjVar(this, "USER");
-	int Q5GS = getObjVar(this, "ORIGINAL_TYPE");
-	obj Q5UB = getObjVar(this, "SOURCE");
-	int Q5V6 = getObjVar(this, "SPINVALUE");
-	int Q4Q1;
-	int Q4DN;
-	obj Q5BX;
-	string Q5B4;
-	string Q4Y3;
-	obj Q47F = getBackpack(user);
-	int Q65M;
-	int Q460;
-	setType(this, Q5GS);
-	if (Q5WS == "yarn") {
-		Q65M = 0x0E1D;
+	int orig_type = getObjVar(this, "ORIGINAL_TYPE");
+	obj source = getObjVar(this, "SOURCE");
+	int spin_amount = getObjVar(this, "SPINVALUE");
+	int put_result;
+	int n;
+	obj created_obj;
+	string desc;
+	string pronoun;
+	obj backpack = getBackpack(user);
+	int item_type;
+	int qty;
+	setType(this, orig_type);
+	if (create_type == "yarn") {
+		item_type = 0x0E1D;
 	}
-	if (Q5WS == "thread") {
-		Q65M = 0x0FA0;
+	if (create_type == "thread") {
+		item_type = 0x0FA0;
 	}
-	Q5BX = createNoResObjectAt(Q65M, getLocation(user));
-	if (!isValid(Q5BX)) {
+	created_obj = createNoResObjectAt(item_type, getLocation(user));
+	if (!isValid(created_obj)) {
 		return(0x01);
 	}
-	transferResources(Q5BX, this, Q5V6, "cloth");
-	Q460 = getQuantity(Q5BX);
-	switch(Q460) {
+	transferResources(created_obj, this, spin_amount, "cloth");
+	qty = getQuantity(created_obj);
+	switch(qty) {
 	case 0x01
-		if (Q5WS == "yarn") {
-			Q5B4 = " a ball of yarn";
+		if (create_type == "yarn") {
+			desc = " a ball of yarn";
 		} else {
-			Q5B4 = " a spool of thread";
+			desc = " a spool of thread";
 		}
-		Q4Y3 = "it";
+		pronoun = "it";
 		break;
 	default
-		if (Q5WS == "yarn") {
-			Q5B4 = " " + Q460 + "  balls of yarn";
+		if (create_type == "yarn") {
+			desc = " " + qty + "  balls of yarn";
 		} else {
-			Q5B4 = " " + Q460 + "  spools of thread";
+			desc = " " + qty + "  spools of thread";
 		}
-		Q4Y3 = "them";
+		pronoun = "them";
 		break;
 	}
-	if (canHold(Q47F, Q5BX)) {
-		Q4Q1 = putObjContainer(Q5BX, Q47F);
-		systemMessage(user, "You create" + Q5B4 + " and put " + Q4Y3 + " in your backpack.");
+	if (canHold(backpack, created_obj)) {
+		put_result = putObjContainer(created_obj, backpack);
+		systemMessage(user, "You create" + desc + " and put " + pronoun + " in your backpack.");
 	} else {
-		systemMessage(user, "You create the" + Q5B4 + " and put it at your feet.");
+		systemMessage(user, "You create the" + desc + " and put it at your feet.");
 	}
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	setHue(Q5BX, Q5UA);
+	setHue(created_obj, hue);
 	removeObjVar(this, "SOURCE");
 	removeObjVar(this, "CREATE_THIS");
 	removeObjVar(this, "HUE");
 	removeObjVar(this, "USERLOC");
 	removeObjVar(this, "ORIGINAL_TYPE");
 	removeObjVar(this, "SPINVALUE");
-	string Q470 = Q65M;
-	attachScript(Q5BX, Q470);
+	string script_name = item_type;
+	attachScript(created_obj, script_name);
 	return(0x01);
 }

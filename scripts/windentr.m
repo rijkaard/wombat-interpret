@@ -1,9 +1,9 @@
 inherits sk_table;
 
 trigger enterrange(0x00) {
-	int Q4IA = (0x06 - 0x01) * 0x03E8 / 0x07;
-	int Q4AY = getSkillSuccessChance(target, 0x19, Q4IA, 0x28);
-	if (Q4AY > 0x01F4) {
+	int min_skill = (0x06 - 0x01) * 0x03E8 / 0x07;
+	int skill_chance = getSkillSuccessChance(target, 0x19, min_skill, 0x28);
+	if (skill_chance > 0x01F4) {
 		if (!hasObjVar(this, "dest")) {
 			if (!hasObjVar(target, "justTriedToTeleportToWind")) {
 				bark(this, "Please contact a gamemaster and let them know there is a bug here.");

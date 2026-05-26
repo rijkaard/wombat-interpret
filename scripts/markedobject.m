@@ -7,27 +7,27 @@ forward loc get_city_loc(int );
 forward string get_city_name(int );
 
 trigger creation {
-	string Q46O;
-	string Q4HR;
-	loc Q61V = getLocation(this);
-	loc Q64W;
-	loc Q4HQ;
+	string desc;
+	string city_name;
+	loc this_loc = getLocation(this);
+	loc coord;
+	loc city_loc;
 	int city_id;
-	int Q4HH;
-	Q4HH = getLocalizedDesc(Q46O, Q64W, Q61V, Q61V);
-	string Q5WM = Q4HH;
-	city_id = get_city_index(Q46O);
+	int has_loc_desc;
+	has_loc_desc = getLocalizedDesc(desc, coord, this_loc, this_loc);
+	string desc_str = has_loc_desc;
+	city_id = get_city_index(desc);
 	if (city_id == 0x029A) {
 		return(0x00);
 	}
-	Q4HQ = get_city_loc(city_id);
-	Q4HR = get_city_name(city_id);
-	setObjVar(this, "markLoc", Q4HQ);
-	setObjVar(this, "lookAtText", "Marked item for " + Q4HR);
+	city_loc = get_city_loc(city_id);
+	city_name = get_city_name(city_id);
+	setObjVar(this, "markLoc", city_loc);
+	setObjVar(this, "lookAtText", "Marked item for " + city_name);
 	return(0x00);
 }
 
-function int get_city_index(string Q46O) {
+function int get_city_index(string area_name) {
 	list cities = "city_britain", "city_bucden", "city_jhelom", "city_magincia", "city_minoc", "city_moonglow", "city_ocllo", "city_serphold", "city_skara", "city_trinsic", "city_vesper", "city_yew";
 	string name;
 	int count = numInList(cities);
@@ -41,7 +41,7 @@ function int get_city_index(string Q46O) {
 	return(0x029A);
 }
 
-function loc get_city_loc(int city_id) {
+function loc get_city_loc(int city_index) {
 	loc result_loc = 0x0615, 0x0652, 0x0A;
 	switch(city_index) {
 	case 0x00
@@ -84,7 +84,7 @@ function loc get_city_loc(int city_id) {
 	return(result_loc);
 }
 
-function string get_city_name(int city_id) {
+function string get_city_name(int city_index) {
 	string name = "Britain";
 	switch(city_index) {
 	case 0x00

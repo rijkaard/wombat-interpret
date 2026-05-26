@@ -31,46 +31,46 @@ trigger targetobj {
 		}
 		return(0x00);
 	}
-	int Q66P = getObjType(usedon);
+	int target_type = getObjType(usedon);
 	loc location = getLocation(user);
-	obj Q48P;
-	loc Q66N = getLocation(usedon);
-	obj Q550;
-	loc Q5FR;
-	int Q5UA = getHue(this);
-	int Q4Q1;
-	switch(Q66P) {
+	obj cloth_obj;
+	loc target_loc = getLocation(usedon);
+	obj loom;
+	loc adj_loc;
+	int hue = getHue(this);
+	int result;
+	switch(target_type) {
 	case 0x105F
-		Q550 = usedon;
+		loom = usedon;
 		break;
 	case 0x1060
-		Q5FR = Q66N;
-		changeLoc(Q5FR, 0x00, 0x01, 0x00);
-		Q550 = getFirstObjectOfType(Q5FR, 0x105F);
+		adj_loc = target_loc;
+		changeLoc(adj_loc, 0x00, 0x01, 0x00);
+		loom = getFirstObjectOfType(adj_loc, 0x105F);
 		break;
 	case 0x1061
-		Q5FR = Q66N;
-		changeLoc(Q5FR, 0x01, 0x00, 0x00);
-		Q550 = getFirstObjectOfType(Q5FR, 0x1062);
+		adj_loc = target_loc;
+		changeLoc(adj_loc, 0x01, 0x00, 0x00);
+		loom = getFirstObjectOfType(adj_loc, 0x1062);
 		break;
 	case 0x1062
-		Q550 = usedon;
+		loom = usedon;
 		break;
 	case 0x1063
-		Q550 = usedon;
+		loom = usedon;
 		break;
 	case 0x1064
-		Q5FR = Q66N;
-		changeLoc(Q5FR, 0x00, 0x01, 0x00);
-		Q550 = getFirstObjectOfType(Q5FR, 0x1063);
+		adj_loc = target_loc;
+		changeLoc(adj_loc, 0x00, 0x01, 0x00);
+		loom = getFirstObjectOfType(adj_loc, 0x1063);
 		break;
 	case 0x1065
-		Q5FR = Q66N;
-		changeLoc(Q5FR, 0x01, 0x00, 0x00);
-		Q550 = getFirstObjectOfType(Q5FR, 0x1066);
+		adj_loc = target_loc;
+		changeLoc(adj_loc, 0x01, 0x00, 0x00);
+		loom = getFirstObjectOfType(adj_loc, 0x1066);
 		break;
 	case 0x1066
-		Q550 = usedon;
+		loom = usedon;
 		break;
 	default
 		systemMessage(user, "Try using that on a loom.");
@@ -80,39 +80,39 @@ trigger targetobj {
 		return(0x00);
 		break;
 	}
-	transferResources(Q550, this, 0x0A, "cloth");
+	transferResources(loom, this, 0x0A, "cloth");
 	if (hasObjVar(this, "inUse")) {
 		removeObjVar(this, "inUse");
 	}
-	int Q53W;
-	Q4Q1 = getResource(Q53W, Q550, "cloth", 0x03, 0x02);
-	if (Q53W > 0x31) {
-		int Q4QY = 0x0F95;
-		obj Q47G = getBackpack(user);
-		Q48P = createNoResObjectIn(Q4QY, Q47G);
+	int cloth_amt;
+	result = getResource(cloth_amt, loom, "cloth", 0x03, 0x02);
+	if (cloth_amt > 0x31) {
+		int cloth_type = 0x0F95;
+		obj backpack = getBackpack(user);
+		cloth_obj = createNoResObjectIn(cloth_type, backpack);
 		systemMessage(user, "You create some cloth and put it in your backpack.");
-		transferAllResources(Q48P, Q550);
-		setHue(Q48P, Q5UA);
+		transferAllResources(cloth_obj, loom);
+		setHue(cloth_obj, hue);
 	} else {
-		string Q47R;
-		if (Q53W > 0x00) {
-			Q47R = "The bolt of cloth has just been started.";
+		string progress_msg;
+		if (cloth_amt > 0x00) {
+			progress_msg = "The bolt of cloth has just been started.";
 		}
-		if (Q53W > 0x0A) {
-			Q47R = "The bolt of cloth needs quite a bit more.";
+		if (cloth_amt > 0x0A) {
+			progress_msg = "The bolt of cloth needs quite a bit more.";
 		}
-		if (Q53W > 0x14) {
-			Q47R = "The bolt of cloth needs a little more.";
+		if (cloth_amt > 0x14) {
+			progress_msg = "The bolt of cloth needs a little more.";
 		}
-		if (Q53W > 0x1E) {
-			Q47R = "The bolt of cloth is almost finished.";
+		if (cloth_amt > 0x1E) {
+			progress_msg = "The bolt of cloth is almost finished.";
 		}
-		barkTo(Q550, weaver, Q47R);
+		barkTo(loom, weaver, progress_msg);
 	}
-	int Q5KY = getQuantity(this);
-	int Q55P;
-	Q4Q1 = getResource(Q55P, this, "cloth", 0x03, 0x02);
-	if ((Q5KY == 0x01) && (Q55P < 0x01)) {
+	int qty = getQuantity(this);
+	int yarn_cloth_amt;
+	result = getResource(yarn_cloth_amt, this, "cloth", 0x03, 0x02);
+	if ((qty == 0x01) && (yarn_cloth_amt < 0x01)) {
 		deleteObject(this);
 	}
 	return(0x00);

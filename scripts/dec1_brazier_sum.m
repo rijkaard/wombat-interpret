@@ -13,12 +13,12 @@ trigger creation {
 }
 
 trigger use {
-	loc Q53E = 0x1433, 0x0267, 0x00;
+	loc spawn_loc = 0x1433, 0x0267, 0x00;
 	if (!hasObjVar(this, "beenUsed")) {
-		int Q53F = summon_types[random(0x00, numInList(summon_types) - 0x01)];
-		obj Q5BQ = requestCreateNPCAt(Q53F, Q53E, 0x04);
-		if (Q5BQ != NULL()) {
-			doLocAnimation(Q53E, 0x3709, 0x02, 0x38, 0x00, 0x00);
+		int summon_type = summon_types[random(0x00, numInList(summon_types) - 0x01)];
+		obj npc = requestCreateNPCAt(summon_type, spawn_loc, 0x04);
+		if (npc != NULL()) {
+			doLocAnimation(spawn_loc, 0x3709, 0x02, 0x38, 0x00, 0x00);
 		} else {
 			bark(this, "The brazier fizzes and pops, but nothing seems to happen.");
 		}

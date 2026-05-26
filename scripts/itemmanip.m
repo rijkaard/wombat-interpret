@@ -1,6 +1,6 @@
 inherits sndfx;
 
-function void change_type(obj Q5G0, int newType) {
+function void change_type(obj m_target, int newType) {
 	int old_type = getObjType(m_target);
 	string old_script = old_type;
 	string new_script = newType;
@@ -12,7 +12,7 @@ function void change_type(obj Q5G0, int newType) {
 	return();
 }
 
-function void bark_resource_count(obj looker, string Q5N4) {
+function void bark_resource_count(obj looker, string resource) {
 	int count;
 	if (getResource(count, this, resource, 0x03, 0x02)) {
 		if (count > 0x00) {
@@ -24,16 +24,16 @@ function void bark_resource_count(obj looker, string Q5N4) {
 	return();
 }
 
-function void fill_container_4(list Q5NJ, obj Q5UB, obj Q4HS, string Q5N4) {
+function void fill_container_4(list out, obj src, obj dst, string resource) {
 	int src_amt;
 	int dst_amt;
 	int dst_cap;
 	int remaining;
 	int dst_total;
-	int Q4Q1;
-	Q4Q1 = getResource(src_amt, src, resource, 0x03, 0x02);
-	Q4Q1 = getResource(dst_amt, dst, resource, 0x03, 0x02);
-	Q4Q1 = getResource(dst_cap, dst, resource, 0x03, 0x00);
+	int ok;
+	ok = getResource(src_amt, src, resource, 0x03, 0x02);
+	ok = getResource(dst_amt, dst, resource, 0x03, 0x02);
+	ok = getResource(dst_cap, dst, resource, 0x03, 0x00);
 	if (dst_amt + src_amt > dst_cap) {
 		transferResources(dst, src, dst_cap - dst_amt, resource);
 		dst_total = dst_cap;
@@ -113,7 +113,7 @@ function void update_facing_type(int north, int east, int south, int west) {
 	return();
 }
 
-function int is_tree_type(int Q5HC) {
+function int is_tree_type(int type) {
 	switch(type) {
 	case 0x0C95
 	case 0x0C96
@@ -261,7 +261,7 @@ function int is_tree_type(int Q5HC) {
 	return(0x00);
 }
 
-function int is_minable_object(int Q5HC) {
+function int is_minable_object(int obj_type) {
 	switch(obj_type) {
 	case 0x025C
 	case 0x025D
@@ -344,7 +344,7 @@ function int is_minable_object(int Q5HC) {
 	return(0x00);
 }
 
-function int is_minable_tile(int Q5HC) {
+function int is_minable_tile(int tile_type) {
 	if ((tile_type >= 0xDC) && (tile_type <= 0xE7)) {
 		return(0x01);
 	}
@@ -393,7 +393,7 @@ function int is_minable_tile(int Q5HC) {
 	return(0x00);
 }
 
-function int drain_tool_life(obj user, obj Q66L) {
+function int drain_tool_life(obj user, obj tool) {
 	if (hasObjVar(tool, "lifeRemaining")) {
 		int lifeRemaining = getObjVar(tool, "lifeRemaining");
 		if (lifeRemaining > 0x01) {

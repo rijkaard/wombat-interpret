@@ -16,16 +16,16 @@ function void scatter_corpse_contents(obj corpse) {
 	return();
 }
 
-function int is_corpse_type(obj Q68D) {
+function int is_corpse_type(obj corpse) {
 	if (getObjType(corpse) == 0x2006) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
-function int get_summon_duration(obj it, obj caster, int Q5UZ, obj target) {
-	int Q4NC = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
-	return(Q4NC);
+function int get_summon_duration(obj it, obj caster, int flags, obj target) {
+	int duration = 0x04 * (0x3C + getSkillLevel(caster, 0x19) * 0x03);
+	return(duration);
 }
 
 function int validate_summon_target(obj caster, obj corpse) {
@@ -96,7 +96,7 @@ trigger targetobj {
 		return(0x00);
 	}
 	if (validate_summon_target(user, usedon)) {
-		int Q527 = summon_undead(user, usedon);
+		int result = summon_undead(user, usedon);
 	}
 	return(0x00);
 }

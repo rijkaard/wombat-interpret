@@ -130,10 +130,10 @@ trigger targetobj {
 		detachScript(this, "tame");
 		return(0x00);
 	}
-	int Q46B = getObjType(usedon);
-	if ((Q46B == 0x0C) || (Q46B == 0x3B) || (Q46B == 0x3C) || (Q46B == 0x3D)) {
-		int Q4AY = random(0x01, 0x0A);
-		if (Q4AY != 0x01) {
+	int obj_type = getObjType(usedon);
+	if ((obj_type == 0x0C) || (obj_type == 0x3B) || (obj_type == 0x3C) || (obj_type == 0x3D)) {
+		int roll = random(0x01, 0x0A);
+		if (roll != 0x01) {
 			ebarkTo(usedon, this, "You seem to anger the beast!");
 			attack(usedon, this);
 			detachScript(this, "tame");

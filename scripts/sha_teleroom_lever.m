@@ -1,16 +1,16 @@
 inherits globals;
 
 trigger use {
-	loc Q67V = 0x15A5, 0xAD, 0x00;
-	list Q5DQ;
+	loc dest = 0x15A5, 0xAD, 0x00;
+	list f_args;
 	if (!hasObjVar(this, "working")) {
 		if (!hasObjVar(this, "allow")) {
 			systemMessage(user, "The lever seems to be blocked by a mechanism of some sort.");
-			messageToRange(getLocation(this), 0x08, "showoff", Q5DQ);
+			messageToRange(getLocation(this), 0x08, "showoff", f_args);
 			return(0x00);
 		}
 		setObjVar(this, "working", 0x01);
-		messageToRange(Q67V, 0x0A, "vanish", Q5DQ);
+		messageToRange(dest, 0x0A, "vanish", f_args);
 		setType(this, 0x108D);
 		callback(this, 0x01, 0x24);
 	}
@@ -18,9 +18,9 @@ trigger use {
 }
 
 trigger callback(0x24) {
-	int Q5A2 = getObjType(this);
+	int cur_type = getObjType(this);
 	int newType;
-	switch(Q5A2) {
+	switch(cur_type) {
 	case 0x108D
 		newType = 0x108C;
 		callback(this, 0x01, 0x24);

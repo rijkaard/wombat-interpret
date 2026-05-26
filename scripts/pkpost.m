@@ -1,4 +1,4 @@
-function obj find_pk_post(obj Q47Z) {
+function obj find_pk_post(obj bboard) {
 	list contents;
 	getContents(contents, bboard);
 	int count = numInList(contents);
@@ -16,41 +16,41 @@ function obj find_pk_post(obj Q47Z) {
 trigger pkpost {
 	setObjVar(killee, "bountyKiller", killer);
 	attachScript(killee, "bounty");
-	obj Q47Z = findClosestBBoard(getLocation(this));
-	if (Q47Z == NULL()) {
+	obj board = findClosestBBoard(getLocation(this));
+	if (board == NULL()) {
 		return(0x00);
 	}
-	obj Q58D = find_pk_post(Q47Z);
-	if (Q58D == NULL()) {
-		Q58D = createNoResObjectIn(0x0EB0, Q47Z);
-		if (Q58D == NULL()) {
+	obj post = find_pk_post(board);
+	if (post == NULL()) {
+		post = createNoResObjectIn(0x0EB0, board);
+		if (post == NULL()) {
 			return(0x00);
 		}
-		setObjVar(Q58D, "isPkMsg", 0x04);
+		setObjVar(post, "isPkMsg", 0x04);
 	} else {
-		int Q67A = getObjVar(Q58D, "isPkMsg");
-		if (Q67A != 0x04) {
-			removeObjVar(Q58D, "postText");
-			removeObjVar(Q58D, "lineTimes");
-			setObjVar(Q58D, "isPkMsg", 0x04);
+		int pk_msg_flag = getObjVar(post, "isPkMsg");
+		if (pk_msg_flag != 0x04) {
+			removeObjVar(post, "postText");
+			removeObjVar(post, "lineTimes");
+			setObjVar(post, "isPkMsg", 0x04);
 		}
 	}
-	setPostTime(Q58D);
+	setPostTime(post);
 	list postText;
 	list lineTimes;
-	if (hasObjListVar(Q58D, "postText")) {
-		getObjListVar(postText, Q58D, "postText");
+	if (hasObjListVar(post, "postText")) {
+		getObjListVar(postText, post, "postText");
 	}
-	if (hasObjListVar(Q58D, "lineTimes")) {
-		getObjListVar(lineTimes, Q58D, "lineTimes");
+	if (hasObjListVar(post, "lineTimes")) {
+		getObjListVar(lineTimes, post, "lineTimes");
 	}
-	string Q636;
+	string title;
 	if (numInList(postText) == 0x00) {
-		append(postText, Q636);
+		append(postText, title);
 	}
-	Q636 = "Recent Killings";
-	setItem(postText, Q636, 0x00);
-	int Q4FP = getTimeSecs();
+	title = "Recent Killings";
+	setItem(postText, title, 0x00);
+	int now = getTimeSecs();
 	while (numInList(lineTimes) >= 0x0F) {
 		removeItem(lineTimes, 0x01);
 		removeItem(postText, 0x01);
@@ -59,8 +59,8 @@ trigger pkpost {
 		removeItem(postText, 0x01);
 	}
 	for (int i = 0x00; i < numInList(lineTimes); i++) {
-		int Q632 = Q4FP - (lineTimes[i]);
-		if (Q632 > 0x0708) {
+		int age = now - (lineTimes[i]);
+		if (age > 0x0708) {
 			removeItem(lineTimes, i);
 			removeItem(postText, i * 0x04 + 0x01);
 			removeItem(postText, i * 0x04 + 0x01);
@@ -69,12 +69,12 @@ trigger pkpost {
 			i--;
 		}
 	}
-	append(lineTimes, Q4FP);
+	append(lineTimes, now);
 	append(postText, getTitledName(killer));
 	append(postText, "  killed  ");
 	append(postText, getTitledName(killee));
 	append(postText, "");
-	setObjVar(Q58D, "lineTimes", lineTimes);
-	setObjVar(Q58D, "postText", postText);
+	setObjVar(post, "lineTimes", lineTimes);
+	setObjVar(post, "postText", postText);
 	return(0x00);
 }

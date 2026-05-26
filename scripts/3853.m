@@ -22,7 +22,7 @@ trigger targetobj {
 	setObjVar(this, "thrower", user);
 	setInvisible(user, 0x00);
 	if (isMobile(usedon)) {
-		int Q5Z4 = putObjContainer(this, user);
+		int ok = putObjContainer(this, user);
 		doMissile_Mob2Mob(user, usedon, 0x0F0D, 0x07, 0x00, 0x00);
 		setObjVar(this, "thrownAt", usedon);
 		callback(this, 0x01, 0x19);
@@ -38,7 +38,7 @@ trigger targetloc {
 		return(0x00);
 	}
 	setInvisible(user, 0x00);
-	int Q5Z4 = putObjContainer(this, user);
+	int ok = putObjContainer(this, user);
 	doMissile_Mob2Loc(user, place, 0x0F0D, 0x07, 0x00, 0x00);
 	setObjVar(this, "thrownTo", place);
 	callback(this, 0x01, 0x19);
@@ -46,11 +46,11 @@ trigger targetloc {
 }
 
 trigger callback(0x19) {
-	int Q4Q1;
+	int ok;
 	if (hasObjVar(this, "thrownTo")) {
-		Q4Q1 = teleport(this, getObjVar(this, "thrownTo"));
+		ok = teleport(this, getObjVar(this, "thrownTo"));
 	} else {
-		Q4Q1 = teleport(this, getLocation(getObjVar(this, "thrownAt")));
+		ok = teleport(this, getLocation(getObjVar(this, "thrownAt")));
 	}
 	return(0x00);
 }
@@ -74,33 +74,33 @@ trigger callback(0x1B) {
 		return(0x00);
 	}
 	sfx(getLocation(this), 0x0207, 0x00);
-	list Q5BC;
-	getMobsInRange(Q5BC, getLocation(this), 0x02);
-	int Q5A6 = getZ(getLocation(this));
+	list nearby;
+	getMobsInRange(nearby, getLocation(this), 0x02);
+	int origin_z = getZ(getLocation(this));
 	int power = 0x19;
 	if (hasObjVar(this, "power")) {
 		power = getObjVar(this, "power");
 	}
-	int Q50Y;
-	for (int Q623 = 0x00; Q623 < numInList(Q5BC); Q623++) {
-		obj it = Q5BC[Q623];
-		Q50Y = getZ(getLocation(it));
-		if ((Q50Y >= Q5A6) && (Q50Y <= (Q5A6 + 0x05))) {
+	int target_z;
+	for (int i = 0x00; i < numInList(nearby); i++) {
+		obj it = nearby[i];
+		target_z = getZ(getLocation(it));
+		if ((target_z >= origin_z) && (target_z <= (origin_z + 0x05))) {
 			report_obj_aggression(thrower, it, 0x01, 0x00);
 			int damage = random(power / 0x02, power);
 			apply_typed_damage_clamped(thrower, it, damage, 0x04, 0x00);
 		}
 	}
-	clearList(Q5BC);
-	getObjectsInRangeOfType(Q5BC, getLocation(this), 0x02, 0x0F0D);
-	for (int Q61T = 0x00; Q61T < numInList(Q5BC); Q61T++) {
-		obj item = Q5BC[Q61T];
-		Q50Y = getZ(getLocation(item));
-		if ((Q50Y >= Q5A6) && (Q50Y <= (Q5A6 + 0x05))) {
+	clearList(nearby);
+	getObjectsInRangeOfType(nearby, getLocation(this), 0x02, 0x0F0D);
+	for (int j = 0x00; j < numInList(nearby); j++) {
+		obj item = nearby[j];
+		target_z = getZ(getLocation(item));
+		if ((target_z >= origin_z) && (target_z <= (origin_z + 0x05))) {
 			setObjVar(item, "thrower", thrower);
 			setObjVar(item, "countDown", 0x01);
-			int Q4IJ = 0x01 + getDistanceInTiles(getLocation(this), getLocation(item));
-			shortCallback(item, Q4IJ, 0x1B);
+			int delay = 0x01 + getDistanceInTiles(getLocation(this), getLocation(item));
+			shortCallback(item, delay, 0x1B);
 		}
 	}
 	deleteObject(this);

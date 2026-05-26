@@ -18,7 +18,7 @@ function string rand_villain_adj() {
 	return(result);
 }
 
-function string get_location_name(string Q5NW) {
+function string get_location_name(string city_key) {
 	if (city_key == "city_yew") {
 		return("the city of Yew");
 	}
@@ -81,8 +81,8 @@ trigger creation {
 	setObjVar(this, "isPrisoner", 0x01);
 
 member string location_code;
-	list Q5JS = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
-	location_code = Q5JS[random(0x00, numInList(Q5JS) - 0x01)];
+	list location_codes = "inn", "tavern", "city", "shrine", "city_yew", "city_vesper", "city_minoc", "city_nujelm", "city_cove", "city_moonglow", "city_magincia", "city_ocllo", "city_serphold", "city_jhelom", "city_skara", "city_trinsic";
+	location_code = location_codes[random(0x00, numInList(location_codes) - 0x01)];
 
 member string location_desc = get_location_name(location_code);
 
@@ -92,17 +92,17 @@ member string villains;
 	} else {
 		villains = getObjVar(this, "questVillains");
 	}
-	obj Q48I = findClosestBBoard(getLocation(this));
-	obj Q58D = createNoResObjectIn(0x0EB0, Q48I);
-	loc Q5M7;
-	string Q496;
-	int Q4QX = getLocalizedDesc(Q496, Q5M7, getLocation(this), getLocation(Q48I));
-	if (!Q4QX) {
-		Q496 = "the woods";
+	obj bboard = findClosestBBoard(getLocation(this));
+	obj post = createNoResObjectIn(0x0EB0, bboard);
+	loc area_loc;
+	string area_name;
+	int found = getLocalizedDesc(area_name, area_loc, getLocation(this), getLocation(bboard));
+	if (!found) {
+		area_name = "the woods";
 	}
-	list postText = rand_kidnap_headline(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", rand_villain_adj() + " " + villains + "!", "We believe that " + getHeShe(this) + " is held in", Q496, getDistance(getLocation(Q48I), getLocation(this)), getDirection(getLocation(Q48I), getLocation(this)) + ".", rand_distress_cry();
-	setObjVar(Q58D, "postText", postText);
-	setObjVar(this, "myBoardPost", Q58D);
+	list postText = rand_kidnap_headline(), "Help us please! " + getName(this) + " hath", "been kidnapped by ", rand_villain_adj() + " " + villains + "!", "We believe that " + getHeShe(this) + " is held in", area_name, getDistance(getLocation(bboard), getLocation(this)), getDirection(getLocation(bboard), getLocation(this)) + ".", rand_distress_cry();
+	setObjVar(post, "postText", postText);
+	setObjVar(this, "myBoardPost", post);
 	return(0x01);
 }
 
@@ -153,23 +153,23 @@ trigger use {
 		return(0x01);
 	}
 	if (hasObjVar(this, "myBoardPost")) {
-		obj Q48K = getObjVar(this, "myBoardPost");
-		deleteObject(Q48K);
+		obj board_post = getObjVar(this, "myBoardPost");
+		deleteObject(board_post);
 	}
 	bark(this, "*The chains are open.*");
 	removeObjVar(this, "isPrisoner");
 	followNpc(this, user, 0x00);
 	setObjVar(this, "myRescuer", user);
-	string Q58D = "I thank thee! If thou dost take me to " + location_desc + ", I am sure that thou wilt be rewarded!";
-	bark(this, Q58D);
+	string thanks_msg = "I thank thee! If thou dost take me to " + location_desc + ", I am sure that thou wilt be rewarded!";
+	bark(this, thanks_msg);
 	callback(this, 0x05, 0x01);
 	return(0x00);
 }
 
 trigger speech("*") {
 	if (hasObjVar(this, "myRescuer")) {
-		obj Q4O5 = getObjVar(this, "myRescuer");
-		if (speaker == Q4O5) {
+		obj rescuer = getObjVar(this, "myRescuer");
+		if (speaker == rescuer) {
 			followNpc(this, speaker, 0x00);
 		}
 	}
@@ -187,18 +187,18 @@ trigger callback(0x01) {
 		return(0x01);
 	}
 	stopFollowing(this);
-	obj Q5MW = getObjVar(this, "myRescuer");
-	string Q58D = "I thank thee, " + getName(Q5MW) + "!";
+	obj rescuer = getObjVar(this, "myRescuer");
+	string thank_msg = "I thank thee, " + getName(rescuer) + "!";
 	removeObjVar(this, "myRescuer");
-	bark(this, Q58D);
+	bark(this, thank_msg);
 	if (!getCompileFlag(0x01)) {
-		if (getNotoriety(Q5MW) < 0x7F) {
-			addNotoriety(Q5MW, 0x01);
+		if (getNotoriety(rescuer) < 0x7F) {
+			addNotoriety(rescuer, 0x01);
 		}
 	} else {
-		changeFame(Q5MW, 0x03E8);
+		changeFame(rescuer, 0x03E8);
 	}
-	obj reward = requestCreateObjectAt(0x0EED, getLocation(Q5MW));
+	obj reward = requestCreateObjectAt(0x0EED, getLocation(rescuer));
 	int success;
 	if (reward != NULL()) {
 		success = requestAddQuantity(reward, random(0x64, 0x01F4));
@@ -210,8 +210,8 @@ trigger callback(0x01) {
 		callback(this, 0xC8, 0x7A);
 		return(0x01);
 	}
-	obj Q491 = getBackpack(Q5MW);
-	success = putObjContainer(reward, Q491);
+	obj backpack = getBackpack(rescuer);
+	success = putObjContainer(reward, backpack);
 	enableBehaviors(this);
 	callback(this, 0xC8, 0x7A);
 	return(0x01);

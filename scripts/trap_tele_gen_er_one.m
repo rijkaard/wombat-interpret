@@ -1,8 +1,8 @@
 trigger enterrange(0x01) {
-	loc Q648;
+	loc dest;
 	if (hasObjVar(this, "toLocation")) {
-		Q648 = getObjVar(this, "toLocation"));
-		if (!teleport(target, Q648)) {
+		dest = getObjVar(this, "toLocation"));
+		if (!teleport(target, dest)) {
 			return(0x01);
 		}
 		return(0x00);

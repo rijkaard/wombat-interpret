@@ -48,7 +48,7 @@ function int apply_chain_lightning(obj user, loc place) {
 }
 
 trigger callback(0x19) {
-	int Q527 = apply_circle_damage(0x02, this, caster, hit_targets, 0x02);
+	int dmg = apply_circle_damage(0x02, this, caster, hit_targets, 0x02);
 	schedule_cleanup(this);
 	return(0x00);
 }

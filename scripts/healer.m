@@ -5,21 +5,21 @@ trigger enterrange(0x03) {
 		return(0x01);
 	}
 	if (isDead(target)) {
-		loc Q4GT = getLocation(target);
-		loc Q5H2 = getLocation(this);
-		int Q6A5 = getZ(Q4GT) - getZ(Q5H2);
-		if (Q6A5 < 0x00) {
-			Q6A5 = Q6A5 * (0x00 - 0x01);
+		loc target_loc = getLocation(target);
+		loc self_loc = getLocation(this);
+		int z_diff = getZ(target_loc) - getZ(self_loc);
+		if (z_diff < 0x00) {
+			z_diff = z_diff * (0x00 - 0x01);
 		}
-		if (Q6A5 > 0x04) {
+		if (z_diff > 0x04) {
 			return(0x01);
 		}
 		if (isOnAnyMulti(target)) {
 			return(0x01);
 		}
 		if (!isFacingPerson(this, target)) {
-			int Q4ID = getDirection(Q5H2, Q4GT);
-			faceHere(this, Q4ID);
+			int dir = getDirection(self_loc, target_loc);
+			faceHere(this, dir);
 		}
 		if (!getCompileFlag(0x01)) {
 			if (getNotorietyLevel(this) > (0x00 - 0x01)) {

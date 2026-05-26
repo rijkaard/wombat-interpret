@@ -13,16 +13,16 @@ trigger objectloaded {
 	return(0x01);
 }
 
-function void debug_corpse_check(obj Q47S, obj corpse) {
+function void debug_corpse_check(obj mob, obj corpse) {
 	if (corpse == NULL()) {
-		bark(Q47S, "CORPSE BAD (flobbitz)");
+		bark(mob, "CORPSE BAD (flobbitz)");
 	} else {
-		bark(Q47S, "CORPSE OK (flobbitz)");
+		bark(mob, "CORPSE OK (flobbitz)");
 	}
 	return();
 }
 
-function void notify_guards(int Q65M, obj user, obj Q5QN) {
+function void notify_guards(int complaint, obj user, obj secondary) {
 	int i;
 	obj guard;
 	list myGuards;

@@ -1,63 +1,63 @@
 inherits globals;
 
 trigger use {
-	int Q435 = 0x052B;
-	int Q436 = 0x0658;
-	int Q56C = 0x1400;
-	int Q56D = 0x1000;
+	int x_origin = 0x052B;
+	int y_origin = 0x0658;
+	int map_width = 0x1400;
+	int map_height = 0x1000;
 	int west = 0x00;
 	int north = 0x00;
-	string Q53T = " E ";
-	string Q52A = " S ";
-	loc Q66V = getLocation(user);
-	int Q66Z = getX(Q66V);
-	int Q670 = getY(Q66V);
-	Q66Z = Q66Z - Q435;
-	Q670 = Q670 - Q436;
-	int Q5RP = (0x0168 * Q66Z) / Q56C;
-	int Q5RQ = (0x0168 * Q670) / Q56D;
-	if (Q5RP > 0x1400) {
+	string lon_dir = " E ";
+	string lat_dir = " S ";
+	loc user_loc = getLocation(user);
+	int rel_x = getX(user_loc);
+	int rel_y = getY(user_loc);
+	rel_x = rel_x - x_origin;
+	rel_y = rel_y - y_origin;
+	int lon_deg = (0x0168 * rel_x) / map_width;
+	int lat_deg = (0x0168 * rel_y) / map_height;
+	if (lon_deg > 0x1400) {
 		barkTo(user, user, "You can't use a sextant here.");
 		return(0x00);
 	}
-	if (Q5RQ > 0x1000) {
+	if (lat_deg > 0x1000) {
 		barkTo(user, user, "You can't use a sextant here.");
 		return(0x00);
 	}
-	int Q57C = ((0x5460 * Q66Z) / Q56C) % 0x3C;
-	int Q57D = ((0x5460 * Q670) / Q56D) % 0x3C;
-	if (Q5RP < 0x00) {
+	int lon_min = ((0x5460 * rel_x) / map_width) % 0x3C;
+	int lat_min = ((0x5460 * rel_y) / map_height) % 0x3C;
+	if (lon_deg < 0x00) {
 		west = 0x01;
-		Q53T = " W ";
-		Q5RP = Q5RP * (0x00 - 0x01);
-		Q57C = Q57C * (0x00 - 0x01);
+		lon_dir = " W ";
+		lon_deg = lon_deg * (0x00 - 0x01);
+		lon_min = lon_min * (0x00 - 0x01);
 	}
-	if (Q5RP > 0xB4) {
+	if (lon_deg > 0xB4) {
 		west = 0x01;
-		Q53T = " W ";
-		Q5RP = 0x0168 - Q5RP;
-		if (Q57C > 0x00) {
-			Q5RP--;
+		lon_dir = " W ";
+		lon_deg = 0x0168 - lon_deg;
+		if (lon_min > 0x00) {
+			lon_deg--;
 		}
 	}
-	if (Q5RQ < 0x00) {
+	if (lat_deg < 0x00) {
 		north = 0x01;
-		Q52A = " N ";
-		Q5RQ = Q5RQ * (0x00 - 0x01);
-		Q57D = Q57D * (0x00 - 0x01);
+		lat_dir = " N ";
+		lat_deg = lat_deg * (0x00 - 0x01);
+		lat_min = lat_min * (0x00 - 0x01);
 	}
-	if (Q5RQ > 0xB4) {
+	if (lat_deg > 0xB4) {
 		north = 0x01;
-		Q52A = " N ";
-		Q5RQ = 0x0168 - Q5RQ;
-		if (Q57D > 0x00) {
-			Q5RQ--;
+		lat_dir = " N ";
+		lat_deg = 0x0168 - lat_deg;
+		if (lat_min > 0x00) {
+			lat_deg--;
 		}
 	}
-	string Q5X0 = Q5RP;
-	string Q5X1 = Q5RQ;
-	string Q5WT = Q57C;
-	string Q5WU = Q57D;
-	barkTo(user, user, Q5X1 + "o " + Q5WU + "'" + Q52A + Q5X0 + "o " + Q5WT + "'" + Q53T);
+	string lon_deg_str = lon_deg;
+	string lat_deg_str = lat_deg;
+	string lon_min_str = lon_min;
+	string lat_min_str = lat_min;
+	barkTo(user, user, lat_deg_str + "o " + lat_min_str + "'" + lat_dir + lon_deg_str + "o " + lon_min_str + "'" + lon_dir);
 	return(0x00);
 }

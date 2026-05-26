@@ -18,19 +18,19 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	clearList(tracked_targets);
 	callback(this, 0x0A, 0x4D);
-	int Q4Q1;
-	Q4Q1 = testSkill(this, 0x26);
-	int Q5TE = getSkillLevel(this, 0x26);
-	if (Q5TE == 0x00) {
+	int skill_result;
+	skill_result = testSkill(this, 0x26);
+	int skill_level = getSkillLevel(this, 0x26);
+	if (skill_level == 0x00) {
 		systemMessage(this, "Tracking failed.");
 		return(0x00);
 	}
-	loc Q66U = getLocation(this);
-	loc Q469;
-	list Q57U;
-	int Q61W;
-	list Q643 = 0x2122, "Animals", 0x20D8, "Creatures", 0x2106, "People";
-	selectType(this, this, 0x25, "What do you wish to track?", Q643);
+	loc here = getLocation(this);
+	loc target_loc;
+	list nearby;
+	int count;
+	list type_menu = 0x2122, "Animals", 0x20D8, "Creatures", 0x2106, "People";
+	selectType(this, this, 0x25, "What do you wish to track?", type_menu);
 	cleanup();
 	return(0x00);
 }
@@ -48,12 +48,12 @@ trigger typeselected(0x29) {
 	}
 	if (0x00) {
 		printList(tracked_targets);
-		obj Q4XN;
-		string Q5WR;
+		obj m_target;
+		string target_str;
 		for (int i = 0x00; i < numInList(tracked_targets); i++) {
-			Q4XN = tracked_targets[i];
-			Q5WR = objToStr(Q4XN);
-			debugMessage("" + Q5WR + " " + getObjType(Q4XN) + " " + getName(Q4XN));
+			m_target = tracked_targets[i];
+			target_str = objToStr(m_target);
+			debugMessage("" + target_str + " " + getObjType(m_target) + " " + getName(m_target));
 		}
 		debugMessage("listindex = " + (listindex - 0x01));
 		debugMessage("yes, I put it up after adding the clearlist");
@@ -74,8 +74,8 @@ function void cleanup() {
 	return();
 }
 
-function void append_direction(string description, loc Q4VS, loc there) {
-	int dir = getDirectionInternal(Q4VS, there);
+function void append_direction(string description, loc here, loc there) {
+	int dir = getDirectionInternal(here, there);
 	switch(dir) {
 	case 0x00
 		description = description + "to the North.";

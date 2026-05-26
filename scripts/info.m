@@ -11,7 +11,7 @@ function void show_debug_info(obj usedon, obj user) {
 	int mod;
 	int wc_extra;
 	if (isContainer(usedon)) {
-		int Q4Q1 = openContainer(user, usedon);
+		int opened = openContainer(user, usedon);
 		list contents;
 		getContents(contents, usedon);
 		systemMessage(user, "# Items contained=" + numInList(contents));

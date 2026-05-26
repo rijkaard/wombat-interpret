@@ -1,6 +1,6 @@
 inherits globals;
 
-function int get_toggled_type(int Q5F8) {
+function int get_toggled_type(int obj_type) {
 	int toggled_type;
 	if (obj_type == 0x1092) {
 		toggled_type = 0x1091;
@@ -18,8 +18,8 @@ function int get_toggled_type(int Q5F8) {
 }
 
 trigger use {
-	int Q5F8 = getObjType(this);
-	int Q63F = get_toggled_type(getObjType(this));
-	setType(this, Q63F);
+	int cur_type = getObjType(this);
+	int toggle_id = get_toggled_type(getObjType(this));
+	setType(this, toggle_id);
 	return(0x01);
 }

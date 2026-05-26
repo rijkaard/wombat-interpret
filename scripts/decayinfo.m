@@ -4,19 +4,19 @@ trigger use {
 }
 
 trigger targetobj {
-	int Q63B;
-	string Q63C;
-	string Q5N7;
-	Q63C = objToStr(usedon);
-	concat(Q5N7, Q63C);
-	concat(Q5N7, " ");
-	Q63B = getDecayCount(usedon);
-	Q63C = Q63B;
-	concat(Q5N7, Q63C);
-	concat(Q5N7, " ");
-	Q63B = getDecayMax(usedon);
-	Q63C = Q63B;
-	concat(Q5N7, Q63C);
-	barkTo(usedon, user, Q5N7);
+	int n;
+	string s;
+	string msg;
+	s = objToStr(usedon);
+	concat(msg, s);
+	concat(msg, " ");
+	n = getDecayCount(usedon);
+	s = n;
+	concat(msg, s);
+	concat(msg, " ");
+	n = getDecayMax(usedon);
+	s = n;
+	concat(msg, s);
+	barkTo(usedon, user, msg);
 	return(0x01);
 }

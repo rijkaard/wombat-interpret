@@ -4,19 +4,19 @@ member obj pending_close_plank;
 
 member int pending_close_plank_type;
 
-function void register_plank(obj Q5IP) {
+function void register_plank(obj plank) {
 	obj ship = getMultiSlaveId(plank);
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(ship, "myhousedoors")) {
-		getObjListVar(Q5Z5, ship, "myhousedoors");
+		getObjListVar(doors, ship, "myhousedoors");
 	}
-	appendToList(Q5Z5, plank);
-	setObjVar(ship, "myhousedoors", Q5Z5);
+	appendToList(doors, plank);
+	setObjVar(ship, "myhousedoors", doors);
 	return;
 }
 
 trigger creation {
-	int Q5NC = set_lock_level(this, 0x0100, 0x0100);
+	int lock_level = set_lock_level(this, 0x0100, 0x0100);
 	apply_lock(this);
 	pending_close_plank = NULL();
 	pending_close_plank_type = 0x00;
@@ -24,7 +24,7 @@ trigger creation {
 	return(0x01);
 }
 
-function int is_raised_plank_type(int Q5T4, int Q65M) {
+function int is_raised_plank_type(int side, int obj_type) {
 	switch(side) {
 	case 0x00
 		switch(obj_type) {
@@ -50,7 +50,7 @@ function int is_raised_plank_type(int Q5T4, int Q65M) {
 	return(0x00);
 }
 
-function int is_open_plank_type(int Q5T4, int Q65M) {
+function int is_open_plank_type(int side, int obj_type) {
 	switch(side) {
 	case 0x00
 		switch(obj_type) {
@@ -74,7 +74,7 @@ function int is_open_plank_type(int Q5T4, int Q65M) {
 	return(0x00);
 }
 
-function int get_toggled_plank_type(int Q5T4, int Q65M) {
+function int get_toggled_plank_type(int side, int obj_type) {
 	switch(side) {
 	case 0x00
 		switch(obj_type) {
@@ -120,7 +120,7 @@ function int get_toggled_plank_type(int Q5T4, int Q65M) {
 	return(obj_type);
 }
 
-function void update_plank_state(int Q5T4, obj Q5IB) {
+function void update_plank_state(int plank_type, obj plank) {
 	setType(plank, get_toggled_plank_type(plank_type, getObjType(plank)));
 	int not_lockable = hasObjVar(plank, "notLockable");
 	int is_open = is_open_plank_type(plank_type, getObjType(plank));
@@ -134,7 +134,7 @@ function void update_plank_state(int Q5T4, obj Q5IB) {
 	return;
 }
 
-function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
+function void toggle_plank_and_schedule_close(int plank_type, obj plank, int is_locked) {
 	update_plank_state(plank_type, plank);
 	if ((is_locked) && (pending_close_plank == NULL())) {
 		pending_close_plank_type = plank_type;
@@ -144,7 +144,7 @@ function void toggle_plank_and_schedule_close(int Q5T4, obj Q5IB, int Q50S) {
 	return;
 }
 
-function int handle_plank_use(int Q5T4, obj Q5IB, obj user) {
+function int handle_plank_use(int plank_type, obj plank, obj user) {
 	try_refresh_decay_on_use(plank, user, "ship");
 	reveal_impl(user, 0x00);
 	int on_ship = isOnMulti(user, getMultiSlaveId(plank));
@@ -177,14 +177,14 @@ function int handle_plank_use(int Q5T4, obj Q5IB, obj user) {
 	return(0x01);
 }
 
-function void update_plank_on_recycle(int Q5T4, obj Q5IB, int oldtype) {
+function void update_plank_on_recycle(int plank_type, obj plank, int oldtype) {
 	if (is_open_plank_type(plank_type, oldtype)) {
 		update_plank_state(plank_type, plank);
 	}
 	return;
 }
 
-function int teleport_off_plank(obj lock_obj, loc place, int Q4ID, int num) {
+function int teleport_off_plank(obj mobile, loc place, int dir, int num) {
 	int result;
 	loc candidate_loc = place;
 	setZ(candidate_loc, getZ(candidate_loc) + 0x0F);
@@ -209,7 +209,7 @@ function int teleport_off_plank(obj lock_obj, loc place, int Q4ID, int num) {
 	return(0x00);
 }
 
-function int handle_plank_enter(int Q5T4, obj Q5IP, obj Q5HY) {
+function int handle_plank_enter(int plank_type, obj plank, obj mobile) {
 	obj ship = getMultiSlaveId(plank);
 	int ship_dir = getObjVar(ship, "myshipdir");
 	ship_dir = ship_dir * 0x02;
@@ -237,7 +237,7 @@ function int handle_plank_enter(int Q5T4, obj Q5IP, obj Q5HY) {
 	return(0x01);
 }
 
-function int set_plank_state_var(obj Q5IP, int Q5T4, string Q677) {
+function int set_plank_state_var(obj plank, int plank_type, string var_name) {
 	obj ship = getMultiSlaveId(plank);
 	if (is_open_plank_type(plank_type, getObjType(plank))) {
 		setObjVar(ship, var_name, 0x01);
@@ -263,20 +263,20 @@ function void play_music_to_crew(obj ship) {
 }
 
 trigger callback(0x55) {
-	int Q5T4 = pending_close_plank_type;
-	obj Q5IB = pending_close_plank;
+	int plank_type = pending_close_plank_type;
+	obj plank = pending_close_plank;
 	if (pending_close_plank != NULL()) {
-		if (is_open_plank_type(Q5T4, getObjType(Q5IB))) {
-			if (areObjectsOn(Q5IB)) {
-				callback(Q5IB, 0x03, 0x55);
+		if (is_open_plank_type(plank_type, getObjType(plank))) {
+			if (areObjectsOn(plank)) {
+				callback(plank, 0x03, 0x55);
 				return(0x01);
 			}
-			update_plank_state(Q5T4, Q5IB);
-			string Q677 = "shiprightplank";
-			if (Q5T4) {
-				Q677 = "shipleftplank";
+			update_plank_state(plank_type, plank);
+			string var_name = "shiprightplank";
+			if (plank_type) {
+				var_name = "shipleftplank";
 			}
-			int Q527 = set_plank_state_var(this, Q5T4, Q677);
+			int result = set_plank_state_var(this, plank_type, var_name);
 		}
 		pending_close_plank = NULL();
 		pending_close_plank_type = 0x00;
@@ -284,7 +284,7 @@ trigger callback(0x55) {
 	return(0x01);
 }
 
-function void handle_ghost_plank_use(int Q5T4, obj Q5IB, obj user) {
+function void handle_ghost_plank_use(int plank_type, obj plank, obj user) {
 	if (isDead(user) && isManifesting(user)) {
 		int is_open = is_open_plank_type(plank_type, getObjType(plank));
 		if (!is_open) {

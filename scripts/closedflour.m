@@ -1,8 +1,8 @@
 inherits globals;
 
 trigger use {
-	int Q62A = getObjType(this);
-	switch(Q62A) {
+	int obj_type = getObjType(this);
+	switch(obj_type) {
 	case 0x1039
 		setType(this, 0x103A);
 		attachScript(this, "4154");

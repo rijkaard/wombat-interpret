@@ -17,20 +17,20 @@ trigger enterrange(0x01) {
 }
 
 trigger callback(0x24) {
-	list Q67G;
-	getPlayersInRange(Q67G, getLocation(this), 0x01);
-	if (!numInList(Q67G) == 0x00) {
-		for (int i = 0x00; i < numInList(Q67G); i++) {
+	list players;
+	getPlayersInRange(players, getLocation(this), 0x01);
+	if (!numInList(players) == 0x00) {
+		for (int i = 0x00; i < numInList(players); i++) {
 			if (hasObjVar(this, "armed")) {
-				loseHP(Q67G[i], dice(0x0A, 0x14));
+				loseHP(players[i], dice(0x0A, 0x14));
 			}
 		}
 		callback(this, 0x01, 0x24);
 		return(0x00);
 	}
-	clearList(Q67G);
-	getPlayersInRange(Q67G, getLocation(this), 0x1E);
-	if (numInList(Q67G) == 0x00) {
+	clearList(players);
+	getPlayersInRange(players, getLocation(this), 0x1E);
+	if (numInList(players) == 0x00) {
 		setType(this, 0x1116);
 		if (hasObjVar(this, "armed")) {
 			removeObjVar(this, "armed");

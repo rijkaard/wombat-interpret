@@ -1,14 +1,14 @@
-function int can_start_cast(obj Q68S) {
+function int can_start_cast(obj user_obj) {
 	list f_args;
 	int result = messageret(this, user_obj, "spellcanstartcast", f_args);
 	return(result);
 }
 
-function int is_equipped(obj Q68S, obj Q67Y) {
+function int is_equipped(obj user_obj, obj item) {
 	return(hasObjEquipped(user_obj, item));
 }
 
-function int can_use_wand(obj Q68S, obj Q67Y) {
+function int can_use_wand(obj user_obj, obj item) {
 	if (hasObjEquipped(user_obj, item)) {
 		if (can_start_cast(user_obj)) {
 			return(0x01);

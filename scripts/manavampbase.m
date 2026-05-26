@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_mana_vampire(obj user, obj usedon, int Q5NM) {
+function int apply_mana_vampire(obj user, obj usedon, int is_reflected) {
 	int success = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		loc user_loc = getLocation(user);

@@ -23,11 +23,11 @@ member int sequence_active;
 forward void start_sequence();
 
 trigger message("activate") {
-	list Q5Y2;
+	list mobs;
 	int i = 0x00;
 	marker = this;
-	getMobsAt(Q5Y2, getLocation(this));
-	subject = Q5Y2[i];
+	getMobsAt(mobs, getLocation(this));
+	subject = mobs[i];
 	start_sequence();
 	return(0x00);
 }

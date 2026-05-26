@@ -5,7 +5,7 @@ trigger creation {
 	return(0x01);
 }
 
-function void remove_paralysis(obj Q4XN) {
+function void remove_paralysis(obj m_target) {
 	setMobFlag(m_target, 0x02, 0x00);
 	systemMessage(m_target, "You can move!");
 	detachScript(m_target, "rempara");

@@ -1,23 +1,23 @@
 inherits guildbase;
 
 trigger message("checkGuildRequirements") {
-	int Q56Y = 0x01;
+	int met = 0x01;
 	if (getFameLevel(this) < 0x03) {
-		Q56Y = 0x00;
+		met = 0x00;
 	} else {
 		if (isMurderer(this)) {
-			Q56Y = 0x00;
+			met = 0x00;
 		}
 	}
-	setObjVar(this, "metGuildRequirements", Q56Y);
+	setObjVar(this, "metGuildRequirements", met);
 	return(0x01);
 }
 
 function void removedFromSpecialGuild() {
-	obj Q5RU = getItemAtSlot(this, 0x02);
-	if (Q5RU != NULL()) {
+	obj shield = getItemAtSlot(this, 0x02);
+	if (shield != NULL()) {
 		list args;
-		message(Q5RU, "destroyVirtueShield", args);
+		message(shield, "destroyVirtueShield", args);
 	}
 	setDefaultReturn(0x01);
 	detachScript(this, get_guild_script(get_guild_type()));

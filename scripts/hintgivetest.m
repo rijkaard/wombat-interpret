@@ -45,8 +45,8 @@ function string get_rumor_text(obj this) {
 			result = result + desc;
 			result = result + ", ";
 		}
-		loc Q4VS = getLocation(this);
-		string dir = getDirection(Q4VS, dest);
+		loc my_loc = getLocation(this);
+		string dir = getDirection(my_loc, dest);
 		result = result + dir;
 		result = result + ".";
 	} else {
@@ -129,18 +129,18 @@ function string get_hint_debug_text(obj this) {
 trigger speech("*") {
 	list args;
 	split(args, arg);
-	string Q698;
+	string word;
 	string hint;
-	int Q55T = numInList(args);
+	int num_args = numInList(args);
 	int i;
-	for (i = 0x00; i < Q55T; i++) {
-		Q698 = args[i];
-		if (Q698 == "hint") {
+	for (i = 0x00; i < num_args; i++) {
+		word = args[i];
+		if (word == "hint") {
 			hint = get_rumor_text(this);
 			bark(this, hint);
 			return(0x01);
 		}
-		if (Q698 == "hinttest") {
+		if (word == "hinttest") {
 			hint = get_hint_debug_text(this);
 			bark(this, hint);
 			return(0x01);

@@ -1,4 +1,4 @@
-function int apply_trap_effect(int Q443, obj victim, int Q673, int Q674, int Q675) {
+function int apply_trap_effect(int effect_type, obj victim, int p1, int p2, int p3) {
 	int damage;
 	obj m_target = victim;
 	string msg = effect_type;

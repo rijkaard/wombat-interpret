@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_poison_effect(obj user, obj usedon, int Q5NM) {
+function int apply_poison_effect(obj user, obj usedon, int reverse) {
 	int poison_applied = 0x00;
 	if (is_targetable_mobile(usedon)) {
 		int poison_level;

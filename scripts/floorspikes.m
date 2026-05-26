@@ -6,7 +6,7 @@ trigger creation {
 }
 
 trigger enterrange(0x00) {
-	list Q5DQ;
+	list mobs;
 	if (!hasObjVar(this, "disarmed")) {
 		setType(this, 0x11A1);
 		sfx(getLocation(this), 0x022C, 0x00);
@@ -19,16 +19,16 @@ trigger enterrange(0x00) {
 }
 
 trigger message("fs_disarm") {
-	int Q5DQ;
+	int unused;
 	if (!hasObjVar(this, "disarmed")) {
 		setType(this, 0x11A0);
-		setObjVar(this, "disarmed", Q5DQ);
+		setObjVar(this, "disarmed", unused);
 	}
 	return(0x00);
 }
 
 trigger message("fs_reload") {
-	int Q5DQ;
+	int unused;
 	if (hasObjVar(this, "disarmed")) {
 		setType(this, 0x11A0);
 		removeObjVar(this, "disarmed");
@@ -37,7 +37,7 @@ trigger message("fs_reload") {
 }
 
 trigger callback(0x2F) {
-	int Q5DQ;
+	int unused;
 	if (hasObjVar(this, "disarmed")) {
 		setType(this, 0x11A0);
 		removeObjVar(this, "disarmed");

@@ -1,8 +1,8 @@
 inherits spelskil;
 
 trigger creation {
-	int Q4G7 = getWeaponMaxHP(this);
-	int Q5BV = Q4G7 + 0x1E;
-	int dummy = setWeaponMaxHP(this, Q5BV);
+	int max_hp = getWeaponMaxHP(this);
+	int new_max_hp = max_hp + 0x1E;
+	int dummy = setWeaponMaxHP(this, new_max_hp);
 	return(0x00);
 }

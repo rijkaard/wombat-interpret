@@ -12,13 +12,13 @@ trigger use {
 member obj m_placer = user;
 
 member obj myHome;
-	obj Q4UO;
+	obj multi;
 	if (hasObjVar(m_placer, "guildstoneId")) {
 		barkTo(m_placer, m_placer, "You must resign from your current guild before founding another!");
 		return(0x00);
 	}
-	Q4UO = isAnyMultiBelow(getLocation(m_placer));
-	myHome = Q4UO;
+	multi = isAnyMultiBelow(getLocation(m_placer));
+	myHome = multi;
 	if (myHome == NULL()) {
 		barkTo(m_placer, m_placer, "You can only place a guildstone in a house or on a ship.");
 		return(0x00);
@@ -44,8 +44,8 @@ trigger textentry(0x1B) {
 		return(0x00);
 	}
 	if (button != 0x00) {
-		list Q53D = text, 0x01;
-		multiMessageToLoc(placement_loc, "requestChangeName", Q53D);
+		list msg_args = text, 0x01;
+		multiMessageToLoc(placement_loc, "requestChangeName", msg_args);
 		return(0x00);
 	}
 	barkTo(m_placer, m_placer, "Placement of guildstone cancelled.");
@@ -53,19 +53,19 @@ trigger textentry(0x1B) {
 }
 
 trigger message("cannotChangeName") {
-	list Q4E0;
-	copyList(Q4E0, args);
-	string Q58D;
-	string Q5C2 = Q4E0[0x01];
-	Q58D = "There is already a guild named " + Q5C2 + " on this shard.";
-	barkTo(m_placer, m_placer, Q58D);
+	list arg_list;
+	copyList(arg_list, args);
+	string msg;
+	string name = arg_list[0x01];
+	msg = "There is already a guild named " + name + " on this shard.";
+	barkTo(m_placer, m_placer, msg);
 	return(0x01);
 }
 
 trigger message("canChangeName") {
 	string name = args[0x00];
-	string Q58D = "A new guild hath been founded, to be called " + name + "!";
-	barkTo(m_placer, m_placer, Q58D);
+	string msg = "A new guild hath been founded, to be called " + name + "!";
+	barkTo(m_placer, m_placer, msg);
 	obj guild = createNoResObjectAt(0x0ED5, place);
 	if (!try_set_guildstone(myHome, guild)) {
 		barkTo(m_placer, m_placer, "Only one guildstone may reside in on a given house or ship.");

@@ -10,20 +10,20 @@ member loc blade_south_loc;
 
 trigger creation {
 	setObjVar(this, "isTrapped", 0x01);
-	loc Q4VS = getLocation(this);
-	int x = getX(Q4VS);
-	int y = getY(Q4VS);
+	loc here = getLocation(this);
+	int x = getX(here);
+	int y = getY(here);
 	obj_type = getObjType(this);
 	switch(obj_type) {
 	case 0x1116
-		blade_east_loc = Q4VS;
-		setX(blade_east_loc, getX(Q4VS) + 0x01);
+		blade_east_loc = here;
+		setX(blade_east_loc, getX(here) + 0x01);
 		x = getX(blade_east_loc);
 		y = getY(blade_east_loc);
 		break;
 	case 0x1103
-		blade_south_loc = Q4VS;
-		setY(blade_south_loc, getY(Q4VS) + 0x01);
+		blade_south_loc = here;
+		setY(blade_south_loc, getY(here) + 0x01);
 		break;
 	}
 	return(0x00);
@@ -31,7 +31,7 @@ trigger creation {
 
 trigger message("activate") {
 	obj_type = getObjType(this);
-	loc Q4VS = getLocation(this);
+	loc location = getLocation(this);
 	is_active = 0x01;
 	if (hasObjVar(this, "disarmed")) {
 		switch(obj_type) {
@@ -54,21 +54,21 @@ trigger message("activate") {
 	} else {
 		switch(obj_type) {
 		case 0x1103
-			doLocAnimation(Q4VS, 0x1104, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(location, 0x1104, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x1116
-			doLocAnimation(Q4VS, 0x1117, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(location, 0x1117, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x11AC
-			doLocAnimation(Q4VS, 0x11AD, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(location, 0x11AD, 0x03, 0x06, 0x00, 0x00);
 			break;
 		case 0x11B1
-			doLocAnimation(Q4VS, 0x11B2, 0x03, 0x06, 0x00, 0x00);
+			doLocAnimation(location, 0x11B2, 0x03, 0x06, 0x00, 0x00);
 			break;
 		default
 			break;
 		}
-		sfx(Q4VS, 0x021C, 0x00);
+		sfx(location, 0x021C, 0x00);
 		shortcallback(this, 0x02, 0x23);
 	}
 	return(0x00);
@@ -76,24 +76,24 @@ trigger message("activate") {
 
 trigger message("deactivate") {
 	obj_type = getObjType(this);
-	loc Q4VS = getLocation(this);
+	loc trap_loc = getLocation(this);
 	is_active = 0x00;
 	switch(obj_type) {
 	case 0x1107
 		setType(this, 0x1103);
-		doLocAnimation(Q4VS, 0x1106, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(trap_loc, 0x1106, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x111A
 		setType(this, 0x1116);
-		doLocAnimation(Q4VS, 0x1119, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(trap_loc, 0x1119, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x11B0
 		setType(this, 0x11AC);
-		doLocAnimation(Q4VS, 0x11AF, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(trap_loc, 0x11AF, 0x03, 0x05, 0x00, 0x00);
 		break;
 	case 0x11B5
 		setType(this, 0x11B1);
-		doLocAnimation(Q4VS, 0x11B4, 0x03, 0x05, 0x00, 0x00);
+		doLocAnimation(trap_loc, 0x11B4, 0x03, 0x05, 0x00, 0x00);
 		break;
 	default
 		break;
@@ -102,34 +102,34 @@ trigger message("deactivate") {
 }
 
 trigger enterrange(0x01) {
-	list Q67M;
+	list mobs;
 	int i;
 	obj_type = getObjType(this);
-	loc Q4VS = getLocation(this);
+	loc location = getLocation(this);
 	if (hasObjVar(this, "disarmed")) {
 		callback(this, 0x64, 0x2F);
 	} else {
 		switch(obj_type) {
 		case 0x1116
-			getMobsAt(Q67M, blade_east_loc);
-			int Q5E1 = numInList(Q67M);
-			if (numInList(Q67M) > 0x00) {
+			getMobsAt(mobs, blade_east_loc);
+			int mob_count = numInList(mobs);
+			if (numInList(mobs) > 0x00) {
 				setType(this, 0x1117);
-				for (i = 0x00; i < numInList(Q67M); i++) {
-					loseHP(Q67M[i], dice(0x02, 0x14));
+				for (i = 0x00; i < numInList(mobs); i++) {
+					loseHP(mobs[i], dice(0x02, 0x14));
 				}
-				sfx(Q4VS, 0x021C, 0x00);
+				sfx(location, 0x021C, 0x00);
 				shortcallback(this, 0x02, 0x24);
 			}
 			break;
 		case 0x1103
-			getMobsAt(Q67M, blade_south_loc);
-			if (numInList(Q67M) > 0x00) {
+			getMobsAt(mobs, blade_south_loc);
+			if (numInList(mobs) > 0x00) {
 				setType(this, 0x1102);
-				for (i = 0x00; i < numInList(Q67M); i++) {
-					loseHP(Q67M[i], dice(0x02, 0x14));
+				for (i = 0x00; i < numInList(mobs); i++) {
+					loseHP(mobs[i], dice(0x02, 0x14));
 				}
-				sfx(Q4VS, 0x021C, 0x00);
+				sfx(location, 0x021C, 0x00);
 				shortcallback(this, 0x02, 0x24);
 			}
 			break;
@@ -145,7 +145,7 @@ trigger enterrange(0x01) {
 }
 
 trigger enterrange(0x00) {
-	loc Q4VS = getLocation(this);
+	loc pos = getLocation(this);
 	if (!hasObjVar(this, "disarmed")) {
 		switch(obj_type) {
 		case 0x1116
@@ -155,13 +155,13 @@ trigger enterrange(0x00) {
 		case 0x11AC
 			setType(this, 0x11AD);
 			loseHP(target, dice(0x02, 0x14));
-			sfx(Q4VS, 0x021C, 0x00);
+			sfx(pos, 0x021C, 0x00);
 			shortcallback(this, 0x02, 0x24);
 			break;
 		case 0x11B2
 			setType(this, 0x11B3);
 			loseHP(target, dice(0x02, 0x14));
-			sfx(Q4VS, 0x021C, 0x00);
+			sfx(pos, 0x021C, 0x00);
 			shortcallback(this, 0x02, 0x24);
 			break;
 		default
@@ -196,34 +196,34 @@ trigger callback(0x23) {
 }
 
 trigger callback(0x24) {
-	loc Q4VS = getLocation(this);
-	list Q67G;
+	loc pos = getLocation(this);
+	list mobs;
 	switch(obj_type) {
 	case 0x1117
-		getMobsAt(Q67G, Q4VS);
+		getMobsAt(mobs, pos);
 		break;
 	case 0x1104
-		getMobsAt(Q67G, Q4VS);
+		getMobsAt(mobs, pos);
 		break;
 	case 0x11AD
-		getMobsAt(Q67G, Q4VS);
+		getMobsAt(mobs, pos);
 		break;
 	case 0x11B2
-		getMobsAt(Q67G, Q4VS);
+		getMobsAt(mobs, pos);
 		break;
 	default
 		break;
 	}
-	if (numInList(Q67G) > 0x00) {
-		for (int i = 0x00; i < numInList(Q67G); i++) {
+	if (numInList(mobs) > 0x00) {
+		for (int i = 0x00; i < numInList(mobs); i++) {
 			if (!hasObjVar(this, "disarmed")) {
-				loseHP(Q67G[i], dice(0x02, 0x14));
+				loseHP(mobs[i], dice(0x02, 0x14));
 			}
 		}
 		shortcallback(this, 0x02, 0x24);
 		return(0x00);
 	}
-	if ((is_active == 0x00) || (numInList(Q67G) == 0x00)) {
+	if ((is_active == 0x00) || (numInList(mobs) == 0x00)) {
 		list args;
 		message(this, "deactivate", args);
 		return(0x00);

@@ -27,7 +27,7 @@ function void attach_naked_hack_to_crew(obj ship) {
 	return();
 }
 
-function int check_move_steps(obj Q5AK, int Q4IE, int Q58B) {
+function int check_move_steps(obj ship, int dir, int steps) {
 	loc location;
 	int result;
 	location = getLocation(ship);
@@ -46,20 +46,20 @@ function int check_move_steps(obj Q5AK, int Q4IE, int Q58B) {
 	return(result);
 }
 
-function int resolve_move_dir(obj ship, int Q5M5) {
+function int resolve_move_dir(obj ship, int rel_dir) {
 	int ship_dir = getObjVar(ship, "myshipdir");
 	return((((ship_dir * 0x02) + rel_dir) % 0x08));
 }
 
-function int move_ship_relative(obj Q5AK, int Q4IE, int Q58B) {
+function int move_ship_relative(obj ship, int direction_offset, int move_distance) {
 	return(check_move_steps(ship, resolve_move_dir(ship, direction_offset), move_distance));
 }
 
-function int calc_multi_index(int myshiptype, int Q4IE) {
+function int calc_multi_index(int myshiptype, int dir) {
 	return(0x00 + (myshiptype * 0x04) + (dir * 0x01));
 }
 
-function int rotate_ship(obj Q5AK, int Q4IE, int Q4AG) {
+function int rotate_ship(obj ship, int dir, int rot_type) {
 	string name;
 	int myshiptype = getObjVar(ship, "myshiptype");
 	int multi_idx = 0x00 + (myshiptype * 0x04) + (dir * 0x01);
@@ -70,7 +70,7 @@ function int rotate_ship(obj Q5AK, int Q4IE, int Q4AG) {
 	return(result);
 }
 
-function obj try_place_ship(int Q5SR, int Q4ID, loc place) {
+function obj try_place_ship(int ship_type, int dir, loc place) {
 	placement_elev = (0x00 - 0x06);
 	int z_offset = 0x00;
 	z_offset--;
@@ -84,7 +84,7 @@ function obj try_place_ship(int Q5SR, int Q4ID, loc place) {
 	return(ship);
 }
 
-function obj create_ship_at(int Q5SR, loc place) {
+function obj create_ship_at(int ship_size, loc place) {
 	obj ship;
 	int initial_dir = 0x05;
 	ship = try_place_ship(ship_size, 0x00, place);
@@ -101,7 +101,7 @@ function obj create_ship_at(int Q5SR, loc place) {
 	return(ship);
 }
 
-function int has_ship_command(obj Q62O) {
+function int has_ship_command(obj tillerman) {
 	return(hasObjVar(tillerman, "shipcommand"));
 }
 
@@ -113,7 +113,7 @@ function int is_ship_moving(obj ship) {
 	return(has_ship_command(tillerman));
 }
 
-function int move_ship_or_map_switch(obj ship, int Q5M5, obj Q62O) {
+function int move_ship_or_map_switch(obj ship, int direction_offset, obj tillerman) {
 	int direction = resolve_move_dir(ship, direction_offset);
 	int multi_type = getMultiType(ship);
 	loc min_bounds;
@@ -197,7 +197,7 @@ function int move_ship_or_map_switch(obj ship, int Q5M5, obj Q62O) {
 	return(moveMultiMapSwitch(ship, dest, multi_check_flags));
 }
 
-function int calc_ship_value(int Q65M) {
+function int calc_ship_value(int ship_type) {
 	int multi_type_idx = 0x00 + (ship_type * 0x04);
 	return(getNumInMultiType(multi_type_idx) * 0xDC);
 }

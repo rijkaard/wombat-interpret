@@ -1,22 +1,22 @@
 trigger creation {
-	int Q4AY = random(0x01, 0x05);
-	if (Q4AY == 0x01) {
+	int role = random(0x01, 0x05);
+	if (role == 0x01) {
 		addFragment(this, "actor");
 		return(0x00);
 	}
-	if (Q4AY == 0x02) {
+	if (role == 0x02) {
 		addFragment(this, "beggar");
 		return(0x00);
 	}
-	if (Q4AY == 0x03) {
+	if (role == 0x03) {
 		addFragment(this, "gypsy");
 		return(0x00);
 	}
-	if (Q4AY == 0x04) {
+	if (role == 0x04) {
 		addFragment(this, "artist");
 		return(0x00);
 	}
-	if (Q4AY == 0x05) {
+	if (role == 0x05) {
 		addFragment(this, "laborer");
 		return(0x00);
 	}
@@ -24,19 +24,19 @@ trigger creation {
 }
 
 trigger acquiredesire {
-	int Q5IR;
+	int guild_rank;
 	obj thief;
 	if (isPlayer(target)) {
 		if (hasObjVar(target, "guildMember")) {
-			Q5IR = getObjVar(target, "guildMember");
+			guild_rank = getObjVar(target, "guildMember");
 		}
-		if (Q5IR == 0x03) {
+		if (guild_rank == 0x03) {
 			return(0x01);
 		} else {
-			int Q5IQ = getMoney(target);
-			int Q4PL = Q5IQ / 0x14;
-			thief = takeMoney(target, Q4PL);
-			string Q5WP = Q4PL;
+			int total_money = getMoney(target);
+			int steal_amt = total_money / 0x14;
+			thief = takeMoney(target, steal_amt);
+			string amt_str = steal_amt;
 			barkTo(this, target, "pilfered");
 			stopFollowing(this);
 			runAway(this, target);

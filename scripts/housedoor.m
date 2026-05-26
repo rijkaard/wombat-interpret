@@ -1,15 +1,15 @@
 inherits housestuff;
 
 trigger creation {
-	int Q53S = set_lock_level(this, 0x0100, 0x0100);
-	obj Q5AK = getMultiSlaveId(this);
-	setObjVar(Q5AK, "myhousedoor", this);
-	list Q5Z5;
-	if (hasObjVar(Q5AK, "myhousedoors")) {
-		getObjListVar(Q5Z5, Q5AK, "myhousedoors");
+	int lock_level = set_lock_level(this, 0x0100, 0x0100);
+	obj house = getMultiSlaveId(this);
+	setObjVar(house, "myhousedoor", this);
+	list doors;
+	if (hasObjVar(house, "myhousedoors")) {
+		getObjListVar(doors, house, "myhousedoors");
 	}
-	appendToList(Q5Z5, this);
-	setObjVar(Q5AK, "myhousedoors", Q5Z5);
+	appendToList(doors, this);
+	setObjVar(house, "myhousedoors", doors);
 	return(0x01);
 }
 
@@ -17,9 +17,9 @@ trigger use {
 	try_refresh_decay_on_use(this, user, "house");
 	if (hasObjVar(this, "isLocked")) {
 		obj multi = getMultiSlaveId(this);
-		int Q5GC = isOnMulti(user, multi);
-		int Q4IE = getDirectionInternal(getLocation(user), getLocation(this));
-		if ((Q5GC) && (Q4IE >= 0x03) && (Q4IE <= 0x05)) {
+		int on_multi = isOnMulti(user, multi);
+		int dir = getDirectionInternal(getLocation(user), getLocation(this));
+		if ((on_multi) && (dir >= 0x03) && (dir <= 0x05)) {
 			barkTo(user, user, "That is locked, but is usable from the inside.");
 			return(0x01);
 		}

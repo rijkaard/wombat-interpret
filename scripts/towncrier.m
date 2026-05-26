@@ -49,8 +49,8 @@ trigger textentry(0x26) {
 		systemMessage(gm, "Message entry cancelled.");
 		return(0x00);
 	}
-	string Q58D = "The text '" + text + "' has been added to this town crier.";
-	systemMessage(gm, Q58D);
+	string confirm_msg = "The text '" + text + "' has been added to this town crier.";
+	systemMessage(gm, confirm_msg);
 	appendToList(message_list, text);
 	return(0x00);
 }
@@ -67,11 +67,11 @@ trigger textentry(0x25) {
 		systemMessage(gm, "Message entry cancelled.");
 		return(0x00);
 	}
-	string Q58D = "The text '" + text + "' has been added to town criers.";
-	systemMessage(gm, Q58D);
-	list Q638;
-	appendToList(Q638, text);
-	multiMessageToLoc(get_broadcast_loc(), "towncrieraddmessage", Q638);
+	string msg = "The text '" + text + "' has been added to town criers.";
+	systemMessage(gm, msg);
+	list f_args;
+	appendToList(f_args, text);
+	multiMessageToLoc(get_broadcast_loc(), "towncrieraddmessage", f_args);
 	return(0x00);
 }
 
@@ -83,15 +83,15 @@ trigger textentry(0x27) {
 		systemMessage(gm, "Message removal cancelled.");
 		return(0x00);
 	}
-	int Q4Y2 = text;
-	if ((Q4Y2 < 0x00) || (Q4Y2 > numInList(message_list) - 0x01)) {
+	int idx = text;
+	if ((idx < 0x00) || (idx > numInList(message_list) - 0x01)) {
 		systemMessage(gm, "You have entered an invalid index number.");
 	}
-	string Q58D = message_list[Q4Y2];
-	string Q61F = "Removing index #" + text + ", message text reading '" + Q58D + "' from all town criers.");
-	systemMessage(gm, Q61F);
+	string msg_text = message_list[idx];
+	string confirm_msg = "Removing index #" + text + ", message text reading '" + msg_text + "' from all town criers.");
+	systemMessage(gm, confirm_msg);
 	list args;
-	appendToList(args, Q58D);
+	appendToList(args, msg_text);
 	multiMessageToLoc(get_broadcast_loc(), "towncrierremovemessage", args);
 	return(0x00);
 }
@@ -114,16 +114,16 @@ trigger use {
 	}
 	crier_obj = this;
 	gm = user;
-	list Q56N;
-	appendToList(Q56N, 0x00);
-	appendToList(Q56N, "View current town crier messages.");
-	appendToList(Q56N, 0x01);
-	appendToList(Q56N, "Add a message to the town criers.");
-	appendToList(Q56N, 0x02);
-	appendToList(Q56N, "Delete a message from the town criers.");
-	appendToList(Q56N, 0x03);
-	appendToList(Q56N, "Add a message to this town crier ONLY.");
-	selectType(gm, crier_obj, 0x3C, "TOWN CRIER CONTROL MENU", Q56N);
+	list menu_opts;
+	appendToList(menu_opts, 0x00);
+	appendToList(menu_opts, "View current town crier messages.");
+	appendToList(menu_opts, 0x01);
+	appendToList(menu_opts, "Add a message to the town criers.");
+	appendToList(menu_opts, 0x02);
+	appendToList(menu_opts, "Delete a message from the town criers.");
+	appendToList(menu_opts, 0x03);
+	appendToList(menu_opts, "Add a message to this town crier ONLY.");
+	selectType(gm, crier_obj, 0x3C, "TOWN CRIER CONTROL MENU", menu_opts);
 	return(0x00);
 }
 

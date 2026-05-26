@@ -88,7 +88,7 @@ member list water_tiles;
 	return(0x01);
 }
 
-function int is_excluded(loc Q5H7) {
+function int is_excluded(loc place) {
 	int z = getZ(place);
 	if (z < elev_min) {
 		return(0x01);
@@ -531,7 +531,7 @@ function void restore_tile_state(int c, loc place) {
 	return();
 }
 
-function void run_terrain_scan(int Q65M) {
+function void run_terrain_scan(int mode) {
 	int start_x = getX(scan_start);
 	int start_y = getY(scan_start);
 	int end_x = getX(scan_end);
@@ -786,20 +786,20 @@ trigger textentry(0x02) {
 		prompt_scan_area();
 		return(0x00);
 	}
-	string Q69G = t[0x00];
-	string Q69P = t[0x01];
-	string Q69I = t[0x02];
-	string Q69R = t[0x03];
-	int Q69N;
-	int Q69O;
-	int Q69Y;
-	int Q69Z;
-	Q69N = Q69G;
-	Q69O = Q69I;
-	Q69Y = Q69P;
-	Q69Z = Q69R;
-	scan_start = Q69N, Q69Y, 0x00;
-	scan_end = Q69O, Q69Z, 0x00;
+	string start_x_str = t[0x00];
+	string start_y_str = t[0x01];
+	string end_x_str = t[0x02];
+	string end_y_str = t[0x03];
+	int start_x;
+	int end_x;
+	int start_y;
+	int end_y;
+	start_x = start_x_str;
+	end_x = end_x_str;
+	start_y = start_y_str;
+	end_y = end_y_str;
+	scan_start = start_x, start_y, 0x00;
+	scan_end = end_x, end_y, 0x00;
 	show_tools_menu(gm);
 	return(0x00);
 }
@@ -934,10 +934,10 @@ trigger textentry(0x03) {
 		prompt_set_elevation();
 		return(0x00);
 	}
-	string Q69G = t[0x00];
-	string Q69P = t[0x01];
-	elev_target = Q69G;
-	elev_fudge = Q69P;
+	string elev_str = t[0x00];
+	string fudge_str = t[0x01];
+	elev_target = elev_str;
+	elev_fudge = fudge_str;
 	run_terrain_scan(0x02);
 	show_tools_menu(gm);
 	return(0x00);

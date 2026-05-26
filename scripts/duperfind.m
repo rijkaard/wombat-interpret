@@ -8,7 +8,7 @@ member int item_total;
 
 forward int check_list_totals(obj it, list items);
 
-function int is_gold(obj Q68D) {
+function int is_gold(obj item) {
 	int type = getObjType(item);
 	if (type == 0x0EED) {
 		return(0x01);
@@ -16,7 +16,7 @@ function int is_gold(obj Q68D) {
 	return(0x00);
 }
 
-function int is_reagent(obj Q68D) {
+function int is_reagent(obj item) {
 	int type = getObjType(item);
 	if ((type >= 0x0F78) && (type <= 0x0F91)) {
 		return(0x01);
@@ -24,7 +24,7 @@ function int is_reagent(obj Q68D) {
 	return(0x00);
 }
 
-function int is_bolt(obj Q68D) {
+function int is_bolt(obj item) {
 	int type = getObjType(item);
 	if ((type >= 0x1BE3) && (type <= 0x1BFA)) {
 		return(0x01);
@@ -32,29 +32,29 @@ function int is_bolt(obj Q68D) {
 	return(0x00);
 }
 
-function int check_item_totals(obj Q68D) {
-	if (is_reagent(Q68D)) {
-		reagent_total = reagent_total + getQuantity(Q68D);
+function int check_item_totals(obj item) {
+	if (is_reagent(item)) {
+		reagent_total = reagent_total + getQuantity(item);
 		if (reagent_total > 0x00013880) {
 			return(0x01);
 		}
 	}
-	if (is_gold(Q68D)) {
-		gold_total = gold_total + getQuantity(Q68D);
+	if (is_gold(item)) {
+		gold_total = gold_total + getQuantity(item);
 		if (gold_total > 0x00061A80) {
 			return(0x01);
 		}
 	}
-	if (is_bolt(Q68D)) {
-		item_total = item_total + getQuantity(Q68D);
+	if (is_bolt(item)) {
+		item_total = item_total + getQuantity(item);
 		if (item_total > 0x2710) {
 			return(0x01);
 		}
 	}
-	if (isContainer(Q68D)) {
-		list Q4E4;
-		getContents(Q4E4, Q68D);
-		if (check_list_totals(Q68D, Q4E4)) {
+	if (isContainer(item)) {
+		list contents;
+		getContents(contents, item);
+		if (check_list_totals(item, contents)) {
 			return(0x01);
 		}
 	}
@@ -62,11 +62,11 @@ function int check_item_totals(obj Q68D) {
 }
 
 function int check_list_totals(obj it, list items) {
-	obj Q68D;
+	obj item;
 	int num = numInList(items);
 	for (int i = 0x00; i < num; i++) {
-		Q68D = items[i];
-		if (check_item_totals(Q68D)) {
+		item = items[i];
+		if (check_item_totals(item)) {
 			return(0x01);
 		}
 	}
@@ -75,20 +75,20 @@ function int check_list_totals(obj it, list items) {
 
 function int check_item_duped(obj it) {
 	if (isMobile(it)) {
-		list Q4O4;
-		getEquipment(Q4O4, it);
+		list equip;
+		getEquipment(equip, it);
 		obj bank = getItemAtSlot(it, 0x1D);
 		if (bank != NULL()) {
-			appendToList(Q4O4, bank);
+			appendToList(equip, bank);
 		}
-		if (check_list_totals(it, Q4O4)) {
+		if (check_list_totals(it, equip)) {
 			return(0x01);
 		}
 	}
 	if (isContainer(it)) {
-		list Q4E4;
-		getContents(Q4E4, it);
-		if (check_list_totals(it, Q4E4)) {
+		list contents;
+		getContents(contents, it);
+		if (check_list_totals(it, contents)) {
 			return(0x01);
 		}
 	}
@@ -100,7 +100,7 @@ function int check_item_duped(obj it) {
 	return(0x00);
 }
 
-function int has_illegal_stats(obj Q68S) {
+function int has_illegal_stats(obj mobile) {
 	int s = getRealStrength(mobile);
 	int d = getRealDexterity(mobile);
 	int i = getRealIntelligence(mobile);
@@ -136,20 +136,20 @@ function int has_illegal_stats(obj Q68S) {
 
 trigger creation {
 	if ((!isEditing(this)) && (!hasObjVar(this, "checked"))) {
-		string Q56O;
-		int Q4QI;
+		string reason;
+		int flagged;
 		if (check_item_duped(this)) {
-			Q4QI = 0x01;
-			Q56O = "autocheck: possible duper";
+			flagged = 0x01;
+			reason = "autocheck: possible duper";
 		}
-		if (Q4QI) {
+		if (flagged) {
 			if (getGMCallStatus()) {
-				addHelpRequestToQueue(this, 0x01, 0x00, Q56O);
+				addHelpRequestToQueue(this, 0x01, 0x00, reason);
 			} else {
-				int Q450 = getAccountNum(this);
-				int Q4B9 = getCharacterNum(this);
+				int account_num = getAccountNum(this);
+				int char_num = getCharacterNum(this);
 				string name = getName(this);
-				logEntry(Q450, Q4B9, this, name, "cheating", "cheater", Q56O);
+				logEntry(account_num, char_num, this, name, "cheating", "cheater", reason);
 			}
 		}
 	}

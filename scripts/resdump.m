@@ -5,7 +5,7 @@ trigger use {
 	return(0x00);
 }
 
-function void dump_resource_type(obj Q4XN, int Q65M) {
+function void dump_resource_type(obj m_target, int res_type) {
 	list res_names;
 	int res_count;
 	int count;

@@ -2,9 +2,9 @@ inherits sndfx;
 
 trigger creation {
 	setObjVar(this, "isDown", 0x01);
-	loc Q4YC = getLocation(this);
+	loc location = getLocation(this);
 
-member int z_down = getZ(Q4YC);
+member int z_down = getZ(location);
 
 member int z_up = z_down + 0x14;
 	return(0x01);
@@ -31,7 +31,7 @@ trigger use {
 		bark(this, "It is locked.");
 		return(0x00);
 	}
-	list Q5DQ;
+	list f_args;
 	if (hasObjVar(this, "isInMotion")) {
 		barkTo(user, user, "The portcullis is in motion. You can't stop it now.");
 		return(0x01);
@@ -40,13 +40,13 @@ trigger use {
 		removeObjVar(this, "isDown");
 		setObjVar(this, "isUp", 0x01);
 		setObjVar(this, "isInMotion", 0x01);
-		messageToRange(getLocation(this), 0x05, "portcullisup", Q5DQ);
+		messageToRange(getLocation(this), 0x05, "portcullisup", f_args);
 		callback(this, 0x01, 0x45);
 		return(0x01);
 	}
 	if (hasObjVar(this, "isUp")) {
 		setObjVar(this, "isDown", 0x01);
-		messageToRange(getLocation(this), 0x05, "portcullisdown", Q5DQ);
+		messageToRange(getLocation(this), 0x05, "portcullisdown", f_args);
 		setObjVar(this, "isInMotion", 0x01);
 		removeObjVar(this, "isUp");
 		callback(this, 0x01, 0x45);
@@ -59,31 +59,31 @@ trigger callback(0x45) {
 	if (!hasObjVar(this, "isInMotion")) {
 		return(0x00);
 	}
-	int Q4ID;
-	int Q4Q1;
-	loc Q4VS = getLocation(this);
-	int Q6A0 = getZ(Q4VS);
+	int tmp;
+	int tp_result;
+	loc pos = getLocation(this);
+	int z = getZ(pos);
 	if (hasObjVar(this, "isUp")) {
-		if (Q6A0 == z_up) {
+		if (z == z_up) {
 			removeObjVar(this, "isInMotion");
 			sfx(getLocation(this), 0xEE, 0x00);
 			return(0x00);
 		}
-		setZ(Q4VS, Q6A0 + 0x01);
+		setZ(pos, z + 0x01);
 		sfx(getLocation(this), 0xEF, 0x00);
-		Q4Q1 = teleport(this, Q4VS);
+		tp_result = teleport(this, pos);
 		shortCallback(this, 0x01, 0x45);
 		return(0x00);
 	}
 	if (hasObjVar(this, "isDown")) {
-		if (Q6A0 == z_down) {
+		if (z == z_down) {
 			sfx(getLocation(this), 0xEE, 0x00);
 			removeObjVar(this, "isInMotion");
 			return(0x00);
 		}
-		setZ(Q4VS, Q6A0 - 0x01);
+		setZ(pos, z - 0x01);
 		sfx(getLocation(this), 0xF0, 0x00);
-		Q4Q1 = teleport(this, Q4VS);
+		tp_result = teleport(this, pos);
 		shortCallback(this, 0x01, 0x45);
 		return(0x00);
 	}

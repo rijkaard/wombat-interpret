@@ -27,9 +27,9 @@ trigger speech("*guards*") {
 	if (!inJusticeRegion(getLocation(speaker))) {
 		return(0x01);
 	}
-	int Q5RN = 0x03E8;
+	int severity = 0x03E8;
 	if (hasObjVar(this, "crimeSeverity")) {
-		Q5RN = getObjVar(this, "crimeSeverity");
+		severity = getObjVar(this, "crimeSeverity");
 	}
 	if (hasObjVar(this, "crimeWitnessList")) {
 		if (!isInObjVarListSet(this, "crimeWitnessList", NULL())) {
@@ -38,7 +38,7 @@ trigger speech("*guards*") {
 			}
 		}
 	}
-	callGuards(this, speaker, Q5RN);
+	callGuards(this, speaker, severity);
 	return(0x01);
 }
 

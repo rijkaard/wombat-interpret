@@ -8,7 +8,7 @@ function void cook_item_default(obj user, obj ingredient, int result_type) {
 	return();
 }
 
-function int is_cooking_surface(int Q66P) {
+function int is_cooking_surface(int obj_type) {
 	int result = 0x00;
 	switch(obj_type) {
 	case 0x0DE9

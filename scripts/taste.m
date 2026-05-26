@@ -22,12 +22,12 @@ trigger targetobj {
 	}
 	int food = 0x00;
 	int drink = 0x00;
-	int Q45S = 0x00;
-	int Q5YW = 0x00;
+	int is_alcohol = 0x00;
+	int tasteable = 0x00;
 	int potion = 0x00;
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x01) {
+	if (getDistanceInTiles(user_loc, there) > 0x01) {
 		systemMessage(user, "You are too far away to do that.");
 		return(0x00);
 	}
@@ -35,8 +35,8 @@ trigger targetobj {
 		barkTo(usedon, user, "That's not something you can taste.");
 		return(0x00);
 	}
-	int Q62N = getObjType(usedon);
-	switch(Q62N) {
+	int item_type = getObjType(usedon);
+	switch(item_type) {
 	case 0x0F06
 	case 0x0F07
 	case 0x0F08
@@ -45,43 +45,43 @@ trigger targetobj {
 	case 0x0F0B
 	case 0x0F0C
 	case 0x0F0D
-		Q5YW = 0x01;
+		tasteable = 0x01;
 		potion = 0x01;
 		break;
 	default
-		Q5YW = 0x00;
+		tasteable = 0x00;
 		break;
 	}
 	if (hasObjVar(usedon, "I_am_food")) {
 		food = getObjVar(usedon, "I_am_food");
 		if (food == 0x01) {
-			Q5YW = 0x01;
+			tasteable = 0x01;
 		}
 	}
 	if (hasObjVar(usedon, "I_am_alcohol")) {
-		Q45S = getObjVar(usedon, "I_am_alcohol");
-		if (Q45S == 0x01) {
-			Q5YW = 0x01;
+		is_alcohol = getObjVar(usedon, "I_am_alcohol");
+		if (is_alcohol == 0x01) {
+			tasteable = 0x01;
 		}
 	}
 	if (hasObjVar(usedon, "I_am_potable")) {
 		drink = getObjVar(usedon, "I_am_potable");
 		if (drink == 0x01) {
-			Q5YW = 0x01;
+			tasteable = 0x01;
 		}
 	}
-	if (Q5YW == 0x00) {
+	if (tasteable == 0x00) {
 		barkTo(usedon, user, "That's not something you can taste.");
 		return(0x00);
 	}
 	int skill = getSkillLevelReal(user, 0x24);
-	int Q4AY = random(0x01, 0x03E8);
-	if (Q5YW == 0x01) {
+	int roll = random(0x01, 0x03E8);
+	if (tasteable == 0x01) {
 		if (testSkill(user, 0x24)) {
 			sfx(getLocation(user), 0x30, 0x00);
 			if (potion) {
-				int Q5K2 = getObjType(usedon);
-				switch(Q5K2) {
+				int potion_type = getObjType(usedon);
+				switch(potion_type) {
 				case 0x0F0B
 					barkTo(usedon, user, "This potion may have been made from black pearl.");
 					break;

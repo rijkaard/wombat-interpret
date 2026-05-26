@@ -7,7 +7,7 @@ trigger creation {
 	return(0x01);
 }
 
-function int is_in_jail(obj Q4XN) {
+function int is_in_jail(obj mobile) {
 	loc jail_loc = 0x14AB, 0x0496, 0x00;
 	loc pos = getLocation(mobile);
 	if (getDistanceInTiles(jail_loc, pos) < 0x32) {
@@ -16,7 +16,7 @@ function int is_in_jail(obj Q4XN) {
 	return(0x00);
 }
 
-function void release_from_jail(obj Q4XN) {
+function void release_from_jail(obj mobile) {
 	loc dest = 0x05E0, 0x05F9, 0x28;
 	if (hasObjVar(mobile, "UnJailLoc")) {
 		dest = getObjVar(mobile, "UnJailLoc");

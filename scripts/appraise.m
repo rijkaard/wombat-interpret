@@ -17,7 +17,7 @@ trigger message("useSkill") {
 }
 
 trigger oortargetobj {
-	string Q496;
+	string msg;
 	if (usedon == NULL()) {
 		return(0x00);
 	}
@@ -29,8 +29,8 @@ trigger oortargetobj {
 		systemMessage(user, "You can't see that object well enough to identify it.");
 		return(0x00);
 	}
-	int Q5TF = 0x64 - getSkillLevel(user, 0x03);
-	Q5TF = 0x64 + (random(0x00 - Q5TF, Q5TF) / 0x02);
+	int skill_variance = 0x64 - getSkillLevel(user, 0x03);
+	skill_variance = 0x64 + (random(0x00 - skill_variance, skill_variance) / 0x02);
 	string name;
 	if (skillTest(user, 0x03)) {
 		setObjVar(usedon, "appraising", 0x01);
@@ -45,22 +45,22 @@ trigger oortargetobj {
 			name = get_display_name(usedon);
 		}
 	}
-	Q496 = "It appears to be " + name + ". ";
+	msg = "It appears to be " + name + ". ";
 	if (!skillTest(user, 0x03)) {
-		concat(Q496, "You have no idea how much it might be worth.");
-		barkTo(user, user, Q496);
+		concat(msg, "You have no idea how much it might be worth.");
+		barkTo(user, user, msg);
 		return(0x00);
 	}
-	int Q4EF = getValue(usedon) * Q5TF / 0x64);
-	concat(Q496, "You guess the value of that item at ");
-	string Q497 = Q4EF;
-	concat(Q496, Q497);
-	concat(Q496, " gold coin");
-	if (Q4EF > 0x01) {
-		concat(Q496, "s.");
+	int estimated_value = getValue(usedon) * skill_variance / 0x64);
+	concat(msg, "You guess the value of that item at ");
+	string value_str = estimated_value;
+	concat(msg, value_str);
+	concat(msg, " gold coin");
+	if (estimated_value > 0x01) {
+		concat(msg, "s.");
 	} else {
-		concat(Q496, ".");
+		concat(msg, ".");
 	}
-	barkTo(user, user, Q496);
+	barkTo(user, user, msg);
 	return(0x00);
 }

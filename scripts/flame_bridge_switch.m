@@ -1,37 +1,37 @@
 trigger use {
-	list Q4PV = 0x07C9, 0x07CA, 0x07CB, 0x07CC;
-	list Q5Z5;
-	loc Q4OM;
-	int Q5VV = 0x1498;
-	int Q5VW = 0x029B;
-	int Q4NW = 0x149F;
-	int Q5W1 = 0x05;
-	obj Q5IN;
-	int Q5F5;
-	int Q5IJ;
-	int Q5Z8;
-	int Q5ZA;
+	list flame_types = 0x07C9, 0x07CA, 0x07CB, 0x07CC;
+	list objs_at;
+	loc tile_loc;
+	int x_start = 0x1498;
+	int y_base = 0x029B;
+	int x_end = 0x149F;
+	int z = 0x05;
+	obj flame_obj;
+	int flame_type;
+	int is_clear;
+	int obj_type;
+	int y;
 	if (!hasObjVar(this, "working")) {
 		setObjVar(this, "working", 0x01);
 		setType(this, 0x108D);
 		callback(this, 0x02, 0x01);
-		for (int Q51K = 0x00; Q51K < 0x02; Q51K++) {
-			Q5ZA = Q5VW + Q51K;
-			for (int i = Q5VV; i < (Q4NW + 0x01); i++) {
-				Q4OM = i, Q5ZA, Q5W1;
-				Q5IJ = 0x01;
-				clearList(Q5Z5);
-				getObjectsAt(Q5Z5, Q4OM);
-				for (int Q518 = 0x00; Q518 < numInList(Q5Z5); Q518++) {
-					Q5Z8 = getObjType(Q5Z5[Q518]);
-					if ((Q5Z8 == 0x07C9) || (Q5Z8 == 0x07CA) || (Q5Z8 == 0x07CB) || (Q5Z8 == 0x07CC)) {
-						Q5IJ = 0x00;
+		for (int row = 0x00; row < 0x02; row++) {
+			y = y_base + row;
+			for (int i = x_start; i < (x_end + 0x01); i++) {
+				tile_loc = i, y, z;
+				is_clear = 0x01;
+				clearList(objs_at);
+				getObjectsAt(objs_at, tile_loc);
+				for (int idx = 0x00; idx < numInList(objs_at); idx++) {
+					obj_type = getObjType(objs_at[idx]);
+					if ((obj_type == 0x07C9) || (obj_type == 0x07CA) || (obj_type == 0x07CB) || (obj_type == 0x07CC)) {
+						is_clear = 0x00;
 					}
 				}
-				if (Q5IJ == 0x01) {
-					Q5F5 = Q4PV[random(0x00, (numInList(Q4PV) - 0x01))];
-					Q5IN = createGlobalObjectAt(Q5F5, Q4OM);
-					attachScript(Q5IN, "flame_bridge_tile");
+				if (is_clear == 0x01) {
+					flame_type = flame_types[random(0x00, (numInList(flame_types) - 0x01))];
+					flame_obj = createGlobalObjectAt(flame_type, tile_loc);
+					attachScript(flame_obj, "flame_bridge_tile");
 				}
 			}
 		}

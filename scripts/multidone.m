@@ -1,13 +1,13 @@
 trigger creation {
-	list Q5AG;
-	obj Q54W;
-	obj Q4H5;
-	Q54W = getMultiSlaveId(this);
-	if (Q54W != NULL()) {
-		if (hasObjVar(Q54W, "mydeed")) {
-			Q4H5 = getobjvar_obj(Q54W, "mydeed");
-			appendToList(Q5AG, Q54W);
-			message(Q4H5, "multidone", Q5AG);
+	list f_args;
+	obj slave;
+	obj deed;
+	slave = getMultiSlaveId(this);
+	if (slave != NULL()) {
+		if (hasObjVar(slave, "mydeed")) {
+			deed = getobjvar_obj(slave, "mydeed");
+			appendToList(f_args, slave);
+			message(deed, "multidone", f_args);
 		}
 	}
 	detachScript(this, "multidone");

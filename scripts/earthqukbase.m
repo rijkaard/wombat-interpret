@@ -4,7 +4,7 @@ member int count;
 
 member list targets;
 
-function void apply_effect(obj Q486) {
+function void apply_effect(obj victim) {
 	return();
 }
 
@@ -58,22 +58,22 @@ function int cast_earthquake(obj user) {
 }
 
 trigger callback(0x36) {
-	obj Q692;
+	obj m_target;
 	if (count < 0x03) {
-		for (int Q61N = 0x00; Q61N < numInList(targets); Q61N++) {
-			Q692 = targets[Q61N];
-			if (isValid(Q692)) {
-				apply_effect(Q692);
+		for (int i = 0x00; i < numInList(targets); i++) {
+			m_target = targets[i];
+			if (isValid(m_target)) {
+				apply_effect(m_target);
 			}
 		}
 		shortcallback(this, 0x02, 0x36);
 		count++;
 		return(0x00);
 	} else {
-		for (Q61N = 0x00; Q61N < numInList(targets); Q61N++) {
-			Q692 = targets[Q61N];
-			if (isValid(Q692)) {
-				enableBehaviors(Q692);
+		for (i = 0x00; i < numInList(targets); i++) {
+			m_target = targets[i];
+			if (isValid(m_target)) {
+				enableBehaviors(m_target);
 			}
 		}
 	}

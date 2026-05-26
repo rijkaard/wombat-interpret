@@ -1,6 +1,6 @@
 inherits sk_table;
 
-function int is_too_loyal(obj Q5H7) {
+function int is_too_loyal(obj npc) {
 	if (!hasObjVar(npc, "myBoss")) {
 		return(0x00);
 	}
@@ -38,10 +38,10 @@ trigger callback(0x4D) {
 trigger message("useSkill") {
 	callback(this, 0x0A, 0x4D);
 	if (hasObjVar(this, "lastInstrument")) {
-		obj Q60D = getObjVar(this, "lastInstrument");
-		if (hasObj(this, Q60D)) {
-			goodSound = getObjVar(Q60D, "goodSound");
-			badSound = getObjVar(Q60D, "badSound");
+		obj instrument = getObjVar(this, "lastInstrument");
+		if (hasObj(this, instrument)) {
+			goodSound = getObjVar(instrument, "goodSound");
+			badSound = getObjVar(instrument, "badSound");
 			systemMessage(this, "Whom do you wish to incite?");
 			step = 0x02;
 			targetObj(this, this);
@@ -58,9 +58,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x10) {
+	if (getDistanceInTiles(user_loc, there) > 0x10) {
 		return(0x00);
 	}
 	if (step == 0x01) {
@@ -116,12 +116,12 @@ trigger targetobj {
 		step = 0x03;
 		sfx(getLocation(user), goodSound, 0x00);
 		barkTo(attacker, attacker, "You hear the music and are strangely angered...");
-		string Q496 = "You play your music, inciting anger, and ";
-		concat(Q496, getHeShe(attacker));
-		concat(Q496, " begins to look furious. Whom do you wish ");
-		concat(Q496, getHimHer(attacker));
-		concat(Q496, " to attack?");
-		barkTo(attacker, user, Q496);
+		string msg = "You play your music, inciting anger, and ";
+		concat(msg, getHeShe(attacker));
+		concat(msg, " begins to look furious. Whom do you wish ");
+		concat(msg, getHimHer(attacker));
+		concat(msg, " to attack?");
+		barkTo(attacker, user, msg);
 		targetObj(user, this);
 		return(0x00);
 	}
@@ -160,15 +160,15 @@ trigger targetobj {
 			return(0x00);
 		}
 		if (getCompileFlag(0x01)) {
-			int Q5RN = 0x00;
+			int notoriety_loss = 0x00;
 			if (!canBeFreelyAggressedBy(usedon, user)) {
-				Q5RN = 0x03E8;
+				notoriety_loss = 0x03E8;
 			}
 			if (!canBeFreelyAggressedBy(attacker, user)) {
 				committedCrimeAt(user, getLocation(usedon), 0x01E0);
-				Q5RN = 0x03E8;
+				notoriety_loss = 0x03E8;
 			}
-			int Q691 = witnessCrime(getLocation(attacker), user, usedon, getName(attacker), 0x03E8, Q5RN, 0x03);
+			int witness_result = witnessCrime(getLocation(attacker), user, usedon, getName(attacker), 0x03E8, notoriety_loss, 0x03);
 		}
 		barkTo(attacker, attacker, "Your anger coalesces into hatred, and you move to attack!");
 		barkTo(attacker, user, "Your music succeeds, as you start a fight.");
@@ -186,18 +186,18 @@ trigger targetobj {
 		}
 		attack(attacker, usedon);
 		if (!getCompileFlag(0x01)) {
-			list Q5HQ;
+			list nearby_mobs;
 			obj witness;
-			getMobsInRange(Q5HQ, getLocation(user), 0x0C);
-			int Q4QI = 0x00;
-			for (int i = 0x00; i < numInList(Q5HQ); i++) {
-				witness = Q5HQ[i];
+			getMobsInRange(nearby_mobs, getLocation(user), 0x0C);
+			int had_witness = 0x00;
+			for (int i = 0x00; i < numInList(nearby_mobs); i++) {
+				witness = nearby_mobs[i];
 				if (canSeeObj(witness, user)) {
 					if (witness != user) {
 						if (witness != attacker) {
 							if (witness != usedon) {
 								if (isHuman(witness)) {
-									Q4QI = 0x01;
+									had_witness = 0x01;
 									bark(witness, "Guards! Help!");
 								}
 							}
@@ -205,7 +205,7 @@ trigger targetobj {
 					}
 				}
 			}
-			if (Q4QI) {
+			if (had_witness) {
 				callGuards(user, getLocation(user), 0x02);
 			}
 		}

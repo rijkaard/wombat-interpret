@@ -45,7 +45,7 @@ trigger creation {
 trigger callback(0x49) {
 	obj user = getObjVar(this, "user");
 	obj target = getObjVar(this, "target");
-	loc Q5NT = getLocation(target);
-	summon_energy_vortex(user, Q5NT);
+	loc target_loc = getLocation(target);
+	summon_energy_vortex(user, target_loc);
 	return(0x00);
 }

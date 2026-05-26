@@ -29,13 +29,13 @@ forward void open_portcullis();
 forward void spawn_daemon();
 
 trigger speech("Relvinian") {
-	list Q5HT;
+	list mobs;
 	setObjVar(speaker, "spokeName", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeName")) {
-			removeObjVar(Q5HT[i], "spokeName");
-			subject = Q5HT[i];
+	getMobsAt(mobs, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		if (hasObjVar(mobs[i], "spokeName")) {
+			removeObjVar(mobs[i], "spokeName");
+			subject = mobs[i];
 			callback(this, 0x01, 0x2F);
 			return(0x00);
 		}
@@ -47,13 +47,13 @@ trigger speech("Relvinian") {
 }
 
 trigger speech("relvinian") {
-	list Q5HT;
+	list mobs;
 	setObjVar(speaker, "spokeName", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeName")) {
-			removeObjVar(Q5HT[i], "spokeName");
-			subject = Q5HT[i];
+	getMobsAt(mobs, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs); i++) {
+		if (hasObjVar(mobs[i], "spokeName")) {
+			removeObjVar(mobs[i], "spokeName");
+			subject = mobs[i];
 			callback(this, 0x01, 0x2F);
 			return(0x00);
 		}
@@ -65,13 +65,13 @@ trigger speech("relvinian") {
 }
 
 trigger speech("RELVINIAN") {
-	list Q5HT;
+	list mobs_at_loc;
 	setObjVar(speaker, "spokeName", 0x01);
-	getMobsAt(Q5HT, getLocation(this));
-	for (int i = 0x00; i < numInList(Q5HT); i++) {
-		if (hasObjVar(Q5HT[i], "spokeName")) {
-			removeObjVar(Q5HT[i], "spokeName");
-			subject = Q5HT[i];
+	getMobsAt(mobs_at_loc, getLocation(this));
+	for (int i = 0x00; i < numInList(mobs_at_loc); i++) {
+		if (hasObjVar(mobs_at_loc[i], "spokeName")) {
+			removeObjVar(mobs_at_loc[i], "spokeName");
+			subject = mobs_at_loc[i];
 			callback(this, 0x01, 0x2F);
 			return(0x00);
 		}
@@ -171,8 +171,8 @@ function void open_portcullis() {
 }
 
 trigger callback(0x1B) {
-	obj Q5JL = createGlobalObjectAt(0x06F6, portcullis_loc_1);
-	obj Q5JM = createGlobalObjectAt(0x06F6, portcullis_loc_2);
+	obj portcullis_1 = createGlobalObjectAt(0x06F6, portcullis_loc_1);
+	obj portcullis_2 = createGlobalObjectAt(0x06F6, portcullis_loc_2);
 	deleteObject(earth_marker);
 	deleteObject(fire_marker);
 	deleteObject(wind_marker);

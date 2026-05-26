@@ -33,28 +33,28 @@ trigger creation {
 }
 
 trigger use {
-	int Q4DR = getHue(this);
-	int Q4UV;
-	int Q482;
-	obj Q4UP = getItemAtSlot(user, 0x0B);
-	obj Q481 = getItemAtSlot(user, 0x10);
-	if (Q4UP != NULL()) {
-		if (!hasObjVar(Q4UP, "oldhue")) {
-			Q4UV = getHue(Q4UP);
-			setObjVar(Q4UP, "oldhue", Q4UV);
+	int dye_hue = getHue(this);
+	int old_hue;
+	int old_hue2;
+	obj hair = getItemAtSlot(user, 0x0B);
+	obj facial_hair = getItemAtSlot(user, 0x10);
+	if (hair != NULL()) {
+		if (!hasObjVar(hair, "oldhue")) {
+			old_hue = getHue(hair);
+			setObjVar(hair, "oldhue", old_hue);
 		}
-		setHue(Q4UP, Q4DR);
-		callback(Q4UP, 0x0BB8, 0x00);
-		attachScript(Q4UP, "hairundye");
+		setHue(hair, dye_hue);
+		callback(hair, 0x0BB8, 0x00);
+		attachScript(hair, "hairundye");
 	}
-	if (Q481 != NULL()) {
-		if (!hasObjVar(Q481, "oldhue")) {
-			Q482 = getHue(Q481);
-			setObjVar(Q481, "oldhue", Q482);
+	if (facial_hair != NULL()) {
+		if (!hasObjVar(facial_hair, "oldhue")) {
+			old_hue2 = getHue(facial_hair);
+			setObjVar(facial_hair, "oldhue", old_hue2);
 		}
-		callback(Q481, 0x0BB8, 0x00);
-		attachScript(Q481, "hairundye");
-		setHue(Q481, Q4DR);
+		callback(facial_hair, 0x0BB8, 0x00);
+		attachScript(facial_hair, "hairundye");
+		setHue(facial_hair, dye_hue);
 	}
 	deleteObject(this);
 	return(0x01);

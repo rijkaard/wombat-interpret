@@ -22,32 +22,32 @@ trigger lookedat {
 	if ((!isGameMaster(looker)) && (!isCounselor(looker))) {
 		return(0x01);
 	}
-	int Q67Z = 0x00;
+	int header_shown = 0x00;
 	int num = 0x00;
-	int Q4MX = 0x01;
-	string Q678;
-	string Q679;
-	string Q56O;
-	string Q681;
-	int Q680 = 0x01;
+	int default_num = 0x01;
+	string warn_key;
+	string warn_num_key;
+	string display_line;
+	string warn_text;
+	int warn_num = 0x01;
 	while (num < 0x0A) {
-		Q678 = "warn";
-		Q678 = Q678 + num;
-		if (hasObjVar(this, Q678)) {
-			Q679 = Q678 + "num";
-			if (hasObjVar(this, Q679)) {
-				Q680 = getObjVar(this, Q679);
+		warn_key = "warn";
+		warn_key = warn_key + num;
+		if (hasObjVar(this, warn_key)) {
+			warn_num_key = warn_key + "num";
+			if (hasObjVar(this, warn_num_key)) {
+				warn_num = getObjVar(this, warn_num_key);
 			} else {
-				Q680 = 0x01;
+				warn_num = 0x01;
 			}
-			Q681 = getObjVar(this, Q678);
-			Q56O = Q680;
-			concat(Q56O, ": ");
-			concat(Q56O, Q681);
-			if (!Q67Z) {
-				Q67Z = 0x01;
+			warn_text = getObjVar(this, warn_key);
+			display_line = warn_num;
+			concat(display_line, ": ");
+			concat(display_line, warn_text);
+			if (!header_shown) {
+				header_shown = 0x01;
 				barkToHued(this, looker, 0x22, "Warnings: ")}
-			barkToHued(this, looker, 0x22, Q56O)}
+			barkToHued(this, looker, 0x22, display_line)}
 		num++;
 	}
 	return(0x01);

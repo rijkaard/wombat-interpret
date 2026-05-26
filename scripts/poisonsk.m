@@ -23,9 +23,9 @@ trigger targetobj {
 	if (usedon == NULL()) {
 		return(0x00);
 	}
-	loc Q4VS = getLocation(user);
+	loc user_loc = getLocation(user);
 	loc there = getLocation(usedon);
-	if (getDistanceInTiles(Q4VS, there) > 0x03) {
+	if (getDistanceInTiles(user_loc, there) > 0x03) {
 		systemMessage(this, "That is too far away for you to use.");
 		return(0x00);
 	}
@@ -52,28 +52,28 @@ member int poison_power;
 	}
 	int food = 0x00;
 	int drink = 0x00;
-	int Q45S = 0x00;
-	int Q5JH = 0x00;
-	obj Q4NN;
+	int is_alcohol = 0x00;
+	int is_consumable = 0x00;
+	obj bottle;
 	if (hasObjVar(usedon, "I_am_food")) {
 		food = getObjVar(usedon, "I_am_food");
 		if (food == 0x01) {
-			Q5JH = 0x01;
+			is_consumable = 0x01;
 		}
 	}
 	if (hasObjVar(usedon, "I_am_alcohol")) {
-		Q45S = getObjVar(usedon, "I_am_alcohol");
-		if (Q45S == 0x01) {
-			Q5JH = 0x01;
+		is_alcohol = getObjVar(usedon, "I_am_alcohol");
+		if (is_alcohol == 0x01) {
+			is_consumable = 0x01;
 		}
 	}
 	if (hasObjVar(usedon, "I_am_potable")) {
 		drink = getObjVar(usedon, "I_am_potable");
 		if (drink == 0x01) {
-			Q5JH = 0x01;
+			is_consumable = 0x01;
 		}
 	}
-	if (!isWeapon(usedon) && (!Q5JH)) {
+	if (!isWeapon(usedon) && (!is_consumable)) {
 		systemMessage(user, "You cannot poison that! You can only poison bladed or piercing weapons, food or drink.");
 		return(0x00);
 	}
@@ -84,7 +84,7 @@ member int poison_power;
 		}
 		if (!testSkill(user, 0x1E)) {
 			systemMessage(user, "You fail to apply a sufficient dose of poison on " + getWeaponName(usedon) + ".");
-			Q4NN = createGlobalObjectAt(0x0F0E, there);
+			bottle = createGlobalObjectAt(0x0F0E, there);
 			destroyOne(poison_potion);
 			return(0x00);
 		}
@@ -106,7 +106,7 @@ member int poison_power;
 		attachScript(usedon, "poisweap");
 		setObjVar(usedon, "poison_chance", getSkillLevel(this, 0x1E) / 0x04);
 		setObjVar(usedon, "poison_left", (0x14 - (poison_power * 0x02)));
-		Q4NN = createGlobalObjectAt(0x0F0E, there);
+		bottle = createGlobalObjectAt(0x0F0E, there);
 		destroyOne(poison_potion);
 		return(0x00);
 	} else {
@@ -132,7 +132,7 @@ member int poison_power;
 		copyControllerInfo(usedon, user);
 		attachScript(usedon, "poisfood");
 		setObjVar(usedon, "poison_chance", getSkillLevel(this, 0x1E) / 0x04);
-		Q4NN = createGlobalObjectAt(0x0F0E, there);
+		bottle = createGlobalObjectAt(0x0F0E, there);
 		destroyOne(poison_potion);
 		return(0x00);
 	}

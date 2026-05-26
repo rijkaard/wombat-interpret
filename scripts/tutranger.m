@@ -20,16 +20,16 @@ trigger speech("*") {
 		return(0x01);
 	}
 	list text;
-	string Q698;
+	string word;
 	split(text, arg);
 	for (int i = 0x00; i < numInList(text); i++) {
-		Q698 = text[i];
-		if (((Q698 == "tracking") || (Q698 == "track") || (Q698 == "hunt")) && !taught) {
+		word = text[i];
+		if (((word == "tracking") || (word == "track") || (word == "hunt")) && !taught) {
 			bark(this, "You would like to learn tracking, eh?  Are you perchance going after that dragon?");
 			asked = 0x01;
 			return(0x00);
 		}
-		if (Q698 == "dragon") {
+		if (word == "dragon") {
 			if (!taught) {
 				bark(this, "What of the dragon, are you on the hunt for it?");
 				asked = 0x01;
@@ -38,14 +38,14 @@ trigger speech("*") {
 			}
 			return(0x00);
 		}
-		if (((Q698 == "no") || (Q698 == "nope") || (Q698 == "n") || (Q698 == "nay")) && !taught) {
+		if (((word == "no") || (word == "nope") || (word == "n") || (word == "nay")) && !taught) {
 			if (asked) {
 				bark(this, "That is a shame, the town was hoping someone like you could help us.");
 				asked = 0x00;
 				return(0x00);
 			}
 		}
-		if (((Q698 == "yes") || (Q698 == "yup") || (Q698 == "y") || (Q698 == "aye")) && !taught) {
+		if (((word == "yes") || (word == "yup") || (word == "y") || (word == "aye")) && !taught) {
 			if (asked) {
 				list args = 0x06;
 				if (getSkillLevel(speaker, 0x26) < 0x3C) {

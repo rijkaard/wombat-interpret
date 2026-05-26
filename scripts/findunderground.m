@@ -1,21 +1,21 @@
 trigger use {
-	list Q4QI;
-	clearList(Q4QI);
-	getMobsInRange(Q4QI, getLocation(this), 0x14);
-	for (int i = (numInList(Q4QI) - 0x01); i >= 0x00; i--) {
-		obj Q4FK = Q4QI[i];
-		if (!isPlayer(Q4FK)) {
-			loc Q4FH = getLocation(Q4FK);
-			int Q4FU = getZ(Q4FH);
-			loc Q5Z6 = Q4FH;
-			setZ(Q5Z6, Q4FU + 0x10);
-			int Q5NC = teleport(Q4QI[i], Q5Z6);
-			int Q4QU = findGoodZ(Q4FH, Q4FU, Q4FU, 0x10, 0x02);
-			Q5NC = teleport(Q4QI[i], Q4FH);
-			if ((Q4QU == (0x00 - 0x80)) || (Q4QU > Q4FU)) {
-				systemMessage(user, "FoundZ=" + Q4QU + " Currently at:" + Q4FU);
-				systemMessage(user, "'" + getName(Q4FK) + "' was not in a valid position");
-				Q5NC = teleport(user, Q4FH);
+	list mobs;
+	clearList(mobs);
+	getMobsInRange(mobs, getLocation(this), 0x14);
+	for (int i = (numInList(mobs) - 0x01); i >= 0x00; i--) {
+		obj mob = mobs[i];
+		if (!isPlayer(mob)) {
+			loc mob_loc = getLocation(mob);
+			int mob_z = getZ(mob_loc);
+			loc above_loc = mob_loc;
+			setZ(above_loc, mob_z + 0x10);
+			int ok = teleport(mobs[i], above_loc);
+			int good_z = findGoodZ(mob_loc, mob_z, mob_z, 0x10, 0x02);
+			ok = teleport(mobs[i], mob_loc);
+			if ((good_z == (0x00 - 0x80)) || (good_z > mob_z)) {
+				systemMessage(user, "FoundZ=" + good_z + " Currently at:" + mob_z);
+				systemMessage(user, "'" + getName(mob) + "' was not in a valid position");
+				ok = teleport(user, mob_loc);
 				return(0x00);
 			}
 		}

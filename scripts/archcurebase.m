@@ -1,6 +1,6 @@
 inherits spelskil;
 
-function int apply_area_cure(obj user, loc Q5YM, int Q4PO) {
+function int apply_area_cure(obj user, loc place, int skill_override) {
 	list mobs_in_range;
 	loc user_loc = getLocation(user);
 	int cure_power;

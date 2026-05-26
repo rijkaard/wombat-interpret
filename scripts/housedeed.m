@@ -1,10 +1,10 @@
 inherits housestuff;
 
-function void setup_extras(obj Q5AO, loc Q5CV) {
+function void setup_extras(obj house, loc place) {
 	return();
 }
 
-function obj place_house_from_deed(obj ship_ref, obj user, loc place) {
+function obj place_house_from_deed(obj deed, obj user, loc place) {
 	int house_type;
 	if (!isHousingOkay(place, 0x01)) {
 		barkTo(user, user, "Housing can not be created in this area.");
@@ -28,10 +28,10 @@ function obj place_house_from_deed(obj ship_ref, obj user, loc place) {
 	return(house);
 }
 
-function int create_and_assign_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int bank) {
+function int create_and_assign_key(obj user, obj house, obj door, obj sign, int bank) {
 	loc user_loc = getLocation(user);
-	loc Q4VS = getLocation(door);
-	moveDir(Q4VS, 0x04);
+	loc door_loc = getLocation(door);
+	moveDir(door_loc, 0x04);
 	list key_types = 0x100E, 0x100F, 0x1010, 0x1013;
 	int num = random(0x00, (numInList(key_types) - 0x01));
 	int key_type = key_types[num];
@@ -64,13 +64,13 @@ function int create_and_assign_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int b
 		return(0x00);
 	}
 	attachScript(key, "key");
-	list Q5Z5;
+	list doors;
 	if (hasObjVar(house, "myhousedoors")) {
-		getObjListVar(Q5Z5, house, "myhousedoors");
+		getObjListVar(doors, house, "myhousedoors");
 	}
-	int count = numInList(Q5Z5);
+	int count = numInList(doors);
 	for (int i = 0x00; i < count; i++) {
-		door = Q5Z5[i];
+		door = doors[i];
 		attach_lockable_to_key(door, key);
 	}
 	if (sign != NULL()) {
@@ -80,7 +80,7 @@ function int create_and_assign_key(obj user, obj Q5AO, obj Q5AB, obj Q5AP, int b
 	return(0x01);
 }
 
-function int initialize_placed_house(obj Q5AO, obj ship_ref, obj user) {
+function int initialize_placed_house(obj house, obj deed, obj user) {
 	transferAllResources(house, deed);
 	reset_decay(house);
 	obj door = NULL();
@@ -114,9 +114,9 @@ trigger targetloc {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	obj Q5AO = place_house_from_deed(this, user, place);
-	if (Q5AO != NULL()) {
-		int Q5ND = initialize_placed_house(Q5AO, this, user);
+	obj house = place_house_from_deed(this, user, place);
+	if (house != NULL()) {
+		int result = initialize_placed_house(house, this, user);
 	}
 	return(0x01);
 }
@@ -125,32 +125,32 @@ trigger use {
 	if (!check_deed_place_allowed(user, this)) {
 		return(0x00);
 	}
-	int Q65M;
+	int house_type;
 	if (!hasObjVar(this, "myhousetype")) {
-		Q65M = 0x00;
+		house_type = 0x00;
 	} else {
-		Q65M = getobjvar_int(this, "myhousetype");
+		house_type = getobjvar_int(this, "myhousetype");
 	}
-	loc Q63N;
-	loc Q48Y;
-	int lock_obj = get_multi_type_id(Q65M, 0x00);
-	int Q69W = 0x00;
-	if (getMultiExtents(lock_obj, Q63N, Q48Y)) {
-		Q69W = getY(Q48Y);
+	loc min_extent;
+	loc max_extent;
+	int lock_obj = get_multi_type_id(house_type, 0x00);
+	int y_offset = 0x00;
+	if (getMultiExtents(lock_obj, min_extent, max_extent)) {
+		y_offset = getY(max_extent);
 	}
 	barkTo(user, user, "Where do you wish to build the house?");
-	targetlocmulti(user, this, lock_obj, 0x00, Q69W, 0x00);
+	targetlocmulti(user, this, lock_obj, 0x00, y_offset, 0x00);
 	return(0x01);
 }
 
 trigger creation {
-	int Q5AU = 0x00;
+	int house_type = 0x00;
 	if (!hasObjVar(this, "myhousetype")) {
-		setObjVar(this, "myhousetype", Q5AU);
+		setObjVar(this, "myhousetype", house_type);
 	} else {
-		Q5AU = getobjvar_int(this, "myhousetype");
+		house_type = getobjvar_int(this, "myhousetype");
 	}
-	setObjVar(this, "mybasevalue", get_house_base_value(Q5AU));
+	setObjVar(this, "mybasevalue", get_house_base_value(house_type));
 	return(0x01);
 }
 
