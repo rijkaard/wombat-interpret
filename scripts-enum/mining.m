@@ -34,7 +34,7 @@ trigger targetloc {
 }
 
 function void start_mine_animation(obj user) {
-	if (getItemAtSlot(user, 0x19) != NULL()) {
+	if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 		systemMessage(user, "You can't mine while riding.");
 		return();
 	}

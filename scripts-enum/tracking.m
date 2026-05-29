@@ -77,28 +77,28 @@ function void cleanup() {
 function void append_direction(string description, loc here, loc there) {
 	int dir = getDirectionInternal(here, there);
 	switch(dir) {
-	case 0x00
+	case DIR_NORTH
 		description = description + "to the North.";
 		break;
-	case 0x01
+	case DIR_NORTHEAST
 		description = description + "to the Northeast.";
 		break;
-	case 0x02
+	case DIR_EAST
 		description = description + "to the East.";
 		break;
-	case 0x03
+	case DIR_SOUTHEAST
 		description = description + "to the Southeast.";
 		break;
-	case 0x04
+	case DIR_SOUTH
 		description = description + "to the South.";
 		break;
-	case 0x05
+	case DIR_SOUTHWEST
 		description = description + "to the Southwest.";
 		break;
-	case 0x06
+	case DIR_WEST
 		description = description + "to the West.";
 		break;
-	case 0x07
+	case DIR_NORTHWEST
 		description = description + "to the Northwest.";
 		break;
 	default

@@ -39,7 +39,7 @@ function int create_and_assign_key(obj user, obj house, obj door, obj sign, int 
 	obj container = NULL();
 	if (bank) {
 		fixBank(user);
-		container = getItemAtSlot(user, 0x1D);
+		container = getItemAtSlot(user, EQUIP_BANK);
 		if (container == NULL()) {
 			container = getBackpack(user);
 			bank = 0x00;

@@ -14,7 +14,7 @@ trigger message("checkGuildRequirements") {
 }
 
 function void removedFromSpecialGuild() {
-	obj shield = getItemAtSlot(this, 0x02);
+	obj shield = getItemAtSlot(this, EQUIP_LEFT_HAND);
 	if (shield != NULL()) {
 		list args;
 		message(shield, "destroyVirtueShield", args);

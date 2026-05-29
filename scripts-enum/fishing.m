@@ -6,7 +6,7 @@ trigger use {
 	if (isDead(user)) {
 		return(0x00);
 	}
-	if (getItemAtSlot(user, 0x19) != NULL()) {
+	if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 		bark(this, "You can't fish while riding!");
 		return(0x00);
 	}

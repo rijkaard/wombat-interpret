@@ -2,7 +2,7 @@ inherits spelskil;
 
 function void cancel_stat_effect() {
 	setDefaultReturn(0x01);
-	remove_stat_effect(this, 0x00, 0x00);
+	remove_stat_effect(this, STAT_STR, 0x00);
 	handleHealthGain(this);
 	return();
 }

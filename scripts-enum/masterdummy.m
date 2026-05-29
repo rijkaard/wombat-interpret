@@ -83,7 +83,7 @@ trigger use {
 				anim_id = 0x0D;
 			}
 		}
-		if (getItemAtSlot(user, 0x19) != NULL()) {
+		if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 			frame_count = 0x05;
 			if (hands == 0x01) {
 				anim_id = 0x1A;
@@ -127,7 +127,7 @@ trigger use {
 		}
 	}
 	if ((obj_type == 0x1EC0) || (obj_type == 0x1EC3)) {
-		if (getItemAtSlot(user, 0x19) != NULL()) {
+		if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 			ebarkTo(this, user, "You can't practice on this while on horseback.");
 			return(0x01);
 		}

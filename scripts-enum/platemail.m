@@ -26,12 +26,12 @@ trigger objectloaded {
 }
 
 trigger equip {
-	apply_stat_mod(equippedon, 0x01, dex_modifier);
+	apply_stat_mod(equippedon, STAT_DEX, dex_modifier);
 	return(0x01);
 }
 
 trigger unequip {
 	int neg_dex_mod = 0x00 - dex_modifier;
-	apply_stat_mod(unequippedfrom, 0x01, neg_dex_mod);
+	apply_stat_mod(unequippedfrom, STAT_DEX, neg_dex_mod);
 	return(0x01);
 }

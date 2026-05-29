@@ -16,7 +16,7 @@ function int apply_strength_spell(obj user, obj usedon) {
 			duration = 0x06 * getSkillLevel(user, SKILL_MAGERY) / 0x05 + 0x01;
 			delta = getSkillLevel(user, SKILL_MAGERY) / 0x0A + 0x01;
 		}
-		if (!apply_stat_effect_if_absent(usedon, 0x00, delta, duration)) {
+		if (!apply_stat_effect_if_absent(usedon, STAT_STR, delta, duration)) {
 			fizzle_spell(user);
 		} else {
 			doMobAnimation(usedon, 0x375A, 0x0A, 0x0F, 0x00, 0x00);

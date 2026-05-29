@@ -238,7 +238,7 @@ trigger textentry(0x21) {
 		args = getAdjFame(this);
 		relay_message(player, "murderReport", args);
 		result = addToObjVarListSet(this, "recentlyReported", player);
-		callbackAdvanced(this, 0x04B0, 0x11, 0x04);
+		callbackAdvanced(this, 0x04B0, TIMER_EVENT_CRIMINAL, 0x04);
 	}
 	removeItem(canReportIdList, 0x00);
 	removeItem(canReportNameList, 0x00);
@@ -285,7 +285,7 @@ trigger message("murderReport") {
 		}
 		int hair_hue = 0x00;
 		int hair_type = 0x00;
-		obj hair = getItemAtSlot(this, 0x0B);
+		obj hair = getItemAtSlot(this, EQUIP_HAIR);
 		if (hair != NULL()) {
 			hair_hue = getHue(hair);
 			hair_type = getObjType(hair);
@@ -295,7 +295,7 @@ trigger message("murderReport") {
 	}
 	changeKarma(this, 0x00 - reporter_fame);
 	setMurderCount(this, murderCount);
-	callbackAdvanced(this, 0x0001C200, 0x11, 0x03);
+	callbackAdvanced(this, 0x0001C200, TIMER_EVENT_CRIMINAL, 0x03);
 	return(0x00);
 }
 

@@ -145,7 +145,7 @@ trigger callback(0x8C) {
 }
 
 function string get_hair_color(obj killer) {
-	obj hair = getItemAtSlot(killer, 0x0B);
+	obj hair = getItemAtSlot(killer, EQUIP_HAIR);
 	if (hair == NULL()) {
 		return("indeterminate color");
 	}
@@ -240,7 +240,7 @@ function string get_hair_color(obj killer) {
 }
 
 function string get_hair_style(obj killer) {
-	obj hair = getItemAtSlot(killer, 0x0B);
+	obj hair = getItemAtSlot(killer, EQUIP_HAIR);
 	string style;
 	switch(getObjType(hair)) {
 	case 0x2049
@@ -411,7 +411,7 @@ function void postKillerToBB(obj killer) {
 		parchment = createNoResObjectIn(0x0EB0, bboard);
 	}
 	setObjVar(parchment, "killer", killer);
-	obj bank = getItemAtSlot(killer, 0x1D);
+	obj bank = getItemAtSlot(killer, EQUIP_BANK);
 	obj gold = doTakeMoney(bank, 0x0EED, 0xC350);
 	if (gold == NULL()) {
 		if (0x00) {
@@ -494,7 +494,7 @@ function void setBounty(obj killer) {
 	attachScript(killer, "bountymark");
 	setNotoriety(killer, (0x00 - 0x7F));
 	barkTo(killer, killer, "A bounty hath been issued for thee, and thy worldly goods are hereby confiscated!");
-	obj bank = getItemAtSlot(killer, 0x1D);
+	obj bank = getItemAtSlot(killer, EQUIP_BANK);
 	list bank_contents;
 	getContents(bank_contents, bank);
 	for (int i = 0x00; i < numInList(bank_contents); i++) {

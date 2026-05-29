@@ -308,7 +308,7 @@ trigger killedtarget {
 trigger callback(0x000182AD) {
 	int dist = getDistanceInTiles(getLocation(this), dragon_loc);
 	if ((dist < 0x16) && (state == 0x13)) {
-		if (hasScript(getItemAtSlot(this, 0x01), "tutwisp")) {
+		if (hasScript(getItemAtSlot(this, EQUIP_RIGHT_HAND), "tutwisp")) {
 			state = 0x16;
 		} else {
 			state = 0x14;

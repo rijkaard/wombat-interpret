@@ -77,7 +77,7 @@ function int check_item_duped(obj it) {
 	if (isMobile(it)) {
 		list equip;
 		getEquipment(equip, it);
-		obj bank = getItemAtSlot(it, 0x1D);
+		obj bank = getItemAtSlot(it, EQUIP_BANK);
 		if (bank != NULL()) {
 			appendToList(equip, bank);
 		}

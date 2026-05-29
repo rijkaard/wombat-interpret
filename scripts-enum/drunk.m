@@ -11,7 +11,7 @@ trigger time("min:**") {
 			loseFatigue(this, 0x01);
 			loseMana(this, 0x01);
 			if (random(0x01, 0x04) == 0x01) {
-				if (getItemAtSlot(this, 0x19) == NULL()) {
+				if (getItemAtSlot(this, EQUIP_MOUNT) == NULL()) {
 					int dir = random(0x01, 0x08);
 					faceHere(this, dir);
 					if (!isDead(this)) {

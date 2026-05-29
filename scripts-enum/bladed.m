@@ -56,7 +56,7 @@ trigger objectloaded {
 forward int is_axe(obj );
 
 function void animate_if_alive(obj mobile, int anim) {
-	if (getItemAtSlot(mobile, 0x19) != NULL()) {
+	if (getItemAtSlot(mobile, EQUIP_MOUNT) != NULL()) {
 		return();
 	}
 	if (getObjType(mobile) >= 0x0190) {
@@ -77,7 +77,7 @@ function obj create_body_part(loc pos, int obj_type, string part_name, string bo
 	setObjVar(part, "nameVar", body_name);
 	setObjVar(part, "lookAtText", part_name + " of " + body_name);
 	int result = makeValueless(part);
-	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, 0x01, 0x00);
+	callbackAdvanced(part, 0x04 * 0x3C * 0x1E, TIMER_EVENT_DELETE, 0x00);
 	return(part);
 }
 

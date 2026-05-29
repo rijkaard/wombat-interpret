@@ -8,7 +8,7 @@ function int create_ship_key(obj deed, obj user, obj ship, int bank) {
 	obj container = NULL();
 	if (bank) {
 		fixBank(user);
-		container = getItemAtSlot(user, 0x1D);
+		container = getItemAtSlot(user, EQUIP_BANK);
 		if (container == NULL()) {
 			container = getBackpack(user);
 			bank = 0x00;

@@ -42,7 +42,7 @@ function int apply_incognito(obj user, obj usedon) {
 			duration = 0x06 * getSkillLevel(user, SKILL_MAGERY) / 0x05;
 		}
 		int notoriety_result = apply_spell_notoriety(user, usedon, 0x00, this);
-		obj hair_obj = getItemAtSlot(usedon, 0x0B);
+		obj hair_obj = getItemAtSlot(usedon, EQUIP_HAIR);
 		if (hair_obj != NULL()) {
 			setObjVar(usedon, "origHairStyle", getObjType(hair_obj));
 			setObjVar(usedon, "origHairColor", getHue(hair_obj));
@@ -50,7 +50,7 @@ function int apply_incognito(obj user, obj usedon) {
 		} else {
 			setObjVar(usedon, "origHairStyle", 0x00);
 		}
-		obj facial_hair_obj = getItemAtSlot(usedon, 0x10);
+		obj facial_hair_obj = getItemAtSlot(usedon, EQUIP_FACIAL_HAIR);
 		if (facial_hair_obj != NULL()) {
 			setObjVar(usedon, "origFacialHairStyle", getObjType(facial_hair_obj));
 			setObjVar(usedon, "origFacialHairColor", getHue(facial_hair_obj));

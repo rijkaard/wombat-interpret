@@ -250,14 +250,14 @@ function void abandon_owner(obj this) {
 	obj container = getTopmostContainer(this);
 	if (container != NULL()) {
 		int ok = teleport(this, getLocation(container));
-		obj mount_item = getItemAtSlot(container, 0x19);
+		obj mount_item = getItemAtSlot(container, EQUIP_MOUNT);
 		if (mount_item != NULL()) {
 			deleteObject(mount_item);
 		}
 	}
 	setObjVar(this, "defensive", 0x01);
 	setObjVar(this, "controllerTimeout", 0x02 * 0x3C * 0x04);
-	callbackAdvanced(this, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+	callbackAdvanced(this, 0x02 * 0x3C * 0x04, TIMER_EVENT_CTRL_TIMEOUT, 0x00);
 	if (!isPet(this)) {
 		bark(this, "I quit.");
 	} else {
@@ -906,7 +906,7 @@ function void execute_attack_command(obj this, obj usedon, obj user) {
 		copyControllerInfo(this, user);
 		clear_all_guard_protections(this);
 		setObjVar(this, "controllerTimeout", 0x02 * 0x3C * 0x04);
-		callbackAdvanced(this, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+		callbackAdvanced(this, 0x02 * 0x3C * 0x04, TIMER_EVENT_CTRL_TIMEOUT, 0x00);
 		setObjVar(this, "victim", usedon);
 		setObjVar(this, "user", user);
 		walkTo(this, getLocation(usedon), 0x10);

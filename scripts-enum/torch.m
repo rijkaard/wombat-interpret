@@ -106,7 +106,7 @@ function int ignite(obj user) {
 			}
 		} else {
 			destroyOne(this);
-			if (getItemAtSlot(user, 0x02) != NULL()) {
+			if (getItemAtSlot(user, EQUIP_LEFT_HAND) != NULL()) {
 				systemMessage(user, "You cannot hold the candle, so it has been placed at your feet.");
 			} else {
 				result = equipObj(lit_candle, user, 0x02);
@@ -139,7 +139,7 @@ function int ignite(obj user) {
 			}
 		} else {
 			destroyOne(this);
-			if (getItemAtSlot(user, 0x02) != NULL()) {
+			if (getItemAtSlot(user, EQUIP_LEFT_HAND) != NULL()) {
 				systemMessage(user, "You cannot hold the torch, so it has been placed at your feet.");
 			} else {
 				result = equipObj(lit_torch, user, 0x02);
@@ -287,11 +287,11 @@ trigger wasdropped {
 		container = containedBy(this);
 		obj slot_item;
 		if (container != NULL()) {
-			slot_item = getItemAtSlot(dropper, 0x01);
+			slot_item = getItemAtSlot(dropper, EQUIP_RIGHT_HAND);
 			if (slot_item == this) {
 				return(0x01);
 			}
-			slot_item = getItemAtSlot(dropper, 0x02);
+			slot_item = getItemAtSlot(dropper, EQUIP_LEFT_HAND);
 			if (slot_item == this) {
 				return(0x01);
 			}

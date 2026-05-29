@@ -21,7 +21,7 @@ trigger equip {
 	for (int s = 0x00; s < 0x02; s++) {
 		apply_stat_mod(equippedon, s, str_dex_mod);
 	}
-	apply_stat_mod(equippedon, 0x02, int_mod);
+	apply_stat_mod(equippedon, STAT_INT, int_mod);
 	return(0x01);
 }
 
@@ -31,6 +31,6 @@ trigger unequip {
 	for (int s = 0x00; s < 0x02; s++) {
 		apply_stat_mod(unequippedfrom, s, neg_str_dex_mod);
 	}
-	apply_stat_mod(unequippedfrom, 0x02, neg_int_mod);
+	apply_stat_mod(unequippedfrom, STAT_INT, neg_int_mod);
 	return(0x01);
 }

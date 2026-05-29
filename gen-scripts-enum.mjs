@@ -90,18 +90,24 @@ function parseEnumH(src) {
 /* ── Parse annotations ───────────────────────────────────────────────────── */
 
 function parseAnnotations(src) {
-    /* Returns: { 'getSkillLevel:1': 'SkillId', ... } */
-    const map = {};
+    /* Returns: { argMap: { 'getSkillLevel:1': 'SkillId', ... },
+     *            returnsMap: { 'getDirectionInternal': 'Direction', ... } } */
+    const argMap = {};
+    const returnsMap = {};
     for (const rawLine of src.split('\n')) {
         const line = rawLine.replace(/#.*/, '').trim();
         const parts = line.split(/\s+/);
         if (parts.length === 3) {
-            const [func, argStr, type] = parts;
-            const argIdx = parseInt(argStr, 10);
-            if (!isNaN(argIdx)) map[`${func}:${argIdx}`] = type;
+            const [func, second, type] = parts;
+            if (second === 'RETURNS') {
+                returnsMap[func] = type;
+            } else {
+                const argIdx = parseInt(second, 10);
+                if (!isNaN(argIdx)) argMap[`${func}:${argIdx}`] = type;
+            }
         }
     }
-    return map;
+    return { argMap, returnsMap };
 }
 
 /* ── Wombat tokenizer ────────────────────────────────────────────────────── */
@@ -191,55 +197,138 @@ function tokenize(src) {
 
 /* ── Substitution pass ───────────────────────────────────────────────────── */
 
-function substitute(src, enumTypes, annotations) {
+function substitute(src, enumTypes, argMap, returnsMap) {
     const tokens = tokenize(src);
     const out    = [];
 
     /*
-     * Call-context stack: each entry is { func, argIdx }.
+     * Call-context stack: each entry is { func, argIdx, open?, isSwitch? }.
      * We push when entering a known function call; pop on matching ')'.
      * Non-call '(' pushes a sentinel { func: null } to track nesting.
      */
     const stack = [];
 
+    /* ── Category 3: switch/case substitution state ───────────────────────
+     *
+     * varTypes: variable name → enum type, set when we see
+     *   VAR = RETURNS_FUNC(...)  (intra-procedural assignment)
+     * Cleared when braceDepth returns to 0 (end of top-level function).
+     *
+     * switchScopes: stack of { openDepth, enumType }.
+     *   openDepth = braceDepth after the opening '{' of the switch body.
+     *   Popped when that same '{' is closed.
+     *
+     * switchPending: set when we close switch(...); waiting for '{'.
+     * switchVarCandidate: the identifier seen inside switch(...).
+     * afterCase: true when 'case' was seen inside a typed switch body.
+     *
+     * recent: rolling buffer of last 8 non-whitespace tokens, used to
+     *   detect the assignment pattern  VAR = FUNC(  .
+     */
+    const varTypes       = {};
+    let   braceDepth     = 0;
+    const switchScopes   = [];
+    let   switchPending  = null;          /* { enumType } | null */
+    let   switchVarCand  = null;          /* identifier inside switch(...) */
+    let   afterCase      = false;
+
+    const recent         = [];
+    const RECENT_MAX     = 8;
+    function pushRecent(tok) {
+        /* Skip pure-whitespace OTHER tokens — they add noise to the pattern detector. */
+        if (tok.kind === TK.OTHER && tok.text.trim() === '') return;
+        recent.push({ kind: tok.kind, text: tok.text });
+        if (recent.length > RECENT_MAX) recent.shift();
+    }
+
     for (let i = 0; i < tokens.length; i++) {
         const tok = tokens[i];
 
         if (tok.kind === TK.IDENT) {
-            /* Peek: is next non-whitespace LPAREN? */
-            let j = i + 1;
-            /* Tokens are already split so the next token is the next real token
-             * (whitespace is embedded in OTHER tokens, not separate). Actually
-             * whitespace is in OTHER — look at the token directly after. */
-            const next = tokens[j];
+            const next = tokens[i + 1];
+
             if (next && next.kind === TK.LPAREN) {
-                /* Function call — push context */
-                const key0 = `${tok.text}:0`;
-                stack.push({ func: tok.text, argIdx: 0 });
-                out.push(tok.text);
+                /* ── Function call ───────────────────────────────────────── */
+                const funcName = tok.text;
+
+                if (funcName === 'switch') {
+                    /* 'switch' is a keyword that uses call syntax switch(expr).
+                     * Track its arg so we can detect the variable name. */
+                    switchVarCand = null;
+                    stack.push({ func: 'switch', argIdx: 0, isSwitch: true });
+                } else {
+                    stack.push({ func: funcName, argIdx: 0 });
+
+                    /* Check for RETURNS annotation → record assignment target. */
+                    const retType = returnsMap[funcName];
+                    if (retType) {
+                        /* Pattern: the last two non-whitespace tokens before the
+                         * function name must be  IDENT(varname)  OTHER('=')  .
+                         * This avoids false positives like  x = 5; func()  where
+                         * '=' belongs to a different assignment. */
+                        const len = recent.length;
+                        if (len >= 2
+                            && recent[len-1].kind === TK.OTHER && recent[len-1].text === '='
+                            && recent[len-2].kind === TK.IDENT) {
+                            varTypes[recent[len-2].text] = retType;
+                        }
+                    }
+                }
+
+                pushRecent(tok);
+                out.push(funcName);
             } else {
+                /* ── Non-call identifier ─────────────────────────────────── */
+
+                if (tok.text === 'case') {
+                    /* 'case' inside a typed switch body → next INT gets substituted. */
+                    const sw = switchScopes.length > 0 ? switchScopes[switchScopes.length-1] : null;
+                    if (sw && sw.openDepth === braceDepth) {
+                        afterCase = true;
+                    }
+                } else {
+                    /* Any other identifier after 'case' means the value was already
+                     * substituted (an enum name) — clear the flag. */
+                    afterCase = false;
+
+                    /* Record variable name seen inside switch(...) at arg 0. */
+                    if (stack.length > 0) {
+                        const top = stack[stack.length-1];
+                        if (top.isSwitch && top.open && top.argIdx === 0) {
+                            switchVarCand = tok.text;
+                        }
+                    }
+                }
+
+                pushRecent(tok);
                 out.push(tok.text);
             }
             continue;
         }
 
         if (tok.kind === TK.LPAREN) {
-            /* If the top of stack was just pushed (func set), this '(' belongs
-             * to that call — mark it as "open". If not, it's a grouping paren
-             * — push a no-func sentinel. */
             if (stack.length > 0 && stack[stack.length-1].open === undefined
                 && stack[stack.length-1].func !== null) {
-                /* Mark the top entry as opened */
                 stack[stack.length-1].open = true;
             } else {
                 stack.push({ func: null, open: true });
             }
+            pushRecent(tok);
             out.push('(');
             continue;
         }
 
         if (tok.kind === TK.RPAREN) {
-            if (stack.length > 0) stack.pop();
+            if (stack.length > 0) {
+                const top = stack.pop();
+                /* If we just closed switch(...), prepare for the opening '{'. */
+                if (top && top.isSwitch) {
+                    const enumType = switchVarCand ? varTypes[switchVarCand] : null;
+                    if (enumType) switchPending = { enumType };
+                    switchVarCand = null;
+                }
+            }
+            pushRecent(tok);
             out.push(')');
             continue;
         }
@@ -249,40 +338,77 @@ function substitute(src, enumTypes, annotations) {
                 const top = stack[stack.length-1];
                 if (top.func !== null) top.argIdx++;
             }
+            pushRecent(tok);
             out.push(',');
             continue;
         }
 
         if (tok.kind === TK.INT) {
-            /* Check if we're in a position that has an enum annotation */
             let replaced = false;
-            if (stack.length > 0) {
+
+            /* ── Case-label substitution (Category 3) ────────────────────── */
+            if (afterCase) {
+                afterCase = false;
+                const sw = switchScopes.length > 0 ? switchScopes[switchScopes.length-1] : null;
+                if (sw && sw.openDepth === braceDepth && enumTypes[sw.enumType]) {
+                    let val;
+                    try { val = BigInt(tok.text); } catch { /* leave as-is */ }
+                    if (val !== undefined) {
+                        const name = enumTypes[sw.enumType][String(val)];
+                        if (name) { out.push(name); replaced = true; }
+                    }
+                }
+            }
+
+            /* ── Function-argument annotation (Category 1) ───────────────── */
+            if (!replaced && stack.length > 0) {
                 const top = stack[stack.length-1];
                 if (top.func !== null) {
                     const key = `${top.func}:${top.argIdx}`;
-                    const expectedType = annotations[key];
+                    const expectedType = argMap[key];
                     if (expectedType && enumTypes[expectedType]) {
-                        /* Parse the integer value */
                         let val;
-                        try {
-                            val = BigInt(tok.text.startsWith('0x') || tok.text.startsWith('0X')
-                                ? tok.text : tok.text);
-                        } catch { /* leave as-is */ }
+                        try { val = BigInt(tok.text); } catch { /* leave as-is */ }
                         if (val !== undefined) {
                             const name = enumTypes[expectedType][String(val)];
-                            if (name) {
-                                out.push(name);
-                                replaced = true;
-                            }
+                            if (name) { out.push(name); replaced = true; }
                         }
                     }
                 }
             }
+
             if (!replaced) out.push(tok.text);
+            pushRecent(tok);
             continue;
         }
 
-        /* Everything else: emit verbatim */
+        /* ── OTHER tokens: track braces, reset afterCase on non-whitespace ── */
+        if (tok.kind === TK.OTHER) {
+            if (tok.text === '{') {
+                braceDepth++;
+                if (switchPending) {
+                    switchScopes.push({ openDepth: braceDepth, enumType: switchPending.enumType });
+                    switchPending = null;
+                }
+            } else if (tok.text === '}') {
+                /* Pop switch scope if we're closing its body. */
+                if (switchScopes.length > 0
+                    && switchScopes[switchScopes.length-1].openDepth === braceDepth) {
+                    switchScopes.pop();
+                }
+                braceDepth--;
+                /* Exiting a top-level function → clear all variable-type info. */
+                if (braceDepth === 0) {
+                    for (const k of Object.keys(varTypes)) delete varTypes[k];
+                    afterCase = false;
+                }
+            } else if (tok.text.trim() !== '') {
+                /* Non-whitespace, non-brace OTHER after 'case' → not an int value. */
+                afterCase = false;
+            }
+        }
+
+        pushRecent(tok);
         out.push(tok.text);
     }
 
@@ -294,11 +420,11 @@ function substitute(src, enumTypes, annotations) {
 const enumSrc   = fs.readFileSync(ENUMS_PATH, 'utf8');
 const annotSrc  = fs.readFileSync(ANNOTS, 'utf8');
 
-const { types: enumTypes } = parseEnumH(enumSrc);
-const annotations          = parseAnnotations(annotSrc);
+const { types: enumTypes }         = parseEnumH(enumSrc);
+const { argMap, returnsMap }       = parseAnnotations(annotSrc);
 
 console.log(`Loaded ${Object.keys(enumTypes).length} enum types`);
-console.log(`Loaded ${Object.keys(annotations).length} annotations`);
+console.log(`Loaded ${Object.keys(argMap).length} arg annotations, ${Object.keys(returnsMap).length} RETURNS annotations`);
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -308,7 +434,7 @@ let   total    = 0;
 
 for (const file of files) {
     const src    = fs.readFileSync(path.join(IN_DIR, file), 'utf8');
-    const result = substitute(src, enumTypes, annotations);
+    const result = substitute(src, enumTypes, argMap, returnsMap);
     fs.writeFileSync(path.join(OUT_DIR, file), result);
     total++;
     if (result !== src) changed++;

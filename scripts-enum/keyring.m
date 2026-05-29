@@ -44,7 +44,7 @@ trigger use {
 }
 
 function int open_keyring(obj keyring, obj user) {
-	obj container = getItemAtSlot(user, 0x15);
+	obj container = getItemAtSlot(user, EQUIP_BACKPACK);
 	if (container == NULL()) {
 		return(0x01);
 	}

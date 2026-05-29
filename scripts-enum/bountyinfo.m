@@ -15,7 +15,7 @@ trigger decay {
 }
 
 function void schedule_periodic_callback() {
-	callbackAdvanced(this, 0x004F1A00, 0x01, 0x00);
+	callbackAdvanced(this, 0x004F1A00, TIMER_EVENT_DELETE, 0x00);
 	return();
 }
 

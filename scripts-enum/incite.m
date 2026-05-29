@@ -175,7 +175,7 @@ trigger targetobj {
 		if (getCompileFlag(0x01)) {
 			copyControllerInfo(attacker, user);
 			setObjVar(attacker, "controllerTimeout", 0x02 * 0x3C * 0x04);
-			callbackAdvanced(attacker, 0x02 * 0x3C * 0x04, 0x14, 0x00);
+			callbackAdvanced(attacker, 0x02 * 0x3C * 0x04, TIMER_EVENT_CTRL_TIMEOUT, 0x00);
 			if (canBeFreelyAggressedBy(usedon, user)) {
 				setObjVar(attacker, "defensive", 0x01);
 			}

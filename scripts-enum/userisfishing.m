@@ -15,13 +15,13 @@ trigger message("fish") {
 		setObjVar(this, "equipped", 0x01);
 	} else {
 		obj pack = getBackpack(this);
-		obj rightHand = getItemAtSlot(this, 0x01);
+		obj rightHand = getItemAtSlot(this, EQUIP_RIGHT_HAND);
 		if (!(rightHand == NULL())) {
 			if (!(putObjContainer(rightHand, pack))) {
 				return(0x00);
 			}
 		}
-		obj leftHand = getItemAtSlot(this, 0x02);
+		obj leftHand = getItemAtSlot(this, EQUIP_LEFT_HAND);
 		if (!(leftHand == NULL())) {
 			if (!(putObjContainer(leftHand, pack))) {
 				return(0x00);

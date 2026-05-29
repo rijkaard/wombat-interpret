@@ -25,7 +25,7 @@ function void do_cast_anim(obj user, int anim_id) {
 		}
 	} else {
 		if (body_type >= 0x0190) {
-			if (getItemAtSlot(user, 0x19) != NULL()) {
+			if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 				return();
 			}
 			switch(anim_id) {
@@ -147,8 +147,8 @@ function int is_hand_free(obj it) {
 }
 
 function int validate_cast_prereqs(obj user, int mana_cost) {
-	obj rightHand = getItemAtSlot(user, 0x01);
-	obj leftHand = getItemAtSlot(user, 0x02);
+	obj rightHand = getItemAtSlot(user, EQUIP_RIGHT_HAND);
+	obj leftHand = getItemAtSlot(user, EQUIP_LEFT_HAND);
 	if (!is_hand_free(rightHand)) {
 		barkToHued(user, user, 0x22, "Your hands must be free to cast spells.");
 		return(0x00);
@@ -1124,8 +1124,8 @@ function int check_and_consume_reagents(obj user, obj spell_item) {
 }
 
 function int can_drink_potion(obj user) {
-	obj rightHand = getItemAtSlot(user, 0x01);
-	obj leftHand = getItemAtSlot(user, 0x02);
+	obj rightHand = getItemAtSlot(user, EQUIP_RIGHT_HAND);
+	obj leftHand = getItemAtSlot(user, EQUIP_LEFT_HAND);
 	if (leftHand != NULL()) {
 		if (isWeapon(leftHand)) {
 			barkToHued(user, user, 0x22, "You must have a free hand to drink a potion.");
@@ -1183,7 +1183,7 @@ function int apply_magic_resist_no_learn(obj user, obj usedon, int damage) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (roll_skill_check(usedon, 0x1A, damage_to_resist_difficulty(damage), 0x28) > 0x00) {
+	if (roll_skill_check(usedon, SKILL_MAGIC_RESIST, damage_to_resist_difficulty(damage), 0x28) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return((damage + 0x01) / 0x02);
 	}
@@ -1205,7 +1205,7 @@ function int test_magic_resist(obj user, obj usedon, int circle_level) {
 	if (isDead(usedon)) {
 		return(0x00);
 	}
-	if (roll_skill_check(usedon, 0x1A, circle_to_resist_difficulty(circle_level), 0x28) > 0x00) {
+	if (roll_skill_check(usedon, SKILL_MAGIC_RESIST, circle_to_resist_difficulty(circle_level), 0x28) > 0x00) {
 		systemMessage(usedon, "You feel yourself resisting magical energy!");
 		return(0x01);
 	}

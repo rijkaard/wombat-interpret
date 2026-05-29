@@ -160,7 +160,7 @@ trigger ooruse {
 			return(0x01);
 		}
 	}
-	if (getItemAtSlot(user, 0x19) != NULL()) {
+	if (getItemAtSlot(user, EQUIP_MOUNT) != NULL()) {
 		anim_frames = 0x05;
 		anim_id = 0x1B;
 	} else {

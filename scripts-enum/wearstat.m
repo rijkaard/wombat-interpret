@@ -47,9 +47,9 @@ function void apply_stat_modifiers(obj it, int add) {
 		da = 0x00 - dex_mod;
 		int_delta = 0x00 - int_mod;
 	}
-	apply_stat_mod(it, 0x00, str_delta);
-	apply_stat_mod(it, 0x01, da);
-	apply_stat_mod(it, 0x02, int_delta);
+	apply_stat_mod(it, STAT_STR, str_delta);
+	apply_stat_mod(it, STAT_DEX, da);
+	apply_stat_mod(it, STAT_INT, int_delta);
 	return();
 }
 

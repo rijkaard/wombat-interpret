@@ -19,7 +19,7 @@ function void remove_incognito() {
 			hair_color = getObjVar(this, "origHairColor");
 			removeObjVar(this, "origHairColor");
 		}
-		obj hair_obj = getItemAtSlot(this, 0x0B);
+		obj hair_obj = getItemAtSlot(this, EQUIP_HAIR);
 		if (hair_obj != NULL()) {
 			deleteObject(hair_obj);
 		}
@@ -37,7 +37,7 @@ function void remove_incognito() {
 			facial_hair_color = getObjVar(this, "origFacialHairColor");
 			removeObjVar(this, "origFacialHairColor");
 		}
-		obj facial_hair_obj = getItemAtSlot(this, 0x10);
+		obj facial_hair_obj = getItemAtSlot(this, EQUIP_FACIAL_HAIR);
 		if (facial_hair_obj != NULL()) {
 			deleteObject(facial_hair_obj);
 		}

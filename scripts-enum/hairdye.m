@@ -36,8 +36,8 @@ trigger use {
 	int dye_hue = getHue(this);
 	int old_hue;
 	int old_hue2;
-	obj hair = getItemAtSlot(user, 0x0B);
-	obj facial_hair = getItemAtSlot(user, 0x10);
+	obj hair = getItemAtSlot(user, EQUIP_HAIR);
+	obj facial_hair = getItemAtSlot(user, EQUIP_FACIAL_HAIR);
 	if (hair != NULL()) {
 		if (!hasObjVar(hair, "oldhue")) {
 			old_hue = getHue(hair);
