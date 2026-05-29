@@ -2102,14 +2102,14 @@ function int confirm_and_clear_targeting(obj user_obj, obj spell) {
 }
 
 function int is_spell_guaranteed_success(obj caster, int circle) {
-	if (getSkillSuccessChance(caster, 0x19, get_skill_threshold(circle), 0x28) >= 0x01F4) {
+	if (getSkillSuccessChance(caster, SKILL_MAGERY, get_skill_threshold(circle), 0x28) >= 0x01F4) {
 		return(0x01);
 	}
 	return(0x00);
 }
 
 function int can_attempt_spell(obj caster, int circle) {
-	if (getSkillSuccessChance(caster, 0x19, get_skill_threshold(circle), 0x28) > 0x00) {
+	if (getSkillSuccessChance(caster, SKILL_MAGERY, get_skill_threshold(circle), 0x28) > 0x00) {
 		return(0x01);
 	}
 	return(0x00);

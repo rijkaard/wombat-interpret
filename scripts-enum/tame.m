@@ -140,7 +140,7 @@ trigger targetobj {
 			return(0x00);
 		}
 	}
-	int success = getSkillSuccessChance(this, 0x23, 0x0C * getObjVar(usedon, "petCanTame"), 0x32);
+	int success = getSkillSuccessChance(this, SKILL_ANIMAL_TAMING, 0x0C * getObjVar(usedon, "petCanTame"), 0x32);
 	if (success <= 0x00) {
 		ebarkTo(usedon, this, "You have no chance of taming this creature.");
 		detachScript(this, "tame");

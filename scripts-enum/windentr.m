@@ -2,7 +2,7 @@ inherits sk_table;
 
 trigger enterrange(0x00) {
 	int min_skill = (0x06 - 0x01) * 0x03E8 / 0x07;
-	int skill_chance = getSkillSuccessChance(target, 0x19, min_skill, 0x28);
+	int skill_chance = getSkillSuccessChance(target, SKILL_MAGERY, min_skill, 0x28);
 	if (skill_chance > 0x01F4) {
 		if (!hasObjVar(this, "dest")) {
 			if (!hasObjVar(target, "justTriedToTeleportToWind")) {

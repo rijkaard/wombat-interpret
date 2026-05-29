@@ -32,7 +32,7 @@ trigger callback(0x82) {
 trigger washit {
 	int difficulty = (get_spell_circle(spell_obj) - 0x01) * 0x03E8 / 0x07;
 	difficulty = difficulty + damamt * 0x14;
-	int check = getSkillSuccessChance(this, 0x19, difficulty, 0x28) - random(0x00, 0x03E7);
+	int check = getSkillSuccessChance(this, SKILL_MAGERY, difficulty, 0x28) - random(0x00, 0x03E7);
 	if (check <= 0x00) {
 		systemMessage(this, "Your concentration is disturbed, thus ruining thy spell.");
 		end_casting(this);

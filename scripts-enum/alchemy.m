@@ -212,7 +212,7 @@ trigger targetobj {
 				}
 			}
 			int min_skill = reagent_data[(i * 0x04 + 0x01)];
-			if (getSkillSuccessChance(user, 0x00, min_skill, 0x32) <= 0x00) {
+			if (getSkillSuccessChance(user, SKILL_ALCHEMY, min_skill, 0x32) <= 0x00) {
 				remove = 0x01;
 			}
 			if (remove) {

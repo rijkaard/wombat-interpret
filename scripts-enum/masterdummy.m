@@ -136,7 +136,7 @@ trigger use {
 		}
 		obj_type2 = getObjType(this);
 		sfx(getLocation(this), 0x4F, 0x00);
-		if (getSkillSuccessChance(user, 0x21, 0x00, 0x32) >= 0x03E8) {
+		if (getSkillSuccessChance(user, SKILL_STEALING, 0x00, 0x32) >= 0x03E8) {
 			ebarkTo(this, user, "Your ability to steal cannot improve any further by simply practicing on a dummy.");
 			callback(this, 0x03, 0x42);
 			return(0x01);
