@@ -1326,7 +1326,7 @@
   "stables.Q42T": "obj_list_var_contains",
   "stables.Q42T:Q61K": "m_target",
   "stables.Q42T:Q5FM": "var_name",
-  "stables.Q42T:Q4NJ": "member",
+  "stables.Q42T:Q4NJ": "list_member",
   "stables.Q5VI": "handle_stable_request",
   "stables.Q5VI:Q5I2": "stabled_animals",
   "statfix.Q5LY": "record_stat_fix",
