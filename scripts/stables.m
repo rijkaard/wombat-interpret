@@ -44,13 +44,13 @@ trigger message("stablescleanup") {
 	return(0x01);
 }
 
-function int obj_list_var_contains(obj m_target, string var_name, obj member) {
+function int obj_list_var_contains(obj m_target, string var_name, obj list_member) {
 	if (!hasObjListVar(m_target, var_name)) {
 		return(0x00);
 	}
 	list items;
 	getObjListVar(items, m_target, var_name);
-	return(isInList(items, member));
+	return(isInList(items, list_member));
 }
 
 trigger speech("*") {
