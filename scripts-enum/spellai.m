@@ -583,6 +583,6 @@ trigger callback(0x48) {
 }
 
 trigger callback(0x2D) {
-	try_cast_spell(this);
+	ai_maybe_cast_spell(this);
 	return(0x01);
 }
